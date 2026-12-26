@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 80.** Source profiles PLT-000001–000081 (one shared visual alias, 80 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 90.** Source profiles PLT-000001–000091 (one shared visual alias, 90 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -154,3 +154,22 @@ Original botanical forms: orange calendula, clustered valerian, drooping echinac
 [Editable Blender source](../../assets/blender/flora/Cereal_Field_Flora_008.blend) · [Runtime GLB](../../assets/runtime/flora/Cereal_Field_Flora_008.glb) · [Actual master and R0 sheet](../../assets/qa/cereal_field_flora_008_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/cereal_field_flora_008_lods.jpg) · [State visuals](../../assets/qa/cereal_field_flora_008_states.jpg) · [32px projection](../../assets/qa/cereal_field_flora_008_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Cereal_Field_Flora_008_map.png) · [Validation manifest](../../assets/qa/cereal_field_flora_008_manifest.json).
 
 Original botanical field crop forms: elongated barley and rye heads, branched oat and teff panicles, drooping rice, compact millet head, dense red-brown sorghum cluster, maize cob and tassel, quinoa and white buckwheat flowers. R0 284–744, R1 64–228, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
+
+## Batch 009: Amaranth and legume crops
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000082 | Amaranth grain | 438 | 156 | 6 | amaranth; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000083 | Lentil | 720 | 198 | 6 | lentil; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000084 | Chickpea | 720 | 198 | 6 | chickpea; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000085 | Pea | 504 | 124 | 6 | pea; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000086 | Fava bean | 516 | 164 | 6 | fava; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000087 | Soybean | 444 | 176 | 6 | soy; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000088 | Kidney bean | 296 | 88 | 6 | kidney; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000089 | Black bean | 592 | 176 | 6 | blackbean; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000090 | Mung bean | 444 | 176 | 6 | mung; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000091 | Cowpea | 296 | 88 | 6 | cowpea; mature, seedling, fruitless, dead. |
+
+[Editable Blender source](../../assets/blender/flora/Legume_Amaranth_Flora_009.blend) · [Runtime GLB](../../assets/runtime/flora/Legume_Amaranth_Flora_009.glb) · [Actual master and R0 sheet](../../assets/qa/legume_amaranth_flora_009_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/legume_amaranth_flora_009_lods.jpg) · [State visuals](../../assets/qa/legume_amaranth_flora_009_states.jpg) · [32px projection](../../assets/qa/legume_amaranth_flora_009_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Legume_Amaranth_Flora_009_map.png) · [Validation manifest](../../assets/qa/legume_amaranth_flora_009_manifest.json).
+
+Original botanical crop forms: dense amaranth panicle, paired lentil/chickpea leaflets and different pods, pea tendrils, upright fava, trifoliate soy and bean variants with different pods, upright mung and trailing cowpea. R0 296–720, R1 88–198, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
