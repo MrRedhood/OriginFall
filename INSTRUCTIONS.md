@@ -154,6 +154,17 @@ When Aman authorizes development, read this guide and the relevant source docume
 - Flora PLT-000001–000010: [editable Blender source](assets/blender/flora/Wild_Fruits_Flora_001.blend), [runtime GLB](assets/runtime/flora/Wild_Fruits_Flora_001.glb), [flora registry](docs/assets/flora_status.md), [actual master and R0](assets/qa/wild_fruits_flora_001_contact.jpg), [actual R1/R2](assets/qa/wild_fruits_flora_001_lods.jpg), [states](assets/qa/wild_fruits_flora_001_states.jpg), [32px projection](assets/qa/wild_fruits_flora_001_projected_small.jpg), [map atlas](assets/runtime/map_icons/Wild_Fruits_Flora_001_map.png), [manifest](assets/qa/wild_fruits_flora_001_manifest.json). Count primary mature plant once; map and growth states are not extra primaries. R2 is tiny-size-only masked/unlit baked view geometry, R0/R1 real branches/foliage; avoid loading masters. Flower/stress/season/simulation and physical Android profiling pending.
 - Flora reproducible authoring: assets/authoring/flora/ includes make_atlas.py original texture creation, build_flora.py Blender geometry, bake_far_flora.py neutral actual captures, pack_far_flora.py atlas packing/calibration, merge_far_flora.py final source/GLB integration, check_flora.gd Godot import, validate_flora.py buffer verification, render_exported_flora.py actual round-trip GLB renders. First build source geometry, bake and pack neutral far atlas, merge GLB, render actual, then optional pack calibration from actual R0/R2 render and merge again; use validated source IDs and material budgets.
 
+## Canonical December 26 revisions (read before implementation)
+
+- [Canon/source precedence](docs/canon/originfall_canon_revision_20261226.md): five founders, extinction-only game over, fixed campaign vs persistent SURVIVE objective, Year-32 ascension, autonomous agency and consent, 10 trillion km² conceptual world. Older 30-founder and variable ending references remain archival; new source files are planning only, and asset-only authorization remains unchanged.
+- [15-document source receipt](docs/canon/source_receipt_2026-12-26_1720.md): six byte-exact new Markdown sources, nine existing exact duplicates confirmed without reimporting source IDs.
+- [Autonomous AI, player authority and crash resilience](docs/architecture/originfall_complete_autonomous_ai_simulation_and_android_stability_master_plan.md): 200 SIM catalog planning items and hard simulation/authority rules; use fixed clocks/SLOD, bounded scheduling and save safety; no game code yet.
+- [Reproduction, pregnancy, birth and families](docs/civilizations/population/originfall_reproduction_pregnancy_birth_canonical_plan.md): Consenting adults only; individual agency, relationship and health rules, inheritance, fictional bottleneck unresolved. Represent coercion as harmful resisted behavior; never force outcomes or depict abuse.
+- [Hereditary personality and behavior](docs/civilizations/identity/originfall_hereditary_personality_traits_system.md): Probabilistic predispositions, development, experience, skills and memories; no deterministic descendant personality.
+- [Sapient life stages, genetics and visual diversity](docs/civilizations/identity/originfall_sapient_life_stages_genetics_visual_diversity_plan.md): Age-stage and appearance/rig/wardrobe requirements for human and other sapient species; founder identities and appropriate visuals, no duplication.
+- [Story, lore and living history source 001](docs/narrative/originfall_story_lore_living_history_master_plan_001.md): Historical narrative options and event scaffolding; old 30-founder and variable ending text is superseded by latest five founders and campaign decisions. Preserve source, consult canon precedence.
+- [10 trillion km² world architecture revision 002](docs/world/originfall_10_trillion_km2_world_architecture_revision_002.md): Fictional conceptual minimum area, deterministic chunk generation and sparse persistence; supersedes earlier smaller scale, not a measured Android performance claim.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
@@ -286,3 +297,4 @@ All 42 uploaded files were checked byte-for-byte and deduplicated against the ex
 | [Overlap review](docs/catalogs/subsystem_overlap_review.csv) | Exact normalized-name candidate links (including BLD); manual semantic reconciliation, no automatic merging. |
 
 Blender assets and related validation are authorized. Game code, gameplay implementation, playable scenes and app builds remain on hold until the user explicitly authorizes them.
+
