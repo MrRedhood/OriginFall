@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 170.** Source profiles PLT-000001–000180 (ten shared visual aliases, 170 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 180.** Source profiles PLT-000001–000192 (twelve shared visual aliases, 180 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -332,3 +332,25 @@ Shared visual (not a new primary asset): PLT-000172 Cattail → PLT-000045 Catta
 [Editable Blender source](../../assets/blender/flora/Wetland_Marine_Flora_017.blend) · [Runtime GLB](../../assets/runtime/flora/Wetland_Marine_Flora_017.glb) · [Actual master and R0 sheet](../../assets/qa/wetland_marine_flora_017_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/wetland_marine_flora_017_lods.jpg) · [Growth state sheet](../../assets/qa/wetland_marine_flora_017_states.jpg) · [32px projection](../../assets/qa/wetland_marine_flora_017_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Wetland_Marine_Flora_017_map.png) · [Validation manifest](../../assets/qa/wetland_marine_flora_017_manifest.json).
 
 Original sandalwood, distinct wetland culms/tussocks, floating lily versus raised lotus pads and three different marine algae silhouettes. Actual Godot 60 meshes, unique primary geometry, zero degenerates, editable 70 source meshes, two packed textures. Far geometry (not billboard), no ecology simulation or measured physical Android FPS.
+
+
+## Batch 018: aquatic biomass, wetland herbs and woodland trees
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000181 | Sea lettuce | 260 | 116 | 68 | sea_lettuce; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000182 | Sargassum | 740 | 284 | 122 | sargassum; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000183 | Water chestnut corms | 368 | 168 | 112 | water_chestnut; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000185 | Duckweed biomass | 512 | 300 | 180 | duckweed; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000186 | Azolla biomass | 96 | 60 | 36 | azolla; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000187 | Marsh mallow roots | 776 | 236 | 156 | marsh_mallow; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000188 | Marsh marigold seeds | 318 | 164 | 93 | marsh_marigold; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000189 | Pickerelweed seeds | 428 | 182 | 126 | pickerelweed; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000190 | Acacia | 722 | 268 | 188 | acacia; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000192 | Eucalyptus | 722 | 268 | 188 | eucalyptus; mature, juvenile, postharvest, dead. |
+
+Shared visuals (not new primary assets): PLT-000184 Watercress leaves → PLT-000048 Watercress; PLT-000191 Baobab tree → PLT-000017 Baobab fruit. Existing harvest IDs stay separate; new baobab/acacia/eucalyptus resource IDs remain pending.
+
+[Editable Blender source](../../assets/blender/flora/Aquatic_Woodland_Flora_018.blend) · [Runtime GLB](../../assets/runtime/flora/Aquatic_Woodland_Flora_018.glb) · [Actual master and R0 sheet](../../assets/qa/aquatic_woodland_flora_018_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/aquatic_woodland_flora_018_lods.jpg) · [Growth state sheet](../../assets/qa/aquatic_woodland_flora_018_states.jpg) · [32px projection](../../assets/qa/aquatic_woodland_flora_018_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Aquatic_Woodland_Flora_018_map.png) · [Validation manifest](../../assets/qa/aquatic_woodland_flora_018_manifest.json).
+
+Original sea lettuce and Sargassum macroalgae, water chestnut culms, submeter duckweed and Azolla patches, three distinct flowering wetland herbs, umbrella Acacia and pale-trunk Eucalyptus. Actual Godot 60 meshes, unique primary geometry, zero degenerates, editable 70 source meshes, two packed textures. Far geometry with masked tree foliage and flat Azolla micro-frond patches (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
