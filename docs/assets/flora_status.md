@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 150.** Source profiles PLT-000001–000156 (six shared visual aliases, 150 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 160.** Source profiles PLT-000001–000169 (nine shared visual aliases, 160 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -289,3 +289,24 @@ Shared visuals (not new primary assets): PLT-000145 Oak and PLT-000146 Acorn cup
 [Editable Blender source](../../assets/blender/flora/Fiber_Woodland_Flora_015.blend) · [Runtime GLB](../../assets/runtime/flora/Fiber_Woodland_Flora_015.glb) · [Actual master and R0 sheet](../../assets/qa/fiber_woodland_flora_015_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/fiber_woodland_flora_015_lods.jpg) · [State visuals](../../assets/qa/fiber_woodland_flora_015_states.jpg) · [32px projection](../../assets/qa/fiber_woodland_flora_015_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Fiber_Woodland_Flora_015_map.png) · [Validation manifest](../../assets/qa/fiber_woodland_flora_015_manifest.json).
 
 Original fiber crop and woodland timber tree forms. R0 340–886, R1 62–292, six-triangle masked far. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. No ecological behavior or measured physical Android FPS.
+
+## Batch 016: timber trees, bamboo and rattan palm
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000157 | Fir | 874 | 274 | 6 | fir; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000158 | Cedar | 788 | 230 | 6 | cedar; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000159 | Larch | 788 | 230 | 6 | larch; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000161 | Teak | 732 | 152 | 6 | teak; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000162 | Mahogany | 690 | 196 | 6 | mahogany; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000163 | Bamboo | 816 | 252 | 6 | bamboo; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000165 | Rubber tree | 732 | 152 | 6 | rubber; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000166 | Cork oak | 638 | 196 | 6 | cork_oak; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000168 | Rattan palm | 848 | 200 | 6 | rattan; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000169 | Ebony | 638 | 196 | 6 | ebony; mature, seedling, fruitless, dead. |
+
+Shared visuals (not new primary assets): PLT-000160 Juniper wood → PLT-000066 Juniper berry; PLT-000164 Coconut palm and PLT-000167 generic palm → PLT-000035 Coconut. Existing harvest IDs remain separate.
+
+[Editable Blender source](../../assets/blender/flora/Timber_Palm_Flora_016.blend) · [Runtime GLB](../../assets/runtime/flora/Timber_Palm_Flora_016.glb) · [Actual master and R0 sheet](../../assets/qa/timber_palm_flora_016_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/timber_palm_flora_016_lods.jpg) · [State visuals](../../assets/qa/timber_palm_flora_016_states.jpg) · [32px projection](../../assets/qa/timber_palm_flora_016_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Timber_Palm_Flora_016_map.png) · [Validation manifest](../../assets/qa/timber_palm_flora_016_manifest.json).
+
+Original timber species and palm/cane silhouettes. R0 638–874, R1 152–274, six-triangle masked far. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. No ecological behavior or measured physical Android FPS.
