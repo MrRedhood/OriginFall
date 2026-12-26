@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 40.** Source profiles PLT-000001–000041 (one shared visual alias, 40 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 50.** Source profiles PLT-000001–000051 (one shared visual alias, 50 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -78,3 +78,22 @@ Original distinct branching architecture, bark and foliage/fruit textures; prick
 [Editable Blender source](../../assets/blender/flora/Nut_Trees_Flora_004.blend) · [Runtime GLB](../../assets/runtime/flora/Nut_Trees_Flora_004.glb) · [Actual master and R0 sheet](../../assets/qa/nut_trees_flora_004_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/nut_trees_flora_004_lods.jpg) · [State visuals](../../assets/qa/nut_trees_flora_004_states.jpg) · [32px projection](../../assets/qa/nut_trees_flora_004_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Nut_Trees_Flora_004_map.png) · [Validation manifest](../../assets/qa/nut_trees_flora_004_manifest.json).
 
 Original distinct crown and branching architecture, stone pine needle sprays, coconut curved trunk and pinnate fronds, dandelion opaque serrated rosette and golden flower stalks. Beech mast PLT-000034 shares verified PLT-000028 tree exterior, distinct harvest remains in source catalog; no duplicate primary counted. R0 236–680, R1 152–226, R2 six triangles; actual Godot 60 meshes, unique primary geometry, zero degenerates, 80 editable source meshes reopened and three packed textures. No physical Android FPS or game logic. Near/state geometry preserved after far color calibration; far palm and rosette plane heights adjusted to real canopy.
+
+## Batch 005: Wild leafy herbs and wetland plants
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000042 | Nettle leaf | 264 | 114 | 6 | nettle; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000043 | Wild garlic | 584 | 280 | 6 | garlic; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000044 | Wild onion | 584 | 280 | 6 | onion; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000045 | Cattail rhizome | 252 | 156 | 6 | cattail; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000046 | Burdock root | 242 | 176 | 6 | burdock; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000047 | Chicory root | 348 | 206 | 6 | chicory; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000048 | Watercress | 488 | 222 | 6 | watercress; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000049 | Sorrel leaf | 300 | 220 | 6 | sorrel; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000050 | Purslane | 488 | 222 | 6 | purslane; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000051 | Lambsquarters | 240 | 102 | 6 | lambsquarters; mature, seedling, fruitless, dead. |
+
+[Editable Blender source](../../assets/blender/flora/Wild_Herbs_Flora_005.blend) · [Runtime GLB](../../assets/runtime/flora/Wild_Herbs_Flora_005.glb) · [Actual master and R0 sheet](../../assets/qa/wild_herbs_flora_005_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/wild_herbs_flora_005_lods.jpg) · [State visuals](../../assets/qa/wild_herbs_flora_005_states.jpg) · [32px projection](../../assets/qa/wild_herbs_flora_005_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Wild_Herbs_Flora_005_map.png) · [Validation manifest](../../assets/qa/wild_herbs_flora_005_manifest.json).
+
+Original distinct leaf and stem architecture: nettle upright foliage, broad white-flowering garlic, narrow purple onion, brown-spiked cattail, broad burdock, blue chicory, creeping watercress, sorrel, low purslane, and lambsquarters. Underground harvest types retain above-ground live exterior. R0 240–584, R1 102–280, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
