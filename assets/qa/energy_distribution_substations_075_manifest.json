@@ -1,0 +1,1572 @@
+{
+  "pack": "Energy Distribution Substations 075",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000741",
+      "name": "Wood Distribution Substation",
+      "geometry_signature": "Wood-derived grid small brick gable and timber lean-to, single switchyard portal",
+      "material": "shared energy distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000741 Wood Distribution Substation",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000741_MASTER",
+          "triangles": 2544,
+          "vertices": 5422
+        },
+        "R0": {
+          "object": "BLD-000741_R0",
+          "triangles": 1886,
+          "vertices": 3868
+        },
+        "R1": {
+          "object": "BLD-000741_R1",
+          "triangles": 502,
+          "vertices": 1006
+        },
+        "R2": {
+          "object": "BLD-000741_R2",
+          "triangles": 192,
+          "vertices": 386
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000741_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-000741_damaged",
+          "triangles": 526
+        },
+        "ruined": {
+          "object": "BLD-000741_ruined",
+          "triangles": 152
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1886,
+          "vertices": 3868,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.595987319946289,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54b548af04a3b7b2097beb72568651dd4ecaf02ec9971700dd118926ee1f744c"
+        },
+        "R1": {
+          "triangles": 502,
+          "vertices": 1006,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.607763767242432,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc3120a972affd6664a99a419d4d5d1f684666302fc122e77a016d1436986ec5"
+        },
+        "R2": {
+          "triangles": 192,
+          "vertices": 386,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.607763767242432,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b8ee50ddc32411017342d36068dae046ae60bd212923f704c0fbe6e80c8e0e2"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.082613229751587,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b861e4ba1f28376e99a4a1163cd8b4bae125a1d679a138e0882c070667b83f69"
+        },
+        "damaged": {
+          "triangles": 526,
+          "vertices": 1054,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.502034664154053,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "27629993abad6fe86a938719a20900184c9db5c6837c553c1ad9301e31b4f9c4"
+        },
+        "ruined": {
+          "triangles": 152,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.925000011920929,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8e166583020cf9caf73da035869ab9bb229c80185ea73930f730f1e04795d83a"
+        }
+      }
+    },
+    {
+      "id": "BLD-000742",
+      "name": "Charcoal Distribution Substation",
+      "geometry_signature": "Charcoal-derived grid octagonal stone operator pavilion and perpendicular office, angled yard",
+      "material": "shared energy distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000742 Charcoal Distribution Substation",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000742_MASTER",
+          "triangles": 2122,
+          "vertices": 4516
+        },
+        "R0": {
+          "object": "BLD-000742_R0",
+          "triangles": 1530,
+          "vertices": 3148
+        },
+        "R1": {
+          "object": "BLD-000742_R1",
+          "triangles": 526,
+          "vertices": 1060
+        },
+        "R2": {
+          "object": "BLD-000742_R2",
+          "triangles": 200,
+          "vertices": 406
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000742_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000742_damaged",
+          "triangles": 532
+        },
+        "ruined": {
+          "object": "BLD-000742_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1530,
+          "vertices": 3148,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.6529998779296875,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71eb9e7db79dc9a42b6b77cbc84bde6906af0fb5192e9e2c869a6970a8f182f4"
+        },
+        "R1": {
+          "triangles": 526,
+          "vertices": 1060,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.6529998779296875,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9710eaee9f17fba557b9d90c9a11e33ab6363f61d5d9733a3c7b1f5da9209c7"
+        },
+        "R2": {
+          "triangles": 200,
+          "vertices": 406,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.6529998779296875,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98ed037747cd4a834a1b2e521b1b7e6a9f183bb245dafaa351a345f894b32a8d"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.009999990463257,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "37221d28d733a8413dfda56e5cad8c97206f85a304dbf1fc9d60d080638994fa"
+        },
+        "damaged": {
+          "triangles": 532,
+          "vertices": 1070,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.6529998779296875,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56287049e6c7216e82ba3545929164fa0243ea751e3bff8e4f2d6b78bdae0b20"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 324,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.925000011920929,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4020b6b5c49adddff2016ae9934b420eba33e1c16351991a7e71c6dee869bccd"
+        }
+      }
+    },
+    {
+      "id": "BLD-000743",
+      "name": "Coal Distribution Substation",
+      "geometry_signature": "Coal grid broad stepped control and monitor block with parallel opaque cabinet/portal yard",
+      "material": "shared energy distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000743 Coal Distribution Substation",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000743_MASTER",
+          "triangles": 1452,
+          "vertices": 2904
+        },
+        "R0": {
+          "object": "BLD-000743_R0",
+          "triangles": 1452,
+          "vertices": 2904
+        },
+        "R1": {
+          "object": "BLD-000743_R1",
+          "triangles": 720,
+          "vertices": 1440
+        },
+        "R2": {
+          "object": "BLD-000743_R2",
+          "triangles": 234,
+          "vertices": 468
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000743_frame",
+          "triangles": 516
+        },
+        "damaged": {
+          "object": "BLD-000743_damaged",
+          "triangles": 760
+        },
+        "ruined": {
+          "object": "BLD-000743_ruined",
+          "triangles": 184
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1452,
+          "vertices": 2904,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.914999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "718a7d1d7c4591e489c76a3ff3feb3cffe69e8177e6d2152fb83285dcd69d0c5"
+        },
+        "R1": {
+          "triangles": 720,
+          "vertices": 1440,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.914999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "08defdf08b3379c98d6f2ee0a99bd9f97eb0da7b6d7f34bb3973b4dd8424984a"
+        },
+        "R2": {
+          "triangles": 234,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.914999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4aca4b49781da6826200dfdd832555f5fa46a98a6904ed5fd0adc210864131c2"
+        },
+        "frame": {
+          "triangles": 516,
+          "vertices": 1008,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            3.896723985671997,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02e952dc0ec5da42024189d709e752a21069c5a82222e244c1c02410127ac503"
+        },
+        "damaged": {
+          "triangles": 760,
+          "vertices": 1518,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.914999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e9187d26e264ed20bc2ab27063c728706bed36216386b80847982dd449c3507"
+        },
+        "ruined": {
+          "triangles": 184,
+          "vertices": 354,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            0.925000011920929,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "16844a9eea6b56aead35628ded10a8eb379c28f0e74e901459c30dc6ed877d74"
+        }
+      }
+    },
+    {
+      "id": "BLD-000744",
+      "name": "Oil Distribution Substation",
+      "geometry_signature": "Oil grid long arched switchhouse and polygon control annex, offset cabinet lane",
+      "material": "shared energy distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000744 Oil Distribution Substation",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000744_MASTER",
+          "triangles": 1522,
+          "vertices": 3030
+        },
+        "R0": {
+          "object": "BLD-000744_R0",
+          "triangles": 1438,
+          "vertices": 2862
+        },
+        "R1": {
+          "object": "BLD-000744_R1",
+          "triangles": 618,
+          "vertices": 1234
+        },
+        "R2": {
+          "object": "BLD-000744_R2",
+          "triangles": 192,
+          "vertices": 386
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000744_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000744_damaged",
+          "triangles": 610
+        },
+        "ruined": {
+          "object": "BLD-000744_ruined",
+          "triangles": 200
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1438,
+          "vertices": 2862,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.517499923706055,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "05bcbe8e9a1a174244f850d3ec5c75641a18009bf69ceb9fc2f750c502c3c9aa"
+        },
+        "R1": {
+          "triangles": 618,
+          "vertices": 1234,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.517499923706055,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c98fcefd37b0a1c54035c1758256b6a89c233613f870083f93e4e87f57bdc2b3"
+        },
+        "R2": {
+          "triangles": 192,
+          "vertices": 386,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.517499923706055,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "05e9cd8f5eb8e50a25e5b0464c1c91bf8d055d9852a3755687dc0fdbf63ded0b"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            3.2284719944000244,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "04bd0b657a45cd02c151a3c39fa92dee88275122d1a47769826be12ad979a41e"
+        },
+        "damaged": {
+          "triangles": 610,
+          "vertices": 1214,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.517499923706055,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68865443cbb4a6cc56968a82eaec8b883ff6ae313000f9d4441e9918f632fa5e"
+        },
+        "ruined": {
+          "triangles": 200,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            0.925000011920929,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "040e883571c28e44f06ceeae75a1f87861b398a9485e6997ec8f0665e3445559"
+        }
+      }
+    },
+    {
+      "id": "BLD-000745",
+      "name": "Natural Gas Distribution Substation",
+      "geometry_signature": "Natural gas grid long low monitor house with angled side station and divided cabinet pad",
+      "material": "shared energy distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000745 Natural Gas Distribution Substation",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000745_MASTER",
+          "triangles": 1502,
+          "vertices": 2994
+        },
+        "R0": {
+          "object": "BLD-000745_R0",
+          "triangles": 1490,
+          "vertices": 2970
+        },
+        "R1": {
+          "object": "BLD-000745_R1",
+          "triangles": 716,
+          "vertices": 1434
+        },
+        "R2": {
+          "object": "BLD-000745_R2",
+          "triangles": 204,
+          "vertices": 410
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000745_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-000745_damaged",
+          "triangles": 744
+        },
+        "ruined": {
+          "object": "BLD-000745_ruined",
+          "triangles": 152
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1490,
+          "vertices": 2970,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            3.990000009536743,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12336838d0583c8bee2e743a1d8b2fb30c4c0801f306b8f345a54c25333af3aa"
+        },
+        "R1": {
+          "triangles": 716,
+          "vertices": 1434,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            3.990000009536743,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "14b2918ac5697d4f38818b8041807787a5cbb5ea903bd78c6fcc28ab32274dc5"
+        },
+        "R2": {
+          "triangles": 204,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            3.990000009536743,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "111b934a4f3c41f1d09ba3bdb02cbe167744e82f8c79dbd4f0e39d2604d42c2c"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            3.190000057220459,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6607ce48bf9627b0b052331b306f6a7c02492f603269f7e0b67f2367ed99c79f"
+        },
+        "damaged": {
+          "triangles": 744,
+          "vertices": 1488,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            3.990000009536743,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ccf8adce92329b4b0ef95975d1c65cf99c13661115f6f0d21849fbf9113e20ac"
+        },
+        "ruined": {
+          "triangles": 152,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            0.925000011920929,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb0beb3797a907d5ed31727bb6cf4241108c0f6398445b784791acebe6bd4df5"
+        }
+      }
+    },
+    {
+      "id": "BLD-000746",
+      "name": "Hydropower Distribution Substation",
+      "geometry_signature": "Hydro grid high terraced waterfront block and long service wing, raised yard",
+      "material": "shared energy distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000746 Hydropower Distribution Substation",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000746_MASTER",
+          "triangles": 974,
+          "vertices": 1940
+        },
+        "R0": {
+          "object": "BLD-000746_R0",
+          "triangles": 974,
+          "vertices": 1940
+        },
+        "R1": {
+          "object": "BLD-000746_R1",
+          "triangles": 654,
+          "vertices": 1304
+        },
+        "R2": {
+          "object": "BLD-000746_R2",
+          "triangles": 224,
+          "vertices": 450
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000746_frame",
+          "triangles": 516
+        },
+        "damaged": {
+          "object": "BLD-000746_damaged",
+          "triangles": 694
+        },
+        "ruined": {
+          "object": "BLD-000746_ruined",
+          "triangles": 228
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 974,
+          "vertices": 1940,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            4.320000171661377,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1cae66b3979c05b8c829d904de8abb51070441234c82e82ebaeea3e67ffdc8c7"
+        },
+        "R1": {
+          "triangles": 654,
+          "vertices": 1304,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            4.320000171661377,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "16179ddc4f989f224430b029d229e4c894c9bef62cf60c34f9bd8465ceff0e8b"
+        },
+        "R2": {
+          "triangles": 224,
+          "vertices": 450,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            4.320000171661377,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a90ad554e5014bbca318684847a872de8224679ebbd81d3623ea1de441d7de6b"
+        },
+        "frame": {
+          "triangles": 516,
+          "vertices": 1002,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            3.2745463848114014,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5d307056e7d8d16aad2b27dec9503e96d3c55b20b629c5bf930bb557682d700"
+        },
+        "damaged": {
+          "triangles": 694,
+          "vertices": 1382,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            4.320000171661377,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4eafea8eb5c56444e9734bfceb63a984b00d78d53896020c4baca5d472bdc5fa"
+        },
+        "ruined": {
+          "triangles": 228,
+          "vertices": 438,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            0.925000011920929,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70db2dccaef47908387a569c83892301fd7651f7d1324aa620bc257d5d429ce6"
+        }
+      }
+    },
+    {
+      "id": "BLD-000747",
+      "name": "Wind Distribution Substation",
+      "geometry_signature": "Wind grid open windswept switching yard with decorative mast and angular control hall",
+      "material": "shared energy distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000747 Wind Distribution Substation",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000747_MASTER",
+          "triangles": 1242,
+          "vertices": 2486
+        },
+        "R0": {
+          "object": "BLD-000747_R0",
+          "triangles": 1242,
+          "vertices": 2486
+        },
+        "R1": {
+          "object": "BLD-000747_R1",
+          "triangles": 786,
+          "vertices": 1574
+        },
+        "R2": {
+          "object": "BLD-000747_R2",
+          "triangles": 212,
+          "vertices": 426
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000747_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-000747_damaged",
+          "triangles": 718
+        },
+        "ruined": {
+          "object": "BLD-000747_ruined",
+          "triangles": 184
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1242,
+          "vertices": 2486,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.5,
+            6.860000133514404,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54291245732b0f0e009461dcfa39398a172bfb8e93fb02c7343ec62b97e69f5c"
+        },
+        "R1": {
+          "triangles": 786,
+          "vertices": 1574,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.5,
+            6.860000133514404,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65c2bc7fd44a94e5bb38ac714f93ca758b1d61d68c2a6299943bc3b05dce7eda"
+        },
+        "R2": {
+          "triangles": 212,
+          "vertices": 426,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.5,
+            6.684999942779541,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00e292954ab4bba191c6435ee1f6e34b946caf528edf039b95cfdeec0d4e1a96"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 876,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.5,
+            6.60684061050415,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bacf5677afc8011315ad4528df5045e23dd3eab42b6ed597ee9910662e28f5aa"
+        },
+        "damaged": {
+          "triangles": 718,
+          "vertices": 1436,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.5,
+            5.260000228881836,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb5197d98827ceecae40ad076a03ac59310db8cd13c25fca0be44eaf894c7ff9"
+        },
+        "ruined": {
+          "triangles": 184,
+          "vertices": 354,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.5,
+            0.925000011920929,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb8d49b067c0e61573603b28b848fa76fffa84ccb5a0a0b77408f3dec7cba4af"
+        }
+      }
+    },
+    {
+      "id": "BLD-000748",
+      "name": "Solar Distribution Substation",
+      "geometry_signature": "Solar grid slanted dark roof operator house and compact canopy, staggered cabinet pads",
+      "material": "shared energy distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000748 Solar Distribution Substation",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000748_MASTER",
+          "triangles": 778,
+          "vertices": 1558
+        },
+        "R0": {
+          "object": "BLD-000748_R0",
+          "triangles": 766,
+          "vertices": 1534
+        },
+        "R1": {
+          "object": "BLD-000748_R1",
+          "triangles": 580,
+          "vertices": 1162
+        },
+        "R2": {
+          "object": "BLD-000748_R2",
+          "triangles": 202,
+          "vertices": 406
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000748_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-000748_damaged",
+          "triangles": 578
+        },
+        "ruined": {
+          "object": "BLD-000748_ruined",
+          "triangles": 200
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 766,
+          "vertices": 1534,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.5,
+            3.5899999141693115,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ebf03cfe341984cfc6f4fc271337061e3a0c5a469853522696fb55d3907c2d6"
+        },
+        "R1": {
+          "triangles": 580,
+          "vertices": 1162,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.5,
+            3.5899999141693115,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d2a087fc7b427947c66fcd7ac211558f59f4c68d0980f20a4cd10692b82f30e4"
+        },
+        "R2": {
+          "triangles": 202,
+          "vertices": 406,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.5,
+            3.5899999141693115,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6606399a8376f1ddb43ea952d541ffb865902e90a4b2a83b8d636df46b76480e"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.5,
+            2.940000057220459,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6fd57daff3f43a9145903ff7980f4dd749301b668bc2a797c04b2fdd2b5800b4"
+        },
+        "damaged": {
+          "triangles": 578,
+          "vertices": 1158,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.5,
+            3.5899999141693115,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6314d66b5b6a09675ec8536c24937e5da2cb50295eb7c6257a41ac00e232275a"
+        },
+        "ruined": {
+          "triangles": 200,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.5,
+            0.925000011920929,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9925471325d47b9bfc38582b264c6d98f51a6f72b6879e530affa387ac8229b4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000749",
+      "name": "Geothermal Distribution Substation",
+      "geometry_signature": "Geothermal grid stepped rocky site with steep and graduated utility wings",
+      "material": "shared energy distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000749 Geothermal Distribution Substation",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000749_MASTER",
+          "triangles": 988,
+          "vertices": 1972
+        },
+        "R0": {
+          "object": "BLD-000749_R0",
+          "triangles": 988,
+          "vertices": 1972
+        },
+        "R1": {
+          "object": "BLD-000749_R1",
+          "triangles": 712,
+          "vertices": 1420
+        },
+        "R2": {
+          "object": "BLD-000749_R2",
+          "triangles": 212,
+          "vertices": 426
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000749_frame",
+          "triangles": 648
+        },
+        "damaged": {
+          "object": "BLD-000749_damaged",
+          "triangles": 736
+        },
+        "ruined": {
+          "object": "BLD-000749_ruined",
+          "triangles": 152
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 988,
+          "vertices": 1972,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            7.046000003814697,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fed03619ace3ab9a6373f8ee1705c6daf5dcee7d5eaaca6d58f2f2fe42779a05"
+        },
+        "R1": {
+          "triangles": 712,
+          "vertices": 1420,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            7.046000003814697,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0373473b5dd0222aac1706b46a14b4d8e2dc4ba4329434a3aabf6a3d269aee4d"
+        },
+        "R2": {
+          "triangles": 212,
+          "vertices": 426,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            7.046000003814697,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "339e4489f6c6976116487d9f57437c68bb83660931748e169993628767854553"
+        },
+        "frame": {
+          "triangles": 648,
+          "vertices": 1260,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            3.3745462894439697,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a118054b1241bd3634bcc3fabfbc823350124d17dfcb871836a82184f438d33e"
+        },
+        "damaged": {
+          "triangles": 736,
+          "vertices": 1468,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            7.046000003814697,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f7758780394e616684bfcb211a67f622e4adbcb8062a66537dcc7a251a403b49"
+        },
+        "ruined": {
+          "triangles": 152,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.925000011920929,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecdcd6fa6be0a688c7576215ace611fa96aeaf09f3e6018428a900afe6459fe1"
+        }
+      }
+    },
+    {
+      "id": "BLD-000750",
+      "name": "Nuclear Distribution Substation",
+      "geometry_signature": "Civil nuclear-source electricity grid distribution U-court protected monitor hall and two perpendicular closed wings, opaque yard only",
+      "material": "shared energy distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000750 Nuclear Distribution Substation",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000750_MASTER",
+          "triangles": 1200,
+          "vertices": 2400
+        },
+        "R0": {
+          "object": "BLD-000750_R0",
+          "triangles": 1200,
+          "vertices": 2400
+        },
+        "R1": {
+          "object": "BLD-000750_R1",
+          "triangles": 540,
+          "vertices": 1080
+        },
+        "R2": {
+          "object": "BLD-000750_R2",
+          "triangles": 230,
+          "vertices": 460
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000750_frame",
+          "triangles": 372
+        },
+        "damaged": {
+          "object": "BLD-000750_damaged",
+          "triangles": 556
+        },
+        "ruined": {
+          "object": "BLD-000750_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1200,
+          "vertices": 2400,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.0,
+            4.690000057220459,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8aa3e865be4d974aea1b78cea289a9ff5944cb7ba6ccf49f6019620f82bbb4ac"
+        },
+        "R1": {
+          "triangles": 540,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.0,
+            4.690000057220459,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63bcd5e22bb774cd717690775da0608cb7e5317def1314d215dc0e81de3f7b58"
+        },
+        "R2": {
+          "triangles": 230,
+          "vertices": 460,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.0,
+            4.690000057220459,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d4775a2e772a56d6bda79c99ab89ddf06288b85365b42017d87d2a7b0579a004"
+        },
+        "frame": {
+          "triangles": 372,
+          "vertices": 732,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.0,
+            3.7443881034851074,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb7dab0f1711b4d9b17cef367a50cd9d1ef3614027611a7b637c6fe5827ff199"
+        },
+        "damaged": {
+          "triangles": 556,
+          "vertices": 1110,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.0,
+            4.690000057220459,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f408a1a4214537299cb663d916129f78ab288017100b1196fbaffb69a0796ad"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 324,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.0,
+            0.925000011920929,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb1ef22766c901995fe43dcc4bb50a64127e859b7eeb4863d4ba28136408ce34"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000741\u2013000750",
+    "design_scope": "Exterior only; energy-source-specific distribution substation exterior architecture and abstract switchyard visual proxies are illustrative visual assets; no energy production, fuel handling process or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Energy_Distribution_Substations_075_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000741": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000742": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000743": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000744": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000745": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000746": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000747": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000748": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000749": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000750": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

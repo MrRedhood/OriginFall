@@ -1,0 +1,33 @@
+{
+  "actual_godot_playback": {
+    "Laundry_Crank_Visual": {
+      "length_seconds": 2.04166674613953,
+      "playback_changes_transform": true,
+      "target": "HUT-000030_moving_handle",
+      "tracks": 2
+    },
+    "Pump_Handle_Visual": {
+      "length_seconds": 2.04166674613953,
+      "playback_changes_transform": true,
+      "target": "HUT-000023_moving_handle",
+      "tracks": 2
+    }
+  },
+  "actual_godot_triangles": {
+    "HUT-000023_animated_base": 248,
+    "HUT-000023_moving_handle": 32,
+    "HUT-000030_animated_base": 272,
+    "HUT-000030_moving_handle": 44
+  },
+  "mesh_triangles": {
+    "HUT-000023_animated_base": 248,
+    "HUT-000023_moving_handle": 32,
+    "HUT-000030_animated_base": 272,
+    "HUT-000030_moving_handle": 44
+  },
+  "zero_degenerate": true,
+  "primary_count_added": 0,
+  "scope": "Optional replacement R0 exterior art for two already-counted primaries, no gameplay, flow, or resource simulation; avoid simultaneous duplicate static/animated variants. Door/real water animation deferred.",
+  "glb_sha256": "39965a3125d56686a6508da78897b6d0d8d36aaaa9ea68dc881d1cba5a7c2328",
+  "blend_sha256": "2f9b804fc144a72313195c28c88a8fc808dd65922eee0288317ae0afe8cc26b5"
+}

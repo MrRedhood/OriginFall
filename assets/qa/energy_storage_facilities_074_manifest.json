@@ -1,0 +1,1572 @@
+{
+  "pack": "Energy Storage Facilities 074",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000731",
+      "name": "Wood Energy Storage Facility",
+      "geometry_signature": "Wood large double roofed open shelter footprint with rows of stacked logs",
+      "material": "shared energy storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000731 Wood Energy Storage Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000731_MASTER",
+          "triangles": 656,
+          "vertices": 1246
+        },
+        "R0": {
+          "object": "BLD-000731_R0",
+          "triangles": 632,
+          "vertices": 1198
+        },
+        "R1": {
+          "object": "BLD-000731_R1",
+          "triangles": 520,
+          "vertices": 1000
+        },
+        "R2": {
+          "object": "BLD-000731_R2",
+          "triangles": 180,
+          "vertices": 360
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000731_frame",
+          "triangles": 156
+        },
+        "damaged": {
+          "object": "BLD-000731_damaged",
+          "triangles": 520
+        },
+        "ruined": {
+          "object": "BLD-000731_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 632,
+          "vertices": 1198,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            -0.10261017084121704,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.011670112609863,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d468474b3611a6e18be558f46cd22df61f8877b4f8e50e95397ec51e70d18282"
+        },
+        "R1": {
+          "triangles": 520,
+          "vertices": 1000,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            -0.10261017084121704,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.0030388832092285,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2f7b4c72a0a4fc3ea8a2e0a2dacbc26ddb2d3dcd6177f5e0ecf40648b02c654e"
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            3.993953227996826,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3817f60fcfc5ca3ce721cc1c31f73de1634fe145aeb45e9a10a6c4a0a9c506dd"
+        },
+        "frame": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            3.640000104904175,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "66776e3069556ec8f213795a44a53145b86d7a9cf0ba9e6086854811ae65c558"
+        },
+        "damaged": {
+          "triangles": 520,
+          "vertices": 1000,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            -0.10261017084121704,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.0030388832092285,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4704a447cea3417efc0ede5b91ea3573c21ac090db7b981250e76a67d811b749"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            0.6600000262260437,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "34dbe28e30ed2c5918a17d1518b9a179e9060e19727c3b99cf58293230589f24"
+        }
+      }
+    },
+    {
+      "id": "BLD-000732",
+      "name": "Charcoal Energy Storage Facility",
+      "geometry_signature": "Charcoal paired opaque round weather-protected towers and compact dispatch room",
+      "material": "shared energy storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000732 Charcoal Energy Storage Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000732_MASTER",
+          "triangles": 618,
+          "vertices": 1218
+        },
+        "R0": {
+          "object": "BLD-000732_R0",
+          "triangles": 618,
+          "vertices": 1218
+        },
+        "R1": {
+          "object": "BLD-000732_R1",
+          "triangles": 398,
+          "vertices": 786
+        },
+        "R2": {
+          "object": "BLD-000732_R2",
+          "triangles": 93,
+          "vertices": 181
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000732_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000732_damaged",
+          "triangles": 408
+        },
+        "ruined": {
+          "object": "BLD-000732_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 618,
+          "vertices": 1218,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.5,
+            4.611999988555908,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f81a335b3ddfc05096113cb967c0654d8f62e2b7b15288fafb30cd9a5c7d31e"
+        },
+        "R1": {
+          "triangles": 398,
+          "vertices": 786,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.5,
+            4.611999988555908,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0d6362509b26d7d31bfe3bc0437c34831798fd11feda13af6425cda79b74e91e"
+        },
+        "R2": {
+          "triangles": 93,
+          "vertices": 181,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.5,
+            4.611999988555908,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fe9036d5c45e581beb037d73f9c473b7ac3737686534b0d0b20ac8908c8a5c3e"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.5,
+            3.440000057220459,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9e73159d6bbe7a2e457ccff6908bc137d63ecc48126bf1880bac97080f6c4cd"
+        },
+        "damaged": {
+          "triangles": 408,
+          "vertices": 806,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.5,
+            4.611999988555908,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d915d0b3ba751399a23e8ad34229cd5b0e5d6d1b68002033441c26ddce47e4cc"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.5,
+            0.6600000262260437,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8f8740d280c697d495af9818c5e5f64c5e2007b2b37ec9d5ac0d97ddf811537"
+        }
+      }
+    },
+    {
+      "id": "BLD-000733",
+      "name": "Coal Energy Storage Facility",
+      "geometry_signature": "Coal enclosed low sloped bulk bunker and irregular side stockpiles",
+      "material": "shared energy storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000733 Coal Energy Storage Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000733_MASTER",
+          "triangles": 540,
+          "vertices": 1050
+        },
+        "R0": {
+          "object": "BLD-000733_R0",
+          "triangles": 540,
+          "vertices": 1050
+        },
+        "R1": {
+          "object": "BLD-000733_R1",
+          "triangles": 324,
+          "vertices": 644
+        },
+        "R2": {
+          "object": "BLD-000733_R2",
+          "triangles": 70,
+          "vertices": 140
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000733_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-000733_damaged",
+          "triangles": 336
+        },
+        "ruined": {
+          "object": "BLD-000733_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 540,
+          "vertices": 1050,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            4.340000152587891,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d5066c27a80a00ce3699f7373777bd88d869e6af04b018c5877338e8aa981362"
+        },
+        "R1": {
+          "triangles": 324,
+          "vertices": 644,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            4.340000152587891,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5c85c42a8e7a5d5fbdb3e87359f95fd321bcec994a2870c0f57c83851b7b121d"
+        },
+        "R2": {
+          "triangles": 70,
+          "vertices": 140,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            4.340000152587891,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c4ce52dec2923367a86bc17f84a002e5398b44c8f18a4cb239c5465551e5996"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            3.581611156463623,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e14e07e1ea046eef0d02bc17eb7302d118c523325b6d9df1605d7715f9ff4f88"
+        },
+        "damaged": {
+          "triangles": 336,
+          "vertices": 668,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            4.340000152587891,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dda3c64aa78589fa7b92fc9020e10103436e9e9960f7a31ae2ac9c7d32dadc55"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            0.6600000262260437,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "abd4fea9026d844e7053bd5ba7d416912dcd943c46b52a71b6842a9e233a85e5"
+        }
+      }
+    },
+    {
+      "id": "BLD-000734",
+      "name": "Oil Energy Storage Facility",
+      "geometry_signature": "Oil cluster of upright opaque closed industrial storage silhouettes with service apron",
+      "material": "shared energy storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000734 Oil Energy Storage Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000734_MASTER",
+          "triangles": 502,
+          "vertices": 984
+        },
+        "R0": {
+          "object": "BLD-000734_R0",
+          "triangles": 502,
+          "vertices": 984
+        },
+        "R1": {
+          "object": "BLD-000734_R1",
+          "triangles": 318,
+          "vertices": 624
+        },
+        "R2": {
+          "object": "BLD-000734_R2",
+          "triangles": 80,
+          "vertices": 156
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000734_frame",
+          "triangles": 156
+        },
+        "damaged": {
+          "object": "BLD-000734_damaged",
+          "triangles": 314
+        },
+        "ruined": {
+          "object": "BLD-000734_ruined",
+          "triangles": 192
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 502,
+          "vertices": 984,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            5.056000232696533,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "626d3167a518a490bcdef215156009aab2d96c2e2934a219cbf58cb70c0d9238"
+        },
+        "R1": {
+          "triangles": 318,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            5.056000232696533,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a162c1c70a485c3a2bc8be8b47a493dcb2acd25a00a9b93e0c621612c711416"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 156,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            5.056000232696533,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a06bc8da218c626d400a09c38d4a0fc6f53d5d354664ce2b50847b29d156b729"
+        },
+        "frame": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            3.7839999198913574,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f2a9dca86f01cb9c2b98e9a33050f3f1fc6d08c56d32fdf12e12c0ad24d3cca"
+        },
+        "damaged": {
+          "triangles": 314,
+          "vertices": 616,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            5.056000232696533,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "199ac4b297964bd63f3503ba1a55bb0db2a6cb5f29bbf833614d55269dda04d2"
+        },
+        "ruined": {
+          "triangles": 192,
+          "vertices": 366,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            0.6600000262260437,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b949fde6b15bc80658304d4b334e90960fdccf245cddbaa681d64400dbab93e"
+        }
+      }
+    },
+    {
+      "id": "BLD-000735",
+      "name": "Natural Gas Energy Storage Facility",
+      "geometry_signature": "Natural gas paired opaque globe-shaped architectural markers and low utility hall",
+      "material": "shared energy storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000735 Natural Gas Energy Storage Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000735_MASTER",
+          "triangles": 598,
+          "vertices": 1166
+        },
+        "R0": {
+          "object": "BLD-000735_R0",
+          "triangles": 598,
+          "vertices": 1166
+        },
+        "R1": {
+          "object": "BLD-000735_R1",
+          "triangles": 518,
+          "vertices": 1022
+        },
+        "R2": {
+          "object": "BLD-000735_R2",
+          "triangles": 184,
+          "vertices": 360
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000735_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-000735_damaged",
+          "triangles": 528
+        },
+        "ruined": {
+          "object": "BLD-000735_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 598,
+          "vertices": 1166,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            7.960000038146973,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5215738178818118772889be326824127c82e9dc0ef016df8826870781600511"
+        },
+        "R1": {
+          "triangles": 518,
+          "vertices": 1022,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            7.960000038146973,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88eec2aad84917aa534fdb9ecbe0de7ce27f68b56ec5a76fc03989a4da91fb52"
+        },
+        "R2": {
+          "triangles": 184,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            7.960000038146973,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c87760163bd58b12d7c972a9800af1aba84622a963103dd87e10616e167e57f"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            2.3816111087799072,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "19a44d837af8105889cd06327dbb18268c7c41f5673ca1f31393e3f9aa99e07b"
+        },
+        "damaged": {
+          "triangles": 528,
+          "vertices": 1042,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            7.960000038146973,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "929f233616b7a8712e0fc6213396c1ff3051106acf9c5ba07d1ce19cbec4e0dc"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            0.6600000262260437,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce58bae757455a047cb4c3240dfd6c007a346fd312ba8efd2f8dfaeb7ca995e0"
+        }
+      }
+    },
+    {
+      "id": "BLD-000736",
+      "name": "Hydropower Energy Storage Facility",
+      "geometry_signature": "Hydropower pair of stepped asymmetric water retention visual basins and small gatehouse",
+      "material": "shared energy storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000736 Hydropower Energy Storage Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000736_MASTER",
+          "triangles": 1087,
+          "vertices": 2163
+        },
+        "R0": {
+          "object": "BLD-000736_R0",
+          "triangles": 1087,
+          "vertices": 2163
+        },
+        "R1": {
+          "object": "BLD-000736_R1",
+          "triangles": 211,
+          "vertices": 415
+        },
+        "R2": {
+          "object": "BLD-000736_R2",
+          "triangles": 133,
+          "vertices": 263
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000736_frame",
+          "triangles": 313
+        },
+        "damaged": {
+          "object": "BLD-000736_damaged",
+          "triangles": 230
+        },
+        "ruined": {
+          "object": "BLD-000736_ruined",
+          "triangles": 206
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1087,
+          "vertices": 2163,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            3.328167200088501,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ae4310707783cd6e6cc8e1e7549ed5b172de42b5730ea3b1e0b155e4f5dab55"
+        },
+        "R1": {
+          "triangles": 211,
+          "vertices": 415,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            3.328167200088501,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "23424531c91e5aa25560c738b2b5a4e036f1d7cd0fcf6010222e2898e88caaa2"
+        },
+        "R2": {
+          "triangles": 133,
+          "vertices": 263,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            2.559999942779541,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dae02b4b5f7d8d19d8e17987b6bf8b37af69771a3c33e5dd70f1fac1b1b44cac"
+        },
+        "frame": {
+          "triangles": 313,
+          "vertices": 605,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            2.5232081413269043,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0542244dac83625d6fc8a72b45c0e6bdeaa445162b84e311f2da50876a7bb38d"
+        },
+        "damaged": {
+          "triangles": 230,
+          "vertices": 448,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            3.3172976970672607,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6af5f5cecc011444cf1571c16bcf613b240669c412fc286c683568685ede5955"
+        },
+        "ruined": {
+          "triangles": 206,
+          "vertices": 394,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            0.6600000262260437,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c49e30476fa9fa1eaadc521baa0316cbd316cbd6e7044080f7a4a4f4a7dcf77f"
+        }
+      }
+    },
+    {
+      "id": "BLD-000737",
+      "name": "Wind Energy Storage Facility",
+      "geometry_signature": "Wind grid storage sheltered L-like industrial enclosure and staggered opaque modules",
+      "material": "shared energy storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000737 Wind Energy Storage Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000737_MASTER",
+          "triangles": 1170,
+          "vertices": 2324
+        },
+        "R0": {
+          "object": "BLD-000737_R0",
+          "triangles": 1170,
+          "vertices": 2324
+        },
+        "R1": {
+          "object": "BLD-000737_R1",
+          "triangles": 498,
+          "vertices": 998
+        },
+        "R2": {
+          "object": "BLD-000737_R2",
+          "triangles": 140,
+          "vertices": 282
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000737_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000737_damaged",
+          "triangles": 534
+        },
+        "ruined": {
+          "object": "BLD-000737_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1170,
+          "vertices": 2324,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.340000152587891,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7734aee69cbd72b39e3d4d0157bf4e1beaf8c156e19009c9c99f26c8434f3835"
+        },
+        "R1": {
+          "triangles": 498,
+          "vertices": 998,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.340000152587891,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8ff790f2aa16b25b497a2cdf40e157b5bb77183bc7b843ef58570b2cfdf3636b"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.340000152587891,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5bddf0c633505d9d9d958c3aba8a3e6cb172f05bafae041e33aec445b8e005fd"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            3.581611156463623,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ebb890447afa12e12b11b3691e2e47de505d0cc38f9d031a79fc34f193a08007"
+        },
+        "damaged": {
+          "triangles": 534,
+          "vertices": 1070,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.340000152587891,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "87467987ac558df2c9a2210885614c7ba6efd86b5d4bc1c2259f96eff8785504"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            0.6600000262260437,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b4f6c06e1a81b8fbfa0208decdf576976ed550ac9b3cad57b2c81c69d6980107"
+        }
+      }
+    },
+    {
+      "id": "BLD-000738",
+      "name": "Solar Energy Storage Facility",
+      "geometry_signature": "Solar storage twin low dark-clad parallel halls and enclosed storage modules",
+      "material": "shared energy storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000738 Solar Energy Storage Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000738_MASTER",
+          "triangles": 564,
+          "vertices": 1132
+        },
+        "R0": {
+          "object": "BLD-000738_R0",
+          "triangles": 564,
+          "vertices": 1132
+        },
+        "R1": {
+          "object": "BLD-000738_R1",
+          "triangles": 420,
+          "vertices": 844
+        },
+        "R2": {
+          "object": "BLD-000738_R2",
+          "triangles": 136,
+          "vertices": 276
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000738_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000738_damaged",
+          "triangles": 430
+        },
+        "ruined": {
+          "object": "BLD-000738_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 564,
+          "vertices": 1132,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            3.5899999141693115,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1322f53bf5a77a509c3f0fea64d2213f9417c9439878a4ce878d18ae680a7055"
+        },
+        "R1": {
+          "triangles": 420,
+          "vertices": 844,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            3.5899999141693115,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "193dad25cd19cbb514112aceb9e293ae95c9e499a30431e1969478916f43ee18"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            3.5899999141693115,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd7a5a0743df9f3ff4a2717f9e9a2a6b2718fa3ede319647f4f7c5923deed999"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            2.9341511726379395,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a64bf3334f19fbfab4df1559b857902e89bc186b347da540e6c772267cfd16a"
+        },
+        "damaged": {
+          "triangles": 430,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            3.5899999141693115,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d998f106cbf3b2e2b14e6ac106314d1aa15ad547c5c2893ce97687fbe4d52c1"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.6600000262260437,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5fe932eece669a1d49d5c23ff31ccc6058488c1a6ce478598d4cd1d0e4ccfeaf"
+        }
+      }
+    },
+    {
+      "id": "BLD-000739",
+      "name": "Geothermal Energy Storage Facility",
+      "geometry_signature": "Geothermal partly earth-insulated dome-like storage shell and steep service wing on rocky pad",
+      "material": "shared energy storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000739 Geothermal Energy Storage Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000739_MASTER",
+          "triangles": 628,
+          "vertices": 1244
+        },
+        "R0": {
+          "object": "BLD-000739_R0",
+          "triangles": 628,
+          "vertices": 1244
+        },
+        "R1": {
+          "object": "BLD-000739_R1",
+          "triangles": 420,
+          "vertices": 832
+        },
+        "R2": {
+          "object": "BLD-000739_R2",
+          "triangles": 168,
+          "vertices": 336
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000739_frame",
+          "triangles": 258
+        },
+        "damaged": {
+          "object": "BLD-000739_damaged",
+          "triangles": 428
+        },
+        "ruined": {
+          "object": "BLD-000739_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 628,
+          "vertices": 1244,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            12.5,
+            6.501999855041504,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ad50d7cfcb3963b23800bbb4bd4381c0ef840b3d7714cdd06624a2c29b93a2a4"
+        },
+        "R1": {
+          "triangles": 420,
+          "vertices": 832,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            12.5,
+            6.501999855041504,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b849f40c7fd094ca02d059c996f46fe6eefebff1762f209a6b8a0326a1164b5"
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            12.5,
+            6.501999855041504,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a799602a440b414e05c8d17985428b407af1e4e867a53fd62392bc74d26ee65e"
+        },
+        "frame": {
+          "triangles": 258,
+          "vertices": 500,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            12.5,
+            3.050973892211914,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "25b99c603946009fdadea6446e59ca3dcbb064f25c6420037d51fa4d5d2fd0a5"
+        },
+        "damaged": {
+          "triangles": 428,
+          "vertices": 848,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            12.5,
+            6.501999855041504,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac2188d5fdcccfa9a8150332489083fa751d9a264d5b68278edd31c0d16f729e"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            12.5,
+            0.6600000262260437,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e7365f389287cbb6de2f97202a3219f9f42965a50ed1712a0476d9ad01d1f8ee"
+        }
+      }
+    },
+    {
+      "id": "BLD-000740",
+      "name": "Nuclear Energy Storage Facility",
+      "geometry_signature": "Civil nuclear-related grid storage broad closed industrial warehouse and sealed generic modules; exterior only",
+      "material": "shared energy storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000740 Nuclear Energy Storage Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000740_MASTER",
+          "triangles": 1386,
+          "vertices": 2750
+        },
+        "R0": {
+          "object": "BLD-000740_R0",
+          "triangles": 1302,
+          "vertices": 2582
+        },
+        "R1": {
+          "object": "BLD-000740_R1",
+          "triangles": 590,
+          "vertices": 1170
+        },
+        "R2": {
+          "object": "BLD-000740_R2",
+          "triangles": 176,
+          "vertices": 348
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000740_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000740_damaged",
+          "triangles": 596
+        },
+        "ruined": {
+          "object": "BLD-000740_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1302,
+          "vertices": 2582,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.848264217376709,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ece3816e91bab93365b73840470c247b76c4e0dee13e73444c345477e7aee351"
+        },
+        "R1": {
+          "triangles": 590,
+          "vertices": 1170,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.849974632263184,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d2a4840cc3b4597f9bffc934eb1357dda2fdeb48441b970d0870b8847ef13606"
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.786491394042969,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "47e9397e5e1870d5011511e6418b776a045d8a5a94199bf3540e4a95342504a8"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            3.6751155853271484,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "979c894d4da29a260fd02abf9ff2cc0f4aeae71525c77851fb07adbae247e7f1"
+        },
+        "damaged": {
+          "triangles": 596,
+          "vertices": 1182,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.841332912445068,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "960638e314f1234c07fc20d9358efd32335835248406dabd9482dfb6fed4ce6c"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            0.6600000262260437,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1b15b0a04441bba7463748103a303896afd22dab2deeada6e31f10f2af3eb116"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000731\u2013000740",
+    "design_scope": "Exterior only; energy-source-specific energy storage architecture, opaque containment or grid-buffer visual proxies are illustrative visual assets; no energy production, fuel handling process or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Energy_Storage_Facilities_074_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000731": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000732": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000733": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000734": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000735": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000736": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000737": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000738": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000739": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000740": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

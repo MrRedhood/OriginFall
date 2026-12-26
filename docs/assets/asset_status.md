@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 730.** 4380 named runtime meshes, plus 730 transparent map icons (all 730 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 750.** 4500 named runtime meshes, plus 750 transparent map icons (all 750 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 22. Combined primary asset count: 1079.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 22. Combined primary asset count: 1109.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -1420,6 +1420,46 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Energy_Conversion_Plants_073.blend) · [Runtime GLB](../../assets/runtime/buildings/Energy_Conversion_Plants_073.glb) · [Actual intact sheet](../../assets/qa/energy_conversion_plants_073_contact.jpg) · [Condition sheet](../../assets/qa/energy_conversion_plants_073_states.jpg) · [Distance LOD sheet](../../assets/qa/energy_conversion_plants_073_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Energy_Conversion_Plants_073_map.png) · [QA manifest](../../assets/qa/energy_conversion_plants_073_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct wood sloped hall, charcoal polygon wing, coal monitor and tall annex, oil vault, gas offset vaults, hydro waterfront, wind office, solar hip wing, geothermal stepped compound and generic opaque civil nuclear flat-roof enclosure; static visual only. No game simulation or physical-device FPS.
 
+
+
+## ✅ Created primary exterior shells (Batch 074: Energy storage facility exteriors)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000731 | Wood Energy Storage Facility | 632 | 520 | 180 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000732 | Charcoal Energy Storage Facility | 618 | 398 | 93 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000733 | Coal Energy Storage Facility | 540 | 324 | 70 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000734 | Oil Energy Storage Facility | 502 | 318 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000735 | Natural Gas Energy Storage Facility | 598 | 518 | 184 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000736 | Hydropower Energy Storage Facility | 1087 | 211 | 133 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000737 | Wind Energy Storage Facility | 1170 | 498 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000738 | Solar Energy Storage Facility | 564 | 420 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000739 | Geothermal Energy Storage Facility | 628 | 420 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000740 | Nuclear Energy Storage Facility | 1302 | 590 | 176 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Energy_Storage_Facilities_074.blend) · [Runtime GLB](../../assets/runtime/buildings/Energy_Storage_Facilities_074.glb) · [Actual intact sheet](../../assets/qa/energy_storage_facilities_074_contact.jpg) · [Condition sheet](../../assets/qa/energy_storage_facilities_074_states.jpg) · [Distance LOD sheet](../../assets/qa/energy_storage_facilities_074_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Energy_Storage_Facilities_074_map.png) · [QA manifest](../../assets/qa/energy_storage_facilities_074_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct covered log shelter, charcoal silos, coal bunker, oil tank cluster, gas globe markers, hydro retention basins, wind grid modules, solar dark wings, geothermal green dome and generic opaque grid storage halls; static exterior only. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 075: Energy distribution substations)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000741 | Wood Distribution Substation | 1886 | 502 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000742 | Charcoal Distribution Substation | 1530 | 526 | 200 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000743 | Coal Distribution Substation | 1452 | 720 | 234 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000744 | Oil Distribution Substation | 1438 | 618 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000745 | Natural Gas Distribution Substation | 1490 | 716 | 204 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000746 | Hydropower Distribution Substation | 974 | 654 | 224 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000747 | Wind Distribution Substation | 1242 | 786 | 212 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000748 | Solar Distribution Substation | 766 | 580 | 202 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000749 | Geothermal Distribution Substation | 988 | 712 | 212 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000750 | Nuclear Distribution Substation | 1200 | 540 | 230 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Energy_Distribution_Substations_075.blend) · [Runtime GLB](../../assets/runtime/buildings/Energy_Distribution_Substations_075.glb) · [Actual intact sheet](../../assets/qa/energy_distribution_substations_075_contact.jpg) · [Condition sheet](../../assets/qa/energy_distribution_substations_075_states.jpg) · [Distance LOD sheet](../../assets/qa/energy_distribution_substations_075_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Energy_Distribution_Substations_075_map.png) · [QA manifest](../../assets/qa/energy_distribution_substations_075_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct small gable, charcoal polygon yard, coal stepped portal, oil arch, gas monitor, hydro waterfront, wind mast, solar canopy, geothermal stepped wings and civil grid protected U courtyard; decorative opaque electrical exterior only, no operating engineering. No game simulation or physical-device FPS.
+
+**Household utilities:** 10 new original HUT primaries, 60 static runtime/state meshes and ten icons; 2 optional animated replacements (four mesh nodes, two actual clips) excluded from unique count. [Household status](household_status.md), [crosswalk](household_visual_crosswalk.csv); no interior models, service simulation or actual physical FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000731 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000751 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
