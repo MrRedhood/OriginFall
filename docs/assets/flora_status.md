@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 120.** Source profiles PLT-000001–000121 (one shared visual alias, 120 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 130.** Source profiles PLT-000001–000131 (one shared visual alias, 130 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -230,3 +230,22 @@ Original crop forms: low radish leaf rosette, onion tubes, garlic blades and sca
 [Editable Blender source](../../assets/blender/flora/Orchard_And_Vegetable_Flora_012.blend) · [Runtime GLB](../../assets/runtime/flora/Orchard_And_Vegetable_Flora_012.glb) · [Actual master and R0 sheet](../../assets/qa/orchard_and_vegetable_flora_012_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/orchard_and_vegetable_flora_012_lods.jpg) · [State visuals](../../assets/qa/orchard_and_vegetable_flora_012_states.jpg) · [32px projection](../../assets/qa/orchard_and_vegetable_flora_012_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Orchard_And_Vegetable_Flora_012_map.png) · [Validation manifest](../../assets/qa/orchard_and_vegetable_flora_012_manifest.json).
 
 Original crop forms: fruiting tomato and eggplant, tall palmate okra, spinach rosette, pruned cultivated apple and pear, open-vase peach, rounded plum, fuller apricot and tall cherry. R0 384–832, R1 200–282, far six triangles. District geometry is deliberately simplified for small projected sizes; no claim of device-tested transitions. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
+
+## Batch 013: Mediterranean and tropical crops
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000122 | Olive tree | 668 | 212 | 6 | olive; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000123 | Date palm | 816 | 184 | 6 | date_palm; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000124 | Banana plant | 492 | 148 | 6 | banana; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000125 | Orange | 788 | 270 | 6 | orange; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000126 | Lemon | 788 | 270 | 6 | lemon; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000127 | Lime | 652 | 200 | 6 | lime; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000128 | Grapevine | 808 | 212 | 6 | grapevine; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000129 | Pomegranate | 780 | 264 | 6 | pomegranate; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000130 | Mango | 664 | 274 | 6 | orchard_mango; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000131 | Pineapple | 424 | 180 | 6 | pineapple; mature, seedling, fruitless, dead. |
+
+[Editable Blender source](../../assets/blender/flora/Mediterranean_Tropical_Flora_013.blend) · [Runtime GLB](../../assets/runtime/flora/Mediterranean_Tropical_Flora_013.glb) · [Actual master and R0 sheet](../../assets/qa/mediterranean_tropical_flora_013_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/mediterranean_tropical_flora_013_lods.jpg) · [State visuals](../../assets/qa/mediterranean_tropical_flora_013_states.jpg) · [32px projection](../../assets/qa/mediterranean_tropical_flora_013_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Mediterranean_Tropical_Flora_013_map.png) · [Validation manifest](../../assets/qa/mediterranean_tropical_flora_013_manifest.json).
+
+Original crop forms: gnarled silver-leaved olive, tall pinnate date palm, broad banana with curved fruit clusters, distinct orange, lemon and compact lime, supported grapevine, lower multi-stem pomegranate, cultivated mango, fruiting pineapple rosette. R0 424–816, R1 148–274, six-triangle far. Horizontal far canopy plane adjusted to actual crown rather than trunk center; no measured device transition/FPS. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
