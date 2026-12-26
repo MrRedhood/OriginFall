@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 470.** 2820 named runtime meshes, plus 470 transparent map icons (all 470 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 480.** 2880 named runtime meshes, plus 480 transparent map icons (all 480 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 8. Combined primary asset count: 618.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 8. Combined primary asset count: 628.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 140.** 840 named runtime botanical meshes and 140 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -897,6 +897,24 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 
 [Blender source](../../assets/blender/buildings/Wood_Drying_Houses_047.blend) · [Runtime GLB](../../assets/runtime/buildings/Wood_Drying_Houses_047.glb) · [Actual intact contact sheet](../../assets/qa/wood_drying_houses_047_contact.jpg) · [Actual condition sheet](../../assets/qa/wood_drying_houses_047_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Wood_Drying_Houses_047_map.png) · [QA manifest](../../assets/qa/wood_drying_houses_047_manifest.json) · [Authoring script](../../assets/authoring/wood_drying_houses_047.py) · [State QA render](../../assets/authoring/render_wood_drying_houses_047_states.py) · [LOD QA sheet](../../assets/qa/wood_drying_houses_047_lods.jpg). 10 primary assets; R0 888–1974 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
+
+## ✅ Created primary exterior shells (Batch 048: Wood Cutting Mills 048)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000471 | Oak Cutting Mill | 1728 | 482 | 237 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000472 | Pine Cutting Mill | 1530 | 396 | 246 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000473 | Birch Cutting Mill | 1692 | 338 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000474 | Bamboo Cutting Mill | 828 | 296 | 230 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000475 | Cedar Cutting Mill | 1350 | 324 | 214 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000476 | Teak Cutting Mill | 1506 | 336 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000477 | Palm Cutting Mill | 796 | 308 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000478 | Willow Cutting Mill | 1116 | 200 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000479 | Cork Cutting Mill | 1700 | 410 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000480 | Recycled Wood Cutting Mill | 2108 | 488 | 226 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Wood_Cutting_Mills_048.blend) · [Runtime GLB](../../assets/runtime/buildings/Wood_Cutting_Mills_048.glb) · [Actual intact contact sheet](../../assets/qa/wood_cutting_mills_048_contact.jpg) · [Actual condition sheet](../../assets/qa/wood_cutting_mills_048_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Wood_Cutting_Mills_048_map.png) · [QA manifest](../../assets/qa/wood_cutting_mills_048_manifest.json) · [Authoring script](../../assets/authoring/wood_cutting_mills_048.py) · [State QA render](../../assets/authoring/render_wood_cutting_mills_048_states.py) · [LOD QA sheet](../../assets/qa/wood_cutting_mills_048_lods.jpg). 10 primary assets; R0 796–2108 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000471 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000481 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

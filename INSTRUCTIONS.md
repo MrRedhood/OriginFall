@@ -211,6 +211,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 047 Blender source](assets/blender/buildings/Wood_Drying_Houses_047.blend), [Android GLB](assets/runtime/buildings/Wood_Drying_Houses_047.glb), [intact renders](assets/qa/wood_drying_houses_047_contact.jpg), [condition sheet](assets/qa/wood_drying_houses_047_states.jpg), [R3 map atlas](assets/runtime/map_icons/Wood_Drying_Houses_047_map.png), [QA manifest](assets/qa/wood_drying_houses_047_manifest.json), [authoring script](assets/authoring/wood_drying_houses_047.py), [state QA render](assets/authoring/render_wood_drying_houses_047_states.py), [LOD QA sheet](assets/qa/wood_drying_houses_047_lods.jpg), [LOD render script](assets/authoring/render_wood_drying_houses_047_lods.py): BLD-000461–000470, Wood Drying Houses 047. Use named meshes, not entire library scene; no game simulation.
 
+- [Batch 048 Blender source](assets/blender/buildings/Wood_Cutting_Mills_048.blend), [Android GLB](assets/runtime/buildings/Wood_Cutting_Mills_048.glb), [intact renders](assets/qa/wood_cutting_mills_048_contact.jpg), [condition sheet](assets/qa/wood_cutting_mills_048_states.jpg), [R3 map atlas](assets/runtime/map_icons/Wood_Cutting_Mills_048_map.png), [QA manifest](assets/qa/wood_cutting_mills_048_manifest.json), [authoring script](assets/authoring/wood_cutting_mills_048.py), [state QA render](assets/authoring/render_wood_cutting_mills_048_states.py), [LOD QA sheet](assets/qa/wood_cutting_mills_048_lods.jpg), [LOD render script](assets/authoring/render_wood_cutting_mills_048_lods.py): BLD-000471–000480, Wood Cutting Mills 048. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
