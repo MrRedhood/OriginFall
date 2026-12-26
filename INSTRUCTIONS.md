@@ -43,6 +43,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 006 Blender source](assets/blender/buildings/Early_Livestock_006.blend), [Android GLB](assets/runtime/buildings/Early_Livestock_006.glb), [intact contact sheet](assets/qa/early_livestock_006_contact.jpg), [condition sheet](assets/qa/early_livestock_006_states.jpg), [R3 map atlas](assets/runtime/map_icons/Early_Livestock_006_map.png), [validation/atlas rectangles](assets/qa/early_livestock_006_manifest.json), [Blender script](assets/authoring/early_livestock_006.py), [state QA render](assets/authoring/render_early_livestock_006_states.py): BLD-000051–000060 Early Livestock 006. Three mesh LODs, construction/damage/ruin, transparent map icon; use named mesh and exact source, no game simulation or FPS proof.
 
+- [Batch 007 Blender source](assets/blender/buildings/Early_Fishing_007.blend), [Android GLB](assets/runtime/buildings/Early_Fishing_007.glb), [intact contact sheet](assets/qa/early_fishing_007_contact.jpg), [condition sheet](assets/qa/early_fishing_007_states.jpg), [R3 map atlas](assets/runtime/map_icons/Early_Fishing_007_map.png), [validation/atlas rectangles](assets/qa/early_fishing_007_manifest.json), [Blender script](assets/authoring/early_fishing_007.py), [state QA render](assets/authoring/render_early_fishing_007_states.py): BLD-000061–000070 Early Fishing 007. Three mesh LODs, construction/damage/ruin, transparent map icon; use named mesh and exact source, no game simulation or FPS proof.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
