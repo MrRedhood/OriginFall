@@ -1,0 +1,33 @@
+{
+  "reconstruct_to": "SnowLeopard_RIGGED.blend",
+  "parts": [
+    {
+      "path": "SnowLeopard_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "d7692eb0924e0b2bc1c6441e0a140ff44284b9ab2ec10363a9701f9e7e18139d"
+    },
+    {
+      "path": "SnowLeopard_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "243fdc91bf6bacb03570cabc2c63f9dc01db176c19584480cf08646f1f58ce13"
+    },
+    {
+      "path": "SnowLeopard_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "10cfe9ac1df95b70188b3a29ef6dabfb94bd46eb9b180d6b0d60c4c0dddfcb69"
+    },
+    {
+      "path": "SnowLeopard_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "20df1a9e1c46cca367adc846cc0d178edc16e02a937bbeefc6989eaf90f78cce"
+    },
+    {
+      "path": "SnowLeopard_RIGGED.blend.part05",
+      "size": 3079248,
+      "sha256": "7362fe397f4ffacf2c58e96e0d6746126fc44eb6aacd8870e6e464c6d934e371"
+    }
+  ],
+  "size": 17079248,
+  "sha256": "5c7fb5df6f027d27ae155ddc20f2324f0e08fe1af35bd4d4d4740446277a3766",
+  "note": "Lossless transport parts; join and verify before opening."
+}
