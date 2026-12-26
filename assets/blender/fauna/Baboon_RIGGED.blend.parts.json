@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Baboon_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Baboon_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "6e205f536cdccc3bdac49e97bf3fb427a15d7aed5e9b4f9566bc9dadff083d90"
+    },
+    {
+      "path": "Baboon_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "289c831cc006d84cac815e2f457899c5447b968734d9ac4987e9095d255e4fb3"
+    },
+    {
+      "path": "Baboon_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "1cd8cd087df3af26a619d12783cd1e98ab5d2be62834c339246c8aefa71730a3"
+    },
+    {
+      "path": "Baboon_RIGGED.blend.part04",
+      "size": 1635400,
+      "sha256": "5bcd99648a1324ea6c6ae616bcb411d809f6ef63710daac8ff01c5f83335c4c7"
+    }
+  ],
+  "size": 12135400,
+  "sha256": "af99ec11e5a62cafb4236047c03517cb94781ea601540d925f2fd0c5129782df",
+  "note": "Lossless transport parts; join and verify before opening."
+}
