@@ -2,7 +2,7 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 30.** 150 runtime named meshes (three finished LODs, one frame proxy, one damaged proxy per primary). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 40.** 200 runtime named meshes (three finished LODs, one frame proxy, one damaged proxy per primary). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -67,6 +67,24 @@
 
 [Blender pack](../../assets/blender/buildings/Storage_Preservation_003.blend) · [Android GLB pack](../../assets/runtime/buildings/Storage_Preservation_003.glb) · [actual contact sheet](../../assets/qa/storage_preservation_003_contact.jpg) · [validation manifest](../../assets/qa/storage_preservation_003_manifest.json) · [Blender source script](../../assets/authoring/storage_preservation_003.py). 10 separate exterior silhouettes/functions; 179–1,798 near triangles, 50 unique meshes of one surface, 0 degenerate triangles, 60 source meshes including 10 masters and two packed atlas images. Exact Godot import count 50, real master and R0 contact renders inspected. First trial 2,586-triangle rodent-baffle granary exceeded ordinary asset target; reduced unnecessary hoop geometry to 1,018 triangles without removing its functional disk baffles. No modeled inner rooms. Android FPS not yet measured.
 
+
+## ✅ Created primary exterior shells (Batch 004: settlement infrastructure)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | Remaining variants / scope |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000031 | Communal Fire Hearth | 606 | 516 | 340 | Static hearth and coal exterior; actual fuel/glow, embers and smoke state later tied to simulation. |
+| ✅ | BLD-000032 | Rainwater Catchment Pit | 440 | 280 | 184 | Basin, partial cover and representative water surface; actual water-level/contamination state integration pending. |
+| ✅ | BLD-000033 | Hand-Dug Well | 1092 | 960 | 750 | Masonry ring, post frame, rope and bucket; lifting animation and groundwater simulation pending. |
+| ✅ | BLD-000034 | Village Latrine | 720 | 344 | 268 | Private exterior shelter only; latrine stock/closure state abstract, specific closure variant pending. |
+| ✅ | BLD-000035 | Palisade Segment | 576 | 448 | 288 | Modular visual stockade; abstract defense state and placement, detailed breach states pending. |
+| ✅ | BLD-000036 | Timber Watchtower | 978 | 860 | 684 | Timber platform/access ladder; signal/fire state and activity animation pending. |
+| ✅ | BLD-000037 | Village Meeting Shelter | 896 | 672 | 584 | Open exterior assembly hall; no indoor seating/furniture, decoration variants pending. |
+| ✅ | BLD-000038 | Dirt Road Segment | 652 | 104 | 54 | 100 m flat road strip with rut/mud proxy; terrain stitching, routing, surface state and traffic after authorization. |
+| ✅ | BLD-000039 | Wooden Footbridge | 676 | 556 | 364 | 8 m timber deck/abutment; terrain alignment, load/decay and precise broken state pending. |
+| ✅ | BLD-000040 | Village Pottery Kiln | 672 | 624 | 404 | Exterior kiln and pottery stock; firing glow/smoke only with game operation later; no interior. |
+
+[Blender pack](../../assets/blender/buildings/Settlement_Infrastructure_004.blend) · [Android GLB pack](../../assets/runtime/buildings/Settlement_Infrastructure_004.glb) · [actual contact sheet](../../assets/qa/settlement_infrastructure_004_contact.jpg) · [validation manifest](../../assets/qa/settlement_infrastructure_004_manifest.json) · [Blender source](../../assets/authoring/settlement_infrastructure_004.py). 440–1,092 R0 triangles, actual Godot import 50 named meshes, one shared material and two atlas images; all 50 geometry hashes unique, zero degenerate. Catchment and well had duplicate R0/R1 first draft geometry; reduced intermediate ring/edge detail and revalidated. Road and tower separately reframed in visual QA. No actual game state, colliders, stock or FPS implementation.
+
 ## Verification and next step
 
-All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000031 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000041 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

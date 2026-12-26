@@ -37,6 +37,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 003 storage/preservation Blender source](assets/blender/buildings/Storage_Preservation_003.blend), [Android GLB](assets/runtime/buildings/Storage_Preservation_003.glb), [actual contact sheet](assets/qa/storage_preservation_003_contact.jpg), [validation manifest](assets/qa/storage_preservation_003_manifest.json), [Blender script](assets/authoring/storage_preservation_003.py): BLD-000021–000030 actual original cache, pit lid, jar store, granary, drying hut, cellar, public granary, salted storage, ice house and warehouse. Detail and LOD validated, exterior use only; indoor operations and stock abstract. Use updated validator for low-profile assets as appropriate.
 
+- [Batch 004 settlement infrastructure Blender source](assets/blender/buildings/Settlement_Infrastructure_004.blend), [Android GLB](assets/runtime/buildings/Settlement_Infrastructure_004.glb), [actual contact sheet](assets/qa/settlement_infrastructure_004_contact.jpg), [validation manifest](assets/qa/settlement_infrastructure_004_manifest.json), [Blender script](assets/authoring/settlement_infrastructure_004.py), [tower/road QA render script](assets/authoring/render_settlement_qa.py): BLD-000031–000040 hearth, catchment, well, latrine, stockade, watchtower, open meeting shelter, dirt road, bridge, pottery kiln. Static exterior assets and reduced detail variants, no gameplay yet; actual state and terrain connections must be integrated later.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
