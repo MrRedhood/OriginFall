@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Brown_Bear_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Brown_Bear_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "6cedcb91d16a0610f392c5ad9500a90389481071c9786a60231d14e9ddb13f91"
+    },
+    {
+      "path": "Brown_Bear_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "403f3bdbbed8d07bf08b95bc05a92b94358d192268a5829be0b458f80aa98bb2"
+    },
+    {
+      "path": "Brown_Bear_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "c3d7fe695b22a2b06f05e27c3481f01ea25ad3a5d9b9ef926c8e019a13b64121"
+    },
+    {
+      "path": "Brown_Bear_RIGGED.blend.part04",
+      "size": 2400544,
+      "sha256": "2910d0067fab2220401cd72576a896bcdcb73414c7ecdc9f1469a4bf6809b70c"
+    }
+  ],
+  "size": 12900544,
+  "sha256": "58b3efa54c78e3d2a460b3da58f9dbe19744c68bf61ef6c051e6877b88b556d3",
+  "note": "Lossless transport parts; join and verify before opening. Intact runtime GLBs separate."
+}
