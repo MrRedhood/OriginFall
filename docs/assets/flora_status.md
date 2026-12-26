@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 110.** Source profiles PLT-000001–000111 (one shared visual alias, 110 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 120.** Source profiles PLT-000001–000121 (one shared visual alias, 120 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -211,3 +211,22 @@ Original crop forms: upright pigeon pea, low peanut and flowering potato, broad 
 [Editable Blender source](../../assets/blender/flora/Vegetable_Garden_Flora_011.blend) · [Runtime GLB](../../assets/runtime/flora/Vegetable_Garden_Flora_011.glb) · [Actual master and R0 sheet](../../assets/qa/vegetable_garden_flora_011_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/vegetable_garden_flora_011_lods.jpg) · [State visuals](../../assets/qa/vegetable_garden_flora_011_states.jpg) · [32px projection](../../assets/qa/vegetable_garden_flora_011_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Vegetable_Garden_Flora_011_map.png) · [Validation manifest](../../assets/qa/vegetable_garden_flora_011_manifest.json).
 
 Original crop forms: low radish leaf rosette, onion tubes, garlic blades and scape, leek fan, layered closed cabbage and ruffled kale, loose-leaf lettuce, crawling cucumber/pumpkin and higher bush squash. R0 172–876, R1 68–298, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
+
+## Batch 012: Orchard and garden
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000112 | Tomato | 832 | 282 | 6 | tomato; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000113 | Eggplant | 540 | 212 | 6 | eggplant; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000114 | Okra | 778 | 242 | 6 | okra; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000115 | Spinach | 384 | 200 | 6 | spinach; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000116 | Apple tree | 660 | 206 | 6 | orchard_apple; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000117 | Pear tree | 700 | 274 | 6 | orchard_pear; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000118 | Peach | 660 | 206 | 6 | peach; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000119 | Plum | 788 | 270 | 6 | plum; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000120 | Apricot | 824 | 270 | 6 | apricot; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000121 | Cherry | 700 | 274 | 6 | cherry; mature, seedling, fruitless, dead. |
+
+[Editable Blender source](../../assets/blender/flora/Orchard_And_Vegetable_Flora_012.blend) · [Runtime GLB](../../assets/runtime/flora/Orchard_And_Vegetable_Flora_012.glb) · [Actual master and R0 sheet](../../assets/qa/orchard_and_vegetable_flora_012_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/orchard_and_vegetable_flora_012_lods.jpg) · [State visuals](../../assets/qa/orchard_and_vegetable_flora_012_states.jpg) · [32px projection](../../assets/qa/orchard_and_vegetable_flora_012_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Orchard_And_Vegetable_Flora_012_map.png) · [Validation manifest](../../assets/qa/orchard_and_vegetable_flora_012_manifest.json).
+
+Original crop forms: fruiting tomato and eggplant, tall palmate okra, spinach rosette, pruned cultivated apple and pear, open-vase peach, rounded plum, fuller apricot and tall cherry. R0 384–832, R1 200–282, far six triangles. District geometry is deliberately simplified for small projected sizes; no claim of device-tested transitions. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
