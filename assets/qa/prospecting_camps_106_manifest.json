@@ -1,0 +1,1573 @@
+{
+  "pack": "Prospecting Camps 106",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001051",
+      "name": "Flint Prospecting Camp",
+      "geometry_signature": "Flint chalk-grey pale ledge and dark nodules with open gabled observation shelter",
+      "material": "shared prospecting camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001051 Flint Prospecting Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001051_MASTER",
+          "triangles": 698,
+          "vertices": 1412
+        },
+        "R0": {
+          "object": "BLD-001051_R0",
+          "triangles": 698,
+          "vertices": 1412
+        },
+        "R1": {
+          "object": "BLD-001051_R1",
+          "triangles": 376,
+          "vertices": 732
+        },
+        "R2": {
+          "object": "BLD-001051_R2",
+          "triangles": 131,
+          "vertices": 259
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001051_frame",
+          "triangles": 92
+        },
+        "damaged": {
+          "object": "BLD-001051_damaged",
+          "triangles": 360
+        },
+        "ruined": {
+          "object": "BLD-001051_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 698,
+          "vertices": 1412,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.356501579284668,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d0a9e0b3bdb58f4e911a4a8f6c9a33a734f62bc6dd2ac113ff1f2bb5bc1ecb4b"
+        },
+        "R1": {
+          "triangles": 376,
+          "vertices": 732,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.368813991546631,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "13018b1b79730f0da72f45df31c95f84aac5ca3feaa9f776d72fc9d10457c794"
+        },
+        "R2": {
+          "triangles": 131,
+          "vertices": 259,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.363960027694702,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8ad2480d1631579f291dcc974db8585560630b3b48cd8b9ec3ce6d977859e205"
+        },
+        "frame": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.240483283996582,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d4f3a54b558582d127016063bae0c50814edb2541aacc833d055c33f77fded0"
+        },
+        "damaged": {
+          "triangles": 360,
+          "vertices": 702,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.258467197418213,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b319d011180eb6216525ef9193fbf93c88f573bbbe0d7f580d48e6bed9e5ba32"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            0.526962161064148,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5962033f5b0972fee2efe35821c9a26e0ceb224b252b5a58d2f81a00d9394393"
+        }
+      }
+    },
+    {
+      "id": "BLD-001052",
+      "name": "Obsidian Prospecting Camp",
+      "geometry_signature": "Obsidian dark volcanic outcrop and low dark stone hipped camp with black rock samples",
+      "material": "shared prospecting camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001052 Obsidian Prospecting Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001052_MASTER",
+          "triangles": 340,
+          "vertices": 660
+        },
+        "R0": {
+          "object": "BLD-001052_R0",
+          "triangles": 340,
+          "vertices": 660
+        },
+        "R1": {
+          "object": "BLD-001052_R1",
+          "triangles": 312,
+          "vertices": 608
+        },
+        "R2": {
+          "object": "BLD-001052_R2",
+          "triangles": 100,
+          "vertices": 200
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001052_frame",
+          "triangles": 212
+        },
+        "damaged": {
+          "object": "BLD-001052_damaged",
+          "triangles": 319
+        },
+        "ruined": {
+          "object": "BLD-001052_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 340,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.6541860103607178,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d9963e4ed2890c003e4093fe8c9d1098cbe630d13489201641fbbfda26d9274"
+        },
+        "R1": {
+          "triangles": 312,
+          "vertices": 608,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.652899742126465,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "786e28bc802af9360efd53831346fde778837190ef24261be97871cf9b7c816a"
+        },
+        "R2": {
+          "triangles": 100,
+          "vertices": 200,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.6488847732543945,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5244d7de702e76ead75a8d004de056fd693590df7d3aac68932def6ea0fe569"
+        },
+        "frame": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.3312184810638428,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e2059b4261ee0d793fc690bc1dbff32ad9ce24f4600c42e9c04d39a60209fbaf"
+        },
+        "damaged": {
+          "triangles": 319,
+          "vertices": 621,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.6488847732543945,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fdca05af430ea9156c52e632c6d8f8b7104649b59c8fea403828ce4e87d4df66"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            0.5289807319641113,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1cb89e832c0b5e0e4c220e3f484d56d65c99546415aa6be67abb4f6cc173e697"
+        }
+      }
+    },
+    {
+      "id": "BLD-001053",
+      "name": "Limestone Prospecting Camp",
+      "geometry_signature": "Limestone pale stepped stratified rock-face and low stone-base lean-to",
+      "material": "shared prospecting camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001053 Limestone Prospecting Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001053_MASTER",
+          "triangles": 402,
+          "vertices": 786
+        },
+        "R0": {
+          "object": "BLD-001053_R0",
+          "triangles": 402,
+          "vertices": 786
+        },
+        "R1": {
+          "object": "BLD-001053_R1",
+          "triangles": 344,
+          "vertices": 674
+        },
+        "R2": {
+          "object": "BLD-001053_R2",
+          "triangles": 144,
+          "vertices": 286
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001053_frame",
+          "triangles": 80
+        },
+        "damaged": {
+          "object": "BLD-001053_damaged",
+          "triangles": 344
+        },
+        "ruined": {
+          "object": "BLD-001053_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 402,
+          "vertices": 786,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.596886396408081,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "86874c72c66f3d2c891052c9072073ee39280a90f625a81104d8970d5e9ee7d3"
+        },
+        "R1": {
+          "triangles": 344,
+          "vertices": 674,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.596886396408081,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6ff841a43e598bfb874161bafedd9161d87175ff1f360e7adeadde19c3e25f2f"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 286,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.479480743408203,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f85db3587e6f7ab9d109d6972f8a1b68a5462965ca1e6b533a66556108d8c12"
+        },
+        "frame": {
+          "triangles": 80,
+          "vertices": 156,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.299999952316284,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7db2e282948856947aed888bd6f604852bdf8720e8abbe5e5e5a7ad00ffe3f7f"
+        },
+        "damaged": {
+          "triangles": 344,
+          "vertices": 674,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.596886396408081,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e121ef35c71b2fafcb6d98d6bc53eccdc617b55f2d646a07300d22236ab43b9c"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            0.5274795293807983,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e670baf41eace3ae3c4a978b1cfebab28c45ef78c256df10e41ee0ec69c8bcf3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001054",
+      "name": "Granite Prospecting Camp",
+      "geometry_signature": "Granite two uneven mottled outcrop mounds, steep pitched stone field cabin",
+      "material": "shared prospecting camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001054 Granite Prospecting Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001054_MASTER",
+          "triangles": 436,
+          "vertices": 854
+        },
+        "R0": {
+          "object": "BLD-001054_R0",
+          "triangles": 436,
+          "vertices": 854
+        },
+        "R1": {
+          "object": "BLD-001054_R1",
+          "triangles": 360,
+          "vertices": 706
+        },
+        "R2": {
+          "object": "BLD-001054_R2",
+          "triangles": 114,
+          "vertices": 228
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001054_frame",
+          "triangles": 212
+        },
+        "damaged": {
+          "object": "BLD-001054_damaged",
+          "triangles": 356
+        },
+        "ruined": {
+          "object": "BLD-001054_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 436,
+          "vertices": 854,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.020983695983887,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0689be00b61abc61386a1a17ab2a99e072a4f4975f1e8fba08f74e6e3cf51ff7"
+        },
+        "R1": {
+          "triangles": 360,
+          "vertices": 706,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.014052391052246,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "87b6adb316fe54c3b1054c408f120e1f4ff873a77a43cbeb151caac394f9a7db"
+        },
+        "R2": {
+          "triangles": 114,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.030743598937988,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f7a35dc32faf5b1bc91763b36bbbcc552189839aa2d55025921f3a152f38ff93"
+        },
+        "frame": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.3312184810638428,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80f4fa42c3cf076fed906cf4af256589d2732ebd86678aafe79699cc1b86ebaf"
+        },
+        "damaged": {
+          "triangles": 356,
+          "vertices": 700,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.919994592666626,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e83162cd8b3d4280adfb9c84d129308592d04047b0f55e26abab7b0c8d3fb6e0"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            0.5282411575317383,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b97afd96cbdbb5ee465947825476c0b723455bd80dd4552efb0280e8ba32194"
+        }
+      }
+    },
+    {
+      "id": "BLD-001055",
+      "name": "Marble Prospecting Camp",
+      "geometry_signature": "Marble pale irregular ledge with muted mineral streaks, low timber hipped cabin and porch",
+      "material": "shared prospecting camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001055 Marble Prospecting Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001055_MASTER",
+          "triangles": 484,
+          "vertices": 950
+        },
+        "R0": {
+          "object": "BLD-001055_R0",
+          "triangles": 484,
+          "vertices": 950
+        },
+        "R1": {
+          "object": "BLD-001055_R1",
+          "triangles": 358,
+          "vertices": 702
+        },
+        "R2": {
+          "object": "BLD-001055_R2",
+          "triangles": 129,
+          "vertices": 257
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001055_frame",
+          "triangles": 236
+        },
+        "damaged": {
+          "object": "BLD-001055_damaged",
+          "triangles": 365
+        },
+        "ruined": {
+          "object": "BLD-001055_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 484,
+          "vertices": 950,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.704221487045288,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40a2b2e1c9d7be442b178fb0aaceaac31e80817a4078114b8cf2bffa8ef3ac90"
+        },
+        "R1": {
+          "triangles": 358,
+          "vertices": 702,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.701498031616211,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8451d3b25e3736148f93b5ff70cd724e9835d6d00bf0c82271aaa38c8473d157"
+        },
+        "R2": {
+          "triangles": 129,
+          "vertices": 257,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.6992905139923096,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d95c5e866a63b348c9cb7ee8879e8102b296f6f2dd7732d9d961c4bdbcb181d3"
+        },
+        "frame": {
+          "triangles": 236,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.431218385696411,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c916c2fda66f520230cf7d1a0bd603a28f72eae4fba36456f01f705d56405d9b"
+        },
+        "damaged": {
+          "triangles": 365,
+          "vertices": 715,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.6992905139923096,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bbb606e94f96b9b09fcf8744bcfee024a0a833ef5245abe2fd34fdb6e34afaaf"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            0.5266076326370239,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d47fac7d6093195e23776dc2d4cd5c54031caf0c632122fa303b6f9467f1a3c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001056",
+      "name": "Clay Prospecting Camp",
+      "geometry_signature": "Clay muted wet earth mound, flat adobe camp and shallow bank surface",
+      "material": "shared prospecting camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001056 Clay Prospecting Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001056_MASTER",
+          "triangles": 330,
+          "vertices": 640
+        },
+        "R0": {
+          "object": "BLD-001056_R0",
+          "triangles": 330,
+          "vertices": 640
+        },
+        "R1": {
+          "object": "BLD-001056_R1",
+          "triangles": 310,
+          "vertices": 604
+        },
+        "R2": {
+          "object": "BLD-001056_R2",
+          "triangles": 94,
+          "vertices": 188
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001056_frame",
+          "triangles": 212
+        },
+        "damaged": {
+          "object": "BLD-001056_damaged",
+          "triangles": 322
+        },
+        "ruined": {
+          "object": "BLD-001056_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 330,
+          "vertices": 640,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.565000057220459,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a94a4a77fd67d3e8294264049a87013b9da184577b7de3af38059955cce3dc9e"
+        },
+        "R1": {
+          "triangles": 310,
+          "vertices": 604,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.565000057220459,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4faba0cdf0c6110a488e69cbe498f721600e26b4da17fca176565d2e9cd04b49"
+        },
+        "R2": {
+          "triangles": 94,
+          "vertices": 188,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.4200000762939453,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01e43a1d7d8cb82516bcbda2f5f65f0ee7260b660f87eb55ce1de225c8625fab"
+        },
+        "frame": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.3312184810638428,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "03a5020ae2ef5cc39333834d45dc77e5d0a927d717662107c515ebeb5e707dcb"
+        },
+        "damaged": {
+          "triangles": 322,
+          "vertices": 628,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.565000057220459,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "921cf8db08e667d43e323e26827ddeb4b2d865d7aea14bc93db731b1ea8100c6"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            0.5285645127296448,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "312da1e4ddfff4516c56691c42c5f609a9d6ab63fd1c86a3314baff4fe715caa"
+        }
+      }
+    },
+    {
+      "id": "BLD-001057",
+      "name": "Sand Prospecting Camp",
+      "geometry_signature": "Sand two broad low ochre dune mounds, reed screened open weather shelter",
+      "material": "shared prospecting camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001057 Sand Prospecting Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001057_MASTER",
+          "triangles": 670,
+          "vertices": 1362
+        },
+        "R0": {
+          "object": "BLD-001057_R0",
+          "triangles": 670,
+          "vertices": 1362
+        },
+        "R1": {
+          "object": "BLD-001057_R1",
+          "triangles": 372,
+          "vertices": 730
+        },
+        "R2": {
+          "object": "BLD-001057_R2",
+          "triangles": 88,
+          "vertices": 176
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001057_frame",
+          "triangles": 92
+        },
+        "damaged": {
+          "object": "BLD-001057_damaged",
+          "triangles": 372
+        },
+        "ruined": {
+          "object": "BLD-001057_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 670,
+          "vertices": 1362,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.762162923812866,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b7dae2395ea800cc9d95240311d90e8546780ae70f5c73360fe84b07471c85d"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.762162923812866,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "570d07a199a0615ce0dfa08d57c440914e0b7f74e2b30cc9e98fbad1a03ba111"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 176,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.75,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "86efc5d921756de4f966b18ac31c1131cfb40c25a0cd161e90919b1fc39b4967"
+        },
+        "frame": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.390454053878784,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "66f29eeb0ac9edb5acc4a2a891e2137e09ac9fc8870f302222fe1577da38d0cd"
+        },
+        "damaged": {
+          "triangles": 372,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.762162923812866,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60a58cbcdc1fb34df52668241a5ae79be5df2a7eafd70876047b40058941ce63"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            0.5269889235496521,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b9b526afd3e22cde2e0b8288707b66ce21b7f8d92c8436d645f731de953a49b0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001058",
+      "name": "Copper Ore Prospecting Camp",
+      "geometry_signature": "Copper ore muted green mineral coloration cues on rocky ledge with gabled timber field camp",
+      "material": "shared prospecting camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001058 Copper Ore Prospecting Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001058_MASTER",
+          "triangles": 504,
+          "vertices": 990
+        },
+        "R0": {
+          "object": "BLD-001058_R0",
+          "triangles": 504,
+          "vertices": 990
+        },
+        "R1": {
+          "object": "BLD-001058_R1",
+          "triangles": 342,
+          "vertices": 670
+        },
+        "R2": {
+          "object": "BLD-001058_R2",
+          "triangles": 137,
+          "vertices": 273
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001058_frame",
+          "triangles": 212
+        },
+        "damaged": {
+          "object": "BLD-001058_damaged",
+          "triangles": 338
+        },
+        "ruined": {
+          "object": "BLD-001058_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 504,
+          "vertices": 990,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.9277219772338867,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a88349caf358f5eb7b454ce463c4afd1c411c45b309b8d4ca244188fc1f5a8f"
+        },
+        "R1": {
+          "triangles": 342,
+          "vertices": 670,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.9174015522003174,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9fa57ff0ecf33e0e45bdf7454435f41028d470a4214477db66456b8153fb3d40"
+        },
+        "R2": {
+          "triangles": 137,
+          "vertices": 273,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.922445058822632,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06dca7c6d45520c0c5e52d68f5fd6481c891f771eaf2b2bfd551f43aa2740bd8"
+        },
+        "frame": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.4267473220825195,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2162af14ab968185930a8939e5001c41bdc8fe39bbb8ef2bb7e5cf3715e69734"
+        },
+        "damaged": {
+          "triangles": 338,
+          "vertices": 664,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.8208892345428467,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ed4197bb47affaf8fcc8d9da6157721afa5450ae8ec3fef2f1fea8a25e05482"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            0.5274982452392578,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef60b7ae0a285eefd28432eb9c849002fee63d348982a3c1fd526fcc5d64f247"
+        }
+      }
+    },
+    {
+      "id": "BLD-001059",
+      "name": "Iron Ore Prospecting Camp",
+      "geometry_signature": "Iron ore rust-colored irregular layered rock ledge, stone gabled shelter and attached shade canopy",
+      "material": "shared prospecting camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001059 Iron Ore Prospecting Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001059_MASTER",
+          "triangles": 534,
+          "vertices": 1050
+        },
+        "R0": {
+          "object": "BLD-001059_R0",
+          "triangles": 534,
+          "vertices": 1050
+        },
+        "R1": {
+          "object": "BLD-001059_R1",
+          "triangles": 406,
+          "vertices": 798
+        },
+        "R2": {
+          "object": "BLD-001059_R2",
+          "triangles": 137,
+          "vertices": 273
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001059_frame",
+          "triangles": 284
+        },
+        "damaged": {
+          "object": "BLD-001059_damaged",
+          "triangles": 402
+        },
+        "ruined": {
+          "object": "BLD-001059_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 534,
+          "vertices": 1050,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.027721881866455,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5c179bafb5209ef37a66237ef1a98e3ee86296e36be9abfbee1fcaebf5060052"
+        },
+        "R1": {
+          "triangles": 406,
+          "vertices": 798,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.017401695251465,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e14efea0e2991dce31838775322ae8cdcfaeb3a62bcec9a3ac01949f713cb87c"
+        },
+        "R2": {
+          "triangles": 137,
+          "vertices": 273,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.022444725036621,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c15776a57437ccb4ac5384c45da9ca195c715079abf9005279dcea5550f4878"
+        },
+        "frame": {
+          "triangles": 284,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.526747226715088,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63c0503caeba1ad5f88a2d83294e5627c9d67611be6781337559978946334d5a"
+        },
+        "damaged": {
+          "triangles": 402,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.920889377593994,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9285d238a2b14deea0f2335ea071d676293dcdd6c87a033387f1fe83fd7d8a92"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            0.5279183387756348,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6f233e697901573299288731b33dde30a71cab7ccd7410c618328b2359a43bf"
+        }
+      }
+    },
+    {
+      "id": "BLD-001060",
+      "name": "Coal Prospecting Camp",
+      "geometry_signature": "Coal dark sedimentary band cues and dark rocky mound, low timber storage hut and open shelter",
+      "material": "shared prospecting camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001060 Coal Prospecting Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001060_MASTER",
+          "triangles": 558,
+          "vertices": 1098
+        },
+        "R0": {
+          "object": "BLD-001060_R0",
+          "triangles": 558,
+          "vertices": 1098
+        },
+        "R1": {
+          "object": "BLD-001060_R1",
+          "triangles": 436,
+          "vertices": 858
+        },
+        "R2": {
+          "object": "BLD-001060_R2",
+          "triangles": 147,
+          "vertices": 293
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001060_frame",
+          "triangles": 284
+        },
+        "damaged": {
+          "object": "BLD-001060_damaged",
+          "triangles": 432
+        },
+        "ruined": {
+          "object": "BLD-001060_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 558,
+          "vertices": 1098,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.4209837913513184,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "400996d66dcf97c9f2444fb8ce5743180654c346883500da71cc596554e5057d"
+        },
+        "R1": {
+          "triangles": 436,
+          "vertices": 858,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.4140524864196777,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "04411d1a0487f10750ea0adf9933614f59d9448b417019335278d02923ff066c"
+        },
+        "R2": {
+          "triangles": 147,
+          "vertices": 293,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.43074369430542,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4997fb5a6425b408553e9955e901d08a3d92a01652749307f7b4372fc578a51e"
+        },
+        "frame": {
+          "triangles": 284,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.2312185764312744,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d84bfae89d9a8184843faf67f8975d9d82a5847ab13bf4ed931efd29e7310ffb"
+        },
+        "damaged": {
+          "triangles": 432,
+          "vertices": 852,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.3199944496154785,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "77ce5cfa8830f4858a89c708c681c472c4f80a0837a8a8e63cd8697ba0176367"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            0.5242087841033936,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "917421b660ab4211226a2db14adfcebbdabe9962122c9a96f680235618c78bc9"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 17 x 14 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001051\u2013001060",
+    "design_scope": "Exterior only; Technology-dependent prospecting camp exterior architecture, geologically differentiated outcrop and specimen visual proxies only; no extraction gameplay, functional mining design, interior or operational guidance."
+  },
+  "map_atlas": {
+    "file": "Prospecting_Camps_106_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001051": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001052": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001053": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001054": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001055": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001056": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001057": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001058": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001059": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001060": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

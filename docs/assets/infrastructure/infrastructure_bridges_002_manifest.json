@@ -1,0 +1,1343 @@
+{
+  "pack": "Infrastructure Bridges 002",
+  "records": [
+    {
+      "id": "INF-000024",
+      "name": "Stone arch bridge",
+      "description": "single rounded masonry opening beneath stone road shell and low parapets",
+      "nodes": {
+        "MASTER": {
+          "triangles": 322,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 322,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 132,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 132,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 122,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 144,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 322,
+          "vertices": 652,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "adca7303223d89ce9a9cc5256adde2abe403a8c1cbd9dc19edc10b13b097be33",
+          "uv_pos_sha256": "08d08d86dc7e7daebe1fd68785e4ae64fe61853eaaf5bffe840af0b0de04a152",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1449999809265137,
+            0.02499997615814209,
+            -2.0899999141693115
+          ],
+          "bounds_max": [
+            1.1449999809265137,
+            1.652500033378601,
+            2.0899999141693115
+          ]
+        },
+        "R1": {
+          "triangles": 132,
+          "vertices": 272,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "27b3f108cb8fa94fdb52d835041eb8be222c22d7a4b08d01b4449df5f7a3877d",
+          "uv_pos_sha256": "2eb1e9e6c6f33406decd1c4ad07bb5c5cec8fa79a0ba1771be43df28d4742929",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1399999856948853,
+            0.02499997615814209,
+            -2.0899999141693115
+          ],
+          "bounds_max": [
+            1.1399999856948853,
+            1.600000023841858,
+            2.0899999141693115
+          ]
+        },
+        "used": {
+          "triangles": 132,
+          "vertices": 272,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "27b3f108cb8fa94fdb52d835041eb8be222c22d7a4b08d01b4449df5f7a3877d",
+          "uv_pos_sha256": "b590ad2dce687d399bf4453532d41a2fc511aa295d545ed73d941fbb21122925",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1399999856948853,
+            0.02499997615814209,
+            -2.0899999141693115
+          ],
+          "bounds_max": [
+            1.1399999856948853,
+            1.600000023841858,
+            2.0899999141693115
+          ]
+        },
+        "damaged": {
+          "triangles": 122,
+          "vertices": 252,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "b11eb9fd9b404e48a62fd8dffe012bf90ea3a29ff7bdfe66ff4a9319dbebf55d",
+          "uv_pos_sha256": "922d0ff08b1969eefd0316a0a1e559b4391e7c2e31ca8ef4e86db56d45738136",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1399999856948853,
+            0.02499997615814209,
+            -2.0899999141693115
+          ],
+          "bounds_max": [
+            1.1399999856948853,
+            1.600000023841858,
+            2.0899999141693115
+          ]
+        },
+        "maintenance": {
+          "triangles": 144,
+          "vertices": 296,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "2f9b71fd745323b1ac310f5eaa359ddd3d8f15c8c62135a617aa70d79d494a81",
+          "uv_pos_sha256": "b40836eb760d64d65de99f96015e84860e1d2702ac8b500ddfe0bc8317a6f7a4",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1399999856948853,
+            0.02499997615814209,
+            -2.0899999141693115
+          ],
+          "bounds_max": [
+            1.1399999856948853,
+            1.6100000143051147,
+            2.0899999141693115
+          ]
+        }
+      }
+    },
+    {
+      "id": "INF-000025",
+      "name": "Covered timber bridge",
+      "description": "gable-roof wooden exterior with exposed weathered end panels and dark openings",
+      "nodes": {
+        "MASTER": {
+          "triangles": 225,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 225,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 117,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 117,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 113,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 129,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 225,
+          "vertices": 451,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "2600538c5a6325fc51cf8e83da9b4fb9c10d81d88fdb9ae9f3f24dbee90a7f03",
+          "uv_pos_sha256": "336da92963191317c4c6b6f70394eb0651b2c7584f4979b7f2f602eed9b66a43",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.059999942779541,
+            0.009999990463256836,
+            -2.0999999046325684
+          ],
+          "bounds_max": [
+            1.059999942779541,
+            2.1600000858306885,
+            2.0999999046325684
+          ]
+        },
+        "R1": {
+          "triangles": 117,
+          "vertices": 235,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8a586e43b249c255897ef8b0c9e39543243110b4f0d7894f1ee6ed2aa8270d59",
+          "uv_pos_sha256": "954379cddde9ae2056c8597c7e39a2ee720a03bccdd74b09f55a31aa50a9492b",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.059999942779541,
+            0.009999990463256836,
+            -2.0999999046325684
+          ],
+          "bounds_max": [
+            1.059999942779541,
+            2.1600000858306885,
+            2.0999999046325684
+          ]
+        },
+        "used": {
+          "triangles": 117,
+          "vertices": 235,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8a586e43b249c255897ef8b0c9e39543243110b4f0d7894f1ee6ed2aa8270d59",
+          "uv_pos_sha256": "59dfa95e606da47119bd4309c54cabeaecf12cf8f5e8d10b2e86859c40854c42",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.059999942779541,
+            0.009999990463256836,
+            -2.0999999046325684
+          ],
+          "bounds_max": [
+            1.059999942779541,
+            2.1600000858306885,
+            2.0999999046325684
+          ]
+        },
+        "damaged": {
+          "triangles": 113,
+          "vertices": 227,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "80013cd353e904871fe910a26b9707df2a340372de8a8e4a1c2faf32098fc7b5",
+          "uv_pos_sha256": "7041badbc5ef974d8e78f5e9a0aa114503b6019c50ff5d581b5c0754f4ebfc23",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.059999942779541,
+            0.009999990463256836,
+            -2.0999999046325684
+          ],
+          "bounds_max": [
+            1.059999942779541,
+            2.1600000858306885,
+            2.0999999046325684
+          ]
+        },
+        "maintenance": {
+          "triangles": 129,
+          "vertices": 259,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "b7204274926d9b0608b42cafb13233c356df45d5ed60c9f43b494939188ba08f",
+          "uv_pos_sha256": "2e91e41d273b0eb7f35298269e94758e358b36e3c47e987c90e4f4a0e951e46f",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.059999942779541,
+            0.009999990463256836,
+            -2.0999999046325684
+          ],
+          "bounds_max": [
+            1.0700000524520874,
+            2.1600000858306885,
+            2.0999999046325684
+          ]
+        }
+      }
+    },
+    {
+      "id": "INF-000026",
+      "name": "Floating pontoon bridge",
+      "description": "wide board deck above separate rounded closed floating-style shells",
+      "nodes": {
+        "MASTER": {
+          "triangles": 576,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 576,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 250,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 250,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 192,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 262,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 576,
+          "vertices": 1296,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "16ca4874f2dc520c3f8e286b05ca37e3090d008801fef1a91b6f32267a3779dd",
+          "uv_pos_sha256": "1cae4bf4d9bd742439d5ff80f86a2208de1120cda25fc370bcb19ec54805af4a",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1050000190734863,
+            -0.03297983109951019,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.1050000190734863,
+            0.8374999761581421,
+            2.059999942779541
+          ]
+        },
+        "R1": {
+          "triangles": 250,
+          "vertices": 484,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "c14d778eadd8a8c239818077a6c1da3e80bb856e68e35c6d9f1146754fa4727a",
+          "uv_pos_sha256": "92bda033cbe1205c1c3bf86667bcd46a45451dc82de4bb6a65515a563e86ff72",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1050000190734863,
+            0.013648539781570435,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.1050000190734863,
+            0.8374999761581421,
+            2.059999942779541
+          ]
+        },
+        "used": {
+          "triangles": 250,
+          "vertices": 484,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "c14d778eadd8a8c239818077a6c1da3e80bb856e68e35c6d9f1146754fa4727a",
+          "uv_pos_sha256": "9bdcda90b46c7ce4e220adc0f454a73aef1c20427f13574581b06fc94cb9fe4a",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1050000190734863,
+            0.013648539781570435,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.1050000190734863,
+            0.8374999761581421,
+            2.059999942779541
+          ]
+        },
+        "damaged": {
+          "triangles": 192,
+          "vertices": 372,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "17c22b7569ddc15f1dfb0206f954a17e21553ec81b80e8a5e55fd5725d267374",
+          "uv_pos_sha256": "2689c093bc16538ea3a187a7459de4a3b68eb4085154fe60fba4e77aed294ab6",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1050000190734863,
+            0.013648539781570435,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.1050000190734863,
+            0.8374999761581421,
+            2.059999942779541
+          ]
+        },
+        "maintenance": {
+          "triangles": 262,
+          "vertices": 508,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f3c5e73db8aef56e2ad6b02b1e8022bd70f97647739b71b754c54c96dcb05ffe",
+          "uv_pos_sha256": "0b1ff3ebf908064dabe310448835d0aa6a6fc76d69f8f946e8df74d10557b0f1",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1050000190734863,
+            0.013648539781570435,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.1050000190734863,
+            0.8374999761581421,
+            2.059999942779541
+          ]
+        }
+      }
+    },
+    {
+      "id": "INF-000027",
+      "name": "Iron truss bridge",
+      "description": "open iron lattice silhouette around a narrow paved crossing deck",
+      "nodes": {
+        "MASTER": {
+          "triangles": 346,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 346,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 130,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 130,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 126,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 142,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 346,
+          "vertices": 692,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "65adb8ab5a6ba06da44990a17590f0e7d4492fdee33f6e7968134f59881af509",
+          "uv_pos_sha256": "077002d26b5e8056e77cc7c0514e5d5532b0cf4553bc939f88778711ffbf1054",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1074999570846558,
+            0.025000005960464478,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.1074999570846558,
+            1.9275000095367432,
+            2.059999942779541
+          ]
+        },
+        "R1": {
+          "triangles": 130,
+          "vertices": 260,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "47e0c4e75e74549e1393331098d3efe1bc32685138ec9813498437be56ce613f",
+          "uv_pos_sha256": "97396e8a01cd87f0cb04a6e8b26dffb9be030886090f422e7e858270a8c18695",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1074999570846558,
+            0.025000005960464478,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.1074999570846558,
+            1.9275000095367432,
+            2.059999942779541
+          ]
+        },
+        "used": {
+          "triangles": 130,
+          "vertices": 260,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "47e0c4e75e74549e1393331098d3efe1bc32685138ec9813498437be56ce613f",
+          "uv_pos_sha256": "083a903c6dd6f15dbed692f610f35b1a74c2d57065712bf921bbb49fb321dd6b",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1074999570846558,
+            0.025000005960464478,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.1074999570846558,
+            1.9275000095367432,
+            2.059999942779541
+          ]
+        },
+        "damaged": {
+          "triangles": 126,
+          "vertices": 252,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "b07a260f4b819f1ff670ed2502c85f3101339862ae623f932072ea25193c8eab",
+          "uv_pos_sha256": "7b16361b7b0304537363a2a38aff980e88009562da2a559cf9c38d8dd9a23c3f",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1074999570846558,
+            0.025000005960464478,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.1074999570846558,
+            1.9275000095367432,
+            2.059999942779541
+          ]
+        },
+        "maintenance": {
+          "triangles": 142,
+          "vertices": 284,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "911b5e01f8ab08be81424c3f2f00c28fb46bc632e457df5bb619beb170cfec36",
+          "uv_pos_sha256": "c27dc21516d3b7a624b89a5ec6290b2efe3611da22a36e9357e5893e4928ba05",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1074999570846558,
+            0.025000005960464478,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.1074999570846558,
+            1.9275000095367432,
+            2.059999942779541
+          ]
+        }
+      }
+    },
+    {
+      "id": "INF-000028",
+      "name": "Steel girder bridge",
+      "description": "low paved deck with broad exposed side girders and closed masonry end facades",
+      "nodes": {
+        "MASTER": {
+          "triangles": 310,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 310,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 214,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 214,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 188,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 226,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 310,
+          "vertices": 620,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f264279371f821a8e9d8fffe180e5d020ea57046e6584da8a7dfafcb00f99662",
+          "uv_pos_sha256": "9b1cc45963c77a1651bb4e50b732761859bb1218899d7a2d5cf9bdb4476e9f21",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.225000023841858,
+            0.030000001192092896,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.225000023841858,
+            1.2575000524520874,
+            2.059999942779541
+          ]
+        },
+        "R1": {
+          "triangles": 214,
+          "vertices": 428,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "6cfaa03cd3a19bd17277c55690b72b8b5201772bdb5587819f2428baa3f3f0b5",
+          "uv_pos_sha256": "4569b634f13b7324f8beb262cd6f2e9f5b4d9b2cd101919a0695d949a55cdb08",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.225000023841858,
+            0.030000001192092896,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.225000023841858,
+            1.2575000524520874,
+            2.059999942779541
+          ]
+        },
+        "used": {
+          "triangles": 214,
+          "vertices": 428,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "6cfaa03cd3a19bd17277c55690b72b8b5201772bdb5587819f2428baa3f3f0b5",
+          "uv_pos_sha256": "ff2c881ba91982fd8dbbcab34d8455bb175b658fae6dedc83a78f7cbd643d0c2",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.225000023841858,
+            0.030000001192092896,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.225000023841858,
+            1.2575000524520874,
+            2.059999942779541
+          ]
+        },
+        "damaged": {
+          "triangles": 188,
+          "vertices": 376,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "dfa8babecf33f58758629235ed86d06d2a7cd451c4a316a735f7c6ef88f676cd",
+          "uv_pos_sha256": "dcdd0b3a101397edc456002bd115f0a7ca307aaa8fe49e1a153d3e57bbab8931",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.225000023841858,
+            0.030000001192092896,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.225000023841858,
+            1.2575000524520874,
+            2.059999942779541
+          ]
+        },
+        "maintenance": {
+          "triangles": 226,
+          "vertices": 452,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "4abe54ae80feeaa6fc9b18b602ed6805392fb40f9a598ef452c4a2e87963f93a",
+          "uv_pos_sha256": "c30fb1c3b869d80a40f894cbd3b2a0dd559460fd0415a8979fbba287c9f0296b",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.225000023841858,
+            0.030000001192092896,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.225000023841858,
+            1.2575000524520874,
+            2.059999942779541
+          ]
+        }
+      }
+    },
+    {
+      "id": "INF-000030",
+      "name": "Cable-stayed bridge",
+      "description": "tall central tower with diagonal visual stays, clean deck and edge guards",
+      "nodes": {
+        "MASTER": {
+          "triangles": 250,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 250,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 122,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 122,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 118,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 134,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 250,
+          "vertices": 500,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "2e7750f18576046b0d10ddf212601d7d3d65fd71cf26f1478c18ba614e8c0b13",
+          "uv_pos_sha256": "0c5306ab0a3818f494c7cf09aa63ddac7ca9535bf9a1881b66ce2490c38ece4d",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.2400000095367432,
+            0.07000000029802322,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.2400000095367432,
+            3.0089902877807617,
+            2.059999942779541
+          ]
+        },
+        "R1": {
+          "triangles": 122,
+          "vertices": 244,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "e9a4598209bdc04df497413a19952f4f1a972b6ceef280399597e7bda7075689",
+          "uv_pos_sha256": "36b41d5f399c6b664e17a6a0eba0f06138c75ee26dbbed3459396bbb95d9243f",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.2400000095367432,
+            0.07000000029802322,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.2400000095367432,
+            3.0089902877807617,
+            2.059999942779541
+          ]
+        },
+        "used": {
+          "triangles": 122,
+          "vertices": 244,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "e9a4598209bdc04df497413a19952f4f1a972b6ceef280399597e7bda7075689",
+          "uv_pos_sha256": "30877b66a3ba6658452d29811c3447c3502fefa7e28ee202f87581301f2cdc89",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.2400000095367432,
+            0.07000000029802322,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.2400000095367432,
+            3.0089902877807617,
+            2.059999942779541
+          ]
+        },
+        "damaged": {
+          "triangles": 118,
+          "vertices": 236,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "08ea1f44d5d3594b0f7ec98ce9d1941a7eeeae09cf784383335feccabe3b61ab",
+          "uv_pos_sha256": "0d4f4a25ac5cdfa3bc9f30c7d9ef522a653cf4e99a4e4531ab2790239c5a73f5",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.2400000095367432,
+            0.07000000029802322,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.2400000095367432,
+            3.0089902877807617,
+            2.059999942779541
+          ]
+        },
+        "maintenance": {
+          "triangles": 134,
+          "vertices": 268,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "aca865a0816690de63934e487fb848f98f01b0b7e3575850b80cb6c3b16fd545",
+          "uv_pos_sha256": "bcd8e56515e6340de33065aa8d1f4d25935c3c3fe563dfdddf19b75b5fa4ac1b",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.2400000095367432,
+            0.07000000029802322,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            1.2400000095367432,
+            3.0089902877807617,
+            2.059999942779541
+          ]
+        }
+      }
+    },
+    {
+      "id": "INF-000031",
+      "name": "Suspension road bridge",
+      "description": "paired tower silhouettes and curved dark hanging cable/rail outlines",
+      "nodes": {
+        "MASTER": {
+          "triangles": 434,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 434,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 186,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 186,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 174,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 198,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 434,
+          "vertices": 1024,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "b6c0e2645d3c160ab67f839e8634537ccc0a49a4fda8f4608f994389c2aa2444",
+          "uv_pos_sha256": "7a1adffd40067482e23917cc8e3abe4d19c1f27afedd1b1141a9ce7d8d49f79c",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.25,
+            0.030000001192092896,
+            -2.532033681869507
+          ],
+          "bounds_max": [
+            1.25,
+            2.68999981880188,
+            2.532033681869507
+          ]
+        },
+        "R1": {
+          "triangles": 186,
+          "vertices": 372,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "fc340fe9afdf5ab506caada4171ff615665c601c5019dcdb8367aabbcec62f53",
+          "uv_pos_sha256": "f61a1f580a9a4478d675de509875f1463120870b7294d79cebfa40bfbc89f932",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.25,
+            0.030000001192092896,
+            -2.5246224403381348
+          ],
+          "bounds_max": [
+            1.25,
+            2.68999981880188,
+            2.5246224403381348
+          ]
+        },
+        "used": {
+          "triangles": 186,
+          "vertices": 372,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "fc340fe9afdf5ab506caada4171ff615665c601c5019dcdb8367aabbcec62f53",
+          "uv_pos_sha256": "093699e80020ff8827ffe48d4aa8f261e6b4c4f1dd6139ef68633f0e03838d38",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.25,
+            0.030000001192092896,
+            -2.5246224403381348
+          ],
+          "bounds_max": [
+            1.25,
+            2.68999981880188,
+            2.5246224403381348
+          ]
+        },
+        "damaged": {
+          "triangles": 174,
+          "vertices": 348,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "21b85461e06e9ba0130ec193834de9e7bfa687d247654062c047cfa1d08c15ee",
+          "uv_pos_sha256": "0d2fdf834111bdcba25e7f3837b159b0d81c96f2ad9c792d068fcd40f96dc870",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.25,
+            0.030000001192092896,
+            -2.5246224403381348
+          ],
+          "bounds_max": [
+            1.25,
+            2.68999981880188,
+            2.5246224403381348
+          ]
+        },
+        "maintenance": {
+          "triangles": 198,
+          "vertices": 396,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "e0c262ccdf347513930da03effd624955b4307cba9e09538682bb62bc471d0ff",
+          "uv_pos_sha256": "5f0b973f7ac6c58f997c4dc5217a84bc241bc394fe45e923c85a656196ac5e33",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.25,
+            0.030000001192092896,
+            -2.5246224403381348
+          ],
+          "bounds_max": [
+            1.25,
+            2.68999981880188,
+            2.5246224403381348
+          ]
+        }
+      }
+    },
+    {
+      "id": "INF-000032",
+      "name": "Rail viaduct",
+      "description": "three masonry arch openings beneath a dark twin-rail crossing surface",
+      "nodes": {
+        "MASTER": {
+          "triangles": 590,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 590,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 278,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 278,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 236,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 290,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 590,
+          "vertices": 1180,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "1e030842581ab39da43b775420179256b1838fdb4b4c373048bb12024059d54a",
+          "uv_pos_sha256": "4e21c4b91496e0523a45b60c42c4e6b1e7d7622535a237712394b9ec1a7ecbe5",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.949999988079071,
+            0.02499997615814209,
+            -2.509999990463257
+          ],
+          "bounds_max": [
+            0.949999988079071,
+            1.8825000524520874,
+            2.509999990463257
+          ]
+        },
+        "R1": {
+          "triangles": 278,
+          "vertices": 556,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "455232ecd5ac206d54f642a689f65ef84d6ebc525d6d8aad9f505040fdcf25fe",
+          "uv_pos_sha256": "24af27797db53753db86b912b3b90afd309e4a872473192b843f3d913b1859ce",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.949999988079071,
+            0.02499997615814209,
+            -2.509999990463257
+          ],
+          "bounds_max": [
+            0.949999988079071,
+            1.8825000524520874,
+            2.509999990463257
+          ]
+        },
+        "used": {
+          "triangles": 278,
+          "vertices": 556,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "455232ecd5ac206d54f642a689f65ef84d6ebc525d6d8aad9f505040fdcf25fe",
+          "uv_pos_sha256": "1a9259659dec7cfe7d7319dbb6c7ece68a6069d0af7e358dda0771cff9e0a953",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.949999988079071,
+            0.02499997615814209,
+            -2.509999990463257
+          ],
+          "bounds_max": [
+            0.949999988079071,
+            1.8825000524520874,
+            2.509999990463257
+          ]
+        },
+        "damaged": {
+          "triangles": 236,
+          "vertices": 472,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "7ebe442170b016b231579c068a1b468a12450eec7196800237cba04425d71409",
+          "uv_pos_sha256": "0316677cbbcf7583b90f21f798a63c4d19f3d25e9f0f4c89309bfe87903f6b55",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.949999988079071,
+            0.02499997615814209,
+            -2.509999990463257
+          ],
+          "bounds_max": [
+            0.949999988079071,
+            1.8825000524520874,
+            2.509999990463257
+          ]
+        },
+        "maintenance": {
+          "triangles": 290,
+          "vertices": 580,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "b2059277495b9a0dd4b9d1e6107f837f9206a92653bd174fbdaf742c0b4e757b",
+          "uv_pos_sha256": "d38d66c762e24273ed39133e6c7bf8e1b5d18c8da1eef2fb0d7dc2364a1f2de5",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.949999988079071,
+            0.02499997615814209,
+            -2.509999990463257
+          ],
+          "bounds_max": [
+            1.0299999713897705,
+            1.9200000762939453,
+            2.509999990463257
+          ]
+        }
+      }
+    },
+    {
+      "id": "INF-000033",
+      "name": "Movable bascule bridge",
+      "description": "two closed deck halves above end blocks, optional open decorative alternative",
+      "nodes": {
+        "MASTER": {
+          "triangles": 128,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 128,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 128,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 128,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 140,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 140,
+          "masked_faces": 0
+        },
+        "open": {
+          "triangles": 128,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 128,
+          "vertices": 256,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8d1453c3a553648fcdbeeddf25044c1b24af1da003d60d03d4cb781b93d494b2",
+          "uv_pos_sha256": "18d709547f2b9940747a7ff958939739a3e1a44c3bc5a834f2672704aba9ef48",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1799999475479126,
+            0.030000001192092896,
+            -2.0
+          ],
+          "bounds_max": [
+            1.1799999475479126,
+            0.9950000047683716,
+            2.0
+          ]
+        },
+        "R1": {
+          "triangles": 128,
+          "vertices": 256,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8d1453c3a553648fcdbeeddf25044c1b24af1da003d60d03d4cb781b93d494b2",
+          "uv_pos_sha256": "18d709547f2b9940747a7ff958939739a3e1a44c3bc5a834f2672704aba9ef48",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1799999475479126,
+            0.030000001192092896,
+            -2.0
+          ],
+          "bounds_max": [
+            1.1799999475479126,
+            0.9950000047683716,
+            2.0
+          ]
+        },
+        "used": {
+          "triangles": 128,
+          "vertices": 256,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8d1453c3a553648fcdbeeddf25044c1b24af1da003d60d03d4cb781b93d494b2",
+          "uv_pos_sha256": "d79124f0018717f2bcaecbe064ac9123b98eae35df2380d5e85922dfe2a69e05",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1799999475479126,
+            0.030000001192092896,
+            -2.0
+          ],
+          "bounds_max": [
+            1.1799999475479126,
+            0.9950000047683716,
+            2.0
+          ]
+        },
+        "damaged": {
+          "triangles": 140,
+          "vertices": 280,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8635ce5ba1c7f35e91f9e0ff9dfeb556d9a95ebca47db9f99bd4bc63e2859f0f",
+          "uv_pos_sha256": "efa95b3cce5a30c7e9350aff3c259f2c4ba73b9b3829d17f7ff83be7b79c0dc9",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1799999475479126,
+            0.030000001192092896,
+            -2.0
+          ],
+          "bounds_max": [
+            1.1799999475479126,
+            0.9950000047683716,
+            2.0
+          ]
+        },
+        "maintenance": {
+          "triangles": 140,
+          "vertices": 280,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "ecf3ba5616c4d36a8fbb76268fe157bd02b2164ead6ed7bcb523104d65aa22d0",
+          "uv_pos_sha256": "95c2c0dcf8e016a4148a4f3887a38bb17df0927fc162a7847600435a2849e738",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1799999475479126,
+            0.030000001192092896,
+            -2.0
+          ],
+          "bounds_max": [
+            1.1799999475479126,
+            0.9950000047683716,
+            2.0
+          ]
+        },
+        "open": {
+          "triangles": 128,
+          "vertices": 256,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f90d5b5cfa2e8a5ada00fab3f60926e26c6af6deafb5bf1f1464edd4b41bea37",
+          "uv_pos_sha256": "02365ec22e8c21c8343dc3b01adfa1bdec42151653aed4c6dccca240d849bea5",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.1799999475479126,
+            0.030000001192092896,
+            -2.0220322608947754
+          ],
+          "bounds_max": [
+            1.1799999475479126,
+            2.073906660079956,
+            2.0220322608947754
+          ]
+        }
+      }
+    },
+    {
+      "id": "INF-000036",
+      "name": "Mine narrow-gauge track",
+      "description": "two thin dark rail strips on irregular weathered timber sleepers and gravel bed",
+      "nodes": {
+        "MASTER": {
+          "triangles": 360,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 360,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 180,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 180,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 168,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 192,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 360,
+          "vertices": 720,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "d0e224bcab236dfb5d62f9cadbab932acd305eeb6d87ef15c5df2c136b443110",
+          "uv_pos_sha256": "734111796acb1a97190aae6d327844af799ab0624da50beca4a8d87ade9f6c63",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6000000238418579,
+            0.015000000596046448,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            0.6000000238418579,
+            0.23750001192092896,
+            2.059999942779541
+          ]
+        },
+        "R1": {
+          "triangles": 180,
+          "vertices": 360,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "b0690ac908c503d83c03f866917344971c1c3b67e7c33272c4490c5eb922a677",
+          "uv_pos_sha256": "8142abda7b18e72d2118b841ff0fe02141b019ef37aa08fc7402c416696aad82",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6000000238418579,
+            0.015000000596046448,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            0.6000000238418579,
+            0.23750001192092896,
+            2.059999942779541
+          ]
+        },
+        "used": {
+          "triangles": 180,
+          "vertices": 360,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "b0690ac908c503d83c03f866917344971c1c3b67e7c33272c4490c5eb922a677",
+          "uv_pos_sha256": "5d34a55e75d71cc353292c97869991c257dba636a5253af978a408e3d2114e87",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6000000238418579,
+            0.015000000596046448,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            0.6000000238418579,
+            0.23750001192092896,
+            2.059999942779541
+          ]
+        },
+        "damaged": {
+          "triangles": 168,
+          "vertices": 336,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "658889d9d9f68017a6c4242cb537395d7930c828ed9d695820ad5bf24ca3c1db",
+          "uv_pos_sha256": "8dc2e4861e08f72f09766ad98381a76d7e79a67665a12011bf3affab3a526839",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6000000238418579,
+            0.015000000596046448,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            0.6000000238418579,
+            0.23750001192092896,
+            2.059999942779541
+          ]
+        },
+        "maintenance": {
+          "triangles": 192,
+          "vertices": 384,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "353a1d1ad13de1dc64414216ba7cd55b8a0794919813b28ffa05b9f5e8a5013c",
+          "uv_pos_sha256": "b83476fe4e67cd498cf2f381dda232f08608f5a0f80f4532f2f9afa777d5378b",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6000000238418579,
+            0.015000000596046448,
+            -2.059999942779541
+          ],
+          "bounds_max": [
+            0.7899999618530273,
+            0.23750001192092896,
+            2.059999942779541
+          ]
+        }
+      }
+    }
+  ],
+  "blender": "4.3.2",
+  "scope": "Exterior transport-route art modules only; no engineering, navigation, routing, terrain, security or gameplay.",
+  "verification": {
+    "actual_godot_import": 51,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 1,
+    "images": 1,
+    "masked_surfaces": 0,
+    "R0_budget": 900,
+    "R1_budget": 300,
+    "R2_budget": 0,
+    "state_budget": 300,
+    "R2_policy": "Map/route symbol only, no R2 3D geometry.",
+    "physical_android_fps": "Unmeasured. No gameplay.",
+    "images_decoded_rgba_bytes": 4194304,
+    "unique_transparent_map_icons": 10
+  },
+  "canonical_blob": "d12b7c63071efce01825598d18aaa33b1895ff7d",
+  "canonical_source": "docs/transport/originfall_transport_infrastructure_networks_batch_001_INF_000001_000128.md.gz",
+  "motion": {
+    "id": "INF-000033",
+    "clip": "Bascule_Exterior_Visual_Open_Close",
+    "triangles": 128,
+    "duration_s": 2.04166674613953,
+    "channels": 2,
+    "replacement_R0_only": true,
+    "gameplay": false
+  },
+  "sha256": {
+    "assets/blender/infrastructure/Infrastructure_Bridge_Motion_002.blend": "24d114355f9be5cbf098e1528c0a0c6753f99cc92b6609da5abd9882c197e54a",
+    "assets/blender/infrastructure/Infrastructure_Bridges_002.blend": "adc34880b4776925d608b8470d64915b2647862d1463e3d76b3553c82b0cab94",
+    "assets/runtime/infrastructure/Infrastructure_Bridge_Motion_002.glb": "af7126687fa319ea28acf526489dc14b346ebdc94961fe0c505d7a53995010d9",
+    "assets/runtime/infrastructure/Infrastructure_Bridges_002.glb": "82e9b3325e6c424115417c056c4afb6ba424cdb2dc8fb08c13f7201a98e8011a"
+  }
+}

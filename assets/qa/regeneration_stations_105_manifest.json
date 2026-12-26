@@ -1,0 +1,1573 @@
+{
+  "pack": "Regeneration Stations 105",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001041",
+      "name": "Berries Regeneration Station",
+      "geometry_signature": "Berries two framed berry shrub plots plus small open gabled stewardship shelter",
+      "material": "shared regeneration station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001041 Berries Regeneration Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001041_MASTER",
+          "triangles": 964,
+          "vertices": 1948
+        },
+        "R0": {
+          "object": "BLD-001041_R0",
+          "triangles": 964,
+          "vertices": 1948
+        },
+        "R1": {
+          "object": "BLD-001041_R1",
+          "triangles": 472,
+          "vertices": 930
+        },
+        "R2": {
+          "object": "BLD-001041_R2",
+          "triangles": 98,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001041_frame",
+          "triangles": 92
+        },
+        "damaged": {
+          "object": "BLD-001041_damaged",
+          "triangles": 456
+        },
+        "ruined": {
+          "object": "BLD-001041_ruined",
+          "triangles": 92
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 964,
+          "vertices": 1948,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.042501449584961,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a9088b6a1425339fdbd682ca8f1124c383b3fcc9d4e05eeee9ff9a642fc88da9"
+        },
+        "R1": {
+          "triangles": 472,
+          "vertices": 930,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.054813861846924,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d2937a907661683e39359154ab0982e03c8c8e9b082fe476dede58fd6cfd6d2a"
+        },
+        "R2": {
+          "triangles": 98,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.049959897994995,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b29f4ecb7752a9430cc4b3cb53ae60515f45bfe631b14a8b695f2889ece0bdba"
+        },
+        "frame": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            2.190507411956787,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d843ea6307a043bd7af5188537c7e8487e88222dc58eeaa6259ecb4582a7a1e"
+        },
+        "damaged": {
+          "triangles": 456,
+          "vertices": 900,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            2.944467067718506,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0467799e8520495543c87867f2d0ae9f8eea287d611f2c622398a12a7847fc46"
+        },
+        "ruined": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            0.5261566638946533,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f754402af638b90fc99fe5b2b2ea871e19b99cbc29464965102b01ebc512f7b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001042",
+      "name": "Mushrooms Regeneration Station",
+      "geometry_signature": "Mushrooms curved arch and lean-to shade with forest log bed and fungus clusters",
+      "material": "shared regeneration station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001042 Mushrooms Regeneration Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001042_MASTER",
+          "triangles": 355,
+          "vertices": 679
+        },
+        "R0": {
+          "object": "BLD-001042_R0",
+          "triangles": 355,
+          "vertices": 679
+        },
+        "R1": {
+          "object": "BLD-001042_R1",
+          "triangles": 294,
+          "vertices": 568
+        },
+        "R2": {
+          "object": "BLD-001042_R2",
+          "triangles": 72,
+          "vertices": 144
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001042_frame",
+          "triangles": 260
+        },
+        "damaged": {
+          "object": "BLD-001042_damaged",
+          "triangles": 292
+        },
+        "ruined": {
+          "object": "BLD-001042_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 355,
+          "vertices": 679,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.3499999046325684,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb58db6aed32ef5d3c705591c8fe223d5a0a87a3e762d68b6123a47afeb56251"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 568,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.247218608856201,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea4d6620106afb71a30e433cd0df7f884b816ee52b4e5b5a63b528e461b1a497"
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 144,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.1500000953674316,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26b982a2a9fc005886ba1ee795289b9dd166d63998bb9571fb20f04b9d3bc1b0"
+        },
+        "frame": {
+          "triangles": 260,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.31821608543396,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "94c991170dfd5b3cc127ad1daf277b40ba3547914940f6cb005bf72641d66fe5"
+        },
+        "damaged": {
+          "triangles": 292,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.247218608856201,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c521c3866d8a99d8db05b5e682c035bf198239178bf387b602fd8fd83aff2702"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            0.5277318954467773,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1835c3e3ac0068bbb5fd6e5f3f8c57668e73133fd79c5dd9597150ef7b2f547d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001043",
+      "name": "Medicinal Herbs Regeneration Station",
+      "geometry_signature": "Medicinal herbs four distinct botanical plots and small hipped rear shelter",
+      "material": "shared regeneration station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001043 Medicinal Herbs Regeneration Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001043_MASTER",
+          "triangles": 670,
+          "vertices": 1328
+        },
+        "R0": {
+          "object": "BLD-001043_R0",
+          "triangles": 670,
+          "vertices": 1328
+        },
+        "R1": {
+          "object": "BLD-001043_R1",
+          "triangles": 450,
+          "vertices": 898
+        },
+        "R2": {
+          "object": "BLD-001043_R2",
+          "triangles": 88,
+          "vertices": 182
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001043_frame",
+          "triangles": 68
+        },
+        "damaged": {
+          "object": "BLD-001043_damaged",
+          "triangles": 445
+        },
+        "ruined": {
+          "object": "BLD-001043_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 670,
+          "vertices": 1328,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.094773530960083,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e574f79a3c78d77185ec8a68726cf27fce80071caa97b6496da0c1aa47b359c"
+        },
+        "R1": {
+          "triangles": 450,
+          "vertices": 898,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.094773530960083,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd2697196afe50819ad04cf0730ab2a154b2735ad908abac82fbff6cf5366efb"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 182,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.094773530960083,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b66a9ed3c26b104033c3ba4a910fc9de24f5e19c8fa5f4ab0f289ff650347a2"
+        },
+        "frame": {
+          "triangles": 68,
+          "vertices": 132,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            2.240000009536743,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dcee9d65ffd7d28e0b618450f9c49a5c048bda72df6b5823e1f151e67fa56004"
+        },
+        "damaged": {
+          "triangles": 445,
+          "vertices": 887,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.094773530960083,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c49829ee4d64070878bd66ed14d814376438d4c62052e3b1e31ba64620bb08da"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            0.5268668532371521,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "efaef152b0b71e779e5c3281895d7a109092cd53d15d9385ac055cfbf10ed785"
+        }
+      }
+    },
+    {
+      "id": "BLD-001044",
+      "name": "Reeds Regeneration Station",
+      "geometry_signature": "Reeds bank habitat strip, raised timber shelter and water landing",
+      "material": "shared regeneration station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001044 Reeds Regeneration Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001044_MASTER",
+          "triangles": 680,
+          "vertices": 1396
+        },
+        "R0": {
+          "object": "BLD-001044_R0",
+          "triangles": 680,
+          "vertices": 1396
+        },
+        "R1": {
+          "object": "BLD-001044_R1",
+          "triangles": 302,
+          "vertices": 600
+        },
+        "R2": {
+          "object": "BLD-001044_R2",
+          "triangles": 84,
+          "vertices": 168
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001044_frame",
+          "triangles": 120
+        },
+        "damaged": {
+          "object": "BLD-001044_damaged",
+          "triangles": 286
+        },
+        "ruined": {
+          "object": "BLD-001044_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 680,
+          "vertices": 1396,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.0038999998942017555,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.340501546859741,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5afaac9019b8126e1cf309e32869c3ed5fbc8e890b328d4ef46992150d125fcb"
+        },
+        "R1": {
+          "triangles": 302,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.0038999998942017555,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.352813959121704,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48da9b7ef219577f22fe9ab6b6333223a60883e7daba2ccc39611a344429b55e"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 168,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.3479599952697754,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf20258e0adcce8020adb3cd801fc5f06b2e6f5f2dad0c843fac40110fa66b41"
+        },
+        "frame": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            2.2904775142669678,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "76c97cfdda1e5da234d52e674cef80254cf8bc7dcc4d798b89b8baa20ce086e0"
+        },
+        "damaged": {
+          "triangles": 286,
+          "vertices": 570,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.0038999998942017555,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.2424674034118652,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b33b7df5a87a3cb6ba94b2684b5651d6e192d2284388c392c055031ec9199b7"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            0.6200000047683716,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8973dc05d984f503233c42110002bde451e7a2b4baa1800202f6160e982e7786"
+        }
+      }
+    },
+    {
+      "id": "BLD-001045",
+      "name": "Wild Grains Regeneration Station",
+      "geometry_signature": "Wild grains three long grass/grain beds and round seed store plus work shade",
+      "material": "shared regeneration station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001045 Wild Grains Regeneration Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001045_MASTER",
+          "triangles": 772,
+          "vertices": 1554
+        },
+        "R0": {
+          "object": "BLD-001045_R0",
+          "triangles": 772,
+          "vertices": 1554
+        },
+        "R1": {
+          "object": "BLD-001045_R1",
+          "triangles": 456,
+          "vertices": 918
+        },
+        "R2": {
+          "object": "BLD-001045_R2",
+          "triangles": 106,
+          "vertices": 222
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001045_frame",
+          "triangles": 152
+        },
+        "damaged": {
+          "object": "BLD-001045_damaged",
+          "triangles": 450
+        },
+        "ruined": {
+          "object": "BLD-001045_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 772,
+          "vertices": 1554,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.0899999141693115,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5ddd532b583b42711060bb06599f8cf7b0c177d44d778e480e1071e589eae81e"
+        },
+        "R1": {
+          "triangles": 456,
+          "vertices": 918,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.0899999141693115,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85d1ded63fe03858c9947dd48f25b679445f93e872d4fa5e044827e1f2a95f71"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.0899999141693115,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0359cb479bd59463c5ccb1eb394a9feaf4dc66a56578b1051dc5c90859fa420e"
+        },
+        "frame": {
+          "triangles": 152,
+          "vertices": 300,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.0905609130859375,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3da5437d57af8cedbbfa42baf83e63bde2deae4d1602003b666be6f9dd50c901"
+        },
+        "damaged": {
+          "triangles": 450,
+          "vertices": 904,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.0899999141693115,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49ee0d24ea62430012975aa22286cf4a0552f9240f310d037cf18492a6ef4522"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            0.5284897089004517,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8e9e6de148bd5e063144a9b71f6d9af700e324deb3adb57b064bda7d9dba549"
+        }
+      }
+    },
+    {
+      "id": "BLD-001046",
+      "name": "Resin Regeneration Station",
+      "geometry_signature": "Resin young tree protected plot and compact hipped timber stewardship store",
+      "material": "shared regeneration station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001046 Resin Regeneration Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001046_MASTER",
+          "triangles": 650,
+          "vertices": 1284
+        },
+        "R0": {
+          "object": "BLD-001046_R0",
+          "triangles": 650,
+          "vertices": 1284
+        },
+        "R1": {
+          "object": "BLD-001046_R1",
+          "triangles": 414,
+          "vertices": 818
+        },
+        "R2": {
+          "object": "BLD-001046_R2",
+          "triangles": 54,
+          "vertices": 112
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001046_frame",
+          "triangles": 212
+        },
+        "damaged": {
+          "object": "BLD-001046_damaged",
+          "triangles": 421
+        },
+        "ruined": {
+          "object": "BLD-001046_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 650,
+          "vertices": 1284,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.4543445110321045,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "975437f7967b4390778a700147f82583a0dcec3183295343a05b0d54015939a2"
+        },
+        "R1": {
+          "triangles": 414,
+          "vertices": 818,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.449759006500244,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dad49c41bc6138d1c052fec6709fe5ea5ca50657187d1e6c4fe436136946f450"
+        },
+        "R2": {
+          "triangles": 54,
+          "vertices": 112,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.449759006500244,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e744670e5f81e1dc9d7c3baea81fdc34b4e5782d573384c7f6ee75f5cae2e0a"
+        },
+        "frame": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            2.226747512817383,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f0dd25c25a70b0d4e426ce18772ec0dfa79fdb9eaf031f50d8749ed2afe947a9"
+        },
+        "damaged": {
+          "triangles": 421,
+          "vertices": 831,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.449759006500244,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "55660855b09767af856aef6ea0ef0a962ee96cc7afeb483065de7c338f04e6b6"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            0.5249006748199463,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d5a02db8e38f4110c0fa4b5c7043c5c0e9ca7b10a8986a3237058ce78985d6c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001047",
+      "name": "Honey Regeneration Station",
+      "geometry_signature": "Honey habitat three floral patches, compact domed shelter and low observation deck",
+      "material": "shared regeneration station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001047 Honey Regeneration Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001047_MASTER",
+          "triangles": 830,
+          "vertices": 1644
+        },
+        "R0": {
+          "object": "BLD-001047_R0",
+          "triangles": 830,
+          "vertices": 1644
+        },
+        "R1": {
+          "object": "BLD-001047_R1",
+          "triangles": 354,
+          "vertices": 706
+        },
+        "R2": {
+          "object": "BLD-001047_R2",
+          "triangles": 72,
+          "vertices": 154
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001047_frame",
+          "triangles": 80
+        },
+        "damaged": {
+          "object": "BLD-001047_damaged",
+          "triangles": 348
+        },
+        "ruined": {
+          "object": "BLD-001047_ruined",
+          "triangles": 92
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 830,
+          "vertices": 1644,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.240000009536743,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "273b242a2f3be6521af8de395274e0c5826c2b18919f3db1ce12a84e5e009d58"
+        },
+        "R1": {
+          "triangles": 354,
+          "vertices": 706,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.240000009536743,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba14d4a708f91bf0903b7af8753f2f37791a1f3b1212440a485c366e9990206a"
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 154,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.240000009536743,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a93bae3a110931d2c2ffef6bb46187a1b068cd1452bf2f7a0b619a3f206b6823"
+        },
+        "frame": {
+          "triangles": 80,
+          "vertices": 156,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            1.6399999856948853,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b94616e7d3d500cca7a2690deb2380bc01968049f3c9c38b414b5177a095a65f"
+        },
+        "damaged": {
+          "triangles": 348,
+          "vertices": 692,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.240000009536743,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f812f0d8a7b34a857d4d0ea17a783e0ab71663d245507cc511344807a704939c"
+        },
+        "ruined": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            0.5266129374504089,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "35201916c6fb225b217c0e9e2f49e62799b0c5917119af2d2a6312bf639138c2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001048",
+      "name": "Loose Stone Regeneration Station",
+      "geometry_signature": "Loose stone compact masonry mono-slope recovery station and stepped stone landscape terraces; no renewability claim",
+      "material": "shared regeneration station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001048 Loose Stone Regeneration Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001048_MASTER",
+          "triangles": 314,
+          "vertices": 606
+        },
+        "R0": {
+          "object": "BLD-001048_R0",
+          "triangles": 314,
+          "vertices": 606
+        },
+        "R1": {
+          "object": "BLD-001048_R1",
+          "triangles": 298,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001048_R2",
+          "triangles": 70,
+          "vertices": 142
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001048_frame",
+          "triangles": 212
+        },
+        "damaged": {
+          "object": "BLD-001048_damaged",
+          "triangles": 310
+        },
+        "ruined": {
+          "object": "BLD-001048_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 314,
+          "vertices": 606,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.2300000190734863,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d03465004168d509485cba28debf1725a9415f136f41840b1c3a2f94aa23983"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.2300000190734863,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ebf2cff593f7d304c2da1956a802608b6c92141a2f63113b571656d4fff37253"
+        },
+        "R2": {
+          "triangles": 70,
+          "vertices": 142,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.2300000190734863,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18d3ef7f9fead38cbe57f597fe990c9da99136c2d9dd9499ddebe45e9c5b8ece"
+        },
+        "frame": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.226747512817383,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c5b68368d0e8c99c8f4e3efea59afce20c764ea39a4c810c934a083bc11ccc08"
+        },
+        "damaged": {
+          "triangles": 310,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            3.2300000190734863,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aab8489e693dad79458874d2819fdcea61c5809c757bc302269ac525ebe4d7fa"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            0.5285816192626953,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b3afa6cd220af535fd313a9d575fc04f6196caefe99011ef541ab860f439095"
+        }
+      }
+    },
+    {
+      "id": "BLD-001049",
+      "name": "Clay Regeneration Station",
+      "geometry_signature": "Clay adobe domed shelter and shallow wet bank recovery depressions; no geological renewability claim",
+      "material": "shared regeneration station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001049 Clay Regeneration Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001049_MASTER",
+          "triangles": 382,
+          "vertices": 768
+        },
+        "R0": {
+          "object": "BLD-001049_R0",
+          "triangles": 382,
+          "vertices": 768
+        },
+        "R1": {
+          "object": "BLD-001049_R1",
+          "triangles": 176,
+          "vertices": 352
+        },
+        "R2": {
+          "object": "BLD-001049_R2",
+          "triangles": 57,
+          "vertices": 121
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001049_frame",
+          "triangles": 80
+        },
+        "damaged": {
+          "object": "BLD-001049_damaged",
+          "triangles": 170
+        },
+        "ruined": {
+          "object": "BLD-001049_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 382,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.990000009536743,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56d03fe4aad5e574ec7311169a9cf88c83c988e1a5f8a62fa07c912e6e631e0c"
+        },
+        "R1": {
+          "triangles": 176,
+          "vertices": 352,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.990000009536743,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3299fdadb64ab845a040e0e24a9d11010de139d156a6575a232220dc1d287e60"
+        },
+        "R2": {
+          "triangles": 57,
+          "vertices": 121,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.990000009536743,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8e968ec170498a592e369269ea5452914170195e682e189b2f9e2587c1be9728"
+        },
+        "frame": {
+          "triangles": 80,
+          "vertices": 156,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            1.7400000095367432,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2420c1bc3a40f07bff34abf492d06d62eb912ce87ccb7bcff7eeb8e919370516"
+        },
+        "damaged": {
+          "triangles": 170,
+          "vertices": 338,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.990000009536743,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0adbea4fcb9d31235168749ef8f05e614212b6f90653dd38312f8b302a1747a6"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            0.5287450551986694,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b56f69386535d386ddea51ba11ca7fa6bcacdad749d2a95ac746e57bc9fab93e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001050",
+      "name": "Seaweed Regeneration Station",
+      "geometry_signature": "Seaweed coastal hipped observer shelter and low boardwalk beside submerged vegetation patches",
+      "material": "shared regeneration station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001050 Seaweed Regeneration Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001050_MASTER",
+          "triangles": 310,
+          "vertices": 606
+        },
+        "R0": {
+          "object": "BLD-001050_R0",
+          "triangles": 310,
+          "vertices": 606
+        },
+        "R1": {
+          "object": "BLD-001050_R1",
+          "triangles": 238,
+          "vertices": 470
+        },
+        "R2": {
+          "object": "BLD-001050_R2",
+          "triangles": 60,
+          "vertices": 122
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001050_frame",
+          "triangles": 224
+        },
+        "damaged": {
+          "object": "BLD-001050_damaged",
+          "triangles": 245
+        },
+        "ruined": {
+          "object": "BLD-001050_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 310,
+          "vertices": 606,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.0031999999191612005,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.3042943477630615,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7e8bbf810849501d8f789045b2614a0115bb3b2787fa1cbe424925c90f7e968"
+        },
+        "R1": {
+          "triangles": 238,
+          "vertices": 470,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.0031999999191612005,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.3042943477630615,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e7c425b754d31076546f6bed70fe9f509fc946cf4791ce163fa372f428032a3"
+        },
+        "R2": {
+          "triangles": 60,
+          "vertices": 122,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.3016374111175537,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e6968b7e80b83174b2f5265541762817017db0a2622852eafd7abafe22d7ecb"
+        },
+        "frame": {
+          "triangles": 224,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            2.1767473220825195,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "99369229d8b6190893259e1f5c570fbaaf7f5688ee08e9956042b0dcabba842c"
+        },
+        "damaged": {
+          "triangles": 245,
+          "vertices": 483,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.0031999999191612005,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.3016374111175537,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0708dcb830e58da470e452a3ea4da221e7741b956f0ed87e813b782325f3b064"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            0.5283287167549133,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "749d88abc63e5a220f543392820a3e6a7452eaeab62be3246d91eab81b3001be"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 16 x 14 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001041\u2013001050",
+    "design_scope": "Exterior only; Technology-dependent regeneration station exterior architecture, resource-specific habitat restoration visual proxies only; no regeneration gameplay, interior or operational guidance; no geological renewability claim."
+  },
+  "map_atlas": {
+    "file": "Regeneration_Stations_105_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001041": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001042": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001043": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001044": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001045": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001046": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001047": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001048": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001049": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001050": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
