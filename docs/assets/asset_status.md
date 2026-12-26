@@ -2,7 +2,7 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 10.** 50 runtime named meshes (three finished LODs, one frame proxy, one damaged proxy per primary). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 20.** 100 runtime named meshes (three finished LODs, one frame proxy, one damaged proxy per primary). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -29,6 +29,26 @@
 - [Validation manifest](../../assets/qa/primitive_shelters_001_manifest.json): dimensions, exported vertex and triangle counts, source roles, unique mesh hashes, 0 degenerate triangles.
 - [Blender authoring script](../../assets/authoring/primitive_shelters_001.py): reproducible original asset geometry and shared textures; development throughput aid, never a replacement for visual review.
 
+
+## ✅ Created primary exterior shells (Batch 002: early housing)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | Remaining variants / scope |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000011 | Wattle-and-Daub Cottage | 1586 | 918 | 530 | Lattice frame and roof damage proxy; granular daub/ruin stages pending. |
+| ✅ | BLD-000012 | Adobe Brick House | 1176 | 360 | 156 | Low wall construction and roof damage proxies; brick stacks and weather-specific rain damage pending. |
+| ✅ | BLD-000013 | Fieldstone Cottage | 1322 | 414 | 122 | Wall lift and damaged roof proxies; masonry weathering refinement pending. |
+| ✅ | BLD-000014 | Timber Longhouse | 1490 | 1202 | 586 | Modular bays and roof damage included; additional designed roof variants pending. |
+| ✅ | BLD-000015 | Courtyard Mudbrick House | 1060 | 964 | 364 | Open-air courtyard, abstract indoor rooms; detailed staged walls/shade refinements pending. |
+| ✅ | BLD-000016 | Fired-Brick Cottage | 1402 | 450 | 158 | Brick wall-lift and damaged roof proxies; alternate plaster states pending. |
+| ✅ | BLD-000017 | Stilt Village House | 1270 | 1102 | 690 | Raised piles, deck, exterior steps and roof; flooded/roof variants pending. |
+| ✅ | BLD-000018 | Earth-Sheltered Dwelling | 484 | 276 | 160 | Site requires terrain cut; exterior retaining shell, source-specific drainage/terrain integration pending. |
+| ✅ | BLD-000019 | Plastered Stone House | 1366 | 454 | 134 | Lime-plaster and stone, wall/roof states; alternative plaster/roof variants pending. |
+| ✅ | BLD-000020 | Early Urban Rowhouse | 1686 | 630 | 174 | Two-storey narrow street-facing exterior; source-specific additional construction and damage stages pending. |
+
+[Blender pack](../../assets/blender/buildings/Early_Housing_002.blend) · [Android GLB pack](../../assets/runtime/buildings/Early_Housing_002.glb) · [actual contact sheet](../../assets/qa/early_housing_002_contact.jpg) · [validation manifest](../../assets/qa/early_housing_002_manifest.json) · [Blender source script](../../assets/authoring/early_housing_002.py). All 10 verified original primary housing shell forms: framed daub, adobe flat roof, stone slate, longhouse frame bays, open courtyard, fired brick, elevated stilt, turf hillside, plaster hipped roof, narrow two-storey urban. 484–1,686 R0 triangles, one shared material, zero degenerate triangles, 50 unique geometry hashes, 60 Blender source meshes incl. 10 masters and exact Godot import 50 runtime meshes; contact sheet inspected. R3 world-map symbolic representation not yet integrated; alternate states and physical Android testing explicitly outstanding.
+
+[Reusable asset validator](../../assets/authoring/validate_pack.py) compares real Godot import triangle counts with actual glTF buffer data, bounds/UV validity and unique hashes; does not prove physical FPS.
+
 ## Verification and next step
 
-All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000011 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000021 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
