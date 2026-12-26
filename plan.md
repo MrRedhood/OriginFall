@@ -640,3 +640,7 @@ A feature is **done** only if its data definition, runtime implementation, UI in
 - Confirm how much godlike intervention is allowed; default: no magical forced loyalty, peace or reproduction.
 - Confirm whether fictional species are present at game start or appear in special biomes/later eras.
 - Confirm official brand assets, package ID and signing identity before first public release.
+
+## 25. Resource ecosystem expansion (planning)
+
+See [OriginFall — 10,000+ Resource Ecosystem](docs/resource_ecosystem.md) for the separate approved resource planning document. The 30-category allocation totals **11,350** target resource types; all content counts are proposed, not implemented. The existing vision, milestones and definition of done remain unchanged.
