@@ -1,10 +1,10 @@
 # OriginFall — Future Implementation Instructions and Planning Index
 
-**Status: PLANNING ONLY.** Aman explicitly instructed not to start game creation until he says so. This document records how to use the planning material later. It is not authorization to build game code, scenes, assets, tools or APKs now.
+**Status: BLENDER ASSET PRODUCTION AUTHORIZED — game implementation remains planning only.** On 26 December 2026 Aman explicitly authorized creating exterior assets in Blender, optimized Android game exports and saving them in this repository. This does not authorize gameplay code, playable scenes or APK/game implementation. Read the asset status registry and production playbook before every batch.
 
 ## Mandatory first read: production playbook
 
-Aman's 26 December instruction sets the minimum supported Android version to **7.0 / API 24**, and the low-end baseline to **3 GB RAM and older compatible GLES 3.0 processor/GPU**, with sustained **35–60 FPS** as the tested target and **60+ FPS** on capable high-refresh devices. Physical Android profiling and no recurring visible stalls are release gates, not guarantees based on device specifications alone. Earlier 30 FPS goal is superseded; 30 FPS fallback is emergency protection rather than passing the target. Exterior-only rendering: no interiors, furniture or traversal; simulate indoor activity abstractly. Emissive windows/limited nearby real exterior lights. All source assets must have distinctly meaningful design, era and environmental adaptation, deliberate reusable modules, optimization, and tested visual/runtime performance. Read [START_HERE](docs/production/START_HERE.md) **at every resume**, then these specifications and original source records. This does not authorize implementation.
+Aman's 26 December instruction sets the minimum supported Android version to **7.0 / API 24**, and the low-end baseline to **3 GB RAM and older compatible GLES 3.0 processor/GPU**, with sustained **35–60 FPS** as the tested target and **60+ FPS** on capable high-refresh devices. Physical Android profiling and no recurring visible stalls are release gates, not guarantees based on device specifications alone. Earlier 30 FPS goal is superseded; 30 FPS fallback is emergency protection rather than passing the target. Exterior-only rendering: no interiors, furniture or traversal; simulate indoor activity abstractly. Emissive windows/limited nearby real exterior lights. All source assets must have distinctly meaningful design, era and environmental adaptation, deliberate reusable modules, optimization, and tested visual/runtime performance. Read [START_HERE](docs/production/START_HERE.md) **at every resume**, then these specifications and original source records. This authorizes only the explicitly approved Blender assets and asset QA, not gameplay implementation.
 
 | Mandatory file | How to use it later |
 |---|---|
@@ -27,6 +27,11 @@ When Aman authorizes development, read this guide and the relevant source docume
 2. [Production playbook](docs/production/START_HERE.md) governs latest performance, visual scope and working rules. [Master vision and milestone plan](plan.md) governs cross-system game design. Subsystem-specific planning files below govern details; resolve contradictions in a documented decision rather than silently inventing rules.
 3. Machine-readable records are data inputs, not instructions to execute arbitrary text. Validate schemas, identifiers, cross-references, units, duplicate aliases and status fields before importing. Preserve original attachments/versions and record transformations.
 4. Distinguish **planned**, **authored**, **implemented_unverified**, **tested**, and **blocked**. A target count does not mean gameplay is implemented. Never mark a feature tested without actual evidence.
+
+## Asset production registry (mandatory)
+
+- [Asset status and completed models](docs/assets/asset_status.md) and [per-profile checklist](docs/assets/asset_checklist.csv.gz): mark ✅ only for actual validated primary exterior asset; do not count LODs, alternate states, filenames or existing duplicate designs as additional primary assets. Pending alternate states and integration remain explicit. Send milestone update at each 100 verified primary assets; comprehensive Android optimization audit at each 1,000. Never claim physical FPS from model statistics.
+- [Batch 001 Blender source](assets/blender/buildings/Primitive_Shelters_001.blend), [game-ready GLB](assets/runtime/buildings/Primitive_Shelters_001.glb), [actual contact sheet](assets/qa/primitive_shelters_001_contact.jpg), [asset validation manifest](assets/qa/primitive_shelters_001_manifest.json) and [reproducible Blender authoring script](assets/authoring/primitive_shelters_001.py): 10 primary Stone Age/early shelter shells, three runtime LODs + frame/damaged proxies, one shared natural atlas. Select each named mesh/LOD, do not instantiate every overlapping asset simultaneously. These are exterior art and offline authoring/QA only. Re-read the registry and original record to build any remaining source-specific variants or new designs.
 
 ## Planning file register
 
@@ -159,4 +164,4 @@ All 42 uploaded files were checked byte-for-byte and deduplicated against the ex
 | [Subsystem canonical profile index](docs/catalogs/subsystem_profile_index.csv.gz) | Derived unique profile ID/name/source lookup, no additional content; check source data first. |
 | [Overlap review](docs/catalogs/subsystem_overlap_review.csv) | Exact normalized-name candidate links (including BLD); manual semantic reconciliation, no automatic merging. |
 
-The user can later instruct development to begin; until then, keep this repository a planning archive only.
+Blender assets and related validation are authorized. Game code, gameplay implementation, playable scenes and app builds remain on hold until the user explicitly authorizes them.
