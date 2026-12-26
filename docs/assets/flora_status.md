@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 200.** Source profiles PLT-000001–000217 (seventeen shared visual aliases, 200 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 210.** Source profiles PLT-000001–000229 (nineteen shared visual aliases, 210 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -398,3 +398,24 @@ Shared visuals (not new primaries): PLT204 Breadfruit tree → PLT021, PLT205 Ja
 [Editable Blender source](../../assets/blender/flora/Tropical_Arid_Shrub_Flora_020.blend) · [Runtime GLB](../../assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb) · [Actual master and R0 sheet](../../assets/qa/tropical_arid_shrub_flora_020_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/tropical_arid_shrub_flora_020_lods.jpg) · [Growth state sheet](../../assets/qa/tropical_arid_shrub_flora_020_states.jpg) · [32px projection](../../assets/qa/tropical_arid_shrub_flora_020_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Tropical_Arid_Shrub_Flora_020_map.png) · [Validation manifest](../../assets/qa/tropical_arid_shrub_flora_020_manifest.json).
 
 Original tropical woody plants, papaya, climbing and columnar cacti, thick succulent rosettes, dryland shrubs and heath plants with distinct exterior forms. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with species-specific masked world-space tree/shrub foliage, closed cactus and succulent geometry (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
+
+## Batch 021: coastal shrub, spice vines, trees and herbs
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000218 | Sea buckthorn | 700 | 248 | 168 | sea_buckthorn; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000221 | Vanilla orchid | 576 | 212 | 112 | vanilla_orchid; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000222 | Black pepper vine | 760 | 262 | 142 | black_pepper; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000223 | Cinnamon tree | 750 | 276 | 188 | cinnamon; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000224 | Clove tree | 730 | 276 | 188 | clove; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000225 | Nutmeg tree | 730 | 276 | 188 | nutmeg; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000226 | Cardamom | 668 | 282 | 162 | cardamom; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000227 | Ginger | 812 | 258 | 172 | ginger; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000228 | Turmeric | 548 | 222 | 142 | turmeric; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000229 | Saffron crocus | 540 | 232 | 80 | saffron_crocus; mature, juvenile, postharvest, dead. |
+
+Shared visuals (not new primaries): PLT219 Juniper shrub → PLT066 Juniper berry; PLT220 Blue agave → PLT212 Agave. Existing juniper_berry remains; new product mappings for browse/fiber/sap pending. Do not conflate distinct resource entries with visual aliases.
+
+[Editable Blender source](../../assets/blender/flora/Spice_Coastal_Herb_Flora_021.blend) · [Runtime GLB](../../assets/runtime/flora/Spice_Coastal_Herb_Flora_021.glb) · [Actual master and R0 sheet](../../assets/qa/spice_coastal_herb_flora_021_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/spice_coastal_herb_flora_021_lods.jpg) · [Growth state sheet](../../assets/qa/spice_coastal_herb_flora_021_states.jpg) · [32px projection](../../assets/qa/spice_coastal_herb_flora_021_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Spice_Coastal_Herb_Flora_021_map.png) · [Validation manifest](../../assets/qa/spice_coastal_herb_flora_021_manifest.json).
+
+Original coastal berry shrub, tropical climbing spice vines and woody spice trees, leaf-sheath herbs and saffron crocus with distinct botanical morphologies. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with species-specific masked world-space woody foliage, real opaque vine/herb leaf/flower geometry (not camera-facing billboards), no ecology simulation or measured physical Android FPS.

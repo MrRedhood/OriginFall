@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Giraffe_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Giraffe_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "8188edea55678f38930a3b0a99e7efdb84a65ce13fe5708b4883fb190a430f5f"
+    },
+    {
+      "path": "Giraffe_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "d77d8e180c2051e116909d5ba5123c005ea35804fa9a7df04d14f39d67bdd4ac"
+    },
+    {
+      "path": "Giraffe_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "c0f82299d0adb351686c5b36af97097b27c8f391a02f2e936bb665297abe24bc"
+    },
+    {
+      "path": "Giraffe_RIGGED.blend.part04",
+      "size": 555354,
+      "sha256": "98ef5c5ae59b79f6deb73916ce2e6915d1bf59e5f843ab2eb8c2517e4b11c5fd"
+    }
+  ],
+  "size": 11055354,
+  "sha256": "1721054c3a623ed4414c15c4b718da822c691b913f82d653cefad64711cec35e",
+  "note": "Lossless transport parts; join and verify before opening."
+}

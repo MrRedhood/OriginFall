@@ -2,11 +2,11 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 520.** 3120 named runtime meshes, plus 520 transparent map icons (all 520 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 540.** 3240 named runtime meshes, plus 540 transparent map icons (all 540 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 13. Combined primary asset count: 733.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 14. Combined primary asset count: 764.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
-**Verified flora primary models: 200.** 1200 named runtime botanical meshes and 200 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
+**Verified flora primary models: 210.** 1260 named runtime botanical meshes and 210 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -987,6 +987,44 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 
 [Blender source](../../assets/blender/buildings/Crop_Nurseries_052.blend) · [Runtime GLB](../../assets/runtime/buildings/Crop_Nurseries_052.glb) · [Actual intact sheet](../../assets/qa/crop_nurseries_052_contact.jpg) · [Condition sheet](../../assets/qa/crop_nurseries_052_states.jpg) · [Distance LOD sheet](../../assets/qa/crop_nurseries_052_lods.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Crop_Nurseries_052_map.png) · [QA manifest](../../assets/qa/crop_nurseries_052_manifest.json). 10 unique primary assets, 60 geometry fingerprints and actual Godot imports. No crop stock, breeding or game simulation, no physical device FPS claim.
 
+
+
+## ✅ Created primary exterior shells (Batch 053: Crop cultivation stations)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000521 | Wheat Cultivation Station | 1590 | 334 | 70 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000522 | Rice Cultivation Station | 1714 | 466 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000523 | Maize Cultivation Station | 1738 | 380 | 92 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000524 | Barley Cultivation Station | 1226 | 302 | 50 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000525 | Millet Cultivation Station | 1362 | 362 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000526 | Potato Cultivation Station | 1326 | 284 | 54 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000527 | Legume Cultivation Station | 1146 | 292 | 50 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000528 | Cotton Cultivation Station | 1954 | 342 | 70 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000529 | Flax Cultivation Station | 1280 | 350 | 50 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000530 | Vegetable Cultivation Station | 1242 | 330 | 60 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Crop_Cultivation_Stations_053.blend) · [Runtime GLB](../../assets/runtime/buildings/Crop_Cultivation_Stations_053.glb) · [Actual intact sheet](../../assets/qa/crop_cultivation_stations_053_contact.jpg) · [Condition sheet](../../assets/qa/crop_cultivation_stations_053_states.jpg) · [Distance LOD sheet](../../assets/qa/crop_cultivation_stations_053_lods.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Crop_Cultivation_Stations_053_map.png) · [QA manifest](../../assets/qa/crop_cultivation_stations_053_manifest.json). 10 unique primary exterior assets, 60 unique geometry fingerprints and actual Godot imports. No farming, logistics or physical device FPS claim.
+
+
+
+## ✅ Created primary exterior shells (Batch 054: Crop harvest handling yards)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000531 | Wheat Harvest Handling Yard | 1172 | 462 | 100 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000532 | Rice Harvest Handling Yard | 1304 | 436 | 158 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000533 | Maize Harvest Handling Yard | 1162 | 684 | 216 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000534 | Barley Harvest Handling Yard | 830 | 352 | 66 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000535 | Millet Harvest Handling Yard | 1010 | 512 | 178 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000536 | Potato Harvest Handling Yard | 1510 | 538 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000537 | Legume Harvest Handling Yard | 980 | 464 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000538 | Cotton Harvest Handling Yard | 1478 | 536 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000539 | Flax Harvest Handling Yard | 1168 | 596 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000540 | Vegetable Harvest Handling Yard | 1310 | 596 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Crop_Harvest_Handling_Yards_054.blend) · [Runtime GLB](../../assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb) · [Actual intact sheet](../../assets/qa/crop_harvest_handling_yards_054_contact.jpg) · [Condition sheet](../../assets/qa/crop_harvest_handling_yards_054_states.jpg) · [Distance LOD sheet](../../assets/qa/crop_harvest_handling_yards_054_lods.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Crop_Harvest_Handling_Yards_054_map.png) · [QA manifest](../../assets/qa/crop_harvest_handling_yards_054_manifest.json). 10 unique primary exterior assets, 60 unique geometry fingerprints and actual Godot imports. No farming, logistics or physical device FPS claim.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000521 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000541 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

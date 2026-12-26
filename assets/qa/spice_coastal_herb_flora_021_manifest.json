@@ -1,0 +1,1807 @@
+{
+  "pack": "Spice, Coastal and Herb Flora 021",
+  "records": [
+    {
+      "id": "PLT-000218",
+      "name": "Sea buckthorn",
+      "resource_reference": null,
+      "archetype": "sea_buckthorn",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct coastal shrub, spice tree, climbing vine, rhizomatous herb and crocus visual forms; common-name taxa pending. Climbing support is external, no underground rhizome assets or gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4896,
+          "vertices": 5729
+        },
+        "R0": {
+          "triangles": 700,
+          "vertices": 819
+        },
+        "R1": {
+          "triangles": 248,
+          "vertices": 312
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 210
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 186,
+          "vertices": 234
+        },
+        "harvested": {
+          "triangles": 32,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 32,
+          "vertices": 24
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -1.8245950937271118,
+            -0.01207677647471428,
+            -1.6165692806243896
+          ],
+          "bounds_max": [
+            2.073754072189331,
+            2.9968361854553223,
+            1.7783845663070679
+          ],
+          "triangles": 700,
+          "vertices": 1064,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "795b80b7c00ce99c595881ab250750b31fb05acc611ba018fa4fbe67debc25c7",
+          "uv_and_position_sha256": "d65f07d9cfa85c6292885714554bb49ee8ba3fc7b1805d8bc682934fa75a86e9",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -1.6392323970794678,
+            -0.008593928068876266,
+            -1.5072288513183594
+          ],
+          "bounds_max": [
+            1.622538447380066,
+            3.030441999435425,
+            1.9110493659973145
+          ],
+          "triangles": 248,
+          "vertices": 360,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "be57f68de1f287ede1ffec9777f31601f5f3293018d8187a33f61f8c57fd072b",
+          "uv_and_position_sha256": "b9960dcf876d79670b1cac1a295da4b29d9f3a11000f367e8b767a4533dbcb06",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -1.7453714609146118,
+            -0.008593928068876266,
+            -1.082327127456665
+          ],
+          "bounds_max": [
+            1.68085515499115,
+            2.7719454765319824,
+            2.0351085662841797
+          ],
+          "triangles": 168,
+          "vertices": 246,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b1d6103644dcac6f38984779833f56a0646b42d96e48e24c2869bec9346b52a0",
+          "uv_and_position_sha256": "fb48d47a786a6d094fb5cc1986c54649a9666f43cb68d5048e929505c5dec065",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.4587019085884094,
+            0.006205219775438309,
+            -0.2852194905281067
+          ],
+          "bounds_max": [
+            0.4529271721839905,
+            0.7344071865081787,
+            0.5320730209350586
+          ],
+          "triangles": 186,
+          "vertices": 270,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "759c1c3188b3cb7b3a15492132044ca89676b32e0d7b60d631778b93bb193953",
+          "uv_and_position_sha256": "d4423d6a10e954d6ccf38beb765a378a3fe95a6df63a1543e42931c0f4b9b8d3",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.04657182842493057,
+            0.009999999776482582,
+            -0.04606262966990471
+          ],
+          "bounds_max": [
+            0.0479518286883831,
+            0.30000001192092896,
+            0.042644575238227844
+          ],
+          "triangles": 32,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f760cafe33c88421c592aae2356908e4acb53e0d97c6ba0e9aa29683e78e58be",
+          "uv_and_position_sha256": "724b6abd92acaa95ec883c5137294d39f60c6efa0788800e9732d97d2727b95c",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -1.137220859527588,
+            -0.008593928068876266,
+            -1.0200694799423218
+          ],
+          "bounds_max": [
+            0.9703726172447205,
+            2.4515562057495117,
+            1.2043999433517456
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5f3212efd2a960223c5d5ce3776381c4569fdbc24c84f15609356b0f21d241b5",
+          "uv_and_position_sha256": "ee0b6288a4329aa11a581b70512c94ff68dc2620327034dddd4e489038ec4061",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "berries",
+        "oil"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible coastal or open temperate shrub habitat; no universal coastal placement"
+    },
+    {
+      "id": "PLT-000221",
+      "name": "Vanilla orchid",
+      "resource_reference": null,
+      "archetype": "vanilla_orchid",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct coastal shrub, spice tree, climbing vine, rhizomatous herb and crocus visual forms; common-name taxa pending. Climbing support is external, no underground rhizome assets or gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2466,
+          "vertices": 1815
+        },
+        "R0": {
+          "triangles": 576,
+          "vertices": 468
+        },
+        "R1": {
+          "triangles": 212,
+          "vertices": 168
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 88
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 78,
+          "vertices": 66
+        },
+        "harvested": {
+          "triangles": 16,
+          "vertices": 12
+        },
+        "dead": {
+          "triangles": 76,
+          "vertices": 42
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.5854982137680054,
+            -0.17163828015327454,
+            -0.5705063939094543
+          ],
+          "bounds_max": [
+            0.6200000047683716,
+            1.8474658727645874,
+            0.5976207256317139
+          ],
+          "triangles": 576,
+          "vertices": 996,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e30ba4585ef0ce4e70040816793ef64db5fdb9b5799f9244dc22a74ec0cd4b7b",
+          "uv_and_position_sha256": "3a514e23f282ba013bf3bb7a7cee04febb51bd23618604e471fa50ea062103c4",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.5854982137680054,
+            -0.005909757222980261,
+            -0.4399006962776184
+          ],
+          "bounds_max": [
+            0.6200000047683716,
+            1.8451508283615112,
+            0.5076016187667847
+          ],
+          "triangles": 212,
+          "vertices": 366,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5707b1342666cb638c69bb7c90f284efaa3e1b6609b7111aa29c0f89f82b35b9",
+          "uv_and_position_sha256": "c065a03301956baf460627b5725bfcfb9dfc05f1b0cc78434a9910fd8c0393aa",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.50716632604599,
+            -0.004182370379567146,
+            -0.47873032093048096
+          ],
+          "bounds_max": [
+            0.6200000047683716,
+            1.8441671133041382,
+            0.5075787305831909
+          ],
+          "triangles": 112,
+          "vertices": 208,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "96c67abd3fb598cf015947227b55a69962beb7ffa2bbb9239979846d967b8b6d",
+          "uv_and_position_sha256": "14a535d69e8aff97c4be213d8e1aa65e0c80a46922c7ca36b80dbd055173fe3d",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.1639874130487442,
+            -0.0016155389603227377,
+            -0.12342819571495056
+          ],
+          "bounds_max": [
+            0.1736000031232834,
+            0.45241686701774597,
+            0.1205296739935875
+          ],
+          "triangles": 78,
+          "vertices": 123,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c30dcf1e54f50e1e134ef9bc91dfd1fbbdd88dcc9a542cd3053c5d49fdd521c4",
+          "uv_and_position_sha256": "c485ec9c4e724fdbd364362ff22e12a51b8b8b7f8984782f7f030a83d1c2f4ef",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.02006235159933567,
+            0.003561113029718399,
+            -0.07470078766345978
+          ],
+          "bounds_max": [
+            0.10250227898359299,
+            0.28959494829177856,
+            0.015891479328274727
+          ],
+          "triangles": 16,
+          "vertices": 36,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4ddda75bdebb827cf64563a11a0c71e30df0511e122eed63536d4050f34b9c98",
+          "uv_and_position_sha256": "e2704d04e2dd795b53216819fb876650d0d6802d995a2eb57d07aab72e5f38d5",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.1571994125843048,
+            -0.0063078878447413445,
+            -0.14994780719280243
+          ],
+          "bounds_max": [
+            0.1316315233707428,
+            1.8451149463653564,
+            0.1405198574066162
+          ],
+          "triangles": 76,
+          "vertices": 156,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1c6f57e4fc6967e0e3dc3a8f3f657d552775b5ed91d96a531f88432cef1a2f87",
+          "uv_and_position_sha256": "d9c6cd1f66f32ed4bdf374ec75f45c2c42ffcc0d188ee2c7c152e78fc8eff0a3",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "vanilla pods"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "warm humid tropical climate, climbing host/support external to the asset"
+    },
+    {
+      "id": "PLT-000222",
+      "name": "Black pepper vine",
+      "resource_reference": null,
+      "archetype": "black_pepper",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct coastal shrub, spice tree, climbing vine, rhizomatous herb and crocus visual forms; common-name taxa pending. Climbing support is external, no underground rhizome assets or gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4986,
+          "vertices": 2967
+        },
+        "R0": {
+          "triangles": 760,
+          "vertices": 510
+        },
+        "R1": {
+          "triangles": 262,
+          "vertices": 183
+        },
+        "R2": {
+          "triangles": 142,
+          "vertices": 111
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 86,
+          "vertices": 75
+        },
+        "harvested": {
+          "triangles": 8,
+          "vertices": 6
+        },
+        "dead": {
+          "triangles": 38,
+          "vertices": 21
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.7279093265533447,
+            -0.009246891364455223,
+            -0.7094274163246155
+          ],
+          "bounds_max": [
+            0.769599974155426,
+            2.1872167587280273,
+            0.7427535653114319
+          ],
+          "triangles": 760,
+          "vertices": 1438,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "924ed6f87814a7049367b9699e061e421637f62522bdae0eca13a9aa77bf58b6",
+          "uv_and_position_sha256": "53f40aac5e2ed9b0e64949bb0c99d00565eb446bbc7ff479eeb9ec3407aa6468",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.7224718332290649,
+            -0.018315032124519348,
+            -0.5948262810707092
+          ],
+          "bounds_max": [
+            0.769599974155426,
+            1.9842900037765503,
+            0.47627341747283936
+          ],
+          "triangles": 262,
+          "vertices": 504,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7e5b01c40107d7fe5f8142d29ca2355d1c2f027dec48053a99234554c7e027a8",
+          "uv_and_position_sha256": "3c7113eb154066f2308de70638bbdc6bc092c7df9db1a2510bb0da2db6dd6b9d",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.7004815936088562,
+            -0.003018422285094857,
+            -0.6617223620414734
+          ],
+          "bounds_max": [
+            0.769599974155426,
+            1.982359766960144,
+            0.5197683572769165
+          ],
+          "triangles": 142,
+          "vertices": 282,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "db8c76585bb7eecedbda3d5582a9329e3ed1348ddc350db1adabff95ec8dd07f",
+          "uv_and_position_sha256": "a306f9961b6aadf5d988bac6a63f558261a70305de6e5456986db9eb2cfe7107",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.20229211449623108,
+            -0.0012695097830146551,
+            -0.1665513515472412
+          ],
+          "bounds_max": [
+            0.215488001704216,
+            0.5358409881591797,
+            0.13335655629634857
+          ],
+          "triangles": 86,
+          "vertices": 180,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "16e61c65c09c0f15ac56669028a227eb0a88e7fd042b03248cb9fc5509e4cccd",
+          "uv_and_position_sha256": "22a235c331543f5ce639c113738f85ec5e5069e8e52cd7796906e5d434a78209",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.01963265985250473,
+            0.004965766333043575,
+            -0.08882340788841248
+          ],
+          "bounds_max": [
+            0.12130334973335266,
+            0.342557817697525,
+            0.01201271079480648
+          ],
+          "triangles": 8,
+          "vertices": 18,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a9f6ef16bac65db340583159143d8c1d06e9bef640b46570d637af77558bc5a3",
+          "uv_and_position_sha256": "b17196bcac20b1f23ca0da724c18c7a27566fbcfd08d428d69e94d6d17bb6a33",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.11207174509763718,
+            -0.004389799199998379,
+            -0.17425081133842468
+          ],
+          "bounds_max": [
+            0.1532527059316635,
+            1.9842900037765503,
+            0.17132921516895294
+          ],
+          "triangles": 38,
+          "vertices": 78,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "698062df4c7c18ec77b88d9089e7a8ae2eae9c57d73982ea9cd72df9b6973617",
+          "uv_and_position_sha256": "d6a34d2c1141fcce5b4a235272e1b00b57edd961264acb1d4649b460157c8027",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "peppercorns"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "warm humid tropical climate, climbing host/support external to the asset"
+    },
+    {
+      "id": "PLT-000223",
+      "name": "Cinnamon tree",
+      "resource_reference": null,
+      "archetype": "cinnamon",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct coastal shrub, spice tree, climbing vine, rhizomatous herb and crocus visual forms; common-name taxa pending. Climbing support is external, no underground rhizome assets or gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4068,
+          "vertices": 4600
+        },
+        "R0": {
+          "triangles": 750,
+          "vertices": 813
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 328
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 222
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 214,
+          "vertices": 250
+        },
+        "harvested": {
+          "triangles": 32,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 40
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -4.097754955291748,
+            -0.030920272693037987,
+            -4.625699043273926
+          ],
+          "bounds_max": [
+            4.120662689208984,
+            7.906692981719971,
+            3.8860180377960205
+          ],
+          "triangles": 750,
+          "vertices": 1142,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7d252c202b0dcf4c940e3baebfe53beb90ffd7ed1454d84d1d19a16dc1271fe2",
+          "uv_and_position_sha256": "33112391cf09609e79ceeb262983cf9385f407018341ebf3b5b1b55701ab840c",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -4.004801273345947,
+            0.0010551875457167625,
+            -3.2943472862243652
+          ],
+          "bounds_max": [
+            3.5988805294036865,
+            7.76784086227417,
+            4.187385559082031
+          ],
+          "triangles": 276,
+          "vertices": 412,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "8d4e09e456867144c4ec4c366d08e2ca54933d4122df9d72601f54a28968da7d",
+          "uv_and_position_sha256": "07ba1381ca9795438b694c79adb0ec55fab7fc82a92d4a8e673e728412deeea2",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -4.224321365356445,
+            0.0029077264480292797,
+            -2.807426691055298
+          ],
+          "bounds_max": [
+            3.823225975036621,
+            7.582576274871826,
+            3.7605109214782715
+          ],
+          "triangles": 188,
+          "vertices": 288,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ad0c17e8071b00cd4a014cb133cdae06b4e87f128fced36b6212d6dfbb149d23",
+          "uv_and_position_sha256": "7bf230f181d633731904d9439dba5eea33a7e3bf8bafc6ad35c3aeed0eb56c91",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -1.1546345949172974,
+            0.0074577247723937035,
+            -0.6972138285636902
+          ],
+          "bounds_max": [
+            1.0023908615112305,
+            2.114337921142578,
+            0.9634149074554443
+          ],
+          "triangles": 214,
+          "vertices": 322,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "840a8b0e2caee7f46e8a67b25a290ac97cb6cc781cf1f4fe2e91a04196e27eb2",
+          "uv_and_position_sha256": "f47e511c574da31cf39e52ff77b4abfea72ef31c5a4b7af29ba487980c131693",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.2041846364736557,
+            0.009999999776482582,
+            -0.2041894495487213
+          ],
+          "bounds_max": [
+            0.19855448603630066,
+            0.8399999737739563,
+            0.21532416343688965
+          ],
+          "triangles": 32,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e09a2b9679d4dbed67fe74239d57b0f4b6db9908bc23b31766e5dabbbed1a8d9",
+          "uv_and_position_sha256": "a69018ee54f886dbd3bcf48884f32920ffc1e41849ed141508cf418df9291c49",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -2.7553858757019043,
+            0.0010551875457167625,
+            -2.0232884883880615
+          ],
+          "bounds_max": [
+            1.928974986076355,
+            6.652115821838379,
+            2.5875730514526367
+          ],
+          "triangles": 60,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7fcc87cac39d4fbfd7477519597ccbdcfa88ea85681a5d681a5dca00843ba997",
+          "uv_and_position_sha256": "4b292fcd16e5328ad998fa0bfc1c4bbee34dee873be21627d16f9439fe62593f",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "bark spice"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible tropical soil and moisture; no underground rhizome meshes"
+    },
+    {
+      "id": "PLT-000224",
+      "name": "Clove tree",
+      "resource_reference": null,
+      "archetype": "clove",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct coastal shrub, spice tree, climbing vine, rhizomatous herb and crocus visual forms; common-name taxa pending. Climbing support is external, no underground rhizome assets or gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4036,
+          "vertices": 4582
+        },
+        "R0": {
+          "triangles": 730,
+          "vertices": 801
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 328
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 222
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 214,
+          "vertices": 250
+        },
+        "harvested": {
+          "triangles": 32,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 40
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -3.873598575592041,
+            0.0012461496517062187,
+            -3.579108238220215
+          ],
+          "bounds_max": [
+            3.6233575344085693,
+            9.853595733642578,
+            3.683365821838379
+          ],
+          "triangles": 730,
+          "vertices": 1106,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "22e99a9769cba48fd915f349e93e881dcbe9491c1d9253f8d621690ddfd78151",
+          "uv_and_position_sha256": "719a415f34f57f8aa35d7534202c375826d69bd7059c298c1e904f6e469e9829",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -3.5671513080596924,
+            0.0024474221281707287,
+            -2.772886276245117
+          ],
+          "bounds_max": [
+            3.50788950920105,
+            9.838982582092285,
+            2.957392454147339
+          ],
+          "triangles": 276,
+          "vertices": 412,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d7a5c45e336a62fab056aef4a9272c85d37063bb23a04255ad6d0172ac4517a2",
+          "uv_and_position_sha256": "742a964ccc4ebd652a7ebe6d3fa5df0ad25b2cb93fe364f2bc6e0886b878a00e",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -3.580582857131958,
+            0.0009358152747154236,
+            -2.93021297454834
+          ],
+          "bounds_max": [
+            4.238198280334473,
+            10.086559295654297,
+            2.624199867248535
+          ],
+          "triangles": 188,
+          "vertices": 288,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a2163e3aa683c38912a7c825ea9782889072f6f0d05e636d4fb2d9986db9eacc",
+          "uv_and_position_sha256": "5541ac227710ef45f219c9049ba2ca5c9d761b0123464b1f858bf8478683ae9c",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.9588608741760254,
+            0.007859556004405022,
+            -0.7452505230903625
+          ],
+          "bounds_max": [
+            0.979580819606781,
+            2.615440845489502,
+            0.6411198377609253
+          ],
+          "triangles": 214,
+          "vertices": 322,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a862a61b28af3246f1625a5fe80cb6ed59fcbe3ecfbed2725e74574ffff9a48b",
+          "uv_and_position_sha256": "4f7e27856e4d5552fffe23331d8e7f90fcc68dfcb5a2aecf73d3a061138d3ffb",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.23045308887958527,
+            0.009999999776482582,
+            -0.20748314261436462
+          ],
+          "bounds_max": [
+            0.2146451622247696,
+            1.031999945640564,
+            0.20696720480918884
+          ],
+          "triangles": 32,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "28f6356c9b08e9689741a2001f05917d709a0b6c1d6381c5e773c07c77f75c47",
+          "uv_and_position_sha256": "2333e330eb044033e6629af9d2de5270cf1319790c31d31f42581647f99179fc",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -1.9506597518920898,
+            0.0024474221281707287,
+            -0.9226477146148682
+          ],
+          "bounds_max": [
+            1.8883068561553955,
+            8.34524154663086,
+            1.510151743888855
+          ],
+          "triangles": 60,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1e77a21bc835678298b63ca42c451b63d256ea69b6a08d10c606216f458516f6",
+          "uv_and_position_sha256": "bd38ba7d6622f32a7b62aee4ae8349cac00d3ca18826687f2a192222cb2e7a81",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "flower buds"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible tropical soil and moisture; no underground rhizome meshes"
+    },
+    {
+      "id": "PLT-000225",
+      "name": "Nutmeg tree",
+      "resource_reference": null,
+      "archetype": "nutmeg",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct coastal shrub, spice tree, climbing vine, rhizomatous herb and crocus visual forms; common-name taxa pending. Climbing support is external, no underground rhizome assets or gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4036,
+          "vertices": 4582
+        },
+        "R0": {
+          "triangles": 730,
+          "vertices": 801
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 328
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 222
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 214,
+          "vertices": 250
+        },
+        "harvested": {
+          "triangles": 32,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 40
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -5.7061262130737305,
+            -0.005377601832151413,
+            -5.5699992179870605
+          ],
+          "bounds_max": [
+            5.17308235168457,
+            9.621676445007324,
+            5.19732141494751
+          ],
+          "triangles": 730,
+          "vertices": 1106,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "eb1aa5138bdcc105d60c0d3453264b1fce9b966c35fc221bba03dcc20b5a0016",
+          "uv_and_position_sha256": "bae69c53dd4fd7307af7999137c5363abe4d37815ad8173308318d1ae9ef8c0d",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -5.227479457855225,
+            -0.0022602733224630356,
+            -4.166285991668701
+          ],
+          "bounds_max": [
+            5.482661247253418,
+            9.710803031921387,
+            5.169204235076904
+          ],
+          "triangles": 276,
+          "vertices": 412,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "09f1de9069056e618d1f270a167ff51c8e3fec2c28d8f888e1d31d7ea3bd7266",
+          "uv_and_position_sha256": "7589b6964c5381fd68d185b350e19193158b64161d4af5a6eb7fa5e71c7e703c",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -5.582730293273926,
+            -0.0022602733224630356,
+            -3.6185829639434814
+          ],
+          "bounds_max": [
+            5.791492462158203,
+            10.045610427856445,
+            4.487388610839844
+          ],
+          "triangles": 188,
+          "vertices": 288,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ba7e1c4bdaca7c1bc1a91cf8b9a3eb2cff7218dc10693740bd65fbd747fb102a",
+          "uv_and_position_sha256": "eb68687cd8aa73d0e9b07d81290234b287b04b72ca4b93629cdf6d5cb5b0f215",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -1.429046630859375,
+            0.006527993828058243,
+            -0.9555613994598389
+          ],
+          "bounds_max": [
+            1.5318591594696045,
+            2.617155075073242,
+            1.1820961236953735
+          ],
+          "triangles": 214,
+          "vertices": 322,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4c9e9debfbf5c19b35a8e809116a0a1e0df934b57e31701cc678775ed49e51aa",
+          "uv_and_position_sha256": "80669f3df9f635ee4b5569ba7785094e3b60e56352ad63e5734c5ba856c82106",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.2915003001689911,
+            0.009999999776482582,
+            -0.3036666512489319
+          ],
+          "bounds_max": [
+            0.2870933711528778,
+            1.0920000076293945,
+            0.2959666848182678
+          ],
+          "triangles": 32,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7928cfdb52bcb41739d8c4ed145598b02707af598a2bd044dceaf9cff67fb424",
+          "uv_and_position_sha256": "e387823049617f003f940f61d0e96bc9a12d1da7f0841e61ab3010f406dd97bb",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -3.497107744216919,
+            -0.0022602733224630356,
+            -2.155576229095459
+          ],
+          "bounds_max": [
+            3.233647346496582,
+            8.467877388000488,
+            2.908029556274414
+          ],
+          "triangles": 60,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "8afdbf47d53df99a4ff43c4576fb979566be6bd63a8093e9db70a102cbf0721c",
+          "uv_and_position_sha256": "a2dca7d7e735feb5e28fb361ec7038d820be5fee0f4dd94eb11fa7161b748ffe",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "seeds",
+        "mace"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible tropical soil and moisture; no underground rhizome meshes"
+    },
+    {
+      "id": "PLT-000226",
+      "name": "Cardamom",
+      "resource_reference": null,
+      "archetype": "cardamom",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct coastal shrub, spice tree, climbing vine, rhizomatous herb and crocus visual forms; common-name taxa pending. Climbing support is external, no underground rhizome assets or gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 3560,
+          "vertices": 2634
+        },
+        "R0": {
+          "triangles": 668,
+          "vertices": 510
+        },
+        "R1": {
+          "triangles": 282,
+          "vertices": 222
+        },
+        "R2": {
+          "triangles": 162,
+          "vertices": 123
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 124,
+          "vertices": 108
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 42,
+          "vertices": 27
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.9054622054100037,
+            -0.001376355066895485,
+            -0.9213790893554688
+          ],
+          "bounds_max": [
+            0.857312798500061,
+            1.895551085472107,
+            0.7851269245147705
+          ],
+          "triangles": 668,
+          "vertices": 1050,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4ba7183656d712d1e516e754521f29d14feb0fc2712f2ee43f7f772ca29d146a",
+          "uv_and_position_sha256": "d8c27e0537e171f5158c3f6c94e931db8b4e0e6f335f0d8e0e8a5195259f8a7d",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.9054622054100037,
+            -0.0005393484607338905,
+            -0.8631598949432373
+          ],
+          "bounds_max": [
+            0.819690465927124,
+            1.7256594896316528,
+            0.7806665897369385
+          ],
+          "triangles": 282,
+          "vertices": 513,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "fa38e2427e487db9b21e77156a34100987589d1e114f1bd1e2aeef6333fb263b",
+          "uv_and_position_sha256": "d4e00d4e1c6ef0a485c330f3013dbb6e3f91b332580cbda229fd9a46c72c06ca",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.9053890705108643,
+            -0.0021056076511740685,
+            -0.8187364935874939
+          ],
+          "bounds_max": [
+            0.819448709487915,
+            1.6933255195617676,
+            0.7782989144325256
+          ],
+          "triangles": 162,
+          "vertices": 318,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c2e6068ae8215d353424e494288687c52d57005a8af7283a37db004c50ab1d0b",
+          "uv_and_position_sha256": "8b9b4caf78ea3a00a58b11f28e2ee29a6f47d4b4b57d1fba0f0f29cae7f01e4b",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.25358283519744873,
+            0.009286019019782543,
+            -0.24172300100326538
+          ],
+          "bounds_max": [
+            0.22968804836273193,
+            0.4214625954627991,
+            0.13794979453086853
+          ],
+          "triangles": 124,
+          "vertices": 222,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ac9d98ccdf2e8623834ba90273cee976cef244fc1cc91ef0a726d73f5326a7ee",
+          "uv_and_position_sha256": "78e890cd0c55751b79711321d09b63bf1e467b4f21a031ef9443bd2dca3dd39b",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.08301728218793869,
+            0.0035053505562245846,
+            -0.07376664876937866
+          ],
+          "bounds_max": [
+            0.09494389593601227,
+            0.15061147511005402,
+            0.09690891206264496
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b261a1aea76aa6c17416636bfe25c3dc544a5747bf14586fd85dafadc8c3d20b",
+          "uv_and_position_sha256": "2d325497ca26638172d3c56831244b8a343d9b32ff378b1c3c7838ce3fb8518d",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.16535302996635437,
+            0.006845436990261078,
+            -0.15083029866218567
+          ],
+          "bounds_max": [
+            0.2134411782026291,
+            1.635302186012268,
+            0.2141248881816864
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "54f66bb8e74a0f93e1bc14a94721e513e1ab449ae287899e3f9dcbecc4892521",
+          "uv_and_position_sha256": "a9b0e8d18c7f2d3d401f9f1b2f56f1f45029bf028452f39ab284bc506faa73d9",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "seed pods"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible tropical soil and moisture; no underground rhizome meshes"
+    },
+    {
+      "id": "PLT-000227",
+      "name": "Ginger",
+      "resource_reference": null,
+      "archetype": "ginger",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct coastal shrub, spice tree, climbing vine, rhizomatous herb and crocus visual forms; common-name taxa pending. Climbing support is external, no underground rhizome assets or gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4266,
+          "vertices": 3291
+        },
+        "R0": {
+          "triangles": 812,
+          "vertices": 653
+        },
+        "R1": {
+          "triangles": 258,
+          "vertices": 206
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 128
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 124,
+          "vertices": 108
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 42,
+          "vertices": 27
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.4384751617908478,
+            0.008391928859055042,
+            -0.4466779828071594
+          ],
+          "bounds_max": [
+            0.4205050468444824,
+            0.9651015400886536,
+            0.3897900879383087
+          ],
+          "triangles": 812,
+          "vertices": 1205,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7f9dad2a33346173d14ca860c0425d2a3f1e3ceeb3a15b39723e8e440e096cfd",
+          "uv_and_position_sha256": "60cb61448f987135bdd579854a7de4d17e53ec47429fa75ca3a48ba157f732fb",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.4384751617908478,
+            0.008513101376593113,
+            -0.423579603433609
+          ],
+          "bounds_max": [
+            0.4011240303516388,
+            0.877859890460968,
+            0.39064913988113403
+          ],
+          "triangles": 258,
+          "vertices": 461,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "fdcb3ef225de014c86244ec5e601c22ec9a36adb839b10d130ba7c1d372a39b6",
+          "uv_and_position_sha256": "e9cefa426c2ce47a63ed8fd3ab21a482e6b29f6d434b92d7488c155f059bf803",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.43840450048446655,
+            0.008513101376593113,
+            -0.42352914810180664
+          ],
+          "bounds_max": [
+            0.4008844494819641,
+            0.778712809085846,
+            0.2336626946926117
+          ],
+          "triangles": 172,
+          "vertices": 326,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "fc414d3b38134fdd756c5ff3c9f417f40f0167992ea5d73210c47b26ed189a91",
+          "uv_and_position_sha256": "27399be1cf0fcbb22c4415405d042fba1296a84198775b8d3042002ca7083658",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.1228247806429863,
+            0.009566176682710648,
+            -0.1186392605304718
+          ],
+          "bounds_max": [
+            0.11248798668384552,
+            0.21428047120571136,
+            0.06579974293708801
+          ],
+          "triangles": 124,
+          "vertices": 222,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "8282f839944b07e52c2416bc5029118d5b0fd1a775a5c8ce35870441b4182280",
+          "uv_and_position_sha256": "7e0d9bd8a805e6e540c4db4a6147a068f7ca607aff137c64a024f910c73d4e42",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.043648552149534225,
+            0.0068364012986421585,
+            -0.039429809898138046
+          ],
+          "bounds_max": [
+            0.05724746361374855,
+            0.0770462304353714,
+            0.057390209287405014
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3571abe05d232a6529d923466b4451ced70ab288846b723a7ee867f59f0ae0f9",
+          "uv_and_position_sha256": "28a96267462c6d45b3e361016c9e54316dfe3c9d9308a12f0cd5d305a2823829",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.09676993638277054,
+            0.008513101376593113,
+            -0.08810866624116898
+          ],
+          "bounds_max": [
+            0.12933382391929626,
+            0.8395772576332092,
+            0.12922970950603485
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7028a98bcf5a99a513f2e96d7821b4c6013c93653ecc9696521baa0d7ebc83f0",
+          "uv_and_position_sha256": "96121df4a7c955b917992e8cb4f0ff74702709559dc8aa6152de4a198fdf4fb4",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "rhizomes"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible tropical soil and moisture; no underground rhizome meshes"
+    },
+    {
+      "id": "PLT-000228",
+      "name": "Turmeric",
+      "resource_reference": null,
+      "archetype": "turmeric",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct coastal shrub, spice tree, climbing vine, rhizomatous herb and crocus visual forms; common-name taxa pending. Climbing support is external, no underground rhizome assets or gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2860,
+          "vertices": 2342
+        },
+        "R0": {
+          "triangles": 548,
+          "vertices": 473
+        },
+        "R1": {
+          "triangles": 222,
+          "vertices": 200
+        },
+        "R2": {
+          "triangles": 142,
+          "vertices": 121
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 124,
+          "vertices": 108
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 42,
+          "vertices": 27
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.7197205424308777,
+            0.00768799614161253,
+            -0.7319084405899048
+          ],
+          "bounds_max": [
+            0.6752113699913025,
+            1.3688236474990845,
+            0.6148834228515625
+          ],
+          "triangles": 548,
+          "vertices": 773,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "215b97874b420727a52922cd47673f0c7a57325136a10b84219ffc1bb3236ad9",
+          "uv_and_position_sha256": "025934dfa10e2877b8efb6bdfeb9f7ea62773bed63a4e87c8cfc7d27108f67d3",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.7197275161743164,
+            0.007677059154957533,
+            -0.674449622631073
+          ],
+          "bounds_max": [
+            0.6479126214981079,
+            1.2487396001815796,
+            0.6149101853370667
+          ],
+          "triangles": 222,
+          "vertices": 383,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9bba415bdda6b2903814dad58eeeedd62663a90dd372d450bc77e3eb1be1be22",
+          "uv_and_position_sha256": "b0d4a2cb5055f50a8600fb7362801c90c8d4eff882b8588996ae2805cbb18375",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.7196611762046814,
+            0.007951824925839901,
+            -0.6268004179000854
+          ],
+          "bounds_max": [
+            0.6476913690567017,
+            1.2072806358337402,
+            0.6146553754806519
+          ],
+          "triangles": 142,
+          "vertices": 268,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a0282d90e1c35f011fc45e45d9c7a08c2c9f4b2036850dddb6ff209873c98318",
+          "uv_and_position_sha256": "ef1f77280e35099885f1c50d7c52b93ad5c9f739f78a987cc30b7dff80f4fa08",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.2015722095966339,
+            0.009408322162926197,
+            -0.18888016045093536
+          ],
+          "bounds_max": [
+            0.1815754473209381,
+            0.30731964111328125,
+            0.11091697216033936
+          ],
+          "triangles": 124,
+          "vertices": 222,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "abba73b07b3bd43b1596d1593cf1590a31a4b081ec330dbb52ea97224e8f53c3",
+          "uv_and_position_sha256": "48313a751c55fdb0a0775d3fd547a81ac9069ff65ca866b410d2ee2bdd95268c",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.05752847343683243,
+            0.002948183100670576,
+            -0.05541446432471275
+          ],
+          "bounds_max": [
+            0.07932586222887039,
+            0.10312850028276443,
+            0.07857877016067505
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "74c1084065b5430f43cb7b6a3365a23df12cd06d308d5834455401f4b00057ed",
+          "uv_and_position_sha256": "d9913d6118cf6631b13f6f8c3718b6925202a4af8c70429b97009fc6e20843eb",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.0935327485203743,
+            0.007940157316625118,
+            -0.08554887771606445
+          ],
+          "bounds_max": [
+            0.1260756552219391,
+            1.122187852859497,
+            0.12608487904071808
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ebd73fad9408b51c86a279b2c8084c6f980758e384e31415529b3cda56863a70",
+          "uv_and_position_sha256": "dc0dd6d4389b436120b991dd70a4d3e645c958d59e0bbf310c058208f3eceec1",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "rhizomes"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible tropical soil and moisture; no underground rhizome meshes"
+    },
+    {
+      "id": "PLT-000229",
+      "name": "Saffron crocus",
+      "resource_reference": null,
+      "archetype": "saffron_crocus",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct coastal shrub, spice tree, climbing vine, rhizomatous herb and crocus visual forms; common-name taxa pending. Climbing support is external, no underground rhizome assets or gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1812,
+          "vertices": 1516
+        },
+        "R0": {
+          "triangles": 540,
+          "vertices": 498
+        },
+        "R1": {
+          "triangles": 232,
+          "vertices": 237
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 90
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 40,
+          "vertices": 45
+        },
+        "harvested": {
+          "triangles": 32,
+          "vertices": 36
+        },
+        "dead": {
+          "triangles": 72,
+          "vertices": 81
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.11124644428491592,
+            0.004421555902808905,
+            -0.13908907771110535
+          ],
+          "bounds_max": [
+            0.12981200218200684,
+            0.21366362273693085,
+            0.12943877279758453
+          ],
+          "triangles": 540,
+          "vertices": 642,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "8a405469b2322abe2cbcc2bb0125f920a73d1f93b5cf6dae282faf2b5b3c4843",
+          "uv_and_position_sha256": "ce4b218cf18fa8d429055962a59579cab53d34ee11fc74d88b8539c532e4d881",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.11124644428491592,
+            0.004421555902808905,
+            -0.11600331217050552
+          ],
+          "bounds_max": [
+            0.12981200218200684,
+            0.21366362273693085,
+            0.12943877279758453
+          ],
+          "triangles": 232,
+          "vertices": 333,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d6cf8f14c03bbe9ce0c57a0a57c174dcf548a3d357ad4fcff22ee2d2fc6bcb70",
+          "uv_and_position_sha256": "d4899227a94745408b65b627db8622d28255ac1030ee4d855dc533ab1a9cbc21",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.06596080958843231,
+            0.004421555902808905,
+            -0.11576689779758453
+          ],
+          "bounds_max": [
+            0.13579601049423218,
+            0.19949999451637268,
+            0.11743499338626862
+          ],
+          "triangles": 80,
+          "vertices": 138,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e33afd44f9c2f85b57c051a78c6091c733851cd042885fa7d6384aa932957f8b",
+          "uv_and_position_sha256": "9dd7d83fcc203ac62c161d94b53338a495ddd0e3e6b35ba77ea4aaf190f52eda",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.018729623407125473,
+            0.006000000052154064,
+            -0.03265640512108803
+          ],
+          "bounds_max": [
+            0.025347622111439705,
+            0.05392967164516449,
+            0.03288179636001587
+          ],
+          "triangles": 40,
+          "vertices": 45,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "6a407ec0be44d24a2a50c397a6cd77f8ec62002ee571c9cd4066753659478458",
+          "uv_and_position_sha256": "8216b37e8510850e9410abc28f398433c2120c10e98dbeb833bd5be5909c3c89",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.06628645211458206,
+            0.006000000052154064,
+            -0.11606597900390625
+          ],
+          "bounds_max": [
+            0.08967974036931992,
+            0.03475308418273926,
+            0.11746262013912201
+          ],
+          "triangles": 32,
+          "vertices": 36,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0d32f3b3eb075238adbfc6b2c1830bedf56f7160edad62c8215367e82b33df4f",
+          "uv_and_position_sha256": "a877259aff94ca4dac0156656adb1fd26a230f3f8a906c27dd20a2e307dc4b51",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.06865658611059189,
+            0.006000000052154064,
+            -0.11600331217050552
+          ],
+          "bounds_max": [
+            0.08963140845298767,
+            0.1995590329170227,
+            0.12943877279758453
+          ],
+          "triangles": 72,
+          "vertices": 81,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e011d253d61a62dc9145aa58f7c332f731d6d985e6d634a5aa939539486d4d9f",
+          "uv_and_position_sha256": "21920c3b42259054f885c5e50ed772ac887983b700c3ab29edc5f9f7f261e191",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "stigmas"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "temperate seasonal sunny site with well-drained soil, exact season/phenology pending calibration"
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Original exterior botanical architecture, two shared atlases; no gameplay or physical FPS measurement.",
+  "verification": {
+    "runtime_meshes": 60,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 2,
+    "maximum_surfaces_per_model": 2,
+    "foliage_cutoff": 0.42,
+    "far_geometry": "Original reduced stems, curved leaf blades, blossom and fruit geometry; masked world-space species-specific woody foliage only. No camera-facing billboard.",
+    "actual_godot_import": 60,
+    "r0_triangle_budget": 900,
+    "r1_triangle_budget": 300,
+    "r2_triangle_budget": 200,
+    "physical_android_fps": "Unmeasured; no gameplay implementation.",
+    "source_reopen": "70 meshes (10 master, 60 runtime/state), two packed textures; verified by reopen check.",
+    "visual_review": "Actual master and exported near/middle/far, juvenile, postharvest, dead and projected 32px views reviewed.",
+    "plant_identity": "Sea buckthorn thorny branching with silver lance foliage and orange fruits; vanilla orchid climbing thick elliptical leaves, pale flowers, long hanging pods and aerial roots; black pepper heart-leaf climbing vine and pendant berry racemes; cinnamon reddish bark and three-veined oval leaves; clove dense upright crown with terminal red flower buds; nutmeg broad layered crown and split yellow fruits with reddish mace; cardamom broad tall leafy shoots with basal seed pods; ginger narrow leafy shoots and cone inflorescence; turmeric broader wavy blades and pink upper bracts; saffron crocus purple tepals and red stigmas. Representative common-name archetypes, not calibrated taxa or simulation.",
+    "glb_sha256": "0e1c4f1ddd9f31b44c01370e064422d1bb3f54c58b1aa17b963ed100e77ed5b7",
+    "blend_sha256": "3d646fb98df7056f4fef97617870fc7fc9f915ff03ba6766cd86a8f115a3744b"
+  },
+  "map_atlas": {
+    "file": "Spice_Coastal_Herb_Flora_021_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "PLT-000218": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "PLT-000221": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "PLT-000222": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "PLT-000223": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "PLT-000224": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "PLT-000225": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "PLT-000226": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "PLT-000227": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "PLT-000228": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "PLT-000229": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "Actual R0 export round-trip renders; transparent background"
+  },
+  "shared_visual_aliases": {
+    "PLT-000219": {
+      "alias_of": "PLT-000066",
+      "reason": "Juniper shrub shares existing juniper berry plant visual; no species-level distinction prescribed (PLT160 already aliases it).",
+      "resource_references": [
+        "juniper_berry"
+      ],
+      "resource_names_pending": [
+        "browse"
+      ]
+    },
+    "PLT-000220": {
+      "alias_of": "PLT-000212",
+      "reason": "Generic Agave visual is already blue-gray succulent rosette; blue agave row shares fiber/sap and lacks a specified distinct taxon. No duplicate until an explicit species differentiation is established.",
+      "resource_references": [],
+      "resource_names_pending": [
+        "fiber",
+        "sap"
+      ]
+    }
+  }
+}
