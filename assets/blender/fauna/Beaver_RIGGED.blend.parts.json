@@ -1,0 +1,43 @@
+{
+  "reconstruct_to": "Beaver_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Beaver_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "1c940088a7e8a89999594e04360bd41d8d532b99696940386628b53f3a138e6d"
+    },
+    {
+      "path": "Beaver_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "8c2bd97b8ee3cff412d8ccdcd87320572ee738c4ec20f5ac6a7f8776d16b685d"
+    },
+    {
+      "path": "Beaver_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "bb112f1d17e6573c5d88df585e1e00fe0a2240cade0752485e6e12621fce7294"
+    },
+    {
+      "path": "Beaver_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "e55770ee29f39b5211197f5091b0d4cee7c07db8fa7ed0b73f0bbe658fe3f3bd"
+    },
+    {
+      "path": "Beaver_RIGGED.blend.part05",
+      "size": 3500000,
+      "sha256": "0dca1a9a28e9b72a1363e8a0c7a23b6100715bc719ef77007dcfbcd20d52eafb"
+    },
+    {
+      "path": "Beaver_RIGGED.blend.part06",
+      "size": 3500000,
+      "sha256": "bfda9fa2b9dc346b7387043fe7cd20584b160f7175996356cf0634d7d26d8280"
+    },
+    {
+      "path": "Beaver_RIGGED.blend.part07",
+      "size": 501362,
+      "sha256": "7ac955f6e7b76f43d434b2a983ce571a16d3fc1d044785d3be191a244f20614a"
+    }
+  ],
+  "size": 21501362,
+  "sha256": "bea69a0ad19648fc53f67907065fa747d35f514826651e36d60acabce41840f3",
+  "note": "Lossless transport parts; join and verify before opening."
+}

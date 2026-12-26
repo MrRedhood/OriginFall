@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 1090.** 6540 named runtime meshes, plus 1090 transparent map icons (all 1090 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 1120.** 6720 named runtime meshes, plus 1120 transparent map icons (all 1120 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 32. Combined primary asset count: 1650.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 33. Combined primary asset count: 1701.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -2114,6 +2114,65 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Ore_Preparation_Works_109.blend) · [Runtime GLB](../../assets/runtime/buildings/Ore_Preparation_Works_109.glb) · [Actual intact sheet](../../assets/qa/ore_preparation_works_109_contact.jpg) · [Condition sheet](../../assets/qa/ore_preparation_works_109_states.jpg) · [Distance LOD sheet](../../assets/qa/ore_preparation_works_109_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Ore_Preparation_Works_109_map.png) · [QA manifest](../../assets/qa/ore_preparation_works_109_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original inert material work halls, distinct monitors/hip/flat/circular/yard forms. No actual material processing or engineering. No game simulation or physical-device FPS.
 
+
+
+## ✅ Created primary exterior shells (Batch 110: Mine safety station exteriors)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001091 | Flint Mine Safety Station | 530 | 376 | 88 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001092 | Obsidian Mine Safety Station | 480 | 414 | 78 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001093 | Limestone Mine Safety Station | 366 | 300 | 72 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001094 | Granite Mine Safety Station | 634 | 496 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001095 | Marble Mine Safety Station | 516 | 426 | 110 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001096 | Clay Mine Safety Station | 490 | 432 | 97 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001097 | Sand Mine Safety Station | 512 | 452 | 74 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001098 | Copper Ore Mine Safety Station | 592 | 438 | 98 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001099 | Iron Ore Mine Safety Station | 500 | 418 | 110 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001100 | Coal Mine Safety Station | 568 | 450 | 98 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Mine_Safety_Stations_110.blend) · [Runtime GLB](../../assets/runtime/buildings/Mine_Safety_Stations_110.glb) · [Actual intact sheet](../../assets/qa/mine_safety_stations_110_contact.jpg) · [Condition sheet](../../assets/qa/mine_safety_stations_110_states.jpg) · [Distance LOD sheet](../../assets/qa/mine_safety_stations_110_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Mine_Safety_Stations_110_map.png) · [QA manifest](../../assets/qa/mine_safety_stations_110_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original inert check-in/refuge exterior designs, covered/rest courtyards and decorative geological setting, no operational safety engineering. No game simulation or physical-device FPS.
+
+**Vehicle exteriors:** 20 unique civilian VEH primary, 100 static mesh nodes, far route-token only, fifteen decorative motion clips. [Status](vehicle_status.md), [crosswalk](vehicle_visual_crosswalk.csv). No real mechanics, rider/transport/gameplay.
+
+
+
+## ✅ Created primary exterior shells (Batch 111: Community office exteriors)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001101 | Village Community Office | 380 | 268 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001102 | Town Community Office | 592 | 428 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001103 | City Community Office | 734 | 566 | 154 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001104 | Regional Community Office | 736 | 540 | 200 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001105 | Trade Community Office | 416 | 308 | 86 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001106 | Water Community Office | 506 | 418 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001107 | Agricultural Community Office | 534 | 398 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001108 | Industrial Community Office | 508 | 400 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001109 | Health Community Office | 538 | 458 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001110 | Emergency Community Office | 568 | 436 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Community_Offices_111.blend) · [Runtime GLB](../../assets/runtime/buildings/Community_Offices_111.glb) · [Actual intact sheet](../../assets/qa/community_offices_111_contact.jpg) · [Condition sheet](../../assets/qa/community_offices_111_states.jpg) · [Distance LOD sheet](../../assets/qa/community_offices_111_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Community_Offices_111_map.png) · [QA manifest](../../assets/qa/community_offices_111_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct civilian civic exterior architecture, village timber, town, city and regional office silhouettes; no interior or operation. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 112: Records halls)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001111 | Village Records Hall | 460 | 352 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001112 | Town Records Hall | 466 | 376 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001113 | City Records Hall | 582 | 462 | 158 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001114 | Regional Records Hall | 788 | 608 | 224 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001115 | Trade Records Hall | 446 | 336 | 106 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001116 | Water Records Hall | 516 | 426 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001117 | Agricultural Records Hall | 452 | 338 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001118 | Industrial Records Hall | 624 | 476 | 198 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001119 | Health Records Hall | 590 | 458 | 154 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001120 | Emergency Records Hall | 546 | 418 | 134 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Records_Halls_112.blend) · [Runtime GLB](../../assets/runtime/buildings/Records_Halls_112.glb) · [Actual intact sheet](../../assets/qa/records_halls_112_contact.jpg) · [Condition sheet](../../assets/qa/records_halls_112_states.jpg) · [Distance LOD sheet](../../assets/qa/records_halls_112_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Records_Halls_112_map.png) · [QA manifest](../../assets/qa/records_halls_112_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original distinct archive civic exteriors, narrow opaque windows, vaults, towers and regional porticoes; no interior or operation. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001091 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001121 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

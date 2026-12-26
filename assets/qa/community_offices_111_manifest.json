@@ -1,0 +1,1573 @@
+{
+  "pack": "Community Offices 111",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001101",
+      "name": "Village Community Office",
+      "geometry_signature": "Village modest timber gabled office with sheltered porch and small rural plaza",
+      "material": "shared community office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001101 Village Community Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001101_MASTER",
+          "triangles": 380,
+          "vertices": 754
+        },
+        "R0": {
+          "object": "BLD-001101_R0",
+          "triangles": 380,
+          "vertices": 754
+        },
+        "R1": {
+          "object": "BLD-001101_R1",
+          "triangles": 268,
+          "vertices": 534
+        },
+        "R2": {
+          "object": "BLD-001101_R2",
+          "triangles": 80,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001101_frame",
+          "triangles": 160
+        },
+        "damaged": {
+          "object": "BLD-001101_damaged",
+          "triangles": 264
+        },
+        "ruined": {
+          "object": "BLD-001101_ruined",
+          "triangles": 112
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 380,
+          "vertices": 754,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            5.06962776184082,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "43ea6d894740c658cb81eaf598216bc0f7032e2683058c1f018d64b095b5e2aa"
+        },
+        "R1": {
+          "triangles": 268,
+          "vertices": 534,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            5.072925090789795,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "28b8e75a611189d00aeda3b46af2bbb5568e77a5bf0b2cfd777867b048d441de"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            5.074619770050049,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b2db7ef23d44bf897cf83c04020badb919546b960f76c4ee17ee7c3b41c064f"
+        },
+        "frame": {
+          "triangles": 160,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.940000057220459,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0962922819f4b7db4aa2b450db2f558b62f6fdbe58be6cddef50bc449b707571"
+        },
+        "damaged": {
+          "triangles": 264,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.970944404602051,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2f1e767b2d2828a4dd232e652adab03acc9f30f159f553745747cf9f6ac725a"
+        },
+        "ruined": {
+          "triangles": 112,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            0.5699999928474426,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea8ee3b87f80180f74f233b704017dc1314b2816830b6dd3e3fc45b6c630f9b3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001102",
+      "name": "Town Community Office",
+      "geometry_signature": "Town two-level hipped masonry civic house and lower gabled wing, compact portico",
+      "material": "shared community office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001102 Town Community Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001102_MASTER",
+          "triangles": 592,
+          "vertices": 1186
+        },
+        "R0": {
+          "object": "BLD-001102_R0",
+          "triangles": 592,
+          "vertices": 1186
+        },
+        "R1": {
+          "object": "BLD-001102_R1",
+          "triangles": 428,
+          "vertices": 858
+        },
+        "R2": {
+          "object": "BLD-001102_R2",
+          "triangles": 164,
+          "vertices": 330
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001102_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001102_damaged",
+          "triangles": 415
+        },
+        "ruined": {
+          "object": "BLD-001102_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 592,
+          "vertices": 1186,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            6.504850387573242,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b7b4c38ab2dcf191b4d78e52c43815820338c5b8f267bc160b0ff6c9a2129d1"
+        },
+        "R1": {
+          "triangles": 428,
+          "vertices": 858,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            6.504419326782227,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "43f3005a1057533e834b8bd176d7a309d77d4593493046d27939f9849f0bcbd1"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 330,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            6.504419326782227,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0403d7a504d64fbb9b831a62374c85ac20b5f35dd1184e96b16f28d4b5c9cce"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.940000057220459,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c5122b0607d64d4fe59349c5b1c35cc59b61f03051cd94689a83cbd6d07aa55e"
+        },
+        "damaged": {
+          "triangles": 415,
+          "vertices": 835,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            6.504419326782227,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8f1596240d02123cd1ad7704ae75eebd3d029d14e389f4870a6c4b1d8f74705b"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.5699999928474426,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7aac2bf87cc3ef26237fd503a8790aa739bcbe6dae27af0b5e9e354fcaeb77b2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001103",
+      "name": "City Community Office",
+      "geometry_signature": "City three-storey flat civic block with offset lower annex and broad modern arrival canopy",
+      "material": "shared community office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001103 City Community Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001103_MASTER",
+          "triangles": 734,
+          "vertices": 1468
+        },
+        "R0": {
+          "object": "BLD-001103_R0",
+          "triangles": 734,
+          "vertices": 1468
+        },
+        "R1": {
+          "object": "BLD-001103_R1",
+          "triangles": 566,
+          "vertices": 1132
+        },
+        "R2": {
+          "object": "BLD-001103_R2",
+          "triangles": 154,
+          "vertices": 308
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001103_frame",
+          "triangles": 660
+        },
+        "damaged": {
+          "object": "BLD-001103_damaged",
+          "triangles": 590
+        },
+        "ruined": {
+          "object": "BLD-001103_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 734,
+          "vertices": 1468,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            7.644999980926514,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f1ea105b88aa6dc7405aa5387c4397ef5cacb28e88dd6216b2fc31a887b3483c"
+        },
+        "R1": {
+          "triangles": 566,
+          "vertices": 1132,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            7.644999980926514,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "89268e975e6810801050f6ae9ff78678310abce73ab1625bed8ed7ee149305e0"
+        },
+        "R2": {
+          "triangles": 154,
+          "vertices": 308,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            7.445000171661377,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e996b61bd0ceea82737f87169afd5f070f5f92eb4fb9944d0e720dd16534ad45"
+        },
+        "frame": {
+          "triangles": 660,
+          "vertices": 1320,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            7.239999771118164,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3310f67d01d8b03e3daa4e3f6cbe5ff0102faafc9ce14b381f72a9d3c1f78a4a"
+        },
+        "damaged": {
+          "triangles": 590,
+          "vertices": 1180,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            7.644999980926514,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92a08f0b9185f8468aa8280ae84e19fd42e0f9574caf3209ac0c2a43e4cb2522"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            0.5699999928474426,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0f152f13ce72b57eb5b2571c1977d107b9141be111c175dae6a4f89710490d15"
+        }
+      }
+    },
+    {
+      "id": "BLD-001104",
+      "name": "Regional Community Office",
+      "geometry_signature": "Regional raised broad gabled masonry central hall with symmetrical perpendicular hipped side wings and grand entry portico",
+      "material": "shared community office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001104 Regional Community Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001104_MASTER",
+          "triangles": 736,
+          "vertices": 1476
+        },
+        "R0": {
+          "object": "BLD-001104_R0",
+          "triangles": 736,
+          "vertices": 1476
+        },
+        "R1": {
+          "object": "BLD-001104_R1",
+          "triangles": 540,
+          "vertices": 1084
+        },
+        "R2": {
+          "object": "BLD-001104_R2",
+          "triangles": 200,
+          "vertices": 404
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001104_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001104_damaged",
+          "triangles": 534
+        },
+        "ruined": {
+          "object": "BLD-001104_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 736,
+          "vertices": 1476,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.5,
+            7.329627990722656,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a08f6c9009f79321ac02f1eb665ad9fb8a48c05db1c0cac9a6bf3601c43ff88"
+        },
+        "R1": {
+          "triangles": 540,
+          "vertices": 1084,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.5,
+            7.332925319671631,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "412edc731f42ec9e3174a8d2b106a6d96a6d55dfe26c8ce8bbac44df23f97269"
+        },
+        "R2": {
+          "triangles": 200,
+          "vertices": 404,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.5,
+            7.334619998931885,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "45c801e192030b8996684ea09dd6acaf9fce88da7f1e228b370f1871ddec0d20"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1104,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.5,
+            5.300000190734863,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fd928304ea267612eb9c7e931127e5debd961edf0acfb988f6b35b7f6ba7b3bf"
+        },
+        "damaged": {
+          "triangles": 534,
+          "vertices": 1074,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.5,
+            7.2309441566467285,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5045f31e408125427751325ecc11e5188a88c1bbf613ebb3111251f5fae98a10"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.5,
+            0.5699999928474426,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "351a128b14f69a351eacf18f6c89acea169fd755aeb3e66d89d01ade7558a1dc"
+        }
+      }
+    },
+    {
+      "id": "BLD-001105",
+      "name": "Trade Community Office",
+      "geometry_signature": "Trade long market-facing timber gable office with separate open hipped canopy and arrival courtyard",
+      "material": "shared community office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001105 Trade Community Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001105_MASTER",
+          "triangles": 416,
+          "vertices": 834
+        },
+        "R0": {
+          "object": "BLD-001105_R0",
+          "triangles": 416,
+          "vertices": 834
+        },
+        "R1": {
+          "object": "BLD-001105_R1",
+          "triangles": 308,
+          "vertices": 618
+        },
+        "R2": {
+          "object": "BLD-001105_R2",
+          "triangles": 86,
+          "vertices": 174
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001105_frame",
+          "triangles": 180
+        },
+        "damaged": {
+          "object": "BLD-001105_damaged",
+          "triangles": 299
+        },
+        "ruined": {
+          "object": "BLD-001105_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 416,
+          "vertices": 834,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.019628047943115,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a52dd1a949199361a1ed9b526e63f39a3801fe53bb19277e0109ea47412ff0f8"
+        },
+        "R1": {
+          "triangles": 308,
+          "vertices": 618,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.02292537689209,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "95444a7aff6252fc9f20e2d10aa6078e9d84c14a7ca81c752223b6e42cedd25d"
+        },
+        "R2": {
+          "triangles": 86,
+          "vertices": 174,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.024620056152344,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c644759449b3f6bc229093eee2d6d3e5e0c11e012b72b4f57b3c5087762ab85"
+        },
+        "frame": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.240000009536743,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1b0cb7383549c8450f0b3dabe1e7d2646689c2814174043efdd6657aa7d3a525"
+        },
+        "damaged": {
+          "triangles": 299,
+          "vertices": 601,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.9209442138671875,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af4e7c61578e29b9a789b338a0538c8dd4afa288509e803c6e61044149eb64a4"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.5699999928474426,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "400efb3afe0820f8f0f4fe8f8c7ec275431f020bf46e0e34ab0b42efd810b1ea"
+        }
+      }
+    },
+    {
+      "id": "BLD-001106",
+      "name": "Water Community Office",
+      "geometry_signature": "Water waterfront masonry hipped office and low timber wing, extended public wood landing",
+      "material": "shared community office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001106 Water Community Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001106_MASTER",
+          "triangles": 506,
+          "vertices": 1006
+        },
+        "R0": {
+          "object": "BLD-001106_R0",
+          "triangles": 506,
+          "vertices": 1006
+        },
+        "R1": {
+          "object": "BLD-001106_R1",
+          "triangles": 418,
+          "vertices": 834
+        },
+        "R2": {
+          "object": "BLD-001106_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001106_frame",
+          "triangles": 284
+        },
+        "damaged": {
+          "object": "BLD-001106_damaged",
+          "triangles": 421
+        },
+        "ruined": {
+          "object": "BLD-001106_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 506,
+          "vertices": 1006,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            -0.0044999998062849045,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            5.264446258544922,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a08036eb0cff05fcd5b9e5bb93762b3b6acd881f94a8c570c9a6b711f5b4466c"
+        },
+        "R1": {
+          "triangles": 418,
+          "vertices": 834,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            -0.0044999998062849045,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            5.264446258544922,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b13a7ca596b26895c977a05a14bd4c52b9d90d4e0afccd89feecb8c62209c1c"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            5.252126216888428,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bfd554f3be96000d834b14345a55110d09b11bc28c24e951cfe1be5362677145"
+        },
+        "frame": {
+          "triangles": 284,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.75,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3291a9c89213a8771453cbc2b1c474d384cd8ee8991986d4c09ac783f876f1aa"
+        },
+        "damaged": {
+          "triangles": 421,
+          "vertices": 841,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            -0.0044999998062849045,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            5.252126216888428,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2a0ea31f3a4c9eeb1f1562f6c59207d8bce2e99a3915a8dd9d41047777340c7b"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            0.5699999928474426,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf48291b3601e055e5a6d01e70703446c0451c0a6cba610b93500d681aae176b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001107",
+      "name": "Agricultural Community Office",
+      "geometry_signature": "Agricultural rural timber gable and turned low stone wing, garden frontage",
+      "material": "shared community office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001107 Agricultural Community Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001107_MASTER",
+          "triangles": 534,
+          "vertices": 1062
+        },
+        "R0": {
+          "object": "BLD-001107_R0",
+          "triangles": 534,
+          "vertices": 1062
+        },
+        "R1": {
+          "object": "BLD-001107_R1",
+          "triangles": 398,
+          "vertices": 794
+        },
+        "R2": {
+          "object": "BLD-001107_R2",
+          "triangles": 144,
+          "vertices": 288
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001107_frame",
+          "triangles": 256
+        },
+        "damaged": {
+          "object": "BLD-001107_damaged",
+          "triangles": 390
+        },
+        "ruined": {
+          "object": "BLD-001107_ruined",
+          "triangles": 112
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 534,
+          "vertices": 1062,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.969627857208252,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f8041bc3be6b3512ead88c9114933c7a2fac863c340894cc35120951992c8f86"
+        },
+        "R1": {
+          "triangles": 398,
+          "vertices": 794,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.972925186157227,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f475de55ab240fe01abc73c09dbec3779b9adbaae28d8627856b6120caf8a266"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.9746198654174805,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "08f31fa09145ac6d47ab7aa9f478bfe7774aaa3c74d1710fed3f973842b3ad01"
+        },
+        "frame": {
+          "triangles": 256,
+          "vertices": 510,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.0399999618530273,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa2c2340b8897353605e9e08da271f47639824582d46cd9ff39688b24941a57e"
+        },
+        "damaged": {
+          "triangles": 390,
+          "vertices": 782,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.870944499969482,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "edea686ac732bddbd2e5e296a9b6ee301965d3e06bcfc9aead91b40bec182f74"
+        },
+        "ruined": {
+          "triangles": 112,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.5699999928474426,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d54839b3c04eb1a45ed3e74eecfaa6b2b5a5f754e51f5b4061ad70df4d3354ce"
+        }
+      }
+    },
+    {
+      "id": "BLD-001108",
+      "name": "Industrial Community Office",
+      "geometry_signature": "Industrial two-storey modern flat stone office plus mono-slope side wing and arrival canopy",
+      "material": "shared community office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001108 Industrial Community Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001108_MASTER",
+          "triangles": 508,
+          "vertices": 1018
+        },
+        "R0": {
+          "object": "BLD-001108_R0",
+          "triangles": 508,
+          "vertices": 1018
+        },
+        "R1": {
+          "object": "BLD-001108_R1",
+          "triangles": 400,
+          "vertices": 802
+        },
+        "R2": {
+          "object": "BLD-001108_R2",
+          "triangles": 136,
+          "vertices": 274
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001108_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001108_damaged",
+          "triangles": 424
+        },
+        "ruined": {
+          "object": "BLD-001108_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 508,
+          "vertices": 1018,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.445000171661377,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "83ca8fe554e6dd39344e8641e4b8d2ca6c16189fbd29f42b0f4cb9724f5fff04"
+        },
+        "R1": {
+          "triangles": 400,
+          "vertices": 802,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.445000171661377,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e14bb0ab362c4af2b9a79bc674ff55e723ec98393027d244b355d8e628629d4"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 274,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.244999885559082,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "03892d4d540904119a9dbc4c7ef55e464e3f99e8e3f2e646bfd22a6db558a166"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.039999961853027,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d10c69db0276ef02b6aea62d8f97a809f8be8c99a55921650f6a927a4f89088"
+        },
+        "damaged": {
+          "triangles": 424,
+          "vertices": 850,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.445000171661377,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ccbcc1294bae069bb9cd170dab491524d6f8547f63c3c1f6e744f8efc38f2df"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            0.5699999928474426,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "abe0ed8feb1e4dce8b6622d1d2feeb9981ae0d1d6b38628524de980ff95fd00b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001109",
+      "name": "Health Community Office",
+      "geometry_signature": "Health pale low hipped civic administrative pavilion and narrow flat service wing, accessible-looking plaza",
+      "material": "shared community office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001109 Health Community Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001109_MASTER",
+          "triangles": 538,
+          "vertices": 1078
+        },
+        "R0": {
+          "object": "BLD-001109_R0",
+          "triangles": 538,
+          "vertices": 1078
+        },
+        "R1": {
+          "object": "BLD-001109_R1",
+          "triangles": 458,
+          "vertices": 918
+        },
+        "R2": {
+          "object": "BLD-001109_R2",
+          "triangles": 170,
+          "vertices": 342
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001109_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001109_damaged",
+          "triangles": 461
+        },
+        "ruined": {
+          "object": "BLD-001109_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 538,
+          "vertices": 1078,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.853917598724365,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc7a9821f60e27975015e70881a2743b0138143e7d0778c6f161d6f6f8030319"
+        },
+        "R1": {
+          "triangles": 458,
+          "vertices": 918,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.853737831115723,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0387fa3f7ee59640d8e5ed039ddafeb2a3f99abfa0eb707894339a0cae3af7af"
+        },
+        "R2": {
+          "triangles": 170,
+          "vertices": 342,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.843313694000244,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a91dd269d959331070ab13f68593325896848f60209ebaf09d471aa5c1a71d4"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            3.3399999141693115,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d07fe650949dcb2be0d7bb87a5ebf73acc7ce840cd2869f1977c20b9bff7649"
+        },
+        "damaged": {
+          "triangles": 461,
+          "vertices": 925,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.843313694000244,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0edd1320383871fb94b5104afccd1a7573f2d344687746bb8af75199348b2f89"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            0.5699999928474426,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "04eaa11da5a6412e140fe4129588f31a0b72e740f369a09847b0c30ed7a2215f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001110",
+      "name": "Emergency Community Office",
+      "geometry_signature": "Emergency civic administration two-level flat main block and separate gabled wing with broad open arrival square",
+      "material": "shared community office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001110 Emergency Community Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001110_MASTER",
+          "triangles": 568,
+          "vertices": 1136
+        },
+        "R0": {
+          "object": "BLD-001110_R0",
+          "triangles": 568,
+          "vertices": 1136
+        },
+        "R1": {
+          "object": "BLD-001110_R1",
+          "triangles": 436,
+          "vertices": 872
+        },
+        "R2": {
+          "object": "BLD-001110_R2",
+          "triangles": 156,
+          "vertices": 312
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001110_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001110_damaged",
+          "triangles": 444
+        },
+        "ruined": {
+          "object": "BLD-001110_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 568,
+          "vertices": 1136,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.34499979019165,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9ed4c8e2d9eee74d0416fb5883bb131d91b5b2225900fa0a5548b2900e30114"
+        },
+        "R1": {
+          "triangles": 436,
+          "vertices": 872,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.34499979019165,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6cf588a4fc1d74bd1888e239cf27d9da2314ead6a5e3f903d009b0faa07f92f2"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.144999980926514,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b44e1ea49ab80d5ba859c8895c42a401b5fac1276025b047f54ea62a887959a8"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.940000057220459,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e5f3edb2468ddd342cd3406e4918c33e9aef00ed6e1177fc8831b5fe927fa16"
+        },
+        "damaged": {
+          "triangles": 444,
+          "vertices": 890,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.34499979019165,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ea4aadcbf67457fc60df577c586f8095d7af02cf2a75e14bafa3ccc62df1aec"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            0.5699999928474426,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5cdd16ff2f1181f5f171f798a995a108cb46db6d03d8e0aa654e26bc644745b9"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 27 x 21 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001101\u2013001110",
+    "design_scope": "Exterior only; Technology-dependent community office exterior architecture, civic exterior architecture differentiated by settlement/specialization, generic plazas and non-literal civic pennants; no governance, emergency/medical operations, interiors, or gameplay."
+  },
+  "map_atlas": {
+    "file": "Community_Offices_111_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001101": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001102": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001103": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001104": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001105": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001106": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001107": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001108": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001109": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001110": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

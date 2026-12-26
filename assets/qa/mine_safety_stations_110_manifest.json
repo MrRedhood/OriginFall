@@ -1,0 +1,1573 @@
+{
+  "pack": "Mine Safety Stations 110",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001091",
+      "name": "Flint Mine Safety Station",
+      "geometry_signature": "Flint steep timber safety station and detached open hipped meeting shelter with marker forecourt",
+      "material": "shared mine safety station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001091 Flint Mine Safety Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001091_MASTER",
+          "triangles": 530,
+          "vertices": 1056
+        },
+        "R0": {
+          "object": "BLD-001091_R0",
+          "triangles": 530,
+          "vertices": 1056
+        },
+        "R1": {
+          "object": "BLD-001091_R1",
+          "triangles": 376,
+          "vertices": 750
+        },
+        "R2": {
+          "object": "BLD-001091_R2",
+          "triangles": 88,
+          "vertices": 178
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001091_frame",
+          "triangles": 280
+        },
+        "damaged": {
+          "object": "BLD-001091_damaged",
+          "triangles": 367
+        },
+        "ruined": {
+          "object": "BLD-001091_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 530,
+          "vertices": 1056,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.47772216796875,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "748ef444d1202da050c928029aecbe980df1323bc9fee6f8bf26b4d2d38abf29"
+        },
+        "R1": {
+          "triangles": 376,
+          "vertices": 750,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.467401504516602,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "87bc9bff65ce5332607b0624a19ed73ec9a94fb9c112085f9f114544f051990b"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 178,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.472445011138916,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "747dd26b39c60efbfb3faf884dfe7984fec588979b32f9c03ce21a43acb4cb60"
+        },
+        "frame": {
+          "triangles": 280,
+          "vertices": 546,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.726747512817383,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c3f02da988f5b7d4aa5add0b9c7708cd54c40f010e02790a015d1258f590828"
+        },
+        "damaged": {
+          "triangles": 367,
+          "vertices": 733,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.370889186859131,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57250ade2e84265d995e49e5307317670e9c3ba05a5525b62eb93b5e000d4e3c"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            1.7975990772247314,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a19649806b82836a02cbd0ac8df261c29bffed7fa6af2be04222db3ddfb476c9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001092",
+      "name": "Obsidian Mine Safety Station",
+      "geometry_signature": "Obsidian dark hipped refuge and lower mono-slope wing with outdoor rest apron",
+      "material": "shared mine safety station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001092 Obsidian Mine Safety Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001092_MASTER",
+          "triangles": 480,
+          "vertices": 958
+        },
+        "R0": {
+          "object": "BLD-001092_R0",
+          "triangles": 480,
+          "vertices": 958
+        },
+        "R1": {
+          "object": "BLD-001092_R1",
+          "triangles": 414,
+          "vertices": 828
+        },
+        "R2": {
+          "object": "BLD-001092_R2",
+          "triangles": 78,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001092_frame",
+          "triangles": 424
+        },
+        "damaged": {
+          "object": "BLD-001092_damaged",
+          "triangles": 433
+        },
+        "ruined": {
+          "object": "BLD-001092_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 480,
+          "vertices": 958,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.10391902923584,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "264054343581f60f76a9a38df93f1ec6a8e16d50304eb383caf6abcc4d32fea8"
+        },
+        "R1": {
+          "triangles": 414,
+          "vertices": 828,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.103611946105957,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5aa0900ee40443449d2baf07367426497b42dd9f8619c6d3abaa3a936d7b0415"
+        },
+        "R2": {
+          "triangles": 78,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.103611946105957,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d2c6abdd2bda263a61ab357de2a9e11881a4219728132e25b33bd02b72695a9"
+        },
+        "frame": {
+          "triangles": 424,
+          "vertices": 822,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.6767473220825195,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65ab2b7700a200a861c89b1710cfe20b5f126b5ba2af6ee123b5ac16fcf6e08c"
+        },
+        "damaged": {
+          "triangles": 433,
+          "vertices": 865,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.103611946105957,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4fcaa7c2007456eaa1f7e40900e9be455e2967905bb1a55de7c9a842db4a968c"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            1.9223095178604126,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3454e4f0a3ee0105bad48c8900918ee10343ecb050614d67c4e26d69204b7e8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001093",
+      "name": "Limestone Mine Safety Station",
+      "geometry_signature": "Limestone pale masonry low raised station and attached shaded porch",
+      "material": "shared mine safety station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001093 Limestone Mine Safety Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001093_MASTER",
+          "triangles": 366,
+          "vertices": 728
+        },
+        "R0": {
+          "object": "BLD-001093_R0",
+          "triangles": 366,
+          "vertices": 728
+        },
+        "R1": {
+          "object": "BLD-001093_R1",
+          "triangles": 300,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001093_R2",
+          "triangles": 72,
+          "vertices": 146
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001093_frame",
+          "triangles": 268
+        },
+        "damaged": {
+          "object": "BLD-001093_damaged",
+          "triangles": 307
+        },
+        "ruined": {
+          "object": "BLD-001093_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 366,
+          "vertices": 728,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            4.733114719390869,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "93dac30ba420323b3aa88d49feb79836351ba520b54a31ba9ae8293b5a102c25"
+        },
+        "R1": {
+          "triangles": 300,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            4.733114719390869,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b5f3c64295c84adf5e9037251abdad42340d66f48734e7423c395c788e35d08d"
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 146,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            4.733114719390869,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "338ec4c633089ccd2569ed69f47af6f08d4f6e414af5568ed2483b206bc3bb72"
+        },
+        "frame": {
+          "triangles": 268,
+          "vertices": 522,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            3.206747055053711,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1438bb6e36cb33a557fc21202214ef157d3deeed72ce2b924d0003d4603935eb"
+        },
+        "damaged": {
+          "triangles": 307,
+          "vertices": 611,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            4.733114719390869,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26418b8cd895b81b882879a5709a8701045c5edf759947f32b58de612468a75c"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            1.912751317024231,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "975ac63ac05afecce8812c20a678ef9c016e1af0008f162c6673d4b82cc98eeb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001094",
+      "name": "Granite Mine Safety Station",
+      "geometry_signature": "Granite elevated steep masonry station, turned gabled wing and small stone steps",
+      "material": "shared mine safety station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001094 Granite Mine Safety Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001094_MASTER",
+          "triangles": 634,
+          "vertices": 1262
+        },
+        "R0": {
+          "object": "BLD-001094_R0",
+          "triangles": 634,
+          "vertices": 1262
+        },
+        "R1": {
+          "object": "BLD-001094_R1",
+          "triangles": 496,
+          "vertices": 988
+        },
+        "R2": {
+          "object": "BLD-001094_R2",
+          "triangles": 156,
+          "vertices": 312
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001094_frame",
+          "triangles": 436
+        },
+        "damaged": {
+          "object": "BLD-001094_damaged",
+          "triangles": 488
+        },
+        "ruined": {
+          "object": "BLD-001094_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 634,
+          "vertices": 1262,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            5.497722148895264,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0a2bbc40ae6bfbda5a3ba66c2eba6d272a707e809b36a2e4350b630672080e70"
+        },
+        "R1": {
+          "triangles": 496,
+          "vertices": 988,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            5.487401485443115,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f49e479dc85007a88f8cfbe36a6df1bf70a58bb4bdf62d96468c88d495161b81"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            5.49244499206543,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "edf9ae85ac0bc89828dd019cbb4954e768118af453f9f679333652f5fa7b4682"
+        },
+        "frame": {
+          "triangles": 436,
+          "vertices": 846,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            3.2467474937438965,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df706110f3fdb8bebbff27414cb13ab25376a4011be9321b9f5e8fe5887d5d93"
+        },
+        "damaged": {
+          "triangles": 488,
+          "vertices": 976,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            5.3908891677856445,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d4d17ec184a93437233ae524063d15e193e92f0c802f732ac738245c8aa1e681"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            2.057209014892578,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92204d30e618334eb299aa620001931d1b900e3bce9ea96902c6a72f96393eae"
+        }
+      }
+    },
+    {
+      "id": "BLD-001095",
+      "name": "Marble Mine Safety Station",
+      "geometry_signature": "Marble pale hipped station and open gabled rest pavilion with masonry forecourt",
+      "material": "shared mine safety station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001095 Marble Mine Safety Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001095_MASTER",
+          "triangles": 516,
+          "vertices": 1026
+        },
+        "R0": {
+          "object": "BLD-001095_R0",
+          "triangles": 516,
+          "vertices": 1026
+        },
+        "R1": {
+          "object": "BLD-001095_R1",
+          "triangles": 426,
+          "vertices": 848
+        },
+        "R2": {
+          "object": "BLD-001095_R2",
+          "triangles": 110,
+          "vertices": 220
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001095_frame",
+          "triangles": 304
+        },
+        "damaged": {
+          "object": "BLD-001095_damaged",
+          "triangles": 417
+        },
+        "ruined": {
+          "object": "BLD-001095_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 516,
+          "vertices": 1026,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.1513848304748535,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21719b85d560080b21503a232e5c9911de1d9b04d68e10af468e66c5072376ab"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 848,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.148255825042725,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5b815d4c658a02cc4cf7b013ceeb3e9953ccd8d488bc01c4382d04576c27e355"
+        },
+        "R2": {
+          "triangles": 110,
+          "vertices": 220,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.147231101989746,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97fe6d8a6dfb1b972b5261bedbf02e17e17485d89a5761883b6472ee20d45d7a"
+        },
+        "frame": {
+          "triangles": 304,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.826747417449951,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e3adcd8ec1162be1549aa6e9d354b99e6287187006ffb1182c23073d27205d2"
+        },
+        "damaged": {
+          "triangles": 417,
+          "vertices": 831,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.147231101989746,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12942def45262d92bc65d5a5a927f79c2a13876b9681869a07a814c5e7a45c5c"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            1.7944716215133667,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5ef43f272ab7c7b87c10f361fa19d5a6d9e5598ac541284772915f0aee71cd2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001096",
+      "name": "Clay Mine Safety Station",
+      "geometry_signature": "Clay low flat adobe station and round domed annex with earthen court",
+      "material": "shared mine safety station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001096 Clay Mine Safety Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001096_MASTER",
+          "triangles": 490,
+          "vertices": 984
+        },
+        "R0": {
+          "object": "BLD-001096_R0",
+          "triangles": 490,
+          "vertices": 984
+        },
+        "R1": {
+          "object": "BLD-001096_R1",
+          "triangles": 432,
+          "vertices": 870
+        },
+        "R2": {
+          "object": "BLD-001096_R2",
+          "triangles": 97,
+          "vertices": 201
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001096_frame",
+          "triangles": 292
+        },
+        "damaged": {
+          "object": "BLD-001096_damaged",
+          "triangles": 438
+        },
+        "ruined": {
+          "object": "BLD-001096_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 490,
+          "vertices": 984,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.140000104904175,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f351105e1f38b72b377d11eda4201fc5334fd982c9550215966dc263b9070854"
+        },
+        "R1": {
+          "triangles": 432,
+          "vertices": 870,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.140000104904175,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e8ebb2fd994f5b7acf4d8e6a8640fb103073b87e3efc65722b9111d5fd451f6"
+        },
+        "R2": {
+          "triangles": 97,
+          "vertices": 201,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.140000104904175,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61f69a9e08d0780a2cddbb67cbe9e0d2f2a177600612797b740838dc58a7f57d"
+        },
+        "frame": {
+          "triangles": 292,
+          "vertices": 570,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.726747512817383,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e15bd27d32ed46a84d01a0d1d5b55c3ea4c50cf1d7b6c86cd489dc0b9842df8"
+        },
+        "damaged": {
+          "triangles": 438,
+          "vertices": 880,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.140000104904175,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a19b45dbe10e3be322a80f8a7e2f4197583cb91650f8adb0eccc853e36981f9a"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            1.4325037002563477,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b51935831a46f519bbb5adc618b1f123b16d26cd60dc9da6945e1fc790df8e7f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001097",
+      "name": "Sand Mine Safety Station",
+      "geometry_signature": "Sand flat adobe station and open reed screened side shelter with wide meeting apron",
+      "material": "shared mine safety station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001097 Sand Mine Safety Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001097_MASTER",
+          "triangles": 512,
+          "vertices": 1018
+        },
+        "R0": {
+          "object": "BLD-001097_R0",
+          "triangles": 512,
+          "vertices": 1018
+        },
+        "R1": {
+          "object": "BLD-001097_R1",
+          "triangles": 452,
+          "vertices": 900
+        },
+        "R2": {
+          "object": "BLD-001097_R2",
+          "triangles": 74,
+          "vertices": 148
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001097_frame",
+          "triangles": 304
+        },
+        "damaged": {
+          "object": "BLD-001097_damaged",
+          "triangles": 464
+        },
+        "ruined": {
+          "object": "BLD-001097_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 512,
+          "vertices": 1018,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            2.9100000858306885,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9734f7d19c5755b7a89b55055640e74aaca8d61145d4e3538a33a0cc3647baa2"
+        },
+        "R1": {
+          "triangles": 452,
+          "vertices": 900,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            2.9100000858306885,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f1e60e4a71d06c73a18748ce0e1f58d267d5fa24265125571fd5d26d8b28d472"
+        },
+        "R2": {
+          "triangles": 74,
+          "vertices": 148,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            2.700000047683716,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84f84df383df113d83728390c421ca7f388724906bbe6b15a2191862ee2b3957"
+        },
+        "frame": {
+          "triangles": 304,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            2.526747226715088,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0556f0a8377f910137750423841a30746b38a7d3621cbc0c3fb936c4d65f28a0"
+        },
+        "damaged": {
+          "triangles": 464,
+          "vertices": 924,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            2.9100000858306885,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c640a72afefc0b720fbe5f676390b5618d932e61424f1862f01ff80e3f24b325"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            1.3902604579925537,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "296c6493b84f7d999c58acdb9dd509c95f0c201951d1a3b7a458ebb950ae071c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001098",
+      "name": "Copper Ore Mine Safety Station",
+      "geometry_signature": "Copper ore high gabled timber station plus lower masonry hipped wing and generic site signs",
+      "material": "shared mine safety station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001098 Copper Ore Mine Safety Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001098_MASTER",
+          "triangles": 592,
+          "vertices": 1180
+        },
+        "R0": {
+          "object": "BLD-001098_R0",
+          "triangles": 592,
+          "vertices": 1180
+        },
+        "R1": {
+          "object": "BLD-001098_R1",
+          "triangles": 438,
+          "vertices": 874
+        },
+        "R2": {
+          "object": "BLD-001098_R2",
+          "triangles": 98,
+          "vertices": 198
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001098_frame",
+          "triangles": 424
+        },
+        "damaged": {
+          "object": "BLD-001098_damaged",
+          "triangles": 441
+        },
+        "ruined": {
+          "object": "BLD-001098_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 592,
+          "vertices": 1180,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            4.777722358703613,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f1df6b23c9c56b5419c1a7b77a5cc018f16f912a6e531cccc12d275a46ad9d9"
+        },
+        "R1": {
+          "triangles": 438,
+          "vertices": 874,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            4.767401695251465,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d0dcdb92818007fd92a25f27d17b2a52a41083e0f61113858956ddc72bd6e317"
+        },
+        "R2": {
+          "triangles": 98,
+          "vertices": 198,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            4.772445201873779,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97784d521bcccb246f46d4c13bb38d439a8a9e3dca025a1ca93af1868d712858"
+        },
+        "frame": {
+          "triangles": 424,
+          "vertices": 822,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            2.976747512817383,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2234268d48005a5eaa2fb97bfb45829fdd7da9d77149ef49e612d310cbd5ee15"
+        },
+        "damaged": {
+          "triangles": 441,
+          "vertices": 881,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            4.670888900756836,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9ade8da09fb61706a167557a9e9b2bd42a258b8ca793576116c18be5e123646e"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            1.7040796279907227,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7af451caef32363cd17e7e82bbe59dd3602b855a1d78624a33f4acaa5b2c96c7"
+        }
+      }
+    },
+    {
+      "id": "BLD-001099",
+      "name": "Iron Ore Mine Safety Station",
+      "geometry_signature": "Iron ore raised stone single-slope station and detached open gable shade, rust-toned context",
+      "material": "shared mine safety station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001099 Iron Ore Mine Safety Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001099_MASTER",
+          "triangles": 500,
+          "vertices": 994
+        },
+        "R0": {
+          "object": "BLD-001099_R0",
+          "triangles": 500,
+          "vertices": 994
+        },
+        "R1": {
+          "object": "BLD-001099_R1",
+          "triangles": 418,
+          "vertices": 832
+        },
+        "R2": {
+          "object": "BLD-001099_R2",
+          "triangles": 110,
+          "vertices": 220
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001099_frame",
+          "triangles": 316
+        },
+        "damaged": {
+          "object": "BLD-001099_damaged",
+          "triangles": 414
+        },
+        "ruined": {
+          "object": "BLD-001099_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 500,
+          "vertices": 994,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.409999847412109,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc790e2faf8ac70bee0afede702f228434169ca339a0d0a1c39248755740df45"
+        },
+        "R1": {
+          "triangles": 418,
+          "vertices": 832,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.409999847412109,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84864af9a69693967686b99fed1d8df74a4681357949de755fe083a2d27dfe0a"
+        },
+        "R2": {
+          "triangles": 110,
+          "vertices": 220,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.409999847412109,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e4774a6a24cea33063e0f274f1af350f993ad2fee59cbd01e1e4eef2963c7ce"
+        },
+        "frame": {
+          "triangles": 316,
+          "vertices": 618,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.206747055053711,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85d951986fa39ba4d97152ac2585cf322a76b26c6c33751f5fb851fafc056a4d"
+        },
+        "damaged": {
+          "triangles": 414,
+          "vertices": 826,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.409999847412109,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6fd04f147848c3a1c55280d880b3269b7d0eb1c4361da33fd9732a1fb1ddcca1"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            1.7764948606491089,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d178aa50dc271764cd6fc6a20d3d8974f837363b7e03949b0cb955ea18d731b8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001100",
+      "name": "Coal Mine Safety Station",
+      "geometry_signature": "Coal dark gabled station with narrow hipped office and dark stone forecourt",
+      "material": "shared mine safety station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001100 Coal Mine Safety Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001100_MASTER",
+          "triangles": 568,
+          "vertices": 1132
+        },
+        "R0": {
+          "object": "BLD-001100_R0",
+          "triangles": 568,
+          "vertices": 1132
+        },
+        "R1": {
+          "object": "BLD-001100_R1",
+          "triangles": 450,
+          "vertices": 898
+        },
+        "R2": {
+          "object": "BLD-001100_R2",
+          "triangles": 98,
+          "vertices": 198
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001100_frame",
+          "triangles": 424
+        },
+        "damaged": {
+          "object": "BLD-001100_damaged",
+          "triangles": 453
+        },
+        "ruined": {
+          "object": "BLD-001100_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 568,
+          "vertices": 1132,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.677721977233887,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70296b02c4746f17d95b57f35317a4f33ca5f15fae7f5a5c5b14e491156a7382"
+        },
+        "R1": {
+          "triangles": 450,
+          "vertices": 898,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.667401313781738,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ad35c44082cdedbd8f65107a15e31088ffd4893eb25d413db3adf1796d185e4"
+        },
+        "R2": {
+          "triangles": 98,
+          "vertices": 198,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.672444820404053,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "029ce5ca041db0be3e0cf954a0b99f484afdbcadd4dc9c512746cc68bf2d7254"
+        },
+        "frame": {
+          "triangles": 424,
+          "vertices": 822,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.976747512817383,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "272170e5e265f725ba223cc0ca6f9b7d296f39c71a99663b993b034a5ac026ae"
+        },
+        "damaged": {
+          "triangles": 453,
+          "vertices": 905,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.570888996124268,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57957e9dcee812d3d2d1ca80d29a11a0a481e5db70d5113098827588a920bc54"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            1.853697419166565,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b76f8aceab3c2d0e97c1838a023407187a6392b57c31cb57528674316d921887"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 20 x 16 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001091\u2013001100",
+    "design_scope": "Exterior only; Technology-dependent mine safety station exterior architecture, material-differentiated inert exterior check-in/shelter architecture, generic courtyard markers and site context only; no functional mine safety engineering, operational machinery, interior, or safety procedure instruction."
+  },
+  "map_atlas": {
+    "file": "Mine_Safety_Stations_110_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001091": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001092": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001093": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001094": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001095": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001096": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001097": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001098": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001099": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001100": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

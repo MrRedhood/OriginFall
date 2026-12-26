@@ -1,0 +1,1573 @@
+{
+  "pack": "Records Halls 112",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001111",
+      "name": "Village Records Hall",
+      "geometry_signature": "Village raised high gabled timber archive with low masonry storage wing",
+      "material": "shared records hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001111 Village Records Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001111_MASTER",
+          "triangles": 460,
+          "vertices": 916
+        },
+        "R0": {
+          "object": "BLD-001111_R0",
+          "triangles": 460,
+          "vertices": 916
+        },
+        "R1": {
+          "object": "BLD-001111_R1",
+          "triangles": 352,
+          "vertices": 704
+        },
+        "R2": {
+          "object": "BLD-001111_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001111_frame",
+          "triangles": 268
+        },
+        "damaged": {
+          "object": "BLD-001111_damaged",
+          "triangles": 355
+        },
+        "ruined": {
+          "object": "BLD-001111_ruined",
+          "triangles": 112
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 460,
+          "vertices": 916,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            5.692068099975586,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dedb9754c4069fc3b464c969f7fcff91f2479e9707d5ed212b5f337053cea16b"
+        },
+        "R1": {
+          "triangles": 352,
+          "vertices": 704,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            5.693037509918213,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b9cbf0d5c2ed1b9c857fc0aee60575606b30e73db99253eee94d96f04d9c6961"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            5.710428237915039,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d6a1457dac994f111fd5a76632eae99922e3c7d19ada797b5dc091962fd876d"
+        },
+        "frame": {
+          "triangles": 268,
+          "vertices": 534,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.369999885559082,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "989568a40261931f5b26686bfd35674715fe2f7c88672c0027178efcc19d094d"
+        },
+        "damaged": {
+          "triangles": 355,
+          "vertices": 711,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            5.6033616065979,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fcec51ce2a01446e335af87e80d07e441abc5a5ae5ff7e52c4c642f04d12e312"
+        },
+        "ruined": {
+          "triangles": 112,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            0.571031391620636,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d2b6913b1d5cc9d08e7e823833e372f7c981c9e6e392aed4e846f7cf0e951ec"
+        }
+      }
+    },
+    {
+      "id": "BLD-001112",
+      "name": "Town Records Hall",
+      "geometry_signature": "Town tall barrel-vault masonry archive hall and lower hipped wing with gabled entry court",
+      "material": "shared records hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001112 Town Records Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001112_MASTER",
+          "triangles": 466,
+          "vertices": 924
+        },
+        "R0": {
+          "object": "BLD-001112_R0",
+          "triangles": 466,
+          "vertices": 924
+        },
+        "R1": {
+          "object": "BLD-001112_R1",
+          "triangles": 376,
+          "vertices": 750
+        },
+        "R2": {
+          "object": "BLD-001112_R2",
+          "triangles": 126,
+          "vertices": 254
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001112_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001112_damaged",
+          "triangles": 377
+        },
+        "ruined": {
+          "object": "BLD-001112_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 466,
+          "vertices": 924,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            6.039999961853027,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c4bce2d815dd45ac3cef64c94b4ba67d8a07adc1368a1f365a43f511f9e6190c"
+        },
+        "R1": {
+          "triangles": 376,
+          "vertices": 750,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            5.93721866607666,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0aa12f49d9eb13523f9644ba0940392affe0b9fed88456a8db0ac058019f3394"
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 254,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            5.758653163909912,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53d17082afd16657d728175911b07389addee3ff91dd2c35bf8d118b00d9b810"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.940000057220459,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6d6c2511871a270aa32b55d4b17fe1fcc77b5610df32f196d3727c3049d2013"
+        },
+        "damaged": {
+          "triangles": 377,
+          "vertices": 753,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            5.93721866607666,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d621d3ed60667df55ec807cbf71842e2f94d3cf6b75a283ba640933f18f85371"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.572510838508606,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb3f0d370bf97c88f362931724f6c4e18f336c3f87e8f605ba91b9f03baaf999"
+        }
+      }
+    },
+    {
+      "id": "BLD-001113",
+      "name": "City Records Hall",
+      "geometry_signature": "City asymmetric flat archive tower and broad lower modern records wing with portico",
+      "material": "shared records hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001113 City Records Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001113_MASTER",
+          "triangles": 582,
+          "vertices": 1164
+        },
+        "R0": {
+          "object": "BLD-001113_R0",
+          "triangles": 582,
+          "vertices": 1164
+        },
+        "R1": {
+          "object": "BLD-001113_R1",
+          "triangles": 462,
+          "vertices": 924
+        },
+        "R2": {
+          "object": "BLD-001113_R2",
+          "triangles": 158,
+          "vertices": 316
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001113_frame",
+          "triangles": 660
+        },
+        "damaged": {
+          "object": "BLD-001113_damaged",
+          "triangles": 486
+        },
+        "ruined": {
+          "object": "BLD-001113_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 582,
+          "vertices": 1164,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            7.65500020980835,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e445ed0b12acdf34fb221ec007ac3425e94086be53730004e033d789c88d71d"
+        },
+        "R1": {
+          "triangles": 462,
+          "vertices": 924,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            7.65500020980835,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "95e4357e371e4fd24de4b88bc78ef9ef15df0005e0a94345bd12a99a46aa1f13"
+        },
+        "R2": {
+          "triangles": 158,
+          "vertices": 316,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            7.460000038146973,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b8fb7289f4826d4fcba99c79d013c7ba76a10c721b1b6c0c181bbd7b46463b36"
+        },
+        "frame": {
+          "triangles": 660,
+          "vertices": 1320,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            7.239999771118164,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ceef1d9fcfa42c731e69ab92e5f5b4d9802a6e02f5a1d5bd0fe88157312f3ef"
+        },
+        "damaged": {
+          "triangles": 486,
+          "vertices": 972,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            7.65500020980835,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9c609cead2c0c37089dde273d30e451f97b452fca23afb2af513d711e01dc83"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            0.5725202560424805,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "32a8f820002c416739695cf2401084f1888a5f8ff9171bb21be6c24e85029704"
+        }
+      }
+    },
+    {
+      "id": "BLD-001114",
+      "name": "Regional Records Hall",
+      "geometry_signature": "Regional broad majestic roof-monitor masonry hall and symmetric turned hipped archive wings, formal portico",
+      "material": "shared records hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001114 Regional Records Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001114_MASTER",
+          "triangles": 788,
+          "vertices": 1580
+        },
+        "R0": {
+          "object": "BLD-001114_R0",
+          "triangles": 788,
+          "vertices": 1580
+        },
+        "R1": {
+          "object": "BLD-001114_R1",
+          "triangles": 608,
+          "vertices": 1220
+        },
+        "R2": {
+          "object": "BLD-001114_R2",
+          "triangles": 224,
+          "vertices": 452
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001114_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001114_damaged",
+          "triangles": 586
+        },
+        "ruined": {
+          "object": "BLD-001114_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 788,
+          "vertices": 1580,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            8.07944393157959,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2aab5c74ba224daa0cead74b306829f467675b91f361c1d7907136956d57e73e"
+        },
+        "R1": {
+          "triangles": 608,
+          "vertices": 1220,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            8.071012496948242,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb695d877b323f2cf684b8cedf861daee28a01179489287350dab3ca57fe29fa"
+        },
+        "R2": {
+          "triangles": 224,
+          "vertices": 452,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            8.068277359008789,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d9d082c9d550c75bdfa68745dace90ced636bedc24596d304ba7cf11e03de87b"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1104,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            5.429999828338623,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a3ed1cc47eec8dba9e95d28bb521db8d91c92d9d59f018cca55729a55391e08"
+        },
+        "damaged": {
+          "triangles": 586,
+          "vertices": 1180,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            7.968495845794678,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab35c5f9d50b5d06bef457ae0bb67e0d07ade6349d5c9785aa658d9ec04a0f7e"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            0.5735823512077332,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31ae4f566b824a92c0fda8d4dc8f439e880ca5659e3e2b11f0a2458b9447448e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001115",
+      "name": "Trade Records Hall",
+      "geometry_signature": "Trade long timber gabled archive and lower masonry hipped annex, sheltered reception frontage",
+      "material": "shared records hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001115 Trade Records Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001115_MASTER",
+          "triangles": 446,
+          "vertices": 894
+        },
+        "R0": {
+          "object": "BLD-001115_R0",
+          "triangles": 446,
+          "vertices": 894
+        },
+        "R1": {
+          "object": "BLD-001115_R1",
+          "triangles": 336,
+          "vertices": 674
+        },
+        "R2": {
+          "object": "BLD-001115_R2",
+          "triangles": 106,
+          "vertices": 214
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001115_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001115_damaged",
+          "triangles": 339
+        },
+        "ruined": {
+          "object": "BLD-001115_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 446,
+          "vertices": 894,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            5.2120680809021,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97fba91ebd199d61fbbc055c0503a9838617d916356aab12840b65cebdfa9f08"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 674,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            5.213037490844727,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "17850eae2266c8e0a769e316e50ef1e154415fefd13ab47a041090f0151079bb"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 214,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            5.230428218841553,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ebf34e64af71e1ba822f7db843d69af1e12ad4fd3ceda506c7d6bd3c564bc62a"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            3.440000057220459,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa0f97eb3bf68428788bc6fa032d3ba4a6d8e593f90136b461e338e3f2f4eeed"
+        },
+        "damaged": {
+          "triangles": 339,
+          "vertices": 681,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            5.123361587524414,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b39a49b7a31ef3b612bbff42e3632df2cafaa1c73b9db624408d939ce6ade6da"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            0.5752575993537903,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "75d73b33c534f4999088f8c3f5b7e5b47e079ba65910a6b22b1acca9f8614218"
+        }
+      }
+    },
+    {
+      "id": "BLD-001116",
+      "name": "Water Records Hall",
+      "geometry_signature": "Water raised broad hipped masonry shore archive, turned low timber wing and public quay",
+      "material": "shared records hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001116 Water Records Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001116_MASTER",
+          "triangles": 516,
+          "vertices": 1026
+        },
+        "R0": {
+          "object": "BLD-001116_R0",
+          "triangles": 516,
+          "vertices": 1026
+        },
+        "R1": {
+          "object": "BLD-001116_R1",
+          "triangles": 426,
+          "vertices": 850
+        },
+        "R2": {
+          "object": "BLD-001116_R2",
+          "triangles": 136,
+          "vertices": 274
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001116_frame",
+          "triangles": 284
+        },
+        "damaged": {
+          "object": "BLD-001116_damaged",
+          "triangles": 429
+        },
+        "ruined": {
+          "object": "BLD-001116_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 516,
+          "vertices": 1026,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            -0.004600000102072954,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.654167652130127,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a5358d9ff93bb2cb1dafec54a8eb7a61e9c087d33baba48041a601b187a20af"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 850,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            -0.004600000102072954,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.654167652130127,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2171029be37153102a8f3b14e9fb4e56d5e2e968bd5d42c6391783e9b521f66f"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 274,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.654167652130127,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2032f8d7b6d8738b15d0b5f6bc3f96351851bd69b6dedf40ff307d500d5b320e"
+        },
+        "frame": {
+          "triangles": 284,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.090000152587891,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80e40e0d794331a6c0674d5d5e69245851f6d2ca2bc2c22a60a0210d5cdb8352"
+        },
+        "damaged": {
+          "triangles": 429,
+          "vertices": 857,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            -0.004600000102072954,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.654167652130127,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f047033044f6d980976207f4fc68cd7a9bc7698b3111ae41a46e7784e8f6180a"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            0.5754014253616333,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "638ef431eeb6440578b7c1c6fed1d4177f11286b60ea2ae352882a4d6e87be3b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001117",
+      "name": "Agricultural Records Hall",
+      "geometry_signature": "Agricultural rural high gabled stone archive and round detached store, garden apron",
+      "material": "shared records hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001117 Agricultural Records Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001117_MASTER",
+          "triangles": 452,
+          "vertices": 908
+        },
+        "R0": {
+          "object": "BLD-001117_R0",
+          "triangles": 452,
+          "vertices": 908
+        },
+        "R1": {
+          "object": "BLD-001117_R1",
+          "triangles": 338,
+          "vertices": 684
+        },
+        "R2": {
+          "object": "BLD-001117_R2",
+          "triangles": 120,
+          "vertices": 246
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001117_frame",
+          "triangles": 256
+        },
+        "damaged": {
+          "object": "BLD-001117_damaged",
+          "triangles": 333
+        },
+        "ruined": {
+          "object": "BLD-001117_ruined",
+          "triangles": 112
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 452,
+          "vertices": 908,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            5.4620680809021,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "76803ce0a891d0054be5274892f7ba7fa02a8ec26aa3cb5cce30363ef94da8af"
+        },
+        "R1": {
+          "triangles": 338,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            5.463037490844727,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3c9437db14f1d8df73bbc88de59ab857eab021b2463145b96efbfb5601e4bc88"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            5.480428218841553,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0932fa8e3914738666aa71cc11bb9dba1da5bcdcb1fd43e94f6fc034394db91b"
+        },
+        "frame": {
+          "triangles": 256,
+          "vertices": 510,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            3.3399999141693115,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "041b10f076d496c4c05d380e38ab0461ff86a66ccf03ac3ec0b536f683cf6aba"
+        },
+        "damaged": {
+          "triangles": 333,
+          "vertices": 675,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            5.373361587524414,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "32e666f74b69c165848a0dc61dbafaa116554da4f15cd310d458a27c27df3b7f"
+        },
+        "ruined": {
+          "triangles": 112,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            0.5699999928474426,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e4ea08ad2043e8759db22f084601c1426caddb83053f37949d48c9012e26490"
+        }
+      }
+    },
+    {
+      "id": "BLD-001118",
+      "name": "Industrial Records Hall",
+      "geometry_signature": "Industrial modern flat masonry records hall with narrow roof-monitor wing and arrival canopy",
+      "material": "shared records hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001118 Industrial Records Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001118_MASTER",
+          "triangles": 624,
+          "vertices": 1248
+        },
+        "R0": {
+          "object": "BLD-001118_R0",
+          "triangles": 624,
+          "vertices": 1248
+        },
+        "R1": {
+          "object": "BLD-001118_R1",
+          "triangles": 476,
+          "vertices": 952
+        },
+        "R2": {
+          "object": "BLD-001118_R2",
+          "triangles": 198,
+          "vertices": 396
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001118_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001118_damaged",
+          "triangles": 468
+        },
+        "ruined": {
+          "object": "BLD-001118_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 624,
+          "vertices": 1248,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.821443557739258,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b48be6672f162a6974381e7c95a85d9d75c609474eebf9c22b83c287df1e0c72"
+        },
+        "R1": {
+          "triangles": 476,
+          "vertices": 952,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.813012599945068,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "003e86fa93efa659dda4b5adc131f8b16483d1a7ad768256cc2ab1d808d13782"
+        },
+        "R2": {
+          "triangles": 198,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.810277462005615,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "23f61dce4b88cf4693bde74fe370b80508a9c1cf064c7827d1f3ed8c1321ad61"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            4.940000057220459,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3cef135a1bd89ec5722cea3092b461bb815af4b0107997061c6206919d9f6365"
+        },
+        "damaged": {
+          "triangles": 468,
+          "vertices": 940,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.710495471954346,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "74526652a9b45a78d861c43b1dddf0186753852037d86901f71e7285e08cf247"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            0.5725430250167847,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e15a10c17311b6d5309d9f004bd3da203fac9c2a2d47b531b413540fa0554e55"
+        }
+      }
+    },
+    {
+      "id": "BLD-001119",
+      "name": "Health Records Hall",
+      "geometry_signature": "Health pale two-level hipped archive and low barrel-vault pavilion, planted public entrance",
+      "material": "shared records hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001119 Health Records Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001119_MASTER",
+          "triangles": 590,
+          "vertices": 1178
+        },
+        "R0": {
+          "object": "BLD-001119_R0",
+          "triangles": 590,
+          "vertices": 1178
+        },
+        "R1": {
+          "object": "BLD-001119_R1",
+          "triangles": 458,
+          "vertices": 914
+        },
+        "R2": {
+          "object": "BLD-001119_R2",
+          "triangles": 154,
+          "vertices": 310
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001119_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001119_damaged",
+          "triangles": 459
+        },
+        "ruined": {
+          "object": "BLD-001119_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 590,
+          "vertices": 1178,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.754456996917725,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8636dbb213315cb0985889dcb3a4cd9dda24dd62ea3eb3af75abf57d83c94fd"
+        },
+        "R1": {
+          "triangles": 458,
+          "vertices": 914,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.754456996917725,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "edf48a70f6da065f536387ea3201fc14bf9cd54243bafd5a5c41c5371f1d850c"
+        },
+        "R2": {
+          "triangles": 154,
+          "vertices": 310,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.754456996917725,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dafe782445c4e803ebf9555e01c6d54e1dfa608c713dd710ab9f6a5a1081bab0"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.340000152587891,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71018f4d8bfd0a76a881f3f5fc4f2efd97a014b08ab401a4d275178b44512de5"
+        },
+        "damaged": {
+          "triangles": 459,
+          "vertices": 917,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.754456996917725,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06f2da60932a77af88058ead2be4adc4609e477fe493357ec2aafeb283363796"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            0.572029709815979,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e2ddbd7b7e40f1ccd399778b507ffd09dc178913454a68675b68b2f29455953"
+        }
+      }
+    },
+    {
+      "id": "BLD-001120",
+      "name": "Emergency Records Hall",
+      "geometry_signature": "Emergency records hall robust two-level flat masonry main block and broad lower hipped archive wing with formal entry",
+      "material": "shared records hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001120 Emergency Records Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001120_MASTER",
+          "triangles": 546,
+          "vertices": 1094
+        },
+        "R0": {
+          "object": "BLD-001120_R0",
+          "triangles": 546,
+          "vertices": 1094
+        },
+        "R1": {
+          "object": "BLD-001120_R1",
+          "triangles": 418,
+          "vertices": 838
+        },
+        "R2": {
+          "object": "BLD-001120_R2",
+          "triangles": 134,
+          "vertices": 270
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001120_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001120_damaged",
+          "triangles": 421
+        },
+        "ruined": {
+          "object": "BLD-001120_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 546,
+          "vertices": 1094,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.954999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc5344f3860e30a2b0ecbe105de434d3811dc969e61f9b23cd13f6ad47aad5ff"
+        },
+        "R1": {
+          "triangles": 418,
+          "vertices": 838,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.954999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac1f3088245bf1b68d2837709a4886c67013ecd6684d2c4a8dd91f737e4bcb9f"
+        },
+        "R2": {
+          "triangles": 134,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.760000228881836,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4f847fedfa92c97147d614ab2d97ef5236e2b8e0c55015913ca2e4a71c9086c"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.539999961853027,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8b974e43719fc8f3b3fa9c3997d8f3fa083c08bd5e16b22fdfe44e2e1d64da22"
+        },
+        "damaged": {
+          "triangles": 421,
+          "vertices": 845,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.954999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0c813b1a9b2fc72208881d5416f353d1e2e8c94f6c4b9b6465b2a56b07125c0"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            0.5725480914115906,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e151fceb6dc6f55ab37872a5c50173370c10709d196d8a499052a9873408ef55"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 28 x 22 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001111\u2013001120",
+    "design_scope": "Exterior only; Technology-dependent records hall exterior architecture, archive civic exterior architecture differentiated by settlement/specialization, generic plazas and nonliteral civic pennants; no records data, governance, emergency/medical operations, interior, or gameplay."
+  },
+  "map_atlas": {
+    "file": "Records_Halls_112_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001111": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001112": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001113": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001114": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001115": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001116": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001117": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001118": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001119": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001120": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
