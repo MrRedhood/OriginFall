@@ -2,7 +2,7 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 20.** 100 runtime named meshes (three finished LODs, one frame proxy, one damaged proxy per primary). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 30.** 150 runtime named meshes (three finished LODs, one frame proxy, one damaged proxy per primary). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -49,6 +49,24 @@
 
 [Reusable asset validator](../../assets/authoring/validate_pack.py) compares real Godot import triangle counts with actual glTF buffer data, bounds/UV validity and unique hashes; does not prove physical FPS.
 
+
+## ✅ Created primary exterior shells (Batch 003: storage and preservation)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | Remaining variants / scope |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000021 | Raised Basket Cache | 762 | 578 | 574 | Weathered basket weave refinement pending; actual exterior raised cache and basket cluster. |
+| ✅ | BLD-000022 | Underground Storage Pit | 179 | 161 | 134 | Sealed lid, excavation rim and damage proxies; linked underground logical storage and lined-pit stage pending. |
+| ✅ | BLD-000023 | Clay Jar Storehouse | 1236 | 784 | 316 | Exterior loading jars and covered alcove; interior racks simulated abstractly, detailed stage variants pending. |
+| ✅ | BLD-000024 | Raised Timber Granary | 1018 | 874 | 750 | Raised legs with rodent baffles, door and steps; abstract interior bins, additional staged/decay variants pending. |
+| ✅ | BLD-000025 | Smoke-Drying Hut | 634 | 258 | 152 | Exterior drying rack and chimney; smoke emission only from actual operating state later, indoor hearth abstract. |
+| ✅ | BLD-000026 | Root Cellar | 344 | 228 | 222 | Earth mound, entrance and vents; actual terrain integration and flood state pending. |
+| ✅ | BLD-000027 | Community Granary | 1002 | 786 | 218 | Large storage exterior, loading platform/piers; bins abstract, additional variants pending. |
+| ✅ | BLD-000028 | Salted-Food Store | 1798 | 1126 | 386 | Exterior barrel staging and covered access; internal racks/bins abstract, staged variants pending. |
+| ✅ | BLD-000029 | Ice House | 728 | 330 | 116 | Round thick insulated stone chamber and thatch; ice inventory and melt state abstract, integrated terrain pending. |
+| ✅ | BLD-000030 | Early Trade Warehouse | 1314 | 1062 | 326 | Warehouse facade, three cargo doors and exterior crates/loading platform; handling and detailed stage variants pending. |
+
+[Blender pack](../../assets/blender/buildings/Storage_Preservation_003.blend) · [Android GLB pack](../../assets/runtime/buildings/Storage_Preservation_003.glb) · [actual contact sheet](../../assets/qa/storage_preservation_003_contact.jpg) · [validation manifest](../../assets/qa/storage_preservation_003_manifest.json) · [Blender source script](../../assets/authoring/storage_preservation_003.py). 10 separate exterior silhouettes/functions; 179–1,798 near triangles, 50 unique meshes of one surface, 0 degenerate triangles, 60 source meshes including 10 masters and two packed atlas images. Exact Godot import count 50, real master and R0 contact renders inspected. First trial 2,586-triangle rodent-baffle granary exceeded ordinary asset target; reduced unnecessary hoop geometry to 1,018 triangles without removing its functional disk baffles. No modeled inner rooms. Android FPS not yet measured.
+
 ## Verification and next step
 
-All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000021 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000031 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

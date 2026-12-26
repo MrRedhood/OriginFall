@@ -23,7 +23,7 @@ for node in j['nodes']:
  results[name]={'triangles':len(idx)//3,'vertices':len(pos),'materials':1,'min_meters':pos.min(axis=0).tolist(),'max_meters':pos.max(axis=0).tolist(),'degenerate_triangles':d,'mesh_sha256':digest}
 for item in manifest['records']:
  aid=item['id'];r=[results[aid+'_'+x]['triangles'] for x in ('R0','R1','R2')];assert r[0]>=r[1]>=r[2],(aid,r);assert r[0]<=2500,(aid,r)
- assert results[aid+'_R0']['max_meters'][1]>.7
+ bounds=results[aid+'_R0']; assert all(b-a>.035 for a,b in zip(bounds['min_meters'],bounds['max_meters'])), (aid,bounds)
  item['game_ready']={x:results[aid+'_'+x] for x in ('R0','R1','R2','frame','damaged')}
 assert degenerate==0,degenerate
 manifest['asset_validation']={'glb_format':f'valid glTF2, {expected} named meshes; 1 shared material, 2 atlas textures','godot_import':f'Godot 4.8.stable headless GL Compatibility project; all {expected} mesh triangle counts match GLB','unique_mesh_digests':len(digests),'degenerate_triangles':degenerate,'visual_review':'actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only','android_performance':'No physical Android device FPS measured. Mesh and material budget validated only.'}

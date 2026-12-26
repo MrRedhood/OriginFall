@@ -35,6 +35,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 002 early housing Blender source](assets/blender/buildings/Early_Housing_002.blend), [Android GLB](assets/runtime/buildings/Early_Housing_002.glb), [actual contact sheet](assets/qa/early_housing_002_contact.jpg), [validation manifest](assets/qa/early_housing_002_manifest.json), [Blender authoring script](assets/authoring/early_housing_002.py), [asset validator](assets/authoring/validate_pack.py): BLD-000011–000020 ten genuinely distinct permanent housing designs, near/district/far plus two state proxies, shared atlas; query named nodes only. Real geometry and Godot import verified, Android physical performance and additional stage variants pending.
 
+- [Batch 003 storage/preservation Blender source](assets/blender/buildings/Storage_Preservation_003.blend), [Android GLB](assets/runtime/buildings/Storage_Preservation_003.glb), [actual contact sheet](assets/qa/storage_preservation_003_contact.jpg), [validation manifest](assets/qa/storage_preservation_003_manifest.json), [Blender script](assets/authoring/storage_preservation_003.py): BLD-000021–000030 actual original cache, pit lid, jar store, granary, drying hut, cellar, public granary, salted storage, ice house and warehouse. Detail and LOD validated, exterior use only; indoor operations and stock abstract. Use updated validator for low-profile assets as appropriate.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
