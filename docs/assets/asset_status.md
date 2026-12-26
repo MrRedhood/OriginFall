@@ -2,13 +2,13 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 100.** 560 named runtime meshes, plus 60 transparent map icons (first 40 with R0/R1/R2, frame/damaged; later packs also include distinct ruined and R3 icon). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 110.** 660 named runtime meshes, plus 110 transparent map icons (all 110 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
 | Status | ID | Name | Android R0 triangles | R1 | R2 | Remaining variants / scope |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000001 | Lean-to Branch Shelter | 814 | 280 | 188 | Dedicated collapsed cover/ruin state still needs review; generic damaged proxy included. |
+| ✅ | BLD-000001 | Lean-to Branch Shelter | 814 | 280 | 188 | Dedicated collapsed cover/ruin included in supplement; generic damaged proxy retained. |
 | ✅ | BLD-000002 | Reed Windbreak | 1876 | 440 | 316 | Dedicated weathered version review pending; damaged reed proxy included. |
 | ✅ | BLD-000003 | Hide Tent | 539 | 299 | 139 | Packed and snow-covered tent variants pending. |
 | ✅ | BLD-000004 | Brushwood Dome Hut | 1392 | 964 | 224 | Detailed staged rib/brush assembly pending; frame proxy included. |
@@ -193,6 +193,34 @@
 
 [Blender pack](../../assets/blender/buildings/Hide_Textiles_010.blend) · [Android GLB pack](../../assets/runtime/buildings/Hide_Textiles_010.glb) · [actual intact contact sheet](../../assets/qa/hide_textiles_010_contact.jpg) · [actual condition sheet](../../assets/qa/hide_textiles_010_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Hide_Textiles_010_map.png) · [validation manifest and icon rectangles](../../assets/qa/hide_textiles_010_manifest.json) · [Blender source](../../assets/authoring/hide_textiles_010.py) · [state QA render](../../assets/authoring/render_hide_textiles_010_states.py). 10 real primary assets, 243–1646 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
 
+
+## ✅ Created primary exterior shells (Batch 011: Dairy and Food 011)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000101 | Milking Shelter | 1002 | 446 | 338 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000102 | Milk Collection House | 1440 | 702 | 346 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000103 | Butter-Churning Hut | 769 | 326 | 128 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000104 | Cheesemaking Hut | 1296 | 742 | 410 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000105 | Creamery | 2040 | 808 | 264 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000106 | Dairy Processing House | 1970 | 1010 | 414 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000107 | Honey Extraction Hut | 1224 | 374 | 208 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000108 | Beeswax Workshop | 908 | 416 | 328 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000109 | Fish Cleaning Station | 853 | 347 | 291 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000110 | Fish Smoking House | 1220 | 552 | 368 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+
+[Blender pack](../../assets/blender/buildings/Dairy_Food_011.blend) · [Android GLB pack](../../assets/runtime/buildings/Dairy_Food_011.glb) · [actual intact contact sheet](../../assets/qa/dairy_food_011_contact.jpg) · [actual condition sheet](../../assets/qa/dairy_food_011_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Dairy_Food_011_map.png) · [validation manifest and icon rectangles](../../assets/qa/dairy_food_011_manifest.json) · [Blender source](../../assets/authoring/dairy_food_011.py) · [state QA render](../../assets/authoring/render_dairy_food_011_states.py). 10 real primary assets, 769–2040 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
+
+
+## First 40: ruined condition and R3 map icon supplements
+
+40 individually authored ruin meshes with matching material atlases and 40 transparent R0-derived icons. All 40 import into Godot, per-mesh triangle counts match; original intact assets untouched. This is supplemental coverage, not 40 additional primary assets. Specialized weather/flood/site states, animation and gameplay/colliders remain separate requirements.
+
+- BLD-000001–000010: [Blender ruin source](../../assets/blender/buildings/Primitive_Shelters_Ruins_001.blend), [runtime ruin GLB](../../assets/runtime/buildings/Primitive_Shelters_Ruins_001.glb), [map atlas](../../assets/runtime/map_icons/Primitive_Shelters_Ruins_001_map.png), [actual preview](../../assets/qa/primitive_shelters_ruins_001_contact.jpg), [manifest and map rectangles](../../assets/qa/primitive_shelters_ruins_001_manifest.json).
+- BLD-000011–000020: [Blender ruin source](../../assets/blender/buildings/Early_Housing_Ruins_002.blend), [runtime ruin GLB](../../assets/runtime/buildings/Early_Housing_Ruins_002.glb), [map atlas](../../assets/runtime/map_icons/Early_Housing_Ruins_002_map.png), [actual preview](../../assets/qa/early_housing_ruins_002_contact.jpg), [manifest and map rectangles](../../assets/qa/early_housing_ruins_002_manifest.json).
+- BLD-000021–000030: [Blender ruin source](../../assets/blender/buildings/Storage_Preservation_Ruins_003.blend), [runtime ruin GLB](../../assets/runtime/buildings/Storage_Preservation_Ruins_003.glb), [map atlas](../../assets/runtime/map_icons/Storage_Preservation_Ruins_003_map.png), [actual preview](../../assets/qa/storage_preservation_ruins_003_contact.jpg), [manifest and map rectangles](../../assets/qa/storage_preservation_ruins_003_manifest.json).
+- BLD-000031–000040: [Blender ruin source](../../assets/blender/buildings/Settlement_Infrastructure_Ruins_004.blend), [runtime ruin GLB](../../assets/runtime/buildings/Settlement_Infrastructure_Ruins_004.glb), [map atlas](../../assets/runtime/map_icons/Settlement_Infrastructure_Ruins_004_map.png), [actual preview](../../assets/qa/settlement_infrastructure_ruins_004_contact.jpg), [manifest and map rectangles](../../assets/qa/settlement_infrastructure_ruins_004_manifest.json).
+
 ## Verification and next step
 
-All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000101 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000111 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

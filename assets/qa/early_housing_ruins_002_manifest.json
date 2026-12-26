@@ -1,0 +1,253 @@
+{
+  "pack": "Early_Housing_Ruins_002",
+  "records": [
+    {
+      "id": "BLD-000011",
+      "object": "BLD-000011_ruined",
+      "triangles": 68,
+      "source_collection": "BLD-000011 Wattle-and-Daub Cottage",
+      "mesh_sha256": "20e39a3fdcb1d3608e17b85aa13505599316ebdd35b0ae0679d2dd1b64aac898",
+      "vertices": 130,
+      "min_meters": [
+        -2.1402909755706787,
+        -0.022557076066732407,
+        -1.8107612133026123
+      ],
+      "max_meters": [
+        2.3561549186706543,
+        0.8132322430610657,
+        1.7554453611373901
+      ],
+      "map_rect_pixels": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000012",
+      "object": "BLD-000012_ruined",
+      "triangles": 136,
+      "source_collection": "BLD-000012 Adobe Brick House",
+      "mesh_sha256": "af6249ba39e653467c449b5232a35751918a9b487f9c0da39f1cf6af73015559",
+      "vertices": 258,
+      "min_meters": [
+        -3.1350998878479004,
+        -0.007097877096384764,
+        -2.1705362796783447
+      ],
+      "max_meters": [
+        2.6268386840820312,
+        0.7414183020591736,
+        2.148380994796753
+      ],
+      "map_rect_pixels": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000013",
+      "object": "BLD-000013_ruined",
+      "triangles": 184,
+      "source_collection": "BLD-000013 Fieldstone Cottage",
+      "mesh_sha256": "574e4911fd1910a62755ea4e93cbdc22f7d6bed2e23159ee2d30087b8fbf4260",
+      "vertices": 348,
+      "min_meters": [
+        -2.6069469451904297,
+        -0.016512488946318626,
+        -2.294003963470459
+      ],
+      "max_meters": [
+        2.317613363265991,
+        0.8387696146965027,
+        2.3011457920074463
+      ],
+      "map_rect_pixels": [
+        256,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000014",
+      "object": "BLD-000014_ruined",
+      "triangles": 120,
+      "source_collection": "BLD-000014 Timber Longhouse",
+      "mesh_sha256": "e78c404250ed70314e3755c8456a987b5d4ac4fb552554d4490d63a60814b966",
+      "vertices": 226,
+      "min_meters": [
+        -6.9545464515686035,
+        -0.025708911940455437,
+        -2.368868350982666
+      ],
+      "max_meters": [
+        6.630000114440918,
+        0.6113817691802979,
+        2.3813443183898926
+      ],
+      "map_rect_pixels": [
+        384,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000015",
+      "object": "BLD-000015_ruined",
+      "triangles": 164,
+      "source_collection": "BLD-000015 Courtyard Mudbrick House",
+      "mesh_sha256": "3f0b1d5238db7c91de5ec6e423826b9a5ad436ce3b3c874877c502369fd2b6b8",
+      "vertices": 312,
+      "min_meters": [
+        -4.50592041015625,
+        -0.02306496910750866,
+        -3.45007061958313
+      ],
+      "max_meters": [
+        4.498013019561768,
+        0.7084935903549194,
+        3.4428696632385254
+      ],
+      "map_rect_pixels": [
+        512,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000016",
+      "object": "BLD-000016_ruined",
+      "triangles": 152,
+      "source_collection": "BLD-000016 Fired-Brick Cottage",
+      "mesh_sha256": "6ca8d59b19d118d15c0d2e5a117e5e32b304076383a57879f6d11f7ce98a42fc",
+      "vertices": 288,
+      "min_meters": [
+        -3.0548348426818848,
+        -0.024474192410707474,
+        -2.088853597640991
+      ],
+      "max_meters": [
+        2.4576473236083984,
+        0.9402284026145935,
+        2.2174928188323975
+      ],
+      "map_rect_pixels": [
+        0,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000017",
+      "object": "BLD-000017_ruined",
+      "triangles": 124,
+      "source_collection": "BLD-000017 Stilt Village House",
+      "mesh_sha256": "2abf2fa4a9ea4656bac5a1439267ea7e037df7218995b0abcb4975f5caeb39e6",
+      "vertices": 234,
+      "min_meters": [
+        -2.8243346214294434,
+        -0.016084276139736176,
+        -2.4984006881713867
+      ],
+      "max_meters": [
+        2.8995063304901123,
+        0.764650285243988,
+        3.040250539779663
+      ],
+      "map_rect_pixels": [
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000018",
+      "object": "BLD-000018_ruined",
+      "triangles": 136,
+      "source_collection": "BLD-000018 Earth-Sheltered Dwelling",
+      "mesh_sha256": "7d299fa72d0b934def6b3043632775c5ccfbe109357e4f6cadcbad00539d133b",
+      "vertices": 258,
+      "min_meters": [
+        -3.6350326538085938,
+        -0.01679394394159317,
+        -2.3968911170959473
+      ],
+      "max_meters": [
+        3.641472101211548,
+        0.5645382404327393,
+        2.1828300952911377
+      ],
+      "map_rect_pixels": [
+        256,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000019",
+      "object": "BLD-000019_ruined",
+      "triangles": 184,
+      "source_collection": "BLD-000019 Plastered Stone House",
+      "mesh_sha256": "facb824ef78a8001884927e808bb9af07553d4be687a7d54dff1b7a7d265445a",
+      "vertices": 348,
+      "min_meters": [
+        -3.2809712886810303,
+        -0.009312422946095467,
+        -2.418569326400757
+      ],
+      "max_meters": [
+        2.7183210849761963,
+        0.6378113627433777,
+        2.4278931617736816
+      ],
+      "map_rect_pixels": [
+        384,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000020",
+      "object": "BLD-000020_ruined",
+      "triangles": 164,
+      "source_collection": "BLD-000020 Early Urban Rowhouse",
+      "mesh_sha256": "da6c63aa303f0dc44b28926536aefd5f6f156ff1e8d7f166a3272e8ff592961f",
+      "vertices": 312,
+      "min_meters": [
+        -2.2435436248779297,
+        -0.01403761189430952,
+        -4.010456562042236
+      ],
+      "max_meters": [
+        2.4435436725616455,
+        1.296644687652588,
+        4.012087821960449
+      ],
+      "map_rect_pixels": [
+        512,
+        128,
+        128,
+        128
+      ]
+    }
+  ],
+  "scope": "Supplement only. Existing intact and damaged assets preserved; no game integration, no new primary asset count.",
+  "asset_validation": {
+    "unique_meshes": 10,
+    "degenerate_triangles": 0,
+    "godot_import": "All 10 named meshes verified with one shared material and exact triangle counts",
+    "visual_review": "Inspected the actual 40-ruin contact sheets and 40 transparent original R0 map icons. Original intact/damage assets retained. No physical Android FPS measured.",
+    "performance": "No physical Android frame rate measured."
+  }
+}

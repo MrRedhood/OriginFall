@@ -1,0 +1,253 @@
+{
+  "pack": "Settlement_Infrastructure_Ruins_004",
+  "records": [
+    {
+      "id": "BLD-000031",
+      "object": "BLD-000031_ruined",
+      "triangles": 124,
+      "source_collection": "BLD-000031 Communal Fire Hearth",
+      "mesh_sha256": "7d927cf615eced21e1a5529753729eb05951d3976737b25c24c7712a3ad63f70",
+      "vertices": 234,
+      "min_meters": [
+        -1.0641133785247803,
+        -0.010044878348708153,
+        -1.0991697311401367
+      ],
+      "max_meters": [
+        1.103546380996704,
+        0.15890632569789886,
+        1.0043970346450806
+      ],
+      "map_rect_pixels": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000032",
+      "object": "BLD-000032_ruined",
+      "triangles": 156,
+      "source_collection": "BLD-000032 Rainwater Catchment Pit",
+      "mesh_sha256": "1b7831c2daf389389c750f668a81d39a916eee0cdada03cb4346cade6065b83b",
+      "vertices": 294,
+      "min_meters": [
+        -1.8328816890716553,
+        -0.2545091509819031,
+        -1.5015442371368408
+      ],
+      "max_meters": [
+        1.8719021081924438,
+        0.3067486882209778,
+        0.9771745800971985
+      ],
+      "map_rect_pixels": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000033",
+      "object": "BLD-000033_ruined",
+      "triangles": 176,
+      "source_collection": "BLD-000033 Hand-Dug Well",
+      "mesh_sha256": "cddebbcc58e8406a87a074b61aa085e24c7238edc9404031806fdaa661c1b471",
+      "vertices": 330,
+      "min_meters": [
+        -1.0180214643478394,
+        -0.018423501402139664,
+        -0.9470964670181274
+      ],
+      "max_meters": [
+        1.0061906576156616,
+        0.5344828963279724,
+        0.8474313616752625
+      ],
+      "map_rect_pixels": [
+        256,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000034",
+      "object": "BLD-000034_ruined",
+      "triangles": 40,
+      "source_collection": "BLD-000034 Village Latrine",
+      "mesh_sha256": "6f21d393a6d8cc29e678f2158249493ab0a3b89e2171652dfb897db3660a90ed",
+      "vertices": 76,
+      "min_meters": [
+        -1.4683990478515625,
+        -0.01856480911374092,
+        -0.6309667229652405
+      ],
+      "max_meters": [
+        1.4683990478515625,
+        0.4372801184654236,
+        1.0843732357025146
+      ],
+      "map_rect_pixels": [
+        384,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000035",
+      "object": "BLD-000035_ruined",
+      "triangles": 144,
+      "source_collection": "BLD-000035 Palisade Segment",
+      "mesh_sha256": "85279d5012c688191105ba47c2dee67f0948844c0d49496e607aa537e44d1446",
+      "vertices": 270,
+      "min_meters": [
+        -4.517245769500732,
+        -0.05033819377422333,
+        -0.3300735056400299
+      ],
+      "max_meters": [
+        4.593895435333252,
+        0.45014873147010803,
+        0.08095595985651016
+      ],
+      "map_rect_pixels": [
+        512,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000036",
+      "object": "BLD-000036_ruined",
+      "triangles": 92,
+      "source_collection": "BLD-000036 Timber Watchtower",
+      "mesh_sha256": "a92242c014dd4dccaa979af06479bf5c8cfa1b8bfc880f3a7167eef885fb681f",
+      "vertices": 174,
+      "min_meters": [
+        -1.3988525867462158,
+        -0.0527525320649147,
+        -1.7175129652023315
+      ],
+      "max_meters": [
+        1.6133005619049072,
+        0.7843314409255981,
+        1.6643075942993164
+      ],
+      "map_rect_pixels": [
+        0,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000037",
+      "object": "BLD-000037_ruined",
+      "triangles": 120,
+      "source_collection": "BLD-000037 Village Meeting Shelter",
+      "mesh_sha256": "e7b9df2879a72a0162f0b2a394d12fe289aa961cfb26b28d790edf001c22cc40",
+      "vertices": 226,
+      "min_meters": [
+        -3.700669527053833,
+        -0.02587699331343174,
+        -2.6561498641967773
+      ],
+      "max_meters": [
+        3.5569090843200684,
+        0.4785827696323395,
+        2.6008145809173584
+      ],
+      "map_rect_pixels": [
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000038",
+      "object": "BLD-000038_ruined",
+      "triangles": 180,
+      "source_collection": "BLD-000038 Dirt Road Segment",
+      "mesh_sha256": "6d182ae698da400e3b4c75ccaf6976a69b739e76dd2af06bd483d624d9a8a17e",
+      "vertices": 360,
+      "min_meters": [
+        -48.52388000488281,
+        -0.04637318477034569,
+        -1.2586361169815063
+      ],
+      "max_meters": [
+        49.508968353271484,
+        0.08296585828065872,
+        1.2595164775848389
+      ],
+      "map_rect_pixels": [
+        256,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000039",
+      "object": "BLD-000039_ruined",
+      "triangles": 104,
+      "source_collection": "BLD-000039 Wooden Footbridge",
+      "mesh_sha256": "30739939b9bbd0614e67addc6f5ea5f18394d8eaaffa20b70eb9352280a5e97c",
+      "vertices": 204,
+      "min_meters": [
+        -3.8698790073394775,
+        -0.022704921662807465,
+        -0.8941010236740112
+      ],
+      "max_meters": [
+        3.8701419830322266,
+        0.5188923478126526,
+        0.8932234644889832
+      ],
+      "map_rect_pixels": [
+        384,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000040",
+      "object": "BLD-000040_ruined",
+      "triangles": 308,
+      "source_collection": "BLD-000040 Village Pottery Kiln",
+      "mesh_sha256": "87d4299c422bd0652a009f1088a3ead294d9ad75c95ded26329460b678b84b7f",
+      "vertices": 564,
+      "min_meters": [
+        -1.5379668474197388,
+        -0.017978087067604065,
+        -1.0383538007736206
+      ],
+      "max_meters": [
+        1.362548589706421,
+        0.4363701343536377,
+        1.3435479402542114
+      ],
+      "map_rect_pixels": [
+        512,
+        128,
+        128,
+        128
+      ]
+    }
+  ],
+  "scope": "Supplement only. Existing intact and damaged assets preserved; no game integration, no new primary asset count.",
+  "asset_validation": {
+    "unique_meshes": 10,
+    "degenerate_triangles": 0,
+    "godot_import": "All 10 named meshes verified with one shared material and exact triangle counts",
+    "visual_review": "Inspected the actual 40-ruin contact sheets and 40 transparent original R0 map icons. Original intact/damage assets retained. No physical Android FPS measured.",
+    "performance": "No physical Android frame rate measured."
+  }
+}

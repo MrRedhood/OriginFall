@@ -1,0 +1,253 @@
+{
+  "pack": "Primitive_Shelters_Ruins_001",
+  "records": [
+    {
+      "id": "BLD-000001",
+      "object": "BLD-000001_ruined",
+      "triangles": 40,
+      "source_collection": "BLD-000001 Lean-to Branch Shelter",
+      "mesh_sha256": "4abcbac81d01980ce4c031378710fe398ced1550e017c14554c584b1a3e1d924",
+      "vertices": 76,
+      "min_meters": [
+        -1.1491012573242188,
+        -0.01616157591342926,
+        -0.6934009194374084
+      ],
+      "max_meters": [
+        1.121250033378601,
+        0.5132514834403992,
+        0.6934009194374084
+      ],
+      "map_rect_pixels": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000002",
+      "object": "BLD-000002_ruined",
+      "triangles": 70,
+      "source_collection": "BLD-000002 Reed Windbreak",
+      "mesh_sha256": "220b5a3b28520a64413e6c51c8f5cea2562d67380099cecb7beafb52b6482666",
+      "vertices": 132,
+      "min_meters": [
+        -1.4322295188903809,
+        -0.020163560286164284,
+        0.061291102319955826
+      ],
+      "max_meters": [
+        0.9673054814338684,
+        0.44574064016342163,
+        0.6888864636421204
+      ],
+      "map_rect_pixels": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000003",
+      "object": "BLD-000003_ruined",
+      "triangles": 72,
+      "source_collection": "BLD-000003 Hide Tent",
+      "mesh_sha256": "1eeb7ad3bdaa7e4b26c033609a4fd4eddda416de31967bd7d83434a8ecd49496",
+      "vertices": 136,
+      "min_meters": [
+        -1.4302505254745483,
+        -0.02070695534348488,
+        -1.4113856554031372
+      ],
+      "max_meters": [
+        1.4322426319122314,
+        0.2377648651599884,
+        1.4113856554031372
+      ],
+      "map_rect_pixels": [
+        256,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000004",
+      "object": "BLD-000004_ruined",
+      "triangles": 136,
+      "source_collection": "BLD-000004 Brushwood Dome Hut",
+      "mesh_sha256": "d351ed22326c4c570f862984e6621aead143a00b4c2d88057c6e29c2a6f94a82",
+      "vertices": 256,
+      "min_meters": [
+        -1.7790663242340088,
+        -0.03453051671385765,
+        -1.7272210121154785
+      ],
+      "max_meters": [
+        1.7716535329818726,
+        0.4836651682853699,
+        1.7155686616897583
+      ],
+      "map_rect_pixels": [
+        384,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000005",
+      "object": "BLD-000005_ruined",
+      "triangles": 104,
+      "source_collection": "BLD-000005 Grass-Thatch Roundhouse",
+      "mesh_sha256": "a2944c81d394fea57553b83d069b905d3217ec389d8fd7dae69963e25d76c69e",
+      "vertices": 208,
+      "min_meters": [
+        -2.6077089309692383,
+        -0.02220918983221054,
+        -2.448293447494507
+      ],
+      "max_meters": [
+        2.6179239749908447,
+        0.47775641083717346,
+        2.412238121032715
+      ],
+      "map_rect_pixels": [
+        512,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000006",
+      "object": "BLD-000006_ruined",
+      "triangles": 52,
+      "source_collection": "BLD-000006 Pit House",
+      "mesh_sha256": "451dc30ca40e5513bb4a9195e6945082e68b178a9405c7fed24bc74ac9272ce8",
+      "vertices": 102,
+      "min_meters": [
+        -2.447981357574463,
+        -0.016800489276647568,
+        -1.8477071523666382
+      ],
+      "max_meters": [
+        2.4428858757019043,
+        0.38959401845932007,
+        1.8648861646652222
+      ],
+      "map_rect_pixels": [
+        0,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000007",
+      "object": "BLD-000007_ruined",
+      "triangles": 136,
+      "source_collection": "BLD-000007 Rock Overhang Enclosure",
+      "mesh_sha256": "1f4c4a8348deca425ed7d4355785e02766b8b8e7c6ff6a98c5f97f3983391656",
+      "vertices": 256,
+      "min_meters": [
+        -2.1311519145965576,
+        -0.020687883719801903,
+        -0.9324837923049927
+      ],
+      "max_meters": [
+        1.9612725973129272,
+        0.3914051353931427,
+        0.8206903338432312
+      ],
+      "map_rect_pixels": [
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000008",
+      "object": "BLD-000008_ruined",
+      "triangles": 72,
+      "source_collection": "BLD-000008 Timber Post Shelter",
+      "mesh_sha256": "e4d7e78a8e8315b5c1470d0d9eed2fd8129f24830245f2e86fe456e47ed13db9",
+      "vertices": 136,
+      "min_meters": [
+        -2.089369773864746,
+        -0.019199931994080544,
+        -1.465925693511963
+      ],
+      "max_meters": [
+        2.1538846492767334,
+        0.6154007911682129,
+        1.4171851873397827
+      ],
+      "map_rect_pixels": [
+        256,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000009",
+      "object": "BLD-000009_ruined",
+      "triangles": 192,
+      "source_collection": "BLD-000009 Snow Shelter",
+      "mesh_sha256": "fff382d654e3f92aed0571bfccfc87704c362f92af192de4759f91a7df829810",
+      "vertices": 348,
+      "min_meters": [
+        -1.4613865613937378,
+        -0.028123565018177032,
+        -1.5964370965957642
+      ],
+      "max_meters": [
+        1.5175341367721558,
+        0.33875858783721924,
+        1.5239462852478027
+      ],
+      "map_rect_pixels": [
+        384,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000010",
+      "object": "BLD-000010_ruined",
+      "triangles": 84,
+      "source_collection": "BLD-000010 Raised Wetland Hut",
+      "mesh_sha256": "9c6a73ee3702dee14928a5124d2df6af05dabf38c600426fec8be0abb4ed6318",
+      "vertices": 160,
+      "min_meters": [
+        -1.722236156463623,
+        -0.021882764995098114,
+        -1.5172370672225952
+      ],
+      "max_meters": [
+        1.7894586324691772,
+        0.6606562733650208,
+        1.9574368000030518
+      ],
+      "map_rect_pixels": [
+        512,
+        128,
+        128,
+        128
+      ]
+    }
+  ],
+  "scope": "Supplement only. Existing intact and damaged assets preserved; no game integration, no new primary asset count.",
+  "asset_validation": {
+    "unique_meshes": 10,
+    "degenerate_triangles": 0,
+    "godot_import": "All 10 named meshes verified with one shared material and exact triangle counts",
+    "visual_review": "Inspected the actual 40-ruin contact sheets and 40 transparent original R0 map icons. Original intact/damage assets retained. No physical Android FPS measured.",
+    "performance": "No physical Android frame rate measured."
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "pack": "Storage_Preservation_Ruins_003",
+  "records": [
+    {
+      "id": "BLD-000021",
+      "object": "BLD-000021_ruined",
+      "triangles": 84,
+      "source_collection": "BLD-000021 Raised Basket Cache",
+      "mesh_sha256": "6acec166032c5d09243edf02583c9dbbf4ca6e54a1b5ffccabcafb42c685c54f",
+      "vertices": 160,
+      "min_meters": [
+        -0.7369264364242554,
+        -0.01893794722855091,
+        -0.6558831334114075
+      ],
+      "max_meters": [
+        0.7880328893661499,
+        0.4356875419616699,
+        0.6007429957389832
+      ],
+      "map_rect_pixels": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000022",
+      "object": "BLD-000022_ruined",
+      "triangles": 156,
+      "source_collection": "BLD-000022 Underground Storage Pit",
+      "mesh_sha256": "6f1b4c1e3ca38abf550c369b9f8127a9d2d03ae3dcc0b917294f69f4eabc2123",
+      "vertices": 294,
+      "min_meters": [
+        -0.9314399361610413,
+        0.05593792721629143,
+        -0.9752110838890076
+      ],
+      "max_meters": [
+        0.9898899793624878,
+        0.25077933073043823,
+        0.9456770420074463
+      ],
+      "map_rect_pixels": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000023",
+      "object": "BLD-000023_ruined",
+      "triangles": 136,
+      "source_collection": "BLD-000023 Clay Jar Storehouse",
+      "mesh_sha256": "4307b1fad8244d8709b7035f3e738c9452ce8e0ef296a13d826a1665d3406425",
+      "vertices": 258,
+      "min_meters": [
+        -1.748315691947937,
+        -0.02301177754998207,
+        -1.5676196813583374
+      ],
+      "max_meters": [
+        1.6730537414550781,
+        0.8005023002624512,
+        1.5316849946975708
+      ],
+      "map_rect_pixels": [
+        256,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000024",
+      "object": "BLD-000024_ruined",
+      "triangles": 84,
+      "source_collection": "BLD-000024 Raised Timber Granary",
+      "mesh_sha256": "a4bc4946c220ce5c052d79c8cc4df55e35a8af5a9d25bea8d7ffda004cfd01ba",
+      "vertices": 160,
+      "min_meters": [
+        -1.9458459615707397,
+        -0.023866387084126472,
+        -1.6968907117843628
+      ],
+      "max_meters": [
+        2.0143182277679443,
+        0.5986279845237732,
+        1.6371204853057861
+      ],
+      "map_rect_pixels": [
+        384,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000025",
+      "object": "BLD-000025_ruined",
+      "triangles": 152,
+      "source_collection": "BLD-000025 Smoke-Drying Hut",
+      "mesh_sha256": "8f29c4028d104a90fea85bb7a2c76658a3780f6b5cf79a23bd7168d2bde1629c",
+      "vertices": 288,
+      "min_meters": [
+        -1.444296956062317,
+        -0.021969759836792946,
+        -1.1311588287353516
+      ],
+      "max_meters": [
+        0.879957914352417,
+        0.6800000071525574,
+        0.9997680187225342
+      ],
+      "map_rect_pixels": [
+        512,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000026",
+      "object": "BLD-000026_ruined",
+      "triangles": 104,
+      "source_collection": "BLD-000026 Root Cellar",
+      "mesh_sha256": "974caddc3535f52d3213f819f131e0142c0086bdd1096bf0e378d314034eab02",
+      "vertices": 198,
+      "min_meters": [
+        -1.7523990869522095,
+        -0.022485362365841866,
+        -1.569775938987732
+      ],
+      "max_meters": [
+        1.748009204864502,
+        0.5510240793228149,
+        1.4186437129974365
+      ],
+      "map_rect_pixels": [
+        0,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000027",
+      "object": "BLD-000027_ruined",
+      "triangles": 164,
+      "source_collection": "BLD-000027 Community Granary",
+      "mesh_sha256": "608637c0218fca5c9cd19702810e7b65becbdef063c19a692cd3be87205bccb4",
+      "vertices": 312,
+      "min_meters": [
+        -4.5497727394104,
+        -0.02216438576579094,
+        -3.1997480392456055
+      ],
+      "max_meters": [
+        4.422810077667236,
+        0.8987249732017517,
+        3.2890610694885254
+      ],
+      "map_rect_pixels": [
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000028",
+      "object": "BLD-000028_ruined",
+      "triangles": 120,
+      "source_collection": "BLD-000028 Salted-Food Store",
+      "mesh_sha256": "63bde91f2281e8efbb07589d1582ba239af54fa67466ab5fa7af6816d61e0c12",
+      "vertices": 228,
+      "min_meters": [
+        -2.6157782077789307,
+        -0.02359066903591156,
+        -1.8275336027145386
+      ],
+      "max_meters": [
+        2.1872806549072266,
+        0.6041755676269531,
+        2.1255695819854736
+      ],
+      "map_rect_pixels": [
+        256,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000029",
+      "object": "BLD-000029_ruined",
+      "triangles": 232,
+      "source_collection": "BLD-000029 Ice House",
+      "mesh_sha256": "bd5079861f70ad1a3fb0316a74964c7b97c88a8d5e25788173164828e80a4754",
+      "vertices": 420,
+      "min_meters": [
+        -2.553711414337158,
+        -0.018548740074038506,
+        -2.4951045513153076
+      ],
+      "max_meters": [
+        2.5573835372924805,
+        0.35848742723464966,
+        2.5013973712921143
+      ],
+      "map_rect_pixels": [
+        384,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "BLD-000030",
+      "object": "BLD-000030_ruined",
+      "triangles": 180,
+      "source_collection": "BLD-000030 Early Trade Warehouse",
+      "mesh_sha256": "4401d3e4e7f12b2386ef990b7571111e1c81e4f90b1b77763abb9b37828a3990",
+      "vertices": 342,
+      "min_meters": [
+        -5.754461765289307,
+        0.002688375534489751,
+        -3.9993040561676025
+      ],
+      "max_meters": [
+        6.367615699768066,
+        0.9247294664382935,
+        3.999351978302002
+      ],
+      "map_rect_pixels": [
+        512,
+        128,
+        128,
+        128
+      ]
+    }
+  ],
+  "scope": "Supplement only. Existing intact and damaged assets preserved; no game integration, no new primary asset count.",
+  "asset_validation": {
+    "unique_meshes": 10,
+    "degenerate_triangles": 0,
+    "godot_import": "All 10 named meshes verified with one shared material and exact triangle counts",
+    "visual_review": "Inspected the actual 40-ruin contact sheets and 40 transparent original R0 map icons. Original intact/damage assets retained. No physical Android FPS measured.",
+    "performance": "No physical Android frame rate measured."
+  }
+}
