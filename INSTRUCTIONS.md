@@ -61,6 +61,8 @@ When Aman authorizes development, read this guide and the relevant source docume
   - BLD-000021–000030: [ruined source](assets/blender/buildings/Storage_Preservation_Ruins_003.blend), [GLB](assets/runtime/buildings/Storage_Preservation_Ruins_003.glb), [map atlas](assets/runtime/map_icons/Storage_Preservation_Ruins_003_map.png), [QA sheet](assets/qa/storage_preservation_ruins_003_contact.jpg), [manifest](assets/qa/storage_preservation_ruins_003_manifest.json).
   - BLD-000031–000040: [ruined source](assets/blender/buildings/Settlement_Infrastructure_Ruins_004.blend), [GLB](assets/runtime/buildings/Settlement_Infrastructure_Ruins_004.glb), [map atlas](assets/runtime/map_icons/Settlement_Infrastructure_Ruins_004_map.png), [QA sheet](assets/qa/settlement_infrastructure_ruins_004_contact.jpg), [manifest](assets/qa/settlement_infrastructure_ruins_004_manifest.json).
 
+- [Batch 012 Blender source](assets/blender/buildings/Plant_Processing_012.blend), [Android GLB](assets/runtime/buildings/Plant_Processing_012.glb), [intact contact sheet](assets/qa/plant_processing_012_contact.jpg), [condition sheet](assets/qa/plant_processing_012_states.jpg), [R3 map atlas](assets/runtime/map_icons/Plant_Processing_012_map.png), [validation/atlas rectangles](assets/qa/plant_processing_012_manifest.json), [Blender script](assets/authoring/plant_processing_012.py), [state QA render](assets/authoring/render_plant_processing_012_states.py): BLD-000111–000120 Plant Processing 012. Three mesh LODs, construction/damage/ruin, transparent map icon; use named mesh and exact source, no game simulation or FPS proof.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
