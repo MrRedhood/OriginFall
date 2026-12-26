@@ -2,13 +2,13 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 650.** 3900 named runtime meshes, plus 650 transparent map icons (all 650 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 690.** 4140 named runtime meshes, plus 690 transparent map icons (all 690 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 19. Combined primary asset count: 950.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 20. Combined primary asset count: 1013.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
-**Crop visual crosswalk:** 171 of 193 source crop profiles share verified botanical visuals; ten new distinct CRP primary models verified, 12 pending. [Crop status and crosswalk](crop_status.md). Shared crop visuals do not increment primary counts; preserve crop/product/harvest records. **Verified distinct crop primary models: 10**, with 90 runtime/state meshes and ten icons.
+**Crop visual crosswalk:** 171 of 193 source crop profiles share verified botanical visuals; 22 new distinct CRP primary models verified, all 193 visually mapped. [Crop status and crosswalk](crop_status.md). Shared crop visuals do not increment primary counts; preserve crop/product/harvest records. **Verified distinct crop primary models: 22**, with 198 runtime/state meshes and 22 icons.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -1262,6 +1262,84 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Exact original/replacement SHA1 and audit](distance_lod_repair_20261226.md). Authoring and verification scripts in assets/authoring/lod_optimization/r2_repair_20261226.
 
+
+
+## ✅ Created primary exterior shells (Batch 066: Water intake stations)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000651 | River Intake Station | 1238 | 322 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000652 | Lake Intake Station | 524 | 272 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000653 | Groundwater Intake Station | 1214 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000654 | Rainwater Intake Station | 840 | 300 | 190 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000655 | Spring Intake Station | 306 | 218 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000656 | Brackish Water Intake Station | 1228 | 422 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000657 | Seawater Intake Station | 628 | 400 | 122 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000658 | Glacial Melt Intake Station | 830 | 310 | 90 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000659 | Reclaimed Water Intake Station | 578 | 350 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000660 | Stormwater Intake Station | 1124 | 278 | 68 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Water_Intake_Stations_066.blend) · [Runtime GLB](../../assets/runtime/buildings/Water_Intake_Stations_066.glb) · [Actual intact sheet](../../assets/qa/water_intake_stations_066_contact.jpg) · [Condition sheet](../../assets/qa/water_intake_stations_066_states.jpg) · [Distance LOD sheet](../../assets/qa/water_intake_stations_066_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Water_Intake_Stations_066_map.png) · [QA manifest](../../assets/qa/water_intake_stations_066_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct river piers, lake pavilion, groundwater tower court, rain collector, spring vault, brackish channels, marine receiver, glacial arch, reclaimed sawtooth and stormwater basin; static visual water/pipe proxy only. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 067: Water treatment works)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000661 | River Treatment Works | 902 | 300 | 82 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000662 | Lake Treatment Works | 842 | 462 | 110 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000663 | Groundwater Treatment Works | 1336 | 328 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000664 | Rainwater Treatment Works | 1422 | 432 | 76 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000665 | Spring Treatment Works | 1218 | 362 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000666 | Brackish Water Treatment Works | 408 | 270 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000667 | Seawater Treatment Works | 1250 | 582 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000668 | Glacial Melt Treatment Works | 910 | 362 | 88 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000669 | Reclaimed Water Treatment Works | 1584 | 420 | 158 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000670 | Stormwater Treatment Works | 492 | 360 | 94 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Water_Treatment_Works_067.blend) · [Runtime GLB](../../assets/runtime/buildings/Water_Treatment_Works_067.glb) · [Actual intact sheet](../../assets/qa/water_treatment_works_067_contact.jpg) · [Condition sheet](../../assets/qa/water_treatment_works_067_states.jpg) · [Distance LOD sheet](../../assets/qa/water_treatment_works_067_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Water_Treatment_Works_067_map.png) · [QA manifest](../../assets/qa/water_treatment_works_067_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct basins, clarifiers, pressure-vessel yard, filter wings, spring/polygon hall, double brackish channels, seawater vault, glacial raised beds and stormwater vegetated detention visual proxies only. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 068: Water storage reservoirs)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000671 | River Storage Reservoir | 1081 | 203 | 107 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000672 | Lake Storage Reservoir | 838 | 226 | 106 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000673 | Groundwater Storage Reservoir | 982 | 310 | 146 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000674 | Rainwater Storage Reservoir | 480 | 228 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000675 | Spring Storage Reservoir | 764 | 200 | 88 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000676 | Brackish Water Storage Reservoir | 1556 | 224 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000677 | Seawater Storage Reservoir | 910 | 284 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000678 | Glacial Melt Storage Reservoir | 1096 | 240 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000679 | Reclaimed Water Storage Reservoir | 1026 | 246 | 78 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000680 | Stormwater Storage Reservoir | 1258 | 172 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Water_Storage_Reservoirs_068.blend) · [Runtime GLB](../../assets/runtime/buildings/Water_Storage_Reservoirs_068.glb) · [Actual intact sheet](../../assets/qa/water_storage_reservoirs_068_contact.jpg) · [Condition sheet](../../assets/qa/water_storage_reservoirs_068_states.jpg) · [Distance LOD sheet](../../assets/qa/water_storage_reservoirs_068_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Water_Storage_Reservoirs_068_map.png) · [QA manifest](../../assets/qa/water_storage_reservoirs_068_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Diverse trapezoid/circular reservoirs, elevated water bowl, capped cisterns, earth-covered spring dome, twin ponds, marine cylinders and stormwater vegetated lobes; no water storage/overflow operation. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 069: Water pumping stations)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000681 | River Pumping Station | 1514 | 522 | 134 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000682 | Lake Pumping Station | 1074 | 440 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000683 | Groundwater Pumping Station | 1320 | 410 | 182 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000684 | Rainwater Pumping Station | 902 | 532 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000685 | Spring Pumping Station | 872 | 326 | 76 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000686 | Brackish Water Pumping Station | 1878 | 694 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000687 | Seawater Pumping Station | 1466 | 754 | 198 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000688 | Glacial Melt Pumping Station | 638 | 382 | 92 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000689 | Reclaimed Water Pumping Station | 958 | 702 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000690 | Stormwater Pumping Station | 1072 | 568 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Water_Pumping_Stations_069.blend) · [Runtime GLB](../../assets/runtime/buildings/Water_Pumping_Stations_069.glb) · [Actual intact sheet](../../assets/qa/water_pumping_stations_069_contact.jpg) · [Condition sheet](../../assets/qa/water_pumping_stations_069_states.jpg) · [Distance LOD sheet](../../assets/qa/water_pumping_stations_069_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Water_Pumping_Stations_069_map.png) · [QA manifest](../../assets/qa/water_pumping_stations_069_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct tall monitor brick river hall, polygon lake pavilion, wellhead tower, rain canopy pods, spring vault, wetland trestle, arched marine/pipe bridge, steep glacial hall and stormwater channel; mounted static pump shells only, no function. No game simulation or physical-device FPS.
+
+**Food visual catalog:** 10 unique FOD props, 20 runtime meshes and ten icons, six shared existing visuals and one unassembled composition of existing components. [Food status and QA](food_status.md) and [crosswalk](food_profile_visual_crosswalk.csv). Other profiles pending; no duplicate primary count.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000651 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000691 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

@@ -1,0 +1,1572 @@
+{
+  "pack": "Water Intake Stations 066",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000651",
+      "name": "River Intake Station",
+      "geometry_signature": "Low elongated gabled riverbank pump house, projecting screened pier",
+      "material": "shared water intake natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000651 River Intake Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000651_MASTER",
+          "triangles": 1896,
+          "vertices": 4110
+        },
+        "R0": {
+          "object": "BLD-000651_R0",
+          "triangles": 1238,
+          "vertices": 2544
+        },
+        "R1": {
+          "object": "BLD-000651_R1",
+          "triangles": 322,
+          "vertices": 630
+        },
+        "R2": {
+          "object": "BLD-000651_R2",
+          "triangles": 136,
+          "vertices": 272
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000651_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-000651_damaged",
+          "triangles": 318
+        },
+        "ruined": {
+          "object": "BLD-000651_ruined",
+          "triangles": 188
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1238,
+          "vertices": 2544,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            4.339273929595947,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "966039016d8f87f3412758680d3d049fc2dd3c8d8957cf2df8216d9fa1f828f6"
+        },
+        "R1": {
+          "triangles": 322,
+          "vertices": 630,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            4.348238945007324,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3e68c1bcfa7a4e37a7f58c55abfdaf45526f1d6275a7f65ca9eb824df34787c"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 272,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            4.348238945007324,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cda7440a33360e288b1828f62c6f8c736e3813ec3e34f22a1b76b6ff59ffee4b"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 630,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            3.1292521953582764,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c40ae13c0635b6390367124a4cdc8a2bca7db6c7f60e2e5aacf05123ab5ba086"
+        },
+        "damaged": {
+          "triangles": 318,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            4.2440900802612305,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "350ee2988ee1ba0952746d1adebe26d2d4ddcae4be7589558672522c9ac3143b"
+        },
+        "ruined": {
+          "triangles": 188,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            0.699999988079071,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "243907df11408b3cee6226cd6d113f9a2e3a5a5f6ba1065bfc17d7cb023109b6"
+        }
+      }
+    },
+    {
+      "id": "BLD-000652",
+      "name": "Lake Intake Station",
+      "geometry_signature": "Octagonal lake control house with linear causeway and submerged head proxy",
+      "material": "shared water intake natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000652 Lake Intake Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000652_MASTER",
+          "triangles": 524,
+          "vertices": 1024
+        },
+        "R0": {
+          "object": "BLD-000652_R0",
+          "triangles": 524,
+          "vertices": 1024
+        },
+        "R1": {
+          "object": "BLD-000652_R1",
+          "triangles": 272,
+          "vertices": 546
+        },
+        "R2": {
+          "object": "BLD-000652_R2",
+          "triangles": 108,
+          "vertices": 228
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000652_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-000652_damaged",
+          "triangles": 266
+        },
+        "ruined": {
+          "object": "BLD-000652_ruined",
+          "triangles": 204
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 524,
+          "vertices": 1024,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            4.794000148773193,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e2a3a1c007ba9f13b5faba374fe1e185aa05c4b2da541da3a8b579c756ad49b6"
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 546,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            4.794000148773193,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "58c9da7747674112dc6e2be0c593985f6337ad93223e02a94c6761c110d47457"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            4.794000148773193,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5cdcfced0741fb0416ede7c4301c2d1aa62fe7318d39d2efa63b3153643504a6"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 258,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            3.309999942779541,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b3b5cb035d63b475cab10cf61706460906e5963fc2e071fe50f73eda9c41f5d"
+        },
+        "damaged": {
+          "triangles": 266,
+          "vertices": 532,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            4.794000148773193,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6fa092c513b19935b8245fdf55891fbebbc171298f57574a738783d9a0126591"
+        },
+        "ruined": {
+          "triangles": 204,
+          "vertices": 390,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            0.699999988079071,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4328c83960270c77e9bbf74c65480f85cae94d11daf44c288e3c9db4a74f9ec6"
+        }
+      }
+    },
+    {
+      "id": "BLD-000653",
+      "name": "Groundwater Intake Station",
+      "geometry_signature": "Groundwater raised borehead tower court and compact offset service shed",
+      "material": "shared water intake natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000653 Groundwater Intake Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000653_MASTER",
+          "triangles": 1714,
+          "vertices": 3476
+        },
+        "R0": {
+          "object": "BLD-000653_R0",
+          "triangles": 1214,
+          "vertices": 2396
+        },
+        "R1": {
+          "object": "BLD-000653_R1",
+          "triangles": 246,
+          "vertices": 482
+        },
+        "R2": {
+          "object": "BLD-000653_R2",
+          "triangles": 116,
+          "vertices": 234
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000653_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-000653_damaged",
+          "triangles": 266
+        },
+        "ruined": {
+          "object": "BLD-000653_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1214,
+          "vertices": 2396,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.019999999552965164,
+            -7.5
+          ],
+          "max_meters": [
+            7.5,
+            4.913167953491211,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "58d85aabb531be7f0904f83ac60f934be86c315074828faa78ab6b9094df47a3"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 482,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.019999999552965164,
+            -7.5
+          ],
+          "max_meters": [
+            7.5,
+            4.933431625366211,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba93bbfccc95a484883de6e9c5e017a94ada23d545c9ae4961cd0ae93d6bc2f2"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 234,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.019999999552965164,
+            -7.5
+          ],
+          "max_meters": [
+            7.5,
+            4.933431625366211,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8c3b3e9bf1dd68a550e1a71b5d2b94b6f2a4c4bf6276b02496b210f72438cff"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.019999999552965164,
+            -7.5
+          ],
+          "max_meters": [
+            7.5,
+            3.0360641479492188,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fdf26d5e493ab395e4c6c1a9a1bc1a5d86be1db147c13a181afbbf146006b62a"
+        },
+        "damaged": {
+          "triangles": 266,
+          "vertices": 524,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.019999999552965164,
+            -7.5
+          ],
+          "max_meters": [
+            7.5,
+            4.828549385070801,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21fbb72768de0828e8b706a665074226d569bb57978df63d861284ad8d86c8b0"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.019999999552965164,
+            -7.5
+          ],
+          "max_meters": [
+            7.5,
+            0.699999988079071,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "579e099401c128671c581db4ba725851dec5b53d4858118cea2c95d26c7e6da7"
+        }
+      }
+    },
+    {
+      "id": "BLD-000654",
+      "name": "Rainwater Intake Station",
+      "geometry_signature": "Broad inverted rain collector roof, low side wing and cylindrical receiver",
+      "material": "shared water intake natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000654 Rainwater Intake Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000654_MASTER",
+          "triangles": 840,
+          "vertices": 1626
+        },
+        "R0": {
+          "object": "BLD-000654_R0",
+          "triangles": 840,
+          "vertices": 1626
+        },
+        "R1": {
+          "object": "BLD-000654_R1",
+          "triangles": 300,
+          "vertices": 596
+        },
+        "R2": {
+          "object": "BLD-000654_R2",
+          "triangles": 190,
+          "vertices": 386
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000654_frame",
+          "triangles": 372
+        },
+        "damaged": {
+          "object": "BLD-000654_damaged",
+          "triangles": 312
+        },
+        "ruined": {
+          "object": "BLD-000654_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 840,
+          "vertices": 1626,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.799999952316284,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ae06c7fcabbf6b4648bb30ab4d4b53f322e579f68743c2f9ce9387b105da4551"
+        },
+        "R1": {
+          "triangles": 300,
+          "vertices": 596,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.799999952316284,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53644895c75673a31627e847d66e5ac294d96f91c2de44aae47941710f8b83c7"
+        },
+        "R2": {
+          "triangles": 190,
+          "vertices": 386,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.799999952316284,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e625ea4aed2ed911ef6ef7757bcd1aec7e69d8aaca4a36fc5a4fc159528abbf0"
+        },
+        "frame": {
+          "triangles": 372,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            2.990729808807373,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c172c8a8c954e1f8b3eeb42216415b72712ebd7703bd67775d1512fc2595cf00"
+        },
+        "damaged": {
+          "triangles": 312,
+          "vertices": 620,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.799999952316284,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5c1fa984bb727b9eb00197dce5d2a08ce3e440ae8858377ee8d94d22029de4e2"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            0.699999988079071,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "adbda090886dcec4afc182de98e7ec4279b43ae57ebc00096d96c743e6421b31"
+        }
+      }
+    },
+    {
+      "id": "BLD-000655",
+      "name": "Spring Intake Station",
+      "geometry_signature": "Spring hillside vaulted springhouse with collection pool and green berm",
+      "material": "shared water intake natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000655 Spring Intake Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000655_MASTER",
+          "triangles": 306,
+          "vertices": 566
+        },
+        "R0": {
+          "object": "BLD-000655_R0",
+          "triangles": 306,
+          "vertices": 566
+        },
+        "R1": {
+          "object": "BLD-000655_R1",
+          "triangles": 218,
+          "vertices": 422
+        },
+        "R2": {
+          "object": "BLD-000655_R2",
+          "triangles": 84,
+          "vertices": 166
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000655_frame",
+          "triangles": 48
+        },
+        "damaged": {
+          "object": "BLD-000655_damaged",
+          "triangles": 228
+        },
+        "ruined": {
+          "object": "BLD-000655_ruined",
+          "triangles": 192
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 306,
+          "vertices": 566,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.019999999552965164,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.440000057220459,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "295214b501cb0b18827bd20fb0a7ff270ae88976c6811cc9408ec33ae2fc9943"
+        },
+        "R1": {
+          "triangles": 218,
+          "vertices": 422,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.019999999552965164,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.440000057220459,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd14d9ad51525eea0d946efff46dff20123d5bfebfb3672d89e7986f9532fcde"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 166,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.019999999552965164,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.440000057220459,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f8f92f45b9548eb7e03cdae70199b21a3e256776e373b1431c1518add04fd9b1"
+        },
+        "frame": {
+          "triangles": 48,
+          "vertices": 96,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.019999999552965164,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            1.0299999713897705,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d45858ce34605016e75acc73aef88f44ab5fb6131a4f34d82430e0b1bef2f55a"
+        },
+        "damaged": {
+          "triangles": 228,
+          "vertices": 442,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.019999999552965164,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            3.440000057220459,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cabfc634f115a80960eb6ee58417e0704aa676acd7b4d21392eedf26cd3b59e0"
+        },
+        "ruined": {
+          "triangles": 192,
+          "vertices": 366,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.019999999552965164,
+            -6.5
+          ],
+          "max_meters": [
+            7.5,
+            0.699999988079071,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "019daf75ba89961ff4c7429f87ead27f0a94320e8556d02c444ec2f6bd44a012"
+        }
+      }
+    },
+    {
+      "id": "BLD-000656",
+      "name": "Brackish Water Intake Station",
+      "geometry_signature": "Raised wetland breezeway and paired rectangular brackish channels",
+      "material": "shared water intake natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000656 Brackish Water Intake Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000656_MASTER",
+          "triangles": 1856,
+          "vertices": 4002
+        },
+        "R0": {
+          "object": "BLD-000656_R0",
+          "triangles": 1228,
+          "vertices": 2526
+        },
+        "R1": {
+          "object": "BLD-000656_R1",
+          "triangles": 422,
+          "vertices": 834
+        },
+        "R2": {
+          "object": "BLD-000656_R2",
+          "triangles": 174,
+          "vertices": 348
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000656_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-000656_damaged",
+          "triangles": 442
+        },
+        "ruined": {
+          "object": "BLD-000656_ruined",
+          "triangles": 188
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1228,
+          "vertices": 2526,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            4.517939567565918,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e2be183c5aaeae63733f069b3a3da0fbf3251ec80df7f994882e4618e966966"
+        },
+        "R1": {
+          "triangles": 422,
+          "vertices": 834,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            4.5024824142456055,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "315e93c2e868eac5c10f680d3cf21e39f39dde2731a150e51d74f37584c1b800"
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            4.5024824142456055,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a20d3dae2c6a276c476bc56f1833fafbcdee8c6d65d8b8bb59376b1e880e469"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 402,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.450000047683716,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "10dbe2ade0d8b72e32df86264f631059661931b9fd6f641250635f3b61a7a120"
+        },
+        "damaged": {
+          "triangles": 442,
+          "vertices": 876,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            4.408932685852051,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f200decb568641e7e9123fa70bd0f92a52b0396999001f370698ec481211599"
+        },
+        "ruined": {
+          "triangles": 188,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.019999999552965164,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            0.699999988079071,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4b38ca3a70ce1b204c8a857112e48d1b07bf170b664f97bd5836518d1e34a6c4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000657",
+      "name": "Seawater Intake Station",
+      "geometry_signature": "Storm-resistant stepped seawater pump block and ocean screened jetty",
+      "material": "shared water intake natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000657 Seawater Intake Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000657_MASTER",
+          "triangles": 628,
+          "vertices": 1212
+        },
+        "R0": {
+          "object": "BLD-000657_R0",
+          "triangles": 628,
+          "vertices": 1212
+        },
+        "R1": {
+          "object": "BLD-000657_R1",
+          "triangles": 400,
+          "vertices": 786
+        },
+        "R2": {
+          "object": "BLD-000657_R2",
+          "triangles": 122,
+          "vertices": 244
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000657_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000657_damaged",
+          "triangles": 412
+        },
+        "ruined": {
+          "object": "BLD-000657_ruined",
+          "triangles": 204
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 628,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            -0.019999999552965164,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.715000152587891,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9be8bc9caef0ddf4870573e1d68bc411f18a93befda72ad2f9cb0b6d64865d5a"
+        },
+        "R1": {
+          "triangles": 400,
+          "vertices": 786,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            -0.019999999552965164,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.715000152587891,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "46426f04cedfea8d9ecb44c20f6e274daef72b9eb43719ff6f1592c16479d1a5"
+        },
+        "R2": {
+          "triangles": 122,
+          "vertices": 244,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            -0.019999999552965164,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.715000152587891,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2c1f815d9adbc872d0c0f98d56be892a7ec7c03a845aeebb0eef1a0dd439e686"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            -0.019999999552965164,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.6967239379882812,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a395738e42c73bb6cae49198a77cf7944b0bd959fbca8461c7ea4e2fa114e9ad"
+        },
+        "damaged": {
+          "triangles": 412,
+          "vertices": 810,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            -0.019999999552965164,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.715000152587891,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a77a77683834ba9913c39480ac13727d243d45729f1176469c34df3a9f53d29c"
+        },
+        "ruined": {
+          "triangles": 204,
+          "vertices": 390,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            -0.019999999552965164,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.699999988079071,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e817f5f4de242d2d1bad06326bb72d219a16d2854fa8284ffc40ac45fa49b44b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000658",
+      "name": "Glacial Melt Intake Station",
+      "geometry_signature": "Arched glacial runoff station with oblique boulder-backed intake chute",
+      "material": "shared water intake natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000658 Glacial Melt Intake Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000658_MASTER",
+          "triangles": 914,
+          "vertices": 1746
+        },
+        "R0": {
+          "object": "BLD-000658_R0",
+          "triangles": 830,
+          "vertices": 1578
+        },
+        "R1": {
+          "object": "BLD-000658_R1",
+          "triangles": 310,
+          "vertices": 580
+        },
+        "R2": {
+          "object": "BLD-000658_R2",
+          "triangles": 90,
+          "vertices": 176
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000658_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-000658_damaged",
+          "triangles": 304
+        },
+        "ruined": {
+          "object": "BLD-000658_ruined",
+          "triangles": 220
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 830,
+          "vertices": 1578,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            3.746994733810425,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f560b1cb77b9e92b083fad386b391fcf3f14ea14c925e9d0a115c171ed84334"
+        },
+        "R1": {
+          "triangles": 310,
+          "vertices": 580,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            3.7425246238708496,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "74e6995194aa284c18a0b1e761d1f987cbc6c3ec9847d999c307d73ee015dd07"
+        },
+        "R2": {
+          "triangles": 90,
+          "vertices": 176,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            3.692171812057495,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64f9cc0f4b2bdad6a38939e63d4e6f3eec161cd58a6216f4621ee1533ecf1885"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 534,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            2.826256275177002,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0a7faec972e6a0938f020d323ec537de08cf318951c6049f7bbf958e278f4b33"
+        },
+        "damaged": {
+          "triangles": 304,
+          "vertices": 568,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            3.7405242919921875,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "19135599d526f1ff77f637707d2e1b360a33143d91a6243e097cf522a1c52e10"
+        },
+        "ruined": {
+          "triangles": 220,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            0.699999988079071,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab3590e68d9b29aafc7d5b86ebd3fa2d1a5d123a5fd9ea1c14adb184972951ab"
+        }
+      }
+    },
+    {
+      "id": "BLD-000659",
+      "name": "Reclaimed Water Intake Station",
+      "geometry_signature": "Industrial long sawtooth reclaimed-water hall with twin exterior receivers",
+      "material": "shared water intake natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000659 Reclaimed Water Intake Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000659_MASTER",
+          "triangles": 578,
+          "vertices": 1170
+        },
+        "R0": {
+          "object": "BLD-000659_R0",
+          "triangles": 578,
+          "vertices": 1170
+        },
+        "R1": {
+          "object": "BLD-000659_R1",
+          "triangles": 350,
+          "vertices": 718
+        },
+        "R2": {
+          "object": "BLD-000659_R2",
+          "triangles": 84,
+          "vertices": 186
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000659_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-000659_damaged",
+          "triangles": 348
+        },
+        "ruined": {
+          "object": "BLD-000659_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 578,
+          "vertices": 1170,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.079999923706055,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c7d5d17d93af72a6792110722110757ec31ff3190d5a62f6d088d0c210a8ded"
+        },
+        "R1": {
+          "triangles": 350,
+          "vertices": 718,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.079999923706055,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f06adaedb01374f292c547e74da898700445994e13119c1f603a8aa6b9b54e38"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 186,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.079999923706055,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "588240708511db6e83a481727298c5259cc1b16f4a6ee06818b765d3c4cf5bda"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.2512831687927246,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "053b50eb84ecbdb87280eb91306f7b0acfb1efdd8d0b2ee84dade305d95b875a"
+        },
+        "damaged": {
+          "triangles": 348,
+          "vertices": 714,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.079999923706055,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00f1b684089ae2d3178ed7f8358903894d63573ebcb03c6802c98b54f22bf96f"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            -0.019999999552965164,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            0.699999988079071,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "449ee3594b1c680b20d8f02a5e394f0ea7586adaf1305ffcad0cd9b82ad070dd"
+        }
+      }
+    },
+    {
+      "id": "BLD-000660",
+      "name": "Stormwater Intake Station",
+      "geometry_signature": "Hip-roof T-shaped stormwater control station and large retention basin",
+      "material": "shared water intake natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000660 Stormwater Intake Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000660_MASTER",
+          "triangles": 1160,
+          "vertices": 2300
+        },
+        "R0": {
+          "object": "BLD-000660_R0",
+          "triangles": 1124,
+          "vertices": 2228
+        },
+        "R1": {
+          "object": "BLD-000660_R1",
+          "triangles": 278,
+          "vertices": 560
+        },
+        "R2": {
+          "object": "BLD-000660_R2",
+          "triangles": 68,
+          "vertices": 140
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000660_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000660_damaged",
+          "triangles": 297
+        },
+        "ruined": {
+          "object": "BLD-000660_ruined",
+          "triangles": 192
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1124,
+          "vertices": 2228,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.019999999552965164,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            3.703791856765747,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60b159ac4b5e3ba0c3a2c913b1013f1c5aed45c11321e64af00ae5802185c3de"
+        },
+        "R1": {
+          "triangles": 278,
+          "vertices": 560,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.019999999552965164,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            3.7034695148468018,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "10ee1019e28a4939abdea9ee6f2e5e47ee1826d7383c51935bbb0f98f3affb00"
+        },
+        "R2": {
+          "triangles": 68,
+          "vertices": 140,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.019999999552965164,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            3.7034695148468018,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8fcb404bd7642e359bbcba5f08ab3e381e7613319bbbb73c089f172561c3a58b"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.019999999552965164,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            2.831908702850342,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c691bb84ff8a698c5d53bd1d48f56caa7d810e51bb8a879f64a0cdaacb125ef1"
+        },
+        "damaged": {
+          "triangles": 297,
+          "vertices": 597,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.019999999552965164,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            3.7034695148468018,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "87dea9209c89ae7e56bf9d4c0c1bf5a56b407441e38656ce278ac7ef973dd3f7"
+        },
+        "ruined": {
+          "triangles": 192,
+          "vertices": 366,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.019999999552965164,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            0.699999988079071,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "04598cce292d0610dddf4e261e324e651c738e37adf55bf22ec9199fb8f07445"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000651\u2013000660",
+    "design_scope": "Exterior only; water-source-specific intake external massing, basin and pipe proxies are illustrative visual assets; no treatment, fluid simulation or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Water_Intake_Stations_066_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000651": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000652": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000653": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000654": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000655": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000656": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000657": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000658": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000659": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000660": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

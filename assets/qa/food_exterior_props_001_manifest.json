@@ -1,0 +1,813 @@
+{
+  "pack": "Food Exterior Props 001",
+  "records": [
+    {
+      "id": "FOD-000003",
+      "name": "Earth oven",
+      "description": "covered earth/stone mound, sealed cover and external ash stones",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1928,
+          "vertices": 1008
+        },
+        "R0": {
+          "triangles": 720,
+          "vertices": 388
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 134
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 720,
+          "vertices": 1048,
+          "surfaces": 1,
+          "mesh_sha256": "b3bb058f6984f1b4c743bcef9af3652d483f6794b2e6a478d701908010c0674f",
+          "uv_and_position_sha256": "fcdc4929263e8564f81834e0c81f7aaec2bc1b65c3996eed88d9a5184788ec8a",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.8715665340423584,
+            0.0009974613785743713,
+            -0.873457133769989
+          ],
+          "bounds_max": [
+            0.925651490688324,
+            0.5866895914077759,
+            0.9599029421806335
+          ]
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 282,
+          "surfaces": 1,
+          "mesh_sha256": "aecaa769dbad9d887df3bc70657d7b878568dbe3bc6ffc2036d69b1022cef9c0",
+          "uv_and_position_sha256": "340ce05053eea194e691689427aa5f92d7910cd2582a0a715a7d713fa3fdd6e4",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.8206430077552795,
+            0.0012148171663284302,
+            -0.8721680641174316
+          ],
+          "bounds_max": [
+            0.925651490688324,
+            0.5690000057220459,
+            0.9599029421806335
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "slow-bake tubers and wrapped food underground.",
+      "canonical_asset_spec": "era-appropriate silhouette with wood, stone, clay, fiber; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "FOD-000004",
+      "name": "Hot-stone boiling basket",
+      "description": "water-lined woven vessel with raised rim and immersed stones",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1238,
+          "vertices": 680
+        },
+        "R0": {
+          "triangles": 648,
+          "vertices": 363
+        },
+        "R1": {
+          "triangles": 238,
+          "vertices": 142
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 648,
+          "vertices": 564,
+          "surfaces": 1,
+          "mesh_sha256": "3acf317451b4c71717890e17e38dc1bbee0caa5500648ac3bcdc6d6ac356800c",
+          "uv_and_position_sha256": "d0ca9e4e6994d4826a471ce6e95bbeed59953b605c04b62e9453d64b17c2adfa",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.305400013923645,
+            0.006000000052154064,
+            -0.305400013923645
+          ],
+          "bounds_max": [
+            0.305400013923645,
+            0.46000000834465027,
+            0.305400013923645
+          ]
+        },
+        "R1": {
+          "triangles": 238,
+          "vertices": 196,
+          "surfaces": 1,
+          "mesh_sha256": "37ab8e5b84fc7b368bd082c8d84de1850e26093388675fa0b9f0e2b231c93b45",
+          "uv_and_position_sha256": "cc5080576a42095f350acb2b815ae16e2977b3e8fad54347044c618116d94286",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.305400013923645,
+            0.006000000052154064,
+            -0.305400013923645
+          ],
+          "bounds_max": [
+            0.305400013923645,
+            0.46000000834465027,
+            0.305400013923645
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "heat water and food with transferred stones.",
+      "canonical_asset_spec": "era-appropriate silhouette with wood, stone, clay, fiber; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "FOD-000005",
+      "name": "Clay cooking pot",
+      "description": "rounded terracotta vessel, two loop lugs, darkened foot and open mouth",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1172,
+          "vertices": 592
+        },
+        "R0": {
+          "triangles": 740,
+          "vertices": 376
+        },
+        "R1": {
+          "triangles": 236,
+          "vertices": 124
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 740,
+          "vertices": 491,
+          "surfaces": 1,
+          "mesh_sha256": "aa8c0b86c38403fbd2722aff0c9b3656f9ef40312824ebb1adf79ac0338cd409",
+          "uv_and_position_sha256": "ef4cf84966af20b642fb6f7daf1687816d545f3e92f745cded52eedfff9c72b6",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.23239533603191376,
+            0.006000000052154064,
+            -0.21079856157302856
+          ],
+          "bounds_max": [
+            0.23243211209774017,
+            0.41999998688697815,
+            0.21920143067836761
+          ]
+        },
+        "R1": {
+          "triangles": 236,
+          "vertices": 194,
+          "surfaces": 1,
+          "mesh_sha256": "21f95e68403847c58f087538328034a2ffb6cd397b05fecf3bc028741f250f3e",
+          "uv_and_position_sha256": "46ac2f8a46073eb7c1b5d101540a3e965f72da8eb36c9eadde5c2faed0e420b4",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.23245498538017273,
+            0.006000000052154064,
+            -0.21116110682487488
+          ],
+          "bounds_max": [
+            0.23204001784324646,
+            0.41999998688697815,
+            0.2188389003276825
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "simmer stews, pulses and grains.",
+      "canonical_asset_spec": "era-appropriate silhouette with wood, stone, clay, fiber; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        256,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "FOD-000006",
+      "name": "Stone grinding slab",
+      "description": "wide irregular flat grinding surface and oval handstone",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 308,
+          "vertices": 160
+        },
+        "R0": {
+          "triangles": 186,
+          "vertices": 99
+        },
+        "R1": {
+          "triangles": 76,
+          "vertices": 44
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 186,
+          "vertices": 330,
+          "surfaces": 1,
+          "mesh_sha256": "963439e830a8c9de456a8b8dcdb005ae50b2d637320accf8965ac24865ff5cab",
+          "uv_and_position_sha256": "973e021e1aaccc672e4258d6e9561d6efb43132b979de698b45774a4cb3c16d7",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.2534639239311218,
+            0.016137361526489258,
+            -0.18973153829574585
+          ],
+          "bounds_max": [
+            0.2455814629793167,
+            0.2283763885498047,
+            0.17405331134796143
+          ]
+        },
+        "R1": {
+          "triangles": 76,
+          "vertices": 132,
+          "surfaces": 1,
+          "mesh_sha256": "c654d4a54e70bbaaeedb3b3cdec839f51d7b19f4391fb47f0e396e6ab749eb75",
+          "uv_and_position_sha256": "6b86125139bdba800b913c8dd7420c8a86c6608848bd408788742a9a4db9fabb",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.2049158662557602,
+            0.016813136637210846,
+            -0.12360754609107971
+          ],
+          "bounds_max": [
+            0.1777757853269577,
+            0.22613611817359924,
+            0.13755656778812408
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "grind grains, seeds and spices.",
+      "canonical_asset_spec": "era-appropriate silhouette with wood, stone, clay, fiber; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        384,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "FOD-000007",
+      "name": "Hand quern",
+      "description": "two heavy circular millstones, feed opening and wooden rotary grip",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 752,
+          "vertices": 400
+        },
+        "R0": {
+          "triangles": 470,
+          "vertices": 250
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 144
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 470,
+          "vertices": 356,
+          "surfaces": 1,
+          "mesh_sha256": "5f3b7d07c7a05efc6140bc1d00ed4c509bcd12ed5a2f8235545b820c9ecf8b93",
+          "uv_and_position_sha256": "b31624ec19a168e783e29fff4381aa54d6e63c050e5d29464d40e3ca9ca387a0",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.23669487237930298,
+            0.006000000052154064,
+            -0.2347964495420456
+          ],
+          "bounds_max": [
+            0.24544374644756317,
+            0.3499999940395355,
+            0.24857056140899658
+          ]
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 214,
+          "surfaces": 1,
+          "mesh_sha256": "40408f17cfdea93cc6b2283d85a4a4442f8e9ca09d9c03822c4134af268550f0",
+          "uv_and_position_sha256": "14ec2bc2eb6d3c64fc39e8637cadb49a5eb592f08cf0516928f8fb5c613b8923",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.23669487237930298,
+            0.006000000052154064,
+            -0.2347964495420456
+          ],
+          "bounds_max": [
+            0.24544374644756317,
+            0.3499999940395355,
+            0.24857056140899658
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "mill cereals into coarse flour.",
+      "canonical_asset_spec": "era-appropriate silhouette with wood, stone, clay, fiber; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        512,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "FOD-000010",
+      "name": "Fermentation vessel",
+      "description": "large shouldered ceramic storage jar with fitted clay lid and fiber binding",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1148,
+          "vertices": 644
+        },
+        "R0": {
+          "triangles": 716,
+          "vertices": 404
+        },
+        "R1": {
+          "triangles": 282,
+          "vertices": 159
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 716,
+          "vertices": 522,
+          "surfaces": 1,
+          "mesh_sha256": "d005e2982c4c9b51194a23470f5402e0a7e1be03c28d0aeb02d48e1faf680d78",
+          "uv_and_position_sha256": "aa7873506dee5dddfe9798dc8d963f6c6a5520d6d94bba7c520679a7ff6814f0",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.23946358263492584,
+            0.006000000052154064,
+            -0.23330003023147583
+          ],
+          "bounds_max": [
+            0.2405364215373993,
+            0.8610000014305115,
+            0.2466999590396881
+          ]
+        },
+        "R1": {
+          "triangles": 282,
+          "vertices": 232,
+          "surfaces": 1,
+          "mesh_sha256": "d75584c41622018f27a0ebd26c1fe38a2ab5bd368d47f75b6b5e8698be4517fa",
+          "uv_and_position_sha256": "d22d7b02248c888ddac0746f721c3b8d07265ad088b2b59be6d56c933d6a6d93",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.23768207430839539,
+            0.006000000052154064,
+            -0.23297731578350067
+          ],
+          "bounds_max": [
+            0.24231791496276855,
+            0.8610000014305115,
+            0.24702267348766327
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "transform suitable foods through managed fermentation.",
+      "canonical_asset_spec": "era-appropriate silhouette with wood, stone, clay, fiber; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        0,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "FOD-000012",
+      "name": "Clay griddle",
+      "description": "low flat fired-clay disc, raised grip lugs and dark cooking surface",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 498,
+          "vertices": 272
+        },
+        "R0": {
+          "triangles": 326,
+          "vertices": 180
+        },
+        "R1": {
+          "triangles": 206,
+          "vertices": 116
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 326,
+          "vertices": 254,
+          "surfaces": 1,
+          "mesh_sha256": "5f57b436c7fdaf950302fdd9158529c140f6bf5cdb79c6a176168dbeda19d103",
+          "uv_and_position_sha256": "4359bfad5a519acdc3893cba3b54567bc5dac6cfb8a8caeeaa0ce3595f83c1c8",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.2871192395687103,
+            0.006000000052154064,
+            -0.21940380334854126
+          ],
+          "bounds_max": [
+            0.28798380494117737,
+            0.07599999755620956,
+            0.23059619963169098
+          ]
+        },
+        "R1": {
+          "triangles": 206,
+          "vertices": 170,
+          "surfaces": 1,
+          "mesh_sha256": "cf7f4907ee1735fe4b89c3d6aa3b1fed90bf3606e97a92d3c535f5759c400d7a",
+          "uv_and_position_sha256": "4041c10d61fc55503aab9ff957f4d27c64ed728286954966765c0741f1a51876",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.2852669358253479,
+            0.006000000052154064,
+            -0.21940380334854126
+          ],
+          "bounds_max": [
+            0.2855381965637207,
+            0.07599999755620956,
+            0.23059619963169098
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "bake flatbreads and pancakes.",
+      "canonical_asset_spec": "era-appropriate silhouette with wood, stone, clay, fiber; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "FOD-000013",
+      "name": "Spit roasting frame",
+      "description": "two forked upright timber supports, wooden spit, cord bindings",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 828,
+          "vertices": 452
+        },
+        "R0": {
+          "triangles": 412,
+          "vertices": 236
+        },
+        "R1": {
+          "triangles": 236,
+          "vertices": 144
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 412,
+          "vertices": 446,
+          "surfaces": 1,
+          "mesh_sha256": "2b5c8cfea89be9a1bc45c89e9e8e81d0cbd971e08aadd5ec74d3e2d34ce91df0",
+          "uv_and_position_sha256": "d23e088a0228922eb87490ac747b86b98e79cc1c01a69c9cb798b631143792a0",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.9075000286102295,
+            -0.012959388084709644,
+            -0.27537208795547485
+          ],
+          "bounds_max": [
+            0.940500020980835,
+            1.0571928024291992,
+            0.27401989698410034
+          ]
+        },
+        "R1": {
+          "triangles": 236,
+          "vertices": 284,
+          "surfaces": 1,
+          "mesh_sha256": "7c1dc290f82e3562c585329c24faef3287628c41d8f58c527027736b9fdc2bd9",
+          "uv_and_position_sha256": "49a75baca50e27456025eb0122a4de37b9027e9b772abc3d8582616cdb4df58e",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.9075000286102295,
+            -0.010917452163994312,
+            -0.27130213379859924
+          ],
+          "bounds_max": [
+            0.940500020980835,
+            1.0547457933425903,
+            0.2703559398651123
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "rotate food above a fire.",
+      "canonical_asset_spec": "era-appropriate silhouette with wood, stone, clay, fiber; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        256,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "FOD-000015",
+      "name": "Woven food basket",
+      "description": "woven open carry basket with arch handle, coiled rim and reed band",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1352,
+          "vertices": 776
+        },
+        "R0": {
+          "triangles": 788,
+          "vertices": 458
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 136
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 788,
+          "vertices": 542,
+          "surfaces": 1,
+          "mesh_sha256": "aacd5f1f145a033d4bdff91969fa1e088bf612fe5d215ff73bf7a1fc98af82bd",
+          "uv_and_position_sha256": "f4312b6810ca00544f99756db5e89a1a89c79b15729491a32a5f65b455969fb3",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.2639000117778778,
+            0.006000000052154064,
+            -0.2639000117778778
+          ],
+          "bounds_max": [
+            0.2639000117778778,
+            0.5603379011154175,
+            0.2651728391647339
+          ]
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 184,
+          "surfaces": 1,
+          "mesh_sha256": "30c49f5d5c951b3d5954285cc2f145799bf6d03467903125eac45a03f848fb19",
+          "uv_and_position_sha256": "cca1b3abcc1a4287375974ed422219b7f95d7bb5c5213123cecc313793b69eb7",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.2639000117778778,
+            0.006000000052154064,
+            -0.2639000117778778
+          ],
+          "bounds_max": [
+            0.2639000117778778,
+            0.5618010759353638,
+            0.2639000117778778
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "transport and store harvested produce.",
+      "canonical_asset_spec": "era-appropriate silhouette with wood, stone, clay, fiber; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        384,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "FOD-000016",
+      "name": "Mortar and pestle",
+      "description": "deep stone mortar bowl with asymmetric worn lip and oblong pestle",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 648,
+          "vertices": 328
+        },
+        "R0": {
+          "triangles": 408,
+          "vertices": 208
+        },
+        "R1": {
+          "triangles": 144,
+          "vertices": 76
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 408,
+          "vertices": 275,
+          "surfaces": 1,
+          "mesh_sha256": "25f35e15f9578aaa9593b29201541e2f9b3d9c6acdf55c7900ed0b595e6c4bef",
+          "uv_and_position_sha256": "1016db295bb2c3918e5cd815dbc39ec9ef7e79cc32f840520abeb0a76a0bc822",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.14826788008213043,
+            0.006000000052154064,
+            -0.14215363562107086
+          ],
+          "bounds_max": [
+            0.14933212101459503,
+            0.31145408749580383,
+            0.1554463654756546
+          ]
+        },
+        "R1": {
+          "triangles": 144,
+          "vertices": 117,
+          "surfaces": 1,
+          "mesh_sha256": "37a2288ec5d37c17f9fffd25da133fa81cd272dcdac599bc05e55508ecc53aef",
+          "uv_and_position_sha256": "563e195e016f000cf79bea6c931771d278c4f36f54459ba1005d53f0d9ac3f50",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1377105861902237,
+            0.006000000052154064,
+            -0.13332349061965942
+          ],
+          "bounds_max": [
+            0.1420334130525589,
+            0.3113357126712799,
+            0.14642050862312317
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "crush nuts, herbs and seasoning.",
+      "canonical_asset_spec": "era-appropriate silhouette with wood, stone, clay, fiber; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        512,
+        128,
+        128,
+        128
+      ]
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Exterior portable food preparation props only. One shared natural material atlas. R2 no mesh per source.",
+  "verification": {
+    "actual_godot_import": 20,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 1,
+    "images": 1,
+    "R0_budget": 900,
+    "R1_budget": 300,
+    "R2": "no mesh per canonical source",
+    "physical_android_fps": "Unmeasured; gameplay not implemented.",
+    "editable_source": "30 Blender meshes: 10 detailed masters, 20 runtime LODs, packed original atlas verified by reopen.",
+    "visual_review": "Actual masters, Blender roundtrip R0/R1 and 32px projected views visually reviewed; transparent map/inventory atlas 10 icons. R2 culled per FOD spec.",
+    "glb_sha256": "d010edfbe2906ebf1a847cb393352548e9c2719b26a6bcec6856ae5896abfade",
+    "blend_sha256": "96ab7574e8cae1a77d7da4ed5b725c5f2f54d4c5535cc4e5a28af121e381e2a3"
+  },
+  "shared_visual_aliases": {
+    "FOD-000001": "BLD-000031",
+    "FOD-000002": "BLD-000031",
+    "FOD-000008": "BLD-000086",
+    "FOD-000009": "BLD-000085",
+    "FOD-000014": "BLD-000022",
+    "FOD-000017": "BLD-000045"
+  },
+  "composite_existing_visuals": {
+    "FOD-000011": "BLD-000008 + BLD-000031"
+  }
+}

@@ -3,7 +3,7 @@
 Canonical agriculture catalog has 193 separately named crop profiles. Verified botanical catalog has all 293 profiles mapped to 271 original mature plant primary assets and 22 shared visuals.
 
 - 171 crop profiles map to already verified PLT visuals (163 explicit canonical matching plant links and 8 semantic/representative aliases). No extra 3D asset count.
-- Ten distinct crop primary models verified; 12 distinct visual candidates remain pending real original art and validation; do not mark these complete until their source/GLB/Godot/QA are verified.
+- Ten distinct crop primary models verified; 12 additional distinct visuals now verified in Batch 002; do not mark these complete until their source/GLB/Godot/QA are verified.
 - Keep canonical crop IDs, products, harvest seasons, uses and resource mapping independent of the reused visual ID.
 - Source-specific inconsistencies/uncalibrated crop type details are flagged in the crosswalk; never alter canonical text silently.
 - This is visual deduplication, not implemented crop growth, farming systems, resource yields or physical Android FPS.
@@ -29,3 +29,24 @@ Read the canonical plant/crop records when assigning visuals. The read-only repr
 171 crop profile records already reuse existing PLT assets; no duplicate plant meshes are counted. 10 newly verified CRP visuals in first batch. Separate crop harvest/use records retained and resource IDs pending. Existing PLT aliases retain only already-existing visual states; flowering/vegetative/stressed coverage remains future work for shared forms.
 
 [Editable Blender source](../../assets/blender/crops/Crop_Field_Orchard_001.blend) · [Runtime GLB](../../assets/runtime/crops/Crop_Field_Orchard_001.glb) · [Actual master and R0 sheet](../../assets/qa/crop_field_orchard_001_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/crop_field_orchard_001_lods.jpg) · [Growth state sheet](../../assets/qa/crop_field_orchard_001_states.jpg) · [32px projection](../../assets/qa/crop_field_orchard_001_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Crop_Field_Orchard_001_map.png) · [Validation manifest](../../assets/qa/crop_field_orchard_001_manifest.json).
+
+## Crop Batch 002: distinct orchard, industrial oilseed and forage morphology
+
+| Status | ID | Crop | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | CRP-000175 | Pistachio | 538 | 158 | 96 | pistachio; mature, seedling, vegetative, flowering, stressed, harvested, dead. |
+| ✅ | CRP-000176 | Almond | 438 | 158 | 96 | almond; mature, seedling, vegetative, flowering, stressed, harvested, dead. |
+| ✅ | CRP-000178 | Sunflower | 150 | 49 | 34 | sunflower; mature, seedling, vegetative, flowering, stressed, harvested, dead. |
+| ✅ | CRP-000179 | Rapeseed | 492 | 67 | 40 | rapeseed; mature, seedling, vegetative, flowering, stressed, harvested, dead. |
+| ✅ | CRP-000180 | Sesame | 556 | 92 | 62 | sesame; mature, seedling, vegetative, flowering, stressed, harvested, dead. |
+| ✅ | CRP-000181 | Safflower | 588 | 94 | 53 | safflower; mature, seedling, vegetative, flowering, stressed, harvested, dead. |
+| ✅ | CRP-000182 | Castor bean | 878 | 140 | 94 | castor; mature, seedling, vegetative, flowering, stressed, harvested, dead. |
+| ✅ | CRP-000183 | Oil palm | 836 | 272 | 186 | oil_palm; mature, seedling, vegetative, flowering, stressed, harvested, dead. |
+| ✅ | CRP-000184 | Mustard seed | 308 | 67 | 40 | mustard; mature, seedling, vegetative, flowering, stressed, harvested, dead. |
+| ✅ | CRP-000185 | Niger seed | 516 | 78 | 44 | niger; mature, seedling, vegetative, flowering, stressed, harvested, dead. |
+| ✅ | CRP-000188 | Napier grass | 624 | 150 | 100 | napier; mature, seedling, vegetative, flowering, stressed, harvested, dead. |
+| ✅ | CRP-000191 | Vetiver | 660 | 150 | 100 | vetiver; mature, seedling, vegetative, flowering, stressed, harvested, dead. |
+
+171 crop profile records already reuse existing PLT assets; no duplicate plant meshes are counted. 12 newly verified CRP visuals in second batch, 22 new unique CRP primaries total across batches 001–002. 193/193 crop profile visual links are represented (171 shared +22 primary). Separate crop harvest/use records retained and resource IDs pending. Existing PLT aliases retain only already-existing visual states; flowering/vegetative/stressed coverage remains future work for shared forms.
+
+[Editable Blender source](../../assets/blender/crops/Crop_Oilseed_Orchard_Forage_002.blend) · [Runtime GLB](../../assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb) · [Actual master and R0 sheet](../../assets/qa/crop_oilseed_orchard_forage_002_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/crop_oilseed_orchard_forage_002_lods.jpg) · [Growth state sheet](../../assets/qa/crop_oilseed_orchard_forage_002_states.jpg) · [32px projection](../../assets/qa/crop_oilseed_orchard_forage_002_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Crop_Oilseed_Orchard_Forage_002_map.png) · [Validation manifest](../../assets/qa/crop_oilseed_orchard_forage_002_manifest.json).

@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Camel_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Camel_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "a27598ea7d9abfbf6594969658dbaa84e70324df852a0e8b0cd7cec25e645870"
+    },
+    {
+      "path": "Camel_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "b3c682811b3362b0cdbb9c58310710bb92b51334252142990230b967aa7893ac"
+    },
+    {
+      "path": "Camel_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "8088c465082e3bfc615bb4399225345d0e56104757f21f1a07dbf869ebacc324"
+    },
+    {
+      "path": "Camel_RIGGED.blend.part04",
+      "size": 2354850,
+      "sha256": "56898a35cf797f23d5618102151b46fcf867455649da69f67a510a5d856467d4"
+    }
+  ],
+  "size": 12854850,
+  "sha256": "afc9b86499f1da0140248cfcff6927ecb296dd4b1f7effb18bb6ca7211ad1dba",
+  "note": "Lossless transport parts; join and verify before opening."
+}

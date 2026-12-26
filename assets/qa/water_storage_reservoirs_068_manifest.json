@@ -1,0 +1,1572 @@
+{
+  "pack": "Water Storage Reservoirs 068",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000671",
+      "name": "River Storage Reservoir",
+      "geometry_signature": "Irregular broad river trapezoidal impoundment with side gatehouse and downstream masonry block",
+      "material": "shared water storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000671 River Storage Reservoir",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000671_MASTER",
+          "triangles": 1093,
+          "vertices": 2147
+        },
+        "R0": {
+          "object": "BLD-000671_R0",
+          "triangles": 1081,
+          "vertices": 2123
+        },
+        "R1": {
+          "object": "BLD-000671_R1",
+          "triangles": 203,
+          "vertices": 395
+        },
+        "R2": {
+          "object": "BLD-000671_R2",
+          "triangles": 107,
+          "vertices": 211
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000671_frame",
+          "triangles": 299
+        },
+        "damaged": {
+          "object": "BLD-000671_damaged",
+          "triangles": 227
+        },
+        "ruined": {
+          "object": "BLD-000671_ruined",
+          "triangles": 135
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1081,
+          "vertices": 2123,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.2424824237823486,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7c0d690c52199b83e38e2d669a19ebd547bcb83b3f842adc3063cc3b943e594"
+        },
+        "R1": {
+          "triangles": 203,
+          "vertices": 395,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.240506649017334,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2202387cb624c424c7d87d3c6ea0107a1c5747fac1dc6dde628083bb07dbcdf7"
+        },
+        "R2": {
+          "triangles": 107,
+          "vertices": 211,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            2.4600000381469727,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2407626e00c22f9d241f464bf474db0e4228e5846671088f52b4fc0f987d153f"
+        },
+        "frame": {
+          "triangles": 299,
+          "vertices": 577,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            2.435995101928711,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4bd62fb1fc903a01277d252a4a585bcfc006d27dcfd1e3d1a3a8a64b2a726734"
+        },
+        "damaged": {
+          "triangles": 227,
+          "vertices": 441,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.2414517402648926,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e1a0798c3a7f98c75c95dc521b7b7db5654770233604bb43f9f3184a408e5594"
+        },
+        "ruined": {
+          "triangles": 135,
+          "vertices": 259,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            0.5410102009773254,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3c973bd0f9c3d89ecc5dabcd54165e73f5f7a2b9d3e412846a8abe73a4dd311e"
+        }
+      }
+    },
+    {
+      "id": "BLD-000672",
+      "name": "Lake Storage Reservoir",
+      "geometry_signature": "Large round lake-fed ring reservoir and independent polygon control over narrow catwalk",
+      "material": "shared water storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000672 Lake Storage Reservoir",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000672_MASTER",
+          "triangles": 838,
+          "vertices": 1666
+        },
+        "R0": {
+          "object": "BLD-000672_R0",
+          "triangles": 838,
+          "vertices": 1666
+        },
+        "R1": {
+          "object": "BLD-000672_R1",
+          "triangles": 226,
+          "vertices": 450
+        },
+        "R2": {
+          "object": "BLD-000672_R2",
+          "triangles": 106,
+          "vertices": 216
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000672_frame",
+          "triangles": 174
+        },
+        "damaged": {
+          "object": "BLD-000672_damaged",
+          "triangles": 232
+        },
+        "ruined": {
+          "object": "BLD-000672_ruined",
+          "triangles": 130
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 838,
+          "vertices": 1666,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.125999927520752,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d4d88f5975fce5a66bff49f2befccdfed760b9728aa5961466f0bf93bd0ce3d"
+        },
+        "R1": {
+          "triangles": 226,
+          "vertices": 450,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.125999927520752,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "983ecfb07f110ace59078864f1b5672bc19aad71e7a8b0aa48bd6408a60194f8"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.125999927520752,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dfe56afaa8e301583ea741bd411a89799b22dce0643629e2b58d0245d84b1b56"
+        },
+        "frame": {
+          "triangles": 174,
+          "vertices": 338,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            2.9600000381469727,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f026216d6168e2aeef49e550f2709d4ce6e8e17a7f1edd4a356842519c4d4977"
+        },
+        "damaged": {
+          "triangles": 232,
+          "vertices": 458,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.125999927520752,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a17746fada10d0860ae49298050aabd275d12412e9c3f632044e53424b16c31e"
+        },
+        "ruined": {
+          "triangles": 130,
+          "vertices": 248,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            0.5407884120941162,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f695a31888f2e2ec4ead631754959d1dcf664ca509097fd73cadd5e96a44b73"
+        }
+      }
+    },
+    {
+      "id": "BLD-000673",
+      "name": "Groundwater Storage Reservoir",
+      "geometry_signature": "Elevated circular groundwater storage bowl supported by masonry pylons and offset service shed",
+      "material": "shared water storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000673 Groundwater Storage Reservoir",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000673_MASTER",
+          "triangles": 1508,
+          "vertices": 3158
+        },
+        "R0": {
+          "object": "BLD-000673_R0",
+          "triangles": 982,
+          "vertices": 1988
+        },
+        "R1": {
+          "object": "BLD-000673_R1",
+          "triangles": 310,
+          "vertices": 616
+        },
+        "R2": {
+          "object": "BLD-000673_R2",
+          "triangles": 146,
+          "vertices": 294
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000673_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-000673_damaged",
+          "triangles": 303
+        },
+        "ruined": {
+          "object": "BLD-000673_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 982,
+          "vertices": 1988,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            9.0,
+            6.559999942779541,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fcee09358546c8f706de984c8afe6ca6a28012daf5f6778ff30bb26ab4cd94cf"
+        },
+        "R1": {
+          "triangles": 310,
+          "vertices": 616,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            9.0,
+            6.559999942779541,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1141c77d0df0e71d84a2195edadc61fb9f8f458ca9a2ab1f559f263a74c04e67"
+        },
+        "R2": {
+          "triangles": 146,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            9.0,
+            6.559999942779541,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8e24d1d0169d644bcc5201fca953c8dce1b8f07abc1127874c41c75b37e3cb0"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            9.0,
+            4.400000095367432,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6525ac3d871cd4aed0337b99129e5e355c5692ed9457017c2dab2fe6a74d2b8b"
+        },
+        "damaged": {
+          "triangles": 303,
+          "vertices": 603,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            9.0,
+            6.559999942779541,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6c0b3269a585175d43f82d57ef22c86ae70de9a28e032d448a2eec010e1ec56"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            9.0,
+            1.2599999904632568,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92c13668986a50a6b3061bfe0780af0ca5dd46e1f5b58e588455113e7ee2e1af"
+        }
+      }
+    },
+    {
+      "id": "BLD-000674",
+      "name": "Rainwater Storage Reservoir",
+      "geometry_signature": "Rainwater triplet of aligned and staggered capped rectangular cistern blocks",
+      "material": "shared water storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000674 Rainwater Storage Reservoir",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000674_MASTER",
+          "triangles": 480,
+          "vertices": 912
+        },
+        "R0": {
+          "object": "BLD-000674_R0",
+          "triangles": 480,
+          "vertices": 912
+        },
+        "R1": {
+          "object": "BLD-000674_R1",
+          "triangles": 228,
+          "vertices": 444
+        },
+        "R2": {
+          "object": "BLD-000674_R2",
+          "triangles": 96,
+          "vertices": 192
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000674_frame",
+          "triangles": 192
+        },
+        "damaged": {
+          "object": "BLD-000674_damaged",
+          "triangles": 228
+        },
+        "ruined": {
+          "object": "BLD-000674_ruined",
+          "triangles": 102
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 480,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.0,
+            2.200000047683716,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cdd1dcdd4c341bbcdd4be3bd3192b2f71270dfe6165e56b28051b5b2ef233701"
+        },
+        "R1": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.0,
+            2.200000047683716,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ffe558745fb35b36f182cbcd4978f6d7ecac0678edd8b1e87c16136a1f60a0a"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.0,
+            2.1600000858306885,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e7d703967b76efd481297474f36b94b980f7ee49e5b846ffb2c9523285af1fe"
+        },
+        "frame": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.0,
+            1.440000057220459,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "323ab72bc8a890db79f66ae726fbcf706754e06e04ab9a54f00c9eaf32ff687b"
+        },
+        "damaged": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.0,
+            2.200000047683716,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f272438c637f2915a8b6f903b528f74b6e5b7078252fefcf9236f6c531ea1ee6"
+        },
+        "ruined": {
+          "triangles": 102,
+          "vertices": 198,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.0,
+            0.538287878036499,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53b3945ce2cae254f09dcbacd91bb45e1ef63ef54d015cc3155d40ce244f3bde"
+        }
+      }
+    },
+    {
+      "id": "BLD-000675",
+      "name": "Spring Storage Reservoir",
+      "geometry_signature": "Earth-insulated spring reservoir domed grass cover and access vestibule",
+      "material": "shared water storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000675 Spring Storage Reservoir",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000675_MASTER",
+          "triangles": 1288,
+          "vertices": 2728
+        },
+        "R0": {
+          "object": "BLD-000675_R0",
+          "triangles": 764,
+          "vertices": 1564
+        },
+        "R1": {
+          "object": "BLD-000675_R1",
+          "triangles": 200,
+          "vertices": 396
+        },
+        "R2": {
+          "object": "BLD-000675_R2",
+          "triangles": 88,
+          "vertices": 174
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000675_frame",
+          "triangles": 234
+        },
+        "damaged": {
+          "object": "BLD-000675_damaged",
+          "triangles": 192
+        },
+        "ruined": {
+          "object": "BLD-000675_ruined",
+          "triangles": 70
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 764,
+          "vertices": 1564,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.0,
+            3.5390000343322754,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9bed1b5227905d7c773aaeccae641072927b94992b872f221945e3ce56279b2f"
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.0,
+            3.4539999961853027,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f2cb452d812806c4f8131d76f9e617287c77bd7ddf644db532ca83de153ef17b"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 174,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.0,
+            3.4539999961853027,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b095cdfd55a7f5ebccb1184480e8a2701a2ed993687c594cdcff2d3fdb387ae"
+        },
+        "frame": {
+          "triangles": 234,
+          "vertices": 452,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.0,
+            2.481645345687866,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "828ed664ac3058150f3e6f262a0f3e979e76113fbe045763b885440b06ee10f4"
+        },
+        "damaged": {
+          "triangles": 192,
+          "vertices": 382,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.0,
+            3.4539999961853027,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "20f2d666f5eee3d9e2b82eb10cbb063bb0326dc1b93658015858ce8733c86d9a"
+        },
+        "ruined": {
+          "triangles": 70,
+          "vertices": 134,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.0,
+            0.5475354194641113,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d88b2b8d4d6d04eda1f736885eb7f918c8d77589c87185381e31e2e597f47de"
+        }
+      }
+    },
+    {
+      "id": "BLD-000676",
+      "name": "Brackish Water Storage Reservoir",
+      "geometry_signature": "Brackish double long angular lined basins with central access spine",
+      "material": "shared water storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000676 Brackish Water Storage Reservoir",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000676_MASTER",
+          "triangles": 1556,
+          "vertices": 3090
+        },
+        "R0": {
+          "object": "BLD-000676_R0",
+          "triangles": 1556,
+          "vertices": 3090
+        },
+        "R1": {
+          "object": "BLD-000676_R1",
+          "triangles": 224,
+          "vertices": 444
+        },
+        "R2": {
+          "object": "BLD-000676_R2",
+          "triangles": 128,
+          "vertices": 252
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000676_frame",
+          "triangles": 272
+        },
+        "damaged": {
+          "object": "BLD-000676_damaged",
+          "triangles": 248
+        },
+        "ruined": {
+          "object": "BLD-000676_ruined",
+          "triangles": 112
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1556,
+          "vertices": 3090,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.0,
+            2.8057000637054443,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65770913a4617da65aa9daf8f025bc1223d274e0295d0351c0b823b0637078fb"
+        },
+        "R1": {
+          "triangles": 224,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.0,
+            2.8065223693847656,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b318ee9be45b2c5a9370bab942dd9aeada733c23c155f22eb366cea39daf9d86"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.0,
+            2.4600000381469727,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cdcce2af565eda99cd8551d78f9d1d45476f8e96e4e4827ccb5877fe0d3d8705"
+        },
+        "frame": {
+          "triangles": 272,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.0,
+            2.4265451431274414,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9e037e7ba7e5db2bdb260e2094b8aac8d465a50f016f6f86e8f0addef30ed23"
+        },
+        "damaged": {
+          "triangles": 248,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.0,
+            2.8070952892303467,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07ab3d04233da6e237c5fff73285104d29581b4a35e4c60b41123d064f23c950"
+        },
+        "ruined": {
+          "triangles": 112,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.0,
+            0.5484685301780701,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9746d41a3f24270fbdcd6f1fdb1f023df454275f7ae9a3e253708250cc2b401c"
+        }
+      }
+    },
+    {
+      "id": "BLD-000677",
+      "name": "Seawater Storage Reservoir",
+      "geometry_signature": "Large paired cylindrical seawater tanks on seaside yard and connecting service hall",
+      "material": "shared water storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000677 Seawater Storage Reservoir",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000677_MASTER",
+          "triangles": 922,
+          "vertices": 1796
+        },
+        "R0": {
+          "object": "BLD-000677_R0",
+          "triangles": 910,
+          "vertices": 1772
+        },
+        "R1": {
+          "object": "BLD-000677_R1",
+          "triangles": 284,
+          "vertices": 568
+        },
+        "R2": {
+          "object": "BLD-000677_R2",
+          "triangles": 96,
+          "vertices": 204
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000677_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-000677_damaged",
+          "triangles": 295
+        },
+        "ruined": {
+          "object": "BLD-000677_ruined",
+          "triangles": 188
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 910,
+          "vertices": 1772,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.489999771118164,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5fca3b7cc595c8de252beeaee2b8390c2f2f8a298ca669900b1c34e68d7198f5"
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 568,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.380000114440918,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0cc8fd9458be1ccbc81238c50aafdfc21cbea1b8d870f6fb344437635bd0c8a3"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.380000114440918,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "16c44d0f6e4b604ad79592c2b61cf94a0dc8272da07d483cb6c24c1b4a356f32"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 670,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            2.7757210731506348,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc8b2ccb834df1dac3ab3a8add56a730591c0d78ada2146a136b8faa6c092300"
+        },
+        "damaged": {
+          "triangles": 295,
+          "vertices": 589,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.380000114440918,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73de0a7c16780b0eda0b85176e26ab77a979f6a64a9561702a3eec07aebc34ae"
+        },
+        "ruined": {
+          "triangles": 188,
+          "vertices": 358,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.5478488206863403,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c5e7add75c6065a21aa15146b34b49c716b5922b6d13392c0ee2c9ce1e0c40a"
+        }
+      }
+    },
+    {
+      "id": "BLD-000678",
+      "name": "Glacial Melt Storage Reservoir",
+      "geometry_signature": "Angular glacial melt retention basin with steep rock embankment and cold-region service hut",
+      "material": "shared water storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000678 Glacial Melt Storage Reservoir",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000678_MASTER",
+          "triangles": 1120,
+          "vertices": 2206
+        },
+        "R0": {
+          "object": "BLD-000678_R0",
+          "triangles": 1096,
+          "vertices": 2158
+        },
+        "R1": {
+          "object": "BLD-000678_R1",
+          "triangles": 240,
+          "vertices": 466
+        },
+        "R2": {
+          "object": "BLD-000678_R2",
+          "triangles": 114,
+          "vertices": 224
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000678_frame",
+          "triangles": 342
+        },
+        "damaged": {
+          "object": "BLD-000678_damaged",
+          "triangles": 247
+        },
+        "ruined": {
+          "object": "BLD-000678_ruined",
+          "triangles": 130
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1096,
+          "vertices": 2158,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            3.3547775745391846,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "25254ff3a4133fb3819ecb9a4a03ac80d3b72f6c510c77c8992468987ac2f350"
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 466,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            3.3547778129577637,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "10da4089978a35a5e229df2fa2de051c1b2aabdd44229b3a143e3080812bde08"
+        },
+        "R2": {
+          "triangles": 114,
+          "vertices": 224,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            2.4600000381469727,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "357169ac3c87440bf1dd3b46b415d31a801be6177318fc0f826ae9be75f01909"
+        },
+        "frame": {
+          "triangles": 342,
+          "vertices": 656,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            2.427879571914673,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "848c93c092bdd2e32550f855852e8e33c29f95ac492e41e014874e448f381669"
+        },
+        "damaged": {
+          "triangles": 247,
+          "vertices": 477,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            3.35235857963562,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fca3efbfc8decf213adbe08a2ab3eb94be248ba3f3abb8424421ecba280d4b52"
+        },
+        "ruined": {
+          "triangles": 130,
+          "vertices": 248,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            0.5659999847412109,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c2a3dfac0afe2aa5c438ff22f6c1f32e1420b626adc87792f16aa6267727d74"
+        }
+      }
+    },
+    {
+      "id": "BLD-000679",
+      "name": "Reclaimed Water Storage Reservoir",
+      "geometry_signature": "Reclaimed-water very large rectangular covered reservoir and raised transverse service access strip",
+      "material": "shared water storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000679 Reclaimed Water Storage Reservoir",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000679_MASTER",
+          "triangles": 1592,
+          "vertices": 3418
+        },
+        "R0": {
+          "object": "BLD-000679_R0",
+          "triangles": 1026,
+          "vertices": 2128
+        },
+        "R1": {
+          "object": "BLD-000679_R1",
+          "triangles": 246,
+          "vertices": 500
+        },
+        "R2": {
+          "object": "BLD-000679_R2",
+          "triangles": 78,
+          "vertices": 162
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000679_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-000679_damaged",
+          "triangles": 241
+        },
+        "ruined": {
+          "object": "BLD-000679_ruined",
+          "triangles": 42
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1026,
+          "vertices": 2128,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.0,
+            3.630000114440918,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "78d95ba6562b85111a9ce84235d8daa15bb434bdd388210cd9c3491de5ab20c0"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 500,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.0,
+            3.630000114440918,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "adea982751ae73243b7e7e5153d4263b0a1328283b9aed5b05a09696d940ad3d"
+        },
+        "R2": {
+          "triangles": 78,
+          "vertices": 162,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.0,
+            3.5899999141693115,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d19d35bfbc4993fa92d5aecca9714c34d585ed214039ef4a09ad9cd918f3e207"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.0,
+            2.4751012325286865,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4b9dd822f5b0bcadef404e61eddfd8eeb33770375d7d3ea34dcf82acc95f2be2"
+        },
+        "damaged": {
+          "triangles": 241,
+          "vertices": 491,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.0,
+            3.630000114440918,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bccd583b65180f034c56c42771fff662d69713842ec958993c6cb8e8031a882d"
+        },
+        "ruined": {
+          "triangles": 42,
+          "vertices": 82,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.0,
+            0.5256986618041992,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0cd33a5264442f7911f62ad75995aa04eb9aabf6dabacd3371d506b45fb947b5"
+        }
+      }
+    },
+    {
+      "id": "BLD-000680",
+      "name": "Stormwater Storage Reservoir",
+      "geometry_signature": "Stormwater asymmetric twin vegetated detention lobes with stone connector and offset hut",
+      "material": "shared water storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000680 Stormwater Storage Reservoir",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000680_MASTER",
+          "triangles": 1270,
+          "vertices": 2526
+        },
+        "R0": {
+          "object": "BLD-000680_R0",
+          "triangles": 1258,
+          "vertices": 2502
+        },
+        "R1": {
+          "object": "BLD-000680_R1",
+          "triangles": 172,
+          "vertices": 342
+        },
+        "R2": {
+          "object": "BLD-000680_R2",
+          "triangles": 128,
+          "vertices": 252
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000680_frame",
+          "triangles": 260
+        },
+        "damaged": {
+          "object": "BLD-000680_damaged",
+          "triangles": 208
+        },
+        "ruined": {
+          "object": "BLD-000680_ruined",
+          "triangles": 100
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1258,
+          "vertices": 2502,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            3.446932554244995,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fd088a22f2f65d6995bb93c7d51a31aa52e49e8cda2a933d11426b747d774f1e"
+        },
+        "R1": {
+          "triangles": 172,
+          "vertices": 342,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            3.442427158355713,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "395e4368c38c359185e7236a8dc893e36767ded6b00ed8aa6e6089459d359ea2"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            2.6600000858306885,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "526cab59abe502be8abe96b6ee794c7b24f9828641171ef0f2ba8701ce70da00"
+        },
+        "frame": {
+          "triangles": 260,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            2.631457805633545,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4aab3b1208e4bca0c6f350171bf32c046f410d4697da149f0beb58628a8dc403"
+        },
+        "damaged": {
+          "triangles": 208,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            3.4457852840423584,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64dcc1a4170a3864df409feb64395450b252514ea9bd5e96a6f485bfbd18d8f3"
+        },
+        "ruined": {
+          "triangles": 100,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            0.5424236059188843,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8a8733c53ccfb7dc3c6ef5d02419a277c733f7281d453feea36c49146890d11"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000671\u2013000680",
+    "design_scope": "Exterior only; water-source-specific reservoir external massing, containment and equipment proxies are illustrative visual assets; no treatment, fluid simulation or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Water_Storage_Reservoirs_068_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000671": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000672": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000673": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000674": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000675": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000676": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000677": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000678": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000679": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000680": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

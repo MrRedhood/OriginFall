@@ -1,0 +1,1572 @@
+{
+  "pack": "Water Pumping Stations 069",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000681",
+      "name": "River Pumping Station",
+      "geometry_signature": "Tall brick engine shed with clerestory, projecting river pipe pad",
+      "material": "shared water pumping natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000681 River Pumping Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000681_MASTER",
+          "triangles": 2172,
+          "vertices": 4596
+        },
+        "R0": {
+          "object": "BLD-000681_R0",
+          "triangles": 1514,
+          "vertices": 3030
+        },
+        "R1": {
+          "object": "BLD-000681_R1",
+          "triangles": 522,
+          "vertices": 1002
+        },
+        "R2": {
+          "object": "BLD-000681_R2",
+          "triangles": 134,
+          "vertices": 268
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000681_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-000681_damaged",
+          "triangles": 518
+        },
+        "ruined": {
+          "object": "BLD-000681_ruined",
+          "triangles": 224
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1514,
+          "vertices": 3030,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.476489067077637,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c7b5bd7cda4178eb8658a1c742943bd680a85062eb39a4e51eacda12709d04cb"
+        },
+        "R1": {
+          "triangles": 522,
+          "vertices": 1002,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.473989963531494,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0f7a6cc8033f7c0f5ebf277400fe77e63d22d3caa0fa0658ff4863798667faa8"
+        },
+        "R2": {
+          "triangles": 134,
+          "vertices": 268,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.473989963531494,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cce9175ea0aab29983ab8a68f9f36838b092d12fb28fd53f090adac57e21a41c"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 630,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            4.023674011230469,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "115273be06d0395508f08739437a6b8da707f67889e612998c17092ef3dbbb83"
+        },
+        "damaged": {
+          "triangles": 518,
+          "vertices": 996,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.374906539916992,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8448f288ce4dea5eeef170bfe1c3dd18acece30bd10d6bb9dcce00bc7764bff"
+        },
+        "ruined": {
+          "triangles": 224,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            0.7312560677528381,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "264a1e5b34d5dcf79b3db56f97744287894c4e1e58d7a16c0f2354dd22d42983"
+        }
+      }
+    },
+    {
+      "id": "BLD-000682",
+      "name": "Lake Pumping Station",
+      "geometry_signature": "Octagonal lake pavilion and offset shed, shore manifold",
+      "material": "shared water pumping natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000682 Lake Pumping Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000682_MASTER",
+          "triangles": 1086,
+          "vertices": 2060
+        },
+        "R0": {
+          "object": "BLD-000682_R0",
+          "triangles": 1074,
+          "vertices": 2036
+        },
+        "R1": {
+          "object": "BLD-000682_R1",
+          "triangles": 440,
+          "vertices": 848
+        },
+        "R2": {
+          "object": "BLD-000682_R2",
+          "triangles": 132,
+          "vertices": 272
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000682_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000682_damaged",
+          "triangles": 446
+        },
+        "ruined": {
+          "object": "BLD-000682_ruined",
+          "triangles": 240
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1074,
+          "vertices": 2036,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            4.908999919891357,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b1415680a1074218fe5d3a7ea26a08bc86d94ec3ce08dd2635f79e009e9a0a8c"
+        },
+        "R1": {
+          "triangles": 440,
+          "vertices": 848,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            4.908999919891357,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "506c4a7078e09c59cddc12961e05336cdae3376e5550aeedd43dc707fbd79c3d"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 272,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            4.908999919891357,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6ed0f0403b56f9d12608dcf2b505e7a4e4af181dc73012eff1c7de1203b7a934"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            3.1600000858306885,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9ab31ea289e589589e08772bfa874198a3793282f3eee424b3677d7544600480"
+        },
+        "damaged": {
+          "triangles": 446,
+          "vertices": 858,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            4.908999919891357,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4b8668f292e441e3557afafbafbecaa95fa902f46d33697b095f0db34488f501"
+        },
+        "ruined": {
+          "triangles": 240,
+          "vertices": 462,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            0.7312560677528381,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f99c81e77e19df34539f10355d851464758854050cf9de3448561b0f84024da1"
+        }
+      }
+    },
+    {
+      "id": "BLD-000683",
+      "name": "Groundwater Pumping Station",
+      "geometry_signature": "Groundwater tapered wellhead frame and separate drive house",
+      "material": "shared water pumping natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000683 Groundwater Pumping Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000683_MASTER",
+          "triangles": 1900,
+          "vertices": 3942
+        },
+        "R0": {
+          "object": "BLD-000683_R0",
+          "triangles": 1320,
+          "vertices": 2610
+        },
+        "R1": {
+          "object": "BLD-000683_R1",
+          "triangles": 410,
+          "vertices": 792
+        },
+        "R2": {
+          "object": "BLD-000683_R2",
+          "triangles": 182,
+          "vertices": 364
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000683_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000683_damaged",
+          "triangles": 418
+        },
+        "ruined": {
+          "object": "BLD-000683_ruined",
+          "triangles": 196
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1320,
+          "vertices": 2610,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            5.494999885559082,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1a973e7215f912e7811597c774eee2e03181aa1935b480cdcd829055947115c5"
+        },
+        "R1": {
+          "triangles": 410,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            5.494999885559082,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c4176c6ed4ed66deaf09b84eb1fe12d07a3e77822caa5efb6c5dacd6f96c5a5c"
+        },
+        "R2": {
+          "triangles": 182,
+          "vertices": 364,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            5.494999885559082,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9080a8a72aeb5e1bcdb5256a8966532bb8d0ce0716970fca9fdc3e761fb587c4"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            5.417507648468018,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ed5a66ccbcf6adb6f3baab9b81ea9116043c3d343eb0e6660c9ad2dd408475f"
+        },
+        "damaged": {
+          "triangles": 418,
+          "vertices": 810,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            5.494999885559082,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c925ab9aa56c4d8de382550cbfd733c2e107f878b2ea2659b77a4c2c73feb9d1"
+        },
+        "ruined": {
+          "triangles": 196,
+          "vertices": 378,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            0.7312560677528381,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39d0cd5377cb445b0ff9aba6af77d4a1e776f3c77b0d029b91e322293b20ea36"
+        }
+      }
+    },
+    {
+      "id": "BLD-000684",
+      "name": "Rainwater Pumping Station",
+      "geometry_signature": "Rainwater ridged shelter flanked by two enclosed pods and visible pump pad",
+      "material": "shared water pumping natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000684 Rainwater Pumping Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000684_MASTER",
+          "triangles": 1562,
+          "vertices": 3432
+        },
+        "R0": {
+          "object": "BLD-000684_R0",
+          "triangles": 902,
+          "vertices": 1860
+        },
+        "R1": {
+          "object": "BLD-000684_R1",
+          "triangles": 532,
+          "vertices": 1014
+        },
+        "R2": {
+          "object": "BLD-000684_R2",
+          "triangles": 192,
+          "vertices": 382
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000684_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-000684_damaged",
+          "triangles": 516
+        },
+        "ruined": {
+          "object": "BLD-000684_ruined",
+          "triangles": 212
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 902,
+          "vertices": 1860,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.51183557510376,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b01b38260d4f1c150e2f3761d3ca372ae2b0f4ee2ce83463e10b0a9c2433f37"
+        },
+        "R1": {
+          "triangles": 532,
+          "vertices": 1014,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.496847629547119,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5010911d9cd24156d4d1641892e1bab15df5116a3623db365baa8a7a2dff8c6"
+        },
+        "R2": {
+          "triangles": 192,
+          "vertices": 382,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.499058246612549,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b9baeb6f13cc9a5643b45219c4f7dffe0eec123c9624650d991b677b50df304"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.140000104904175,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "25c8a775b59c71bc18abe263e1b1d548a27f58e2f37b23f6f426e4e3bf740754"
+        },
+        "damaged": {
+          "triangles": 516,
+          "vertices": 984,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.401042938232422,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29a85872397af343b59adce3b4f7aaa7764704899467adf4adb0549f7ee7bbcc"
+        },
+        "ruined": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            0.7312560677528381,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9af4df363b2c385509676559925f1cae631eb4542487f8a7c762e7bec643b49"
+        }
+      }
+    },
+    {
+      "id": "BLD-000685",
+      "name": "Spring Pumping Station",
+      "geometry_signature": "Spring terraced stone vault and lower vestibule, bronze-toned pump exterior",
+      "material": "shared water pumping natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000685 Spring Pumping Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000685_MASTER",
+          "triangles": 884,
+          "vertices": 1656
+        },
+        "R0": {
+          "object": "BLD-000685_R0",
+          "triangles": 872,
+          "vertices": 1632
+        },
+        "R1": {
+          "object": "BLD-000685_R1",
+          "triangles": 326,
+          "vertices": 624
+        },
+        "R2": {
+          "object": "BLD-000685_R2",
+          "triangles": 76,
+          "vertices": 150
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000685_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-000685_damaged",
+          "triangles": 336
+        },
+        "ruined": {
+          "object": "BLD-000685_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 872,
+          "vertices": 1632,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            3.190000057220459,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "379841fdf3db1400c8ceb8f6433de8eca4bb6f6589b9aa4468f1453a3ec35f55"
+        },
+        "R1": {
+          "triangles": 326,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            3.190000057220459,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "814d6500f749c22ff611887ef7b5e84334da7cd043d84f3080446ad778893d05"
+        },
+        "R2": {
+          "triangles": 76,
+          "vertices": 150,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            3.190000057220459,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e1b5463cded75198f2176beba736d601a290597ce17d301f1a89966b676d9a2d"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            2.329420566558838,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0755eb31aad1bcf97a19a9379cff29f0ecabc6aed4153fd1d4724ee9aec44ab"
+        },
+        "damaged": {
+          "triangles": 336,
+          "vertices": 644,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            3.190000057220459,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ebae6bf97f66881e50c9b8140bc21f714c3d41923609617b2d24126056203a4f"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            0.7312560677528381,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2beaa383e0e499e21d40720bae706065db58aa4181c87a713b276817c91f64a6"
+        }
+      }
+    },
+    {
+      "id": "BLD-000686",
+      "name": "Brackish Water Pumping Station",
+      "geometry_signature": "Raised long wetland trestle pump hall and deck with paired pipes",
+      "material": "shared water pumping natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000686 Brackish Water Pumping Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000686_MASTER",
+          "triangles": 2566,
+          "vertices": 5434
+        },
+        "R0": {
+          "object": "BLD-000686_R0",
+          "triangles": 1878,
+          "vertices": 3790
+        },
+        "R1": {
+          "object": "BLD-000686_R1",
+          "triangles": 694,
+          "vertices": 1336
+        },
+        "R2": {
+          "object": "BLD-000686_R2",
+          "triangles": 170,
+          "vertices": 340
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000686_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000686_damaged",
+          "triangles": 702
+        },
+        "ruined": {
+          "object": "BLD-000686_ruined",
+          "triangles": 240
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1878,
+          "vertices": 3790,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.5,
+            4.241372108459473,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce07d73367a3786e6c9ba1b16ec8bf37f9106a6cf734defc7a761e4949a89171"
+        },
+        "R1": {
+          "triangles": 694,
+          "vertices": 1336,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.5,
+            4.243984222412109,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b976585095eaf95bfe0de09174a4b69141a1313f4b81af36c909b358595b4b5"
+        },
+        "R2": {
+          "triangles": 170,
+          "vertices": 340,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.5,
+            4.243984222412109,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa7e6cfc413ad109a29472990d48ab1bcbe1e1bebfc8b9136c6e78af63e28271"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 822,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.5,
+            3.0999999046325684,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dcd0246890e424818cbdd96e8dc46117860cc9d83fdb1cd4bb823d18a6ca7c8b"
+        },
+        "damaged": {
+          "triangles": 702,
+          "vertices": 1354,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.5,
+            4.139525890350342,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36a87bd47293a62d5064a9fdbc1b2055698ee94db0b1d933dc4775c867942af7"
+        },
+        "ruined": {
+          "triangles": 240,
+          "vertices": 462,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.5,
+            0.7312560677528381,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "079c84ba638145d034c225f82d02dd2b3db1c484c19527280c87474899facd11"
+        }
+      }
+    },
+    {
+      "id": "BLD-000687",
+      "name": "Seawater Pumping Station",
+      "geometry_signature": "Seawater arched engine hall and stepped service block, prominent overhead pipe bridge",
+      "material": "shared water pumping natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000687 Seawater Pumping Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000687_MASTER",
+          "triangles": 1550,
+          "vertices": 2984
+        },
+        "R0": {
+          "object": "BLD-000687_R0",
+          "triangles": 1466,
+          "vertices": 2816
+        },
+        "R1": {
+          "object": "BLD-000687_R1",
+          "triangles": 754,
+          "vertices": 1440
+        },
+        "R2": {
+          "object": "BLD-000687_R2",
+          "triangles": 198,
+          "vertices": 392
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000687_frame",
+          "triangles": 540
+        },
+        "damaged": {
+          "object": "BLD-000687_damaged",
+          "triangles": 760
+        },
+        "ruined": {
+          "object": "BLD-000687_ruined",
+          "triangles": 256
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1466,
+          "vertices": 2816,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.764999866485596,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9df95abc89d5eec14300bdc4b588774c53ba68142a9f760fb63f13ca8f2693db"
+        },
+        "R1": {
+          "triangles": 754,
+          "vertices": 1440,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.764999866485596,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecb7783cc6700df1e50f09e9416877bf6da520ce139e42a59219533011834fd9"
+        },
+        "R2": {
+          "triangles": 198,
+          "vertices": 392,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.764999866485596,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f4270a68608a19206b7ea2b2ae02ddfbf5ef909e93a810723e30ac524bdbb48b"
+        },
+        "frame": {
+          "triangles": 540,
+          "vertices": 1050,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            3.7467241287231445,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "545f5c2d5f807df117fe4dad1f697f410004545668de0ddafbce99738bc15db9"
+        },
+        "damaged": {
+          "triangles": 760,
+          "vertices": 1452,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.764999866485596,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8721379bb3ea20207123dbbfbe50dadb9b39a5fcab94cd6cd233f106c8e2ead"
+        },
+        "ruined": {
+          "triangles": 256,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            0.7312560677528381,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f914c3eab02f60f6efc70a1e83560e67a23c07b800d7813b9bdff7edd5b664f"
+        }
+      }
+    },
+    {
+      "id": "BLD-000688",
+      "name": "Glacial Melt Pumping Station",
+      "geometry_signature": "Glacial steep insulated roof and rocky downhill pump pad",
+      "material": "shared water pumping natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000688 Glacial Melt Pumping Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000688_MASTER",
+          "triangles": 638,
+          "vertices": 1172
+        },
+        "R0": {
+          "object": "BLD-000688_R0",
+          "triangles": 638,
+          "vertices": 1172
+        },
+        "R1": {
+          "object": "BLD-000688_R1",
+          "triangles": 382,
+          "vertices": 728
+        },
+        "R2": {
+          "object": "BLD-000688_R2",
+          "triangles": 92,
+          "vertices": 186
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000688_frame",
+          "triangles": 340
+        },
+        "damaged": {
+          "object": "BLD-000688_damaged",
+          "triangles": 382
+        },
+        "ruined": {
+          "object": "BLD-000688_ruined",
+          "triangles": 272
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1172,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            7.0920000076293945,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "543b26fd69bef984085cb9783eb94b14f3df2bac554dd43151f8f689407f0499"
+        },
+        "R1": {
+          "triangles": 382,
+          "vertices": 728,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            7.0920000076293945,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb9eb41685ae6a51de44f930e1aa961a9603e179cfc19df3b75d66e832fca30a"
+        },
+        "R2": {
+          "triangles": 92,
+          "vertices": 186,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            7.0920000076293945,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e03d36f32ba4a2ad07778990bdf1fdf918d25c394d50e7b71bb290e356b55ac5"
+        },
+        "frame": {
+          "triangles": 340,
+          "vertices": 654,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            2.9509737491607666,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c819df67c08cb33de2a0d145dc2a150a4324acc48468bcd3256120807212579"
+        },
+        "damaged": {
+          "triangles": 382,
+          "vertices": 728,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            7.0920000076293945,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "587c121dea91f6b26f3a5ca55e16e709224a13a8928b00009de6e98f23d0e7b4"
+        },
+        "ruined": {
+          "triangles": 272,
+          "vertices": 522,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            0.7312560677528381,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4cd74e4d783fc18b36da55b74b92149b3abe7e3070b1dee2ee7c4acd75bbe3f7"
+        }
+      }
+    },
+    {
+      "id": "BLD-000689",
+      "name": "Reclaimed Water Pumping Station",
+      "geometry_signature": "Reclaimed water long sawtooth industrial hall, polygon control and pipe gallery",
+      "material": "shared water pumping natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000689 Reclaimed Water Pumping Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000689_MASTER",
+          "triangles": 958,
+          "vertices": 1846
+        },
+        "R0": {
+          "object": "BLD-000689_R0",
+          "triangles": 958,
+          "vertices": 1846
+        },
+        "R1": {
+          "object": "BLD-000689_R1",
+          "triangles": 702,
+          "vertices": 1366
+        },
+        "R2": {
+          "object": "BLD-000689_R2",
+          "triangles": 138,
+          "vertices": 288
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000689_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-000689_damaged",
+          "triangles": 694
+        },
+        "ruined": {
+          "object": "BLD-000689_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 958,
+          "vertices": 1846,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.329999923706055,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8619d6a704e40f05bfa0526c431e78f487aebb5b64de08726b85132a1eed4c79"
+        },
+        "R1": {
+          "triangles": 702,
+          "vertices": 1366,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.329999923706055,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "45881e9d099c2dcb481339878c88ce576513ebe94f45954648619d7e976d3d76"
+        },
+        "R2": {
+          "triangles": 138,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.329999923706055,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9de07180f1517e2be563d490f029af5fde26517393a2116554e617ce6df0711"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            3.5012831687927246,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b68fd7a20a2b51361959d047b41c701717d2da4078a6c77224b4b9f0dcec239"
+        },
+        "damaged": {
+          "triangles": 694,
+          "vertices": 1348,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.329999923706055,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96d2d0f50dd2fad9f06fbe19f5b5abab42e6e47c93af4f8e830c2d651505ad1f"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            0.7312560677528381,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "99673cd28701fefcfb4a948115386877d2d9c2f3c0c918536832c4b5fe300cd0"
+        }
+      }
+    },
+    {
+      "id": "BLD-000690",
+      "name": "Stormwater Pumping Station",
+      "geometry_signature": "Stormwater T-shaped raised flood-control body, broad intake channel and gate bridge",
+      "material": "shared water pumping natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000690 Stormwater Pumping Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000690_MASTER",
+          "triangles": 1072,
+          "vertices": 2086
+        },
+        "R0": {
+          "object": "BLD-000690_R0",
+          "triangles": 1072,
+          "vertices": 2086
+        },
+        "R1": {
+          "object": "BLD-000690_R1",
+          "triangles": 568,
+          "vertices": 1108
+        },
+        "R2": {
+          "object": "BLD-000690_R2",
+          "triangles": 140,
+          "vertices": 280
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000690_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000690_damaged",
+          "triangles": 604
+        },
+        "ruined": {
+          "object": "BLD-000690_ruined",
+          "triangles": 180
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1072,
+          "vertices": 2086,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.5,
+            4.414999961853027,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba499b11a894875d00e42ae98a565be57d6d22181d689e133f3f4cc7426f8ec0"
+        },
+        "R1": {
+          "triangles": 568,
+          "vertices": 1108,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.5,
+            4.414999961853027,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e9f1c8dd718fb40f6b8ab568d254537b929ba293419a289ccacb3c0985f9a58"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.5,
+            4.414999961853027,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e16ba0889de396d8f11bf189c3edb3ef04d8ff975071cf17f58339227963981"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.5,
+            3.396723985671997,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4147b7a12dc2cf1cba864a069c7716934973f4f25a30945a673d8f2e1f5efd1a"
+        },
+        "damaged": {
+          "triangles": 604,
+          "vertices": 1180,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.5,
+            4.414999961853027,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "597cb32338e0e5bbbe4708943660cf96e485662a15ea1ed913398212899be98a"
+        },
+        "ruined": {
+          "triangles": 180,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            11.5,
+            0.7312560677528381,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "78fba36dbc69f80566bbc8abd0804afa6fe126234a0e89610116f302d7ad734f"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000681\u2013000690",
+    "design_scope": "Exterior only; water-source-specific pumping exterior massing, visible pipe and equipment proxies are illustrative visual assets; no treatment, fluid simulation or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Water_Pumping_Stations_069_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000681": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000682": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000683": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000684": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000685": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000686": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000687": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000688": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000689": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000690": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

@@ -1,0 +1,1572 @@
+{
+  "pack": "Water Treatment Works 067",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000661",
+      "name": "River Treatment Works",
+      "geometry_signature": "Long asymmetrical river treatment hall and twin rectangular gravity basins",
+      "material": "shared water treatment natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000661 River Treatment Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000661_MASTER",
+          "triangles": 914,
+          "vertices": 1776
+        },
+        "R0": {
+          "object": "BLD-000661_R0",
+          "triangles": 902,
+          "vertices": 1752
+        },
+        "R1": {
+          "object": "BLD-000661_R1",
+          "triangles": 300,
+          "vertices": 588
+        },
+        "R2": {
+          "object": "BLD-000661_R2",
+          "triangles": 82,
+          "vertices": 166
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000661_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-000661_damaged",
+          "triangles": 336
+        },
+        "ruined": {
+          "object": "BLD-000661_ruined",
+          "triangles": 200
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 902,
+          "vertices": 1752,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.944453477859497,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecabc784efc3aa4863deb082b745551435f2fc7f5ef11febac7e49dae109dd07"
+        },
+        "R1": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.947298765182495,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba996ae11f28a8748078324d57d9214f07357f7e901324e8049e8bd472ebeaef"
+        },
+        "R2": {
+          "triangles": 82,
+          "vertices": 166,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.940622329711914,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36a95b1ce856eabe03c02ac6545748de26bcdd31c5f91939218434bfdb1f94d2"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 630,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.129333972930908,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9cf88382f90ba82956fcaf20e05fcf8c98baa701226b069adb1d3b13c95e35f"
+        },
+        "damaged": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.9457147121429443,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "da7aed7f66d8bd1201300031b1bd0242b6bc1c84932cb80b15449290d7a57eb2"
+        },
+        "ruined": {
+          "triangles": 200,
+          "vertices": 382,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            -0.11999999731779099,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.699999988079071,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4672b48bea1c7472082627dbe61154ed35673b130ee97bb8679261b45d6ee20c"
+        }
+      }
+    },
+    {
+      "id": "BLD-000662",
+      "name": "Lake Treatment Works",
+      "geometry_signature": "Lake octagonal control block and diagonal paired circular clarifiers",
+      "material": "shared water treatment natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000662 Lake Treatment Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000662_MASTER",
+          "triangles": 842,
+          "vertices": 1628
+        },
+        "R0": {
+          "object": "BLD-000662_R0",
+          "triangles": 842,
+          "vertices": 1628
+        },
+        "R1": {
+          "object": "BLD-000662_R1",
+          "triangles": 462,
+          "vertices": 908
+        },
+        "R2": {
+          "object": "BLD-000662_R2",
+          "triangles": 110,
+          "vertices": 222
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000662_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-000662_damaged",
+          "triangles": 456
+        },
+        "ruined": {
+          "object": "BLD-000662_ruined",
+          "triangles": 216
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 842,
+          "vertices": 1628,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.5,
+            4.938000202178955,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e8709236a9908ec86fd68d7de7b2c08d29c9f15d8f56929a7330b73b06a4ce9"
+        },
+        "R1": {
+          "triangles": 462,
+          "vertices": 908,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.5,
+            4.938000202178955,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6df4fde6f74c9e7f442735108b1274fa54118156c8175a17b5ecea52967c8e7e"
+        },
+        "R2": {
+          "triangles": 110,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.5,
+            4.938000202178955,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f5565184aed9d36a62b858a167eec03cf202a1cbe09a15e48450b57b709fe6c"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 606,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.5,
+            3.559999942779541,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c69b00df423aa56e9a9986c56fe9cabf78ca42f97601567b2f39cd94775a6456"
+        },
+        "damaged": {
+          "triangles": 456,
+          "vertices": 894,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.5,
+            4.938000202178955,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85e6ca8f2e8e37a9f7178cdc1d06607a57e8c2e7d590bfdb440cd418ad4fc682"
+        },
+        "ruined": {
+          "triangles": 216,
+          "vertices": 412,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            -0.11999999731779099,
+            -9.5
+          ],
+          "max_meters": [
+            10.5,
+            0.699999988079071,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "740711dc3890384806cc67b7c5ff4712ad3e56323b400c3e00d0760aa54cc296"
+        }
+      }
+    },
+    {
+      "id": "BLD-000663",
+      "name": "Groundwater Treatment Works",
+      "geometry_signature": "Groundwater perpendicular block and vertical pressure vessel yard",
+      "material": "shared water treatment natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000663 Groundwater Treatment Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000663_MASTER",
+          "triangles": 1348,
+          "vertices": 2682
+        },
+        "R0": {
+          "object": "BLD-000663_R0",
+          "triangles": 1336,
+          "vertices": 2658
+        },
+        "R1": {
+          "object": "BLD-000663_R1",
+          "triangles": 328,
+          "vertices": 678
+        },
+        "R2": {
+          "object": "BLD-000663_R2",
+          "triangles": 156,
+          "vertices": 332
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000663_frame",
+          "triangles": 372
+        },
+        "damaged": {
+          "object": "BLD-000663_damaged",
+          "triangles": 351
+        },
+        "ruined": {
+          "object": "BLD-000663_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1336,
+          "vertices": 2658,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.907930612564087,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7138e4a4a22560d423d943f75e95c702b88c19150c7468f5cbc3274cde40e1b6"
+        },
+        "R1": {
+          "triangles": 328,
+          "vertices": 678,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.89987850189209,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc82583391ddff5433a3fef25b087564fb6694554572ca5b495db54dde0763cd"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 332,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.9009451866149902,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0d4c2a2f4436d7fe21327efe45bec58b7e18256c8690222774387918b38dbed2"
+        },
+        "frame": {
+          "triangles": 372,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.5189359188079834,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f0c88a9c61bc64fa40acb852d90fa53f5f35f38476b298bd20e001d227c1eff"
+        },
+        "damaged": {
+          "triangles": 351,
+          "vertices": 723,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.9009451866149902,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b38a70604141cc4a20f41fa379e721f180981584257d859657f497a158351c2"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            0.699999988079071,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac6e0a63a25189aee57ba42c74f6933a5262db433ca727a8eaa3a4e145a36cf8"
+        }
+      }
+    },
+    {
+      "id": "BLD-000664",
+      "name": "Rainwater Treatment Works",
+      "geometry_signature": "Rainwater paired hipped wings and shallow gravel filter terraces",
+      "material": "shared water treatment natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000664 Rainwater Treatment Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000664_MASTER",
+          "triangles": 1482,
+          "vertices": 2944
+        },
+        "R0": {
+          "object": "BLD-000664_R0",
+          "triangles": 1422,
+          "vertices": 2824
+        },
+        "R1": {
+          "object": "BLD-000664_R1",
+          "triangles": 432,
+          "vertices": 868
+        },
+        "R2": {
+          "object": "BLD-000664_R2",
+          "triangles": 76,
+          "vertices": 156
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000664_frame",
+          "triangles": 468
+        },
+        "damaged": {
+          "object": "BLD-000664_damaged",
+          "triangles": 454
+        },
+        "ruined": {
+          "object": "BLD-000664_ruined",
+          "triangles": 130
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1422,
+          "vertices": 2824,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            3.8270645141601562,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e597ba355b09831000c070f685ca421a3e92986a4fbce2d64a5d08c315c33556"
+        },
+        "R1": {
+          "triangles": 432,
+          "vertices": 868,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            3.8270645141601562,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "277685d13a8d24c824c1c84cf4a12caa45a8050bacca51d515a97e2aa5d75e3e"
+        },
+        "R2": {
+          "triangles": 76,
+          "vertices": 156,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            3.8270645141601562,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "08e9a3207a8d4e7b9c7b3fea424978a2ef1554ab39b6cac10c022a8fe3e881e1"
+        },
+        "frame": {
+          "triangles": 468,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            2.728116989135742,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "adfc942f57c1dd33ff5b9c13b722bb6646bac9266c08e6838704aedd90b1d210"
+        },
+        "damaged": {
+          "triangles": 454,
+          "vertices": 906,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            3.8270645141601562,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "76c2f09fdf97ff27c5ae7780ad24d98b1a8ed01816b67bfdcd2c0687f235b60b"
+        },
+        "ruined": {
+          "triangles": 130,
+          "vertices": 250,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            0.699999988079071,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a4585754a7848c3a1cb0cf27e39b803f593c40bbaf81bd9bbba3c6a4cbdd00f7"
+        }
+      }
+    },
+    {
+      "id": "BLD-000665",
+      "name": "Spring Treatment Works",
+      "geometry_signature": "Spring stone gabled block and apsidal polygon with small treatment beds",
+      "material": "shared water treatment natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000665 Spring Treatment Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000665_MASTER",
+          "triangles": 1804,
+          "vertices": 3838
+        },
+        "R0": {
+          "object": "BLD-000665_R0",
+          "triangles": 1218,
+          "vertices": 2488
+        },
+        "R1": {
+          "object": "BLD-000665_R1",
+          "triangles": 362,
+          "vertices": 724
+        },
+        "R2": {
+          "object": "BLD-000665_R2",
+          "triangles": 114,
+          "vertices": 234
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000665_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000665_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-000665_ruined",
+          "triangles": 146
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1218,
+          "vertices": 2488,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.027925491333008,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e10f19f181b0ea2554c871df00c61b1bbdd5f104ba1d78fda4489d342155d69f"
+        },
+        "R1": {
+          "triangles": 362,
+          "vertices": 724,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.030916213989258,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7decce9e323dfd08153cb8c2c004e86d56ed03d045f4ec060010c70c80fcdf81"
+        },
+        "R2": {
+          "triangles": 114,
+          "vertices": 234,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.030916213989258,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f2444931f1a1d1a32e8158ff818ce69f9f8475ac76dbd9a317ade8bdc5c2c8a"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            2.729935884475708,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f11da3eaa6ca43f4cff36ad340a9ec5c5a09cfdc5d79066827e82065f967bca"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 758,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.9204535484313965,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c686d143be93111ed08aa6ff07a5ceff35e9ec62eeddcb4c15bd057d5201190"
+        },
+        "ruined": {
+          "triangles": 146,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.699999988079071,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e023059215fb2bc67e9bf220f0f03e49dfa2390b223b9233b1ad7aa1772032e"
+        }
+      }
+    },
+    {
+      "id": "BLD-000666",
+      "name": "Brackish Water Treatment Works",
+      "geometry_signature": "Brackish elongated shed and twin wet channels with central service lane",
+      "material": "shared water treatment natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000666 Brackish Water Treatment Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000666_MASTER",
+          "triangles": 408,
+          "vertices": 828
+        },
+        "R0": {
+          "object": "BLD-000666_R0",
+          "triangles": 408,
+          "vertices": 828
+        },
+        "R1": {
+          "object": "BLD-000666_R1",
+          "triangles": 270,
+          "vertices": 550
+        },
+        "R2": {
+          "object": "BLD-000666_R2",
+          "triangles": 84,
+          "vertices": 170
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000666_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-000666_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-000666_ruined",
+          "triangles": 162
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 408,
+          "vertices": 828,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.5399999618530273,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9ffa76dd68c2df5a895f2fef782ce815a96e83b94e824a1e466776f1568269f6"
+        },
+        "R1": {
+          "triangles": 270,
+          "vertices": 550,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.5399999618530273,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0d4db14e0155d21c944ddf86a852cee2cf6b1aeb6b9041db29588c49e031296b"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 170,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.5399999618530273,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd40fe0e3281a20db65e105cfd853a49c87a9998e14c6691e338b1640a24a11d"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            2.9312543869018555,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af95b79b3a474561e651cb73ad5464d60926c4da114b1ac744b5878e67b0234a"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 619,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.5399999618530273,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98aee066e2ae0bbca1a5ec3c5ec75cd0a11b579f275e68fdffd5b3978bb96e80"
+        },
+        "ruined": {
+          "triangles": 162,
+          "vertices": 310,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.699999988079071,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f01a13c5935e6c246d6b71e2888d5b892015d25423d100049c9c6d0f7e1a5587"
+        }
+      }
+    },
+    {
+      "id": "BLD-000667",
+      "name": "Seawater Treatment Works",
+      "geometry_signature": "Seawater barrel-vault main hall and tall stepped service block, horizontal exterior vessels",
+      "material": "shared water treatment natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000667 Seawater Treatment Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000667_MASTER",
+          "triangles": 1334,
+          "vertices": 2588
+        },
+        "R0": {
+          "object": "BLD-000667_R0",
+          "triangles": 1250,
+          "vertices": 2420
+        },
+        "R1": {
+          "object": "BLD-000667_R1",
+          "triangles": 582,
+          "vertices": 1128
+        },
+        "R2": {
+          "object": "BLD-000667_R2",
+          "triangles": 150,
+          "vertices": 296
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000667_frame",
+          "triangles": 504
+        },
+        "damaged": {
+          "object": "BLD-000667_damaged",
+          "triangles": 588
+        },
+        "ruined": {
+          "object": "BLD-000667_ruined",
+          "triangles": 188
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1250,
+          "vertices": 2420,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            13.0,
+            4.614999771118164,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "05f850778e5f538c72304efecc29887c3ad2686d97b13f4816e36cee4f0fa9a1"
+        },
+        "R1": {
+          "triangles": 582,
+          "vertices": 1128,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            13.0,
+            4.614999771118164,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc8c0c255d95dc3f0dbad5f3b8b1e61136ceb38c623cf46faf4e4c381d488d0a"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 296,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            13.0,
+            4.614999771118164,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6b0cda23a294ff4d937d91dea51e1bd1b387dfd19a6a93902958df144bac7e9"
+        },
+        "frame": {
+          "triangles": 504,
+          "vertices": 978,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            13.0,
+            3.596724033355713,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "09811ce25a2b5de7a685eee46e7134138163f6126b4697e6a5d4273f8f500748"
+        },
+        "damaged": {
+          "triangles": 588,
+          "vertices": 1140,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            13.0,
+            4.614999771118164,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd6381fb4cf5c35a6c23d0ecf4ed76a3b3d5580527cf40448ddb7461a882b2e8"
+        },
+        "ruined": {
+          "triangles": 188,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            13.0,
+            0.699999988079071,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9cd2dffc7f33bdc05fe98af554d7b8fcd9647d7574fc29c6ff93a0b3a0d75914"
+        }
+      }
+    },
+    {
+      "id": "BLD-000668",
+      "name": "Glacial Melt Treatment Works",
+      "geometry_signature": "Glacial melt steep hipped facility and raised sediment terrace",
+      "material": "shared water treatment natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000668 Glacial Melt Treatment Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000668_MASTER",
+          "triangles": 934,
+          "vertices": 1840
+        },
+        "R0": {
+          "object": "BLD-000668_R0",
+          "triangles": 910,
+          "vertices": 1792
+        },
+        "R1": {
+          "object": "BLD-000668_R1",
+          "triangles": 362,
+          "vertices": 712
+        },
+        "R2": {
+          "object": "BLD-000668_R2",
+          "triangles": 88,
+          "vertices": 178
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000668_frame",
+          "triangles": 352
+        },
+        "damaged": {
+          "object": "BLD-000668_damaged",
+          "triangles": 385
+        },
+        "ruined": {
+          "object": "BLD-000668_ruined",
+          "triangles": 268
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 910,
+          "vertices": 1792,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            4.779751300811768,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06d0b038b730be9de955562af020194304fec09d464d348ed91bc8a3db797a8a"
+        },
+        "R1": {
+          "triangles": 362,
+          "vertices": 712,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            4.779751300811768,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ce92a5073d65cd86678e446017ce2f9d8f7336cdcbcf37d6d7c1608db041939"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 178,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            4.779751300811768,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02487b7ac0e7d0952b202444ba675d4fe2cfb616094b1208cfe0fea48f54d3cf"
+        },
+        "frame": {
+          "triangles": 352,
+          "vertices": 678,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            3.469336748123169,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1915b1db2601c6c4c507371d70f925598606745acc615b0fa0283823af81be35"
+        },
+        "damaged": {
+          "triangles": 385,
+          "vertices": 755,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            4.779751300811768,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf6fbd54baa5216db0edba380e5267e9a7070335393c69107d987c4f50a92cee"
+        },
+        "ruined": {
+          "triangles": 268,
+          "vertices": 510,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            0.7894219160079956,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f99f81681fd1c70e94dcdf5a84832fb5d060dda82f920e7f4322b555030f109e"
+        }
+      }
+    },
+    {
+      "id": "BLD-000669",
+      "name": "Reclaimed Water Treatment Works",
+      "geometry_signature": "Reclaimed water L-shaped control block and two round clarification basins",
+      "material": "shared water treatment natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000669 Reclaimed Water Treatment Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000669_MASTER",
+          "triangles": 1596,
+          "vertices": 3150
+        },
+        "R0": {
+          "object": "BLD-000669_R0",
+          "triangles": 1584,
+          "vertices": 3126
+        },
+        "R1": {
+          "object": "BLD-000669_R1",
+          "triangles": 420,
+          "vertices": 838
+        },
+        "R2": {
+          "object": "BLD-000669_R2",
+          "triangles": 158,
+          "vertices": 314
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000669_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000669_damaged",
+          "triangles": 431
+        },
+        "ruined": {
+          "object": "BLD-000669_ruined",
+          "triangles": 172
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1584,
+          "vertices": 3126,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.7074670791625977,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39d2d7debb34534222c783207cb6a38a7741dd105c829278cf1a7e9f2453b5c8"
+        },
+        "R1": {
+          "triangles": 420,
+          "vertices": 838,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.7071683406829834,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aeb1e4bf5562497a980dfd53383ed34ecfa23fe81dce4ebee24f023fe8183c5a"
+        },
+        "R2": {
+          "triangles": 158,
+          "vertices": 314,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.7071683406829834,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57efdd12f564285a30adaadad140d05782ab043b809111d0d8e7cf7a17f0d5e0"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.3336355686187744,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "11ccca5f23045069e1bcf4e02e523b57ef72f88bf8371377bd36f3623ede5382"
+        },
+        "damaged": {
+          "triangles": 431,
+          "vertices": 859,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.7071683406829834,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49804d2188ddb59cd2dfa187d18e8051bf783b04bd75ce58ac0cf7c91ce25fc8"
+        },
+        "ruined": {
+          "triangles": 172,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            -0.11999999731779099,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            0.699999988079071,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "62bb0625ed835950628d1609fe1da4bac42c7ab987000c7f7dfed3bfefe0cad7"
+        }
+      }
+    },
+    {
+      "id": "BLD-000670",
+      "name": "Stormwater Treatment Works",
+      "geometry_signature": "Stormwater low stepped service block, broad wet basin and planted filter terrace",
+      "material": "shared water treatment natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000670 Stormwater Treatment Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000670_MASTER",
+          "triangles": 492,
+          "vertices": 984
+        },
+        "R0": {
+          "object": "BLD-000670_R0",
+          "triangles": 492,
+          "vertices": 984
+        },
+        "R1": {
+          "object": "BLD-000670_R1",
+          "triangles": 360,
+          "vertices": 720
+        },
+        "R2": {
+          "object": "BLD-000670_R2",
+          "triangles": 94,
+          "vertices": 188
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000670_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-000670_damaged",
+          "triangles": 400
+        },
+        "ruined": {
+          "object": "BLD-000670_ruined",
+          "triangles": 130
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 492,
+          "vertices": 984,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            3.865000009536743,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e03b2660fc04fe37c7807a20e6aa5ecaad0730af6764260552506e5025c18e4b"
+        },
+        "R1": {
+          "triangles": 360,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            3.865000009536743,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5888145e0ee41afdefa0282030a802fa9dab959147e8e6e97d2b7c92366696ea"
+        },
+        "R2": {
+          "triangles": 94,
+          "vertices": 188,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            3.865000009536743,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2743c3a7bdade3cb2177f3b0fb4ba7aff994580a01a639393736fab7c6b426df"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            2.846724033355713,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b029d6921332dddba0043d1f7fb49574df1d8eecd0b271f763b3b44c878994b8"
+        },
+        "damaged": {
+          "triangles": 400,
+          "vertices": 798,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            3.865000009536743,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e808ee52b78de2d4f4a168eeadfc5371e41e69094949d959983c1cfa9bd2a8f"
+        },
+        "ruined": {
+          "triangles": 130,
+          "vertices": 250,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            0.699999988079071,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "89dfbb7ff2dfbf5a582900e344c68b6d34ed4ca34b4112d9b898047f81eff211"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000661\u2013000670",
+    "design_scope": "Exterior only; water-source-specific treatment external massing, basin and equipment proxies are illustrative visual assets; no treatment, fluid simulation or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Water_Treatment_Works_067_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000661": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000662": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000663": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000664": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000665": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000666": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000667": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000668": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000669": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000670": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
