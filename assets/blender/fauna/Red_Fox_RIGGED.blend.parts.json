@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Red_Fox_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Red_Fox_RIGGED.blend.part01",
+      "size": 10485760,
+      "sha256": "ee28561ad9d8cdb3f1b2b871c0f0e5d983697c4fed4c58d7c5f7a23275b58b77"
+    },
+    {
+      "path": "Red_Fox_RIGGED.blend.part02",
+      "size": 4582055,
+      "sha256": "89e4f3f7d19ce195cdb9fff2b47b6257e58f45a5bbc832168514b60c3dc03889"
+    }
+  ],
+  "size": 15067815,
+  "sha256": "aea2d3237797d3bf2f962fdd883eff48f10667e275ad588150d450f871a5e5dd",
+  "note": "Lossless split for repository transport. Join before opening. Runtime GLBs intact."
+}

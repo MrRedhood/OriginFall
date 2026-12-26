@@ -1,0 +1,454 @@
+{
+  "id": "FAU-000007",
+  "profile_source": "docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz",
+  "profile_source_sha": "dd1c3ef63c1b6ff2e2bb660befa71eb0179308c2",
+  "original_profile_label": "FAU-00007",
+  "scope": "Representative adult red fox, independently sculpted smaller slim body, pointed tapered skull, large ears, shorter narrow legs and full long brush tail with pale tip; rust guard hairs, cream throat and black lower legs, not a wolf reskin. City-camera realistic anatomy-inspired visual, not photoreal closeup. Other age/sex/health/seasonal variants and distant animated impostor pending.",
+  "master_triangles": 284356,
+  "near_and_mid": {
+    "meshes": [
+      {
+        "name": "FAU-000007_R0",
+        "triangles": 1126,
+        "vertices": 1187,
+        "degenerate": 0,
+        "mesh_sha256": "17bd2be82f4d61c87e8ede1e7c78a3f3f126d68e991abc6cbe717e2dcc013ee8"
+      },
+      {
+        "name": "FAU-000007_R1",
+        "triangles": 306,
+        "vertices": 456,
+        "degenerate": 0,
+        "mesh_sha256": "bc45347ae6b9c4b5a5f237c0c7467114d4c8f94517ccb7ccc392690db0ba20a5"
+      }
+    ],
+    "bones": 23,
+    "materials": 2,
+    "images": 4,
+    "clips": {
+      "idle": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 7
+      },
+      "walk": {
+        "duration_seconds": 2.0416667461395264,
+        "moving_tracks": 21
+      },
+      "trot": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 21
+      },
+      "run": {
+        "duration_seconds": 1.0416666269302368,
+        "moving_tracks": 21
+      },
+      "sniff_walk": {
+        "duration_seconds": 2.7083332538604736,
+        "moving_tracks": 21
+      },
+      "alert": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "drink": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "groom": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "rest": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "rise": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "cache_dig": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "listen": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "leap": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "hurt": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "death": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 16
+      }
+    },
+    "physical_android_fps": "not measured"
+  },
+  "hq": {
+    "meshes": [
+      {
+        "name": "FAU-000007_HQ",
+        "triangles": 6346,
+        "vertices": 5243,
+        "degenerate": 0,
+        "mesh_sha256": "277c4bd796215d07e056b3926dfb3742938072ecaec6409a17e0d7b1e884756b"
+      }
+    ],
+    "bones": 23,
+    "materials": 1,
+    "images": 2,
+    "clips": {
+      "idle": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 7
+      },
+      "walk": {
+        "duration_seconds": 2.0416667461395264,
+        "moving_tracks": 21
+      },
+      "trot": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 21
+      },
+      "run": {
+        "duration_seconds": 1.0416666269302368,
+        "moving_tracks": 21
+      },
+      "sniff_walk": {
+        "duration_seconds": 2.7083332538604736,
+        "moving_tracks": 21
+      },
+      "alert": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "drink": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "groom": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "rest": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "rise": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "cache_dig": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "listen": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "leap": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "hurt": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "death": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 16
+      }
+    },
+    "physical_android_fps": "not measured"
+  },
+  "godot_verification": {
+    "mobile": "FAUNA_IMPORT_OK {\"FAU-000007_R0\":1126,\"FAU-000007_R1\":306} bones 23 clips 15",
+    "HQ": "FAUNA_IMPORT_OK {\"FAU-000007_HQ\":6346} bones 23 clips 15"
+  },
+  "pose_bounds": [
+    {
+      "clip": "idle",
+      "frame": 1,
+      "bounds": [
+        [
+          -0.0945187509059906,
+          0.11430726200342178
+        ],
+        [
+          -0.6526094675064087,
+          0.8994196057319641
+        ],
+        [
+          0.006000013090670109,
+          0.6360258460044861
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 13,
+      "bounds": [
+        [
+          -0.09453641623258591,
+          0.09527849406003952
+        ],
+        [
+          -0.654798686504364,
+          0.9053463935852051
+        ],
+        [
+          0.006000014953315258,
+          0.6153956651687622
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 25,
+      "bounds": [
+        [
+          -0.09514028578996658,
+          0.22460544109344482
+        ],
+        [
+          -0.6528594493865967,
+          0.8379186391830444
+        ],
+        [
+          0.0059999991208314896,
+          0.6230874061584473
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.09474427253007889,
+          0.2819174528121948
+        ],
+        [
+          -0.6493298411369324,
+          0.815707802772522
+        ],
+        [
+          0.005999993532896042,
+          0.632797360420227
+        ]
+      ]
+    },
+    {
+      "clip": "trot",
+      "frame": 17,
+      "bounds": [
+        [
+          -0.09614349901676178,
+          0.22460544109344482
+        ],
+        [
+          -0.6528594493865967,
+          0.8379186391830444
+        ],
+        [
+          0.006000014953315258,
+          0.6187474131584167
+        ]
+      ]
+    },
+    {
+      "clip": "drink",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.09483502805233002,
+          0.22460544109344482
+        ],
+        [
+          -0.6111677885055542,
+          0.8379186391830444
+        ],
+        [
+          0.006000000052154064,
+          0.4043382406234741
+        ]
+      ]
+    },
+    {
+      "clip": "alert",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.0945187509059906,
+          0.22460544109344482
+        ],
+        [
+          -0.6370795965194702,
+          0.8379186391830444
+        ],
+        [
+          0.006000013090670109,
+          0.6587470769882202
+        ]
+      ]
+    },
+    {
+      "clip": "listen",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.0945187509059906,
+          0.22460544109344482
+        ],
+        [
+          -0.6324045062065125,
+          0.8379186391830444
+        ],
+        [
+          0.006000013090670109,
+          0.6516894102096558
+        ]
+      ]
+    },
+    {
+      "clip": "cache_dig",
+      "frame": 33,
+      "bounds": [
+        [
+          -0.09474673867225647,
+          0.1843206286430359
+        ],
+        [
+          -0.6382676959037781,
+          0.8587019443511963
+        ],
+        [
+          0.00599999213591218,
+          0.49653369188308716
+        ]
+      ]
+    },
+    {
+      "clip": "sniff_walk",
+      "frame": 33,
+      "bounds": [
+        [
+          -0.09453438967466354,
+          0.22460544109344482
+        ],
+        [
+          -0.6416828632354736,
+          0.8379186391830444
+        ],
+        [
+          0.006000015884637833,
+          0.4833167493343353
+        ]
+      ]
+    },
+    {
+      "clip": "run",
+      "frame": 13,
+      "bounds": [
+        [
+          -0.09728509932756424,
+          0.22460544109344482
+        ],
+        [
+          -0.6528594493865967,
+          0.8379186391830444
+        ],
+        [
+          0.005999979563057423,
+          0.6103522777557373
+        ]
+      ]
+    },
+    {
+      "clip": "rest",
+      "frame": 73,
+      "bounds": [
+        [
+          -0.4937191307544708,
+          0.09532419592142105
+        ],
+        [
+          -0.6599939465522766,
+          0.6472663283348083
+        ],
+        [
+          0.005999998189508915,
+          0.4766877293586731
+        ]
+      ]
+    },
+    {
+      "clip": "leap",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.09454715996980667,
+          0.22460544109344482
+        ],
+        [
+          -0.6434757113456726,
+          0.8379186391830444
+        ],
+        [
+          0.21126003563404083,
+          0.7985634803771973
+        ]
+      ]
+    },
+    {
+      "clip": "death",
+      "frame": 73,
+      "bounds": [
+        [
+          -0.2969459593296051,
+          0.3472369313240051
+        ],
+        [
+          -0.6526094675064087,
+          0.8994196057319641
+        ],
+        [
+          0.00599999725818634,
+          0.2501738369464874
+        ]
+      ]
+    }
+  ],
+  "reopen": "Four meshes, one armature, 15 actions and eight packed images.",
+  "source_transport": {
+    "reconstruct_to": "Red_Fox_RIGGED.blend",
+    "parts": [
+      {
+        "path": "Red_Fox_RIGGED.blend.part01",
+        "size": 10485760,
+        "sha256": "ee28561ad9d8cdb3f1b2b871c0f0e5d983697c4fed4c58d7c5f7a23275b58b77"
+      },
+      {
+        "path": "Red_Fox_RIGGED.blend.part02",
+        "size": 4582055,
+        "sha256": "89e4f3f7d19ce195cdb9fff2b47b6257e58f45a5bbc832168514b60c3dc03889"
+      }
+    ],
+    "size": 15067815,
+    "sha256": "aea2d3237797d3bf2f962fdd883eff48f10667e275ad588150d450f871a5e5dd",
+    "note": "Lossless split for repository transport. Join before opening. Runtime GLBs intact."
+  },
+  "map": "Actual transparent R0 render.",
+  "visual_review": "Actual 14 sampled ground/air poses, source master and exported HQ/R0/R1 roundtrip reviewed. Rust coat and cream brush tip retained in baked tiers. Fox-sized retargeted joint endpoints and ear/tail weights; sniff-walk, listen and cache-dig clips, corrected drink posture and curled crouch. Far tier only for small projected size.",
+  "physical_android_fps": "Not measured.",
+  "artifact_sha256": {
+    "Red_Fox_rigged.blend": "aea2d3237797d3bf2f962fdd883eff48f10667e275ad588150d450f871a5e5dd",
+    "Red_Fox_HQ.glb": "f6f0ed6aafc36681b442fb4210b647903f88811a60b4b6044292bfbea2753857",
+    "Red_Fox_mobile.glb": "272b332dec16d3dfdb1448360f02ed56539fd9f9a5179acce0cd63f8e0f13714"
+  }
+}

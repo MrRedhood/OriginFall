@@ -8,6 +8,7 @@ Only actual Blender source and runtime-validated primary assets count. A species
 | ✅ | FAU-000004 | Adult Bengal tiger | 338764 | 1191 | 353 | 7231 | 23 / 15 |
 | ✅ | FAU-000005 | Adult African leopard | 314268 | 1253 | 347 | 7373 | 23 / 15 |
 | ✅ | FAU-000006 | Adult Grey wolf | 289440 | 1168 | 322 | 6744 | 23 / 15 |
+| ✅ | FAU-000007 | Adult Red fox | 284356 | 1126 | 306 | 6346 | 23 / 15 |
 - [Master sculpt](../../assets/blender/fauna/African_Elephant_MASTER.blend), [rigged source](../../assets/blender/fauna/African_Elephant_RIGGED.blend), [mobile GLB](../../assets/runtime/fauna/African_Elephant_mobile.glb), [optional close detail GLB](../../assets/runtime/fauna/African_Elephant_HQ.glb).
 - [Actual model comparison](../../assets/qa/african_elephant_contact.jpg), [actual pose test sheet](../../assets/qa/african_elephant_poses.jpg), [map icon](../../assets/runtime/map_icons/African_Elephant_map.png), [validation manifest](../../assets/qa/african_elephant_manifest.json).
 - All 15 named clips imported and moved actual skeleton bones in Godot, 21 joints; normalized weights, zero degenerate triangles and exact triangle totals checked. Near R0 at normal city-camera scale; R1 only at small projected district size. Optional HQ separate from baseline file. Physical Android performance and gameplay behavior not measured.
@@ -39,3 +40,8 @@ Lion Blender source is split losslessly into ordered parts because the repositor
 - [Editable source parts index](../../assets/blender/fauna/Grey_Wolf_RIGGED.blend.parts.json), [mobile GLB](../../assets/runtime/fauna/Grey_Wolf_mobile.glb), [optional HQ](../../assets/runtime/fauna/Grey_Wolf_HQ.glb). Join using assets/authoring/fauna/wolf/join_blender_source.py.
 - [Source comparison](../../assets/qa/grey_wolf_contact.jpg), [actual GLB roundtrip](../../assets/qa/grey_wolf_glb_roundtrip.jpg), [actual poses](../../assets/qa/grey_wolf_poses.jpg), [map icon](../../assets/runtime/map_icons/Grey_Wolf_map.png), [validation](../../assets/qa/grey_wolf_manifest.json).
 - Independent canine shape with grizzled grey guard hairs, longer muzzle, upright ear, brush tail and retargeted canine joint endpoints. Actual 23-bone and 15-clip movement checks on both mobile and HQ. City-camera representative adult, no claim of close-up photorealism; other variants, distant animated impostor, gameplay integration and physical FPS pending.
+
+## Red fox
+- [Editable source parts index](../../assets/blender/fauna/Red_Fox_RIGGED.blend.parts.json), [mobile GLB](../../assets/runtime/fauna/Red_Fox_mobile.glb), [optional HQ](../../assets/runtime/fauna/Red_Fox_HQ.glb). Join using assets/authoring/fauna/fox/join_blender_source.py.
+- [Source comparison](../../assets/qa/red_fox_contact.jpg), [actual GLB roundtrip](../../assets/qa/red_fox_glb_roundtrip.jpg), [actual poses](../../assets/qa/red_fox_poses.jpg), [map icon](../../assets/runtime/map_icons/Red_Fox_map.png), [validation](../../assets/qa/red_fox_manifest.json).
+- Independent smaller fox shape with long full cream-tipped brush, red coat, dark legs and large ears. Fox joint endpoints, listen, sniff and cache-dig poses. Actual 23-bone and 15-clip movement checks on both mobile and HQ. City-camera representative adult, no claim of close-up photorealism; other variants, distant animated impostor, gameplay integration and physical FPS pending.
