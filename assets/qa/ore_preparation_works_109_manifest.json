@@ -1,0 +1,1573 @@
+{
+  "pack": "Ore Preparation Works 109",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001081",
+      "name": "Flint Ore Preparation Works",
+      "geometry_signature": "Flint low timber gabled enclosed workshop with independent broad open shade and dark/pale stone bays",
+      "material": "shared ore preparation works natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001081 Flint Ore Preparation Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001081_MASTER",
+          "triangles": 650,
+          "vertices": 1288
+        },
+        "R0": {
+          "object": "BLD-001081_R0",
+          "triangles": 650,
+          "vertices": 1288
+        },
+        "R1": {
+          "object": "BLD-001081_R1",
+          "triangles": 498,
+          "vertices": 984
+        },
+        "R2": {
+          "object": "BLD-001081_R2",
+          "triangles": 160,
+          "vertices": 318
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001081_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001081_damaged",
+          "triangles": 478
+        },
+        "ruined": {
+          "object": "BLD-001081_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 650,
+          "vertices": 1288,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.877722263336182,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8e726b70a99554c7a15460ef70118af7daed9411f449497da45315eab69037b4"
+        },
+        "R1": {
+          "triangles": 498,
+          "vertices": 984,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.867401599884033,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "272b52fef006f9ce5f69c5654564c725622cf8d4af48c0e680877987ea0995bf"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.872445106506348,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63c6e6ad5650c64aadc088316269f74f1fb376df4b06c1f231bd1ff64b1a318a"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            2.9267473220825195,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0b036876b2b496e7a393ec2125d168de759a1885e1c1d0ff6fcb830d03d7127"
+        },
+        "damaged": {
+          "triangles": 478,
+          "vertices": 948,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.770888805389404,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0a3d8cfc63c6e95921ef010380d964ca9aed4c59d49b3afe2e22b766abc74645"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            0.5801562666893005,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b1d44a2946f4e65223e60b336d9c025f3273a899ce6dcc4fa28efa4c77c0bb3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001082",
+      "name": "Obsidian Ore Preparation Works",
+      "geometry_signature": "Obsidian dark hipped hall and tall closed circular store with volcanic material apron",
+      "material": "shared ore preparation works natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001082 Obsidian Ore Preparation Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001082_MASTER",
+          "triangles": 414,
+          "vertices": 836
+        },
+        "R0": {
+          "object": "BLD-001082_R0",
+          "triangles": 414,
+          "vertices": 836
+        },
+        "R1": {
+          "object": "BLD-001082_R1",
+          "triangles": 358,
+          "vertices": 724
+        },
+        "R2": {
+          "object": "BLD-001082_R2",
+          "triangles": 80,
+          "vertices": 168
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001082_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001082_damaged",
+          "triangles": 364
+        },
+        "ruined": {
+          "object": "BLD-001082_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 414,
+          "vertices": 836,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.554698467254639,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b6abd672009e685b963af92ac06ae82f54971bb1b600d38d786a6c582bd1a00"
+        },
+        "R1": {
+          "triangles": 358,
+          "vertices": 724,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.554698467254639,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2e25ccf3240db756b2b23a6a2ec516cdfc18614803defe0f1a739b83cf2831d"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 168,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.554698467254639,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "14a6ed6ded1d540098cd64aa24e6d2bdd21451612c96fed47f7877b7bf82eb6a"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.440000057220459,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "52bcaa6c6344f69b7f4b53c621acf6230cbdc171c2a5b26b555db1dd87bb69f3"
+        },
+        "damaged": {
+          "triangles": 364,
+          "vertices": 734,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.554698467254639,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e434abf410fd8cf52a75b0d7076f25c125b4d3c8d7326ec37a7e22686273813"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            0.5835084319114685,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57a19c564ccf4ed7ae9e41ea39a9be7c40813150d3e4de1acecba7a2872160c4"
+        }
+      }
+    },
+    {
+      "id": "BLD-001083",
+      "name": "Limestone Ore Preparation Works",
+      "geometry_signature": "Limestone high masonry roof monitor hall and lower mono-slope annex with pale exterior stock",
+      "material": "shared ore preparation works natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001083 Limestone Ore Preparation Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001083_MASTER",
+          "triangles": 600,
+          "vertices": 1200
+        },
+        "R0": {
+          "object": "BLD-001083_R0",
+          "triangles": 600,
+          "vertices": 1200
+        },
+        "R1": {
+          "object": "BLD-001083_R1",
+          "triangles": 436,
+          "vertices": 872
+        },
+        "R2": {
+          "object": "BLD-001083_R2",
+          "triangles": 140,
+          "vertices": 282
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001083_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-001083_damaged",
+          "triangles": 428
+        },
+        "ruined": {
+          "object": "BLD-001083_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 600,
+          "vertices": 1200,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            6.404972553253174,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "708fd2675604fdf78076aa6fcf5f21054dd7bc1c22c68c777284eabbfc9df4f6"
+        },
+        "R1": {
+          "triangles": 436,
+          "vertices": 872,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            6.401684761047363,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "89c0574344b8562b28517ac79079f74f16d1458a6875cdfedd3767871ab54dc8"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            6.3947649002075195,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2196340976368ccdaac55a72137d66c6597770056b4db03f57f628ffb9cb0d3c"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.726747512817383,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e374e0b118650911923c01a2dbdb5e4b2c9bed2672d56a16fee290dad4852bd5"
+        },
+        "damaged": {
+          "triangles": 428,
+          "vertices": 860,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            6.303009033203125,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12ce70899d2d725f0b48d85ee65b54c3e83a048dc6efc98aabbe1e5d930cfd77"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.5742624402046204,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a340b4c35dc51663807f322599dca7088a6f5d1874a288fecc4e688694cca98"
+        }
+      }
+    },
+    {
+      "id": "BLD-001084",
+      "name": "Granite Ore Preparation Works",
+      "geometry_signature": "Granite raised masonry gabled main hall and transverse gable wing, gray stock block apron",
+      "material": "shared ore preparation works natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001084 Granite Ore Preparation Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001084_MASTER",
+          "triangles": 636,
+          "vertices": 1270
+        },
+        "R0": {
+          "object": "BLD-001084_R0",
+          "triangles": 636,
+          "vertices": 1270
+        },
+        "R1": {
+          "object": "BLD-001084_R1",
+          "triangles": 508,
+          "vertices": 1014
+        },
+        "R2": {
+          "object": "BLD-001084_R2",
+          "triangles": 136,
+          "vertices": 272
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001084_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001084_damaged",
+          "triangles": 500
+        },
+        "ruined": {
+          "object": "BLD-001084_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 636,
+          "vertices": 1270,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.557722091674805,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eadba4780eb6cadbdb0821d8b90c9f83d396df3e5f8ce4412a481f9b8150c6c9"
+        },
+        "R1": {
+          "triangles": 508,
+          "vertices": 1014,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.547401428222656,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9bf29e4ec920c62ba92c7972bab374990f45ac6a69adc7a34fbcdd11468f98a7"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 272,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.552444934844971,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d774431b24b936d05cdc198202d4f479f99cc9ed3b6a0ad32e751f7cf96805a8"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.6067471504211426,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01e59fe7220721f7e179d7b74baffc7da2a5e3165c3b14bfab3335087059707d"
+        },
+        "damaged": {
+          "triangles": 500,
+          "vertices": 1002,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.4508891105651855,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8851b4f8b9bbd89d658082b7e0318803f90312062d43f880da9b71c953ec9eff"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.5836623311042786,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4eb84af4b6a218cc982f80818380d1b6fb5e994be500b5088000915335519979"
+        }
+      }
+    },
+    {
+      "id": "BLD-001085",
+      "name": "Marble Ore Preparation Works",
+      "geometry_signature": "Marble broad low hipped stone hall and open hip pavilion with raised pale stone stage",
+      "material": "shared ore preparation works natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001085 Marble Ore Preparation Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001085_MASTER",
+          "triangles": 468,
+          "vertices": 938
+        },
+        "R0": {
+          "object": "BLD-001085_R0",
+          "triangles": 468,
+          "vertices": 938
+        },
+        "R1": {
+          "object": "BLD-001085_R1",
+          "triangles": 408,
+          "vertices": 818
+        },
+        "R2": {
+          "object": "BLD-001085_R2",
+          "triangles": 112,
+          "vertices": 228
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001085_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001085_damaged",
+          "triangles": 410
+        },
+        "ruined": {
+          "object": "BLD-001085_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 468,
+          "vertices": 938,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.5048933029174805,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8517949f8f2d80da9fedf04e5c3b9613eb05f422dc60c17ff28008b6439f6a5"
+        },
+        "R1": {
+          "triangles": 408,
+          "vertices": 818,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.502538681030273,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c641f544e45a67bdb432a28d212c5ae4defca90a9b74a4a4ae7a7c3d5556e71"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.496571063995361,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e4dd11ddaf84e3738f3e8cfd01d0d46fba66bf7d52676930d0d5d2c8b3dc97d"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            3.026747226715088,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ece14d1e66848f15c2b4d1d03f6aa828b51293ea1af3e8406a7bb3a82f6ddbf2"
+        },
+        "damaged": {
+          "triangles": 410,
+          "vertices": 820,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.496571063995361,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c3182db58fe57a50ebd1f3bae3cbf90433bb90c50e86d39121472bff70e1f20f"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            0.5803842544555664,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f448d02edc8aa211273f082bef0a2d8e7b2d3ebb8e6ced38e718b5a96fb3a750"
+        }
+      }
+    },
+    {
+      "id": "BLD-001086",
+      "name": "Clay Ore Preparation Works",
+      "geometry_signature": "Clay broad flat adobe hall and low circular mud store, red-brown material courtyard",
+      "material": "shared ore preparation works natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001086 Clay Ore Preparation Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001086_MASTER",
+          "triangles": 668,
+          "vertices": 1334
+        },
+        "R0": {
+          "object": "BLD-001086_R0",
+          "triangles": 668,
+          "vertices": 1334
+        },
+        "R1": {
+          "object": "BLD-001086_R1",
+          "triangles": 620,
+          "vertices": 1238
+        },
+        "R2": {
+          "object": "BLD-001086_R2",
+          "triangles": 146,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001086_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001086_damaged",
+          "triangles": 631
+        },
+        "ruined": {
+          "object": "BLD-001086_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 668,
+          "vertices": 1334,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.118000030517578,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63106ab12b1bd055052ec4738a62aeb9761fb8fc8eae1aadba0b367fc0120ab3"
+        },
+        "R1": {
+          "triangles": 620,
+          "vertices": 1238,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.118000030517578,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c3f30c69bbc051eb5c7d69bef9ad91147b3af541ab0d38d671adc4ff0f634e2"
+        },
+        "R2": {
+          "triangles": 146,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.118000030517578,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70186921bd830cea3a4b52c796fe2e236107085ce2ae107c9a2fa2f33e7b2af0"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            3.226747512817383,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "30a7004637233e129506d8bf4e5578620489efdcef079f5d16d73b851c03367e"
+        },
+        "damaged": {
+          "triangles": 631,
+          "vertices": 1259,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.118000030517578,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5f79565625acf7aeacb097b0b62e759c1430d9c20d5ce3d6847e46a98a92de2"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            0.5822069644927979,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "103f4002ad3ac7febe5c0874fc7e5e6d3c920fff19ae4141833603365f0bf662"
+        }
+      }
+    },
+    {
+      "id": "BLD-001087",
+      "name": "Sand Ore Preparation Works",
+      "geometry_signature": "Sand long low mono-slope timber hall and reed screened side receiving shade, low compartments",
+      "material": "shared ore preparation works natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001087 Sand Ore Preparation Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001087_MASTER",
+          "triangles": 610,
+          "vertices": 1208
+        },
+        "R0": {
+          "object": "BLD-001087_R0",
+          "triangles": 610,
+          "vertices": 1208
+        },
+        "R1": {
+          "object": "BLD-001087_R1",
+          "triangles": 476,
+          "vertices": 946
+        },
+        "R2": {
+          "object": "BLD-001087_R2",
+          "triangles": 122,
+          "vertices": 246
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001087_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001087_damaged",
+          "triangles": 488
+        },
+        "ruined": {
+          "object": "BLD-001087_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 610,
+          "vertices": 1208,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.079999923706055,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "775a34281b09b2973c3854bbccf6701c9567659af2b9933e143a570ec68d1616"
+        },
+        "R1": {
+          "triangles": 476,
+          "vertices": 946,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.079999923706055,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a08b94044f9f28266e95d999c0aa947c4107426bf52cf3f4377e1eed1994f3c"
+        },
+        "R2": {
+          "triangles": 122,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.079999923706055,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb8551ae70d59522278e0a222f961c5c621cc4d6c4f682bc0f76c380b6e19049"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            2.9267473220825195,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc8c9f7e632b70df5335aaedbef3cc1e0658472488cdb548ae534285917b5c6a"
+        },
+        "damaged": {
+          "triangles": 488,
+          "vertices": 970,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.079999923706055,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d4e3e79282453b0e89bb11b931f696e3f0272860a740f75ecf8c54c9a015ec8"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.5790838003158569,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de98acce4b7d2e69afb230ce5549acf70b9e493d182d9524404a612dcecab8d9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001088",
+      "name": "Copper Ore Ore Preparation Works",
+      "geometry_signature": "Copper Ore taller timber gable hall and transverse offset masonry hipped wing with green mineral cues",
+      "material": "shared ore preparation works natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001088 Copper Ore Ore Preparation Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001088_MASTER",
+          "triangles": 696,
+          "vertices": 1386
+        },
+        "R0": {
+          "object": "BLD-001088_R0",
+          "triangles": 696,
+          "vertices": 1386
+        },
+        "R1": {
+          "object": "BLD-001088_R1",
+          "triangles": 552,
+          "vertices": 1098
+        },
+        "R2": {
+          "object": "BLD-001088_R2",
+          "triangles": 152,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001088_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-001088_damaged",
+          "triangles": 555
+        },
+        "ruined": {
+          "object": "BLD-001088_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1386,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.47772216796875,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e768f70498e552a7cce90c2ce2a113d9e8fcde6968fef15bea86a96a33ec2ef1"
+        },
+        "R1": {
+          "triangles": 552,
+          "vertices": 1098,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.467401504516602,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e53ef84a16a75e293bc527eccdbc1f83a0b97429192392fdb555dcdd58a5ffee"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.472445011138916,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12910c1efd30f24a5c03129c8b228106488a70e01a9d535a5419706b456cc7b4"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.526747226715088,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56120b2761640938c7b14c78be91228a6a445f94751f2c628e7158f7dbc6112e"
+        },
+        "damaged": {
+          "triangles": 555,
+          "vertices": 1105,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.370889186859131,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9617782be304f7601f1e89b1acab9ea1070acbd6b7e3a659527b00f4c452532b"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.5817875862121582,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8a413deaf4954b46e007c4d8c3e6f69daccbe78d7f0e8741556aabcb95415f43"
+        }
+      }
+    },
+    {
+      "id": "BLD-001089",
+      "name": "Iron Ore Ore Preparation Works",
+      "geometry_signature": "Iron Ore broad high roof-monitor masonry hall plus low transverse mono-slope wing, iron-toned courtyard",
+      "material": "shared ore preparation works natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001089 Iron Ore Ore Preparation Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001089_MASTER",
+          "triangles": 796,
+          "vertices": 1586
+        },
+        "R0": {
+          "object": "BLD-001089_R0",
+          "triangles": 796,
+          "vertices": 1586
+        },
+        "R1": {
+          "object": "BLD-001089_R1",
+          "triangles": 632,
+          "vertices": 1258
+        },
+        "R2": {
+          "object": "BLD-001089_R2",
+          "triangles": 190,
+          "vertices": 382
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001089_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-001089_damaged",
+          "triangles": 624
+        },
+        "ruined": {
+          "object": "BLD-001089_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 796,
+          "vertices": 1586,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            6.456972599029541,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7dbf09d255d5cc84362a3060338652636d5c028188c75d5b7d81c5e1fbc15051"
+        },
+        "R1": {
+          "triangles": 632,
+          "vertices": 1258,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            6.4536848068237305,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1358f33b3893be2a573cc35dfe2e42eb1f14f89020528eb636ec3da16c6d64a6"
+        },
+        "R2": {
+          "triangles": 190,
+          "vertices": 382,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            6.446764945983887,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5ac6ffb5349784b495293ccc8bb91073ed50156d6c31c89d2927ad438573c43"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            3.826747417449951,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18ff895eafdafb6c60f41d470272c45bf372e6ee1f0a0895b99e397770b0c1b2"
+        },
+        "damaged": {
+          "triangles": 624,
+          "vertices": 1246,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            6.355009078979492,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1a949f7c47ef3d12e0b9a2f63df113e9cc4e53677c4c4d958de73edb19be613e"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            0.5775026082992554,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2f26b86dff71c2d8776a8f3cdc1e8d5411755ff21a43f289dda2031320f5fa3f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001090",
+      "name": "Coal Ore Preparation Works",
+      "geometry_signature": "Coal dark stepped hipped hall and separate lower gable wing, dark stone exterior stockyard",
+      "material": "shared ore preparation works natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001090 Coal Ore Preparation Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001090_MASTER",
+          "triangles": 660,
+          "vertices": 1312
+        },
+        "R0": {
+          "object": "BLD-001090_R0",
+          "triangles": 660,
+          "vertices": 1312
+        },
+        "R1": {
+          "object": "BLD-001090_R1",
+          "triangles": 580,
+          "vertices": 1152
+        },
+        "R2": {
+          "object": "BLD-001090_R2",
+          "triangles": 152,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001090_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-001090_damaged",
+          "triangles": 583
+        },
+        "ruined": {
+          "object": "BLD-001090_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 660,
+          "vertices": 1312,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            5.102745056152344,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64ec13d2820cb67d9cc62dea8ec88e6ccdc8a8ff3f5f664b52bb0d53acdde534"
+        },
+        "R1": {
+          "triangles": 580,
+          "vertices": 1152,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            5.102695941925049,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e3cc6f63bda57ef53e710f60b208eb8a7998713c4e2a5c3d32b4839c6ce4c80"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            5.102695941925049,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5ea35da0c9ce4ed0812176ee978cead5d811ee12d2528be009e62a7a301d8b7"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            3.526747226715088,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7bd170017aafe1a6625e431a43df488c8f5f7f2f5221c822bb6836a730d83d44"
+        },
+        "damaged": {
+          "triangles": 583,
+          "vertices": 1159,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            5.102695941925049,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa53031c13c0ed08d035c29ed51f57131f2d359c0ebc2741be16e95ead713b69"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            0.5829929113388062,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "15550b4849f35891ff5287cce770c8b986f8ba30dc80fa4d6314b8adccfff413"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 24 x 19 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001081\u2013001090",
+    "design_scope": "Exterior only; Technology-dependent ore preparation works exterior architecture, material-differentiated inert exterior architecture and storage yard visual proxies only; no extraction or processing gameplay, operational machinery, interior or technical guidance."
+  },
+  "map_atlas": {
+    "file": "Ore_Preparation_Works_109_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001081": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001082": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001083": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001084": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001085": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001086": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001087": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001088": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001089": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001090": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

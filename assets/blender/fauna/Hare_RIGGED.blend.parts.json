@@ -1,0 +1,38 @@
+{
+  "reconstruct_to": "Hare_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Hare_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "cea9b5d0f33e0e94f93c44ec2ffeb86e266a2d2f803588f7918c2d29ee8aa128"
+    },
+    {
+      "path": "Hare_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "fa15cc57f8e08dab6defb443e6878b62354211d28783cb4ed24021d000743472"
+    },
+    {
+      "path": "Hare_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "d514d6f7451bab629a37365adb17b8350329f12ec6c1dfa78a39bfa4d7687266"
+    },
+    {
+      "path": "Hare_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "3d2f5e0429cb213e44dfe3e00228782b34697f350a8429768b1d294acf3be593"
+    },
+    {
+      "path": "Hare_RIGGED.blend.part05",
+      "size": 3500000,
+      "sha256": "e6993dccb9dc5f16ead9d2d934b1284b9aedcc22055ed85579b5208376cf0220"
+    },
+    {
+      "path": "Hare_RIGGED.blend.part06",
+      "size": 2125776,
+      "sha256": "9cf963685b8f1b8ee9cf11b93e5530404eaa0fcdf984520ffe081b773f57f35a"
+    }
+  ],
+  "size": 19625776,
+  "sha256": "f6b005179de375b9713e6b0c74276f971c3942038da1a49793546d4f57775961",
+  "note": "Lossless transport parts; join and verify before opening."
+}
