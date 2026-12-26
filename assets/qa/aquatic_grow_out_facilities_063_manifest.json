@@ -1,0 +1,1572 @@
+{
+  "pack": "Aquatic Grow-Out Facilities 063",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000621",
+      "name": "River Fish Grow-Out Facility",
+      "geometry_signature": "River fish narrow bank hut and two long rectangular open-water growing enclosures on either side of shared access pier",
+      "material": "shared aquatic grow-out natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000621 River Fish Grow-Out Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000621_MASTER",
+          "triangles": 1906,
+          "vertices": 4052
+        },
+        "R0": {
+          "object": "BLD-000621_R0",
+          "triangles": 1330,
+          "vertices": 2732
+        },
+        "R1": {
+          "object": "BLD-000621_R1",
+          "triangles": 434,
+          "vertices": 868
+        },
+        "R2": {
+          "object": "BLD-000621_R2",
+          "triangles": 130,
+          "vertices": 260
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000621_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000621_damaged",
+          "triangles": 398
+        },
+        "ruined": {
+          "object": "BLD-000621_ruined",
+          "triangles": 172
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1330,
+          "vertices": 2732,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            3.569068193435669,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ccbb45274f919b8de91bb3aeb59b2b03950ded943192e9f76236eee64a9a0678"
+        },
+        "R1": {
+          "triangles": 434,
+          "vertices": 868,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            3.559652805328369,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa78fba88a27dbb1b7dad1c308d818ed02b82a14691ddfce6c31e8e769c87ff1"
+        },
+        "R2": {
+          "triangles": 130,
+          "vertices": 260,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            3.559652805328369,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3bf804736ef016c95a3cd2fbda213fac77e523af59a694bec30c679b8d93603"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 780,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            2.4382541179656982,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4241eab72666d5467a7658565bf13c7cd07139ff598fb64a72adcabb245f077a"
+        },
+        "damaged": {
+          "triangles": 398,
+          "vertices": 798,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            3.459028482437134,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "730dfbc536f3a151afb09317c9cad211ee7b559657341d4b68dbf1d8572a7d4f"
+        },
+        "ruined": {
+          "triangles": 172,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            0.6200000047683716,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c8ea2339426f7dc0292a6fb1b68f5ef946e7d1add13767a3098bec1a99a6094"
+        }
+      }
+    },
+    {
+      "id": "BLD-000622",
+      "name": "Lake Fish Grow-Out Facility",
+      "geometry_signature": "Lake fish raised long bank shelter with three separate square floating enclosures and central dock",
+      "material": "shared aquatic grow-out natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000622 Lake Fish Grow-Out Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000622_MASTER",
+          "triangles": 2468,
+          "vertices": 5298
+        },
+        "R0": {
+          "object": "BLD-000622_R0",
+          "triangles": 1810,
+          "vertices": 3732
+        },
+        "R1": {
+          "object": "BLD-000622_R1",
+          "triangles": 654,
+          "vertices": 1308
+        },
+        "R2": {
+          "object": "BLD-000622_R2",
+          "triangles": 214,
+          "vertices": 428
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000622_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-000622_damaged",
+          "triangles": 602
+        },
+        "ruined": {
+          "object": "BLD-000622_ruined",
+          "triangles": 188
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1810,
+          "vertices": 3732,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.990093946456909,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ffb8820d3e1aeb82e5cc2f4b45f8a6a97af6e32b969e5bee5a4c8a5b1f3614e6"
+        },
+        "R1": {
+          "triangles": 654,
+          "vertices": 1308,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.983651876449585,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f1798c379cc5d8e990ab75f77605ce9b9318639e8b630cadf9f31d9bcb971197"
+        },
+        "R2": {
+          "triangles": 214,
+          "vertices": 428,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.983651876449585,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "05fedabb8880ad06919bcc876d117f542553f73dce0810825fa7a2b1ebe40fe6"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 648,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.049999952316284,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e22f33b41d6c020a8a641ea1dec1e2c1c501a29fe67e7bf101fc796a5560b4b"
+        },
+        "damaged": {
+          "triangles": 602,
+          "vertices": 1206,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.882779836654663,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7351a0a4b32eaf17ff99edfafa2289bce183cb96133f059a1ebe7ae2552c554b"
+        },
+        "ruined": {
+          "triangles": 188,
+          "vertices": 366,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            0.6200000047683716,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d0ef4a957a7625f194e2244f39e372c713348367703872a19ab731a3d30482c"
+        }
+      }
+    },
+    {
+      "id": "BLD-000623",
+      "name": "Coastal Fish Grow-Out Facility",
+      "geometry_signature": "Coastal fish hipped masonry shore shelter with two broad circular floating cage visual rings",
+      "material": "shared aquatic grow-out natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000623 Coastal Fish Grow-Out Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000623_MASTER",
+          "triangles": 898,
+          "vertices": 1786
+        },
+        "R0": {
+          "object": "BLD-000623_R0",
+          "triangles": 874,
+          "vertices": 1738
+        },
+        "R1": {
+          "object": "BLD-000623_R1",
+          "triangles": 386,
+          "vertices": 774
+        },
+        "R2": {
+          "object": "BLD-000623_R2",
+          "triangles": 110,
+          "vertices": 222
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000623_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000623_damaged",
+          "triangles": 365
+        },
+        "ruined": {
+          "object": "BLD-000623_ruined",
+          "triangles": 204
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 874,
+          "vertices": 1738,
+          "materials": 1,
+          "min_meters": [
+            -11.5600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            11.5600004196167,
+            3.854438304901123,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4034e080dbf5c96136d93249926f7b8e8249dbe89d5ca00c2bdb78cde1925ec2"
+        },
+        "R1": {
+          "triangles": 386,
+          "vertices": 774,
+          "materials": 1,
+          "min_meters": [
+            -11.5600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            11.5600004196167,
+            3.854266405105591,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de0aa15c30f4384d9c803894dacdf7b76e0dea3549113116dae59a4b914dd054"
+        },
+        "R2": {
+          "triangles": 110,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -11.5600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            11.5600004196167,
+            3.854266405105591,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e11d7cc167d87e787b4afa8aad5bd6324b87c517dc0f9ba0f60edbacdbcfb733"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 780,
+          "materials": 1,
+          "min_meters": [
+            -11.5600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            11.5600004196167,
+            2.8809895515441895,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02ca68d774d90b1917bd223172647712189a3c3464afd6a0c1fa4f278e0a0a11"
+        },
+        "damaged": {
+          "triangles": 365,
+          "vertices": 731,
+          "materials": 1,
+          "min_meters": [
+            -11.5600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            11.5600004196167,
+            3.854266405105591,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39e06dd05c8de96581039489107714e710fc542ab9478fba789b898a3c351c61"
+        },
+        "ruined": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -11.5600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            11.5600004196167,
+            0.6200000047683716,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "baf0c830da69f5e1761c7b29c4841b59faf2f7d0797de82dac23185139f30f48"
+        }
+      }
+    },
+    {
+      "id": "BLD-000624",
+      "name": "Deepwater Fish Grow-Out Facility",
+      "geometry_signature": "Deepwater fish major industrial monitor-roof shoreline station, heavy narrow quay and two very large floating cage ring structures",
+      "material": "shared aquatic grow-out natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000624 Deepwater Fish Grow-Out Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000624_MASTER",
+          "triangles": 2172,
+          "vertices": 4684
+        },
+        "R0": {
+          "object": "BLD-000624_R0",
+          "triangles": 1524,
+          "vertices": 3148
+        },
+        "R1": {
+          "object": "BLD-000624_R1",
+          "triangles": 536,
+          "vertices": 1070
+        },
+        "R2": {
+          "object": "BLD-000624_R2",
+          "triangles": 152,
+          "vertices": 302
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000624_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-000624_damaged",
+          "triangles": 516
+        },
+        "ruined": {
+          "object": "BLD-000624_ruined",
+          "triangles": 220
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1524,
+          "vertices": 3148,
+          "materials": 1,
+          "min_meters": [
+            -12.5600004196167,
+            0.0,
+            -11.5600004196167
+          ],
+          "max_meters": [
+            12.5600004196167,
+            4.935544967651367,
+            11.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc42e17bbb4a4b5b521dc203272ded5ce1bd072710d99df107ad8c88840640c8"
+        },
+        "R1": {
+          "triangles": 536,
+          "vertices": 1070,
+          "materials": 1,
+          "min_meters": [
+            -12.5600004196167,
+            0.0,
+            -11.5600004196167
+          ],
+          "max_meters": [
+            12.5600004196167,
+            4.93730354309082,
+            11.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36f0c03e58eb3183db01172f229a0cfad0aa2fe9f27be1beea960bbaf558368e"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -12.5600004196167,
+            0.0,
+            -11.5600004196167
+          ],
+          "max_meters": [
+            12.5600004196167,
+            4.93730354309082,
+            11.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b39b85dd0fc6a7304bc6ab1a3fc492d04b64aae5d7450419737bf9d99cf1e73e"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 876,
+          "materials": 1,
+          "min_meters": [
+            -12.5600004196167,
+            0.0,
+            -11.5600004196167
+          ],
+          "max_meters": [
+            12.5600004196167,
+            3.5323545932769775,
+            11.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4724dc5a75b2daba4faf6e4766bafeb195013ea47e128c6db2c42d8400993247"
+        },
+        "damaged": {
+          "triangles": 516,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -12.5600004196167,
+            0.0,
+            -11.5600004196167
+          ],
+          "max_meters": [
+            12.5600004196167,
+            4.829166412353516,
+            11.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "03f0e2aec75ef1f149168ae406e76bd358d8da4077dc9283a1f4db01ea21801e"
+        },
+        "ruined": {
+          "triangles": 220,
+          "vertices": 426,
+          "materials": 1,
+          "min_meters": [
+            -12.5600004196167,
+            0.0,
+            -11.5600004196167
+          ],
+          "max_meters": [
+            12.5600004196167,
+            0.6200000047683716,
+            11.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d58d725c331d3ff30a01138060af5f04e73540b0be6aa8e7e56c29a82090bd2d"
+        }
+      }
+    },
+    {
+      "id": "BLD-000625",
+      "name": "Shrimp Grow-Out Facility",
+      "geometry_signature": "Shrimp elevated reed shore house and large shallow bankside ponds connected by raised central footwalk",
+      "material": "shared aquatic grow-out natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000625 Shrimp Grow-Out Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000625_MASTER",
+          "triangles": 1888,
+          "vertices": 4026
+        },
+        "R0": {
+          "object": "BLD-000625_R0",
+          "triangles": 1304,
+          "vertices": 2682
+        },
+        "R1": {
+          "object": "BLD-000625_R1",
+          "triangles": 534,
+          "vertices": 1068
+        },
+        "R2": {
+          "object": "BLD-000625_R2",
+          "triangles": 214,
+          "vertices": 428
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000625_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-000625_damaged",
+          "triangles": 494
+        },
+        "ruined": {
+          "object": "BLD-000625_ruined",
+          "triangles": 172
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1304,
+          "vertices": 2682,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.962545394897461,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc32cb31e66ee37846fba99315f799f64754439e7159e857ffbeb273a47f00a2"
+        },
+        "R1": {
+          "triangles": 534,
+          "vertices": 1068,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.9602818489074707,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e1918e82b9d4b5a61f89619e03b6acc5c69e1d6394ed6374948f0f73671600cf"
+        },
+        "R2": {
+          "triangles": 214,
+          "vertices": 428,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.9602818489074707,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "104b0ddb6afb1c616c907fa30ff7c1076c155f3e3ec247f1ff26869017a388fe"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            2.9000000953674316,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed9da8d9f0e83b8d6a176994eb31febc271a126fc773680ecf1a5159c7dbf21d"
+        },
+        "damaged": {
+          "triangles": 494,
+          "vertices": 990,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.84920334815979,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4391e3772724bb6248f0860ea1a4b4a689a4996516e655edd7e8a13e55630257"
+        },
+        "ruined": {
+          "triangles": 172,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            0.6200000047683716,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5dca19b7534e77ccd79ccdc869e44fa5fdd19c18e9ecf1e757084f8f3c08942"
+        }
+      }
+    },
+    {
+      "id": "BLD-000626",
+      "name": "Crab Grow-Out Facility",
+      "geometry_signature": "Crab vaulted stone shore station, one shallow shore pond and two wide rectangular marine enclosures",
+      "material": "shared aquatic grow-out natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000626 Crab Grow-Out Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000626_MASTER",
+          "triangles": 1086,
+          "vertices": 2146
+        },
+        "R0": {
+          "object": "BLD-000626_R0",
+          "triangles": 1086,
+          "vertices": 2146
+        },
+        "R1": {
+          "object": "BLD-000626_R1",
+          "triangles": 480,
+          "vertices": 956
+        },
+        "R2": {
+          "object": "BLD-000626_R2",
+          "triangles": 118,
+          "vertices": 236
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000626_frame",
+          "triangles": 360
+        },
+        "damaged": {
+          "object": "BLD-000626_damaged",
+          "triangles": 448
+        },
+        "ruined": {
+          "object": "BLD-000626_ruined",
+          "triangles": 188
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1086,
+          "vertices": 2146,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.4258923530578613,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84a5ad5d54a103e6e92a5725fbbc1f3309cd5cc501502b3d917e090f620af7e6"
+        },
+        "R1": {
+          "triangles": 480,
+          "vertices": 956,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.3862736225128174,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac4cf455d3a26576d51ccdf19d0efaf790a008152958c596d9675572e6445cdf"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 236,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.3209455013275146,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8fbf0d655bd95c0e4c771ffa15bd72f0fffe4cc08c09d57f417ac6e24662823a"
+        },
+        "frame": {
+          "triangles": 360,
+          "vertices": 708,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            2.7360968589782715,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d043c518200440d54df3ff9fc8675c397816cea695ebe084029b7c21350e9b0"
+        },
+        "damaged": {
+          "triangles": 448,
+          "vertices": 892,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.3846142292022705,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9420f0e9fba8094feb7c0e84a8dcc71c57c3429173fb0f3f7696e0d9b66baf6f"
+        },
+        "ruined": {
+          "triangles": 188,
+          "vertices": 366,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            0.6200000047683716,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "46083f05f94c7c199a232f9c5b52ad1afc4749a69090fa43022e2871a6e73bce"
+        }
+      }
+    },
+    {
+      "id": "BLD-000627",
+      "name": "Oyster Grow-Out Facility",
+      "geometry_signature": "Oyster sloped timber waterfront house with two extensive parallel culture raft visual arrays",
+      "material": "shared aquatic grow-out natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000627 Oyster Grow-Out Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000627_MASTER",
+          "triangles": 1062,
+          "vertices": 2114
+        },
+        "R0": {
+          "object": "BLD-000627_R0",
+          "triangles": 1050,
+          "vertices": 2090
+        },
+        "R1": {
+          "object": "BLD-000627_R1",
+          "triangles": 340,
+          "vertices": 682
+        },
+        "R2": {
+          "object": "BLD-000627_R2",
+          "triangles": 174,
+          "vertices": 350
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000627_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-000627_damaged",
+          "triangles": 340
+        },
+        "ruined": {
+          "object": "BLD-000627_ruined",
+          "triangles": 204
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1050,
+          "vertices": 2090,
+          "materials": 1,
+          "min_meters": [
+            -11.0600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            11.0600004196167,
+            3.492892265319824,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "315b9422ec1c5693b8d72404c9a372cda2ffc3ecb5e04a1cf455a5f79c4479c7"
+        },
+        "R1": {
+          "triangles": 340,
+          "vertices": 682,
+          "materials": 1,
+          "min_meters": [
+            -11.0600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            11.0600004196167,
+            3.4947285652160645,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fbf953297041e9792b9b4e3ec40c97b6eb8eb10b25e49f202981c40280b0378a"
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 350,
+          "materials": 1,
+          "min_meters": [
+            -11.0600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            11.0600004196167,
+            3.4952516555786133,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9184c417391eec62a3b26340eb52417a8014c6d03c2d6a961520396ed9d61c66"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 876,
+          "materials": 1,
+          "min_meters": [
+            -11.0600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            11.0600004196167,
+            2.688027858734131,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d2a0d524e061a7b08cbbdd7d24110abc586013d0feb6996572c878d3a315e428"
+        },
+        "damaged": {
+          "triangles": 340,
+          "vertices": 682,
+          "materials": 1,
+          "min_meters": [
+            -11.0600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            11.0600004196167,
+            3.4952516555786133,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b315bb7d1a51fcd362a4724591c185ea7920b93fbe2647c32461be2b1370164"
+        },
+        "ruined": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -11.0600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            11.0600004196167,
+            0.6200000047683716,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "595f4bcb888ec6001e58e307762aee9044b5209673ae5926f19ab14c8c87c8e5"
+        }
+      }
+    },
+    {
+      "id": "BLD-000628",
+      "name": "Mussel Grow-Out Facility",
+      "geometry_signature": "Mussel masonry shore station and two offset long suspended-rack floating array visual proxies",
+      "material": "shared aquatic grow-out natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000628 Mussel Grow-Out Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000628_MASTER",
+          "triangles": 1702,
+          "vertices": 3680
+        },
+        "R0": {
+          "object": "BLD-000628_R0",
+          "triangles": 1102,
+          "vertices": 2288
+        },
+        "R1": {
+          "object": "BLD-000628_R1",
+          "triangles": 350,
+          "vertices": 700
+        },
+        "R2": {
+          "object": "BLD-000628_R2",
+          "triangles": 194,
+          "vertices": 388
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000628_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000628_damaged",
+          "triangles": 334
+        },
+        "ruined": {
+          "object": "BLD-000628_ruined",
+          "triangles": 220
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1102,
+          "vertices": 2288,
+          "materials": 1,
+          "min_meters": [
+            -11.5600004196167,
+            0.0,
+            -11.0600004196167
+          ],
+          "max_meters": [
+            11.5600004196167,
+            4.162539005279541,
+            11.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b77dd91a31dcfbbaf05295280db19bf7572e44e1c9a7b833ec37cbfb08f067f9"
+        },
+        "R1": {
+          "triangles": 350,
+          "vertices": 700,
+          "materials": 1,
+          "min_meters": [
+            -11.5600004196167,
+            0.0,
+            -11.0600004196167
+          ],
+          "max_meters": [
+            11.5600004196167,
+            4.1647868156433105,
+            11.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3088cbbe34267420d163449a31fb0df13bf748f6c6140e2ade15aed66106166e"
+        },
+        "R2": {
+          "triangles": 194,
+          "vertices": 388,
+          "materials": 1,
+          "min_meters": [
+            -11.5600004196167,
+            0.0,
+            -11.0600004196167
+          ],
+          "max_meters": [
+            11.5600004196167,
+            4.1647868156433105,
+            11.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2405191f40dfbb0505093fd1d611187538d3b3766c69d00abd1c4847f846f8cc"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 780,
+          "materials": 1,
+          "min_meters": [
+            -11.5600004196167,
+            0.0,
+            -11.0600004196167
+          ],
+          "max_meters": [
+            11.5600004196167,
+            2.981487989425659,
+            11.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fdab4bcad5c719088a5673284aa91f0a81903f51010411f80c695062b6dc55cb"
+        },
+        "damaged": {
+          "triangles": 334,
+          "vertices": 670,
+          "materials": 1,
+          "min_meters": [
+            -11.5600004196167,
+            0.0,
+            -11.0600004196167
+          ],
+          "max_meters": [
+            11.5600004196167,
+            4.068138122558594,
+            11.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f610eeaec6fe4628cfc9a1025aa0a6046982727610b6e4c9c9b7a5740b6eb7fd"
+        },
+        "ruined": {
+          "triangles": 220,
+          "vertices": 426,
+          "materials": 1,
+          "min_meters": [
+            -11.5600004196167,
+            0.0,
+            -11.0600004196167
+          ],
+          "max_meters": [
+            11.5600004196167,
+            0.6200000047683716,
+            11.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e16c40f9f968896a7217bf2d0fa788a7312aa924b6e36262b95e991a30f4fdee"
+        }
+      }
+    },
+    {
+      "id": "BLD-000629",
+      "name": "Seaweed Grow-Out Facility",
+      "geometry_signature": "Seaweed monitor-roof shed with twin extensive green and reed-colored culture line arrays in open water",
+      "material": "shared aquatic grow-out natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000629 Seaweed Grow-Out Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000629_MASTER",
+          "triangles": 2022,
+          "vertices": 4358
+        },
+        "R0": {
+          "object": "BLD-000629_R0",
+          "triangles": 1390,
+          "vertices": 2870
+        },
+        "R1": {
+          "object": "BLD-000629_R1",
+          "triangles": 504,
+          "vertices": 1006
+        },
+        "R2": {
+          "object": "BLD-000629_R2",
+          "triangles": 216,
+          "vertices": 430
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000629_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-000629_damaged",
+          "triangles": 488
+        },
+        "ruined": {
+          "object": "BLD-000629_ruined",
+          "triangles": 172
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1390,
+          "vertices": 2870,
+          "materials": 1,
+          "min_meters": [
+            -12.0600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            12.0600004196167,
+            4.4241862297058105,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4fd24a00bec472804d717daa9339a0c02486f1bad4a082779684c4cb987563a3"
+        },
+        "R1": {
+          "triangles": 504,
+          "vertices": 1006,
+          "materials": 1,
+          "min_meters": [
+            -12.0600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            12.0600004196167,
+            4.440919399261475,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dbc4834163ad00bd30c5dede97d6301b97c15227c2484ebf8e4493a88e47c9fe"
+        },
+        "R2": {
+          "triangles": 216,
+          "vertices": 430,
+          "materials": 1,
+          "min_meters": [
+            -12.0600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            12.0600004196167,
+            4.440919399261475,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5c4623b58857f409c6613966649671e9f98c504f8bb589740b132737b9b5f10f"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 876,
+          "materials": 1,
+          "min_meters": [
+            -12.0600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            12.0600004196167,
+            3.02226185798645,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "191bb164c3f2a82c20f23a3d6834e4c8a923a28ff67a869e5a0d0e3ac1156ce4"
+        },
+        "damaged": {
+          "triangles": 488,
+          "vertices": 976,
+          "materials": 1,
+          "min_meters": [
+            -12.0600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            12.0600004196167,
+            4.31958532333374,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f832e52e3223faa354d080f6c6718acb5d17da987d30c0282563413f84cf9f26"
+        },
+        "ruined": {
+          "triangles": 172,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -12.0600004196167,
+            0.0,
+            -10.5600004196167
+          ],
+          "max_meters": [
+            12.0600004196167,
+            0.6200000047683716,
+            10.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "769de9bbbc7b1422d922e741cd142f90d3d2c4a5eedd7b30ea6b9f7447817495"
+        }
+      }
+    },
+    {
+      "id": "BLD-000630",
+      "name": "Freshwater Algae Grow-Out Facility",
+      "geometry_signature": "Freshwater algae low clay building with two expansive green cultivation pond surfaces and raised central footwalk",
+      "material": "shared aquatic grow-out natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000630 Freshwater Algae Grow-Out Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000630_MASTER",
+          "triangles": 914,
+          "vertices": 1810
+        },
+        "R0": {
+          "object": "BLD-000630_R0",
+          "triangles": 914,
+          "vertices": 1810
+        },
+        "R1": {
+          "object": "BLD-000630_R1",
+          "triangles": 422,
+          "vertices": 844
+        },
+        "R2": {
+          "object": "BLD-000630_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000630_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-000630_damaged",
+          "triangles": 410
+        },
+        "ruined": {
+          "object": "BLD-000630_ruined",
+          "triangles": 188
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 914,
+          "vertices": 1810,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            -0.016675349324941635,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            2.905773639678955,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d41278476d268a53a8f43b10eea7c55517eaa7e83515426ceb26a83ee9f6914"
+        },
+        "R1": {
+          "triangles": 422,
+          "vertices": 844,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            -0.015313155017793179,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            2.9033901691436768,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c3c600e8d5a6312ce0328c947050b92b4528f1dfc339fed67f7315bbc3d00ee"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            2.9065933227539062,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "58f954bd9248534f0bb24d7b3e2eb2c65f65e4958fbc68d55598e681f32cb740"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            2.529747247695923,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f414516681ea02e1cf0761a216f82d3aa9c5f33ffe8caac6f4538283418fcc2"
+        },
+        "damaged": {
+          "triangles": 410,
+          "vertices": 820,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            -0.016964085400104523,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            2.9065933227539062,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "168eee268a3a4127015fb0f3183fc538f34d9437672cf68b3813a07076fd2e1c"
+        },
+        "ruined": {
+          "triangles": 188,
+          "vertices": 366,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            0.6200000047683716,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc90780b9b4bd5fa85ec741778ab1aca12d8f96544e0ff039e9f8629f3a3a6b9"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000621\u2013000630",
+    "design_scope": "Exterior only; aquatic species and habitat-specific open-water grow-out facility exteriors, large cage, culture raft, pond and shoreline placement proxies are illustrative visual assets; no aquatic husbandry, production, fluid simulation or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Aquatic_Grow_Out_Facilities_063_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000621": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000622": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000623": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000624": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000625": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000626": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000627": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000628": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000629": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000630": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

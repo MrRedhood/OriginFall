@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 230.** Source profiles PLT-000001–000250 (twenty shared visual aliases, 230 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 250.** Source profiles PLT-000001–000272 (twenty-two shared visual aliases, 250 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -461,3 +461,45 @@ No new shared visual aliases: PLT241–250 each a distinct above-grade botanical
 [Editable Blender source](../../assets/blender/flora/Field_Forage_Vegetable_Flora_023.blend) · [Runtime GLB](../../assets/runtime/flora/Field_Forage_Vegetable_Flora_023.glb) · [Actual master and R0 sheet](../../assets/qa/field_forage_vegetable_flora_023_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/field_forage_vegetable_flora_023_lods.jpg) · [Growth state sheet](../../assets/qa/field_forage_vegetable_flora_023_states.jpg) · [32px projection](../../assets/qa/field_forage_vegetable_flora_023_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Field_Forage_Vegetable_Flora_023_map.png) · [Validation manifest](../../assets/qa/field_forage_vegetable_flora_023_manifest.json).
 
 Original field, forage and vegetable crop forms: real edible spears, artichoke bracts, celery stalks, red rhubarb petioles, cereal heads and clover florets. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with fine asparagus/celery world-space foliage masks and real opaque leaf/spear/bud/ear/floret forms (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
+
+## Batch 024: energy crops and aquatic organisms
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000251 | Ryegrass | 588 | 216 | 126 | ryegrass; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000252 | Switchgrass | 762 | 252 | 126 | switchgrass; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000253 | Miscanthus | 564 | 224 | 126 | miscanthus; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000254 | Jatropha | 890 | 280 | 176 | jatropha; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000256 | Eelgrass | 260 | 108 | 48 | eelgrass; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000257 | Kelp giant | 860 | 276 | 172 | giant_kelp; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000258 | Spirulina culture | 32 | 8 | 2 | spirulina_culture; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000259 | Hornwort | 710 | 248 | 114 | hornwort; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000260 | Water hyacinth | 622 | 256 | 188 | water_hyacinth; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000262 | Taro | 328 | 150 | 112 | taro; mature, juvenile, postharvest, dead. |
+
+Shared aliases (not new primaries): PLT255 Duckweed → PLT185 Duckweed biomass; PLT261 Water chestnut → PLT183 Water chestnut corms. Existing harvest IDs remain, new products pending. Giant kelp distinctly modeled as tall buoyancy-bulb-bearing forest stipes vs prior broad ribbon kelp. Cyanobacteria culture surface film only; no giant microbes.
+
+[Editable Blender source](../../assets/blender/flora/Energy_Aquatic_Flora_024.blend) · [Runtime GLB](../../assets/runtime/flora/Energy_Aquatic_Flora_024.glb) · [Actual master and R0 sheet](../../assets/qa/energy_aquatic_flora_024_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/energy_aquatic_flora_024_lods.jpg) · [Growth state sheet](../../assets/qa/energy_aquatic_flora_024_states.jpg) · [32px projection](../../assets/qa/energy_aquatic_flora_024_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Energy_Aquatic_Flora_024_map.png) · [Validation manifest](../../assets/qa/energy_aquatic_flora_024_manifest.json).
+
+Original grass panicles, toxic non-food Jatropha shrub, submerged eelgrass/giant kelp/hornwort, managed cyanobacteria surface concentration film, floating hyacinth and taro. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with opaque grass/water-plant blades and seed/stipe anatomy, masked Miscanthus plumes and managed Spirulina film only (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
+
+## Batch 025: wetland, epiphytic and bryophyte plants
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000263 | Wild rice | 690 | 220 | 126 | wild_rice; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000264 | Pitcher plant | 508 | 244 | 132 | pitcher_plant; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000265 | Venus flytrap | 602 | 208 | 126 | venus_flytrap; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000266 | Sundew | 342 | 90 | 40 | sundew; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000267 | Orchid epiphyte | 442 | 132 | 84 | orchid_epiphyte; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000268 | Bromeliad | 346 | 134 | 70 | bromeliad; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000269 | Air plant | 322 | 126 | 66 | air_plant; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000270 | Moss cushion | 566 | 213 | 86 | moss_cushion; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000271 | Sphagnum moss | 150 | 96 | 60 | sphagnum; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000272 | Liverwort | 468 | 156 | 132 | liverwort; mature, juvenile, postharvest, dead. |
+
+No new visual aliases: distinct wild rice Zizania-like form, named carnivorous trap morphologies, epiphytic orchid versus climbing vanilla, broad tank bromeliad vs narrow Tillandsia-like air plant, separate bryophyte colony forms. Product IDs pending source registry.
+
+[Editable Blender source](../../assets/blender/flora/Wetland_Epiphyte_Bryophyte_Flora_025.blend) · [Runtime GLB](../../assets/runtime/flora/Wetland_Epiphyte_Bryophyte_Flora_025.glb) · [Actual master and R0 sheet](../../assets/qa/wetland_epiphyte_bryophyte_flora_025_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/wetland_epiphyte_bryophyte_flora_025_lods.jpg) · [Growth state sheet](../../assets/qa/wetland_epiphyte_bryophyte_flora_025_states.jpg) · [32px projection](../../assets/qa/wetland_epiphyte_bryophyte_flora_025_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Wetland_Epiphyte_Bryophyte_Flora_025_map.png) · [Validation manifest](../../assets/qa/wetland_epiphyte_bryophyte_flora_025_manifest.json).
+
+Original wetland wild rice, three functional-looking static plant-trap morphologies, non-vanilla epiphytic orchid, tank bromeliad, narrow air plant, real-scale moss/Sphagnum/liverwort colonies. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with actual opaque leaf, trap, blossom and colony surfaces plus Sphagnum small world-space capitula masks only (not camera-facing billboards), no ecology simulation or measured physical Android FPS.

@@ -1,0 +1,1802 @@
+{
+  "pack": "Wetland, Epiphyte and Bryophyte Flora 025",
+  "records": [
+    {
+      "id": "PLT-000263",
+      "name": "Wild rice",
+      "resource_reference": null,
+      "archetype": "wild_rice",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct wetland crop, carnivorous plant, epiphytic and bryophyte visual archetypes. Wild rice Zizania-like representative differs from cultivated rice; orchid epiphyte and narrow air-plant are separate morphologies. Moss and liverwort are substrate-scale colonies; nominal seedling state means young colony. No gameplay or host/support mesh.",
+      "lods": {
+        "MASTER": {
+          "triangles": 6060,
+          "vertices": 9180
+        },
+        "R0": {
+          "triangles": 690,
+          "vertices": 900
+        },
+        "R1": {
+          "triangles": 220,
+          "vertices": 256
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 66,
+          "vertices": 57
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.35546550154685974,
+            0.004905153065919876,
+            -0.3144485354423523
+          ],
+          "bounds_max": [
+            0.3607270121574402,
+            1.6456440687179565,
+            0.35940587520599365
+          ],
+          "triangles": 690,
+          "vertices": 1386,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7f4eeca5a37fd16c89ebb93eea40a997bfb69bb03804f87d411f6fabd887284e",
+          "uv_and_position_sha256": "cb8ef9746d9342916eb71f5289a0f520fe195c26ea0f5b3d51a5d85b6222caff",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.2657540440559387,
+            0.004905153065919876,
+            -0.2856377959251404
+          ],
+          "bounds_max": [
+            0.3607270121574402,
+            1.5268012285232544,
+            0.35940587520599365
+          ],
+          "triangles": 220,
+          "vertices": 484,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a9b89e0901f20f90fdd2b1f3215f4db75caa89c7e658db91c767270a175600a0",
+          "uv_and_position_sha256": "45d2126a1a497e41ea6c5522cb23dcc0d713ad05b57299b5fc7989e40ee182e7",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.2657540440559387,
+            0.004905153065919876,
+            -0.24392369389533997
+          ],
+          "bounds_max": [
+            0.3607270121574402,
+            1.3491097688674927,
+            0.35940587520599365
+          ],
+          "triangles": 126,
+          "vertices": 264,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e366cd63066a7db8f04a701695cd31e31063b8f28cab76d778dcbc2b455f7c55",
+          "uv_and_position_sha256": "87297c58876b8cae26a2392c2311fe5850bacbf3db32193b0415935d5d79005a",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.0797262042760849,
+            0.005662063602358103,
+            -0.07317710667848587
+          ],
+          "bounds_max": [
+            0.10821810364723206,
+            0.3277106285095215,
+            0.1078217625617981
+          ],
+          "triangles": 66,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3eb092fb7273d03bb4d89797aad5d00165ca2f5c5d3b041c250fdb7a7689d835",
+          "uv_and_position_sha256": "516c4043cad1290830afcf05ee7dfb88ee4f2f35b3b9b0db0ab1b5260d50546f",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.051051847636699677,
+            0.004673365503549576,
+            -0.044887006282806396
+          ],
+          "bounds_max": [
+            0.06748250871896744,
+            0.15239503979682922,
+            0.06637566536664963
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "011ef7bcbc216d1badb1925c3577b636d943de8377c83e8373b29cd8d0b41084",
+          "uv_and_position_sha256": "96f544759b830d34455da07aae252e14f38f879e6591e16320763badc62ef84d",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.08912090957164764,
+            0.004905153065919876,
+            -0.09360957145690918
+          ],
+          "bounds_max": [
+            0.1191909983754158,
+            1.231855869293213,
+            0.11767403781414032
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4efe4bf4edb4559aff0fa6104fee7577a66b59c214558cd46b5af6177b9471fd",
+          "uv_and_position_sha256": "97fbc174429d784c7b94e02e0c542094a87223b68de72dd4ea2067a4b8dc08ab",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "grain"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecological services not fabricated as inventory items.",
+      "placement": "species-compatible freshwater wetland, shallow water margin, no included water-body mesh",
+      "taxon_note": "Representative Zizania-like wild rice panicle differs from prior cultivated Oryza-like rice075; exact taxon pending."
+    },
+    {
+      "id": "PLT-000264",
+      "name": "Pitcher plant",
+      "resource_reference": null,
+      "archetype": "pitcher_plant",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct wetland crop, carnivorous plant, epiphytic and bryophyte visual archetypes. Wild rice Zizania-like representative differs from cultivated rice; orchid epiphyte and narrow air-plant are separate morphologies. Moss and liverwort are substrate-scale colonies; nominal seedling state means young colony. No gameplay or host/support mesh.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2244,
+          "vertices": 1368
+        },
+        "R0": {
+          "triangles": 508,
+          "vertices": 336
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 174
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 96
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 32,
+          "vertices": 36
+        },
+        "harvested": {
+          "triangles": 24,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 40,
+          "vertices": 45
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3020778000354767,
+            0.008999999612569809,
+            -0.3240703344345093
+          ],
+          "bounds_max": [
+            0.33506056666374207,
+            0.43982139229774475,
+            0.2770422101020813
+          ],
+          "triangles": 508,
+          "vertices": 756,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d5f89b2b7269ca49f091da64349b7d10721fd7c6e91764500a86e9fdb1ce3675",
+          "uv_and_position_sha256": "9e0a1dcbae0c06c3ee53b242ff0de5d41df6165d73629cb27c53d82d9ffddad5",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.2989903688430786,
+            0.008999999612569809,
+            -0.19282309710979462
+          ],
+          "bounds_max": [
+            0.33192726969718933,
+            0.43982139229774475,
+            0.2739204168319702
+          ],
+          "triangles": 244,
+          "vertices": 402,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "df1b1a2a5c2c16be6ada6dd3b90199687d135237abed2c7ac74c9e85051558e6",
+          "uv_and_position_sha256": "bdff1bed0c8910788017ca2bf1a6de9e6e9240a2c2d50f671e4d5afd630196ba",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.1581733226776123,
+            0.008999999612569809,
+            -0.19257530570030212
+          ],
+          "bounds_max": [
+            0.33192726969718933,
+            0.43982139229774475,
+            0.2739204168319702
+          ],
+          "triangles": 132,
+          "vertices": 218,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0046741d4857fd2e0b23db70b9f9d70f2d3602f04666a44dfcc90220e415020c",
+          "uv_and_position_sha256": "2df8b7bb917c95060681a930404d7b65319c277ff3bd6c57d46e8f01dcbbe8fb",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.04771635681390762,
+            0.008999999612569809,
+            -0.058027904480695724
+          ],
+          "bounds_max": [
+            0.07295999675989151,
+            0.11225730925798416,
+            0.05565541982650757
+          ],
+          "triangles": 32,
+          "vertices": 36,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "86d0f2ad3186d5c9000f73350c4682a78111b0da97a90091ebb96e6c8af2fd8e",
+          "uv_and_position_sha256": "ef9ec1b2ed7b76e25770a3e160b6878670edc131da2a0bd857b9a8196e3603e1",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.04805741831660271,
+            0.00286834966391325,
+            -0.044196173548698425
+          ],
+          "bounds_max": [
+            0.06389148533344269,
+            0.0455872006714344,
+            0.06367076188325882
+          ],
+          "triangles": 24,
+          "vertices": 54,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "45070996bc9dcb7f7777ebca4cd5c1c7920aaa57217cb0f8b68118992626e168",
+          "uv_and_position_sha256": "d659f7f0334d30b447dd049aa92488f3065264924835c5ec55104551011145ca",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.21722550690174103,
+            0.008999999612569809,
+            -0.17479713261127472
+          ],
+          "bounds_max": [
+            0.22040000557899475,
+            0.09272070974111557,
+            0.21959830820560455
+          ],
+          "triangles": 40,
+          "vertices": 45,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a5b1eab9ed965bbb45022aabeefb88ccd445abad764e5c9288ec9ba576f29c98",
+          "uv_and_position_sha256": "d41af2f03fd10dbad62e9888ddf598f3d3d67dd2b91dfa10668955a1a0b628e9",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "insect nutrient capture",
+        "ornamental"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecological services not fabricated as inventory items.",
+      "placement": "species-compatible carnivorous plant habitat such as nutrient-poor moist substrate; no automatic prey interaction",
+      "taxon_note": "Nepenthes-like representative open pitcher and hood; exact pitcher plant taxon uncalibrated."
+    },
+    {
+      "id": "PLT-000265",
+      "name": "Venus flytrap",
+      "resource_reference": null,
+      "archetype": "venus_flytrap",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct wetland crop, carnivorous plant, epiphytic and bryophyte visual archetypes. Wild rice Zizania-like representative differs from cultivated rice; orchid epiphyte and narrow air-plant are separate morphologies. Moss and liverwort are substrate-scale colonies; nominal seedling state means young colony. No gameplay or host/support mesh.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2212,
+          "vertices": 2184
+        },
+        "R0": {
+          "triangles": 602,
+          "vertices": 609
+        },
+        "R1": {
+          "triangles": 208,
+          "vertices": 212
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 16,
+          "vertices": 20
+        },
+        "harvested": {
+          "triangles": 12,
+          "vertices": 15
+        },
+        "dead": {
+          "triangles": 16,
+          "vertices": 20
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.14151090383529663,
+            0.004000000189989805,
+            -0.14972524344921112
+          ],
+          "bounds_max": [
+            0.1513499915599823,
+            0.1607009917497635,
+            0.1319759041070938
+          ],
+          "triangles": 602,
+          "vertices": 1225,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b6cff6fbad796fab1c3d94931585752e5661f7e964c29e178fc988e37d3ccb5b",
+          "uv_and_position_sha256": "04a1e3a9265642700732bf9ab4d1eb84cc59550b246bac48e1ed49e4544f0d2c",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.11819340288639069,
+            0.004000000189989805,
+            -0.13178957998752594
+          ],
+          "bounds_max": [
+            0.1513499915599823,
+            0.15987643599510193,
+            0.13136711716651917
+          ],
+          "triangles": 208,
+          "vertices": 420,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "72d1bc6e29890136f7047e73b33cfba51079cc8d0c8c8873f0a4a293b6ea6477",
+          "uv_and_position_sha256": "0fca0f7ca8024de61cc454002db834e127d3adf7a7e6199c96430c9ee0b0fc18",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.1194036453962326,
+            0.004000000189989805,
+            -0.11304216086864471
+          ],
+          "bounds_max": [
+            0.1513499915599823,
+            0.1607009917497635,
+            0.13136711716651917
+          ],
+          "triangles": 126,
+          "vertices": 249,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3c409006e0768bd64360feeb8d651bc2f110be38ab3720a2d54f1668ebeb1844",
+          "uv_and_position_sha256": "0152a38b3448b2da747e943625fa67c1daef377b7519cadb227558afdcfefd17",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.022709328681230545,
+            0.004000000189989805,
+            -0.026724575087428093
+          ],
+          "bounds_max": [
+            0.03375000134110451,
+            0.032363999634981155,
+            0.027797820046544075
+          ],
+          "triangles": 16,
+          "vertices": 20,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "6e5590cf21a659cd3539a9ebc49f8bf13813ac8c3b79d271f524820f08265be8",
+          "uv_and_position_sha256": "e9ecca3ba69a8ba79e33be72ee971e034df0f748ee5b78acc5c106b73a7c9c7d",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.026521842926740646,
+            0.004000000189989805,
+            -0.024343209341168404
+          ],
+          "bounds_max": [
+            0.035999998450279236,
+            0.017999999225139618,
+            0.03586815297603607
+          ],
+          "triangles": 12,
+          "vertices": 15,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a659cba9c1cc89e70d39b2ee527afd44ba583bee70d620d2f92cbae8a4f1e96b",
+          "uv_and_position_sha256": "0d313d16c1c11289357241f26bfbb7586ee6435f79354f90b73572ac93428bf6",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.07569776475429535,
+            0.004000000189989805,
+            -0.08908191323280334
+          ],
+          "bounds_max": [
+            0.11249999701976776,
+            0.11159999668598175,
+            0.09265939891338348
+          ],
+          "triangles": 16,
+          "vertices": 20,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "dc2b42378af25df9bc1530e4c9ae99981870139e4261ff09b2bb2858cd696e12",
+          "uv_and_position_sha256": "61157373487b576a5230f6edc1da9361f7a5986e38ff51e213211b5efbafa314",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "insect nutrient capture",
+        "ornamental"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecological services not fabricated as inventory items.",
+      "placement": "species-compatible carnivorous plant habitat such as nutrient-poor moist substrate; no automatic prey interaction"
+    },
+    {
+      "id": "PLT-000266",
+      "name": "Sundew",
+      "resource_reference": null,
+      "archetype": "sundew",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct wetland crop, carnivorous plant, epiphytic and bryophyte visual archetypes. Wild rice Zizania-like representative differs from cultivated rice; orchid epiphyte and narrow air-plant are separate morphologies. Moss and liverwort are substrate-scale colonies; nominal seedling state means young colony. No gameplay or host/support mesh.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1960,
+          "vertices": 3282
+        },
+        "R0": {
+          "triangles": 342,
+          "vertices": 559
+        },
+        "R1": {
+          "triangles": 90,
+          "vertices": 132
+        },
+        "R2": {
+          "triangles": 40,
+          "vertices": 60
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 60,
+          "vertices": 65
+        },
+        "harvested": {
+          "triangles": 12,
+          "vertices": 15
+        },
+        "dead": {
+          "triangles": 24,
+          "vertices": 30
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.09438218921422958,
+            0.003000000026077032,
+            -0.08156068623065948
+          ],
+          "bounds_max": [
+            0.09920666366815567,
+            0.08529979735612869,
+            0.08557832986116409
+          ],
+          "triangles": 342,
+          "vertices": 567,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "415900d9f97265fb899259f4650473dc1a62c3afdeb2861e5a37ba0c41483f39",
+          "uv_and_position_sha256": "2d82cf9296a9f50fd406fd18c232d12c22c0cb5318f8187d300bc6302e5e3b25",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.09365859627723694,
+            0.003000000026077032,
+            -0.06271181255578995
+          ],
+          "bounds_max": [
+            0.0949999988079071,
+            0.08482100069522858,
+            0.08835455775260925
+          ],
+          "triangles": 90,
+          "vertices": 138,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ad986f902899e20cc6bb60cf2907f3e2bf33b71a2e27308148e00bdca1af232f",
+          "uv_and_position_sha256": "75280fe458d9b7f7b63696fc64085d8c2d2fc5ca96a4a92a47b8bf7a52b8bd4e",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.06929764896631241,
+            0.003000000026077032,
+            -0.06496833264827728
+          ],
+          "bounds_max": [
+            0.0949999988079071,
+            0.08482100069522858,
+            0.08392483741044998
+          ],
+          "triangles": 40,
+          "vertices": 64,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e0fc90437ef8d78e73085a55cd083c2b41fea570cab93b7e8ece690632fa0e71",
+          "uv_and_position_sha256": "83b0b6ced292031a8014010ef354a3b36852a34ba3a0cd263de8814cde0a6313",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.028132161125540733,
+            0.003000000026077032,
+            -0.019007161259651184
+          ],
+          "bounds_max": [
+            0.028499998152256012,
+            0.023532871156930923,
+            0.02518351562321186
+          ],
+          "triangles": 60,
+          "vertices": 70,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e575f2b1dc15f8b60f2c028bf12b0b83013eb6f2cd0ac573b0aee34e0c89fa19",
+          "uv_and_position_sha256": "af32ffa4e61acebabe1d8c4a21dcf354d512d8b39c7c85553695792ff8bae0a8",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.01259787566959858,
+            0.003000000026077032,
+            -0.01156302448362112
+          ],
+          "bounds_max": [
+            0.017100000753998756,
+            0.009499999694526196,
+            0.017037373036146164
+          ],
+          "triangles": 12,
+          "vertices": 15,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "106f1a116282539eea03272fc911a80ac7426a2bdac45572cc86e57ea2c3686c",
+          "uv_and_position_sha256": "e081a22b8389cae3ee1d38049c96da968944f6f06471cb73ff50df5c69e4ade4",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.059910938143730164,
+            0.003000000026077032,
+            -0.037472762167453766
+          ],
+          "bounds_max": [
+            0.06080000102519989,
+            0.06745000183582306,
+            0.049850091338157654
+          ],
+          "triangles": 24,
+          "vertices": 30,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "edee61f942e4597dddf161a16b2ac167ce0987171a07e60958e50aeab252676a",
+          "uv_and_position_sha256": "75c073eb34358171ff7e9e4194af3376d2a42ebad42aaf71fa0695a8553d871d",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "insect nutrient capture",
+        "ornamental"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecological services not fabricated as inventory items.",
+      "placement": "species-compatible carnivorous plant habitat such as nutrient-poor moist substrate; no automatic prey interaction"
+    },
+    {
+      "id": "PLT-000267",
+      "name": "Orchid epiphyte",
+      "resource_reference": null,
+      "archetype": "orchid_epiphyte",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct wetland crop, carnivorous plant, epiphytic and bryophyte visual archetypes. Wild rice Zizania-like representative differs from cultivated rice; orchid epiphyte and narrow air-plant are separate morphologies. Moss and liverwort are substrate-scale colonies; nominal seedling state means young colony. No gameplay or host/support mesh.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1672,
+          "vertices": 1604
+        },
+        "R0": {
+          "triangles": 442,
+          "vertices": 424
+        },
+        "R1": {
+          "triangles": 132,
+          "vertices": 144
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 90
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 32,
+          "vertices": 36
+        },
+        "harvested": {
+          "triangles": 24,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 40,
+          "vertices": 45
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3326209783554077,
+            0.004910735413432121,
+            -0.36606723070144653
+          ],
+          "bounds_max": [
+            0.3783999979496002,
+            0.6537413597106934,
+            0.2956133782863617
+          ],
+          "triangles": 442,
+          "vertices": 671,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "2ad387ba2ae78a2c13f24664767f43901cb29f49b4fc2a28a71e71be211d7349",
+          "uv_and_position_sha256": "711d84eef8f056726dd09a10ea7a65808d6d996f705f614800361bf35dec7160",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.3326209783554077,
+            0.004971903748810291,
+            -0.29989802837371826
+          ],
+          "bounds_max": [
+            0.3783999979496002,
+            0.6387013792991638,
+            0.2956133782863617
+          ],
+          "triangles": 132,
+          "vertices": 189,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "6862a7337a80c62d198ef8f28542f3e36bca2c93357e3a052f4c7e2c92d4b7de",
+          "uv_and_position_sha256": "c2bfcea5ce537a3270681c7fd00f50fe49eb2b9af67457ade718194174448c24",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.24867911636829376,
+            0.004971903748810291,
+            -0.2996319830417633
+          ],
+          "bounds_max": [
+            0.3783999979496002,
+            0.60862135887146,
+            0.2956133782863617
+          ],
+          "triangles": 84,
+          "vertices": 130,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7ef95f492b7192b6a71f9f32ebb65ce152b9e7dca5cde66585187c82bb8a851b",
+          "uv_and_position_sha256": "54a57aa530b84ff6ef707288b247616477bf749d4baeba4e5e6c8973b4a4e6c0",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.074887216091156,
+            0.007000000216066837,
+            -0.09016071259975433
+          ],
+          "bounds_max": [
+            0.11351999640464783,
+            0.1003098115324974,
+            0.08868400752544403
+          ],
+          "triangles": 32,
+          "vertices": 36,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d56eaa0e4846aae1703c1d59044d08c516369437f1e4aee90fe132a775b1155e",
+          "uv_and_position_sha256": "4b5cee594a7af874794a7bf48470eb67790f191a79fbb77c8666a5ea828bd39e",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.07211765646934509,
+            0.007000000216066837,
+            -0.07417875528335571
+          ],
+          "bounds_max": [
+            0.07151870429515839,
+            0.048448409885168076,
+            0.06880000233650208
+          ],
+          "triangles": 24,
+          "vertices": 27,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9e0cb566c4acb6b5ee5dd8812984233cd971ff51ea287759475d73926be27af8",
+          "uv_and_position_sha256": "9379425ac7d5f153233cd905589ecb728d8e8bf6445e4cb7af87eaf1fbc98a05",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.3326209783554077,
+            0.007000000216066837,
+            -0.29989802837371826
+          ],
+          "bounds_max": [
+            0.3783999979496002,
+            0.3456816077232361,
+            0.2956133782863617
+          ],
+          "triangles": 40,
+          "vertices": 45,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c126fe9106efedf916d3e80009797a7da64a1f894050726fda8688e6e1455c09",
+          "uv_and_position_sha256": "b1065d8d982b96d5679df8b589ab99f320afe05103c83e6ecb4c5f9bc023c7e1",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "flowers",
+        "pollinator habitat"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecological services not fabricated as inventory items.",
+      "placement": "species-compatible epiphytic host/support external to asset; authorized placement determined later",
+      "taxon_note": "Representative epiphytic architecture; orchid is distinct from previous climbing vanilla vine, air plant narrow Tillandsia-like vs broad tank bromeliad rosette; exact species pending."
+    },
+    {
+      "id": "PLT-000268",
+      "name": "Bromeliad",
+      "resource_reference": null,
+      "archetype": "bromeliad",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct wetland crop, carnivorous plant, epiphytic and bryophyte visual archetypes. Wild rice Zizania-like representative differs from cultivated rice; orchid epiphyte and narrow air-plant are separate morphologies. Moss and liverwort are substrate-scale colonies; nominal seedling state means young colony. No gameplay or host/support mesh.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1994,
+          "vertices": 1650
+        },
+        "R0": {
+          "triangles": 346,
+          "vertices": 324
+        },
+        "R1": {
+          "triangles": 134,
+          "vertices": 135
+        },
+        "R2": {
+          "triangles": 70,
+          "vertices": 74
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 60,
+          "vertices": 60
+        },
+        "harvested": {
+          "triangles": 48,
+          "vertices": 48
+        },
+        "dead": {
+          "triangles": 96,
+          "vertices": 96
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.4908052980899811,
+            0.004999999888241291,
+            -0.4135171175003052
+          ],
+          "bounds_max": [
+            0.4979180097579956,
+            0.6061996817588806,
+            0.42580848932266235
+          ],
+          "triangles": 346,
+          "vertices": 345,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "67f2ed8933e8966515abbdf1d4654111733f4913f3f7cb617b76b219611642ec",
+          "uv_and_position_sha256": "a0cecbc9e1328022786c2649f8ab25c6d590daed06de05f87e8e6141aa2a2a0d",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.4908052980899811,
+            0.004999999888241291,
+            -0.4135171175003052
+          ],
+          "bounds_max": [
+            0.4979180097579956,
+            0.6061000227928162,
+            0.42580848932266235
+          ],
+          "triangles": 134,
+          "vertices": 156,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ad1446946cf4725600785dabb199f6f170fb199f77a7928c0f2d24cd722089b1",
+          "uv_and_position_sha256": "fae93e8174413b823914917b2d692b01c81576a764d35a17ad0a67d55c31eeaf",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.4908052980899811,
+            0.004999999888241291,
+            -0.31352540850639343
+          ],
+          "bounds_max": [
+            0.4979180097579956,
+            0.6061000227928162,
+            0.42580848932266235
+          ],
+          "triangles": 70,
+          "vertices": 95,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "70b9834aa9a6daf19778764ee56841b870e30970abdacfe0ae378e6d1efd5aa5",
+          "uv_and_position_sha256": "e317181d374b06b6b010b6a02a8cb46a2361248c0e38c91b911568bc358ae314",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.14724157750606537,
+            0.006000000052154064,
+            -0.0940576046705246
+          ],
+          "bounds_max": [
+            0.14937540888786316,
+            0.1157258003950119,
+            0.12774254381656647
+          ],
+          "triangles": 60,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "80901bd1d6c899b5480fea52c65646484ae74988152ff0e8cbd11e591c954010",
+          "uv_and_position_sha256": "706f9fce943bbd5cdd2e7af68344abddb61421073d12142757eda0072d268bec",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.09474113583564758,
+            0.006000000052154064,
+            -0.09322287142276764
+          ],
+          "bounds_max": [
+            0.11838360130786896,
+            0.08864649385213852,
+            0.10395748168230057
+          ],
+          "triangles": 48,
+          "vertices": 48,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ff4c7f105f45b27f05908a807166bd4e8ef7eef44e0d85167d44ab3f0d70dd84",
+          "uv_and_position_sha256": "650ccf2394ad4b9cbea5b4dce8a08a61f929142a3ac7d509c9dde078b615aa91",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.4908052980899811,
+            0.006000000052154064,
+            -0.4135171175003052
+          ],
+          "bounds_max": [
+            0.4979180097579956,
+            0.16508518159389496,
+            0.42580848932266235
+          ],
+          "triangles": 96,
+          "vertices": 96,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7dd8c44595db6580ba2df6f04c9d44161f679b8f08458e070e2160afb2b715f2",
+          "uv_and_position_sha256": "bfdfe399b0c30e0cd7a8c7c17fc859da3110c7ddb993795a0c78983e545d88de",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "water microhabitat",
+        "flowers"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecological services not fabricated as inventory items.",
+      "placement": "species-compatible epiphytic host/support external to asset; authorized placement determined later",
+      "taxon_note": "Representative epiphytic architecture; orchid is distinct from previous climbing vanilla vine, air plant narrow Tillandsia-like vs broad tank bromeliad rosette; exact species pending."
+    },
+    {
+      "id": "PLT-000269",
+      "name": "Air plant",
+      "resource_reference": null,
+      "archetype": "air_plant",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct wetland crop, carnivorous plant, epiphytic and bryophyte visual archetypes. Wild rice Zizania-like representative differs from cultivated rice; orchid epiphyte and narrow air-plant are separate morphologies. Moss and liverwort are substrate-scale colonies; nominal seedling state means young colony. No gameplay or host/support mesh.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1898,
+          "vertices": 1560
+        },
+        "R0": {
+          "triangles": 322,
+          "vertices": 297
+        },
+        "R1": {
+          "triangles": 126,
+          "vertices": 125
+        },
+        "R2": {
+          "triangles": 66,
+          "vertices": 69
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 60,
+          "vertices": 60
+        },
+        "harvested": {
+          "triangles": 48,
+          "vertices": 48
+        },
+        "dead": {
+          "triangles": 96,
+          "vertices": 96
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.28188642859458923,
+            0.004999999888241291,
+            -0.23745466768741608
+          ],
+          "bounds_max": [
+            0.28603801131248474,
+            0.2822442650794983,
+            0.24458050727844238
+          ],
+          "triangles": 322,
+          "vertices": 318,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e43de6200a747a6d067097cc6d1ecff42d3025357f78400253c5d937ebe57b3e",
+          "uv_and_position_sha256": "3e3ee8f53832d09846213b98521e616e04fc60c2f154a677ec9949420ff12602",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.28188642859458923,
+            0.004999999888241291,
+            -0.23745466768741608
+          ],
+          "bounds_max": [
+            0.28603801131248474,
+            0.282150000333786,
+            0.24458050727844238
+          ],
+          "triangles": 126,
+          "vertices": 146,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b2dcd05c4b2baf8f5ffbbf95e60ba6538435b338eeaa6084bca901d7c34294aa",
+          "uv_and_position_sha256": "141312c3bfec659517bc055b6773bfd4a6063573d916d67718b9061d32d65883",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.28188642859458923,
+            0.004999999888241291,
+            -0.17982688546180725
+          ],
+          "bounds_max": [
+            0.28603801131248474,
+            0.282150000333786,
+            0.24458050727844238
+          ],
+          "triangles": 66,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0ad445a36269e74ab19db798405bd5b8c07df3f309041af9962000ff01960724",
+          "uv_and_position_sha256": "2fc914279fc0f021e70f5cad974d5429ccbc0039f6d379efc089218077fff429",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.0845659151673317,
+            0.006000000052154064,
+            -0.053948063403367996
+          ],
+          "bounds_max": [
+            0.08581140637397766,
+            0.0682511255145073,
+            0.07337415218353271
+          ],
+          "triangles": 60,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "43befa6385fb7ffb7673327cd5c2046a91de4548632c276156e91ff08d5cfbca",
+          "uv_and_position_sha256": "b00ebc84dea958f5b7b45ba6acbb3f4c6c3ad2482f969cbd869fbec5c1d93e2d",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.04722842201590538,
+            0.006000000052154064,
+            -0.04430218040943146
+          ],
+          "bounds_max": [
+            0.06800760328769684,
+            0.04899987205862999,
+            0.05968734994530678
+          ],
+          "triangles": 48,
+          "vertices": 48,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c80934b92b8930d14be46ec5c17e1330b01fefd711c204ffab6b0eff5c06a14d",
+          "uv_and_position_sha256": "f4651163689572db4e1724c8fad33cb9b2cad8a2ebedd8e9789669bfb1a0bc0b",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.28188642859458923,
+            0.006000000052154064,
+            -0.23745466768741608
+          ],
+          "bounds_max": [
+            0.28603801131248474,
+            0.09709533303976059,
+            0.24458050727844238
+          ],
+          "triangles": 96,
+          "vertices": 96,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "266022181ec626e51b93cab290056c3fbaf15ca7f5acba32926fff47be342758",
+          "uv_and_position_sha256": "116ff40989ff8a4a9877e3f8ce57d43b2bbc06808a970ce90866c4be7df9b114",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "flowers",
+        "pollinator habitat"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecological services not fabricated as inventory items.",
+      "placement": "species-compatible epiphytic host/support external to asset; authorized placement determined later",
+      "taxon_note": "Representative epiphytic architecture; orchid is distinct from previous climbing vanilla vine, air plant narrow Tillandsia-like vs broad tank bromeliad rosette; exact species pending."
+    },
+    {
+      "id": "PLT-000270",
+      "name": "Moss cushion",
+      "resource_reference": null,
+      "archetype": "moss_cushion",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct wetland crop, carnivorous plant, epiphytic and bryophyte visual archetypes. Wild rice Zizania-like representative differs from cultivated rice; orchid epiphyte and narrow air-plant are separate morphologies. Moss and liverwort are substrate-scale colonies; nominal seedling state means young colony. No gameplay or host/support mesh.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2346,
+          "vertices": 2347
+        },
+        "R0": {
+          "triangles": 566,
+          "vertices": 559
+        },
+        "R1": {
+          "triangles": 213,
+          "vertices": 208
+        },
+        "R2": {
+          "triangles": 86,
+          "vertices": 79
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 129,
+          "vertices": 154
+        },
+        "harvested": {
+          "triangles": 94,
+          "vertices": 49
+        },
+        "dead": {
+          "triangles": 94,
+          "vertices": 49
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.21978987753391266,
+            0.005849999841302633,
+            -0.2339554876089096
+          ],
+          "bounds_max": [
+            0.22901012003421783,
+            0.0661654993891716,
+            0.2082837074995041
+          ],
+          "triangles": 566,
+          "vertices": 805,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "557e46af26fc810445092131ca286ee10abcec998ee11dc4088ae3b16259398b",
+          "uv_and_position_sha256": "6fc3b8722b597fc68a952f7396db7f205846382d73a74ed8e7fdd9b6ad6b23a3",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.21978987753391266,
+            0.005849999841302633,
+            -0.23930324614048004
+          ],
+          "bounds_max": [
+            0.22901012003421783,
+            0.06271300464868546,
+            0.20949675142765045
+          ],
+          "triangles": 213,
+          "vertices": 332,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a05375085cd44d57da1246b3c114893d8e13af52d9ba6e37a55fc002d38c10d7",
+          "uv_and_position_sha256": "68982f72c6d5fe2fe350e895e5e24c455f8353e077f20323d5de8120c5a2c78b",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.21978987753391266,
+            0.005849999841302633,
+            -0.23930324614048004
+          ],
+          "bounds_max": [
+            0.22901012003421783,
+            0.06132693961262703,
+            0.20949675142765045
+          ],
+          "triangles": 86,
+          "vertices": 127,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "877e4808cc1f9f300d15cc5b1bbe01baf53e40900bb7c43fb291c1ee61c2bf7a",
+          "uv_and_position_sha256": "1b1ea3cf12a11f480a805a883cc4dfb09d516bc7dd2bcf82912f594c68097f41",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.06593696773052216,
+            0.0020000000949949026,
+            -0.07179097831249237
+          ],
+          "bounds_max": [
+            0.06870303303003311,
+            0.01612599566578865,
+            0.0628490224480629
+          ],
+          "triangles": 129,
+          "vertices": 170,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e00a409c8f9fed9963d83538f4d3f482fcbb325c744a2e5a9ffad52d9576f5d4",
+          "uv_and_position_sha256": "64496b31a3403fd293b6afc20821dd2bf02c7cd9f5c1fe779755811cbb06eaff",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.10989493876695633,
+            0.0020000000949949026,
+            -0.11965162307024002
+          ],
+          "bounds_max": [
+            0.11450506001710892,
+            0.01651649922132492,
+            0.10474837571382523
+          ],
+          "triangles": 94,
+          "vertices": 65,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4eb26759cdf88f91f25229323bcb0c9a04cd85b712c71130c77ae8458cd5b805",
+          "uv_and_position_sha256": "776e0c3b41df57b1d434ae2c828b77aebc9c048a37a2fc27c6d8295a5ab92150",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.21978987753391266,
+            0.005849999841302633,
+            -0.23930324614048004
+          ],
+          "bounds_max": [
+            0.22901012003421783,
+            0.050050001591444016,
+            0.20949675142765045
+          ],
+          "triangles": 94,
+          "vertices": 65,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "aabd7e59eb83f48d6c960f5b2592bcb4c0bff2311e5d9300b61aab5f6866e551",
+          "uv_and_position_sha256": "d59198dcc7b0dcfd1684e4b138e7c8d97ace0b112580ef5aad072af389d12dfe",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "moisture retention",
+        "habitat"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecological services not fabricated as inventory items.",
+      "placement": "appropriate moist substrate-scale bryophyte colony; no full terrain mesh or universal spawn",
+      "state_note": "Real-scale colony/thallus group. Seedling label means young colony, not true flowering-plant seedlings. No flowering organ."
+    },
+    {
+      "id": "PLT-000271",
+      "name": "Sphagnum moss",
+      "resource_reference": null,
+      "archetype": "sphagnum",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct wetland crop, carnivorous plant, epiphytic and bryophyte visual archetypes. Wild rice Zizania-like representative differs from cultivated rice; orchid epiphyte and narrow air-plant are separate morphologies. Moss and liverwort are substrate-scale colonies; nominal seedling state means young colony. No gameplay or host/support mesh.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2790,
+          "vertices": 2250
+        },
+        "R0": {
+          "triangles": 150,
+          "vertices": 200
+        },
+        "R1": {
+          "triangles": 96,
+          "vertices": 128
+        },
+        "R2": {
+          "triangles": 60,
+          "vertices": 80
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 30,
+          "vertices": 40
+        },
+        "harvested": {
+          "triangles": 24,
+          "vertices": 32
+        },
+        "dead": {
+          "triangles": 96,
+          "vertices": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.2367144525051117,
+            0.00825573317706585,
+            -0.23909291625022888
+          ],
+          "bounds_max": [
+            0.2435304820537567,
+            0.03170911967754364,
+            0.26192453503608704
+          ],
+          "triangles": 150,
+          "vertices": 200,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "19d524c098e6cadb920e2b5ea85d928ac1b7d85eadb2793eedf9a292e6a0a7ba",
+          "uv_and_position_sha256": "1aa535148b41535121ae15b27d90d29d575c7313620c75d6240868c7d47b15de",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.22098669409751892,
+            0.008255734108388424,
+            -0.23864004015922546
+          ],
+          "bounds_max": [
+            0.2476760447025299,
+            0.03170911967754364,
+            0.25483396649360657
+          ],
+          "triangles": 96,
+          "vertices": 128,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "2fb4fa91defea23d40fadc1bd3e64e3901e94d5a343c298089f83ec5e3640fa6",
+          "uv_and_position_sha256": "b9c76c0106c048a73ac7b1d78303d844813d6cd98d54e8f7b7f4b96b2ed3ba85",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.2461392879486084,
+            0.008255734108388424,
+            -0.22198422253131866
+          ],
+          "bounds_max": [
+            0.25186824798583984,
+            0.03170911967754364,
+            0.2273712158203125
+          ],
+          "triangles": 60,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0bee461812bf7d1a9305a2da820cbbf8d89f5e5a55446dd3a717e1e02dd6b618",
+          "uv_and_position_sha256": "7b8c08f519e83cb70bb57e7e86f21c88be2c491fc854085bc8d18ec5fb37376d",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.07806411385536194,
+            0.0023339202161878347,
+            -0.060819730162620544
+          ],
+          "bounds_max": [
+            0.05090652033686638,
+            0.009267935529351234,
+            0.0641888976097107
+          ],
+          "triangles": 30,
+          "vertices": 40,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e71547cf5dbf3be28942a4db276cfc2f33fa94547bd53c242e0c1db454b1ffa5",
+          "uv_and_position_sha256": "debab056c2807a36f14d18ab7f0fc802016708fc85f46a3998f79212ec42ca53",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.1612941026687622,
+            0.008255734108388424,
+            -0.22129754722118378
+          ],
+          "bounds_max": [
+            0.18400728702545166,
+            0.03170911967754364,
+            0.2330361008644104
+          ],
+          "triangles": 24,
+          "vertices": 32,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "64e2306c1a006faa012284303a63014ed7a0f35e69df45552fff372d772ce572",
+          "uv_and_position_sha256": "34970d5204a176d2053869f4e7d62af5a1a82bb00795786d099ce2d5636b44f0",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.22098669409751892,
+            0.008255734108388424,
+            -0.23864004015922546
+          ],
+          "bounds_max": [
+            0.2476760447025299,
+            0.03170911967754364,
+            0.25483396649360657
+          ],
+          "triangles": 96,
+          "vertices": 128,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "2fb4fa91defea23d40fadc1bd3e64e3901e94d5a343c298089f83ec5e3640fa6",
+          "uv_and_position_sha256": "dad37711f4dea7cc3cd0f86f1cb2df1a0a37a4d4b0b6eef9369a9bd96e181441",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "peat accumulation",
+        "water storage"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecological services not fabricated as inventory items.",
+      "placement": "appropriate moist substrate-scale bryophyte colony; no full terrain mesh or universal spawn",
+      "state_note": "Real-scale colony/thallus group. Seedling label means young colony, not true flowering-plant seedlings. No flowering organ."
+    },
+    {
+      "id": "PLT-000272",
+      "name": "Liverwort",
+      "resource_reference": null,
+      "archetype": "liverwort",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct wetland crop, carnivorous plant, epiphytic and bryophyte visual archetypes. Wild rice Zizania-like representative differs from cultivated rice; orchid epiphyte and narrow air-plant are separate morphologies. Moss and liverwort are substrate-scale colonies; nominal seedling state means young colony. No gameplay or host/support mesh.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2850,
+          "vertices": 2376
+        },
+        "R0": {
+          "triangles": 468,
+          "vertices": 398
+        },
+        "R1": {
+          "triangles": 156,
+          "vertices": 149
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 124
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 96,
+          "vertices": 100
+        },
+        "harvested": {
+          "triangles": 24,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 40,
+          "vertices": 45
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.1675572246313095,
+            0.0035000001080334187,
+            -0.14148670434951782
+          ],
+          "bounds_max": [
+            0.1830323040485382,
+            0.02269328199326992,
+            0.19323816895484924
+          ],
+          "triangles": 468,
+          "vertices": 514,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "10ce89177ab3f9b6fef7870089eb47e6719e3f095585e473b6e01b8ca8a46332",
+          "uv_and_position_sha256": "e1fe2d4d37db142d80e4ad4a7f4c1fa2a74c9504ad65a3c152c2c03b4a34b805",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.16758204996585846,
+            0.0035000001080334187,
+            -0.14150382578372955
+          ],
+          "bounds_max": [
+            0.13514243066310883,
+            0.021760014817118645,
+            0.19326826930046082
+          ],
+          "triangles": 156,
+          "vertices": 202,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "37afff1d15fc28902ed08495355c99c458c4c6a2830ba19ad240cf594d4b4260",
+          "uv_and_position_sha256": "c549c235c90a66db9418bbd72f5df1d0e389c6ba1e4fadb0309c8f07218a90c4",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.1487121880054474,
+            0.0035000001080334187,
+            -0.14150382578372955
+          ],
+          "bounds_max": [
+            0.13514243066310883,
+            0.021760014817118645,
+            0.19326826930046082
+          ],
+          "triangles": 132,
+          "vertices": 176,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e06a08afda9c9a0a69f00af84fe2d77d6e79621af1e1ffc27e3eb47b61b860b1",
+          "uv_and_position_sha256": "fd9d346358cef390c6f091ef991d5b60883a2fa5763efd581707c9b6fcb39dfb",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.04466836526989937,
+            0.00101500004529953,
+            -0.042532600462436676
+          ],
+          "bounds_max": [
+            0.04070974513888359,
+            0.006423003971576691,
+            0.05812355503439903
+          ],
+          "triangles": 96,
+          "vertices": 104,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4872ebe1a6014ce1cf91f90d3c72226fe28b681f5d2fe81416087bfd19088e85",
+          "uv_and_position_sha256": "97dd13efa97cc60af824ce96adac3dd63d763ac0dd59dd7a4aaecec738b1a811",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.031014123931527138,
+            0.00279999990016222,
+            -0.031269416213035583
+          ],
+          "bounds_max": [
+            0.025765826925635338,
+            0.009878251701593399,
+            0.025257963687181473
+          ],
+          "triangles": 24,
+          "vertices": 27,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "57ff8b30716606da91ddcd852702a3ec36e5e4118b26d05abc73f9ef9709a310",
+          "uv_and_position_sha256": "2bc396121441f14db7df41dc940fc09877fd72adc51206c825b529f33a170ff3",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.09299793094396591,
+            0.0035000001080334187,
+            -0.0641283169388771
+          ],
+          "bounds_max": [
+            0.06669999659061432,
+            0.016725704073905945,
+            0.12149002403020859
+          ],
+          "triangles": 40,
+          "vertices": 45,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3edd0e1d2ebc25a2dce57cd5409f7cfcc90857bdd18a117cb4292b73a88d9238",
+          "uv_and_position_sha256": "0852e6645a951dd4eb9996d27170497bd4c362ebd4a8c55d81bdf18c2c71db2d",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "soil cover",
+        "moisture retention"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecological services not fabricated as inventory items.",
+      "placement": "appropriate moist substrate-scale bryophyte colony; no full terrain mesh or universal spawn",
+      "state_note": "Real-scale colony/thallus group. Seedling label means young colony, not true flowering-plant seedlings. No flowering organ."
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Original exterior botanical architecture, two shared atlases; no gameplay or physical FPS measurement.",
+  "verification": {
+    "runtime_meshes": 60,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 2,
+    "maximum_surfaces_per_model": 2,
+    "foliage_cutoff": 0.42,
+    "far_geometry": "Original seed panicles, trap mouths/lobes, epiphyte foliage/flowers, bryophyte colony and thallus geometry; Sphagnum uses tiny world-space capitula cutouts only. No camera-facing billboard.",
+    "actual_godot_import": 60,
+    "r0_triangle_budget": 900,
+    "r1_triangle_budget": 300,
+    "r2_triangle_budget": 200,
+    "physical_android_fps": "Unmeasured; no gameplay implementation.",
+    "source_reopen": "70 meshes (10 master, 60 runtime/state), two packed textures; verified by reopen check.",
+    "visual_review": "Actual master and exported near/middle/far, juvenile, postharvest, dead and projected 32px views reviewed.",
+    "plant_identity": "Wild rice Zizania-like loose wetland seed panicles; Nepenthes-like pitcher plant actual flared open-mouth traps and hoods; Venus flytrap paired red-inner lobes and marginal teeth; sundew small reddish gland-bearing spoon leaves; orchid epiphyte broad leaves, exposed aerial roots and distinct floral labellum; broad-leaf tank bromeliad with bright bracts; narrow silver Tillandsia-like air plant; substrate-scale rounded moss cushion with tiny sporophytes; moist Sphagnum radiating capitula mat; flattened forked thalloid liverwort with tiny gemma cups. Representative common-name archetypes only, no calibrated taxa or simulation.",
+    "glb_sha256": "3e82ba54b3a8e5bd37506996bc748dd4327d0630f801ff80599df09947999ccd",
+    "blend_sha256": "61f6e2cbf38d6f53a28f9f3b9370b06c9370a165082e37eb421e514b1d33ea84"
+  },
+  "map_atlas": {
+    "file": "Wetland_Epiphyte_Bryophyte_Flora_025_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "PLT-000263": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "PLT-000264": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "PLT-000265": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "PLT-000266": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "PLT-000267": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "PLT-000268": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "PLT-000269": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "PLT-000270": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "PLT-000271": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "PLT-000272": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "Actual R0 export round-trip renders; transparent background"
+  },
+  "shared_visual_aliases": {}
+}

@@ -2,11 +2,11 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 600.** 3600 named runtime meshes, plus 600 transparent map icons (all 600 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 640.** 3840 named runtime meshes, plus 640 transparent map icons (all 640 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 16. Combined primary asset count: 846.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 18. Combined primary asset count: 908.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
-**Verified flora primary models: 230.** 1380 named runtime botanical meshes and 230 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
+**Verified flora primary models: 250.** 1500 named runtime botanical meshes and 250 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -1139,6 +1139,82 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 
 [Blender source](../../assets/blender/buildings/Animal_Product_Collection_Houses_060.blend) · [Runtime GLB](../../assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb) · [Actual intact sheet](../../assets/qa/animal_product_collection_houses_060_contact.jpg) · [Condition sheet](../../assets/qa/animal_product_collection_houses_060_states.jpg) · [Distance LOD sheet](../../assets/qa/animal_product_collection_houses_060_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Animal_Product_Collection_Houses_060_map.png) · [QA manifest](../../assets/qa/animal_product_collection_houses_060_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original product collection exterior and cans, bales, crates and egg tray staging; no production simulation. No game simulation or physical-device FPS.
 
+
+
+## ✅ Created primary exterior shells (Batch 061: Aquatic landing stations)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000601 | River Fish Landing Station | 1490 | 406 | 118 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000602 | Lake Fish Landing Station | 1638 | 502 | 178 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000603 | Coastal Fish Landing Station | 1364 | 494 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000604 | Deepwater Fish Landing Station | 1824 | 532 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000605 | Shrimp Landing Station | 1402 | 534 | 202 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000606 | Crab Landing Station | 1174 | 428 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000607 | Oyster Landing Station | 1358 | 488 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000608 | Mussel Landing Station | 1316 | 454 | 142 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000609 | Seaweed Landing Station | 1558 | 428 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000610 | Freshwater Algae Landing Station | 1044 | 420 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Aquatic_Landing_Stations_061.blend) · [Runtime GLB](../../assets/runtime/buildings/Aquatic_Landing_Stations_061.glb) · [Actual intact sheet](../../assets/qa/aquatic_landing_stations_061_contact.jpg) · [Condition sheet](../../assets/qa/aquatic_landing_stations_061_states.jpg) · [Distance LOD sheet](../../assets/qa/aquatic_landing_stations_061_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Aquatic_Landing_Stations_061_map.png) · [QA manifest](../../assets/qa/aquatic_landing_stations_061_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Source-specific river/lake/coastal/deepwater stations, T/L/U piers, stone quay and waterline visual proxies; no active water or land placement simulation. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 062: Aquatic hatcheries)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000611 | River Fish Hatchery | 1536 | 462 | 146 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000612 | Lake Fish Hatchery | 1452 | 498 | 230 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000613 | Coastal Fish Hatchery | 1052 | 446 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000614 | Deepwater Fish Hatchery | 1454 | 508 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000615 | Shrimp Hatchery | 1368 | 534 | 206 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000616 | Crab Hatchery | 1354 | 436 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000617 | Oyster Hatchery | 1094 | 428 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000618 | Mussel Hatchery | 1142 | 426 | 154 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000619 | Seaweed Hatchery | 1476 | 472 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000620 | Freshwater Algae Hatchery | 984 | 396 | 204 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Aquatic_Hatcheries_062.blend) · [Runtime GLB](../../assets/runtime/buildings/Aquatic_Hatcheries_062.glb) · [Actual intact sheet](../../assets/qa/aquatic_hatcheries_062_contact.jpg) · [Condition sheet](../../assets/qa/aquatic_hatcheries_062_states.jpg) · [Distance LOD sheet](../../assets/qa/aquatic_hatcheries_062_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Aquatic_Hatcheries_062_map.png) · [QA manifest](../../assets/qa/aquatic_hatcheries_062_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Species/habitat-specific round and rectangular tank arrays, shoreline access and green/water proxies; breeding, water dynamics and tank functionality deferred. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 063: Aquatic grow-out facilities)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000621 | River Fish Grow-Out Facility | 1330 | 434 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000622 | Lake Fish Grow-Out Facility | 1810 | 654 | 214 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000623 | Coastal Fish Grow-Out Facility | 874 | 386 | 110 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000624 | Deepwater Fish Grow-Out Facility | 1524 | 536 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000625 | Shrimp Grow-Out Facility | 1304 | 534 | 214 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000626 | Crab Grow-Out Facility | 1086 | 480 | 118 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000627 | Oyster Grow-Out Facility | 1050 | 340 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000628 | Mussel Grow-Out Facility | 1102 | 350 | 194 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000629 | Seaweed Grow-Out Facility | 1390 | 504 | 216 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000630 | Freshwater Algae Grow-Out Facility | 914 | 422 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Aquatic_Grow_Out_Facilities_063.blend) · [Runtime GLB](../../assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb) · [Actual intact sheet](../../assets/qa/aquatic_grow_out_facilities_063_contact.jpg) · [Condition sheet](../../assets/qa/aquatic_grow_out_facilities_063_states.jpg) · [Distance LOD sheet](../../assets/qa/aquatic_grow_out_facilities_063_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Aquatic_Grow_Out_Facilities_063_map.png) · [QA manifest](../../assets/qa/aquatic_grow_out_facilities_063_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct square/circular cages, shore ponds, rotated culture raft arrays and green seaweed rows; no growth, water or production simulation. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 064: Aquatic catch processing houses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000631 | River Fish Catch Processing House | 1334 | 418 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000632 | Lake Fish Catch Processing House | 1174 | 424 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000633 | Coastal Fish Catch Processing House | 1224 | 414 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000634 | Deepwater Fish Catch Processing House | 1932 | 468 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000635 | Shrimp Catch Processing House | 1350 | 586 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000636 | Crab Catch Processing House | 1178 | 352 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000637 | Oyster Catch Processing House | 998 | 368 | 110 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000638 | Mussel Catch Processing House | 1146 | 466 | 180 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000639 | Seaweed Catch Processing House | 1534 | 544 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000640 | Freshwater Algae Catch Processing House | 912 | 432 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Aquatic_Catch_Processing_Houses_064.blend) · [Runtime GLB](../../assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb) · [Actual intact sheet](../../assets/qa/aquatic_catch_processing_houses_064_contact.jpg) · [Condition sheet](../../assets/qa/aquatic_catch_processing_houses_064_states.jpg) · [Distance LOD sheet](../../assets/qa/aquatic_catch_processing_houses_064_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Aquatic_Catch_Processing_Houses_064_map.png) · [QA manifest](../../assets/qa/aquatic_catch_processing_houses_064_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct loading decks, handling trays, drying surfaces, shading, sealed-goods staging and shore roof architecture; no processing or logistics simulation. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000601 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000641 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

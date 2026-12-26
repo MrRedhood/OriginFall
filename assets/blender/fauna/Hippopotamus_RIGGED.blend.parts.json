@@ -1,0 +1,33 @@
+{
+  "reconstruct_to": "Hippopotamus_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Hippopotamus_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "6d7e3765c2d93f3400aca342c5a2f3035ed122feca472f4f64d9d9576b6f9586"
+    },
+    {
+      "path": "Hippopotamus_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "8b59e886cb161b3c21e19a3afd233ae7f7294e17c81b754eb40cc3a1f2ab695a"
+    },
+    {
+      "path": "Hippopotamus_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "4c8a773e35c3ffe4ae460a0513d8d0541ad4008314dc1968ecc9e0a5da75efda"
+    },
+    {
+      "path": "Hippopotamus_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "d24bb6721c7e7f042e0d7ac7eb1461dcc402b75d1eb6675521c415c56d5bfa97"
+    },
+    {
+      "path": "Hippopotamus_RIGGED.blend.part05",
+      "size": 1016352,
+      "sha256": "c54bc442ee09e393bb530867ab6f5f81390757f37cd5d475ea3d161dfab4f23b"
+    }
+  ],
+  "size": 15016352,
+  "sha256": "6af7c1516bcf848deb14595183b2805ea98c003026a0118be1c0e876c93dc9e6",
+  "note": "Lossless transport parts; join and verify before opening."
+}

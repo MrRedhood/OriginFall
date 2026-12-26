@@ -1,0 +1,1572 @@
+{
+  "pack": "Aquatic Landing Stations 061",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000601",
+      "name": "River Fish Landing Station",
+      "geometry_signature": "River fish timber gabled bank station with offset small interconnected river piers and net racks",
+      "material": "shared aquatic landing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000601 River Fish Landing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000601_MASTER",
+          "triangles": 2068,
+          "vertices": 4378
+        },
+        "R0": {
+          "object": "BLD-000601_R0",
+          "triangles": 1490,
+          "vertices": 3052
+        },
+        "R1": {
+          "object": "BLD-000601_R1",
+          "triangles": 406,
+          "vertices": 812
+        },
+        "R2": {
+          "object": "BLD-000601_R2",
+          "triangles": 118,
+          "vertices": 236
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000601_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-000601_damaged",
+          "triangles": 414
+        },
+        "ruined": {
+          "object": "BLD-000601_ruined",
+          "triangles": 200
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1490,
+          "vertices": 3052,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.0600004196167,
+            3.8796796798706055,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4b8c321eabef665b39cded591d6f5a5268b39433c0d1535700f01ec7fff18359"
+        },
+        "R1": {
+          "triangles": 406,
+          "vertices": 812,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.0600004196167,
+            3.899726152420044,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "10b6c569060623c9b86a1e62896f6bb0ba0bb9cc2d696d62fbc9f4f20e7c5d53"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 236,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.0600004196167,
+            3.899726152420044,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d0e96f67d0d3ea98cf74a296773ff5c5a43e45c419b1cefd7876fe645c350fa"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.0600004196167,
+            2.578228235244751,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6da706eb85c11f879823f31dca4ef4bac2280d618b3381cc26ce0ef352158682"
+        },
+        "damaged": {
+          "triangles": 414,
+          "vertices": 830,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.0600004196167,
+            3.794677734375,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef6cee52a82a2824f4dc61da9684b26660f0fc7fdf35d9d543afccc40e296b53"
+        },
+        "ruined": {
+          "triangles": 200,
+          "vertices": 390,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.0600004196167,
+            0.6499999761581421,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "845d079d8ceac38b85fe82fc41c376721cada4b9a8f87dab87e7eaa9019c99bd"
+        }
+      }
+    },
+    {
+      "id": "BLD-000602",
+      "name": "Lake Fish Landing Station",
+      "geometry_signature": "Lake fish elevated bank collection house with clear T-shaped long landing dock",
+      "material": "shared aquatic landing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000602 Lake Fish Landing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000602_MASTER",
+          "triangles": 2272,
+          "vertices": 4870
+        },
+        "R0": {
+          "object": "BLD-000602_R0",
+          "triangles": 1638,
+          "vertices": 3376
+        },
+        "R1": {
+          "object": "BLD-000602_R1",
+          "triangles": 502,
+          "vertices": 1004
+        },
+        "R2": {
+          "object": "BLD-000602_R2",
+          "triangles": 178,
+          "vertices": 356
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000602_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-000602_damaged",
+          "triangles": 510
+        },
+        "ruined": {
+          "object": "BLD-000602_ruined",
+          "triangles": 216
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1638,
+          "vertices": 3376,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            4.24838399887085,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e1310f31ea689fe96bcdd8e766b00e74787ac4e251cae9bc15b220a95242837b"
+        },
+        "R1": {
+          "triangles": 502,
+          "vertices": 1004,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            4.245884895324707,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cad515e7e3b839b0491fbc86dcab4e939c809aa24176099aa57c4ca3ab5b2479"
+        },
+        "R2": {
+          "triangles": 178,
+          "vertices": 356,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            4.245884895324707,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e30da2fdd26f39ecc430cc3e09e867ce68d2e73418ae4d9b8c19952c1ff3ad7"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            3.0999999046325684,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "282ebbc1a7aad2c729816d4753af92483950575a998f89facbfc97b50c4d56b4"
+        },
+        "damaged": {
+          "triangles": 510,
+          "vertices": 1022,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            4.136958599090576,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "75e7f78935fe70cacf5c3c77504766ad9e0e66d1faf941bd7c8edc2abe5418ef"
+        },
+        "ruined": {
+          "triangles": 216,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            0.6499999761581421,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "05726f8daa32ff6f5d65786d4885c33a54e9bb8ef279bf3d9356ab8912369432"
+        }
+      }
+    },
+    {
+      "id": "BLD-000603",
+      "name": "Coastal Fish Landing Station",
+      "geometry_signature": "Coastal fish hipped masonry shore station with shade shelter and offset L-shaped heavy landing pier",
+      "material": "shared aquatic landing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000603 Coastal Fish Landing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000603_MASTER",
+          "triangles": 1400,
+          "vertices": 2790
+        },
+        "R0": {
+          "object": "BLD-000603_R0",
+          "triangles": 1364,
+          "vertices": 2718
+        },
+        "R1": {
+          "object": "BLD-000603_R1",
+          "triangles": 494,
+          "vertices": 990
+        },
+        "R2": {
+          "object": "BLD-000603_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000603_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-000603_damaged",
+          "triangles": 501
+        },
+        "ruined": {
+          "object": "BLD-000603_ruined",
+          "triangles": 232
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1364,
+          "vertices": 2718,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            4.354816913604736,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2076101ac82af246e2312f6b1a5824c111967807874231b944b02f3069b03d83"
+        },
+        "R1": {
+          "triangles": 494,
+          "vertices": 990,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            4.353837013244629,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "185ba637a19197330f75f19303982f64ac0a7d2119d0b3109c3bdaf364615ad4"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            4.353837013244629,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9cd5496a0294d8eba4b73b45a80b0f3dcc03cb535a70124981cc13ee38793586"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 852,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            3.1303675174713135,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5cd567916ba3c11e3df6223cbead895b8689c0fcb1a62cdb13b4e16e92148b4b"
+        },
+        "damaged": {
+          "triangles": 501,
+          "vertices": 1003,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            4.353837013244629,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5337a5563bedde7fcb124fdf431026b687be922e245fd62fe60c59fb9b36079"
+        },
+        "ruined": {
+          "triangles": 232,
+          "vertices": 450,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            0.6499999761581421,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7554f5327e39dcfc6968ee693c0d77e18c487c4c97a9a8f7ac60dbf9fc9d4dbe"
+        }
+      }
+    },
+    {
+      "id": "BLD-000604",
+      "name": "Deepwater Fish Landing Station",
+      "geometry_signature": "Deepwater fish heavy monitor roof shore warehouse, massive long stone quay and broad open cargo apron",
+      "material": "shared aquatic landing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000604 Deepwater Fish Landing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000604_MASTER",
+          "triangles": 2472,
+          "vertices": 5284
+        },
+        "R0": {
+          "object": "BLD-000604_R0",
+          "triangles": 1824,
+          "vertices": 3748
+        },
+        "R1": {
+          "object": "BLD-000604_R1",
+          "triangles": 532,
+          "vertices": 1062
+        },
+        "R2": {
+          "object": "BLD-000604_R2",
+          "triangles": 124,
+          "vertices": 246
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000604_frame",
+          "triangles": 360
+        },
+        "damaged": {
+          "object": "BLD-000604_damaged",
+          "triangles": 528
+        },
+        "ruined": {
+          "object": "BLD-000604_ruined",
+          "triangles": 248
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1824,
+          "vertices": 3748,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            4.979772090911865,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e5d90f8c2fcfb57e7de2254fa8e21002585097e901e9867d55aeab99baa0014"
+        },
+        "R1": {
+          "triangles": 532,
+          "vertices": 1062,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            4.975363731384277,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8cc7c6920f52a4ab8d6bc47a8c2490ff517720d1267b574b4b351d157a72bd6"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            4.975363731384277,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "db81e77a67262a3ce58bfd8de744f05db5fb14858d9aa152069b90060c521f3a"
+        },
+        "frame": {
+          "triangles": 360,
+          "vertices": 708,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.5812795162200928,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "905980158f571ea614accf69607a2b0280e90eca852c7b434380a0df53d8f27e"
+        },
+        "damaged": {
+          "triangles": 528,
+          "vertices": 1056,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            4.882296562194824,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f36d1e35855c267fb83751a7df910697b1989aad8929f62540642b16ab7ac1e"
+        },
+        "ruined": {
+          "triangles": 248,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -10.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            0.6499999761581421,
+            10.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56560722f82155e9d7f125a2b5acdaca92734cb5dff71d738403431c8c0063b7"
+        }
+      }
+    },
+    {
+      "id": "BLD-000605",
+      "name": "Shrimp Landing Station",
+      "geometry_signature": "Shrimp raised reed bank shelter, shallow tank and small offset two-part landing platform",
+      "material": "shared aquatic landing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000605 Shrimp Landing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000605_MASTER",
+          "triangles": 1964,
+          "vertices": 4146
+        },
+        "R0": {
+          "object": "BLD-000605_R0",
+          "triangles": 1402,
+          "vertices": 2868
+        },
+        "R1": {
+          "object": "BLD-000605_R1",
+          "triangles": 534,
+          "vertices": 1068
+        },
+        "R2": {
+          "object": "BLD-000605_R2",
+          "triangles": 202,
+          "vertices": 404
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000605_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-000605_damaged",
+          "triangles": 542
+        },
+        "ruined": {
+          "object": "BLD-000605_ruined",
+          "triangles": 200
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1402,
+          "vertices": 2868,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.0600004196167,
+            3.8638689517974854,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d7e4dbf6b224cb631b650c9bccbc8a0714c4cb676d0f42177bf9566865ce5df"
+        },
+        "R1": {
+          "triangles": 534,
+          "vertices": 1068,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.0600004196167,
+            3.863264799118042,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2de4d969f9ddfea4a351e977d30ea212c7788d1caee43ea31a67a827f007210f"
+        },
+        "R2": {
+          "triangles": 202,
+          "vertices": 404,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.0600004196167,
+            3.863264799118042,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc47b148ee30c3e448484efe82ff4a9ec86311fb92116e56ad5976fd357874c3"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.0600004196167,
+            2.8499999046325684,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98da37fe67e33ba0f12f1ee7bcf69391a12061570b2af770ed7f51d36807b1f5"
+        },
+        "damaged": {
+          "triangles": 542,
+          "vertices": 1086,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.0600004196167,
+            3.75917387008667,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc6c6ac58d6a413bb5c7f8676800396028ab254ac48327e75cebb350f488c669"
+        },
+        "ruined": {
+          "triangles": 200,
+          "vertices": 390,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.0600004196167,
+            0.6499999761581421,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5c9898ef932ae4bcb27afd81e79d39b207611b947e52223e5ec33a2804d83cf"
+        }
+      }
+    },
+    {
+      "id": "BLD-000606",
+      "name": "Crab Landing Station",
+      "geometry_signature": "Crab stone barrel roof shore station, L-shaped stone landing and protective low breakwater edge",
+      "material": "shared aquatic landing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000606 Crab Landing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000606_MASTER",
+          "triangles": 1174,
+          "vertices": 2322
+        },
+        "R0": {
+          "object": "BLD-000606_R0",
+          "triangles": 1174,
+          "vertices": 2322
+        },
+        "R1": {
+          "object": "BLD-000606_R1",
+          "triangles": 428,
+          "vertices": 852
+        },
+        "R2": {
+          "object": "BLD-000606_R2",
+          "triangles": 114,
+          "vertices": 228
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000606_frame",
+          "triangles": 360
+        },
+        "damaged": {
+          "object": "BLD-000606_damaged",
+          "triangles": 452
+        },
+        "ruined": {
+          "object": "BLD-000606_ruined",
+          "triangles": 216
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1174,
+          "vertices": 2322,
+          "materials": 1,
+          "min_meters": [
+            -9.0600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            9.0600004196167,
+            3.617053747177124,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "19e5fd297452e8e0917ef2a3d13510d3b290983aa35d8630a994c31e8510bea0"
+        },
+        "R1": {
+          "triangles": 428,
+          "vertices": 852,
+          "materials": 1,
+          "min_meters": [
+            -9.0600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            9.0600004196167,
+            3.5738329887390137,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2415da2d944e9d79fe92dd96fd9d7f3617500f67907615684970128856e37d55"
+        },
+        "R2": {
+          "triangles": 114,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -9.0600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            9.0600004196167,
+            3.494917869567871,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "362cb7b4833471be946813c4d5692e13be04637f41b882b76c84ca330730c814"
+        },
+        "frame": {
+          "triangles": 360,
+          "vertices": 708,
+          "materials": 1,
+          "min_meters": [
+            -9.0600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            9.0600004196167,
+            2.773569107055664,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "521c6a2d6c7350f629db582ecde33a7a05f841e68a7c4921e4a70d5500e3f8ea"
+        },
+        "damaged": {
+          "triangles": 452,
+          "vertices": 900,
+          "materials": 1,
+          "min_meters": [
+            -9.0600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            9.0600004196167,
+            3.5728814601898193,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31b650c44b2511270248e57d1600b5c95533383960b316907600f458e7ed9365"
+        },
+        "ruined": {
+          "triangles": 216,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -9.0600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            9.0600004196167,
+            0.6499999761581421,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f62497d4de7c83c842619b27e19229d6a1cf425efcf18a4d33673197033d96e"
+        }
+      }
+    },
+    {
+      "id": "BLD-000607",
+      "name": "Oyster Landing Station",
+      "geometry_signature": "Oyster narrow timber shed with broad shoreline receiving deck and dual side tide piers",
+      "material": "shared aquatic landing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000607 Oyster Landing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000607_MASTER",
+          "triangles": 1370,
+          "vertices": 2730
+        },
+        "R0": {
+          "object": "BLD-000607_R0",
+          "triangles": 1358,
+          "vertices": 2706
+        },
+        "R1": {
+          "object": "BLD-000607_R1",
+          "triangles": 488,
+          "vertices": 978
+        },
+        "R2": {
+          "object": "BLD-000607_R2",
+          "triangles": 126,
+          "vertices": 254
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000607_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-000607_damaged",
+          "triangles": 524
+        },
+        "ruined": {
+          "object": "BLD-000607_ruined",
+          "triangles": 232
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1358,
+          "vertices": 2706,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            3.4971563816070557,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1161e390862d7af61d35bf802c59654bccc908cb921a9d3877336c8744f73e40"
+        },
+        "R1": {
+          "triangles": 488,
+          "vertices": 978,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            3.4860658645629883,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80515e949401c57eeaf206c6fbbc52f45294ef5b9bb6c9bd83b50ec44f7349bc"
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 254,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            3.493006467819214,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fecc8a900ab20d6c29b59c29b4e0e5e456de971bbd388363c8e561926c596b5f"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 852,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            2.681201457977295,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "833a61abd0599360de04ee929fd6bfd7957d0b30e8b87202856ebccbd3c92655"
+        },
+        "damaged": {
+          "triangles": 524,
+          "vertices": 1050,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            3.493006467819214,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "343405e8e35769e4e9dc44e78f9d230fef669d9d9156e07e7f77cb6ca271f41a"
+        },
+        "ruined": {
+          "triangles": 232,
+          "vertices": 450,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            0.6499999761581421,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df8a6010a6d6327964e865e8033d46fd4b3cf7bec50075e78b9f24bfc81d00a6"
+        }
+      }
+    },
+    {
+      "id": "BLD-000608",
+      "name": "Mussel Landing Station",
+      "geometry_signature": "Mussel gabled masonry shore station plus long offset T-shaped platform and bank tank",
+      "material": "shared aquatic landing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000608 Mussel Landing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000608_MASTER",
+          "triangles": 1904,
+          "vertices": 4066
+        },
+        "R0": {
+          "object": "BLD-000608_R0",
+          "triangles": 1316,
+          "vertices": 2710
+        },
+        "R1": {
+          "object": "BLD-000608_R1",
+          "triangles": 454,
+          "vertices": 908
+        },
+        "R2": {
+          "object": "BLD-000608_R2",
+          "triangles": 142,
+          "vertices": 284
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000608_frame",
+          "triangles": 360
+        },
+        "damaged": {
+          "object": "BLD-000608_damaged",
+          "triangles": 462
+        },
+        "ruined": {
+          "object": "BLD-000608_ruined",
+          "triangles": 248
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1316,
+          "vertices": 2710,
+          "materials": 1,
+          "min_meters": [
+            -9.0600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            9.0600004196167,
+            4.442855358123779,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee1dd73e11f59134c77b5807bb32a1dafda736efc6d09b28dc454add88a3c980"
+        },
+        "R1": {
+          "triangles": 454,
+          "vertices": 908,
+          "materials": 1,
+          "min_meters": [
+            -9.0600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            9.0600004196167,
+            4.460710525512695,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96d64c05811cdc43ae85bfdeac63ba0747b41c6c5bb5c56b63e5858ff32873f4"
+        },
+        "R2": {
+          "triangles": 142,
+          "vertices": 284,
+          "materials": 1,
+          "min_meters": [
+            -9.0600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            9.0600004196167,
+            4.460710525512695,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57b58d315be12a1e8068399ce7bca2783400d12bfb74e00b9dcccd972bc04639"
+        },
+        "frame": {
+          "triangles": 360,
+          "vertices": 708,
+          "materials": 1,
+          "min_meters": [
+            -9.0600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            9.0600004196167,
+            3.032299280166626,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee58234969a7cb06cf9b84b1b13147f0424fdc7235f2e6c86730618ba1fc070a"
+        },
+        "damaged": {
+          "triangles": 462,
+          "vertices": 926,
+          "materials": 1,
+          "min_meters": [
+            -9.0600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            9.0600004196167,
+            4.349277496337891,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9da798d87eb4e8bef477df1531f3dd2f4a60b615bcf69c2e6f8d1c5e7b462c6"
+        },
+        "ruined": {
+          "triangles": 248,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -9.0600004196167,
+            0.0,
+            -9.5600004196167
+          ],
+          "max_meters": [
+            9.0600004196167,
+            0.6499999761581421,
+            9.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d3929140d815ab0dcbfb5b74e415a654bcd576f658e5758223f19e6a18a5954"
+        }
+      }
+    },
+    {
+      "id": "BLD-000609",
+      "name": "Seaweed Landing Station",
+      "geometry_signature": "Seaweed monitor roof waterfront shed and broad shallow rectangular open stock deck with green/brown visual staging",
+      "material": "shared aquatic landing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000609 Seaweed Landing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000609_MASTER",
+          "triangles": 2166,
+          "vertices": 4610
+        },
+        "R0": {
+          "object": "BLD-000609_R0",
+          "triangles": 1558,
+          "vertices": 3194
+        },
+        "R1": {
+          "object": "BLD-000609_R1",
+          "triangles": 428,
+          "vertices": 854
+        },
+        "R2": {
+          "object": "BLD-000609_R2",
+          "triangles": 136,
+          "vertices": 270
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000609_frame",
+          "triangles": 360
+        },
+        "damaged": {
+          "object": "BLD-000609_damaged",
+          "triangles": 424
+        },
+        "ruined": {
+          "object": "BLD-000609_ruined",
+          "triangles": 200
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1558,
+          "vertices": 3194,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            4.380741119384766,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2293727b178e1e2f018ae489faf970555783ff47be9840bdec7183f07d446aa9"
+        },
+        "R1": {
+          "triangles": 428,
+          "vertices": 854,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            4.386007308959961,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cca82fc2b2ad2660d398c0e7b16d11d0609298bc862eca353cd8cee45a5bd66a"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            4.386007308959961,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60250a9a8b0e40eedb2dceecc26850ab298f1816609f9422ecbb30af6fc99dd8"
+        },
+        "frame": {
+          "triangles": 360,
+          "vertices": 708,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            2.9859697818756104,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cbef0126ead336a468a4c786f718026a1f07efed508d9d3835e6b355ce62b22b"
+        },
+        "damaged": {
+          "triangles": 424,
+          "vertices": 848,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            4.280153274536133,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "259b0063a9034597a057a130843c2c4e125eec6a3ea368bc250599bb5a6bff5e"
+        },
+        "ruined": {
+          "triangles": 200,
+          "vertices": 390,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -9.0600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            0.6499999761581421,
+            9.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f960e86b3fc4d95cddf92a27e4e6dea0cad251473b827f5696f801d2d455145b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000610",
+      "name": "Freshwater Algae Landing Station",
+      "geometry_signature": "Freshwater algae low clay bank building, single small pier and separate green/water collection basin display",
+      "material": "shared aquatic landing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000610 Freshwater Algae Landing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000610_MASTER",
+          "triangles": 1044,
+          "vertices": 2070
+        },
+        "R0": {
+          "object": "BLD-000610_R0",
+          "triangles": 1044,
+          "vertices": 2070
+        },
+        "R1": {
+          "object": "BLD-000610_R1",
+          "triangles": 420,
+          "vertices": 840
+        },
+        "R2": {
+          "object": "BLD-000610_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000610_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-000610_damaged",
+          "triangles": 432
+        },
+        "ruined": {
+          "object": "BLD-000610_ruined",
+          "triangles": 216
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1044,
+          "vertices": 2070,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            2.9078872203826904,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba65c22b5cff46f6c42812b803bdd397f88caa0366fd3f370cf029b175fa79b2"
+        },
+        "R1": {
+          "triangles": 420,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            2.906303644180298,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee8e17b349ddfd528bc43fde2ab01bac1ed80292453772d067c713c077785834"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            2.905068874359131,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ca2aa7aaa1a0d992675507c5cc89a2be631381df0c07816fcac1fe085cfa3b6e"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            2.5373616218566895,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5892ded7dc7d95209e9e224468548dee1eb0482fe1d23eabd8fafbd7609375c5"
+        },
+        "damaged": {
+          "triangles": 432,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            2.905068874359131,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06ff1cd2e6b374177180effb52b9b5f49713851d25db6733ed94960bd2673b93"
+        },
+        "ruined": {
+          "triangles": 216,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            8.5600004196167,
+            0.6499999761581421,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97fbf717c5bbd8f42b40e28e10155c5239af676edb2fbea94c54a730a480be02"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000601\u2013000610",
+    "design_scope": "Exterior only; aquatic species and habitat-appropriate landing structures, timber/stone piers, shoreline visual proxies and receiving stock props are illustrative visual assets; no aquatic harvesting, navigation, water simulation or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Aquatic_Landing_Stations_061_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000601": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000602": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000603": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000604": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000605": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000606": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000607": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000608": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000609": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000610": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

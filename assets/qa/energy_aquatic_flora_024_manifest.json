@@ -1,0 +1,1813 @@
+{
+  "pack": "Energy Crop and Aquatic Flora 024",
+  "records": [
+    {
+      "id": "PLT-000251",
+      "name": "Ryegrass",
+      "resource_reference": null,
+      "archetype": "ryegrass",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Original energy/forage crop and aquatic forms; common-name taxa pending. Giant kelp forest-like Macrocystis representative differs from generic broad kelp ribbons; Spirulina represents real-scale managed culture surface film (not an individual organism), nominal seedling state means young culture. No gameplay, no manufactured tank, no underground geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 6880,
+          "vertices": 6288
+        },
+        "R0": {
+          "triangles": 588,
+          "vertices": 588
+        },
+        "R1": {
+          "triangles": 216,
+          "vertices": 212
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 120
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 90,
+          "vertices": 81
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.20820239186286926,
+            0.005562381353229284,
+            -0.20863758027553558
+          ],
+          "bounds_max": [
+            0.20754455029964447,
+            0.7541806101799011,
+            0.19874146580696106
+          ],
+          "triangles": 588,
+          "vertices": 786,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4cc8ee525bbdb54821c592de8ae02ab1b868abcf06c69694bc64e11a7422fb23",
+          "uv_and_position_sha256": "67b4ead245e10976e490bd1c95011599a6205946ac3e5edbb4d8ef003bbaca31",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.14725609123706818,
+            0.005562381353229284,
+            -0.15821580588817596
+          ],
+          "bounds_max": [
+            0.19947199523448944,
+            0.7008653283119202,
+            0.19874146580696106
+          ],
+          "triangles": 216,
+          "vertices": 344,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "cf67c6a9a5e3758961976a5bd3dc40942093e7d84aad5e9ab22454f2602c5738",
+          "uv_and_position_sha256": "df21b7bf662610d134b8ed643b1e62fd0d77ce54beacf2c07148dd6dc04a4ed5",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.14695458114147186,
+            0.005562381353229284,
+            -0.13488301634788513
+          ],
+          "bounds_max": [
+            0.19947199523448944,
+            0.6541262269020081,
+            0.19874146580696106
+          ],
+          "triangles": 126,
+          "vertices": 219,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "257eeb3462996e7379c9362985245fdbf6ebe93ee2c6fa7560d36daf5d1e1703",
+          "uv_and_position_sha256": "bd930efaf7802b82341b62e4af1423bc946783b22a1e741eb4454b5725c2a410",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.04585743322968483,
+            0.005856293719261885,
+            -0.04214850440621376
+          ],
+          "bounds_max": [
+            0.06183632090687752,
+            0.1604336053133011,
+            0.06160984933376312
+          ],
+          "triangles": 90,
+          "vertices": 144,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c38a569bc8811561abc3cac7960364131b41c41d23258cf6b0a1bf29c31e040b",
+          "uv_and_position_sha256": "bd749ce793a6f86fb8d14090870cf846b566ff787b20d757b5ca590a88f8c7b0",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.032640282064676285,
+            0.006000000052154064,
+            -0.030695458874106407
+          ],
+          "bounds_max": [
+            0.04335230216383934,
+            0.06173449009656906,
+            0.04363352432847023
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ff14e67f318d2b11db816b3ac4af09cd777086554ef9ad3776653d83da6299d7",
+          "uv_and_position_sha256": "9db4716401c71077aed42392c69883b4039edb50726dde5bd02d9278b1d5597d",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.0553312711417675,
+            0.005562381353229284,
+            -0.05906666815280914
+          ],
+          "bounds_max": [
+            0.07424724847078323,
+            0.5641905665397644,
+            0.07444199174642563
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1ee98a63473b3700836d1b906ccabb92cf8525936d549db3a3f4e2be8c0e327a",
+          "uv_and_position_sha256": "fa275803085dcb854e4f0c15895f372d6b813bbe29d15e80e2e8c3332722cc00",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "hay"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat or carbon-storage services are not fabricated inventory items.",
+      "placement": "species-compatible cultivated plot/grassland"
+    },
+    {
+      "id": "PLT-000252",
+      "name": "Switchgrass",
+      "resource_reference": null,
+      "archetype": "switchgrass",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Original energy/forage crop and aquatic forms; common-name taxa pending. Giant kelp forest-like Macrocystis representative differs from generic broad kelp ribbons; Spirulina represents real-scale managed culture surface film (not an individual organism), nominal seedling state means young culture. No gameplay, no manufactured tank, no underground geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 6528,
+          "vertices": 9168
+        },
+        "R0": {
+          "triangles": 762,
+          "vertices": 972
+        },
+        "R1": {
+          "triangles": 252,
+          "vertices": 288
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 90,
+          "vertices": 81
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3807946741580963,
+            0.005052667576819658,
+            -0.35202455520629883
+          ],
+          "bounds_max": [
+            0.3864139914512634,
+            1.390186071395874,
+            0.38499879837036133
+          ],
+          "triangles": 762,
+          "vertices": 1458,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9d78cf36e03fb3debb02f78fb9b6598b07d5984b51e50d923737c100050323e0",
+          "uv_and_position_sha256": "a7412b1bc9f53b0dd83dd056b2c9c5c5da50ade00f979a30b9b451fed8f7e6c1",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.28497573733329773,
+            0.004960780963301659,
+            -0.30623960494995117
+          ],
+          "bounds_max": [
+            0.3864139914512634,
+            1.3023693561553955,
+            0.38499879837036133
+          ],
+          "triangles": 252,
+          "vertices": 516,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9b5f0e0c97ff323617b92eab67839160eb2adf5c10ea1f4bd8cbbfbbe64a47a4",
+          "uv_and_position_sha256": "a5bfbd9f58b94ead1b04ff8167e4af60d4098cf0e4a0ab515816ab9bc4d9ee84",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.2846781015396118,
+            0.005050654988735914,
+            -0.2612932324409485
+          ],
+          "bounds_max": [
+            0.3864139914512634,
+            1.166169285774231,
+            0.38499879837036133
+          ],
+          "triangles": 126,
+          "vertices": 264,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "638f0a1e9d44ef79e23fd29c109d7b2617f2bce93808acee7d57d5f49d98f0f1",
+          "uv_and_position_sha256": "defa9a10f0ac75ab553954b3c3ff355c5f625eb7d16975277dd710347d8baef6",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.08854783326387405,
+            0.00570315308868885,
+            -0.08133211731910706
+          ],
+          "bounds_max": [
+            0.11978834122419357,
+            0.30191570520401,
+            0.11934962868690491
+          ],
+          "triangles": 90,
+          "vertices": 144,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c02f603e6e46702820000dd934d7f22f971445d12b3373a2a8dd2f14c2e22774",
+          "uv_and_position_sha256": "773360e121ad1a7e8a2a28446eb7114a724382c415e4e35ed67af561376b79b6",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.059432387351989746,
+            0.006000000052154064,
+            -0.053370390087366104
+          ],
+          "bounds_max": [
+            0.0785914957523346,
+            0.11663686484098434,
+            0.0775291696190834
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "69a853e778887ae627100ab1c6cabe87247bcf544d987eb2f9b9b995c6571b0e",
+          "uv_and_position_sha256": "83d820832c947431847dc5a78ac898e9bfb9a555bdebf120bcaa9e1bd22dfcdd",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.09939320385456085,
+            0.005067847669124603,
+            -0.10730406641960144
+          ],
+          "bounds_max": [
+            0.13280285894870758,
+            1.061739444732666,
+            0.1314811110496521
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a5bda7ed3eb597717bcfa534d6e91b6f1b35cd7d22757e9c73c880c2b776e176",
+          "uv_and_position_sha256": "16843c30e8882b666a91cfb6dfadec1f18bba5e28f9f08d03bf3990802c35bd8",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "biomass",
+        "habitat"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat or carbon-storage services are not fabricated inventory items.",
+      "placement": "species-compatible cultivated plot/grassland"
+    },
+    {
+      "id": "PLT-000253",
+      "name": "Miscanthus",
+      "resource_reference": null,
+      "archetype": "miscanthus",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Original energy/forage crop and aquatic forms; common-name taxa pending. Giant kelp forest-like Macrocystis representative differs from generic broad kelp ribbons; Spirulina represents real-scale managed culture surface film (not an individual organism), nominal seedling state means young culture. No gameplay, no manufactured tank, no underground geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4256,
+          "vertices": 3824
+        },
+        "R0": {
+          "triangles": 564,
+          "vertices": 570
+        },
+        "R1": {
+          "triangles": 224,
+          "vertices": 228
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 123
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 90,
+          "vertices": 81
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.8422878384590149,
+            0.0037467454094439745,
+            -0.8137786388397217
+          ],
+          "bounds_max": [
+            0.854733943939209,
+            2.291717052459717,
+            0.8516132235527039
+          ],
+          "triangles": 564,
+          "vertices": 768,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1c40b100bfe2e4e32c2299277f4b9a0ecac30ef7d7448c497f1a93130f7807b1",
+          "uv_and_position_sha256": "7a98c6490b40cb48b70818a74a00220cde8e11d3416b2499631552f8de1b55e6",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.6300113797187805,
+            0.003771542338654399,
+            -0.6770908832550049
+          ],
+          "bounds_max": [
+            0.854733943939209,
+            2.159492015838623,
+            0.8516132235527039
+          ],
+          "triangles": 224,
+          "vertices": 360,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ae2757cac302fb3bf5e1cd8948baf4e092e58370119f69f329d61b135f78250c",
+          "uv_and_position_sha256": "28269d04e5d9fc079e14fb8ec292a6ca51d88aeb7e0c9205fd8baabebf77783e",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.6296977996826172,
+            0.003771542338654399,
+            -0.577971339225769
+          ],
+          "bounds_max": [
+            0.854733943939209,
+            2.0272669792175293,
+            0.851603627204895
+          ],
+          "triangles": 126,
+          "vertices": 222,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "dd303fbe24a76b325d502966acf7e6fc4d7bb88ad1f0dfdd489187839906900e",
+          "uv_and_position_sha256": "904682e0e1ece8c7d1c1336d9a4b819e8819f7e6c6126ec5fc1cdcad9f8030e0",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.19551989436149597,
+            0.005360918585211039,
+            -0.1795169562101364
+          ],
+          "bounds_max": [
+            0.26496753096580505,
+            0.454603374004364,
+            0.26400670409202576
+          ],
+          "triangles": 90,
+          "vertices": 144,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b39393ce7a4919e8c2977768743b3a9f021d2bba2a07e528c88643a8333dcc53",
+          "uv_and_position_sha256": "177cdfca8c273b78ad9f4f8074325da6ca67dd369d10a7856cf75ada292e02d6",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.09894533455371857,
+            0.006000000052154064,
+            -0.09209553897380829
+          ],
+          "bounds_max": [
+            0.13226686418056488,
+            0.1762785166501999,
+            0.13072927296161652
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "cbd4ab0766153936026e2d15fe932d1364cbc0785e53b6d7e03a07fcd2b51b51",
+          "uv_and_position_sha256": "d5331e6b886563e32a01a62cb4a809b6942992e08bf5805cf3a9c76ba98f5ed9",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.2520614564418793,
+            0.0039746202528476715,
+            -0.2698879837989807
+          ],
+          "bounds_max": [
+            0.3399181365966797,
+            1.5983669757843018,
+            0.3377074897289276
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c8528930a0396319f509645a89e58f428302ed36ebc8a96a5e092777cda4c4f0",
+          "uv_and_position_sha256": "b40694085d58264d22f07bd2d20d1937cdf8ae029cbb55bd8380d0412e107190",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "biomass"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat or carbon-storage services are not fabricated inventory items.",
+      "placement": "species-compatible cultivated plot/grassland"
+    },
+    {
+      "id": "PLT-000254",
+      "name": "Jatropha",
+      "resource_reference": null,
+      "archetype": "jatropha",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Original energy/forage crop and aquatic forms; common-name taxa pending. Giant kelp forest-like Macrocystis representative differs from generic broad kelp ribbons; Spirulina represents real-scale managed culture surface film (not an individual organism), nominal seedling state means young culture. No gameplay, no manufactured tank, no underground geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 5930,
+          "vertices": 5027
+        },
+        "R0": {
+          "triangles": 890,
+          "vertices": 726
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 232
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 136
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 187,
+          "vertices": 160
+        },
+        "harvested": {
+          "triangles": 28,
+          "vertices": 16
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 40
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -1.5054292678833008,
+            -0.0017034942284226418,
+            -1.4552417993545532
+          ],
+          "bounds_max": [
+            1.7546517848968506,
+            3.41664981842041,
+            1.635308861732483
+          ],
+          "triangles": 890,
+          "vertices": 1830,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "59d9a2a26ff0b4044e00f93dc0bc87b01767aa3c8cdcfc120d7c3039532985b3",
+          "uv_and_position_sha256": "c36d8a8bfc18dca5f37f41cc759eb07bc699260716ec2be6eb9ff5bc54f0777f",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -1.061355471611023,
+            -0.0007327049970626831,
+            -1.3493640422821045
+          ],
+          "bounds_max": [
+            1.6542261838912964,
+            3.405332088470459,
+            1.4619520902633667
+          ],
+          "triangles": 280,
+          "vertices": 592,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1e9461d827ed3b86f3cfd1a65592600409141285b0d1e3306447ac99c09a2a3d",
+          "uv_and_position_sha256": "57c022d6c9955c6b7720947a736b208e0ce3c9b896cc2e6aca35fcc463d76b67",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -1.1718897819519043,
+            -0.0007327049970626831,
+            -1.0984630584716797
+          ],
+          "bounds_max": [
+            1.6042499542236328,
+            3.409154176712036,
+            1.3416087627410889
+          ],
+          "triangles": 176,
+          "vertices": 364,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "192d21161d7bec4419dfc3ba8bdfdc6681449a571183b05a76517e906670cd96",
+          "uv_and_position_sha256": "ba17d6f4f1aea43d9f0f7d36756a58f47e45dda03ef00cfb5e15ff1d9c23520f",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.31722041964530945,
+            0.005240265280008316,
+            -0.4074723422527313
+          ],
+          "bounds_max": [
+            0.5128101706504822,
+            1.0556528568267822,
+            0.4212891459465027
+          ],
+          "triangles": 187,
+          "vertices": 403,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f2f6e55903091c32bf085bda3676839bcb5e9974a732938eca8a00bb0bf45709",
+          "uv_and_position_sha256": "49a0e82a22cc206a0647285a25ff9294f0a79bbf4fd44e5276cfa8bb08d3b17e",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.09779161214828491,
+            -0.03529207035899162,
+            -0.17569974064826965
+          ],
+          "bounds_max": [
+            0.1680472195148468,
+            0.44258812069892883,
+            0.11021322011947632
+          ],
+          "triangles": 28,
+          "vertices": 52,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f9951a25162f5211e30fb67639411119fda6c437fa8a0a6243456965243bcb99",
+          "uv_and_position_sha256": "5d24dbe432951007b09ae57f9399672258511bc94dc5fb4b4aa8f6f8d8ace838",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.9090093374252319,
+            -0.0007327049970626831,
+            -0.8347253799438477
+          ],
+          "bounds_max": [
+            1.3344953060150146,
+            3.2176146507263184,
+            1.12397301197052
+          ],
+          "triangles": 60,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "06da46e0ee897dd13840b28f6942a81b1a560231598ae4bb5b886550efab811e",
+          "uv_and_position_sha256": "f5aa192690d76052fe2408545b2f197aaa7a076e116962c19264557a60163c5c",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "oilseed (toxic; non-food)"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat or carbon-storage services are not fabricated inventory items.",
+      "placement": "species-compatible cultivated plot/grassland",
+      "safety_note": "Toxic non-food oilseed from canonical catalog; visual only, no processing/consumption instruction."
+    },
+    {
+      "id": "PLT-000256",
+      "name": "Eelgrass",
+      "resource_reference": null,
+      "archetype": "eelgrass",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Original energy/forage crop and aquatic forms; common-name taxa pending. Giant kelp forest-like Macrocystis representative differs from generic broad kelp ribbons; Spirulina represents real-scale managed culture surface film (not an individual organism), nominal seedling state means young culture. No gameplay, no manufactured tank, no underground geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1440,
+          "vertices": 1170
+        },
+        "R0": {
+          "triangles": 260,
+          "vertices": 234
+        },
+        "R1": {
+          "triangles": 108,
+          "vertices": 108
+        },
+        "R2": {
+          "triangles": 48,
+          "vertices": 54
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 60,
+          "vertices": 60
+        },
+        "harvested": {
+          "triangles": 48,
+          "vertices": 48
+        },
+        "dead": {
+          "triangles": 108,
+          "vertices": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.1992729753255844,
+            0.002924660686403513,
+            -0.31510189175605774
+          ],
+          "bounds_max": [
+            0.2027021199464798,
+            0.8428370952606201,
+            0.29314759373664856
+          ],
+          "triangles": 260,
+          "vertices": 234,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "533edd48abea2967b7834646debda4b5076b4ebf01f3d5972bbccd0adff19e2b",
+          "uv_and_position_sha256": "c2910852782fadecc473ef5cd193a74ae2096fb39c3b6a1e8d1b234a54a84aa3",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.1767902821302414,
+            0.0029356025625020266,
+            -0.2646702826023102
+          ],
+          "bounds_max": [
+            0.2027021199464798,
+            0.8428235650062561,
+            0.29314759373664856
+          ],
+          "triangles": 108,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7bebcae8d067fcffdf06b7eff0c02694332d47bec361fcc634de7c868e7d680a",
+          "uv_and_position_sha256": "54256060bbec3abe364148d7a04ca8de9a966e3c73429489ae62f4d19b735899",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.15956102311611176,
+            0.0029411979485303164,
+            -0.26251378655433655
+          ],
+          "bounds_max": [
+            0.2027021199464798,
+            0.8428235650062561,
+            0.27269989252090454
+          ],
+          "triangles": 48,
+          "vertices": 54,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ddd6023d079af8e5d3991f01b13f2b8ee6d08c9ab942c74c9388f5d9441b5579",
+          "uv_and_position_sha256": "6f2807364a6ded4ede7f8bbe9d59810cac5ba5239297d638cb8bc40181441c12",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.049760475754737854,
+            0.0029406752437353134,
+            -0.08155640214681625
+          ],
+          "bounds_max": [
+            0.06313326209783554,
+            0.2612917125225067,
+            0.08460723608732224
+          ],
+          "triangles": 60,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "be7bf2ee8c5e31d7bc775e1ff5e76b63ee099c051e6b4b8aa54a2d5f569c8e92",
+          "uv_and_position_sha256": "e3c301cb124a950ebff50ca5a2ea86926c3c376453bcbd4e3ba166aa66bc8213",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.03531920164823532,
+            0.00295146438293159,
+            -0.03707165643572807
+          ],
+          "bounds_max": [
+            0.04335789382457733,
+            0.05164678394794464,
+            0.0444193109869957
+          ],
+          "triangles": 48,
+          "vertices": 48,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "8e81318fdd7bd2b2dd3ef3706ee5f1b171981df6c0a7559ebbf2105e0550e3e3",
+          "uv_and_position_sha256": "9baacafdfe71500be1710c414a60b22027c071dc359ba77104ae6ac5c7317b97",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.30153679847717285,
+            0.002864292124286294,
+            -0.29603496193885803
+          ],
+          "bounds_max": [
+            0.3061000406742096,
+            0.21513095498085022,
+            0.3049602210521698
+          ],
+          "triangles": 108,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "dd76cf6949347ffc52c14875dac7606fab24ed7dda0cf214e691b84eccc372d6",
+          "uv_and_position_sha256": "752c80bd12d941997e88544f9a56b41a97ec961d387330b4bed0f50b0251b0cd",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "carbon storage",
+        "fish nursery"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat or carbon-storage services are not fabricated inventory items.",
+      "placement": "sunlit marine substrate with suitable salinity and water depth; no water surface mesh"
+    },
+    {
+      "id": "PLT-000257",
+      "name": "Kelp giant",
+      "resource_reference": null,
+      "archetype": "giant_kelp",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Original energy/forage crop and aquatic forms; common-name taxa pending. Giant kelp forest-like Macrocystis representative differs from generic broad kelp ribbons; Spirulina represents real-scale managed culture surface film (not an individual organism), nominal seedling state means young culture. No gameplay, no manufactured tank, no underground geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 7640,
+          "vertices": 5346
+        },
+        "R0": {
+          "triangles": 860,
+          "vertices": 627
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 216
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 124
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 276,
+          "vertices": 216
+        },
+        "harvested": {
+          "triangles": 60,
+          "vertices": 36
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -2.9968929290771484,
+            0.005000002682209015,
+            -3.1922154426574707
+          ],
+          "bounds_max": [
+            3.099444627761841,
+            12.86479377746582,
+            3.215432643890381
+          ],
+          "triangles": 860,
+          "vertices": 1263,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9b2f66a5b94f89d3cfb8094b6c27796e5073db3b5fd2f6ec16b6317aece4b118",
+          "uv_and_position_sha256": "011562fcd3af4e57d48010d8b48758458026cad59d398b8946e19d3993ff7677",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -3.042142629623413,
+            0.005000002682209015,
+            -3.39856219291687
+          ],
+          "bounds_max": [
+            3.404599905014038,
+            13.358586311340332,
+            2.596402645111084
+          ],
+          "triangles": 276,
+          "vertices": 444,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "98f3046d7b5a747366221b598541b499aa198bd9aa0869f4eef723a7eb6f5649",
+          "uv_and_position_sha256": "c3f53974a5866a85ae43a46254a2b296d4aec308065b8b1e17eea96c22b4b501",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -3.5144598484039307,
+            0.005000002682209015,
+            -2.1791415214538574
+          ],
+          "bounds_max": [
+            2.770292282104492,
+            12.098520278930664,
+            2.549461841583252
+          ],
+          "triangles": 172,
+          "vertices": 304,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "90e5a6010bf88ef637678f012b1b3aa7d979d2f169c176609a07bd85ec830f4e",
+          "uv_and_position_sha256": "b91e90b073caffd954cbf53f1dc0f550fe98209a4a11bfd6bda5cdad09ce2406",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.9430774450302124,
+            0.001550000160932541,
+            -1.0535997152328491
+          ],
+          "bounds_max": [
+            1.055537223815918,
+            4.145347595214844,
+            0.8049386143684387
+          ],
+          "triangles": 276,
+          "vertices": 444,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5e225ec1d28899c548a5a5ddefad91199c9dff9f8948d159e1d1c43b45255ef4",
+          "uv_and_position_sha256": "7f53580c69902208792a74f2f368ac5b558c0411ba4c44d4c7f8e9f83b5eabd2",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.34325936436653137,
+            0.005000002682209015,
+            -0.31725937128067017
+          ],
+          "bounds_max": [
+            0.46445122361183167,
+            1.1285127401351929,
+            0.257999986410141
+          ],
+          "triangles": 60,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "80cdc5c9dbb17ead85824578822e0dccbd4bea363e8f1d6f3e33c76fd212bdbb",
+          "uv_and_position_sha256": "9318992e1514de2f01f6670e80ec584bba85c9a7672838d6f4e921b152ee1e3a",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -1.4719806909561157,
+            0.005000002682209015,
+            -1.3522876501083374
+          ],
+          "bounds_max": [
+            1.990138053894043,
+            4.7756266593933105,
+            0.257999986410141
+          ],
+          "triangles": 60,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "37b47fc9fe65e930accccad702fb5d53ea94722b0d0d9887aaa052546c79eaf3",
+          "uv_and_position_sha256": "e7f31b8dae04e86fccaf84b28123f1c19a6951473e45375c22d25dc62ab6a961",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "algal biomass",
+        "marine habitat"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat or carbon-storage services are not fabricated inventory items.",
+      "placement": "sunlit marine substrate with suitable salinity and water depth; no water surface mesh",
+      "taxon_note": "Distinct giant Macrocystis-like forest-growth archetype with long stipes and paired buoyancy bulbs; prior PLT178 generic kelp has broad ribbons without this architecture. Exact taxon uncalibrated."
+    },
+    {
+      "id": "PLT-000258",
+      "name": "Spirulina culture",
+      "resource_reference": null,
+      "archetype": "spirulina_culture",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Original energy/forage crop and aquatic forms; common-name taxa pending. Giant kelp forest-like Macrocystis representative differs from generic broad kelp ribbons; Spirulina represents real-scale managed culture surface film (not an individual organism), nominal seedling state means young culture. No gameplay, no manufactured tank, no underground geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 98,
+          "vertices": 64
+        },
+        "R0": {
+          "triangles": 32,
+          "vertices": 25
+        },
+        "R1": {
+          "triangles": 8,
+          "vertices": 9
+        },
+        "R2": {
+          "triangles": 2,
+          "vertices": 4
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 8,
+          "vertices": 9
+        },
+        "harvested": {
+          "triangles": 8,
+          "vertices": 9
+        },
+        "dead": {
+          "triangles": 8,
+          "vertices": 9
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.520799994468689,
+            0.006099538877606392,
+            -0.4270560145378113
+          ],
+          "bounds_max": [
+            0.520799994468689,
+            0.009900460951030254,
+            0.4270560145378113
+          ],
+          "triangles": 32,
+          "vertices": 64,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9227b0985588d72b7d23586a36150a4db9e771ed71e50b0bb079d77555d17234",
+          "uv_and_position_sha256": "454cf46c931e59da30252756675f227b23e496fe405f96fe36c9713a33c05b28",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.520799994468689,
+            0.006699824705719948,
+            -0.4270560145378113
+          ],
+          "bounds_max": [
+            0.520799994468689,
+            0.009300175122916698,
+            0.4270560145378113
+          ],
+          "triangles": 8,
+          "vertices": 9,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "53c53d4dd2a3386dea89940dc862d8dac05b4299414f260ba91eadaaa530abb2",
+          "uv_and_position_sha256": "04a42634bbcbdde1182583e13209e3ce6cc27b962f2faef1f9159b49a4648e3d",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.520799994468689,
+            0.009300175122916698,
+            -0.4270560145378113
+          ],
+          "bounds_max": [
+            0.520799994468689,
+            0.009300175122916698,
+            0.4270560145378113
+          ],
+          "triangles": 2,
+          "vertices": 4,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b3892a4339e71a8d127144a20e45b8d0252d4b50e1aecd856a15ee31719d81d7",
+          "uv_and_position_sha256": "a15777c89d79607df9de2fdc32b98fcc17db34289935d7ba205abbdddf133aa9",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.16144800186157227,
+            0.00207694573327899,
+            -0.13238735496997833
+          ],
+          "bounds_max": [
+            0.16144800186157227,
+            0.0028830543160438538,
+            0.13238735496997833
+          ],
+          "triangles": 8,
+          "vertices": 9,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "04634253a2ad148681706ae61b953b0a5354f94f8c70bbc7aa170aceecdfc9e7",
+          "uv_and_position_sha256": "bff88c498229412983f979476502b1eb481866b7d3a9f42cfbe7ce17bed4bb5e",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.24639999866485596,
+            0.006699824705719948,
+            -0.20204800367355347
+          ],
+          "bounds_max": [
+            0.24639999866485596,
+            0.009300175122916698,
+            0.20204800367355347
+          ],
+          "triangles": 8,
+          "vertices": 9,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d120c9fd5e4efd5f68169e7d4c63da7a2d7f4637e448812fb99b33b8513dc4df",
+          "uv_and_position_sha256": "d0e18360f245cd954234f0a9b7bedfc726310b1993db1d93f7961644f4318602",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.520799994468689,
+            0.006699824705719948,
+            -0.4270560145378113
+          ],
+          "bounds_max": [
+            0.520799994468689,
+            0.009300175122916698,
+            0.4270560145378113
+          ],
+          "triangles": 8,
+          "vertices": 9,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "53c53d4dd2a3386dea89940dc862d8dac05b4299414f260ba91eadaaa530abb2",
+          "uv_and_position_sha256": "662fd4a0affaf4925de3c301b9d193c03a4762223ee3fc1821e656626576deb1",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "managed culture biomass"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat or carbon-storage services are not fabricated inventory items.",
+      "placement": "managed aquatic culture surface layer, not terrestrial spawn; ecological model pending",
+      "taxon_note": "Cyanobacteria, not a plant. Only real-scale visible culture concentration film, no individual giant filaments, roots, flowers, tank or terrestrial placement. Source seedling label means young culture; harvested means depleted film, dead means stressed/dry residue."
+    },
+    {
+      "id": "PLT-000259",
+      "name": "Hornwort",
+      "resource_reference": null,
+      "archetype": "hornwort",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Original energy/forage crop and aquatic forms; common-name taxa pending. Giant kelp forest-like Macrocystis representative differs from generic broad kelp ribbons; Spirulina represents real-scale managed culture surface film (not an individual organism), nominal seedling state means young culture. No gameplay, no manufactured tank, no underground geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 28938,
+          "vertices": 28925
+        },
+        "R0": {
+          "triangles": 710,
+          "vertices": 785
+        },
+        "R1": {
+          "triangles": 248,
+          "vertices": 240
+        },
+        "R2": {
+          "triangles": 114,
+          "vertices": 105
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 186,
+          "vertices": 180
+        },
+        "harvested": {
+          "triangles": 56,
+          "vertices": 36
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.35602810978889465,
+            0.005987066775560379,
+            -0.3594021201133728
+          ],
+          "bounds_max": [
+            0.35811108350753784,
+            1.115015983581543,
+            0.35838213562965393
+          ],
+          "triangles": 710,
+          "vertices": 890,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "2e5b24b026789d96b10439c80205f8350fa9237f029fef063d4847db5f25be1e",
+          "uv_and_position_sha256": "3dc7133560dc01302105fa5e6866289541c4d1d89f6d4ddda9c310bb911736f8",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.2435283064842224,
+            0.005987066775560379,
+            -0.244609072804451
+          ],
+          "bounds_max": [
+            0.30798763036727905,
+            1.0664160251617432,
+            0.30982688069343567
+          ],
+          "triangles": 248,
+          "vertices": 324,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "34415d82b139236d80d02f193fc85352aa4eb0b45378babfa0d6c49e0af72349",
+          "uv_and_position_sha256": "f2bc30cc85e36a342715c6049fc47b06690b4d0a1ac838ef6a4c311cf1e57b44",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.26940372586250305,
+            0.005987066775560379,
+            -0.23393040895462036
+          ],
+          "bounds_max": [
+            0.2792157530784607,
+            0.9616560339927673,
+            0.270138144493103
+          ],
+          "triangles": 114,
+          "vertices": 168,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5be6c303b24b0fbb3122506e7adb356a85be24ffe8d20a07fc925097cf4f505b",
+          "uv_and_position_sha256": "df0cf5c8d064535eb40103a3feefd1f3a06eccbcdde35ac9a0964cbf7d91cd8b",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.07549377530813217,
+            0.007343210745602846,
+            -0.0724862813949585
+          ],
+          "bounds_max": [
+            0.0954761654138565,
+            0.29827892780303955,
+            0.0960463285446167
+          ],
+          "triangles": 186,
+          "vertices": 243,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "14683bbcb5eeb9e9d6bbf6cf34bc0bb711523dc77a3166004456c2d50d625f89",
+          "uv_and_position_sha256": "0a68bf94451a06c1e8dac608539fa2faeb0c318b5feafe3003256019071ef449",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.051197152584791183,
+            0.0043725729919970036,
+            -0.054941996932029724
+          ],
+          "bounds_max": [
+            0.06840267777442932,
+            0.10873135179281235,
+            0.06863722950220108
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "45f3aa753a5e01ce6bafec265d2d62a1c5e33d627f63c3e3d4a33e0e94032dd1",
+          "uv_and_position_sha256": "407c57d40dae70c0f9ef1771fcc7380cb82c591db171633a47eb7b81eed8b2c1",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.12369930744171143,
+            0.005987066775560379,
+            -0.13289497792720795
+          ],
+          "bounds_max": [
+            0.16682103276252747,
+            1.0371593236923218,
+            0.16672246158123016
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b34dd11d299887775b88c5151e4bba446e8c09a6740461a8b9f419469b3062cd",
+          "uv_and_position_sha256": "8c7d3c83e2b86eed2fb2a4b86946f952a42485af06956e68781948def2e0b303",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "aquatic habitat"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat or carbon-storage services are not fabricated inventory items.",
+      "placement": "appropriate aquatic freshwater water column or floating surface; no water-body mesh"
+    },
+    {
+      "id": "PLT-000260",
+      "name": "Water hyacinth",
+      "resource_reference": null,
+      "archetype": "water_hyacinth",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Original energy/forage crop and aquatic forms; common-name taxa pending. Giant kelp forest-like Macrocystis representative differs from generic broad kelp ribbons; Spirulina represents real-scale managed culture surface film (not an individual organism), nominal seedling state means young culture. No gameplay, no manufactured tank, no underground geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2448,
+          "vertices": 2624
+        },
+        "R0": {
+          "triangles": 622,
+          "vertices": 657
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 259
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 128
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 144,
+          "vertices": 108
+        },
+        "harvested": {
+          "triangles": 84,
+          "vertices": 54
+        },
+        "dead": {
+          "triangles": 140,
+          "vertices": 90
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3881984353065491,
+            -0.006763691082596779,
+            -0.38108041882514954
+          ],
+          "bounds_max": [
+            0.3939000070095062,
+            0.4705379009246826,
+            0.3924729824066162
+          ],
+          "triangles": 622,
+          "vertices": 1128,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "efdc51cc70b1dbedf2bdad3781ec3981fec90da4239de415d6cf513c13878bf2",
+          "uv_and_position_sha256": "4ad3b4158d98e451145dc8691c66c8a96653ece056b97474e15e8796b02a202d",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.3881984353065491,
+            -0.006763691082596779,
+            -0.3121892213821411
+          ],
+          "bounds_max": [
+            0.3939000070095062,
+            0.47056347131729126,
+            0.3924729824066162
+          ],
+          "triangles": 256,
+          "vertices": 463,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "25eb8ad00243a095ac54068d40a80385836c00725a659f561f57248a3ea52abe",
+          "uv_and_position_sha256": "3e339fadd8dcb41b975ee220cfbcdbab55ccb1825820ab3f347e22d6375e4e10",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.2901931703090668,
+            -0.006763691082596779,
+            -0.31190547347068787
+          ],
+          "bounds_max": [
+            0.3939000070095062,
+            0.47054344415664673,
+            0.39245739579200745
+          ],
+          "triangles": 188,
+          "vertices": 344,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ebd3246cbacf9189731cdc9633e46dd4cfa29d937a41a05bae4f43346be6a581",
+          "uv_and_position_sha256": "683ddf2f7e63862dc8d520234f4b225bc6f12d1cb425756742f36742f9483889",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.09027789533138275,
+            0.0018779560923576355,
+            -0.0969744622707367
+          ],
+          "bounds_max": [
+            0.12210900336503983,
+            0.10363700240850449,
+            0.12167736887931824
+          ],
+          "triangles": 144,
+          "vertices": 252,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f70df477ddad33cba20073da3f5e1645167208d8845a90357840f4c458d561fd",
+          "uv_and_position_sha256": "3b7430062683416105be3761bebf113e525e2b74c38bc21a807a6448b6771375",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.07834962010383606,
+            -0.031877998262643814,
+            -0.07567788660526276
+          ],
+          "bounds_max": [
+            0.08509799838066101,
+            0.06881700456142426,
+            0.09468631446361542
+          ],
+          "triangles": 84,
+          "vertices": 162,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e84c6072a1eb87268553d3cfd838e2040a8c112ed8df45fc23307fa88b1e6cc0",
+          "uv_and_position_sha256": "38959df65b0a51dfb2d004475736100cf9d8835584c3c853a7d703d379337b34",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.1886879801750183,
+            -0.006763691082596779,
+            -0.148867666721344
+          ],
+          "bounds_max": [
+            0.18874715268611908,
+            0.24442580342292786,
+            0.1919732391834259
+          ],
+          "triangles": 140,
+          "vertices": 270,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "35961cb3860ed18ac56513e0e7b98a3ad2084787a1fd1b8cbfac1194fb6fb13a",
+          "uv_and_position_sha256": "c24020f31e3a35ea27cfe822e9503d0ce5b0e1e9bf347c08c458d61220406d3e",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "fiber",
+        "invasive biomass"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat or carbon-storage services are not fabricated inventory items.",
+      "placement": "appropriate aquatic freshwater water column or floating surface; no water-body mesh"
+    },
+    {
+      "id": "PLT-000262",
+      "name": "Taro",
+      "resource_reference": null,
+      "archetype": "taro",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Original energy/forage crop and aquatic forms; common-name taxa pending. Giant kelp forest-like Macrocystis representative differs from generic broad kelp ribbons; Spirulina represents real-scale managed culture surface film (not an individual organism), nominal seedling state means young culture. No gameplay, no manufactured tank, no underground geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1020,
+          "vertices": 780
+        },
+        "R0": {
+          "triangles": 328,
+          "vertices": 248
+        },
+        "R1": {
+          "triangles": 150,
+          "vertices": 115
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 84
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 90,
+          "vertices": 69
+        },
+        "harvested": {
+          "triangles": 60,
+          "vertices": 36
+        },
+        "dead": {
+          "triangles": 100,
+          "vertices": 60
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.7987563014030457,
+            -0.0019500944763422012,
+            -0.8052971363067627
+          ],
+          "bounds_max": [
+            0.8388964533805847,
+            1.2796831130981445,
+            0.8663512468338013
+          ],
+          "triangles": 328,
+          "vertices": 528,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b5ee706e1529beab9298b35414952759bb000249d07e35885908c681ae8a62c2",
+          "uv_and_position_sha256": "1c5466474541c0e69025709e805aeed9fee8295a6c9e10a9083e531af2290694",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.7927715182304382,
+            -0.0019184742122888565,
+            -0.8165987730026245
+          ],
+          "bounds_max": [
+            0.804535984992981,
+            1.2855719327926636,
+            0.8015894889831543
+          ],
+          "triangles": 150,
+          "vertices": 235,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5cb47c76615576ed8c5069772c305bbc703bf8defa47049b03e6f2dcc6993689",
+          "uv_and_position_sha256": "080b1f2403d06c3bfe39f8374719ec6f442d2b774f1b7d30a53882be0d1327ea",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.7865422964096069,
+            -0.0019184742122888565,
+            -0.814447820186615
+          ],
+          "bounds_max": [
+            0.804535984992981,
+            1.288725733757019,
+            0.8015894889831543
+          ],
+          "triangles": 112,
+          "vertices": 180,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "abb83d7dd6032f7a8a02ba2e96f0025fc436757b65bb3e0e26d6f8155489292a",
+          "uv_and_position_sha256": "4f09a8fa4d2cbe6cbd4f9c28586f5b6ee504577690f019892d449329db31257f",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.2429424673318863,
+            0.004796102177351713,
+            -0.2320186346769333
+          ],
+          "bounds_max": [
+            0.24940615892410278,
+            0.3985273241996765,
+            0.2484927475452423
+          ],
+          "triangles": 90,
+          "vertices": 141,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e8bb459a3d162dcce82fce77084a9726ad9755aec8dc8ffbc238ed084fb6bd94",
+          "uv_and_position_sha256": "258d9fa2c488f0f402be99e1302a4703a166b825c71ce14bce57adc9e9719866",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.09250076860189438,
+            -0.009551334194839,
+            -0.0861835926771164
+          ],
+          "bounds_max": [
+            0.12218039482831955,
+            0.13405779004096985,
+            0.11882222443819046
+          ],
+          "triangles": 60,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a317fd4e01a73fb3fd0aff631e896c8098f9f42bfc119b2fba372f4e2ef2d77f",
+          "uv_and_position_sha256": "67bda74252993c4819e30a3cfdba61acc0cec4147c3c0538dbd8ad57c895dd0f",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.35998886823654175,
+            -0.0019184742122888565,
+            -0.381534606218338
+          ],
+          "bounds_max": [
+            0.3640041649341583,
+            1.207772970199585,
+            0.361001193523407
+          ],
+          "triangles": 100,
+          "vertices": 180,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "220afd3430f395eed1e4a9fe3b7ec259ae09cf406230699a964552966a01dbe1",
+          "uv_and_position_sha256": "4d7d3b499505f5213c5ecd3527dd966cb280f121b1e28873bf782f72e3846d3d",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "corms",
+        "leaves when prepared"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat or carbon-storage services are not fabricated inventory items.",
+      "placement": "suitable wetland cultivation site; underground corm not included"
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Original exterior botanical architecture, two shared atlases; no gameplay or physical FPS measurement.",
+  "verification": {
+    "runtime_meshes": 60,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 2,
+    "maximum_surfaces_per_model": 2,
+    "foliage_cutoff": 0.42,
+    "far_geometry": "Original grass panicles, aquatic ribbon/blade, stipe and flower geometry; masked world-space Miscanthus plumes and real-scale Spirulina concentration film only. No camera-facing billboard.",
+    "actual_godot_import": 60,
+    "r0_triangle_budget": 900,
+    "r1_triangle_budget": 300,
+    "r2_triangle_budget": 200,
+    "physical_android_fps": "Unmeasured; no gameplay implementation.",
+    "source_reopen": "70 meshes (10 master, 60 runtime/state), two packed textures; verified by reopen check.",
+    "visual_review": "Actual master and exported near/middle/far, juvenile, postharvest, dead and projected 32px views reviewed.",
+    "plant_identity": "Ryegrass slender alternate flattened spikelets; switchgrass airy branched seed panicle; Miscanthus tall arching leaves and light feathery plume; Jatropha woody palmate shrub/capsules (non-food toxic oilseed); eelgrass submerged narrow ribbon blades; giant kelp tall branching stipes with buoyancy bulbs and lateral blades; Spirulina real-scale managed culture film, not plant/giant microbes; hornwort underwater forked whorls; floating water hyacinth swollen petioles and purple flower racemes; taro thick petioles and large peltate heart-shaped leaves. Representative common-name archetypes only, no calibrated taxa or simulation.",
+    "glb_sha256": "76d2377e97c25df7a69a804f83f2af7532d957ae2749378ce189fd779153688a",
+    "blend_sha256": "97336588aa4cc6d3243ece9b67878087b945046af59ca3b7d234384412ebc55b"
+  },
+  "map_atlas": {
+    "file": "Energy_Aquatic_Flora_024_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "PLT-000251": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "PLT-000252": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "PLT-000253": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "PLT-000254": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "PLT-000256": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "PLT-000257": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "PLT-000258": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "PLT-000259": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "PLT-000260": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "PLT-000262": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "Actual R0 export round-trip renders; transparent background"
+  },
+  "shared_visual_aliases": {
+    "PLT-000255": {
+      "alias_of": "PLT-000185",
+      "reason": "Duckweed is the same floating biomass patch visual as duckweed biomass.",
+      "resource_references": [
+        "duckweed_biomass"
+      ],
+      "resource_names_pending": [
+        "aquatic biomass",
+        "animal feed where safe"
+      ]
+    },
+    "PLT-000261": {
+      "alias_of": "PLT-000183",
+      "reason": "Water chestnut wetland crop with edible corms shares existing water chestnut corm plant visual; Eleocharis-like common-name representative.",
+      "resource_references": [
+        "water_chestnut_corms"
+      ],
+      "resource_names_pending": []
+    }
+  }
+}

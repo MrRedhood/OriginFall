@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "CapeBuffalo_RIGGED.blend",
+  "parts": [
+    {
+      "path": "CapeBuffalo_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "e3f823de50545a26b250c7e185a601b4fec398c61ffa75d3a17877dd9edca9fc"
+    },
+    {
+      "path": "CapeBuffalo_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "f1eead634a0064e9cfdfd1d0b6add76ff9e6efdcf7e79af5c99725b8d16625d3"
+    },
+    {
+      "path": "CapeBuffalo_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "796bfd4b5c5ad2b505057227bf5507e00cd6bd7fe4bbdba87a355d9b866dc0fc"
+    },
+    {
+      "path": "CapeBuffalo_RIGGED.blend.part04",
+      "size": 2763386,
+      "sha256": "e33cf9cf02e3afe98fbe69647c508a2631d2eb77799a97ddea1737c1ff741f1b"
+    }
+  ],
+  "size": 13263386,
+  "sha256": "4e576926da24c09ff040e2729a1193c0bf190be2a1c7c29c10bf06cbdce363ff",
+  "note": "Lossless transport parts; join and verify before opening."
+}
