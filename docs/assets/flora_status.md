@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 190.** Source profiles PLT-000001–000202 (twelve shared visual aliases, 190 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 200.** Source profiles PLT-000001–000217 (seventeen shared visual aliases, 200 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -376,3 +376,25 @@ No new shared visual aliases. All ten resource IDs pending source registry mappi
 [Editable Blender source](../../assets/blender/flora/Forest_Coastal_Ornamental_Flora_019.blend) · [Runtime GLB](../../assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb) · [Actual master and R0 sheet](../../assets/qa/forest_coastal_ornamental_flora_019_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/forest_coastal_ornamental_flora_019_lods.jpg) · [Growth state sheet](../../assets/qa/forest_coastal_ornamental_flora_019_states.jpg) · [32px projection](../../assets/qa/forest_coastal_ornamental_flora_019_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Forest_Coastal_Ornamental_Flora_019_map.png) · [Validation manifest](../../assets/qa/forest_coastal_ornamental_flora_019_manifest.json).
 
 Original forest/coastal/ornamental trees with distinct architectures, leaf/flower textures and bark atlas. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with species-specific masked world-space canopy sprays (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
+
+
+## Batch 019: tropical trees, arid succulents and shrubs
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000203 | Moringa | 632 | 276 | 152 | moringa; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000206 | Avocado tree | 776 | 276 | 152 | avocado; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000208 | Papaya plant | 455 | 188 | 137 | papaya; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000209 | Dragon fruit cactus | 392 | 148 | 90 | dragon_fruit; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000211 | Saguaro cactus | 444 | 140 | 112 | saguaro; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000212 | Agave | 528 | 224 | 140 | agave; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000217 | Gorse | 700 | 248 | 186 | gorse; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000214 | Creosote bush | 686 | 248 | 186 | creosote; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000215 | Sagebrush | 686 | 248 | 186 | sagebrush; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000216 | Heather | 686 | 248 | 186 | heather; mature, juvenile, postharvest, dead. |
+
+Shared visuals (not new primaries): PLT204 Breadfruit tree → PLT021, PLT205 Jackfruit tree → PLT022, PLT207 Guava tree → PLT023, PLT210 Prickly pear cactus → PLT025; PLT213 Aloe vera → PLT065. Existing harvest IDs remain separate; new output IDs remain pending.
+
+[Editable Blender source](../../assets/blender/flora/Tropical_Arid_Shrub_Flora_020.blend) · [Runtime GLB](../../assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb) · [Actual master and R0 sheet](../../assets/qa/tropical_arid_shrub_flora_020_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/tropical_arid_shrub_flora_020_lods.jpg) · [Growth state sheet](../../assets/qa/tropical_arid_shrub_flora_020_states.jpg) · [32px projection](../../assets/qa/tropical_arid_shrub_flora_020_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Tropical_Arid_Shrub_Flora_020_map.png) · [Validation manifest](../../assets/qa/tropical_arid_shrub_flora_020_manifest.json).
+
+Original tropical woody plants, papaya, climbing and columnar cacti, thick succulent rosettes, dryland shrubs and heath plants with distinct exterior forms. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with species-specific masked world-space tree/shrub foliage, closed cactus and succulent geometry (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
