@@ -147,6 +147,13 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Well intermediate LOD QA](assets/qa/distance_lod_004_well_mid_comparison.jpg): R1 769 triangles, real round-trip validation and unchanged original source masters/atlas. The original R2 750 remains pending; do not count discarded candidate.
 
+- [Batch 025 Blender source](assets/blender/buildings/Metal_Finishing_025.blend), [Android GLB](assets/runtime/buildings/Metal_Finishing_025.glb), [intact renders](assets/qa/metal_finishing_025_contact.jpg), [condition sheet](assets/qa/metal_finishing_025_states.jpg), [R3 map atlas](assets/runtime/map_icons/Metal_Finishing_025_map.png), [QA manifest](assets/qa/metal_finishing_025_manifest.json), [authoring script](assets/authoring/metal_finishing_025.py), [state QA render](assets/authoring/render_metal_finishing_025_states.py): BLD-000241–000250, Metal Finishing 025. Use named meshes, not entire library scene; no game simulation.
+
+- [Metal finishing intermediate/far LOD QA](assets/qa/metal_finishing_025_lods.jpg), [LOD renderer](assets/authoring/render_metal_finishing_025_lods.py): original civil workshop silhouettes retain their exterior access, material palette and massing.
+
+- Flora PLT-000001–000010: [editable Blender source](assets/blender/flora/Wild_Fruits_Flora_001.blend), [runtime GLB](assets/runtime/flora/Wild_Fruits_Flora_001.glb), [flora registry](docs/assets/flora_status.md), [actual master and R0](assets/qa/wild_fruits_flora_001_contact.jpg), [actual R1/R2](assets/qa/wild_fruits_flora_001_lods.jpg), [states](assets/qa/wild_fruits_flora_001_states.jpg), [32px projection](assets/qa/wild_fruits_flora_001_projected_small.jpg), [map atlas](assets/runtime/map_icons/Wild_Fruits_Flora_001_map.png), [manifest](assets/qa/wild_fruits_flora_001_manifest.json). Count primary mature plant once; map and growth states are not extra primaries. R2 is tiny-size-only masked/unlit baked view geometry, R0/R1 real branches/foliage; avoid loading masters. Flower/stress/season/simulation and physical Android profiling pending.
+- Flora reproducible authoring: assets/authoring/flora/ includes make_atlas.py original texture creation, build_flora.py Blender geometry, bake_far_flora.py neutral actual captures, pack_far_flora.py atlas packing/calibration, merge_far_flora.py final source/GLB integration, check_flora.gd Godot import, validate_flora.py buffer verification, render_exported_flora.py actual round-trip GLB renders. First build source geometry, bake and pack neutral far atlas, merge GLB, render actual, then optional pack calibration from actual R0/R2 render and merge again; use validated source IDs and material budgets.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
