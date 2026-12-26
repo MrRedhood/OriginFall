@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 1120.** 6720 named runtime meshes, plus 1120 transparent map icons (all 1120 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 1140.** 6840 named runtime meshes, plus 1140 transparent map icons (all 1140 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 33. Combined primary asset count: 1701.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 34. Combined primary asset count: 1742.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -2133,7 +2133,7 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Mine_Safety_Stations_110.blend) · [Runtime GLB](../../assets/runtime/buildings/Mine_Safety_Stations_110.glb) · [Actual intact sheet](../../assets/qa/mine_safety_stations_110_contact.jpg) · [Condition sheet](../../assets/qa/mine_safety_stations_110_states.jpg) · [Distance LOD sheet](../../assets/qa/mine_safety_stations_110_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Mine_Safety_Stations_110_map.png) · [QA manifest](../../assets/qa/mine_safety_stations_110_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original inert check-in/refuge exterior designs, covered/rest courtyards and decorative geological setting, no operational safety engineering. No game simulation or physical-device FPS.
 
-**Vehicle exteriors:** 20 unique civilian VEH primary, 100 static mesh nodes, far route-token only, fifteen decorative motion clips. [Status](vehicle_status.md), [crosswalk](vehicle_visual_crosswalk.csv). No real mechanics, rider/transport/gameplay.
+**Vehicle exteriors:** 40 unique civilian VEH primary, 200 static mesh nodes, far route-token only, thirty-five decorative motion clips. [Status](vehicle_status.md), [crosswalk](vehicle_visual_crosswalk.csv). No real mechanics, rider/transport/gameplay.
 
 
 
@@ -2173,6 +2173,44 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Records_Halls_112.blend) · [Runtime GLB](../../assets/runtime/buildings/Records_Halls_112.glb) · [Actual intact sheet](../../assets/qa/records_halls_112_contact.jpg) · [Condition sheet](../../assets/qa/records_halls_112_states.jpg) · [Distance LOD sheet](../../assets/qa/records_halls_112_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Records_Halls_112_map.png) · [QA manifest](../../assets/qa/records_halls_112_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original distinct archive civic exteriors, narrow opaque windows, vaults, towers and regional porticoes; no interior or operation. No game simulation or physical-device FPS.
 
+
+
+## ✅ Created primary exterior shells (Batch 113: Public Service Centers)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001121 | Village Public Service Center | 628 | 512 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001122 | Town Public Service Center | 568 | 484 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001123 | City Public Service Center | 770 | 638 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001124 | Regional Public Service Center | 876 | 656 | 176 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001125 | Trade Public Service Center | 508 | 400 | 102 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001126 | Water Public Service Center | 532 | 444 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001127 | Agricultural Public Service Center | 568 | 452 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001128 | Industrial Public Service Center | 636 | 528 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001129 | Health Public Service Center | 574 | 514 | 134 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001130 | Emergency Public Service Center | 714 | 582 | 146 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Public_Service_Centers_113.blend) · [Runtime GLB](../../assets/runtime/buildings/Public_Service_Centers_113.glb) · [Actual intact sheet](../../assets/qa/public_service_centers_113_contact.jpg) · [Condition sheet](../../assets/qa/public_service_centers_113_states.jpg) · [Distance LOD sheet](../../assets/qa/public_service_centers_113_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Public_Service_Centers_113_map.png) · [QA manifest](../../assets/qa/public_service_centers_113_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original diverse civilian civic service exterior shells and public colonnades; no functions or interiors. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 114: Inspection Offices)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001131 | Village Inspection Office | 504 | 400 | 100 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001132 | Town Inspection Office | 670 | 494 | 166 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001133 | City Inspection Office | 684 | 540 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001134 | Regional Inspection Office | 644 | 468 | 180 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001135 | Trade Inspection Office | 500 | 380 | 98 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001136 | Water Inspection Office | 584 | 484 | 134 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001137 | Agricultural Inspection Office | 532 | 432 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001138 | Industrial Inspection Office | 630 | 510 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001139 | Health Inspection Office | 536 | 444 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001140 | Emergency Inspection Office | 660 | 516 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Inspection_Offices_114.blend) · [Runtime GLB](../../assets/runtime/buildings/Inspection_Offices_114.glb) · [Actual intact sheet](../../assets/qa/inspection_offices_114_contact.jpg) · [Condition sheet](../../assets/qa/inspection_offices_114_states.jpg) · [Distance LOD sheet](../../assets/qa/inspection_offices_114_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Inspection_Offices_114_map.png) · [QA manifest](../../assets/qa/inspection_offices_114_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original civilian office shells and decorative observation bays; no inspection procedures or actual operations. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001121 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001141 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

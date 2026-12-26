@@ -1,0 +1,1573 @@
+{
+  "pack": "Inspection Offices 114",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001131",
+      "name": "Village Inspection Office",
+      "geometry_signature": "Village compact timber gable office and small open hipped observation bay",
+      "material": "shared inspection office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001131 Village Inspection Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001131_MASTER",
+          "triangles": 504,
+          "vertices": 1004
+        },
+        "R0": {
+          "object": "BLD-001131_R0",
+          "triangles": 504,
+          "vertices": 1004
+        },
+        "R1": {
+          "object": "BLD-001131_R1",
+          "triangles": 400,
+          "vertices": 800
+        },
+        "R2": {
+          "object": "BLD-001131_R2",
+          "triangles": 100,
+          "vertices": 202
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001131_frame",
+          "triangles": 196
+        },
+        "damaged": {
+          "object": "BLD-001131_damaged",
+          "triangles": 391
+        },
+        "ruined": {
+          "object": "BLD-001131_ruined",
+          "triangles": 112
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 504,
+          "vertices": 1004,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.519628047943115,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "528af0a511901db7a6f281e89a7ee38971c6a391566a6ed33603638584ee9c4e"
+        },
+        "R1": {
+          "triangles": 400,
+          "vertices": 800,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.52292537689209,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "718cc1b1df93e7657124f46e05b665330fc92097b2884cd71eda2b65be44e07c"
+        },
+        "R2": {
+          "triangles": 100,
+          "vertices": 202,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.524620056152344,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bfa07adb2ff032a5db9c5d8977a5ed939238231d0e90c13d1571404cb50a6574"
+        },
+        "frame": {
+          "triangles": 196,
+          "vertices": 390,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.690000057220459,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6df46925d36ed6023bb14495d5b0487c1124bce2846db738ccffb889af121154"
+        },
+        "damaged": {
+          "triangles": 391,
+          "vertices": 783,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.4209442138671875,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d60374e47ef6f9f48d9dee3b7ee629a6aa72b6aba212988e2389e11171e2df65"
+        },
+        "ruined": {
+          "triangles": 112,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            0.5730887651443481,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a674e59bab53d133f7f87489d9aeb5fb17be59871afe17a1593e5f0665307a9d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001132",
+      "name": "Town Inspection Office",
+      "geometry_signature": "Town two-storey hipped masonry office and turned open gabled side bay with formal entry portico",
+      "material": "shared inspection office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001132 Town Inspection Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001132_MASTER",
+          "triangles": 670,
+          "vertices": 1342
+        },
+        "R0": {
+          "object": "BLD-001132_R0",
+          "triangles": 670,
+          "vertices": 1342
+        },
+        "R1": {
+          "object": "BLD-001132_R1",
+          "triangles": 494,
+          "vertices": 990
+        },
+        "R2": {
+          "object": "BLD-001132_R2",
+          "triangles": 166,
+          "vertices": 334
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001132_frame",
+          "triangles": 360
+        },
+        "damaged": {
+          "object": "BLD-001132_damaged",
+          "triangles": 469
+        },
+        "ruined": {
+          "object": "BLD-001132_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 670,
+          "vertices": 1342,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            5.999239444732666,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "db836483b5e9456849feaa6d55f2ebf8065cefc75975cbc23a24c90ff42dad70"
+        },
+        "R1": {
+          "triangles": 494,
+          "vertices": 990,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            5.999239444732666,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "956977c26161c1fba62437c36ec5da3c0aff5565363a6ce3fa568ea5cb4cdc15"
+        },
+        "R2": {
+          "triangles": 166,
+          "vertices": 334,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            5.998198509216309,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9ff8324a2fc8c8e212a57479b31f0690a83038ad2a8959ab1657f56078ae2b3e"
+        },
+        "frame": {
+          "triangles": 360,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.539999961853027,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42542e4abbb7d5ead84319aeaf5be4abcbab69e790bcd698b480ff8fa421a114"
+        },
+        "damaged": {
+          "triangles": 469,
+          "vertices": 943,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            5.998198509216309,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d93fcca8ab354b66b1bf0ec422a32f176025c1ab85c51b8da9470910596a600"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            0.569667637348175,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e56e1a72734422578185201d23daf8c7a29924181d00b70a614910741e4d02d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001133",
+      "name": "City Inspection Office",
+      "geometry_signature": "City narrow three-level flat civic office with lower offset flat reception wing and canopy",
+      "material": "shared inspection office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001133 City Inspection Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001133_MASTER",
+          "triangles": 684,
+          "vertices": 1368
+        },
+        "R0": {
+          "object": "BLD-001133_R0",
+          "triangles": 684,
+          "vertices": 1368
+        },
+        "R1": {
+          "object": "BLD-001133_R1",
+          "triangles": 540,
+          "vertices": 1080
+        },
+        "R2": {
+          "object": "BLD-001133_R2",
+          "triangles": 148,
+          "vertices": 296
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001133_frame",
+          "triangles": 540
+        },
+        "damaged": {
+          "object": "BLD-001133_damaged",
+          "triangles": 564
+        },
+        "ruined": {
+          "object": "BLD-001133_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 684,
+          "vertices": 1368,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            7.445000171661377,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "afcf7e74ab63945717ab0083e815c8f5c317054fa182b8dab3c9dabcecc19d56"
+        },
+        "R1": {
+          "triangles": 540,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            7.445000171661377,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "37352626fa99041cde8710b0ee7fd2c42204ae3ccd15abbee11b7142b1b6948e"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 296,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            7.244999885559082,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3446760cb882a55623584d16a0a0d9857ad673a061bac91fe5db35429251d135"
+        },
+        "frame": {
+          "triangles": 540,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            7.039999961853027,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "32a944496628c6ef58f2b2e6fbce3c6bb20be28936bcd1a2cbf2214822e52851"
+        },
+        "damaged": {
+          "triangles": 564,
+          "vertices": 1128,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            7.445000171661377,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "086cd1f0c36cca978d90ee48e15bd777c19decb0cce813119ec225d65f1e9209"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.5713621377944946,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2946e9d5f97e4f9266a4426024301302810f2cd7df14928c0adb57d3f5378ef1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001134",
+      "name": "Regional Inspection Office",
+      "geometry_signature": "Regional raised broad masonry hipped building, turned low gabled wing and formal portico",
+      "material": "shared inspection office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001134 Regional Inspection Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001134_MASTER",
+          "triangles": 644,
+          "vertices": 1290
+        },
+        "R0": {
+          "object": "BLD-001134_R0",
+          "triangles": 644,
+          "vertices": 1290
+        },
+        "R1": {
+          "object": "BLD-001134_R1",
+          "triangles": 468,
+          "vertices": 938
+        },
+        "R2": {
+          "object": "BLD-001134_R2",
+          "triangles": 180,
+          "vertices": 362
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001134_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001134_damaged",
+          "triangles": 455
+        },
+        "ruined": {
+          "object": "BLD-001134_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 644,
+          "vertices": 1290,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            6.614944934844971,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40896b7055dbcd1f7e5e142594f98bbd7ecf9eb26c5bc2c32c4645dc4f62092d"
+        },
+        "R1": {
+          "triangles": 468,
+          "vertices": 938,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            6.614944934844971,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84a05ca49a518095d2f7c7b860c13d91ecc4c6297efcb1600fdf79ed7366308b"
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 362,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            6.614025115966797,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa37f9d833aa3885995416e31cbe45bcb49f82f7bd2a2927ac5aa251f7cd38d2"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            5.0,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf0e9660df14bf4acbe26e251f93a4c2589f980150ebb857cf8746e5f80df36a"
+        },
+        "damaged": {
+          "triangles": 455,
+          "vertices": 915,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            6.614025115966797,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dbe3c78d374467514061ff63ac2eba600f44031c0cd9871edc32bb64d1dbd8f1"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            0.572681725025177,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "304ff869fa4d25c093f1bd36a6460d3de4314ade613a57939ef57083b3a18689"
+        }
+      }
+    },
+    {
+      "id": "BLD-001135",
+      "name": "Trade Inspection Office",
+      "geometry_signature": "Trade low long timber gable office beside open hipped sheltered public table bay",
+      "material": "shared inspection office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001135 Trade Inspection Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001135_MASTER",
+          "triangles": 500,
+          "vertices": 1002
+        },
+        "R0": {
+          "object": "BLD-001135_R0",
+          "triangles": 500,
+          "vertices": 1002
+        },
+        "R1": {
+          "object": "BLD-001135_R1",
+          "triangles": 380,
+          "vertices": 762
+        },
+        "R2": {
+          "object": "BLD-001135_R2",
+          "triangles": 98,
+          "vertices": 198
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001135_frame",
+          "triangles": 192
+        },
+        "damaged": {
+          "object": "BLD-001135_damaged",
+          "triangles": 371
+        },
+        "ruined": {
+          "object": "BLD-001135_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 500,
+          "vertices": 1002,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            11.0,
+            4.81962776184082,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "89baeedbe8735f6e6cd18dfd110a1189fc63678a99b09ab036e8ced4b1b49a8b"
+        },
+        "R1": {
+          "triangles": 380,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            11.0,
+            4.822925090789795,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c4dfb58c57fb77c73b3f01c8efa36bffdd3782cf2c51753555abf97310c6836"
+        },
+        "R2": {
+          "triangles": 98,
+          "vertices": 198,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            11.0,
+            4.824619770050049,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b79591a6d4635c0af36e3b7bc5fe6fdac411b082f6e2ace0b75192504a8c499b"
+        },
+        "frame": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            11.0,
+            3.0399999618530273,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31c108d263c54bd426a37b6df9343a1cadede15085b6048f9dd7549b831e7d69"
+        },
+        "damaged": {
+          "triangles": 371,
+          "vertices": 745,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            11.0,
+            4.720944404602051,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "27464450d2d3cdd0decfaa94ab2f2af593017e3b3626324100bd18c871a48f21"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            11.0,
+            0.5725850462913513,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "255f67fa0fc37f55c2774e30b339dcfd8a93df205d7bc0e7e034a6d697ce9362"
+        }
+      }
+    },
+    {
+      "id": "BLD-001136",
+      "name": "Water Inspection Office",
+      "geometry_signature": "Water raised stone hipped shore observation office and covered side bay, public timber landing",
+      "material": "shared inspection office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001136 Water Inspection Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001136_MASTER",
+          "triangles": 584,
+          "vertices": 1162
+        },
+        "R0": {
+          "object": "BLD-001136_R0",
+          "triangles": 584,
+          "vertices": 1162
+        },
+        "R1": {
+          "object": "BLD-001136_R1",
+          "triangles": 484,
+          "vertices": 966
+        },
+        "R2": {
+          "object": "BLD-001136_R2",
+          "triangles": 134,
+          "vertices": 270
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001136_frame",
+          "triangles": 224
+        },
+        "damaged": {
+          "object": "BLD-001136_damaged",
+          "triangles": 475
+        },
+        "ruined": {
+          "object": "BLD-001136_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 584,
+          "vertices": 1162,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            -0.004399999976158142,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            4.810762882232666,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0d8587bae50e72e1a2d805f64a395968d4450f46d96740d29be14eed130aad8d"
+        },
+        "R1": {
+          "triangles": 484,
+          "vertices": 966,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            -0.004399999976158142,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            4.810762882232666,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a731e31fbdb76cb8f532d23f6105ff368fc160172c4c8a268549fd693744d0d2"
+        },
+        "R2": {
+          "triangles": 134,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            4.810762882232666,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6d66a8347e8c37c43a9fc9211eb34213de301ed40958b0988e524a93ca3263c"
+        },
+        "frame": {
+          "triangles": 224,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            3.3499999046325684,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e507c09d5fb52caf7373ef74f2058b22211028214b29b7a970e83f79e1154934"
+        },
+        "damaged": {
+          "triangles": 475,
+          "vertices": 949,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            -0.004399999976158142,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            4.810762882232666,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7880a941d16cb65a540d4e89d2853ab0e83d3a89241501725b0b6069442f1559"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            0.5729303359985352,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8b1c15ff73691bc01a6e41d0e29470c6b47f3b70b6f9529756c4d422f712cfee"
+        }
+      }
+    },
+    {
+      "id": "BLD-001137",
+      "name": "Agricultural Inspection Office",
+      "geometry_signature": "Agricultural low hipped rural office with turned gable pavilion and garden frontage",
+      "material": "shared inspection office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001137 Agricultural Inspection Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001137_MASTER",
+          "triangles": 532,
+          "vertices": 1060
+        },
+        "R0": {
+          "object": "BLD-001137_R0",
+          "triangles": 532,
+          "vertices": 1060
+        },
+        "R1": {
+          "object": "BLD-001137_R1",
+          "triangles": 432,
+          "vertices": 864
+        },
+        "R2": {
+          "object": "BLD-001137_R2",
+          "triangles": 126,
+          "vertices": 254
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001137_frame",
+          "triangles": 196
+        },
+        "damaged": {
+          "object": "BLD-001137_damaged",
+          "triangles": 423
+        },
+        "ruined": {
+          "object": "BLD-001137_ruined",
+          "triangles": 112
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 532,
+          "vertices": 1060,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            11.0,
+            4.553630828857422,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d6035da5e41c988a08471d9db866d0cd5cfffb5661f85a5a227298403a13617d"
+        },
+        "R1": {
+          "triangles": 432,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            11.0,
+            4.552824020385742,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "04b69ab5d0e68e0aa9ff563a07825ed639270755fccc70f1a50652238a25cee1"
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 254,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            11.0,
+            4.552824020385742,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a59e8222cb4358bf57cf20780d9dabb18a22d1c0e7fad65688734c5068978da"
+        },
+        "frame": {
+          "triangles": 196,
+          "vertices": 390,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            11.0,
+            2.890000104904175,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "305c0caea149f167a77d92f950e918e07dbd191b0a874d6dc97b40dbbd250a48"
+        },
+        "damaged": {
+          "triangles": 423,
+          "vertices": 847,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            11.0,
+            4.552824020385742,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18156c235dca7fb4e91e171d936f078d6daf6f1d365ac7892b0bbf6466a3d03e"
+        },
+        "ruined": {
+          "triangles": 112,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            11.0,
+            0.5735635161399841,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0537b56b1a1a277ae7650d011dd47d3f92fa383293935bf447cff43615f1619"
+        }
+      }
+    },
+    {
+      "id": "BLD-001138",
+      "name": "Industrial Inspection Office",
+      "geometry_signature": "Industrial modern flat two-level office, low mono-slope wing and separate open flat bay",
+      "material": "shared inspection office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001138 Industrial Inspection Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001138_MASTER",
+          "triangles": 630,
+          "vertices": 1262
+        },
+        "R0": {
+          "object": "BLD-001138_R0",
+          "triangles": 630,
+          "vertices": 1262
+        },
+        "R1": {
+          "object": "BLD-001138_R1",
+          "triangles": 510,
+          "vertices": 1022
+        },
+        "R2": {
+          "object": "BLD-001138_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001138_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001138_damaged",
+          "triangles": 534
+        },
+        "ruined": {
+          "object": "BLD-001138_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 630,
+          "vertices": 1262,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.34499979019165,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "406b0c19802d51fc49d86410d330d4a984521b67b3e36c21f78a2e1852e80663"
+        },
+        "R1": {
+          "triangles": 510,
+          "vertices": 1022,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.34499979019165,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "69c51473e111b1556e3591a3a9e440e40b2c87f00061409e640b2052433cf3c5"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.144999980926514,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf1485958ad48374f2e908abd59ec2f7df4bbbb29ae4a6f86d507916cbb8529c"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.940000057220459,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3be044fcbd8bb69b4dacf1081a79e2b5a94bd58ee0a7185f0a8971b80692d9ba"
+        },
+        "damaged": {
+          "triangles": 534,
+          "vertices": 1070,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            5.34499979019165,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef46a5627b6cc6a40bbaf4c2b0760b179b5a52dececfdb3f839b6dad39fe56db"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.572776198387146,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bfe0ef9179637ab4f8976390e3d1d5d2de4f5018781d90499e5c8dfaf29436ae"
+        }
+      }
+    },
+    {
+      "id": "BLD-001139",
+      "name": "Health Inspection Office",
+      "geometry_signature": "Health pale low hipped inspection administration pavilion and curved barrel wing, planted court",
+      "material": "shared inspection office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001139 Health Inspection Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001139_MASTER",
+          "triangles": 536,
+          "vertices": 1070
+        },
+        "R0": {
+          "object": "BLD-001139_R0",
+          "triangles": 536,
+          "vertices": 1070
+        },
+        "R1": {
+          "object": "BLD-001139_R1",
+          "triangles": 444,
+          "vertices": 886
+        },
+        "R2": {
+          "object": "BLD-001139_R2",
+          "triangles": 170,
+          "vertices": 342
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001139_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001139_damaged",
+          "triangles": 445
+        },
+        "ruined": {
+          "object": "BLD-001139_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 536,
+          "vertices": 1070,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.452129364013672,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb4c68c564b4c217f891fa3a1aa2316735969d5656a20318a2d2419d735f315a"
+        },
+        "R1": {
+          "triangles": 444,
+          "vertices": 886,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.451197624206543,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "20ce9f9b1f49271daf169f6b7a49a7824d76bbae985e73ebfdb47224026762a0"
+        },
+        "R2": {
+          "triangles": 170,
+          "vertices": 342,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.442053318023682,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0e66b77ec2af3030a92c26c9da6cacd27b6389af4b5fe1db46a3d28b8a12d3e"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.140000104904175,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e9300e3a6b039cf20f7cb3bd24e09dd57cb0b71440879f10921ae7db02265b6"
+        },
+        "damaged": {
+          "triangles": 445,
+          "vertices": 889,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.442053318023682,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8188c1da8ce22b4372f5b47943feaf4c1430f16079617daf25a4becdf1ad452c"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.5729761719703674,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61d54c8e0a30b6b5f52f262db0deeb4c7d8c1e1386e9ecff2ff08ed07f2bb39e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001140",
+      "name": "Emergency Inspection Office",
+      "geometry_signature": "Emergency robust two-level modern flat office and detached gabled generic observation pavilion",
+      "material": "shared inspection office natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001140 Emergency Inspection Office",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001140_MASTER",
+          "triangles": 660,
+          "vertices": 1320
+        },
+        "R0": {
+          "object": "BLD-001140_R0",
+          "triangles": 660,
+          "vertices": 1320
+        },
+        "R1": {
+          "object": "BLD-001140_R1",
+          "triangles": 516,
+          "vertices": 1032
+        },
+        "R2": {
+          "object": "BLD-001140_R2",
+          "triangles": 162,
+          "vertices": 324
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001140_frame",
+          "triangles": 360
+        },
+        "damaged": {
+          "object": "BLD-001140_damaged",
+          "triangles": 512
+        },
+        "ruined": {
+          "object": "BLD-001140_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 660,
+          "vertices": 1320,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            5.244999885559082,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e59f8fb0462d6dec11b2151992392f4ab94edb47a1177c65ed60ab0644c06a4"
+        },
+        "R1": {
+          "triangles": 516,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            5.244999885559082,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07d56e9a21f9885d647d7740856717712cfa5b02aca4102104fea40042e226f8"
+        },
+        "R2": {
+          "triangles": 162,
+          "vertices": 324,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            5.045000076293945,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd019a42656b6882e2a9b021dd10910247704c1fa6ab6561a89746c92b93dc40"
+        },
+        "frame": {
+          "triangles": 360,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.840000152587891,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef64364937d1f622fb3b3c0e3ea1bd5fd5d91994acd117607046a2bb235c5389"
+        },
+        "damaged": {
+          "triangles": 512,
+          "vertices": 1026,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            5.244999885559082,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "edb5599416a7016d813225002c76b9e26a9bae3f8bb7d2236de53876b969bbe0"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.5723949670791626,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd3e0d05f23aaa3f83344f85d5e5600ea5ac2f9876bc7fe337fd66d35097d6e3"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 24 x 20 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001131\u2013001140",
+    "design_scope": "Exterior only; Technology-dependent inspection office exterior architecture, civic inspection office exterior architecture, nonfunctional observation bays, generic public plazas; no inspection procedures, governance, emergency/medical operations, interiors or gameplay."
+  },
+  "map_atlas": {
+    "file": "Inspection_Offices_114_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001131": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001132": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001133": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001134": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001135": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001136": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001137": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001138": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001139": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001140": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

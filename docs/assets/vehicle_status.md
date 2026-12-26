@@ -1,6 +1,6 @@
 # Civilian vehicle exterior asset catalog
 
-First twenty canonical profiles reviewed: twenty unique civilian exterior primary. Exterior art only.
+First 41 canonical profiles reviewed: 40 unique civilian exterior primaries, one military/dual-use profile excluded. Exterior art only.
 
 ## Vehicle 001 — human-powered civilian exterior vehicles
 
@@ -36,3 +36,39 @@ Ten standalone new civilian vehicle silhouette assets. Canonical far map/route t
 | ✅ | VEH-000020 | Ox cart — heavy high-sided wooden box, large paired spoked wheels and long decorative drawbar/yoke | 732 | 272 | map |
 
 Ten standalone new civilian cycle and animal-drawn exterior silhouettes, including the separate saddle accessory. Canonical far map/route token only. Eight checked decorative visual roll clips, no vehicle movement. No actual transport, mechanics, engineering, riders or physical Android FPS verification.
+
+
+## Vehicle 003 — civilian wagon and rivercraft exterior silhouettes
+
+| Status | ID | Visual | R0 | R1 | R2 map |
+|---|---|---|---:|---:|---:|
+| ✅ | VEH-000021 | Horse wagon — open four-wheel timber wagon, slatted cargo bed | 720 | 292 | map |
+| ✅ | VEH-000022 | Passenger carriage — enclosed curved-roof passenger cabin with exterior lanterns | 718 | 294 | map |
+| ✅ | VEH-000023 | Mule mountain cart — compact narrow two-wheel cart with tapering slats and long twin timber stubs | 428 | 188 | map |
+| ✅ | VEH-000024 | Horse-drawn tram — long urban passenger silhouette with clerestory roof and rows of dark windows | 714 | 274 | map |
+| ✅ | VEH-000025 | Camel freight caravan cart — broad solid decorative wheels, arc cloth canopy and sand-colored textile | 602 | 234 | map |
+| ✅ | VEH-000026 | Reed raft — pointed curving bundles of amber reeds and visible bands | 402 | 178 | map |
+| ✅ | VEH-000027 | Log raft — irregular timber logs, bark detail and transverse ties | 300 | 132 | map |
+| ✅ | VEH-000028 | Dugout canoe — elongated hollow-looking curved log shell, dark open top | 232 | 152 | map |
+| ✅ | VEH-000029 | Outrigger canoe — slender canoe, narrow side float and compact triangular cloth sail | 416 | 272 | map |
+| ✅ | VEH-000030 | River sailboat — broad curved timber shell and square textile sail | 270 | 182 | map |
+
+Ten standalone new civilian wagon and rivercraft exterior silhouettes, Canonically far map/route token only. Five checked decorative roll clips and five whole-shell rocking visual clips, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.
+
+
+## Vehicle 004 — civilian watercraft exterior silhouettes
+
+| Status | ID | Visual | R0 | R1 | R2 map |
+|---|---|---|---:|---:|---:|
+| ✅ | VEH-000032 | Coastal fishing boat — broad traditional wooden hull, low cabin and folded net-like bundle | 336 | 144 | map |
+| ✅ | VEH-000033 | Ocean merchant sailing ship — bow and stern flare, three masts and distinct canvas rectangles | 380 | 208 | map |
+| ✅ | VEH-000034 | River barge — long low broad flat deck shell with recessed dark bulk cargo hold | 344 | 184 | map |
+| ✅ | VEH-000035 | Steam paddle ferry — long rounded multi-deck passenger shell, prominent ornamental side wheel circles and stack silhouette | 376 | 220 | map |
+| ✅ | VEH-000036 | Diesel fishing trawler — painted dark steel-like hull, forward wheelhouse, aft open working deck | 320 | 180 | map |
+| ✅ | VEH-000037 | Container cargo ship — large broad freighter shell and irregular stacked colored cargo rectangles | 492 | 268 | map |
+| ✅ | VEH-000038 | Oil product tanker — long low painted hull, flat sealed deck and aft cabin; exterior decorative shapes only | 324 | 172 | map |
+| ✅ | VEH-000039 | LNG carrier — broad hull and four domed opaque deck cover shapes, no functional equipment | 668 | 292 | map |
+| ✅ | VEH-000040 | Passenger ferry — stacked light passenger decks, rows of dark glazing and wide end platform | 340 | 228 | map |
+| ✅ | VEH-000041 | Rescue lifeboat — bright orange enclosed lifeboat silhouette with dark windows and curved raised bow | 228 | 122 | map |
+
+VEH-000031 excluded under civilian-only scope. Ten standalone new civilian watercraft exterior silhouettes, canonically far map/route token only. Ten whole-shell rocking visual clips, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.
