@@ -4,6 +4,7 @@ Only actual Blender source and runtime-validated primary assets count. A species
 |---|---|---|---:|---:|---:|---:|---|
 | ✅ | FAU-000001 | Adult male African elephant | 226848 | 1388 | 398 | 7556 | 21 / 15 |
 | ✅ | FAU-000002 | Adult male Asian elephant | 229608 | 1400 | 402 | 7622 | 21 / 15 |
+| ✅ | FAU-000003 | Adult male African lion | 454452 | 1328 | 446 | 7630 | 23 / 15 |
 - [Master sculpt](../../assets/blender/fauna/African_Elephant_MASTER.blend), [rigged source](../../assets/blender/fauna/African_Elephant_RIGGED.blend), [mobile GLB](../../assets/runtime/fauna/African_Elephant_mobile.glb), [optional close detail GLB](../../assets/runtime/fauna/African_Elephant_HQ.glb).
 - [Actual model comparison](../../assets/qa/african_elephant_contact.jpg), [actual pose test sheet](../../assets/qa/african_elephant_poses.jpg), [map icon](../../assets/runtime/map_icons/African_Elephant_map.png), [validation manifest](../../assets/qa/african_elephant_manifest.json).
 - All 15 named clips imported and moved actual skeleton bones in Godot, 21 joints; normalized weights, zero degenerate triangles and exact triangle totals checked. Near R0 at normal city-camera scale; R1 only at small projected district size. Optional HQ separate from baseline file. Physical Android performance and gameplay behavior not measured.
@@ -13,3 +14,10 @@ Only actual Blender source and runtime-validated primary assets count. A species
 - [Master sculpt](../../assets/blender/fauna/Asian_Elephant_MASTER.blend), [rigged source](../../assets/blender/fauna/Asian_Elephant_RIGGED.blend), [mobile GLB](../../assets/runtime/fauna/Asian_Elephant_mobile.glb), [optional close HQ](../../assets/runtime/fauna/Asian_Elephant_HQ.glb).
 - [Actual model comparison](../../assets/qa/asian_elephant_contact.jpg), [actual pose sheet](../../assets/qa/asian_elephant_poses.jpg), [map icon](../../assets/runtime/map_icons/Asian_Elephant_map.png), [validation](../../assets/qa/asian_elephant_manifest.json).
 - Real alternative anatomy and smaller ears, visually distinct from African elephant; retargeted compatible 21-joint elephant skeleton. Both exported packages passed 15 animation movement tests in Godot. Remaining variants and game integration pending.
+
+## African lion
+- [Editable master and rigged Blender source (lossless parts index)](../../assets/blender/fauna/African_Lion_RIGGED.blend.parts.json), [mobile GLB](../../assets/runtime/fauna/African_Lion_mobile.glb), [optional HQ](../../assets/runtime/fauna/African_Lion_HQ.glb).
+- [Actual source and LOD comparison](../../assets/qa/african_lion_contact.jpg), [actual GLB roundtrip](../../assets/qa/african_lion_glb_roundtrip.jpg), [actual pose sheet](../../assets/qa/african_lion_poses.jpg), [transparent map icon](../../assets/runtime/map_icons/African_Lion_map.png), [verification manifest](../../assets/qa/african_lion_manifest.json).
+- Original anatomically inspired continuous sculpt with directional mane, pale muzzle, whisker detail and baked diffuse/normal atlases. 23-bone rig, 15 real clips all passed both actual Godot imports; separate HQ for close viewing. City-scale representative adult male only. Other sex/age/health/seasonal variants, distant animated impostor, game terrain/behavior integration and actual Android FPS remain pending. No claim of close-up photorealism.
+
+Lion Blender source is split losslessly into ordered parts because the repository connection cannot upload the full file in a single request. Download the parts from the index and run the authoring join script to reconstruct byte-identical African_Lion_RIGGED.blend before opening. Mobile and HQ GLB files are intact.

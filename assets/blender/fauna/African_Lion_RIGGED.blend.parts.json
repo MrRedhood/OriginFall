@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "African_Lion_RIGGED.blend",
+  "parts": [
+    {
+      "path": "African_Lion_RIGGED.blend.part01",
+      "size": 10485760,
+      "sha256": "52127aa01f43c6d64ef5fd3bf70102998a020371f91fdf107cf80e1df599bdb8"
+    },
+    {
+      "path": "African_Lion_RIGGED.blend.part02",
+      "size": 10081640,
+      "sha256": "3436b2451b7ed724117da1497a3817f057e47a17cb975da69e8fa18ecddd634d"
+    }
+  ],
+  "size": 20567400,
+  "sha256": "e2fd73580f33b9f7c68c1c3bf0ecfadebac84b9ab40181c48d521ef3f50fc1d0",
+  "note": "Lossless exact Blender file split for upload transport size; join before opening. Runtime GLBs are single files."
+}
