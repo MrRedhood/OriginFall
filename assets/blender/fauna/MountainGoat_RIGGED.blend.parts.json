@@ -1,0 +1,33 @@
+{
+  "reconstruct_to": "MountainGoat_RIGGED.blend",
+  "parts": [
+    {
+      "path": "MountainGoat_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "74817f743285a32acddc868c65f0ec6139a58791271d19273a7b143f04711876"
+    },
+    {
+      "path": "MountainGoat_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "c5715346a6fa8a152093911babc4e8271104aec39fff27bfd98798a9c9c20d44"
+    },
+    {
+      "path": "MountainGoat_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "28590b3ed0536cdb55557e18f153071f6c768673cecf6b3539427eec54b467ca"
+    },
+    {
+      "path": "MountainGoat_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "ff5f9cc4ef19a5044730a1f2d5c2a40b58018be393ff33889a60667f91fedb92"
+    },
+    {
+      "path": "MountainGoat_RIGGED.blend.part05",
+      "size": 1967077,
+      "sha256": "0e325c5db46db530d57fb5a25cbc1ac3a86ec430bb304ca3cfb119324d51aedb"
+    }
+  ],
+  "size": 15967077,
+  "sha256": "bfcd66fe6de156c96244d5421df3ca1f5bda1aaba03bfd113686301c5dae5a61",
+  "note": "Lossless transport parts; join and verify before opening."
+}

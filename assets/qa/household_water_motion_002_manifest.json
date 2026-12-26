@@ -1,0 +1,43 @@
+{
+  "actual_godot_playback": {
+    "Heat_Pump_Rotor_Visual": {
+      "length_seconds": 2.04166674613953,
+      "playback_changes_transform": true,
+      "target": "HUT-000076_moving_rotor",
+      "tracks": 3
+    },
+    "Manual_Pump_Visual": {
+      "length_seconds": 2.04166674613953,
+      "playback_changes_transform": true,
+      "target": "HUT-000060_moving_handle",
+      "tracks": 3
+    },
+    "Rain_Tap_Visual": {
+      "length_seconds": 2.04166674613953,
+      "playback_changes_transform": true,
+      "target": "HUT-000039_moving_handle",
+      "tracks": 3
+    }
+  },
+  "actual_godot_triangles": {
+    "HUT-000039_animated_base": 476,
+    "HUT-000039_moving_handle": 20,
+    "HUT-000060_animated_base": 276,
+    "HUT-000060_moving_handle": 32,
+    "HUT-000076_animated_base": 316,
+    "HUT-000076_moving_rotor": 10
+  },
+  "mesh_triangles": {
+    "HUT-000039_animated_base": 476,
+    "HUT-000039_moving_handle": 20,
+    "HUT-000060_animated_base": 276,
+    "HUT-000060_moving_handle": 32,
+    "HUT-000076_animated_base": 316,
+    "HUT-000076_moving_rotor": 10
+  },
+  "zero_degenerate": true,
+  "primary_count_added": 0,
+  "scope": "Optional replacement R0 exterior art for three already-counted primaries, no gameplay, flow, or resource simulation; avoid simultaneous duplicate static/animated variants. Door/real water animation deferred.",
+  "glb_sha256": "9e20d24c2b491b0d609db1f19541eab407e10d7f05486b58013a36a88bac8add",
+  "blend_sha256": "a8447a29108ecf651ba3207f9adcc6c0d81cfea4fe3d2e0820ec11e8cf21c390"
+}

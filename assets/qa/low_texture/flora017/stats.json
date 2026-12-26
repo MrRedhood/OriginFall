@@ -1,0 +1,16 @@
+{
+  "changed_view": 9,
+  "unchanged_views": 247,
+  "original_texture_bytes": 1415105,
+  "low_texture_bytes": 472670,
+  "original_glb_bytes": 2079552,
+  "low_glb_bytes": 1136920,
+  "glb_byte_savings": 942632,
+  "source_git_blob": "5072cdd0fbf8998202c0532b5025ba80ac175c0e",
+  "new_glb_sha256": "b2a3dba16aa3ea9fd6888b4fb758633f5e101b1b1c912ec859cc5e2a61f79038",
+  "new_spray_sha256": "52220a6554373198766efb9d080532fc1f546eb15819d3d9f95de22cca175a36",
+  "original_spray_sha256": "04d0fb4ed165cb3837cff731e93d2ab331f8e426224ef8ec08f75af80829fd77",
+  "source_file": "flora017/payload/assets/runtime/flora/Wetland_Marine_Flora_017.glb",
+  "candidate_file": "Wetland_Marine_Flora_017_lowtex.glb",
+  "base_texture_raw_bytes_saved": 6291456
+}

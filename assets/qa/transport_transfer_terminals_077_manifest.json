@@ -1,0 +1,1573 @@
+{
+  "pack": "Transport Transfer Terminals 077",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000761",
+      "name": "Footpath Transfer Terminal",
+      "geometry_signature": "Pedestrian exchange crossroads between two rustic roofed wings and opposing cargo pads",
+      "material": "shared transport transfer natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000761 Footpath Transfer Terminal",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000761_MASTER",
+          "triangles": 1428,
+          "vertices": 2836
+        },
+        "R0": {
+          "object": "BLD-000761_R0",
+          "triangles": 1392,
+          "vertices": 2764
+        },
+        "R1": {
+          "object": "BLD-000761_R1",
+          "triangles": 246,
+          "vertices": 496
+        },
+        "R2": {
+          "object": "BLD-000761_R2",
+          "triangles": 96,
+          "vertices": 196
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000761_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000761_damaged",
+          "triangles": 269
+        },
+        "ruined": {
+          "object": "BLD-000761_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1392,
+          "vertices": 2764,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.5547235012054443,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "da9ad455b323430a41f6855886e9e29f986a125588e6aead63d3c89e457d7a62"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 496,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.553070306777954,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7bee430e27526c8fa8133feb988ba587ef1bd24ae73b5cbdafbdb6172276b879"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 196,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.553070306777954,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3fe463d20fefa342487f3dbc91d2023449ec5b57b1d26343d1228193042a59c3"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.539436101913452,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ade20e63beef0cf7ee2b0f079901a4b27cf9da5673624cb80798b6ff435c74b6"
+        },
+        "damaged": {
+          "triangles": 269,
+          "vertices": 539,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.553070306777954,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8b1bd77dd883980c5a3d2ad9e6f58192324ab00fd4b61057a79ff574ff7773d"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            0.6100000143051147,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73d2e69588aa368a952a96213562a5b06eff392d56d7fa1a5394e316ae4933b0"
+        }
+      }
+    },
+    {
+      "id": "BLD-000762",
+      "name": "Pack Animal Transfer Terminal",
+      "geometry_signature": "Pack animal U-shaped stable transfer courtyard with separate tether fences/trough",
+      "material": "shared transport transfer natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000762 Pack Animal Transfer Terminal",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000762_MASTER",
+          "triangles": 3540,
+          "vertices": 7660
+        },
+        "R0": {
+          "object": "BLD-000762_R0",
+          "triangles": 2320,
+          "vertices": 4816
+        },
+        "R1": {
+          "object": "BLD-000762_R1",
+          "triangles": 678,
+          "vertices": 1356
+        },
+        "R2": {
+          "object": "BLD-000762_R2",
+          "triangles": 226,
+          "vertices": 452
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000762_frame",
+          "triangles": 648
+        },
+        "damaged": {
+          "object": "BLD-000762_damaged",
+          "triangles": 638
+        },
+        "ruined": {
+          "object": "BLD-000762_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 2320,
+          "vertices": 4816,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            -0.016076061874628067,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.294912338256836,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2342ac4471137b1525cd7edbb327d57e55aa5a1b75690f1a2d4339849ae6d565"
+        },
+        "R1": {
+          "triangles": 678,
+          "vertices": 1356,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            -0.016076061874628067,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.296854496002197,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f1abca021a62486fe71548d5eb0297460c1f7333e6333437b6a0c3092d93c14"
+        },
+        "R2": {
+          "triangles": 226,
+          "vertices": 452,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            -0.01659296825528145,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.296854496002197,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f78379a9fa0e8a13270a34fd24427ab7a40b8537ad47f90be1e628f27f77049b"
+        },
+        "frame": {
+          "triangles": 648,
+          "vertices": 1272,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            2.9838569164276123,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51cd1d9d480fce39b48afd32e3443f2552ba81ba0f9911eb0369a23f39174c8c"
+        },
+        "damaged": {
+          "triangles": 638,
+          "vertices": 1278,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            -0.01655738428235054,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.194258689880371,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa02ab101cf32e00597481e083350a98626c150678e3e9471aec6d3a3305fc0f"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.6100000143051147,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ccc009052787b2c868e146cc1ec97b4acc1163fe989f5a2fec65d9a2b0312065"
+        }
+      }
+    },
+    {
+      "id": "BLD-000763",
+      "name": "Cart Transfer Terminal",
+      "geometry_signature": "Cart through-loading tall central canopy and perpendicular storage wings with paired wheel-rut lane",
+      "material": "shared transport transfer natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000763 Cart Transfer Terminal",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000763_MASTER",
+          "triangles": 3102,
+          "vertices": 6674
+        },
+        "R0": {
+          "object": "BLD-000763_R0",
+          "triangles": 1944,
+          "vertices": 4028
+        },
+        "R1": {
+          "object": "BLD-000763_R1",
+          "triangles": 406,
+          "vertices": 812
+        },
+        "R2": {
+          "object": "BLD-000763_R2",
+          "triangles": 180,
+          "vertices": 360
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000763_frame",
+          "triangles": 484
+        },
+        "damaged": {
+          "object": "BLD-000763_damaged",
+          "triangles": 414
+        },
+        "ruined": {
+          "object": "BLD-000763_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1944,
+          "vertices": 4028,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.992648124694824,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "861ed7044703dc1b5b2a6d17ecf1a4261879fd30642cbb45d1df77e943e0da54"
+        },
+        "R1": {
+          "triangles": 406,
+          "vertices": 812,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.990358829498291,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8321b7304bc45ab91347c74912ae96cd78d7bc77e7268954293c981a26b58c8"
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.987504959106445,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "318060682e69a38c5284cde8fcb146a83b4f7947b576baccf86576c072a2401c"
+        },
+        "frame": {
+          "triangles": 484,
+          "vertices": 944,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            3.5399999618530273,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d3b715a8f55bcda5b889da98d69347b66ccb3853a1c26a06639ab484a6878c7"
+        },
+        "damaged": {
+          "triangles": 414,
+          "vertices": 830,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            4.894923210144043,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7de13b27a198bccaa43b23ca44bababae06794a0eaa13b497954711cdd8ca366"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            0.6100000143051147,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "319e54719ef9fa2621c4b801cb728ab740412cf5b4dfa75a50fea2883b7f51a7"
+        }
+      }
+    },
+    {
+      "id": "BLD-000764",
+      "name": "River Barge Transfer Terminal",
+      "geometry_signature": "River barge separated twin timber transfer piers, central water gap and land-side traverse",
+      "material": "shared transport transfer natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000764 River Barge Transfer Terminal",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000764_MASTER",
+          "triangles": 2444,
+          "vertices": 5210
+        },
+        "R0": {
+          "object": "BLD-000764_R0",
+          "triangles": 1792,
+          "vertices": 3674
+        },
+        "R1": {
+          "object": "BLD-000764_R1",
+          "triangles": 558,
+          "vertices": 1106
+        },
+        "R2": {
+          "object": "BLD-000764_R2",
+          "triangles": 208,
+          "vertices": 416
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000764_frame",
+          "triangles": 572
+        },
+        "damaged": {
+          "object": "BLD-000764_damaged",
+          "triangles": 570
+        },
+        "ruined": {
+          "object": "BLD-000764_ruined",
+          "triangles": 248
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1792,
+          "vertices": 3674,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            -0.006399999838322401,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.610815525054932,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf204a671a9041f5d1fea36a6b48e6f41484f76eddd2fcb90d7a103ebc9261ec"
+        },
+        "R1": {
+          "triangles": 558,
+          "vertices": 1106,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            -0.006399999838322401,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.610647201538086,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "19ffe609aa15bed64ed8ea91c9724611bc2d05998b838b6a9ec43221db686b4d"
+        },
+        "R2": {
+          "triangles": 208,
+          "vertices": 416,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.610647201538086,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9cf1f0ee93e672a5f70d09cda8d065409d46de284902d399c0a649e49aed55ad"
+        },
+        "frame": {
+          "triangles": 572,
+          "vertices": 1122,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            -0.006399999838322401,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            3.9000000953674316,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "feb19ab3f37cc029110c9cfd9c6ddf5f5530758f3f65caffba9a835572f38ad8"
+        },
+        "damaged": {
+          "triangles": 570,
+          "vertices": 1130,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            -0.006399999838322401,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.504031658172607,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0bda704d11cfc2333d62dd7f33f29e66623b12be6d387d91125f2bddb336889f"
+        },
+        "ruined": {
+          "triangles": 248,
+          "vertices": 474,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            0.6100000143051147,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ded694a24544d113664828e0080fd87b8553c3d50f9adb796d8fb9f809702f3"
+        }
+      }
+    },
+    {
+      "id": "BLD-000765",
+      "name": "Sailing Ship Transfer Terminal",
+      "geometry_signature": "Sailing ship two stone waterfront wings with unequal twin finger piers and decorative hoist",
+      "material": "shared transport transfer natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000765 Sailing Ship Transfer Terminal",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000765_MASTER",
+          "triangles": 3048,
+          "vertices": 6392
+        },
+        "R0": {
+          "object": "BLD-000765_R0",
+          "triangles": 2326,
+          "vertices": 4718
+        },
+        "R1": {
+          "object": "BLD-000765_R1",
+          "triangles": 604,
+          "vertices": 1188
+        },
+        "R2": {
+          "object": "BLD-000765_R2",
+          "triangles": 188,
+          "vertices": 372
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000765_frame",
+          "triangles": 692
+        },
+        "damaged": {
+          "object": "BLD-000765_damaged",
+          "triangles": 610
+        },
+        "ruined": {
+          "object": "BLD-000765_ruined",
+          "triangles": 200
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 2326,
+          "vertices": 4718,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            -0.006500000134110451,
+            -12.5
+          ],
+          "max_meters": [
+            14.5,
+            5.201055526733398,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c73e5a1917401fa77da8c4a78fa0785e90f8862f9d52c819cb816884a5a2d49d"
+        },
+        "R1": {
+          "triangles": 604,
+          "vertices": 1188,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            -0.006500000134110451,
+            -12.5
+          ],
+          "max_meters": [
+            14.5,
+            5.201055526733398,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e2435d7c6ee88b9bd663a29456b697fb9c8998dc2ca510088f916fef706f79b2"
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 372,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.5,
+            5.1845831871032715,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d88c7e38084815c3a20fecb980478472a8c6426ec41deef462895dc9fafe0a4"
+        },
+        "frame": {
+          "triangles": 692,
+          "vertices": 1350,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            -0.006500000134110451,
+            -12.5
+          ],
+          "max_meters": [
+            14.5,
+            5.0,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "19323157b98969d81f936506bbf110c9025a16664d3eb8a5b14db2cbb0e5939f"
+        },
+        "damaged": {
+          "triangles": 610,
+          "vertices": 1200,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            -0.006500000134110451,
+            -12.5
+          ],
+          "max_meters": [
+            14.5,
+            5.200819969177246,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8fad0ad9cfb8347ad8ebb81fc5e37916e7c03b4939462ae60d046a65d4755952"
+        },
+        "ruined": {
+          "triangles": 200,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.5,
+            0.6100000143051147,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc4ed74c55e8a90f3eabccea7858f4283f484e316a2f590aa309a0a3058018a1"
+        }
+      }
+    },
+    {
+      "id": "BLD-000766",
+      "name": "Rail Transfer Terminal",
+      "geometry_signature": "Rail two parallel track visual cues, central covered island transfer platform and long storehouse",
+      "material": "shared transport transfer natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000766 Rail Transfer Terminal",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000766_MASTER",
+          "triangles": 2668,
+          "vertices": 5988
+        },
+        "R0": {
+          "object": "BLD-000766_R0",
+          "triangles": 1816,
+          "vertices": 3840
+        },
+        "R1": {
+          "object": "BLD-000766_R1",
+          "triangles": 526,
+          "vertices": 1050
+        },
+        "R2": {
+          "object": "BLD-000766_R2",
+          "triangles": 218,
+          "vertices": 434
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000766_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-000766_damaged",
+          "triangles": 522
+        },
+        "ruined": {
+          "object": "BLD-000766_ruined",
+          "triangles": 252
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1816,
+          "vertices": 3840,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            -0.006300000008195639,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            4.537618637084961,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "09c2ecefe55e7700638a06a119db06e3e003232669b393bcee505e9b82bf0d7b"
+        },
+        "R1": {
+          "triangles": 526,
+          "vertices": 1050,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            -0.006300000008195639,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            4.543975353240967,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "22876a5fd076147a251a07f82e4d3ec779e1cee85cdd88021d11477c129362f3"
+        },
+        "R2": {
+          "triangles": 218,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            4.543975353240967,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5cecfbde0bdb33641342ef7ebee3fe11a3f3c4f117de9542314abcaaf1d18a4a"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1092,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            -0.006300000008195639,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            3.3232614994049072,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df7d7c3bdbf6de86ac7ea39bcabe05eec18d5ad1a854eb0fe8106f349ea2ef15"
+        },
+        "damaged": {
+          "triangles": 522,
+          "vertices": 1044,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            -0.006300000008195639,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            4.440486907958984,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c146e5e2b3ae6dd1cdde6dd40bce1c25cc42b5c614b75dbfbdf6c7f2d910ccf6"
+        },
+        "ruined": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            0.6100000143051147,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e317ed1048793477e627280dcee75fc4b4f2fb636a2c75e1b37049b11c7aeab6"
+        }
+      }
+    },
+    {
+      "id": "BLD-000767",
+      "name": "Road Truck Transfer Terminal",
+      "geometry_signature": "Road truck U-shaped cross-dock terminal and two approach lanes",
+      "material": "shared transport transfer natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000767 Road Truck Transfer Terminal",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000767_MASTER",
+          "triangles": 2012,
+          "vertices": 3986
+        },
+        "R0": {
+          "object": "BLD-000767_R0",
+          "triangles": 1988,
+          "vertices": 3938
+        },
+        "R1": {
+          "object": "BLD-000767_R1",
+          "triangles": 468,
+          "vertices": 940
+        },
+        "R2": {
+          "object": "BLD-000767_R2",
+          "triangles": 160,
+          "vertices": 324
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000767_frame",
+          "triangles": 728
+        },
+        "damaged": {
+          "object": "BLD-000767_damaged",
+          "triangles": 520
+        },
+        "ruined": {
+          "object": "BLD-000767_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1988,
+          "vertices": 3938,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            -0.006500000134110451,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            3.943134069442749,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e73431f25c606f533fb7ce3f843d93c493b854604d71120a4d62573a50abe3cc"
+        },
+        "R1": {
+          "triangles": 468,
+          "vertices": 940,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            -0.006500000134110451,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            3.9331741333007812,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4905940c1312dd07978d6bad3fcc71f40c095d5e1ef48318121cc143e0d83595"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 324,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            3.920443296432495,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3204b0a967daa0b5c118bb7bf31ab87fa8aa53cd8c20007dc1fb3e3bbb7e539"
+        },
+        "frame": {
+          "triangles": 728,
+          "vertices": 1420,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            -0.006500000134110451,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            3.5256943702697754,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92b9af582b8a0f7c5cd46e1ce31db14fdfeadc84ef78b574fb7a816d2d055701"
+        },
+        "damaged": {
+          "triangles": 520,
+          "vertices": 1042,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            -0.006500000134110451,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            3.9431681632995605,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "042295858ca13cf526c815f7a47ca39ec4b5c1f07f20c6dcc1a776a9dc9cf368"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            0.6100000143051147,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e423040b28b3c4786546b47b1c4893cb05f77b09cb4b9627f3dbaf4c6298c24"
+        }
+      }
+    },
+    {
+      "id": "BLD-000768",
+      "name": "Air Cargo Transfer Terminal",
+      "geometry_signature": "Air cargo perpendicular wide cargo building wings and marked angular transfer aprons",
+      "material": "shared transport transfer natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000768 Air Cargo Transfer Terminal",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000768_MASTER",
+          "triangles": 2438,
+          "vertices": 5212
+        },
+        "R0": {
+          "object": "BLD-000768_R0",
+          "triangles": 1698,
+          "vertices": 3484
+        },
+        "R1": {
+          "object": "BLD-000768_R1",
+          "triangles": 412,
+          "vertices": 814
+        },
+        "R2": {
+          "object": "BLD-000768_R2",
+          "triangles": 132,
+          "vertices": 260
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000768_frame",
+          "triangles": 476
+        },
+        "damaged": {
+          "object": "BLD-000768_damaged",
+          "triangles": 414
+        },
+        "ruined": {
+          "object": "BLD-000768_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1698,
+          "vertices": 3484,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.210500717163086,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "292eeb3c3bf5ce550ab008d128716282cb4ce6e9d998e90309668852b16ce392"
+        },
+        "R1": {
+          "triangles": 412,
+          "vertices": 814,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.211315631866455,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4035ec43632b2b2b6ad1155e992f63301ae8d8328bf4f37c7aaa4cf27ab349d0"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 260,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.211315631866455,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ccdf48d049bf4aacb2b7eee822f2323944227cb2d9a1092e5fd1aa82fead57dd"
+        },
+        "frame": {
+          "triangles": 476,
+          "vertices": 928,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            3.7781224250793457,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d4ee98ce8a725898c9f0c34746b27cf619d5b75f5248ec04f4f13ae030a4226c"
+        },
+        "damaged": {
+          "triangles": 414,
+          "vertices": 820,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.139999866485596,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c9cbd41e1cad5ae80173005d9576fa5279182e391a37347d8d263378cea6f13"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            0.6100000143051147,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5683795a5c2aa42aa6f618722b6e1463f47432639aba3f3ae4a3bc4cef0c8002"
+        }
+      }
+    },
+    {
+      "id": "BLD-000769",
+      "name": "Pipeline Transfer Terminal",
+      "geometry_signature": "Pipeline separated monitor and polygon control shells, opaque inert transfer corridor",
+      "material": "shared transport transfer natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000769 Pipeline Transfer Terminal",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000769_MASTER",
+          "triangles": 942,
+          "vertices": 1840
+        },
+        "R0": {
+          "object": "BLD-000769_R0",
+          "triangles": 942,
+          "vertices": 1840
+        },
+        "R1": {
+          "object": "BLD-000769_R1",
+          "triangles": 596,
+          "vertices": 1188
+        },
+        "R2": {
+          "object": "BLD-000769_R2",
+          "triangles": 140,
+          "vertices": 286
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000769_frame",
+          "triangles": 384
+        },
+        "damaged": {
+          "object": "BLD-000769_damaged",
+          "triangles": 590
+        },
+        "ruined": {
+          "object": "BLD-000769_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 942,
+          "vertices": 1840,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            -0.00419999985024333,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.0854997634887695,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3043b79ae59a27fd5a33b9f2128345d7f9db774f3d56cd9ea147222e6dd90f99"
+        },
+        "R1": {
+          "triangles": 596,
+          "vertices": 1188,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            -0.00419999985024333,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.0854997634887695,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a197b148059a2af6f8273df0a9d18e4eb5f211061b11629bcbcf30e0f92a8afc"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 286,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.0854997634887695,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "997a9966b2e7ab655d43b3af17db05219e6c46b8118c508b14dc03359bf7c3d3"
+        },
+        "frame": {
+          "triangles": 384,
+          "vertices": 756,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            -0.00419999985024333,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            3.309999942779541,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "364aaa6145ff098bc21fb065f6d6ae44e5a325251eda263908dce8ef1db6efcb"
+        },
+        "damaged": {
+          "triangles": 590,
+          "vertices": 1174,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            -0.00419999985024333,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.0854997634887695,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a42ca2549126151cfce7f1c756ed809a393cb4784f9d123cdcc7f2411c1f2390"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            0.6100000143051147,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6ed5af54a45efb58b2b0d84f84e5016b144ed4b7cd925eca737d93db0c07587d"
+        }
+      }
+    },
+    {
+      "id": "BLD-000770",
+      "name": "Orbital Cargo Transfer Terminal",
+      "geometry_signature": "Orbital cargo ground-side faceted central node with paired perpendicular enclosed transfer wings and opaque cargo; no launches",
+      "material": "shared transport transfer natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000770 Orbital Cargo Transfer Terminal",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000770_MASTER",
+          "triangles": 1658,
+          "vertices": 3276
+        },
+        "R0": {
+          "object": "BLD-000770_R0",
+          "triangles": 1658,
+          "vertices": 3276
+        },
+        "R1": {
+          "object": "BLD-000770_R1",
+          "triangles": 546,
+          "vertices": 1088
+        },
+        "R2": {
+          "object": "BLD-000770_R2",
+          "triangles": 172,
+          "vertices": 340
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000770_frame",
+          "triangles": 728
+        },
+        "damaged": {
+          "object": "BLD-000770_damaged",
+          "triangles": 580
+        },
+        "ruined": {
+          "object": "BLD-000770_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1658,
+          "vertices": 3276,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            -0.00570000009611249,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.199999809265137,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8fefbd687bc318e8bc53505da765c7d5d373bba56c1534381e99483a01b63ffe"
+        },
+        "R1": {
+          "triangles": 546,
+          "vertices": 1088,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            -0.00570000009611249,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.199999809265137,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb5e583fe3942f685862f5a52f1e9bd450bbf9f93bc271b7ee4d246b17651d85"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 340,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.199999809265137,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b5182db5f71069b95fe2b64d92fa4b20ed5bc2cf04e42b4949c46763ea313bb9"
+        },
+        "frame": {
+          "triangles": 728,
+          "vertices": 1420,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            -0.00570000009611249,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            4.384413719177246,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e6a63ae2a3b3a0e23a2aba7b5b88016b728ee1d447eddab3f451bfe9e948d3f"
+        },
+        "damaged": {
+          "triangles": 580,
+          "vertices": 1156,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            -0.00570000009611249,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.199999809265137,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d709f7dfd58e6fee58535eabb0de48eefa5c25f0753520e1249d11efc1644f2"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            0.6100000143051147,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "52709a5b8bbcfd9812bd232ca352ad1c67f4ba7a29f70fa1a4f11d523f8d5cd0"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 33 x 25 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000761\u2013000770",
+    "design_scope": "Exterior only; transport-mode-specific transfer terminal architecture, opposing transfer yards and access visual proxies are illustrative visual assets; no functional transport, machinery, cargo handling or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Transport_Transfer_Terminals_077_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000761": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000762": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000763": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000764": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000765": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000766": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000767": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000768": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000769": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000770": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

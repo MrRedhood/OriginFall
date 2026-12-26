@@ -1,0 +1,1562 @@
+{
+  "commit": "bfe0776fee590ee258b0b73eda4cd8989d6872fe",
+  "tree": "69e4446cf9ef35e0c22017bb601abad5d1878d64",
+  "registrySHA": "e2d500311b53b686b7da8cafdb5cf96a853147d5",
+  "canonicalRows": 18024,
+  "metadata": {
+    "manifests": 131,
+    "counts": {
+      "BLD": {
+        "R0": {
+          "count": 750,
+          "min": 58,
+          "max": 2412,
+          "sum": 853676
+        },
+        "R1": {
+          "count": 750,
+          "min": 42,
+          "max": 788,
+          "sum": 315634
+        },
+        "R2": {
+          "count": 750,
+          "min": 20,
+          "max": 250,
+          "sum": 125982
+        }
+      },
+      "PLT": {
+        "R0": {
+          "count": 271,
+          "min": 32,
+          "max": 890,
+          "sum": 156946
+        },
+        "R1": {
+          "count": 271,
+          "min": 8,
+          "max": 300,
+          "sum": 53688
+        },
+        "R2": {
+          "count": 271,
+          "min": 2,
+          "max": 200,
+          "sum": 15887
+        }
+      },
+      "FAU": {
+        "R0": {
+          "count": 22,
+          "min": 1124,
+          "max": 1458,
+          "sum": 28759
+        },
+        "R1": {
+          "count": 22,
+          "min": 280,
+          "max": 446,
+          "sum": 7462
+        }
+      },
+      "CRP": {
+        "R0": {
+          "count": 22,
+          "min": 150,
+          "max": 878,
+          "sum": 11744
+        },
+        "R1": {
+          "count": 22,
+          "min": 49,
+          "max": 272,
+          "sum": 2519
+        },
+        "R2": {
+          "count": 22,
+          "min": 34,
+          "max": 186,
+          "sum": 1599
+        }
+      },
+      "FOD": {
+        "R0": {
+          "count": 34,
+          "min": 174,
+          "max": 856,
+          "sum": 15656
+        },
+        "R1": {
+          "count": 34,
+          "min": 76,
+          "max": 300,
+          "sum": 8240
+        },
+        "R2": {
+          "count": 34,
+          "min": 0,
+          "max": 0,
+          "sum": 0,
+          "culled": 34
+        }
+      },
+      "HUT": {
+        "R0": {
+          "count": 10,
+          "min": 188,
+          "max": 432,
+          "sum": 2988
+        },
+        "R1": {
+          "count": 10,
+          "min": 110,
+          "max": 280,
+          "sum": 2018
+        },
+        "R2": {
+          "count": 10,
+          "min": 82,
+          "max": 196,
+          "sum": 1438
+        }
+      }
+    },
+    "anomalies": [],
+    "missing": [],
+    "dup": [],
+    "missingPr": [],
+    "extra": [],
+    "missingRuntime": [],
+    "sourceMissing": [],
+    "unresolvedAlias": [],
+    "hashdups": [],
+    "faunaChecks": [
+      {
+        "id": "FAU-000005",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7373,
+        "hqPath": "assets/runtime/fauna/African_Leopard_HQ.glb",
+        "sourceParts": 2,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000001",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 21,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7556,
+        "hqPath": "assets/runtime/fauna/African_Elephant_HQ.glb",
+        "sourceParts": 0,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000003",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7630,
+        "hqPath": "assets/runtime/fauna/African_Lion_HQ.glb",
+        "sourceParts": 2,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000002",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 21,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7622,
+        "hqPath": "assets/runtime/fauna/Asian_Elephant_HQ.glb",
+        "sourceParts": 0,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000013",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 28,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6074,
+        "hqPath": "assets/runtime/fauna/Baboon_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000004",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7231,
+        "hqPath": "assets/runtime/fauna/Bengal_Tiger_HQ.glb",
+        "sourceParts": 2,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000008",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6396,
+        "hqPath": "assets/runtime/fauna/Brown_Bear_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000020",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 27,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7768,
+        "hqPath": "assets/runtime/fauna/Camel_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000017",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 25,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7072,
+        "hqPath": "assets/runtime/fauna/CapeBuffalo_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000012",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 24,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6926,
+        "hqPath": "assets/runtime/fauna/Chimpanzee_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000021",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 27,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7226,
+        "hqPath": "assets/runtime/fauna/Dromedary_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000010",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7018,
+        "hqPath": "assets/runtime/fauna/Giant_Panda_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000014",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 26,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 5788,
+        "hqPath": "assets/runtime/fauna/Giraffe_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000011",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 24,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6742,
+        "hqPath": "assets/runtime/fauna/Gorilla_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000006",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6744,
+        "hqPath": "assets/runtime/fauna/Grey_Wolf_HQ.glb",
+        "sourceParts": 2,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000018",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 24,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7636,
+        "hqPath": "assets/runtime/fauna/Hippopotamus_HQ.glb",
+        "sourceParts": 5,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000009",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6008,
+        "hqPath": "assets/runtime/fauna/Polar_Bear_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000019",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 25,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7323,
+        "hqPath": "assets/runtime/fauna/Rhinoceros_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000007",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6346,
+        "hqPath": "assets/runtime/fauna/Red_Fox_HQ.glb",
+        "sourceParts": 2,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000016",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 25,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7335,
+        "hqPath": "assets/runtime/fauna/Wildebeest_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000022",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 25,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7312,
+        "hqPath": "assets/runtime/fauna/Yak_HQ.glb",
+        "sourceParts": 6,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000015",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 25,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7912,
+        "hqPath": "assets/runtime/fauna/Zebra_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      }
+    ],
+    "missingHQ": [],
+    "evidenceCounts": {
+      "BLD": {
+        "packs": 75,
+        "withoutGodot": [],
+        "withoutReopen": [
+          "assets/qa/animal_byproduct_workshops_040_manifest.json",
+          "assets/qa/animal_fat_oil_works_038_manifest.json",
+          "assets/qa/animal_preservation_houses_037_manifest.json",
+          "assets/qa/animal_processing_shelters_036_manifest.json",
+          "assets/qa/animal_protein_processing_works_039_manifest.json",
+          "assets/qa/casting_foundries_023_manifest.json",
+          "assets/qa/clay_preparation_026_manifest.json",
+          "assets/qa/crop_baking_houses_034_manifest.json",
+          "assets/qa/crop_food_packaging_works_035_manifest.json",
+          "assets/qa/crop_grinding_mills_032_manifest.json",
+          "assets/qa/dyeing_houses_044_manifest.json",
+          "assets/qa/fermentation_houses_033_manifest.json",
+          "assets/qa/fiber_preparation_houses_041_manifest.json",
+          "assets/qa/forging_workshops_024_manifest.json",
+          "assets/qa/grain_cleaning_mills_031_manifest.json",
+          "assets/qa/kiln_complexes_027_manifest.json",
+          "assets/qa/masonry_works_030_manifest.json",
+          "assets/qa/masonry_brickworks_028_manifest.json",
+          "assets/qa/metal_finishing_025_manifest.json",
+          "assets/qa/metal_refining_022_manifest.json",
+          "assets/qa/spinning_workshops_042_manifest.json",
+          "assets/qa/textile_finishing_works_045_manifest.json",
+          "assets/qa/tile_workshops_029_manifest.json",
+          "assets/qa/weaving_halls_043_manifest.json",
+          "assets/qa/wood_cutting_mills_048_manifest.json",
+          "assets/qa/wood_pressing_works_049_manifest.json",
+          "assets/qa/wood_drying_houses_047_manifest.json",
+          "assets/qa/wood_sorting_yards_046_manifest.json"
+        ],
+        "atlas": [
+          "\"valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures\"",
+          "\"valid glTF2, 50 named meshes; 1 shared material, 2 atlas textures\""
+        ]
+      },
+      "PLT": {
+        "packs": 27,
+        "withoutGodot": [],
+        "withoutReopen": [],
+        "atlas": [
+          "2",
+          "3"
+        ]
+      },
+      "FAU": {
+        "packs": 22,
+        "withoutGodot": [],
+        "withoutReopen": [],
+        "atlas": [
+          "[2,4]"
+        ]
+      },
+      "CRP": {
+        "packs": 2,
+        "withoutGodot": [],
+        "withoutReopen": [],
+        "atlas": [
+          "1",
+          "2"
+        ]
+      },
+      "FOD": {
+        "packs": 4,
+        "withoutGodot": [],
+        "withoutReopen": [],
+        "atlas": [
+          "1"
+        ]
+      },
+      "HUT": {
+        "packs": 1,
+        "withoutGodot": [],
+        "withoutReopen": [],
+        "atlas": [
+          "1"
+        ]
+      }
+    },
+    "currentPrimary": 1109,
+    "aliases": 221,
+    "composite": [
+      {
+        "id": "FOD-000011",
+        "components": [
+          "BLD-000008",
+          "BLD-000031"
+        ],
+        "fieldsEmpty": true
+      }
+    ],
+    "invalidComposite": [],
+    "hostMappings": [
+      {
+        "id": "FOD-000023",
+        "components": [
+          "BLD-000314"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000024",
+        "components": [
+          "BLD-000315"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000031",
+        "components": [
+          "BLD-000075",
+          "FOD-000006",
+          "FOD-000007"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000036",
+        "components": [
+          "BLD-000115",
+          "FOD-000025"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000040",
+        "components": [
+          "BLD-000085",
+          "BLD-000028"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000041",
+        "components": [
+          "BLD-000082"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000049",
+        "components": [
+          "BLD-000106"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000056",
+        "components": [
+          "BLD-000331",
+          "BLD-000078"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000059",
+        "components": [
+          "BLD-000331"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000061",
+        "components": [
+          "BLD-000086"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000072",
+        "components": [
+          "BLD-000008",
+          "BLD-000031",
+          "FOD-000010",
+          "FOD-000013"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000083",
+        "components": [
+          "BLD-000550"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000089",
+        "components": [
+          "BLD-000030"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000092",
+        "components": [
+          "BLD-000008",
+          "BLD-000031"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000104",
+        "components": [
+          "BLD-000331"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000106",
+        "components": [
+          "FOD-000094",
+          "FOD-000099"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000107",
+        "components": [
+          "FOD-000099",
+          "BLD-000008"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000127",
+        "components": [
+          "BLD-000031",
+          "FOD-000005",
+          "FOD-000110"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000128",
+        "components": [
+          "BLD-000031",
+          "FOD-000005"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000131",
+        "components": [
+          "FOD-000094",
+          "FOD-000113"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000148",
+        "components": [
+          "FOD-000099",
+          "FOD-000090"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "FOD-000150",
+        "components": [
+          "FOD-000082",
+          "FOD-000090",
+          "FOD-000099"
+        ],
+        "fieldsEmpty": true
+      },
+      {
+        "id": "HUT-000002",
+        "components": [
+          "BLD-000034",
+          "BLD-000008"
+        ],
+        "fieldsEmpty": true
+      }
+    ],
+    "invalidHostMappings": [],
+    "invalidNonVisualRows": [],
+    "otherNonPendingStatuses": [
+      [
+        "COMPOSITE_EXISTING_VISUALS",
+        "FOD-000011",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000022",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000023",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000024",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000026",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000028",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000031",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000032",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000036",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000039",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000040",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000041",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000045",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000049",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000051",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000054",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000056",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000057",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000058",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000059",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000060",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000061",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000062",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000063",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000064",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000065",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000066",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000067",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000068",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000069",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000070",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000071",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000072",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000079",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000080",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000081",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000083",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000084",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000086",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000087",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000088",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000089",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000091",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000092",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000093",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000095",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000096",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000097",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000098",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000100",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000101",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000102",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000103",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000104",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000105",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000106",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000107",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000108",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000115",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000116",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000117",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000118",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000119",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000120",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000121",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000122",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000123",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000124",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000126",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000127",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000128",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000129",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000130",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000131",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000133",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000134",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000135",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000137",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000138",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000139",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000140",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000141",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000142",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000143",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000144",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "FOD-000145",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000146",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000148",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "FOD-000149",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "FOD-000150",
+        "",
+        ""
+      ],
+      [
+        "EXISTING_HOST_OR_COMPOSITE",
+        "HUT-000002",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000004",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000005",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000007",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000008",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000009",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000010",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000011",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000012",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000013",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000014",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000015",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000016",
+        "",
+        ""
+      ],
+      [
+        "HOST_VISUAL_PENDING",
+        "HUT-000021",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000022",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000025",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000026",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000027",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000028",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000031",
+        "",
+        ""
+      ],
+      [
+        "ABSTRACT_INTERNAL_UI_ONLY",
+        "HUT-000032",
+        "",
+        ""
+      ]
+    ],
+    "primaryByFamily": {
+      "BLD": 750,
+      "PLT": 271,
+      "FAU": 22,
+      "CRP": 22,
+      "FOD": 34,
+      "HUT": 10
+    },
+    "aliasByFamily": {
+      "CRP": 171,
+      "FOD": 26,
+      "HUT": 2,
+      "PLT": 22
+    }
+  },
+  "allActualGLBs": 158,
+  "optionalMotionGLBs": 1,
+  "expectedGLBs": 158,
+  "reusedExactByteEvidence": 143,
+  "newOrChangedFilesRead": 15,
+  "actualMeshNodes": 6522,
+  "runtimeFailures": [],
+  "runtimeMismatch": [],
+  "iconMissing": [],
+  "iconAtlasErrors": [],
+  "textureStats": {
+    "BLD": {
+      "files": 79,
+      "imageReferences": 158,
+      "uniqueEncodedImageHashes": 21,
+      "duplicateReferences": 137,
+      "unknownTextures": [],
+      "dimensions": {
+        "512x512": 79,
+        "1024x1024": 79
+      },
+      "rawRGBA8AllRefMiB": 395,
+      "hypotheticalUniqueEncodedRGBA8MiB": 54,
+      "estimatedFullMipReferenceMiB": 526.6666666666666,
+      "encodedBytesAll": 57364285,
+      "encodedBytesUnique": 7433524,
+      "hashSizeErrors": []
+    },
+    "PLT": {
+      "files": 27,
+      "imageReferences": 71,
+      "uniqueEncodedImageHashes": 71,
+      "duplicateReferences": 0,
+      "unknownTextures": [],
+      "dimensions": {
+        "512x512": 18,
+        "2048x1024": 28,
+        "1024x512": 16,
+        "768x768": 9
+      },
+      "rawRGBA8AllRefMiB": 294.25,
+      "hypotheticalUniqueEncodedRGBA8MiB": 294.25,
+      "estimatedFullMipReferenceMiB": 392.3333333333333,
+      "encodedBytesAll": 39172607,
+      "encodedBytesUnique": 39172607,
+      "hashSizeErrors": []
+    },
+    "CRP": {
+      "files": 2,
+      "imageReferences": 3,
+      "uniqueEncodedImageHashes": 3,
+      "duplicateReferences": 0,
+      "unknownTextures": [],
+      "dimensions": {
+        "1024x1280": 2,
+        "1024x512": 1
+      },
+      "rawRGBA8AllRefMiB": 12,
+      "hypotheticalUniqueEncodedRGBA8MiB": 12,
+      "estimatedFullMipReferenceMiB": 16,
+      "encodedBytesAll": 609572,
+      "encodedBytesUnique": 609572,
+      "hashSizeErrors": []
+    },
+    "FOD": {
+      "files": 4,
+      "imageReferences": 4,
+      "uniqueEncodedImageHashes": 4,
+      "duplicateReferences": 0,
+      "unknownTextures": [],
+      "dimensions": {
+        "1024x1024": 3,
+        "512x512": 1
+      },
+      "rawRGBA8AllRefMiB": 13,
+      "hypotheticalUniqueEncodedRGBA8MiB": 13,
+      "estimatedFullMipReferenceMiB": 17.333333333333332,
+      "encodedBytesAll": 845817,
+      "encodedBytesUnique": 845817,
+      "hashSizeErrors": []
+    },
+    "HUT": {
+      "files": 1,
+      "imageReferences": 1,
+      "uniqueEncodedImageHashes": 1,
+      "duplicateReferences": 0,
+      "unknownTextures": [],
+      "dimensions": {
+        "1024x1024": 1
+      },
+      "rawRGBA8AllRefMiB": 4,
+      "hypotheticalUniqueEncodedRGBA8MiB": 4,
+      "estimatedFullMipReferenceMiB": 5.333333333333333,
+      "encodedBytesAll": 258963,
+      "encodedBytesUnique": 258963,
+      "hashSizeErrors": []
+    },
+    "OptionalMotion": {
+      "files": 1,
+      "imageReferences": 1,
+      "uniqueEncodedImageHashes": 1,
+      "duplicateReferences": 0,
+      "unknownTextures": [],
+      "dimensions": {
+        "1024x1024": 1
+      },
+      "rawRGBA8AllRefMiB": 4,
+      "hypotheticalUniqueEncodedRGBA8MiB": 4,
+      "estimatedFullMipReferenceMiB": 5.333333333333333,
+      "encodedBytesAll": 258963,
+      "encodedBytesUnique": 258963,
+      "hashSizeErrors": []
+    },
+    "FAU_mobile": {
+      "files": 22,
+      "imageReferences": 88,
+      "uniqueEncodedImageHashes": 88,
+      "duplicateReferences": 0,
+      "unknownTextures": [],
+      "dimensions": {
+        "768x768": 44,
+        "256x256": 44
+      },
+      "rawRGBA8AllRefMiB": 110,
+      "hypotheticalUniqueEncodedRGBA8MiB": 110,
+      "estimatedFullMipReferenceMiB": 146.66666666666666,
+      "encodedBytesAll": 24313404,
+      "encodedBytesUnique": 24313404,
+      "hashSizeErrors": []
+    },
+    "FAU_HQ": {
+      "files": 22,
+      "imageReferences": 44,
+      "uniqueEncodedImageHashes": 44,
+      "duplicateReferences": 0,
+      "unknownTextures": [],
+      "dimensions": {
+        "1024x1024": 44
+      },
+      "rawRGBA8AllRefMiB": 176,
+      "hypotheticalUniqueEncodedRGBA8MiB": 176,
+      "estimatedFullMipReferenceMiB": 234.66666666666666,
+      "encodedBytesAll": 27979252,
+      "encodedBytesUnique": 27979252,
+      "hashSizeErrors": []
+    },
+    "MobileOnly": {
+      "files": 135,
+      "imageReferences": 325,
+      "uniqueEncodedImageHashes": 188,
+      "duplicateReferences": 137,
+      "unknownTextures": [],
+      "dimensions": {
+        "768x768": 53,
+        "256x256": 44,
+        "512x512": 98,
+        "1024x1024": 83,
+        "2048x1024": 28,
+        "1024x512": 17,
+        "1024x1280": 2
+      },
+      "rawRGBA8AllRefMiB": 828.25,
+      "hypotheticalUniqueEncodedRGBA8MiB": 487.25,
+      "estimatedFullMipReferenceMiB": 1104.3333333333333,
+      "encodedBytesAll": 122564648,
+      "encodedBytesUnique": 72633887,
+      "hashSizeErrors": []
+    },
+    "All": {
+      "files": 158,
+      "imageReferences": 370,
+      "uniqueEncodedImageHashes": 232,
+      "duplicateReferences": 138,
+      "unknownTextures": [],
+      "dimensions": {
+        "768x768": 53,
+        "256x256": 44,
+        "1024x1024": 128,
+        "512x512": 98,
+        "2048x1024": 28,
+        "1024x512": 17,
+        "1024x1280": 2
+      },
+      "rawRGBA8AllRefMiB": 1008.25,
+      "hypotheticalUniqueEncodedRGBA8MiB": 663.25,
+      "estimatedFullMipReferenceMiB": 1344.3333333333333,
+      "encodedBytesAll": 150802863,
+      "encodedBytesUnique": 100613139,
+      "hashSizeErrors": []
+    },
+    "plantSprays": {
+      "references": 27,
+      "uniqueHashes": 27,
+      "dimensions": [
+        "2048x1024"
+      ]
+    }
+  },
+  "scope": "Asset-file audit: actual GLB JSON accessor counts and encoded texture SHA256, recorded Godot/degenerate evidence. No new physical FPS, GPU compression, scene draw calls, overdraw or PSS measured."
+}

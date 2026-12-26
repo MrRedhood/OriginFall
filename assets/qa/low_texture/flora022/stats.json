@@ -1,0 +1,16 @@
+{
+  "changed_view": 53,
+  "unchanged_views": 259,
+  "original_texture_bytes": 627092,
+  "low_texture_bytes": 180162,
+  "original_glb_bytes": 1461040,
+  "low_glb_bytes": 1013976,
+  "glb_byte_savings": 447064,
+  "source_git_blob": "ce457eacf4f2443156a851cfb5af69553a0611c0",
+  "new_glb_sha256": "4e2b35aa6d3cf8e29f857c9aeee42eb2bfd190b9b4468fe1bc8e72f22a78e2e3",
+  "new_spray_sha256": "a0cbb7665385f6f2a244ba57a9fc7f0c058286f7fabc06e71d4cc8ab146f95db",
+  "original_spray_sha256": "041dde05a2150a4a2a3fa6c68e1f5b57decbd3b9bbf68b07f17cac4da76557d7",
+  "source_file": "flora022/payload/assets/runtime/flora/Culinary_Herb_Vegetable_Flora_022.glb",
+  "candidate_file": "Culinary_Herb_Vegetable_Flora_022_lowtex.glb",
+  "base_texture_raw_bytes_saved": 6291456
+}

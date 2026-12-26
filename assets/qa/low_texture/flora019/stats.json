@@ -1,0 +1,16 @@
+{
+  "changed_view": 9,
+  "unchanged_views": 327,
+  "original_texture_bytes": 1766844,
+  "low_texture_bytes": 553107,
+  "original_glb_bytes": 2751812,
+  "low_glb_bytes": 1537952,
+  "glb_byte_savings": 1213860,
+  "source_git_blob": "1760314ac6e71e104824e0525f569b44c1b45952",
+  "new_glb_sha256": "76434617d7ea3c9465b0d8e80637ab635f8cfb4de168e1480e1d2e917c31177d",
+  "new_spray_sha256": "0335f3dc0d981ffeacd4894754a22df2d19cabadad97fe8a8963d092619b487f",
+  "original_spray_sha256": "db8dd9fa2ba418cf10843b90401b4921ce9170aecaf7570a58c62792fb3ed4cf",
+  "source_file": "flora019/payload/assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb",
+  "candidate_file": "Forest_Coastal_Ornamental_Flora_019_lowtex.glb",
+  "base_texture_raw_bytes_saved": 6291456
+}
