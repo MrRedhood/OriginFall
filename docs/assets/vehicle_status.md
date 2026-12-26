@@ -1,6 +1,6 @@
 # Civilian vehicle exterior asset catalog
 
-First 84 canonical profiles reviewed: 80 unique civilian exterior primaries, four military/dual-use profiles excluded. Exterior art only.
+First 94 canonical profiles reviewed: 90 unique civilian exterior primaries, four military/dual-use profiles excluded. Exterior art only.
 
 ## Vehicle 001 — human-powered civilian exterior vehicles
 
@@ -144,3 +144,21 @@ Ten standalone new civilian freight and service vehicle exterior silhouettes, ca
 | ✅ | VEH-000084 | Seed drill — wide low hopper exterior, blunt repeated lower tab shapes and two visible wheels | 310 | 160 | map |
 
 Ten standalone new civilian farm vehicle exterior silhouettes, canonically far map/route token only. Nine decorative wheel roll clips; VEH075 static, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.
+
+
+## Vehicle 009 — civilian field and rail vehicle exterior silhouettes
+
+| Status | ID | Visual | R0 | R1 | R2 map |
+|---|---|---|---:|---:|---:|
+| ✅ | VEH-000085 | Crop sprayer vehicle — high-clearance civilian agricultural shell, broad fixed opaque side bar silhouettes and rounded closed casing | 728 | 288 | map |
+| ✅ | VEH-000086 | Baler — longer squared olive field chamber and blunt rear cover with straw-colored exterior block | 314 | 158 | map |
+| ✅ | VEH-000087 | Electric orchard tractor — low narrow rounded hood and compact closed low-profile cab silhouette | 554 | 232 | map |
+| ✅ | VEH-000088 | Autonomous field rover — low rectangular agricultural field art pod with simple capped upright decorative shape | 508 | 220 | map |
+| ✅ | VEH-000089 | Modular robotic harvester — small broad field vehicle with rounded inert crop-facing silhouette and modular cover blocks | 584 | 240 | map |
+| ✅ | VEH-000090 | Mine hand-pushed wagon — small flared open-looking steel-like ore hopper on low paired rail wheel silhouettes | 342 | 86 | map |
+| ✅ | VEH-000091 | Steam freight locomotive — long dark cylindrical steam-era exterior and closed rear cab on three large wheel groups | 676 | 260 | map |
+| ✅ | VEH-000092 | Steam passenger train — short dark green historic engine silhouette followed by timber-like passenger coach | 870 | 274 | map |
+| ✅ | VEH-000093 | Diesel freight locomotive — elongated boxy dark hood and separate raised central cab, visible grouped wheels | 628 | 288 | map |
+| ✅ | VEH-000094 | Electric commuter train — two compact low passenger car bodies with dense door/window rhythm and inert roof silhouette | 660 | 284 | map |
+
+Ten standalone new civilian field and rail vehicle exterior silhouettes, canonically far map/route token only. Ten decorative wheel roll clips, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.

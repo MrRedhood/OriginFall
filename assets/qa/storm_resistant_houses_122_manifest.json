@@ -1,0 +1,1573 @@
+{
+  "pack": "Storm Resistant Houses 122",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001211",
+      "name": "Tropical Palm Storm-Resistant House",
+      "geometry_signature": "Tropical broad thatch hip dwelling with turned sheltered side porch",
+      "material": "shared storm resistant house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001211 Tropical Palm Storm-Resistant House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001211_MASTER",
+          "triangles": 384,
+          "vertices": 762
+        },
+        "R0": {
+          "object": "BLD-001211_R0",
+          "triangles": 384,
+          "vertices": 762
+        },
+        "R1": {
+          "object": "BLD-001211_R1",
+          "triangles": 260,
+          "vertices": 518
+        },
+        "R2": {
+          "object": "BLD-001211_R2",
+          "triangles": 96,
+          "vertices": 196
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001211_frame",
+          "triangles": 310
+        },
+        "damaged": {
+          "object": "BLD-001211_damaged",
+          "triangles": 274
+        },
+        "ruined": {
+          "object": "BLD-001211_ruined",
+          "triangles": 154
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 384,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.15378999710083,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4059c496f40f4ad1002a0355d14a0be6e17e4c6de7302e0093a0c57f55847b99"
+        },
+        "R1": {
+          "triangles": 260,
+          "vertices": 518,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.15378999710083,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cbd01054f6f1443b6cb9c85bb7382edfe7c9743f5c97fb3e19f05b78112d04c3"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 196,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.15378999710083,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3317901b9712b5d2ff1c07488790b29496587cef58da9243182e57ac233860e4"
+        },
+        "frame": {
+          "triangles": 310,
+          "vertices": 602,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            3.302837371826172,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f024fbc185006bb5a9fc30188f3bd33ccf4496f2738e3a2bb85b546a4eea63a2"
+        },
+        "damaged": {
+          "triangles": 274,
+          "vertices": 544,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.15378999710083,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "109eb5839b1760e2cd699d476fac3e0a8168cb69680883844f402bc6ce4d872c"
+        },
+        "ruined": {
+          "triangles": 154,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            3.302837371826172,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b76e6eddc68e6f9bb864242d9347bbb09663ab327af7575de9ac192e2bfa2fdb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001212",
+      "name": "Temperate Timber Storm-Resistant House",
+      "geometry_signature": "Temperate gable timber main and smaller tiled hip wing",
+      "material": "shared storm resistant house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001212 Temperate Timber Storm-Resistant House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001212_MASTER",
+          "triangles": 508,
+          "vertices": 1010
+        },
+        "R0": {
+          "object": "BLD-001212_R0",
+          "triangles": 508,
+          "vertices": 1010
+        },
+        "R1": {
+          "object": "BLD-001212_R1",
+          "triangles": 340,
+          "vertices": 678
+        },
+        "R2": {
+          "object": "BLD-001212_R2",
+          "triangles": 122,
+          "vertices": 246
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001212_frame",
+          "triangles": 440
+        },
+        "damaged": {
+          "object": "BLD-001212_damaged",
+          "triangles": 367
+        },
+        "ruined": {
+          "object": "BLD-001212_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 508,
+          "vertices": 1010,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.770983695983887,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b74fa7d74984b9718045165b1414b897c850b7e07c226f5eae32f7381a424ea3"
+        },
+        "R1": {
+          "triangles": 340,
+          "vertices": 678,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.764052867889404,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ad52a245ec87343fcc3038f76c4249798ab8d7face9d38a03a76f37a803a976"
+        },
+        "R2": {
+          "triangles": 122,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.7807440757751465,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "15b1b0e2910cbc9c8983496cab22f433f2ad47ef11702e7cb6d04996bbb5509f"
+        },
+        "frame": {
+          "triangles": 440,
+          "vertices": 852,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.181218385696411,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d080d1e4bbd1cf863243368b4588a4d17221da5c722054bf1d8107447c953511"
+        },
+        "damaged": {
+          "triangles": 367,
+          "vertices": 733,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.669994354248047,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84d6fd7e60633e8d7631a9824c6daeb45a52a199c9a37b9d7325e5abb351547c"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.5483348369598389,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "66f937566841d59688b59d6ea2e1f25288d0107abf96e3ef25671dc27d67130d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001213",
+      "name": "Coral-Lime Masonry Storm-Resistant House",
+      "geometry_signature": "Coral-lime pale broad hipped masonry and formal covered front porch courtyard",
+      "material": "shared storm resistant house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001213 Coral-Lime Masonry Storm-Resistant House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001213_MASTER",
+          "triangles": 328,
+          "vertices": 652
+        },
+        "R0": {
+          "object": "BLD-001213_R0",
+          "triangles": 328,
+          "vertices": 652
+        },
+        "R1": {
+          "object": "BLD-001213_R1",
+          "triangles": 258,
+          "vertices": 516
+        },
+        "R2": {
+          "object": "BLD-001213_R2",
+          "triangles": 120,
+          "vertices": 244
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001213_frame",
+          "triangles": 284
+        },
+        "damaged": {
+          "object": "BLD-001213_damaged",
+          "triangles": 272
+        },
+        "ruined": {
+          "object": "BLD-001213_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 328,
+          "vertices": 652,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.2743330001831055,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ac64a5762d456e83cb69b070dfc9b644367453202381fec8ff01a20d92d9470"
+        },
+        "R1": {
+          "triangles": 258,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.273040771484375,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7fcec7658867f869d3f6de69283527476efa611234e987d70190c5f9d2601e91"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 244,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.26760721206665,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5ca7b5548441e6162cce571b414cfffe58a4900770f56fb96cb3bc7b289184f"
+        },
+        "frame": {
+          "triangles": 284,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.2312185764312744,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0222df03b33eaa89c674ff5bd012e9d0260864cf1912d5b6f631beb60bacef4f"
+        },
+        "damaged": {
+          "triangles": 272,
+          "vertices": 542,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.26760721206665,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1b45a17436bea7c5550beb9433133ce68c4580d4c0749aadf4caba6d1e2bf23f"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.5443904399871826,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3295ac2fff96d17b28a9e7f09c8239a8d26aa790ea9c087fc00c716c4d262186"
+        }
+      }
+    },
+    {
+      "id": "BLD-001214",
+      "name": "Volcanic Basalt Storm-Resistant House",
+      "geometry_signature": "Volcanic dark gabled basalt dwelling with turned pale flat wing",
+      "material": "shared storm resistant house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001214 Volcanic Basalt Storm-Resistant House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001214_MASTER",
+          "triangles": 540,
+          "vertices": 1060
+        },
+        "R0": {
+          "object": "BLD-001214_R0",
+          "triangles": 540,
+          "vertices": 1060
+        },
+        "R1": {
+          "object": "BLD-001214_R1",
+          "triangles": 394,
+          "vertices": 776
+        },
+        "R2": {
+          "object": "BLD-001214_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001214_frame",
+          "triangles": 472
+        },
+        "damaged": {
+          "object": "BLD-001214_damaged",
+          "triangles": 426
+        },
+        "ruined": {
+          "object": "BLD-001214_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 540,
+          "vertices": 1060,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            4.520983695983887,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "095f96d37aae0d26cfdc5d9e3b5f18ade353aee5d9d1d85ef7f807e6f8c49b65"
+        },
+        "R1": {
+          "triangles": 394,
+          "vertices": 776,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            4.514052867889404,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64ca3bd2b4295ca3e89747f4b08cccb84407a869d9e1e3f2770622f3ca43eec7"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            4.5307440757751465,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98a885b7b564b7263b9bd102d17014ec836e9701e3dbcf8d7dcaa88534feda78"
+        },
+        "frame": {
+          "triangles": 472,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            3.381218433380127,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b2816ebe0bddf30db6a52a117f8ad1893c1192a35b03bb02dabf8dcf6aec5b52"
+        },
+        "damaged": {
+          "triangles": 426,
+          "vertices": 842,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            4.419994354248047,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a9c8a8b811bbbd86836d28647599e4a257ed41b2c12ab255e8ff1891da35e1f4"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            0.642896294593811,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "658647b32b4a6e49a03f07abef1198cd85392c3f7e423c66010f0a00f75416a6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001215",
+      "name": "Mangrove Pile Storm-Resistant House",
+      "geometry_signature": "Mangrove paired raised reed and timber units connected by static short deck",
+      "material": "shared storm resistant house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001215 Mangrove Pile Storm-Resistant House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001215_MASTER",
+          "triangles": 654,
+          "vertices": 1300
+        },
+        "R0": {
+          "object": "BLD-001215_R0",
+          "triangles": 654,
+          "vertices": 1300
+        },
+        "R1": {
+          "object": "BLD-001215_R1",
+          "triangles": 470,
+          "vertices": 936
+        },
+        "R2": {
+          "object": "BLD-001215_R2",
+          "triangles": 178,
+          "vertices": 358
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001215_frame",
+          "triangles": 538
+        },
+        "damaged": {
+          "object": "BLD-001215_damaged",
+          "triangles": 473
+        },
+        "ruined": {
+          "object": "BLD-001215_ruined",
+          "triangles": 154
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 654,
+          "vertices": 1300,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.012199999764561653,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            4.634121417999268,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b77d4660a1221a105b279c34cdfc7f70efb973a7840da0673428bb80ff6bc1d"
+        },
+        "R1": {
+          "triangles": 470,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.012199999764561653,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            4.625311851501465,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "83a1b263a9d5276fa10e35948ce079a7cbb7c0f97dd06d166cd8529811e09b7d"
+        },
+        "R2": {
+          "triangles": 178,
+          "vertices": 358,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            4.619999885559082,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dcdac859dfc3eb00b5059af1e1b088b5d4d8340994d445aed2e673e046b3bb17"
+        },
+        "frame": {
+          "triangles": 538,
+          "vertices": 1046,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            3.511218547821045,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c4af5a659b4e8fd650bf17482ef77208a4ab7b7e1aca0cee58dad5c3cd8e251e"
+        },
+        "damaged": {
+          "triangles": 473,
+          "vertices": 943,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.012199999764561653,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            4.619999885559082,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49f56accc2acea997d6e7f139f6d1b8a3e9b34a82ead6b0bcaefcbc00e67b6ae"
+        },
+        "ruined": {
+          "triangles": 154,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            2.8044843673706055,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9ce90448da8b28fdbe73deb1d6f76ab2bc137b170905e8d71c295effb16d2158"
+        }
+      }
+    },
+    {
+      "id": "BLD-001216",
+      "name": "Windward Island Storm-Resistant House",
+      "geometry_signature": "Windward turned low masonry hipped dwelling, side gable and windward courtyard wall art",
+      "material": "shared storm resistant house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001216 Windward Island Storm-Resistant House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001216_MASTER",
+          "triangles": 458,
+          "vertices": 902
+        },
+        "R0": {
+          "object": "BLD-001216_R0",
+          "triangles": 458,
+          "vertices": 902
+        },
+        "R1": {
+          "object": "BLD-001216_R1",
+          "triangles": 360,
+          "vertices": 714
+        },
+        "R2": {
+          "object": "BLD-001216_R2",
+          "triangles": 134,
+          "vertices": 270
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001216_frame",
+          "triangles": 472
+        },
+        "damaged": {
+          "object": "BLD-001216_damaged",
+          "triangles": 387
+        },
+        "ruined": {
+          "object": "BLD-001216_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 458,
+          "vertices": 902,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.6733667850494385,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c1f89aae77ed05536c45889ab4adec2d2ce221caa064bebfbd56c3870c59af4"
+        },
+        "R1": {
+          "triangles": 360,
+          "vertices": 714,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.6733667850494385,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8d71887ecea9d626b924e180f17f460b0a2bf76d7ddada9f152d61cbb98bbf2"
+        },
+        "R2": {
+          "triangles": 134,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.6733667850494385,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "abe4ca36864f940e45f5ba821b9bed398a4af41450d44f859fe2a1d3962ec402"
+        },
+        "frame": {
+          "triangles": 472,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            2.931218385696411,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3458e9509ef9a238501bf06bf4c769414ef79d45b0e00f06090207a5f322929d"
+        },
+        "damaged": {
+          "triangles": 387,
+          "vertices": 769,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.6733667850494385,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6bda3f6367f1eea4da789e88bc5e24f3e468929067b47dd1b5a2982a19e2b82"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            0.6435721516609192,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "410cdafbc5ce05186f3fb056a40d9d63b5d8644207afdd1085f24db78404f311"
+        }
+      }
+    },
+    {
+      "id": "BLD-001217",
+      "name": "Cyclone-Resistant Storm-Resistant House",
+      "geometry_signature": "Cyclone-resistant named compact hipped masonry house and flat porch, no hazard rating",
+      "material": "shared storm resistant house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001217 Cyclone-Resistant Storm-Resistant House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001217_MASTER",
+          "triangles": 322,
+          "vertices": 634
+        },
+        "R0": {
+          "object": "BLD-001217_R0",
+          "triangles": 322,
+          "vertices": 634
+        },
+        "R1": {
+          "object": "BLD-001217_R1",
+          "triangles": 256,
+          "vertices": 506
+        },
+        "R2": {
+          "object": "BLD-001217_R2",
+          "triangles": 122,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001217_frame",
+          "triangles": 284
+        },
+        "damaged": {
+          "object": "BLD-001217_damaged",
+          "triangles": 275
+        },
+        "ruined": {
+          "object": "BLD-001217_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 322,
+          "vertices": 634,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.703239917755127,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "844e9f3afcc691c777f106f5e97a5bda17fb4ebfd04b64cbfb036db746950ea6"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 506,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.703239917755127,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f32e659cf88b2e816660f5faad18e304dee2de6be945c4f9b6b3e1707ff68b4a"
+        },
+        "R2": {
+          "triangles": 122,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.698756694793701,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0f44c3ec7680a9a647f3ef6919843af9e5228e04eec034a6eb6c398c16bdf4e"
+        },
+        "frame": {
+          "triangles": 284,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            2.8312184810638428,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97ff8134465b81feccb7fb3aedfabb3b0020f104b4d428c4a92902afcb790bb5"
+        },
+        "damaged": {
+          "triangles": 275,
+          "vertices": 543,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.698756694793701,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f4adc9b1d43913eed849b02bca42b9f07e59c8ea0285c9b536ea5b1e5d3f000"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.5453627109527588,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ed722cd06b729333ee2c336bcfe62977f276d7ee464029b9f613da0fb202ab7"
+        }
+      }
+    },
+    {
+      "id": "BLD-001218",
+      "name": "Tidal Lagoon Storm-Resistant House",
+      "geometry_signature": "Tidal lagoon paired differently roofed raised timber houses on shared static deck",
+      "material": "shared storm resistant house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001218 Tidal Lagoon Storm-Resistant House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001218_MASTER",
+          "triangles": 676,
+          "vertices": 1346
+        },
+        "R0": {
+          "object": "BLD-001218_R0",
+          "triangles": 676,
+          "vertices": 1346
+        },
+        "R1": {
+          "object": "BLD-001218_R1",
+          "triangles": 444,
+          "vertices": 886
+        },
+        "R2": {
+          "object": "BLD-001218_R2",
+          "triangles": 178,
+          "vertices": 358
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001218_frame",
+          "triangles": 512
+        },
+        "damaged": {
+          "object": "BLD-001218_damaged",
+          "triangles": 447
+        },
+        "ruined": {
+          "object": "BLD-001218_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 676,
+          "vertices": 1346,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.012299999594688416,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            5.060983657836914,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80220ada2865f541c29534f355c53877c1206334e61d87a3c0aa0ae81bac7fc6"
+        },
+        "R1": {
+          "triangles": 444,
+          "vertices": 886,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.012299999594688416,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            5.054052829742432,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea56795009c35f807a3d6c113735b42d979e2c681ffa0ef0452da7fa1199bb8b"
+        },
+        "R2": {
+          "triangles": 178,
+          "vertices": 358,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            5.070744037628174,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "833ce21c821bb590410505697e072a350c99d387b48ad79e975ad9fda4009b17"
+        },
+        "frame": {
+          "triangles": 512,
+          "vertices": 996,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            3.6712183952331543,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd166ac7356eb937c417320b76d0cf857fe4423d8238fc7aef1be17db2d44fd4"
+        },
+        "damaged": {
+          "triangles": 447,
+          "vertices": 893,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.012299999594688416,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            4.959994316101074,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "376609b8020ca9b3f91b26bacbc9cb2757dc6c6c97529812f738056f3e2ce4f6"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            0.5488625764846802,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29aaec52446ae088e3f42768365c4bc10bcabbb4a29d1b9ed58eeae068863bfe"
+        }
+      }
+    },
+    {
+      "id": "BLD-001219",
+      "name": "Cold Maritime Storm-Resistant House",
+      "geometry_signature": "Cold maritime steep gable and turned masonry wing, chimney exterior",
+      "material": "shared storm resistant house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001219 Cold Maritime Storm-Resistant House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001219_MASTER",
+          "triangles": 592,
+          "vertices": 1168
+        },
+        "R0": {
+          "object": "BLD-001219_R0",
+          "triangles": 592,
+          "vertices": 1168
+        },
+        "R1": {
+          "object": "BLD-001219_R1",
+          "triangles": 392,
+          "vertices": 776
+        },
+        "R2": {
+          "object": "BLD-001219_R2",
+          "triangles": 142,
+          "vertices": 284
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001219_frame",
+          "triangles": 472
+        },
+        "damaged": {
+          "object": "BLD-001219_damaged",
+          "triangles": 408
+        },
+        "ruined": {
+          "object": "BLD-001219_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 592,
+          "vertices": 1168,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.559999942779541,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f4d1aaf8d2df865ebd0035358048e1739d4561fcb1888759914a98fad2460f1"
+        },
+        "R1": {
+          "triangles": 392,
+          "vertices": 776,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.559999942779541,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c0f34cb39df616133cc37996a1c7de1e99b11d778b0db7ffc2e9a50f0fdb477"
+        },
+        "R2": {
+          "triangles": 142,
+          "vertices": 284,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.400000095367432,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "435b8071e16c6d5d3bf7b83cfc3b8a07f2707f60e8b4e916fbfde7b88338563d"
+        },
+        "frame": {
+          "triangles": 472,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.3312184810638428,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a18bdabfe0fb5d1c81932161c8401f6c3793f23ac49a24906852ce0fdd595081"
+        },
+        "damaged": {
+          "triangles": 408,
+          "vertices": 812,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.559999942779541,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a4a73235871b7c9a35d26d90f1c73f4d962071862ec697eda94323e88f0084b2"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.6428822875022888,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e1f5ba36fb563751bc43b6ec3c7adbe9d89fca01322d1310e96282bc8b49cb3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001220",
+      "name": "Salt-Resistant Modern Storm-Resistant House",
+      "geometry_signature": "Salt-resistant modern named flat staggered dwelling group with covered porch, no hazard rating",
+      "material": "shared storm resistant house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001220 Salt-Resistant Modern Storm-Resistant House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001220_MASTER",
+          "triangles": 482,
+          "vertices": 956
+        },
+        "R0": {
+          "object": "BLD-001220_R0",
+          "triangles": 482,
+          "vertices": 956
+        },
+        "R1": {
+          "object": "BLD-001220_R1",
+          "triangles": 464,
+          "vertices": 924
+        },
+        "R2": {
+          "object": "BLD-001220_R2",
+          "triangles": 146,
+          "vertices": 292
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001220_frame",
+          "triangles": 488
+        },
+        "damaged": {
+          "object": "BLD-001220_damaged",
+          "triangles": 512
+        },
+        "ruined": {
+          "object": "BLD-001220_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 482,
+          "vertices": 956,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.003700000001117587,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.755000114440918,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "279523f9b88f50f9de9ceff5295bb88b6ff42c7b9e4cf38e2a2b3c75bafa4763"
+        },
+        "R1": {
+          "triangles": 464,
+          "vertices": 924,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.003700000001117587,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.755000114440918,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9fe515c5fa50d56dd4e1296ea4b1dab793b8c2be32f7ec264eb1d71a64467307"
+        },
+        "R2": {
+          "triangles": 146,
+          "vertices": 292,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.609999895095825,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7638ba3e8ae6f3d4e6a13474464e63f4f6b48c8aaa1d626b092d98a5eab306f7"
+        },
+        "frame": {
+          "triangles": 488,
+          "vertices": 948,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.5212185382843018,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e5113ba98632ca975d416166e4dbbad496e9c493b2f3c90ef3ecf5c85784fb9"
+        },
+        "damaged": {
+          "triangles": 512,
+          "vertices": 1020,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.003700000001117587,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.755000114440918,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2738f793e027a915873b6e7e5330c6110a2c0075e9b241f097fffd33119ce5ce"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            0.5474647283554077,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "04323c6401a3c67bd06a16270ff6fda2ab817dffa20afef245bde221342f2071"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 20 x 18 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "cb0572e9ddf5b49bebcf2884a8791eb08a985e78",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": "BLD-001211\u2013001220",
+    "design_scope": "Exterior art only; biome-specific storm resistant houses, static contextual shoreline, varied material and silhouette. No real structural or hazard resistance certification, interiors, occupancy, or game implementation."
+  },
+  "map_atlas": {
+    "file": "Storm_Resistant_Houses_122_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001211": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001212": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001213": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001214": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001215": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001216": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001217": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001218": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001219": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001220": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
