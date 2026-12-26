@@ -173,6 +173,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 028 Blender source](assets/blender/buildings/Masonry_Brickworks_028.blend), [Android GLB](assets/runtime/buildings/Masonry_Brickworks_028.glb), [intact renders](assets/qa/masonry_brickworks_028_contact.jpg), [condition sheet](assets/qa/masonry_brickworks_028_states.jpg), [R3 map atlas](assets/runtime/map_icons/Masonry_Brickworks_028_map.png), [QA manifest](assets/qa/masonry_brickworks_028_manifest.json), [authoring script](assets/authoring/masonry_brickworks_028.py), [state QA render](assets/authoring/render_masonry_brickworks_028_states.py): BLD-000271–000280, Masonry Brickworks 028. Use named meshes, not entire library scene; no game simulation.
 
+- [Batch 029 Blender source](assets/blender/buildings/Tile_Workshops_029.blend), [Android GLB](assets/runtime/buildings/Tile_Workshops_029.glb), [intact renders](assets/qa/tile_workshops_029_contact.jpg), [condition sheet](assets/qa/tile_workshops_029_states.jpg), [R3 map atlas](assets/runtime/map_icons/Tile_Workshops_029_map.png), [QA manifest](assets/qa/tile_workshops_029_manifest.json), [authoring script](assets/authoring/tile_workshops_029.py), [state QA render](assets/authoring/render_tile_workshops_029_states.py): BLD-000281–000290, Tile Workshops 029. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
@@ -313,3 +315,5 @@ Blender assets and related validation are authorized. Game code, gameplay implem
 - Flora batch 003 PLT-000021–000030: [editable Blender](assets/blender/flora/Wild_Fruits_Flora_003.blend), [GLB](assets/runtime/flora/Wild_Fruits_Flora_003.glb), [actual master and R0](assets/qa/wild_fruits_flora_003_contact.jpg), [R1/R2](assets/qa/wild_fruits_flora_003_lods.jpg), [growth states](assets/qa/wild_fruits_flora_003_states.jpg), [32px projection](assets/qa/wild_fruits_flora_003_projected_small.jpg), [map atlas](assets/runtime/map_icons/Wild_Fruits_Flora_003_map.png), [manifest](assets/qa/wild_fruits_flora_003_manifest.json); independent authoring, packaging, import and QA scripts under assets/authoring/flora/batch003. Cactus uses opaque pad geometry. Separate vine and host ownership at future ecological integration; acorn/oak, beechnut/beech and timber identities must be cross-referenced rather than duplicated. R2 only tiny projected size.
 
 - [Brickworks 028 R1/R2 QA renderer](assets/authoring/render_masonry_brickworks_028_lods.py) regenerates distance contact sheet; actual masonry stacks and distinct loading bays retained; adobe remains sun-dried, no operational gameplay.
+
+- [Tile workshops 029 LOD QA renderer](assets/authoring/render_tile_workshops_029_lods.py) regenerates real reduced-detail sheet. Select appropriate named mesh; a source label is not a validated material recipe.
