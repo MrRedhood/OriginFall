@@ -1,0 +1,1573 @@
+{
+  "pack": "Care Shelters 081",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000801",
+      "name": "Herbal Care Care Shelter",
+      "geometry_signature": "Herbal care round earth hut with open shelter and decorative planted garden",
+      "material": "shared care shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000801 Herbal Care Care Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000801_MASTER",
+          "triangles": 1128,
+          "vertices": 2420
+        },
+        "R0": {
+          "object": "BLD-000801_R0",
+          "triangles": 608,
+          "vertices": 1268
+        },
+        "R1": {
+          "object": "BLD-000801_R1",
+          "triangles": 332,
+          "vertices": 670
+        },
+        "R2": {
+          "object": "BLD-000801_R2",
+          "triangles": 152,
+          "vertices": 308
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000801_frame",
+          "triangles": 144
+        },
+        "damaged": {
+          "object": "BLD-000801_damaged",
+          "triangles": 286
+        },
+        "ruined": {
+          "object": "BLD-000801_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 608,
+          "vertices": 1268,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            4.382500171661377,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98e992324668fe70c6a5568f73f01cd8d0ca4b44cbdf7b7f954e61649b7299e6"
+        },
+        "R1": {
+          "triangles": 332,
+          "vertices": 670,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            4.382500171661377,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9738ed1ba05ff649798a04c783017d1eccb6222c5eb2ac8b1fc275bc218634ca"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 308,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            4.382500171661377,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a183c3e62f748acf18822d2a0306b9d1ea122571eea8bf2231df900ad01429b"
+        },
+        "frame": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            2.6600000858306885,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0a8a5bf704c5613d4ee77266f416bf9ff2bc4c307e410ab8a77cdf84254360c2"
+        },
+        "damaged": {
+          "triangles": 286,
+          "vertices": 578,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            4.382500171661377,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0dc0dd2740b6a605ed3cab86197981f12d399cf20befaebaed86914b22a8e339"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            0.7200000286102295,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73da09e94a0213ca18e7ed1075f59c387905d39b9c501862c2a4db0f9f8d11d5"
+        }
+      }
+    },
+    {
+      "id": "BLD-000802",
+      "name": "Midwifery Care Shelter",
+      "geometry_signature": "Midwifery private hipped timber cottage and screened porch/fenced courtyard",
+      "material": "shared care shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000802 Midwifery Care Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000802_MASTER",
+          "triangles": 940,
+          "vertices": 1870
+        },
+        "R0": {
+          "object": "BLD-000802_R0",
+          "triangles": 904,
+          "vertices": 1798
+        },
+        "R1": {
+          "object": "BLD-000802_R1",
+          "triangles": 410,
+          "vertices": 822
+        },
+        "R2": {
+          "object": "BLD-000802_R2",
+          "triangles": 122,
+          "vertices": 246
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000802_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-000802_damaged",
+          "triangles": 369
+        },
+        "ruined": {
+          "object": "BLD-000802_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 904,
+          "vertices": 1798,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.253993511199951,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a7d53508e1a46a419986b4ddac6955e93b0af20bfaf5498686e4d51ed9284a93"
+        },
+        "R1": {
+          "triangles": 410,
+          "vertices": 822,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.2531867027282715,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "083b80775316c70b5b15276ef00dbd2a8318e3018873671e0b8d6a4bad82c770"
+        },
+        "R2": {
+          "triangles": 122,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.249758243560791,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c84b88fad58ff8024b3b8b648ec5371e38d6eb7664679a296f1bab4319497d82"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            2.927961826324463,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b2399a6467338d56c7d248d69dfd40cbfda470eaf5d6a865ea2a08c099c92505"
+        },
+        "damaged": {
+          "triangles": 369,
+          "vertices": 739,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.249758243560791,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b1f040ecc2ba426620aa98098096de03579728f0899426c13676110adf8bc01"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            0.7200000286102295,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8b22620112ea37a4d417e7d9d08c7c3b2f580074dbbbe3574fdb29f86c3e5650"
+        }
+      }
+    },
+    {
+      "id": "BLD-000803",
+      "name": "Trauma Care Care Shelter",
+      "geometry_signature": "Trauma care broad stone shelter and sheltered accessible frontage",
+      "material": "shared care shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000803 Trauma Care Care Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000803_MASTER",
+          "triangles": 1894,
+          "vertices": 4228
+        },
+        "R0": {
+          "object": "BLD-000803_R0",
+          "triangles": 1174,
+          "vertices": 2488
+        },
+        "R1": {
+          "object": "BLD-000803_R1",
+          "triangles": 318,
+          "vertices": 638
+        },
+        "R2": {
+          "object": "BLD-000803_R2",
+          "triangles": 142,
+          "vertices": 286
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000803_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-000803_damaged",
+          "triangles": 314
+        },
+        "ruined": {
+          "object": "BLD-000803_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1174,
+          "vertices": 2488,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.6325178146362305,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "498d0eaafe0cc9a30415139717b39c3cf21491ae6a3761a45a7f640afca44786"
+        },
+        "R1": {
+          "triangles": 318,
+          "vertices": 638,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.618630409240723,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a84a4966cf09823726ac5d0aa13f8e7ed0e5d60a457a57aea89b81167af33bcd"
+        },
+        "R2": {
+          "triangles": 142,
+          "vertices": 286,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.618630409240723,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c885a693f8825d4711bb6360c2ba3bfe2a592334bbfc9ecb378fd8275209653b"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.179597854614258,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ba535111867e6b330bca4bea35a5913cb9970cf13b9c4fb85b75914df0b331d"
+        },
+        "damaged": {
+          "triangles": 314,
+          "vertices": 632,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.51474142074585,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3a8972c84122df1a58b10909e87b07f385283ee17e6c1c7fb5e64bc2530a219"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            0.7200000286102295,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac9cc76446d409fb7bda94dffaeac66484a86406bb1f1c782706558684935ee1"
+        }
+      }
+    },
+    {
+      "id": "BLD-000804",
+      "name": "Infection Control Care Shelter",
+      "geometry_signature": "Infection control separated single-story pavilions and landscaped central space",
+      "material": "shared care shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000804 Infection Control Care Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000804_MASTER",
+          "triangles": 1368,
+          "vertices": 2706
+        },
+        "R0": {
+          "object": "BLD-000804_R0",
+          "triangles": 1332,
+          "vertices": 2634
+        },
+        "R1": {
+          "object": "BLD-000804_R1",
+          "triangles": 262,
+          "vertices": 528
+        },
+        "R2": {
+          "object": "BLD-000804_R2",
+          "triangles": 100,
+          "vertices": 204
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000804_frame",
+          "triangles": 468
+        },
+        "damaged": {
+          "object": "BLD-000804_damaged",
+          "triangles": 257
+        },
+        "ruined": {
+          "object": "BLD-000804_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1332,
+          "vertices": 2634,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            4.201385021209717,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6ce31cb2a882761f92a52314b8b44eb9edf8d7fa4484a9845747991e4e66eb9"
+        },
+        "R1": {
+          "triangles": 262,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            4.198256015777588,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5bf4a3aac38e72f3f0848de7c3c4b5f4df7dd48d4764dee68bf2b9811c6318ba"
+        },
+        "R2": {
+          "triangles": 100,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            4.197231292724609,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56bd966e2ec008d1610ce48cb5a88574f18492d9545baa0503686c2f1455513c"
+        },
+        "frame": {
+          "triangles": 468,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            3.088148593902588,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7093bfc0345d3319e15af3c357abf96751e24824ac80c344546bce7b1cbd28cc"
+        },
+        "damaged": {
+          "triangles": 257,
+          "vertices": 517,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            4.197231292724609,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "301d71ab038864fd4909f7a876559933388d71f1c6e4a394cd726afea77b075c"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            0.7200000286102295,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fd633d3ad41c10beb8d4b35ea0562ce1c2b9830be47ac072e3c2c1f8b0a8a25f"
+        }
+      }
+    },
+    {
+      "id": "BLD-000805",
+      "name": "Dentistry Care Shelter",
+      "geometry_signature": "Dentistry compact masonry gabled cottage and projecting shaded porch",
+      "material": "shared care shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000805 Dentistry Care Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000805_MASTER",
+          "triangles": 1892,
+          "vertices": 4150
+        },
+        "R0": {
+          "object": "BLD-000805_R0",
+          "triangles": 1224,
+          "vertices": 2554
+        },
+        "R1": {
+          "object": "BLD-000805_R1",
+          "triangles": 350,
+          "vertices": 700
+        },
+        "R2": {
+          "object": "BLD-000805_R2",
+          "triangles": 140,
+          "vertices": 280
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000805_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-000805_damaged",
+          "triangles": 334
+        },
+        "ruined": {
+          "object": "BLD-000805_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1224,
+          "vertices": 2554,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.55672550201416,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0781407b8eae429af35e161c818b37d5a2eab7cf5604d88ab8b7e34176b33a39"
+        },
+        "R1": {
+          "triangles": 350,
+          "vertices": 700,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.545359134674072,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d197c62c80367b7e713f16afa68cb031b8e9a7c4d8a4dcfcc6d5adc6342ce03"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.545359134674072,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d11c8bceece3d4f151dfb0d5f626a5555a23058771579d4b7fbd1a83e2030ee2"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.129667282104492,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba64862ce32f290396db023439d4ccc8184d9463afc29defda6804b09dcdbc03"
+        },
+        "damaged": {
+          "triangles": 334,
+          "vertices": 670,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.451646327972412,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9dd6227e22fab272bb986b727090548e96bd9ea8c95c65e7b37f5392b6a3228b"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.7200000286102295,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2a9e586271957e4d5ebee2684a9cd080bb4cd2b5a3d1a80474db86c7e9fdc9fd"
+        }
+      }
+    },
+    {
+      "id": "BLD-000806",
+      "name": "Surgery Care Shelter",
+      "geometry_signature": "Surgery opaque vaulted masonry pavilion and lean-to ancillary block",
+      "material": "shared care shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000806 Surgery Care Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000806_MASTER",
+          "triangles": 1356,
+          "vertices": 2682
+        },
+        "R0": {
+          "object": "BLD-000806_R0",
+          "triangles": 1260,
+          "vertices": 2490
+        },
+        "R1": {
+          "object": "BLD-000806_R1",
+          "triangles": 258,
+          "vertices": 510
+        },
+        "R2": {
+          "object": "BLD-000806_R2",
+          "triangles": 78,
+          "vertices": 156
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000806_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-000806_damaged",
+          "triangles": 264
+        },
+        "ruined": {
+          "object": "BLD-000806_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1260,
+          "vertices": 2490,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.446505546569824,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "595804bc8a5e1fe7967079b85ea7b8de59543261d152121b56b5fb9378f92d74"
+        },
+        "R1": {
+          "triangles": 258,
+          "vertices": 510,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.450559616088867,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f20245ba476604486a45808dd55040df95e1c6ffd54f93c4e8369cb91e2b0701"
+        },
+        "R2": {
+          "triangles": 78,
+          "vertices": 156,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.401024341583252,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e4c2312da7f155c39b7211448d42d51b2a527df3cb94c41cb94817f3652690d"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            3.5215818881988525,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68525c5571586fd2c465a28865ebd887e7b350366495024aa4a542a599b0c251"
+        },
+        "damaged": {
+          "triangles": 264,
+          "vertices": 522,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.450559616088867,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80286de73b9130bb45ef795ca90c4b6e1fbfab106e5072ec80baa782d58b45fb"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            0.7200000286102295,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d3102844d51dca990f82fe71cbd74297219e531fef5c2dfecb886d63e135aa3"
+        }
+      }
+    },
+    {
+      "id": "BLD-000807",
+      "name": "Maternal Care Care Shelter",
+      "geometry_signature": "Maternal care hipped protective shelter with transverse wing, planted waiting court",
+      "material": "shared care shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000807 Maternal Care Care Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000807_MASTER",
+          "triangles": 2190,
+          "vertices": 4614
+        },
+        "R0": {
+          "object": "BLD-000807_R0",
+          "triangles": 1580,
+          "vertices": 3216
+        },
+        "R1": {
+          "object": "BLD-000807_R1",
+          "triangles": 324,
+          "vertices": 650
+        },
+        "R2": {
+          "object": "BLD-000807_R2",
+          "triangles": 130,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000807_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-000807_damaged",
+          "triangles": 303
+        },
+        "ruined": {
+          "object": "BLD-000807_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1580,
+          "vertices": 3216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.628239154815674,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "983d03a296bcec86abe577a361e6b1ed921b570b3a252e9ee17d38fc6470a4e8"
+        },
+        "R1": {
+          "triangles": 324,
+          "vertices": 650,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.628239154815674,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4aaa22a54c119eca418afb0abb83552e7dbdbed64999393f81b7d3aef2b63808"
+        },
+        "R2": {
+          "triangles": 130,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.628239154815674,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "78f9f41f5817c586b8169f6d1e5f95ace466dbae76786545a826f4db9786735b"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.333181142807007,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a726002047fe836c2d2920db7444a1c5c0dbb4a34064951522b1b83d25a1d41"
+        },
+        "damaged": {
+          "triangles": 303,
+          "vertices": 609,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.628239154815674,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "041010e1bf02c3b42ac15164bf6bedc22ba2edbf6bd5298663bfbacacb8fb8bb"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.7200000286102295,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "887b9f53684915d392a9cbb5449284f2fcefbefeace01a9b0cc158f1dcf5b1c5"
+        }
+      }
+    },
+    {
+      "id": "BLD-000808",
+      "name": "Pediatrics Care Shelter",
+      "geometry_signature": "Pediatrics angled twin light masonry wings with small central green court",
+      "material": "shared care shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000808 Pediatrics Care Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000808_MASTER",
+          "triangles": 2196,
+          "vertices": 4684
+        },
+        "R0": {
+          "object": "BLD-000808_R0",
+          "triangles": 1560,
+          "vertices": 3196
+        },
+        "R1": {
+          "object": "BLD-000808_R1",
+          "triangles": 314,
+          "vertices": 630
+        },
+        "R2": {
+          "object": "BLD-000808_R2",
+          "triangles": 106,
+          "vertices": 214
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000808_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-000808_damaged",
+          "triangles": 310
+        },
+        "ruined": {
+          "object": "BLD-000808_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1560,
+          "vertices": 3196,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.465136528015137,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "37589effd0e66d15886994a34044683464e9f281a718e3348dd10bdc51e49f60"
+        },
+        "R1": {
+          "triangles": 314,
+          "vertices": 630,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.470298767089844,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d76e521ecd75bfbec492fc4e8c136a69a578ede5666adcc09f896df46e11027"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 214,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.470298767089844,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "66374ef4b9fa89d04e0dba44d066a893063e11d027fb848d1d19de412bbdd0bd"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.0876500606536865,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "16c6bf9739d079aa5c2f8a35a6f8d6933aa5811839b59062f11703c97fd11a03"
+        },
+        "damaged": {
+          "triangles": 310,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.375643730163574,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e11740da443d327052d8860d4c7de4c0781c3bbc905a7e3136939212fb916fb"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            0.7200000286102295,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2bbda479ac91f83b84f2e5d442b1f708ea7c2d140a76c9c6a4aed9aa056987ab"
+        }
+      }
+    },
+    {
+      "id": "BLD-000809",
+      "name": "Rehabilitation Care Shelter",
+      "geometry_signature": "Rehabilitation long low monitor roof pavilion with shaded rest area and accessible landscaped path",
+      "material": "shared care shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000809 Rehabilitation Care Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000809_MASTER",
+          "triangles": 2142,
+          "vertices": 4736
+        },
+        "R0": {
+          "object": "BLD-000809_R0",
+          "triangles": 1414,
+          "vertices": 2960
+        },
+        "R1": {
+          "object": "BLD-000809_R1",
+          "triangles": 508,
+          "vertices": 1016
+        },
+        "R2": {
+          "object": "BLD-000809_R2",
+          "triangles": 166,
+          "vertices": 332
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000809_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-000809_damaged",
+          "triangles": 492
+        },
+        "ruined": {
+          "object": "BLD-000809_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1414,
+          "vertices": 2960,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.531295299530029,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6de213d0be86910586cb0a90650039299fa7e185b045c47ec587f18eafa6c9c6"
+        },
+        "R1": {
+          "triangles": 508,
+          "vertices": 1016,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.529801845550537,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9d46655d46396d0e885ec9bb47f433eb92ab56cdaf067e31a7a17361d8114be"
+        },
+        "R2": {
+          "triangles": 166,
+          "vertices": 332,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.529801845550537,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d742a92be80d72c70bdc731f73b9964163aa68bc20eade82b803d636aa23bca"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            3.1256532669067383,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8463ae80ed341761259b55e27deac9c8b030456b5b6374f2fc18d65df6eaf95"
+        },
+        "damaged": {
+          "triangles": 492,
+          "vertices": 986,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.432289123535156,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f7620abd6a54a72accd955720aca134cf474cff8d97478e5b6f0d76c04386092"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            0.7200000286102295,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e56624f3491399d6e1b28fed1288282c49090ab2abe086d0405ed8f85db5e1a"
+        }
+      }
+    },
+    {
+      "id": "BLD-000810",
+      "name": "Emergency Care Care Shelter",
+      "geometry_signature": "Emergency care stepped enclosed station, prominent sheltered arrivals forecourt",
+      "material": "shared care shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000810 Emergency Care Care Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000810_MASTER",
+          "triangles": 494,
+          "vertices": 988
+        },
+        "R0": {
+          "object": "BLD-000810_R0",
+          "triangles": 482,
+          "vertices": 964
+        },
+        "R1": {
+          "object": "BLD-000810_R1",
+          "triangles": 356,
+          "vertices": 712
+        },
+        "R2": {
+          "object": "BLD-000810_R2",
+          "triangles": 124,
+          "vertices": 248
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000810_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-000810_damaged",
+          "triangles": 368
+        },
+        "ruined": {
+          "object": "BLD-000810_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 482,
+          "vertices": 964,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            5.014999866485596,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c79184d95286bd0c180096ec95b2b07678fc1e447fcf8d47ba3816f5705ac9b8"
+        },
+        "R1": {
+          "triangles": 356,
+          "vertices": 712,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            5.014999866485596,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a390d9df38d54ef2f9d0d2e181715f98cf07bd199aaea33e721b2057abaf81d0"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 248,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            5.014999866485596,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "90638dc3751422ab8057f9717520e5321355d84659660071e86847a56b641ca4"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            3.9967241287231445,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf779dc4b5f0d4c3d750fb0c4bb4ffe243742e8505ab89c2d9215a3367683e5a"
+        },
+        "damaged": {
+          "triangles": 368,
+          "vertices": 736,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            5.014999866485596,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71887b08828de3c9e6f49e7e3e08e506316107bcd6ce15f07a993e5f4aadc8cf"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            0.7200000286102295,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de17576c68f2e4b482b2ca298bc3692c3c8a13922f223678ebee6e97daa68238"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 26 x 22 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000801\u2013000810",
+    "design_scope": "Exterior only; healthcare-specialization care shelter architecture, generic planted courtyards and reception visual proxies only; no medical treatment or interior simulation."
+  },
+  "map_atlas": {
+    "file": "Care_Shelters_081_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000801": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000802": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000803": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000804": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000805": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000806": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000807": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000808": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000809": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000810": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

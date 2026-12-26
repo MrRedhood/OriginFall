@@ -1,0 +1,1573 @@
+{
+  "pack": "Treatment Clinics 082",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000811",
+      "name": "Herbal Care Treatment Clinic",
+      "geometry_signature": "Herbal care L-plan masonry/timber clinic and planted courtyard",
+      "material": "shared treatment clinic natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000811 Herbal Care Treatment Clinic",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000811_MASTER",
+          "triangles": 2264,
+          "vertices": 4812
+        },
+        "R0": {
+          "object": "BLD-000811_R0",
+          "triangles": 1620,
+          "vertices": 3312
+        },
+        "R1": {
+          "object": "BLD-000811_R1",
+          "triangles": 324,
+          "vertices": 650
+        },
+        "R2": {
+          "object": "BLD-000811_R2",
+          "triangles": 106,
+          "vertices": 214
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000811_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-000811_damaged",
+          "triangles": 291
+        },
+        "ruined": {
+          "object": "BLD-000811_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1620,
+          "vertices": 3312,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.778716564178467,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb3ef2666c1d0c5d7aacaf05de8fb0b1ef3456e1d7096bb68846745ceeaa58ce"
+        },
+        "R1": {
+          "triangles": 324,
+          "vertices": 650,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.778716564178467,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21dbe0e974de1b1b24a537c36fcc04ca7cd1dd8ba319c7030d9dc4ca7d0c1f2b"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 214,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.777645111083984,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64afd6ae064a1962b1e1f1e72c0c9cca08bab7eae3ebd8cfb827259ee09d17fe"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            3.474107027053833,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "27085a0bf41040373223e795aca917b2daab8d382e0b2ca09b15de4f27eda836"
+        },
+        "damaged": {
+          "triangles": 291,
+          "vertices": 585,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.777645111083984,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b8136bff6a83a0c936aceefc22ebfb4ae3f7aecb626bfb554f9beca8139d090"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            0.7400000095367432,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "89ca6ae4bef7b77f34aab1a75b0a6f682c703e81627d5f3f77ee463d904d12e6"
+        }
+      }
+    },
+    {
+      "id": "BLD-000812",
+      "name": "Midwifery Treatment Clinic",
+      "geometry_signature": "Midwifery hipped two-story clinic with small side reception, shaded private garden",
+      "material": "shared treatment clinic natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000812 Midwifery Treatment Clinic",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000812_MASTER",
+          "triangles": 1926,
+          "vertices": 4054
+        },
+        "R0": {
+          "object": "BLD-000812_R0",
+          "triangles": 1370,
+          "vertices": 2794
+        },
+        "R1": {
+          "object": "BLD-000812_R1",
+          "triangles": 476,
+          "vertices": 954
+        },
+        "R2": {
+          "object": "BLD-000812_R2",
+          "triangles": 114,
+          "vertices": 230
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000812_frame",
+          "triangles": 384
+        },
+        "damaged": {
+          "object": "BLD-000812_damaged",
+          "triangles": 443
+        },
+        "ruined": {
+          "object": "BLD-000812_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1370,
+          "vertices": 2794,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            6.008295059204102,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "279272cad093c4ad7fa5a5c93283d2a1b549d757b19a1f11dffed2ee7ad1aa48"
+        },
+        "R1": {
+          "triangles": 476,
+          "vertices": 954,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            6.008295059204102,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f64056606a8e51b371922defc3dfa930caea42cd99567e3633279c50e4ecca2a"
+        },
+        "R2": {
+          "triangles": 114,
+          "vertices": 230,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            6.000357627868652,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "601dee5611ad6984ab02e58421b8a725514e5f978ca04fca890ba1f70d619d19"
+        },
+        "frame": {
+          "triangles": 384,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.829562187194824,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "803e008541bff2f56745d3ed7661eb139fbfd2af5ca94fc8af9f0fffb5136c69"
+        },
+        "damaged": {
+          "triangles": 443,
+          "vertices": 889,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            6.000357627868652,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecf7bfdd35855c2e1b76ce6fd134178befe6c6f7dc3309fdc5e004692098d9c0"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.7400000095367432,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "24c149c323d31bba4699082c846edbc068fc3feb48c2cff92228863da8e84207"
+        }
+      }
+    },
+    {
+      "id": "BLD-000813",
+      "name": "Trauma Care Treatment Clinic",
+      "geometry_signature": "Trauma broad barrel roof clinic with deep covered arrivals and accessible path",
+      "material": "shared treatment clinic natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000813 Trauma Care Treatment Clinic",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000813_MASTER",
+          "triangles": 386,
+          "vertices": 764
+        },
+        "R0": {
+          "object": "BLD-000813_R0",
+          "triangles": 386,
+          "vertices": 764
+        },
+        "R1": {
+          "object": "BLD-000813_R1",
+          "triangles": 278,
+          "vertices": 556
+        },
+        "R2": {
+          "object": "BLD-000813_R2",
+          "triangles": 102,
+          "vertices": 206
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000813_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-000813_damaged",
+          "triangles": 276
+        },
+        "ruined": {
+          "object": "BLD-000813_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 386,
+          "vertices": 764,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.090000152587891,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "44119c0405ac6981b48b5d9934769997b0b682eb8748d669234ebfe8dc45acb6"
+        },
+        "R1": {
+          "triangles": 278,
+          "vertices": 556,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.090000152587891,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ab20df03b3cc0818adfec47a06ab5b730de210e634ff0bf4ec00582ddb88cdb"
+        },
+        "R2": {
+          "triangles": 102,
+          "vertices": 206,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.929230690002441,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ec48f1a1e11967f9e77fa70543864b5ae99a9344a985241d271b04514c5b9174"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            3.979562759399414,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "20651034b555e0d5de93351276f889ed5a1177961cb22486045f3f5210e87efe"
+        },
+        "damaged": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.090000152587891,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "929a61c1b2c2773cbe17f5ad77a7f0b41edb4c7756fe0abb34898f560127d67b"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            0.7400000095367432,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a61e9496d38f057efad6b8a8830da44392c696947f21b7cbb4b4e4ef986d0065"
+        }
+      }
+    },
+    {
+      "id": "BLD-000814",
+      "name": "Infection Control Treatment Clinic",
+      "geometry_signature": "Infection control distinct separated gable and flat pavilions, landscaped buffer",
+      "material": "shared treatment clinic natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000814 Infection Control Treatment Clinic",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000814_MASTER",
+          "triangles": 586,
+          "vertices": 1162
+        },
+        "R0": {
+          "object": "BLD-000814_R0",
+          "triangles": 586,
+          "vertices": 1162
+        },
+        "R1": {
+          "object": "BLD-000814_R1",
+          "triangles": 334,
+          "vertices": 668
+        },
+        "R2": {
+          "object": "BLD-000814_R2",
+          "triangles": 132,
+          "vertices": 264
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000814_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000814_damaged",
+          "triangles": 330
+        },
+        "ruined": {
+          "object": "BLD-000814_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 586,
+          "vertices": 1162,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.417099952697754,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d19476ebd2ccdc95f8696728cdfc674ebe05ad8002a600ebf3b8513fcce3ee88"
+        },
+        "R1": {
+          "triangles": 334,
+          "vertices": 668,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.4269514083862305,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "565564b5379b5a55e1e8773e5e5b8af57a0b86ee1b01036af53fa3b7df4fc3e0"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.420191764831543,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de9d02ca928f8f00aa5f16697f8d7deb274559be99943a99e6713a64761b277c"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            3.929562568664551,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea639502cbb02a941ab920c4aa1aec3c7c526b65f54dc99a4d0837cdbd5c36e8"
+        },
+        "damaged": {
+          "triangles": 330,
+          "vertices": 662,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.3207478523254395,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "add0203917142affb46eb712dfaa2b516d2d2a450d6e6e8e61a2f2fb41a233b8"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.7400000095367432,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab6b1724c124ef9441853db07cbeea75f998bd4fcf8075d78251381f952d1f49"
+        }
+      }
+    },
+    {
+      "id": "BLD-000815",
+      "name": "Dentistry Treatment Clinic",
+      "geometry_signature": "Dentistry tall narrow masonry clinic with sloping side entry and garden",
+      "material": "shared treatment clinic natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000815 Dentistry Treatment Clinic",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000815_MASTER",
+          "triangles": 932,
+          "vertices": 1844
+        },
+        "R0": {
+          "object": "BLD-000815_R0",
+          "triangles": 920,
+          "vertices": 1820
+        },
+        "R1": {
+          "object": "BLD-000815_R1",
+          "triangles": 370,
+          "vertices": 742
+        },
+        "R2": {
+          "object": "BLD-000815_R2",
+          "triangles": 160,
+          "vertices": 322
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000815_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-000815_damaged",
+          "triangles": 366
+        },
+        "ruined": {
+          "object": "BLD-000815_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 920,
+          "vertices": 1820,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            6.348100185394287,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "578678ca1fcbdccaeb3049597d7349a7de5d79920997d80747b6a9facf537f2c"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            6.357951641082764,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "03b665faee9afda7e94b4617150a13abd035e823e0b246f7503c7eebd0170060"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 322,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            6.351191997528076,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8af90aff6a08d4693746308e1a136194a62269e78b5432677bfef62f46110c22"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.929562568664551,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "095c8569b3e0d3e02500531371030b71eb6b1956dc9dfe05c74212488a2b6a42"
+        },
+        "damaged": {
+          "triangles": 366,
+          "vertices": 736,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            6.2517476081848145,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c212030a582c8c5d73244a1f14c72c4bff8db754274912c952c69dcd1ab628dd"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.7400000095367432,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "33abdde576bb9bc91fdc5aa2848e8e55369cbaceaf3a017c779df6c58d931e66"
+        }
+      }
+    },
+    {
+      "id": "BLD-000816",
+      "name": "Surgery Treatment Clinic",
+      "geometry_signature": "Surgery broad barrel roof wing and terraced closed adjunct, covered arrival",
+      "material": "shared treatment clinic natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000816 Surgery Treatment Clinic",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000816_MASTER",
+          "triangles": 460,
+          "vertices": 912
+        },
+        "R0": {
+          "object": "BLD-000816_R0",
+          "triangles": 460,
+          "vertices": 912
+        },
+        "R1": {
+          "object": "BLD-000816_R1",
+          "triangles": 304,
+          "vertices": 608
+        },
+        "R2": {
+          "object": "BLD-000816_R2",
+          "triangles": 152,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000816_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-000816_damaged",
+          "triangles": 324
+        },
+        "ruined": {
+          "object": "BLD-000816_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 460,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            5.21999979019165,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "72895bc6bc723fef88bd56171aa9e7f373e18ff6a0dd3033415eb55a7a668f49"
+        },
+        "R1": {
+          "triangles": 304,
+          "vertices": 608,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            5.21999979019165,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54fa5c9de33f6429e10997c19cf238a7cc40f1a179a19aa05e8aaa8364f80f29"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            5.0485124588012695,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c7a224429e693e41dd798e66441129693411aff9a2eadaae0d564b99b4d47bf3"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.029562473297119,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "814edad7d29b30bb6e7c72c1137cf13497ea2f754f93714a41a1516678dc1d47"
+        },
+        "damaged": {
+          "triangles": 324,
+          "vertices": 648,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            5.21999979019165,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6612bdd3bc3884ecc91ba85bce3dd75fc6988dc5aa97abd4912f2c6bd4c5f372"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            0.7400000095367432,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6966090d8ddb17fe7fad4e2757436ba0a1e9622a56fb4d7dcfec1ea0f751b15f"
+        }
+      }
+    },
+    {
+      "id": "BLD-000817",
+      "name": "Maternal Care Treatment Clinic",
+      "geometry_signature": "Maternal U-shaped courtyard clinic with two perpendicular low wings",
+      "material": "shared treatment clinic natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000817 Maternal Care Treatment Clinic",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000817_MASTER",
+          "triangles": 1142,
+          "vertices": 2276
+        },
+        "R0": {
+          "object": "BLD-000817_R0",
+          "triangles": 1142,
+          "vertices": 2276
+        },
+        "R1": {
+          "object": "BLD-000817_R1",
+          "triangles": 450,
+          "vertices": 902
+        },
+        "R2": {
+          "object": "BLD-000817_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000817_frame",
+          "triangles": 648
+        },
+        "damaged": {
+          "object": "BLD-000817_damaged",
+          "triangles": 425
+        },
+        "ruined": {
+          "object": "BLD-000817_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1142,
+          "vertices": 2276,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.613484859466553,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2c8c903f82f09f672d1b9818cb5031e0d70bf19df94b37d25ddea6d3ef2ab6c3"
+        },
+        "R1": {
+          "triangles": 450,
+          "vertices": 902,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.613484859466553,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57eaa16543ba0f78b1c251da5cac33ef84b81bdff88e45ae360255b67c0bf926"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.613484859466553,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e56008e35bc657a6360fd3ed5695b90c668c6b45cde2ef2d6031fb3a8db09b7"
+        },
+        "frame": {
+          "triangles": 648,
+          "vertices": 1260,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.479562282562256,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fce1f30ef213daf6840dfcc3a15464be01c2da5aaddfdcbea18b90b0e99f8342"
+        },
+        "damaged": {
+          "triangles": 425,
+          "vertices": 855,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.613484859466553,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd57d90d3b651f36c8b06a2f1b5165bc32ad110be2bccd5616a2f97a6022e621"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            0.7400000095367432,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa73296b4204949861ee7aaaaf746311db1a22aae1f8423ebc2083d35c7d712b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000818",
+      "name": "Pediatrics Treatment Clinic",
+      "geometry_signature": "Pediatrics hipped central clinic and polygonal reception, planted courtyard",
+      "material": "shared treatment clinic natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000818 Pediatrics Treatment Clinic",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000818_MASTER",
+          "triangles": 594,
+          "vertices": 1188
+        },
+        "R0": {
+          "object": "BLD-000818_R0",
+          "triangles": 594,
+          "vertices": 1188
+        },
+        "R1": {
+          "object": "BLD-000818_R1",
+          "triangles": 382,
+          "vertices": 774
+        },
+        "R2": {
+          "object": "BLD-000818_R2",
+          "triangles": 150,
+          "vertices": 308
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000818_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-000818_damaged",
+          "triangles": 359
+        },
+        "ruined": {
+          "object": "BLD-000818_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 594,
+          "vertices": 1188,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.768499851226807,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "86b90bdc92593b18abeb461ffe4c172048c2534f689ceae6d57b6aea2ff277b7"
+        },
+        "R1": {
+          "triangles": 382,
+          "vertices": 774,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.768499851226807,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "347f69dc8b62cb2001e8189c353091ac47c1bd0983f5a9eb5dd1b813c4860b66"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 308,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.768499851226807,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "19c0bb005295e5e4d8feaceb4441b7f3355689d19047314f2078b732fc09a4e9"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            4.1295623779296875,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49ad93259b080b435080bfcd06ede30ee323edf1e8e5fd2a17f8d9326eb3a1af"
+        },
+        "damaged": {
+          "triangles": 359,
+          "vertices": 725,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.768499851226807,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12da06847909098015a69cfc7febdb1596daa5de6bff1d559e94d4bd759c87c0"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            0.7400000095367432,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8d1baa9c7ada5eec253ce5bb81a1e58a9baa48b64b21dab6f9271551c557601"
+        }
+      }
+    },
+    {
+      "id": "BLD-000819",
+      "name": "Rehabilitation Treatment Clinic",
+      "geometry_signature": "Rehabilitation long low glazed clinic and high entry wing, landscaped shade court",
+      "material": "shared treatment clinic natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000819 Rehabilitation Treatment Clinic",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000819_MASTER",
+          "triangles": 686,
+          "vertices": 1362
+        },
+        "R0": {
+          "object": "BLD-000819_R0",
+          "triangles": 686,
+          "vertices": 1362
+        },
+        "R1": {
+          "object": "BLD-000819_R1",
+          "triangles": 442,
+          "vertices": 884
+        },
+        "R2": {
+          "object": "BLD-000819_R2",
+          "triangles": 168,
+          "vertices": 336
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000819_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-000819_damaged",
+          "triangles": 438
+        },
+        "ruined": {
+          "object": "BLD-000819_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 686,
+          "vertices": 1362,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.92110013961792,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d4e7bf4c02b1e33f5acd17562590ffc612514e801ed8a0c61f270c00379b978d"
+        },
+        "R1": {
+          "triangles": 442,
+          "vertices": 884,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.9309515953063965,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6be15792986c04ad6bbe7afe550c24b14f29a199c9cd99cb993919f613d2e9ca"
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.924191951751709,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9a7b5f8c6c4f5c8618aeca1f1f567d22be505c2d0ff9dd265237ffa26d3fc0d8"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            4.479562282562256,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bff8c9d44e33a0f541787862494862eb8716122554ab596887dcf1c4e543b02f"
+        },
+        "damaged": {
+          "triangles": 438,
+          "vertices": 878,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.8247480392456055,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "005f72c8832409f5ec9d08977f8f0647f7f6139d076195e9bab416bdf88a07b4"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            0.7400000095367432,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "08b21dc3f920334a364e525c4193c4937c818ad346a87e44d4ac61b877da57b4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000820",
+      "name": "Emergency Care Treatment Clinic",
+      "geometry_signature": "Emergency tall two-story central clinic and low sloped ward, broad sheltered drop-off",
+      "material": "shared treatment clinic natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000820 Emergency Care Treatment Clinic",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000820_MASTER",
+          "triangles": 646,
+          "vertices": 1296
+        },
+        "R0": {
+          "object": "BLD-000820_R0",
+          "triangles": 646,
+          "vertices": 1296
+        },
+        "R1": {
+          "object": "BLD-000820_R1",
+          "triangles": 466,
+          "vertices": 936
+        },
+        "R2": {
+          "object": "BLD-000820_R2",
+          "triangles": 126,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000820_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-000820_damaged",
+          "triangles": 478
+        },
+        "ruined": {
+          "object": "BLD-000820_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 646,
+          "vertices": 1296,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.21999979019165,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f307f9271d0d4dfaf761b6467a58b0b14da7025c481ebc22fc333951858c904"
+        },
+        "R1": {
+          "triangles": 466,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.21999979019165,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1aca24da7c669b9592062121e08f3fa9df1305a9bdd6babbd7c57456a7f1d839"
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.21999979019165,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31406f29005baa410ba6548473c6c8b17ba6fe7e08019d96be8b858ee7475caf"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.1295623779296875,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8229ae60626f7615aa7ad2e800d1ce433d06039c318f21cd3dfe327c35c24f6"
+        },
+        "damaged": {
+          "triangles": 478,
+          "vertices": 960,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.21999979019165,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "17226cd4448a6702761ede4789aac350fffb8e9160534747cdd4fde860bebeda"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            0.7400000095367432,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee2b01b5e275de6296f40b89c8828c69ea9d9147f3b6412113661250922a8f54"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 33 x 25 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000811\u2013000820",
+    "design_scope": "Exterior only; healthcare-specialization treatment clinic architecture, generic planted courtyards and reception visual proxies only; no medical treatment or interior simulation."
+  },
+  "map_atlas": {
+    "file": "Treatment_Clinics_082_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000811": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000812": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000813": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000814": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000815": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000816": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000817": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000818": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000819": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000820": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

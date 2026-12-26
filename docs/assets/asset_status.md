@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 800.** 4800 named runtime meshes, plus 800 transparent map icons (all 800 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 820.** 4920 named runtime meshes, plus 820 transparent map icons (all 820 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 24. Combined primary asset count: 1181.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 24. Combined primary asset count: 1211.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -1555,6 +1555,46 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Dispatch_Centers_080.blend) · [Runtime GLB](../../assets/runtime/buildings/Dispatch_Centers_080.glb) · [Actual intact sheet](../../assets/qa/dispatch_centers_080_contact.jpg) · [Condition sheet](../../assets/qa/dispatch_centers_080_states.jpg) · [Distance LOD sheet](../../assets/qa/dispatch_centers_080_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Dispatch_Centers_080_map.png) · [QA manifest](../../assets/qa/dispatch_centers_080_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Gabled woodland lodge, octagonal pack dispatch, hipped cart reception, river barge office, harbor tower, monitor rail station, terraced road office/canopy, high air cargo office, opaque pipeline office, faceted orbital ground-side office. Static art. No game simulation or physical-device FPS.
 
+
+
+## ✅ Created primary exterior shells (Batch 081: Care shelter exteriors)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000801 | Herbal Care Care Shelter | 608 | 332 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000802 | Midwifery Care Shelter | 904 | 410 | 122 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000803 | Trauma Care Care Shelter | 1174 | 318 | 142 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000804 | Infection Control Care Shelter | 1332 | 262 | 100 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000805 | Dentistry Care Shelter | 1224 | 350 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000806 | Surgery Care Shelter | 1260 | 258 | 78 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000807 | Maternal Care Care Shelter | 1580 | 324 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000808 | Pediatrics Care Shelter | 1560 | 314 | 106 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000809 | Rehabilitation Care Shelter | 1414 | 508 | 166 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000810 | Emergency Care Care Shelter | 482 | 356 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Care_Shelters_081.blend) · [Runtime GLB](../../assets/runtime/buildings/Care_Shelters_081.glb) · [Actual intact sheet](../../assets/qa/care_shelters_081_contact.jpg) · [Condition sheet](../../assets/qa/care_shelters_081_states.jpg) · [Distance LOD sheet](../../assets/qa/care_shelters_081_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Care_Shelters_081_map.png) · [QA manifest](../../assets/qa/care_shelters_081_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Herbal earth hut, hipped care cottage, wide masonry trauma shelter, separated infection pavilions, dentistry porch, vaulted treatment shell, maternal L-plan, twins pediatric wings, rehab garden and emergency shelter. Exterior representational art only. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 082: Treatment clinic exteriors)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000811 | Herbal Care Treatment Clinic | 1620 | 324 | 106 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000812 | Midwifery Treatment Clinic | 1370 | 476 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000813 | Trauma Care Treatment Clinic | 386 | 278 | 102 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000814 | Infection Control Treatment Clinic | 586 | 334 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000815 | Dentistry Treatment Clinic | 920 | 370 | 160 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000816 | Surgery Treatment Clinic | 460 | 304 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000817 | Maternal Care Treatment Clinic | 1142 | 450 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000818 | Pediatrics Treatment Clinic | 594 | 382 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000819 | Rehabilitation Treatment Clinic | 686 | 442 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000820 | Emergency Care Treatment Clinic | 646 | 466 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Treatment_Clinics_082.blend) · [Runtime GLB](../../assets/runtime/buildings/Treatment_Clinics_082.glb) · [Actual intact sheet](../../assets/qa/treatment_clinics_082_contact.jpg) · [Condition sheet](../../assets/qa/treatment_clinics_082_states.jpg) · [Distance LOD sheet](../../assets/qa/treatment_clinics_082_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Treatment_Clinics_082_map.png) · [QA manifest](../../assets/qa/treatment_clinics_082_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct L/U courts, two-story clinic, vault, separate pavilions, polygon reception, enclosed garden care and covered arrivals. Static exteriors, no medical procedures or game operation. No game simulation or physical-device FPS.
+
+**Lighting visuals:** ten original LGT primaries, 43 static lit/off/medium/distant mesh nodes (tiny props culled at distance), two actual optional R0 flicker clips excluded from primary count. [Lighting status](lighting_status.md) and [crosswalk](lighting_visual_crosswalk.csv). No live lights, fuel, terrain illumination or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000801 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000821 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

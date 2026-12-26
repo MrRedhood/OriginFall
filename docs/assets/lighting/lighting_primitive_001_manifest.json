@@ -1,0 +1,728 @@
+{
+  "pack": "Lighting Primitive 001",
+  "records": [
+    {
+      "id": "LGT-000002",
+      "name": "Branch fire torch",
+      "description": "irregular branch torch with tapered flame",
+      "nodes": {
+        "MASTER": {
+          "triangles": 296,
+          "emissive_faces": 112
+        },
+        "R0_lit": {
+          "triangles": 220,
+          "emissive_faces": 84
+        },
+        "R1_lit": {
+          "triangles": 95,
+          "emissive_faces": 30
+        },
+        "R0_off": {
+          "triangles": 64,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 40,
+          "emissive_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 220,
+          "vertices": 182,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "a9f1869fde195fe8158eb93e3044f040ddfd38735823eae4e21b74cd1f7c6037",
+          "uv_pos_sha256": "d36fc617ee7cf4a6d1581295970027b8d3c432a43fe0b2d1c917689ebdc2279d",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 95,
+          "vertices": 91,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "96ae1ac8677f5c90a3d1704cbd1d0fb052571db53cefd66ef1c4be0ed74d9823",
+          "uv_pos_sha256": "0d930cdb86a3e81268eadbb2cb70797001354aad3876b0cec2e1a431dbc19d42",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 64,
+          "vertices": 66,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "012a9a18ef15b41bdb3b9339fb024f8a05fb6912761713e8774a01e9e832954a",
+          "uv_pos_sha256": "50757d39106ba19d865896dafeaf7b809075cd62d88abaf493a026934d670fa9",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 40,
+          "vertices": 46,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "0c125aef66e69c80fc573bf8e15a685196e42f92e8affc2fc5e2528a931705b9",
+          "uv_pos_sha256": "b6b4310d87ac0e4af7b1afdd211a34f9adf5e162c8d74a8520452133021ad9c8",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000004",
+      "name": "Bark-bundle torch",
+      "description": "bound bark torch with broad flame",
+      "nodes": {
+        "MASTER": {
+          "triangles": 368,
+          "emissive_faces": 112
+        },
+        "R0_lit": {
+          "triangles": 276,
+          "emissive_faces": 84
+        },
+        "R1_lit": {
+          "triangles": 151,
+          "emissive_faces": 30
+        },
+        "R0_off": {
+          "triangles": 120,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 96,
+          "emissive_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 276,
+          "vertices": 238,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "e4d5ddaad31e1d024e25348fc55e01fde9ca158d0bdd87b572a460055de02974",
+          "uv_pos_sha256": "e015d69f7712e4ab77635a3884f5faeddb23789d1ee6b93cdb486fac7003698b",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 151,
+          "vertices": 143,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "328bad2ccfa80cd8047a5d4eaba293faf894798d2eb6042c8702e83c9b7afc88",
+          "uv_pos_sha256": "04e2d33c6eecfd7830869debd5e648e63443a7e4a38ecc97a15e006f90100b14",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 120,
+          "vertices": 122,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "0eb7fc8c266654fd962a33f375c65d282f32258c62e6d6df1ae543c05eb9d1d7",
+          "uv_pos_sha256": "7fa039e8c25f75f4a8f7d35e87de9604049054bff53c5854109a044a0c6898e4",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 96,
+          "vertices": 98,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "9526c05a43c6adf9feb4c18c81c897446c4fd0595d7da41fadc3e2b52c988798",
+          "uv_pos_sha256": "9d427091a341ed79e7d9f649352dd04b8d877a2cd75057b4227e378a57d0b25b",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000006",
+      "name": "Raised signal bonfire",
+      "description": "elevated timber fire mound",
+      "nodes": {
+        "MASTER": {
+          "triangles": 624,
+          "emissive_faces": 224
+        },
+        "R0_lit": {
+          "triangles": 520,
+          "emissive_faces": 168
+        },
+        "R1_lit": {
+          "triangles": 231,
+          "emissive_faces": 30
+        },
+        "R0_off": {
+          "triangles": 208,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 176,
+          "emissive_faces": 0
+        },
+        "R2_lit": {
+          "triangles": 3,
+          "emissive_faces": 3
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 520,
+          "vertices": 524,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "d475f2dc7c6cbc19e5f9216c7a10c9e81a9b420c18baee6e044255eee5746090",
+          "uv_pos_sha256": "7aafcff915b00bad6246868f60c5c6860866049db4ed195f8c2a40dd0f089b65",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 231,
+          "vertices": 293,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "e438ceb54b0f832839752e4de9a005953e628a8255e6a6ada256e7592d91135e",
+          "uv_pos_sha256": "b8ba2793e146d74a02d1ff0d9aacb4b075c9153f9a0a06f01b418a1966479651",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 208,
+          "vertices": 292,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "5a9fa0a6578c531206ef6e45d422558e9cf3aa9a257516face1713b9e25c8448",
+          "uv_pos_sha256": "1650a6f687cc7f6a655bfc4edcfdac93b9671968753915e214984317d553f05d",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 176,
+          "vertices": 248,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "1e9592a9dec03085d1dfb8e88eb0c3c47178cb0f801c5f624c2eae4c841fbd98",
+          "uv_pos_sha256": "653f79e7c538b41037829e5ecd458dfa165011ca0e7d3c8e969b6b1e556d1b49",
+          "degenerate": 0
+        },
+        "R2_lit": {
+          "triangles": 3,
+          "vertices": 7,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "0a77b5e7184748a144895aac9e265024d2cadd3a6a3407d7080fb0617928b455",
+          "uv_pos_sha256": "7c18531c04c6aab76c2dbb3ae2bbeb1ea9c2f915693bbd601fbf6ad6c63ec230",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000007",
+      "name": "Covered ember carrier",
+      "description": "portable closed ceramic vessel and subtle glow apertures",
+      "nodes": {
+        "MASTER": {
+          "triangles": 444,
+          "emissive_faces": 6
+        },
+        "R0_lit": {
+          "triangles": 252,
+          "emissive_faces": 6
+        },
+        "R1_lit": {
+          "triangles": 184,
+          "emissive_faces": 4
+        },
+        "R0_off": {
+          "triangles": 252,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 184,
+          "emissive_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 252,
+          "vertices": 223,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "9af2558c955d87658d7219cd4fbefb42ea69823818480a17f643a600177d49df",
+          "uv_pos_sha256": "675ff85290045cbe30990a06f5655e2c1246b5ee39ee6dbfa9a9c4472da4df43",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 184,
+          "vertices": 167,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "d6d3c97e817edd8b4e2d7a902d98f452d1f50024121f47f026dfc2af114b94cd",
+          "uv_pos_sha256": "5d48cbe84c4454e9786c23d35be99733dcc25361c182a36ca4fda8d057ffcb89",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 252,
+          "vertices": 223,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "192429df47d4ef59a1efb916cd0a0e77962ed213ef6860972ee63c904ee83705",
+          "uv_pos_sha256": "735490aa5ac1077d6e979fa1cced1ca8321184169c3ffd4cb8a28a82d2e423c8",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 184,
+          "vertices": 167,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "a0c023d73b4bec13f2f23365a59ea42c3f3267329c38d651db3be6e9d63c1128",
+          "uv_pos_sha256": "320129f73a016d95da0089ce61417818938849f2c326ca5c37532860edeed695",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000008",
+      "name": "Fat-burning stone lamp",
+      "description": "low carved stone saucer and wick",
+      "nodes": {
+        "MASTER": {
+          "triangles": 568,
+          "emissive_faces": 112
+        },
+        "R0_lit": {
+          "triangles": 340,
+          "emissive_faces": 84
+        },
+        "R1_lit": {
+          "triangles": 175,
+          "emissive_faces": 30
+        },
+        "R0_off": {
+          "triangles": 184,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 120,
+          "emissive_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 340,
+          "vertices": 257,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "27c084fc0565ea2fa2c3455633451aaa7333954a3c48dc10ffb572442d559af8",
+          "uv_pos_sha256": "b3fcef6a026c526b64094c179f2bb2fecf763e72f4a3131752e7630c7ea37778",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 175,
+          "vertices": 142,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "b2826d6df4a93753566938767335b72900660b88384554ccd5a009dc210ffe67",
+          "uv_pos_sha256": "b9a0d5d9c7a226001a508d35f38c7d929748eabf2c469ad1ae1187d5a8af7cb4",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 184,
+          "vertices": 141,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "6ef72f45dad56678d095d3ee567d7b85326f271cd0f6255136ddfad201b50e6e",
+          "uv_pos_sha256": "b48152810032ffffea37a2bbc2c919a22fc110c76e4db3b7ba5736b8afc48368",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 120,
+          "vertices": 97,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "4d6bd5ecd99ad1fdc44cefe69c656a9e98c033ac2e5fc1a5db10406e0957cee6",
+          "uv_pos_sha256": "e64b8e8b2b02d81bd5865884f4472f676bb53f3931c5121374c0d4bc9fd9d5a1",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000009",
+      "name": "Shell oil lamp",
+      "description": "scalloped asymmetrical shell with warm wick",
+      "nodes": {
+        "MASTER": {
+          "triangles": 498,
+          "emissive_faces": 112
+        },
+        "R0_lit": {
+          "triangles": 350,
+          "emissive_faces": 84
+        },
+        "R1_lit": {
+          "triangles": 175,
+          "emissive_faces": 30
+        },
+        "R0_off": {
+          "triangles": 194,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 120,
+          "emissive_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 350,
+          "vertices": 478,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "71c0e9860751ce7ea0a9f031d37d7d3b7a34e784e08f8d84c59a93ee1928cee3",
+          "uv_pos_sha256": "d10a56cb2599e3bf0e9442651bdf0c640ddfd00e5388884dc053c474df5365e9",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 175,
+          "vertices": 273,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "691d974887950a09dc994a5e1fceab92f04bea388e5ef52344884bc51c420659",
+          "uv_pos_sha256": "3c27fa4b9b49b320598d7323d2e488186199cef04d96e98cccd02804bc772c15",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 194,
+          "vertices": 362,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "500818fe43b01b41d3ee1d4dd52c46c4bfb7008889210ad32774cdc9d062fa74",
+          "uv_pos_sha256": "f5de8cab3f82be2b26fcf19e4d89e44c30788e1bde3482a1af22648eb57c7ea0",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 120,
+          "vertices": 228,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "1af3ec934afc7f4126afa3b5e2c0cab8b64969b18bc5b2278e64c2fdd69dbc41",
+          "uv_pos_sha256": "c844156c4ed60b2240a37cf8dfba3f45547adfd0c80669b441cbff60dd314923",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000011",
+      "name": "Fire basket beacon",
+      "description": "open rod cage and pedestal",
+      "nodes": {
+        "MASTER": {
+          "triangles": 740,
+          "emissive_faces": 112
+        },
+        "R0_lit": {
+          "triangles": 486,
+          "emissive_faces": 84
+        },
+        "R1_lit": {
+          "triangles": 257,
+          "emissive_faces": 30
+        },
+        "R0_off": {
+          "triangles": 330,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 202,
+          "emissive_faces": 0
+        },
+        "R2_lit": {
+          "triangles": 3,
+          "emissive_faces": 3
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 486,
+          "vertices": 477,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "2c908bc11e17d2ad15656b881eecbaa4e4297041f99f73d089d6d9081f1dc45e",
+          "uv_pos_sha256": "ae9939f24159fb6374ee59a664d95d0312ecc076976e228769ef5cb8b172e221",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 257,
+          "vertices": 263,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "3dad5abba816252daccce64a85e6e5ff62dddc8e67dc987531e2f69f866e51ac",
+          "uv_pos_sha256": "2c0be5777e692c9dc5d7d15ec96b61578fab93f875f885086dbf0f53c4a2ed2b",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 330,
+          "vertices": 361,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "67d90c4a9164f796ad9f7a96aa260d5b65d8497f4621a589b2c3f1240961eb85",
+          "uv_pos_sha256": "82527c34fd39c12aff8c817db5773137522040c4152547f3b9648c5c6573e90a",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 202,
+          "vertices": 218,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "e4a74c3b5a43c6ff1f3eccfbbfdcfed70748537b5e7328025f36db6de9e363b0",
+          "uv_pos_sha256": "e08bce8664f3148ed20e45a74163a606de6943f2a9a7fbc32f19f40ede11b687",
+          "degenerate": 0
+        },
+        "R2_lit": {
+          "triangles": 3,
+          "vertices": 7,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "7b3580367fe7bdec3deee29144dec589363c469ed99369ec71053b1145d30308",
+          "uv_pos_sha256": "faef0fb7737bd89c23ad64562240b74d64c588039010f85e1e157eadeab19b88",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000012",
+      "name": "Ceremonial fire bowl",
+      "description": "wide decorated footed bowl",
+      "nodes": {
+        "MASTER": {
+          "triangles": 1080,
+          "emissive_faces": 224
+        },
+        "R0_lit": {
+          "triangles": 640,
+          "emissive_faces": 168
+        },
+        "R1_lit": {
+          "triangles": 271,
+          "emissive_faces": 30
+        },
+        "R0_off": {
+          "triangles": 328,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 216,
+          "emissive_faces": 0
+        },
+        "R2_lit": {
+          "triangles": 3,
+          "emissive_faces": 3
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 640,
+          "vertices": 475,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "f44353ac2aea9f5ca3313fdaa1aab86cacba1600e45243c6c1ac2f4f017055a9",
+          "uv_pos_sha256": "004398e9ef07269a2f2d13d097b1c203a936425547817326f8876f6870e4fb12",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 271,
+          "vertices": 212,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "7657f4a1771a7c61bdc588cbcdf4c1f729d74ebc64ddeb72acb3175c559b0361",
+          "uv_pos_sha256": "e314ac0d28dcbf915cfca8614a1a2225a97f85f36b94b15455c3271192e27dea",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 328,
+          "vertices": 243,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "fb7d01c03e755bb6a08e8809a7b820ab96d727987ec07764207c5f95ebd59df7",
+          "uv_pos_sha256": "6ca0eed16096885d7de8ed573e4d2fc7989be2d6626e24e671f29ada258ad556",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 216,
+          "vertices": 167,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "d343fb1230b4713c75a5a77d008940fe0938136b25759554d657b53115f0cc99",
+          "uv_pos_sha256": "51ed56d6043b5c506e0df3d34faf99ff44a6e1fde45c5f2699a3059aba39a38c",
+          "degenerate": 0
+        },
+        "R2_lit": {
+          "triangles": 3,
+          "vertices": 7,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "09e4f26f3bd5d2e2b635164c36887ae7fd491aabff9100315d43b1c05c4e7fae",
+          "uv_pos_sha256": "ace502b9f4657f2102b2a170f1309006f433bebc166e528c9d9a32b4585334e8",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000013",
+      "name": "Clay wick lamp",
+      "description": "round flattened ceramic reservoir with spout",
+      "nodes": {
+        "MASTER": {
+          "triangles": 600,
+          "emissive_faces": 112
+        },
+        "R0_lit": {
+          "triangles": 372,
+          "emissive_faces": 84
+        },
+        "R1_lit": {
+          "triangles": 207,
+          "emissive_faces": 30
+        },
+        "R0_off": {
+          "triangles": 216,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 152,
+          "emissive_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 372,
+          "vertices": 290,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "cce7fa1aeff7de8b335a91a806776dead8b0e672b056f356b0c41e2a9dbe982e",
+          "uv_pos_sha256": "99c18cc854e4f66fdaf8a1cd40b2a26022cba4c842c49fbbca8a63da78ff0ca3",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 207,
+          "vertices": 175,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "5827073d4e89158f33e7b126a0492cb167bd6f9a80537aa2fb53208b94393c13",
+          "uv_pos_sha256": "6c79817c8e76d7f3028a27ffd5805a1abb566b0c27be68cae669967d64c3ef2d",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 216,
+          "vertices": 174,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "f0effe564cec1092af8c7895b3be4fce4c802fb9ffa5b642a267dd9930faea1f",
+          "uv_pos_sha256": "3339e7f97d8cb1d57898989554dae65ee0d003d54495665b70cbe43565a711d7",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 152,
+          "vertices": 130,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "287ba7b7e20685f3573286012f300126419790ce8c0c44615bcefbd5e911ad58",
+          "uv_pos_sha256": "d9373eecbde92ca47d60e8974fe1c90b5b8ee0305117a713e24c961ff382d77e",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000014",
+      "name": "Bronze oil lamp",
+      "description": "elongated patinated handled lamp and nozzle",
+      "nodes": {
+        "MASTER": {
+          "triangles": 688,
+          "emissive_faces": 112
+        },
+        "R0_lit": {
+          "triangles": 428,
+          "emissive_faces": 84
+        },
+        "R1_lit": {
+          "triangles": 231,
+          "emissive_faces": 30
+        },
+        "R0_off": {
+          "triangles": 272,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 176,
+          "emissive_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 428,
+          "vertices": 337,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "f278e9dd0c69ab226d351c74ff10d5816457e85d1c933814c6bb11bf600d0257",
+          "uv_pos_sha256": "359194db0fd47e4406e5f1ab68af8336fa09b1a5ee6539eefc51661026a89315",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 231,
+          "vertices": 198,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "959091838467af2a0717b09ad38ae3f8d9017d7037c635966b7227b707c92998",
+          "uv_pos_sha256": "e2a388e318cc8d8eb480aab787f7069a615f6a147530d67b9ced5bd08f65e443",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 272,
+          "vertices": 221,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "ab09dfdb0f3c3d4c8eea6dc9fb6b447150741411039db8211b4c34bb358ea865",
+          "uv_pos_sha256": "bb64146242efc228e5c976742e5dd6cd9aae6807dba3f5f131d9e8ae01435777",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 176,
+          "vertices": 153,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "46bba2153613edeadb892e04804ba8bf5aa7f47dfdd01f54aba859448cc019a7",
+          "uv_pos_sha256": "6e7fecda8ca0711bdfe2284e92e6efef61e36ac4beb0e660a108fabd317b647f",
+          "degenerate": 0
+        }
+      }
+    }
+  ],
+  "blender": "4.3.2",
+  "scope": "Exterior decorative visual emission only; no light objects, gameplay, fuel simulation, or terrain illumination. R2 cull for small props and all unlit.",
+  "verification": {
+    "actual_godot_import": 43,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 2,
+    "images": 2,
+    "punctual_lights": 0,
+    "R0_budget": 900,
+    "R1_budget": 300,
+    "R2_budget": 200,
+    "physical_android_fps": "Unmeasured; gameplay not implemented.",
+    "images_decoded_rgba_bytes": 4456448
+  },
+  "canonical_blob": "42ea3f80d8a7cb271089b1d5f820331747e98e61",
+  "canonical_source": "docs/infrastructure/lighting/originfall_lighting_night_illumination_master_plan_001_LGT_000001_000120.md.gz",
+  "motion": {
+    "replacement_R0_only": [
+      "LGT-000002",
+      "LGT-000013"
+    ],
+    "gameplay": false,
+    "clips": [
+      "Branch_Torch_Flicker",
+      "Clay_Lamp_Flicker"
+    ]
+  },
+  "sha256": {
+    "assets/blender/lighting/Lighting_Primitive_001.blend": "607dfc80e7390f6cab2dfe5163164d0b4906c39548a37cb051576d9ffbc6ab5a",
+    "assets/blender/lighting/Lighting_Primitive_Motion_001.blend": "1226b28424bd8f0d16395e29bed00aba46a52a6d80ab61fb7ea19b16467e2c6c",
+    "assets/runtime/lighting/Lighting_Primitive_001.glb": "18648f911c1e99426d1a4b9224b1f9111d58dc6b11d77bca02a3216f34b2e70b",
+    "assets/runtime/lighting/Lighting_Primitive_Motion_001.glb": "818eecd78586d38e46f117c7d0ec89a91cc477c9fcb13a7e6cc244aaa89fb35c"
+  }
+}

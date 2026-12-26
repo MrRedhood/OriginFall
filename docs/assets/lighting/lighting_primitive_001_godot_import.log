@@ -1,0 +1,68 @@
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+ERROR: Could not create directory: '/home/agent/.local/share/godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: /home/agent/.local/share/godot/app_userdata/Lighting check.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Could not create directory: 'user://logs'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FLORA_IMPORT: {"LGT-000002_R0_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":220,"unlit":0},"LGT-000002_R0_off":{"emission":0,"masked":0,"surfaces":1,"triangles":64,"unlit":0},"LGT-000002_R1_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":95,"unlit":0},"LGT-000002_R1_off":{"emission":0,"masked":0,"surfaces":1,"triangles":40,"unlit":0},"LGT-000004_R0_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":276,"unlit":0},"LGT-000004_R0_off":{"emission":0,"masked":0,"surfaces":1,"triangles":120,"unlit":0},"LGT-000004_R1_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":151,"unlit":0},"LGT-000004_R1_off":{"emission":0,"masked":0,"surfaces":1,"triangles":96,"unlit":0},"LGT-000006_R0_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":520,"unlit":0},"LGT-000006_R0_off":{"emission":0,"masked":0,"surfaces":1,"triangles":208,"unlit":0},"LGT-000006_R1_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":231,"unlit":0},"LGT-000006_R1_off":{"emission":0,"masked":0,"surfaces":1,"triangles":176,"unlit":0},"LGT-000006_R2_lit":{"emission":1,"masked":0,"surfaces":1,"triangles":3,"unlit":0},"LGT-000007_R0_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":252,"unlit":0},"LGT-000007_R0_off":{"emission":0,"masked":0,"surfaces":1,"triangles":252,"unlit":0},"LGT-000007_R1_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":184,"unlit":0},"LGT-000007_R1_off":{"emission":0,"masked":0,"surfaces":1,"triangles":184,"unlit":0},"LGT-000008_R0_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":340,"unlit":0},"LGT-000008_R0_off":{"emission":0,"masked":0,"surfaces":1,"triangles":184,"unlit":0},"LGT-000008_R1_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":175,"unlit":0},"LGT-000008_R1_off":{"emission":0,"masked":0,"surfaces":1,"triangles":120,"unlit":0},"LGT-000009_R0_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":350,"unlit":0},"LGT-000009_R0_off":{"emission":0,"masked":0,"surfaces":1,"triangles":194,"unlit":0},"LGT-000009_R1_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":175,"unlit":0},"LGT-000009_R1_off":{"emission":0,"masked":0,"surfaces":1,"triangles":120,"unlit":0},"LGT-000011_R0_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":486,"unlit":0},"LGT-000011_R0_off":{"emission":0,"masked":0,"surfaces":1,"triangles":330,"unlit":0},"LGT-000011_R1_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":257,"unlit":0},"LGT-000011_R1_off":{"emission":0,"masked":0,"surfaces":1,"triangles":202,"unlit":0},"LGT-000011_R2_lit":{"emission":1,"masked":0,"surfaces":1,"triangles":3,"unlit":0},"LGT-000012_R0_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":640,"unlit":0},"LGT-000012_R0_off":{"emission":0,"masked":0,"surfaces":1,"triangles":328,"unlit":0},"LGT-000012_R1_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":271,"unlit":0},"LGT-000012_R1_off":{"emission":0,"masked":0,"surfaces":1,"triangles":216,"unlit":0},"LGT-000012_R2_lit":{"emission":1,"masked":0,"surfaces":1,"triangles":3,"unlit":0},"LGT-000013_R0_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":372,"unlit":0},"LGT-000013_R0_off":{"emission":0,"masked":0,"surfaces":1,"triangles":216,"unlit":0},"LGT-000013_R1_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":207,"unlit":0},"LGT-000013_R1_off":{"emission":0,"masked":0,"surfaces":1,"triangles":152,"unlit":0},"LGT-000014_R0_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":428,"unlit":0},"LGT-000014_R0_off":{"emission":0,"masked":0,"surfaces":1,"triangles":272,"unlit":0},"LGT-000014_R1_lit":{"emission":1,"masked":0,"surfaces":2,"triangles":231,"unlit":0},"LGT-000014_R1_off":{"emission":0,"masked":0,"surfaces":1,"triangles":176,"unlit":0}}
