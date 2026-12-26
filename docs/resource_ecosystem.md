@@ -291,3 +291,7 @@ The architecture must permit new resource packs and future updates without rewri
 - [Machine-readable CSV](originfall_resource_catalog.csv)
 
 Batch 001 is the owner's supplied planning dataset: **575 uniquely identified entries** across 31 detailed catalog categories. The Markdown rows match the CSV, with all seven required fields present and no duplicate IDs. The detailed categories are not yet mapped to the 30 broad allocation targets above. This represents 5.75% of the initial 10,000-definition minimum (about 5.07% of the 11,350 allocation), not gameplay completion. Future batches should preserve stable IDs and add source-species/deposit links, validated yields, recipe dependencies and lifecycle properties. Do not import or implement resources in Godot until the owner explicitly authorizes game development.
+
+## 12. Individual resource catalog — Batch 002
+
+[Batch 002: species-specific and geological resources](resource_catalog_batch_002.md) adds 692 individually named planning rows: 190 animal products, 237 aquatic products, 179 plant products and 86 geological resources. Verified 692 unique exact names within this batch and no exact-name duplicates against Batch 001. Cumulative planning catalog: **1,267** named rows (12.67% of the 10,000 minimum). Batch 002 is supplied as Markdown; stable IDs, structured CSV, taxonomy/synonym normalization (including generic versus species-specific products), recipes and quantities remain future planning work. No gameplay implementation is authorized.
