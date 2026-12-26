@@ -1,0 +1,1573 @@
+{
+  "pack": "Haulage Stations 108",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001071",
+      "name": "Flint Haulage Station",
+      "geometry_signature": "Flint broad open gable loading shade, chalk outcrop, platform and static flint cart",
+      "material": "shared haulage station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001071 Flint Haulage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001071_MASTER",
+          "triangles": 874,
+          "vertices": 1746
+        },
+        "R0": {
+          "object": "BLD-001071_R0",
+          "triangles": 874,
+          "vertices": 1746
+        },
+        "R1": {
+          "object": "BLD-001071_R1",
+          "triangles": 540,
+          "vertices": 1056
+        },
+        "R2": {
+          "object": "BLD-001071_R2",
+          "triangles": 179,
+          "vertices": 355
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001071_frame",
+          "triangles": 148
+        },
+        "damaged": {
+          "object": "BLD-001071_damaged",
+          "triangles": 524
+        },
+        "ruined": {
+          "object": "BLD-001071_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 874,
+          "vertices": 1746,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.022501468658447,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d9e552cf877e416edd0c9e1584c373b47af513537381337aa8ba0ef3c56678a2"
+        },
+        "R1": {
+          "triangles": 540,
+          "vertices": 1056,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.03481388092041,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6fe6af2fe00f73d4686311109443a5215bf42799ccfcb0f5c7a3e3149922c250"
+        },
+        "R2": {
+          "triangles": 179,
+          "vertices": 355,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.0299601554870605,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d257bf2008cc50d5ee2eaed683d641c9edaa953b09cd7f8898a936abe9067ad"
+        },
+        "frame": {
+          "triangles": 148,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.8403587341308594,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7df20254dc75449ec1d09e7c2dadbab349d113254816ae6278fe89b896974693"
+        },
+        "damaged": {
+          "triangles": 524,
+          "vertices": 1026,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.924467086791992,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "011ff0e8b346f16eabec7f4f4a9a6b4fd6edcc66872fbc9fa8a81545a6de2ba9"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            1.7732226848602295,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0f8cbf0b6f2d4f7cd48f3841509b4764e692b28a7302cd9708a40ab0aea5c61f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001072",
+      "name": "Obsidian Haulage Station",
+      "geometry_signature": "Obsidian dark hipped store with side open receiving shelter and black rock storage apron",
+      "material": "shared haulage station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001072 Obsidian Haulage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001072_MASTER",
+          "triangles": 590,
+          "vertices": 1136
+        },
+        "R0": {
+          "object": "BLD-001072_R0",
+          "triangles": 590,
+          "vertices": 1136
+        },
+        "R1": {
+          "object": "BLD-001072_R1",
+          "triangles": 530,
+          "vertices": 1034
+        },
+        "R2": {
+          "object": "BLD-001072_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001072_frame",
+          "triangles": 304
+        },
+        "damaged": {
+          "object": "BLD-001072_damaged",
+          "triangles": 537
+        },
+        "ruined": {
+          "object": "BLD-001072_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 590,
+          "vertices": 1136,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.004469394683838,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70045c84768776f4da81708d76e847c133f060aae653c608a38cc4b8bab7c481"
+        },
+        "R1": {
+          "triangles": 530,
+          "vertices": 1034,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.004469394683838,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97ac783cfb11aa033cef0905911657057a80813b4cd76d9f77020082831d6e0c"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.997922897338867,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a515b08e896452f1c4efca021504b6f9af7bd1519a5e4d4a36e2b7a94bcd33f"
+        },
+        "frame": {
+          "triangles": 304,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.576747417449951,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1eebdecf49806f300489d306e010eb0401cf70c8f4049a3a80bd31f57681152c"
+        },
+        "damaged": {
+          "triangles": 537,
+          "vertices": 1047,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.997922897338867,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9728c8fe3db148e94e36021fb74f5daa3e128e6e16d0d2d97ab3fce80f84f523"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.2458577156066895,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7bb81ec9a7ea524f96e896f27865bbba535389673d12f54f2cfd8cc813c8cd84"
+        }
+      }
+    },
+    {
+      "id": "BLD-001073",
+      "name": "Limestone Haulage Station",
+      "geometry_signature": "Limestone high broad gable over stone stage, contrasting pale stacked block cues",
+      "material": "shared haulage station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001073 Limestone Haulage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001073_MASTER",
+          "triangles": 738,
+          "vertices": 1480
+        },
+        "R0": {
+          "object": "BLD-001073_R0",
+          "triangles": 738,
+          "vertices": 1480
+        },
+        "R1": {
+          "object": "BLD-001073_R1",
+          "triangles": 404,
+          "vertices": 790
+        },
+        "R2": {
+          "object": "BLD-001073_R2",
+          "triangles": 155,
+          "vertices": 307
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001073_frame",
+          "triangles": 160
+        },
+        "damaged": {
+          "object": "BLD-001073_damaged",
+          "triangles": 388
+        },
+        "ruined": {
+          "object": "BLD-001073_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 738,
+          "vertices": 1480,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.122501850128174,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21b67bf0900199cfb6db51f264aec7b8ba34ad24f8a1575cf3237fac770d40a9"
+        },
+        "R1": {
+          "triangles": 404,
+          "vertices": 790,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.134814262390137,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6431315b875302d27a6139dc7d898b19a4418261c1195ad4b8f42a9036ab575"
+        },
+        "R2": {
+          "triangles": 155,
+          "vertices": 307,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.129960060119629,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dcd0245a5b8d476984243102bb5a93986d4ae147f8648dec55b0099fde0bdb84"
+        },
+        "frame": {
+          "triangles": 160,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.94034743309021,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a70217042c004c37529c7cc48251a011b7ee85de87814aff81487af8e01fb35f"
+        },
+        "damaged": {
+          "triangles": 388,
+          "vertices": 760,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.0244669914245605,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "04c134ad195d09a27e3eb9d56064ecf226dd467fdbc80bcee27822aeaca2a546"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.321688413619995,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "86dd8bcec8c252de82e09f4615e6249a27b2b585e23f712c0b719f25286d8a03"
+        }
+      }
+    },
+    {
+      "id": "BLD-001074",
+      "name": "Granite Haulage Station",
+      "geometry_signature": "Granite tall steep stone loading depot with lean roof and angular gray rock stacks",
+      "material": "shared haulage station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001074 Granite Haulage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001074_MASTER",
+          "triangles": 526,
+          "vertices": 1018
+        },
+        "R0": {
+          "object": "BLD-001074_R0",
+          "triangles": 526,
+          "vertices": 1018
+        },
+        "R1": {
+          "object": "BLD-001074_R1",
+          "triangles": 420,
+          "vertices": 824
+        },
+        "R2": {
+          "object": "BLD-001074_R2",
+          "triangles": 136,
+          "vertices": 272
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001074_frame",
+          "triangles": 256
+        },
+        "damaged": {
+          "object": "BLD-001074_damaged",
+          "triangles": 416
+        },
+        "ruined": {
+          "object": "BLD-001074_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 526,
+          "vertices": 1018,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.877722263336182,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6201c9ce66c9c02e5729cfb37afed07b8cc77521469d83f4b2e94a0c95a844e1"
+        },
+        "R1": {
+          "triangles": 420,
+          "vertices": 824,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.867401599884033,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f5125bc988185217b82345cf2f59bb2326112f66f4b299c08d349b2a6ba80ec"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 272,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.872445106506348,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3bdbbf087c1587f3edc69e22cd611fab33a54de43c923d2bb5e283661f85816d"
+        },
+        "frame": {
+          "triangles": 256,
+          "vertices": 498,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.826747417449951,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6050e68c7c446ad6dc0697402c81ee054e2a4d307d345765d6bac1f45bb2ec3e"
+        },
+        "damaged": {
+          "triangles": 416,
+          "vertices": 818,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.770888805389404,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "17ac98882d6aad68e900ce97d6665f6ccf7c5c77df211e1a5c1e731aa3c51165"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.7372708320617676,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "487d4f0601335be5eb8d2305d64d36f89269bafc637936c681df15fb5db9bffb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001075",
+      "name": "Marble Haulage Station",
+      "geometry_signature": "Marble low hipped shade, raised wooden block stage with pale slab cues",
+      "material": "shared haulage station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001075 Marble Haulage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001075_MASTER",
+          "triangles": 412,
+          "vertices": 784
+        },
+        "R0": {
+          "object": "BLD-001075_R0",
+          "triangles": 412,
+          "vertices": 784
+        },
+        "R1": {
+          "object": "BLD-001075_R1",
+          "triangles": 362,
+          "vertices": 710
+        },
+        "R2": {
+          "object": "BLD-001075_R2",
+          "triangles": 90,
+          "vertices": 182
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001075_frame",
+          "triangles": 88
+        },
+        "damaged": {
+          "object": "BLD-001075_damaged",
+          "triangles": 357
+        },
+        "ruined": {
+          "object": "BLD-001075_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 412,
+          "vertices": 784,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.784208297729492,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6a2499d226a8dd6b2587fcabf2b10b61c83d892aec987df82a6bc43476c8734"
+        },
+        "R1": {
+          "triangles": 362,
+          "vertices": 710,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.784208297729492,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40cab97d60023466822582bc58b7b4f3de2706bc6b9b0c59cc98a443de10b100"
+        },
+        "R2": {
+          "triangles": 90,
+          "vertices": 182,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.784208297729492,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "995c0b0b24b955931711e045911fca7ba2a5598da5bd5a2d7943ea952c0d6319"
+        },
+        "frame": {
+          "triangles": 88,
+          "vertices": 174,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            2.690000057220459,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b0d598b11d1d62dfb42ef9f252498d3d409aa957027ea51b4c885aa9d13c36ca"
+        },
+        "damaged": {
+          "triangles": 357,
+          "vertices": 699,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.784208297729492,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "baf5e5003e8f275783aa2090cd532f604c95e58fe2abcca663fb822b74f088f1"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            2.107865810394287,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f9b8766c346923f12052e66c36066bd248d604e157e32aae0c232d254284547"
+        }
+      }
+    },
+    {
+      "id": "BLD-001076",
+      "name": "Clay Haulage Station",
+      "geometry_signature": "Clay flat adobe store and side lean-to with separated muted clay bins",
+      "material": "shared haulage station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001076 Clay Haulage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001076_MASTER",
+          "triangles": 590,
+          "vertices": 1140
+        },
+        "R0": {
+          "object": "BLD-001076_R0",
+          "triangles": 590,
+          "vertices": 1140
+        },
+        "R1": {
+          "object": "BLD-001076_R1",
+          "triangles": 540,
+          "vertices": 1058
+        },
+        "R2": {
+          "object": "BLD-001076_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001076_frame",
+          "triangles": 280
+        },
+        "damaged": {
+          "object": "BLD-001076_damaged",
+          "triangles": 552
+        },
+        "ruined": {
+          "object": "BLD-001076_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 590,
+          "vertices": 1140,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.859999895095825,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "722dc0bc3296dddf332d93e4440a311851479f6623ee7e5f72c469cbc68e8348"
+        },
+        "R1": {
+          "triangles": 540,
+          "vertices": 1058,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.859999895095825,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "896a58597f70204b8501c71486b7e30f32702297bda4df7e096a8d0d09f300bc"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.630000114440918,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "124b15caea235d8d1f067c112941c41cb5a22266640026e7894b29f15b7ce429"
+        },
+        "frame": {
+          "triangles": 280,
+          "vertices": 546,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.476747512817383,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01b806c5489a3a4a7060770197a5970664e5e395edfb4989a97f03a0c914c110"
+        },
+        "damaged": {
+          "triangles": 552,
+          "vertices": 1082,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.859999895095825,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aef8a70c3466e219931a6c0a84095ac84a8e1bf8abc36fea3fe87147d62aebba"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            1.4841820001602173,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fe0e5d8f0753e8294e073ff900eccfcdeef919398de601c1bdc71a4553fa5132"
+        }
+      }
+    },
+    {
+      "id": "BLD-001077",
+      "name": "Sand Haulage Station",
+      "geometry_signature": "Sand long shallow three-bay shade with loose ochre material bins",
+      "material": "shared haulage station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001077 Sand Haulage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001077_MASTER",
+          "triangles": 756,
+          "vertices": 1506
+        },
+        "R0": {
+          "object": "BLD-001077_R0",
+          "triangles": 756,
+          "vertices": 1506
+        },
+        "R1": {
+          "object": "BLD-001077_R1",
+          "triangles": 434,
+          "vertices": 846
+        },
+        "R2": {
+          "object": "BLD-001077_R2",
+          "triangles": 124,
+          "vertices": 248
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001077_frame",
+          "triangles": 112
+        },
+        "damaged": {
+          "object": "BLD-001077_damaged",
+          "triangles": 434
+        },
+        "ruined": {
+          "object": "BLD-001077_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 756,
+          "vertices": 1506,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.8121628761291504,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8941b7125af6d4aea71fb572ad4132ab304b2d9235682ec2f2bb4451dfeb75b"
+        },
+        "R1": {
+          "triangles": 434,
+          "vertices": 846,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.8121628761291504,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a1f9e845a5e749ee26d185fb78103a4f5eb35d7e219993c90bba1831376cdef9"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 248,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.799999952316284,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f0fd68e5f891e226495be37aa853df2d9e70fb06197af4a6d510faccb04d4df4"
+        },
+        "frame": {
+          "triangles": 112,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.440420627593994,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba54fde404e03a2410dc7ab2ce03401e22fd4e38d003d5b4daf39a7ba3d19567"
+        },
+        "damaged": {
+          "triangles": 434,
+          "vertices": 846,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.8121628761291504,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ad2c36ff1cf39bdb6667a95c00f5950b6437c631c49d099d6100b851718ac7d3"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            1.3373810052871704,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1bbd1ae47c6bf45c0347920110b4de75bc9c0308d71d13265c8f5dd1961bddcf"
+        }
+      }
+    },
+    {
+      "id": "BLD-001078",
+      "name": "Copper Ore Haulage Station",
+      "geometry_signature": "Copper ore gabled timber store and side lean-to, green sample cues and broad yard",
+      "material": "shared haulage station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001078 Copper Ore Haulage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001078_MASTER",
+          "triangles": 676,
+          "vertices": 1312
+        },
+        "R0": {
+          "object": "BLD-001078_R0",
+          "triangles": 676,
+          "vertices": 1312
+        },
+        "R1": {
+          "object": "BLD-001078_R1",
+          "triangles": 534,
+          "vertices": 1046
+        },
+        "R2": {
+          "object": "BLD-001078_R2",
+          "triangles": 166,
+          "vertices": 332
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001078_frame",
+          "triangles": 280
+        },
+        "damaged": {
+          "object": "BLD-001078_damaged",
+          "triangles": 530
+        },
+        "ruined": {
+          "object": "BLD-001078_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 676,
+          "vertices": 1312,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            4.327722072601318,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "33a0e79c02112f6337942895a403770542a6ed23fd7681728eabc4b35e7abb00"
+        },
+        "R1": {
+          "triangles": 534,
+          "vertices": 1046,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            4.31740140914917,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53be37afe7b9087df665fcac79ce9d54a5574ca520ba3e7303fd831956f1bf64"
+        },
+        "R2": {
+          "triangles": 166,
+          "vertices": 332,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            4.322444915771484,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "337479066b4bc0c6511666262f8f950322aadd371971bc663cca8c921a7394cf"
+        },
+        "frame": {
+          "triangles": 280,
+          "vertices": 546,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            2.6767473220825195,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bda7c4cf0d927ad69761620928848dfa9c74fd90dccd85c3629dda6ac3690958"
+        },
+        "damaged": {
+          "triangles": 530,
+          "vertices": 1040,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            4.220889091491699,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8b9430fc0a3f843a124ff272d8059cabf8898cedf19310c53eed89b8ef809da4"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            2.2356903553009033,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e135b133e9d0a64e202a12204ba33933630cec52cf27edcb81f6c5f375183ea4"
+        }
+      }
+    },
+    {
+      "id": "BLD-001079",
+      "name": "Iron Ore Haulage Station",
+      "geometry_signature": "Iron ore wide mono-slope stone depot and rust-toned separated storage bays",
+      "material": "shared haulage station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001079 Iron Ore Haulage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001079_MASTER",
+          "triangles": 664,
+          "vertices": 1272
+        },
+        "R0": {
+          "object": "BLD-001079_R0",
+          "triangles": 664,
+          "vertices": 1272
+        },
+        "R1": {
+          "object": "BLD-001079_R1",
+          "triangles": 566,
+          "vertices": 1100
+        },
+        "R2": {
+          "object": "BLD-001079_R2",
+          "triangles": 134,
+          "vertices": 270
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001079_frame",
+          "triangles": 232
+        },
+        "damaged": {
+          "object": "BLD-001079_damaged",
+          "triangles": 578
+        },
+        "ruined": {
+          "object": "BLD-001079_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 664,
+          "vertices": 1272,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.130000114440918,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb70c3b08cdda6612ab543c3085f7e2aa22808bcc86076b1716f9cd55d83ffa2"
+        },
+        "R1": {
+          "triangles": 566,
+          "vertices": 1100,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.130000114440918,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "628876c7c45506527ce5b6ac1183265dd2d2b7dcb29ca955c76b2ffcd9547ddf"
+        },
+        "R2": {
+          "triangles": 134,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.130000114440918,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "997b27d2893c133b6a3c5a3f9885375cd42569ad6c91d74b23ef0b5b564f795b"
+        },
+        "frame": {
+          "triangles": 232,
+          "vertices": 450,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.776747226715088,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dadf305b64b7be65800d0ec7d9e8821b8c43c3996c4c2a128b716f94ab16fd8d"
+        },
+        "damaged": {
+          "triangles": 578,
+          "vertices": 1124,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.130000114440918,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2fdce6fa786bc258f6084749d3d098a3f2099e2dd3ec86afdb25aebbc928f500"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.194284439086914,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07ba97140a62fe2e8848c09584d147cc4a2a3dca7c64e9ed778686a1879ff8d5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001080",
+      "name": "Coal Haulage Station",
+      "geometry_signature": "Coal dark gable store and separate open hip roof beside dark material bins",
+      "material": "shared haulage station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001080 Coal Haulage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001080_MASTER",
+          "triangles": 730,
+          "vertices": 1422
+        },
+        "R0": {
+          "object": "BLD-001080_R0",
+          "triangles": 730,
+          "vertices": 1422
+        },
+        "R1": {
+          "object": "BLD-001080_R1",
+          "triangles": 576,
+          "vertices": 1132
+        },
+        "R2": {
+          "object": "BLD-001080_R2",
+          "triangles": 191,
+          "vertices": 383
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001080_frame",
+          "triangles": 316
+        },
+        "damaged": {
+          "object": "BLD-001080_damaged",
+          "triangles": 567
+        },
+        "ruined": {
+          "object": "BLD-001080_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 730,
+          "vertices": 1422,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.9277219772338867,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02f5bb9826add446d137d04cd7349274dbdd9bc1de3835c0a1aa1c1f660c650e"
+        },
+        "R1": {
+          "triangles": 576,
+          "vertices": 1132,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.9174015522003174,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf47e2e80d596b11274f1eee13c50697c167527e4522cb15e03098fe6de82373"
+        },
+        "R2": {
+          "triangles": 191,
+          "vertices": 383,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.922445058822632,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2e255576d0ab7bfb94b48189ad5526b54de86e11e3dbe5651771bd4b3375c5e"
+        },
+        "frame": {
+          "triangles": 316,
+          "vertices": 618,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.526747226715088,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af0aa4cce0e44c0ee5e6e079b679a9c211b08c603320838fc0eef06295e095c9"
+        },
+        "damaged": {
+          "triangles": 567,
+          "vertices": 1115,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.8208892345428467,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b06642c3cdb8521dfc1cec12d248924ab29b98ba288894873b02ffda79f1d084"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.1901609897613525,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b2f87881c6285f08c7231ce67b36383ad608aef1d5074e6c7105bb46ec62a8bc"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 20 x 16 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001071\u2013001080",
+    "design_scope": "Exterior only; Technology-dependent haulage station exterior architecture, geologically differentiated site and static loading cart/container visual proxies only; no extraction gameplay, functional mining or transport engineering, interior or operational guidance."
+  },
+  "map_atlas": {
+    "file": "Haulage_Stations_108_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001071": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001072": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001073": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001074": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001075": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001076": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001077": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001078": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001079": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001080": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

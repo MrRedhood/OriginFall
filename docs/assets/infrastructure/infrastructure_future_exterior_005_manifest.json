@@ -1,0 +1,541 @@
+{
+  "pack": "Infrastructure Future Exterior 005",
+  "records": [
+    {
+      "id": "INF-000118",
+      "name": "Floating ocean logistics platform",
+      "description": "broad square exterior deck above four separate rounded closed float-style shells",
+      "nodes": {
+        "MASTER": {
+          "triangles": 366,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 366,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 166,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 166,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 134,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 178,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 366,
+          "vertices": 820,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "2a21f3e62680a1d3bfc0e3b4cfa4161e6642a32baa06d9165b57ac50adc327fb",
+          "uv_pos_sha256": "8d59e1f5c10f4c3753dbc48ecbff034807241b206bd96f9846defd5c2d82710a",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.909999966621399,
+            -0.08346733450889587,
+            -1.8650000095367432
+          ],
+          "bounds_max": [
+            1.909999966621399,
+            1.409999966621399,
+            1.8650000095367432
+          ]
+        },
+        "R1": {
+          "triangles": 166,
+          "vertices": 316,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "89fa3e7cbf36a136c786810a457c2ce6b2a22064e641decbb9c5b215ce1163da",
+          "uv_pos_sha256": "27e91e517158e26104290282068e17d4820a87d673edd235c691fb876d5f96f0",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.909999966621399,
+            0.023467719554901123,
+            -1.8650000095367432
+          ],
+          "bounds_max": [
+            1.909999966621399,
+            1.409999966621399,
+            1.8650000095367432
+          ]
+        },
+        "used": {
+          "triangles": 166,
+          "vertices": 316,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "89fa3e7cbf36a136c786810a457c2ce6b2a22064e641decbb9c5b215ce1163da",
+          "uv_pos_sha256": "3eba8191479ee48c019e0e8121aab106b83ad3ee72a16e43ab5549f14e1d0205",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.909999966621399,
+            0.023467719554901123,
+            -1.8650000095367432
+          ],
+          "bounds_max": [
+            1.909999966621399,
+            1.409999966621399,
+            1.8650000095367432
+          ]
+        },
+        "damaged": {
+          "triangles": 134,
+          "vertices": 256,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "0cb82420abe4e56e1788c157e955962d0c1ea4f989e149fd14485c1268b08696",
+          "uv_pos_sha256": "99185946a141894fd8e15100165d48922f79f4662960c25a5deee143b964af6c",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.909999966621399,
+            0.023467719554901123,
+            -1.8650000095367432
+          ],
+          "bounds_max": [
+            1.909999966621399,
+            1.409999966621399,
+            1.8650000095367432
+          ]
+        },
+        "maintenance": {
+          "triangles": 178,
+          "vertices": 340,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "49bc0e0e4abe75ba8bf056ee7f10dedb9a6e0b74dd17c27e2ca42f16db5187a1",
+          "uv_pos_sha256": "50cd69f78af2cea1178bc0cd9c058323498b9936dc0cd5edf28f0acea2fbecaa",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.909999966621399,
+            0.023467719554901123,
+            -1.8650000095367432
+          ],
+          "bounds_max": [
+            1.909999966621399,
+            1.409999966621399,
+            1.8650000095367432
+          ]
+        }
+      }
+    },
+    {
+      "id": "INF-000119",
+      "name": "Underwater habitat docking lock",
+      "description": "sealed circular hatch-like facade on compact rounded exterior housing, no chamber interior",
+      "nodes": {
+        "MASTER": {
+          "triangles": 264,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 264,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 176,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 176,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 156,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 188,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 264,
+          "vertices": 492,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "261cc3465b1968afb3c610df1abde3f7f1d15fb23ce6a8b2064350ab75cd47f4",
+          "uv_pos_sha256": "4d21ad3ed9450f19d5279626507e229e6188187171d7508edc14573dd049d98e",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.0499999523162842,
+            0.019999995827674866,
+            -0.7749999761581421
+          ],
+          "bounds_max": [
+            1.0499999523162842,
+            1.809999942779541,
+            0.7749999761581421
+          ]
+        },
+        "R1": {
+          "triangles": 176,
+          "vertices": 334,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "b2a06ecbaa8ae5419532ddddd8862b9ba0abeadc1a94d5d86ff06a2e1b5dead9",
+          "uv_pos_sha256": "916f89e6ef0f2088d6c8cf21197d404a7aecb8cc58a047331a5f8897ee03198a",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.0499999523162842,
+            0.019999995827674866,
+            -0.7749999761581421
+          ],
+          "bounds_max": [
+            1.0499999523162842,
+            1.809999942779541,
+            0.7749999761581421
+          ]
+        },
+        "used": {
+          "triangles": 176,
+          "vertices": 334,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "b2a06ecbaa8ae5419532ddddd8862b9ba0abeadc1a94d5d86ff06a2e1b5dead9",
+          "uv_pos_sha256": "4cbaa2e18c8abe7adf3af4703e64ac4761289069e8bf87155cb8b8e1f29ce1eb",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.0499999523162842,
+            0.019999995827674866,
+            -0.7749999761581421
+          ],
+          "bounds_max": [
+            1.0499999523162842,
+            1.809999942779541,
+            0.7749999761581421
+          ]
+        },
+        "damaged": {
+          "triangles": 156,
+          "vertices": 294,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "e33a062b9b2e6a56da40c5df876fcde7fdbaf73758a6e834275df309d5873e17",
+          "uv_pos_sha256": "260a269c95c81eb868f4fe2bbb84e35fb4c53f91832d678a28023bcaa1ee6c5c",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.0499999523162842,
+            0.019999995827674866,
+            -0.7749999761581421
+          ],
+          "bounds_max": [
+            1.0499999523162842,
+            1.809999942779541,
+            0.7749999761581421
+          ]
+        },
+        "maintenance": {
+          "triangles": 188,
+          "vertices": 358,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "db5f49ad755d55f2bfd6a95287619b9086891e55e51f6a226f281205f7b34791",
+          "uv_pos_sha256": "d1f9eebb0f21af9b7e6dcd155ac40a916b3c9622e5442d237d48571621aaac75",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.0499999523162842,
+            0.019999995827674866,
+            -0.7749999761581421
+          ],
+          "bounds_max": [
+            1.0800000429153442,
+            1.809999942779541,
+            0.7749999761581421
+          ]
+        }
+      }
+    },
+    {
+      "id": "INF-000121",
+      "name": "Orbital docking port",
+      "description": "speculative open circular collar silhouette with radial decorative panels and closed rear housing",
+      "nodes": {
+        "MASTER": {
+          "triangles": 208,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 208,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 104,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 104,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 94,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 116,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 208,
+          "vertices": 416,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "a3369de4a72c99524ae97c6e0491aab19705cf2459c61fcd438005d0d7b73171",
+          "uv_pos_sha256": "4b7f63a904afae6b9ac2b534e2406365ee5d02997173c4bbd49f5b0bd26b6ed4",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.149999976158142,
+            -0.010000020265579224,
+            -0.8999999761581421
+          ],
+          "bounds_max": [
+            1.2200000286102295,
+            2.2899999618530273,
+            0.4350000023841858
+          ]
+        },
+        "R1": {
+          "triangles": 104,
+          "vertices": 208,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "1d89974f27be52b2bed8edb29447252021ee373955bc4ae0ecea07ed6c46b557",
+          "uv_pos_sha256": "4bb3e51bf4b9800edb9e9be197d94c62767bad16ff234b09ae511ebfc41cf93a",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.0,
+            0.030000008642673492,
+            -0.8999999761581421
+          ],
+          "bounds_max": [
+            1.2200000286102295,
+            2.19879412651062,
+            0.4350000023841858
+          ]
+        },
+        "used": {
+          "triangles": 104,
+          "vertices": 208,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "1d89974f27be52b2bed8edb29447252021ee373955bc4ae0ecea07ed6c46b557",
+          "uv_pos_sha256": "fd54f28777a6cf7921f6b1a3582727fea17e2615cbcc75c382e23a3d5df8b1c2",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.0,
+            0.030000008642673492,
+            -0.8999999761581421
+          ],
+          "bounds_max": [
+            1.2200000286102295,
+            2.19879412651062,
+            0.4350000023841858
+          ]
+        },
+        "damaged": {
+          "triangles": 94,
+          "vertices": 188,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "e069ed449d48f0fe1533942b8f01c204238e969011512ddd86b0198e679431ec",
+          "uv_pos_sha256": "6985d46803919d934f1f5f841c2644391c855b566273e5e3ef2872fb888ef037",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.0,
+            0.030000008642673492,
+            -0.8999999761581421
+          ],
+          "bounds_max": [
+            1.2200000286102295,
+            2.183896064758301,
+            0.4350000023841858
+          ]
+        },
+        "maintenance": {
+          "triangles": 116,
+          "vertices": 232,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "587c289315d0b3c09732f8c23c5ff3fc38643623aa56cc94dd294221d352c169",
+          "uv_pos_sha256": "a64c3d237079a645892b5ba006f9dad4d3f5ef6a62542fd8cc2e5b797b8f6a61",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.0,
+            0.030000008642673492,
+            -0.8999999761581421
+          ],
+          "bounds_max": [
+            1.2200000286102295,
+            2.19879412651062,
+            0.4350000023841858
+          ]
+        }
+      }
+    },
+    {
+      "id": "INF-000123",
+      "name": "Orbital shipyard",
+      "description": "open skeletal fictional cradle frame and paired closed service pods, no vehicle or fabrication equipment",
+      "nodes": {
+        "MASTER": {
+          "triangles": 360,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 360,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 122,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 122,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 120,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 134,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 360,
+          "vertices": 720,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "ae9248b853f307cd3f3214ab7fced382d3897887ca1fc800d8f65377328a81f9",
+          "uv_pos_sha256": "508612fb3a6ee851939e815500fdbbf4eb9e413eb11f6b969c54e37e849227ca",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.809999942779541,
+            0.03999999910593033,
+            -2.0399999618530273
+          ],
+          "bounds_max": [
+            1.809999942779541,
+            2.3899998664855957,
+            2.0399999618530273
+          ]
+        },
+        "R1": {
+          "triangles": 122,
+          "vertices": 244,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "29e03a79b0609fcb4d75fd0560b54d1331dc7e42034fdf39eb193fe7527a8537",
+          "uv_pos_sha256": "3774e4bdf0fcc0afb658d0bae98b30d92c76085aefb3becdc04a5290c1d39097",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.809999942779541,
+            0.03999999910593033,
+            -2.0399999618530273
+          ],
+          "bounds_max": [
+            1.809999942779541,
+            2.3899998664855957,
+            2.0399999618530273
+          ]
+        },
+        "used": {
+          "triangles": 122,
+          "vertices": 244,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "29e03a79b0609fcb4d75fd0560b54d1331dc7e42034fdf39eb193fe7527a8537",
+          "uv_pos_sha256": "766d3227ac71a32954fe5578668f8351b536a41c1797fad320b56fd2498024b6",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.809999942779541,
+            0.03999999910593033,
+            -2.0399999618530273
+          ],
+          "bounds_max": [
+            1.809999942779541,
+            2.3899998664855957,
+            2.0399999618530273
+          ]
+        },
+        "damaged": {
+          "triangles": 120,
+          "vertices": 240,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "c1dde88eff812cdb382eb2fc354366c8bcc85be41a5c48d18b6717455f754288",
+          "uv_pos_sha256": "7ed78c6202d583326cb352c525ac901e33443aa9b96fce11aefde44548ef269e",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.809999942779541,
+            0.03999999910593033,
+            -2.0399999618530273
+          ],
+          "bounds_max": [
+            1.809999942779541,
+            2.3899998664855957,
+            2.0399999618530273
+          ]
+        },
+        "maintenance": {
+          "triangles": 134,
+          "vertices": 268,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f32f35cfa0fe6ae96db7e63bc927f4385864c31fc4acc4bf325abb542727412c",
+          "uv_pos_sha256": "b83563771078aa19eadaab7a625cc7d6c93c0a41935b622cf08d3c1faf28be0f",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.809999942779541,
+            0.03999999910593033,
+            -2.0399999618530273
+          ],
+          "bounds_max": [
+            1.809999942779541,
+            2.3899998664855957,
+            2.0399999618530273
+          ]
+        }
+      }
+    }
+  ],
+  "blender": "4.3.2",
+  "scope": "Exterior transport-route art modules only; no engineering, navigation, routing, terrain, security or gameplay.",
+  "verification": {
+    "actual_godot_import": 20,
+    "unique_primary_r0_geometry": 4,
+    "zero_degenerate": true,
+    "materials": 1,
+    "images": 1,
+    "masked_surfaces": 0,
+    "R0_budget": 900,
+    "R1_budget": 300,
+    "R2_budget": 0,
+    "state_budget": 300,
+    "R2_policy": "Map/route symbol only, no R2 3D geometry.",
+    "physical_android_fps": "Unmeasured. No gameplay.",
+    "images_decoded_rgba_bytes": 4194304,
+    "unique_transparent_map_icons": 4
+  },
+  "canonical_blob": "d12b7c63071efce01825598d18aaa33b1895ff7d",
+  "canonical_source": "docs/transport/originfall_transport_infrastructure_networks_batch_001_INF_000001_000128.md.gz",
+  "sha256": {
+    "assets/blender/infrastructure/Infrastructure_Future_Exterior_005.blend": "06d571857db4b7804192919024528750b7afade19941c4613c87b28892e96f5c",
+    "assets/runtime/infrastructure/Infrastructure_Future_Exterior_005.glb": "e4ca00d184c97096d98e41ed5e089f4831e3a99dc8dadb8afaa950fe93e0f62d"
+  }
+}

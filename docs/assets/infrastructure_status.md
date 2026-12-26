@@ -1,6 +1,6 @@
 # Civilian infrastructure exterior asset catalog
 
-128 profiles; first 62 reviewed: 30 unique primary, 6 shared, 19 host composition, 6 terrain pending, 1 hidden pending. Exterior art only.
+128 profiles; All 128 profiles reviewed: 44 unique primary, 11 shared, 58 host composition, 10 terrain pending, 5 hidden pending. Exterior art only.
 
 ## Infrastructure 001 — inert route and crossing modules
 
@@ -54,3 +54,33 @@ One existing aqueduct visual, one road-deck host candidate and one terrain-depen
 | ✅ | INF-000062 | Dry dock — open-top masonry basin shell with stepped outer edge and closed end facade | 192 | 132 | map |
 
 Three existing landing/jetty shares, eleven host candidates, one hidden and one terrain-dependent profile. Canonical far map/route art only. INF045 one alternate raised pose and one optional purely decorative near replacement animation. No structural engineering, actual roads, route operation or physical Android FPS verification.
+
+
+## Infrastructure 004 — inert civilian logistics modules
+
+| Status | ID | Visual | R0 | R1 | R2 map |
+|---|---|---|---:|---:|---:|
+| ✅ | INF-000063 | Shipbuilding slipway — broad inclined masonry shoreline ramp with twin external wooden-looking track strips | 184 | 92 | map |
+| ✅ | INF-000076 | Hangar — large arched corrugated opaque civilian aircraft shelter exterior with closed dark facade panels | 278 | 178 | map |
+| ✅ | INF-000077 | Paved runway — broad dark surface with abstract fictional white stripe motif, no real markings standard | 34 | 34 | map |
+| ✅ | INF-000079 | Air traffic control tower — tall civilian airport tower shell with enclosed octagonal observation cap | 328 | 234 | map |
+| ✅ | INF-000082 | Helipad — isolated square pad shell with abstract ring and stylized H map motif | 92 | 60 | map |
+| ✅ | INF-000089 | High-altitude airship mooring mast — slender civilian landmark mast with decorative circular cap and closed base shelter | 244 | 158 | map |
+| ✅ | INF-000094 | Farm loading ramp — raised weathered timber platform with short inclined ramp and open side rails | 160 | 152 | map |
+| ✅ | INF-000097 | Grain elevator — modern tall grouped cylindrical storage-shell cluster and closed head house | 564 | 240 | map |
+| ✅ | INF-000104 | Factory loading dock — modular double raised dock apron against short closed industrial facade, no interior | 216 | 144 | map |
+| ✅ | INF-000109 | Truck weighbridge — low rectangular inset dark platform with small adjacent opaque booth | 86 | 82 | map |
+
+Five shared visual references, 25 host/composite candidates, 4 terrain-dependent and 3 hidden/out-of-scope profiles. Canonical far map/route art only. No structural, aircraft, transport or operational engineering, and no physical Android FPS verification.
+
+
+## Infrastructure 005 — inert future civilian exterior modules
+
+| Status | ID | Visual | R0 | R1 | R2 map |
+|---|---|---|---:|---:|---:|
+| ✅ | INF-000118 | Floating ocean logistics platform — broad square exterior deck above four separate rounded closed float-style shells | 366 | 166 | map |
+| ✅ | INF-000119 | Underwater habitat docking lock — sealed circular hatch-like facade on compact rounded exterior housing, no chamber interior | 264 | 176 | map |
+| ✅ | INF-000121 | Orbital docking port — speculative open circular collar silhouette with radial decorative panels and closed rear housing | 208 | 104 | map |
+| ✅ | INF-000123 | Orbital shipyard — open skeletal fictional cradle frame and paired closed service pods, no vehicle or fabrication equipment | 360 | 122 | map |
+
+14 existing host/composite candidates and one hidden tunnel profile. Canonical far map/route art only. No pressure, docking, propulsion, fabrication, navigation, engineering, operation or physical Android FPS verification.

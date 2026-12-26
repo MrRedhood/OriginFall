@@ -1,0 +1,1573 @@
+{
+  "pack": "Extraction Faces 107",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001061",
+      "name": "Flint Extraction Face",
+      "geometry_signature": "Flint exposed irregular pale chalk-like face with dark nodule cues and open gabled shelter",
+      "material": "shared extraction face natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001061 Flint Extraction Face",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001061_MASTER",
+          "triangles": 660,
+          "vertices": 1338
+        },
+        "R0": {
+          "object": "BLD-001061_R0",
+          "triangles": 660,
+          "vertices": 1338
+        },
+        "R1": {
+          "object": "BLD-001061_R1",
+          "triangles": 320,
+          "vertices": 624
+        },
+        "R2": {
+          "object": "BLD-001061_R2",
+          "triangles": 102,
+          "vertices": 202
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001061_frame",
+          "triangles": 192
+        },
+        "damaged": {
+          "object": "BLD-001061_damaged",
+          "triangles": 304
+        },
+        "ruined": {
+          "object": "BLD-001061_ruined",
+          "triangles": 204
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 660,
+          "vertices": 1338,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            3.3567957878112793,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a57e00fa68caefebed64f8b8ad3ded03ee20172ba51042864be75c33000de94c"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            3.3567957878112793,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "874f9e587ab7e51513949b9478770edfbd5a960c2f7d60884d7b61bcec464f19"
+        },
+        "R2": {
+          "triangles": 102,
+          "vertices": 202,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            3.3567957878112793,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "115a74f5065a514b3a82269a35bd1af274eba50e90fc29db0340b478698d7ce9"
+        },
+        "frame": {
+          "triangles": 192,
+          "vertices": 378,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            3.3567957878112793,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "41835fe0ec501dbe67448c2b281bc6cbe3619b0e3e874f20b95ccc493b50463c"
+        },
+        "damaged": {
+          "triangles": 304,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            3.3567957878112793,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0bd73859ce8679b4563ca09592a36df121a99c67149da2c8fe7a75fbabd7755e"
+        },
+        "ruined": {
+          "triangles": 204,
+          "vertices": 402,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            3.3567957878112793,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "adf064912bd6c336fc0097e9be7bf920b7cc2394187e7a6f0cd7f7af41d4c5ac"
+        }
+      }
+    },
+    {
+      "id": "BLD-001062",
+      "name": "Obsidian Extraction Face",
+      "geometry_signature": "Obsidian black fractured volcanic face and separated dark mound, low hipped field shell",
+      "material": "shared extraction face natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001062 Obsidian Extraction Face",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001062_MASTER",
+          "triangles": 338,
+          "vertices": 662
+        },
+        "R0": {
+          "object": "BLD-001062_R0",
+          "triangles": 338,
+          "vertices": 662
+        },
+        "R1": {
+          "object": "BLD-001062_R1",
+          "triangles": 256,
+          "vertices": 504
+        },
+        "R2": {
+          "object": "BLD-001062_R2",
+          "triangles": 100,
+          "vertices": 202
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001062_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001062_damaged",
+          "triangles": 263
+        },
+        "ruined": {
+          "object": "BLD-001062_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 338,
+          "vertices": 662,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.670473575592041,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a4a9b897704fe568b95fe453237c8f4a2a4a29e29827981bfdcfa1625080514"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.351015329360962,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "efa12cf48d129d85a608deab4774b394a2a4245fe49e4963e414343dbaf55cd9"
+        },
+        "R2": {
+          "triangles": 100,
+          "vertices": 202,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.351015329360962,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a009722781721c03b3d6ff0782574e9780e404fcefc7bc1edc874d11c82daac5"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 538,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.2551865577697754,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3829dd090f8481fe7889a46aecbfc9a38eadffc209144face050db25b1cbeb6a"
+        },
+        "damaged": {
+          "triangles": 263,
+          "vertices": 517,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.351015329360962,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2a6ed843b0df696e8210b9815a21882d6f848810f0e73331797dd0ae60661ac0"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 334,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.2551865577697754,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9dcf778bf45fca49eeaf98c3ca57153e7f78e6092d4dae5d5101215bd56246b8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001063",
+      "name": "Limestone Extraction Face",
+      "geometry_signature": "Limestone broad stepped pale face and lower ledge with timber lean-to",
+      "material": "shared extraction face natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001063 Limestone Extraction Face",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001063_MASTER",
+          "triangles": 348,
+          "vertices": 682
+        },
+        "R0": {
+          "object": "BLD-001063_R0",
+          "triangles": 348,
+          "vertices": 682
+        },
+        "R1": {
+          "object": "BLD-001063_R1",
+          "triangles": 272,
+          "vertices": 536
+        },
+        "R2": {
+          "object": "BLD-001063_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001063_frame",
+          "triangles": 180
+        },
+        "damaged": {
+          "object": "BLD-001063_damaged",
+          "triangles": 272
+        },
+        "ruined": {
+          "object": "BLD-001063_ruined",
+          "triangles": 216
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 348,
+          "vertices": 682,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.996678352355957,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ebf4fd80c99d20c6c06d641308ee4f3160033a623ccdfe6c105c2848436caeda"
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 536,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.996678352355957,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af343c7ee83351c5cb6f808efc7018d5a39b29dca4e0544d2741200502a95a12"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.866154909133911,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "892df84ae6c259f0e8511d47cb3ebbad54cdd5f4da77922b1bac7c6c651c5edc"
+        },
+        "frame": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.996678352355957,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2be1dc589f9b90f5d874bf9d9527d374a1b4772a908ec452289fa08ad98f6673"
+        },
+        "damaged": {
+          "triangles": 272,
+          "vertices": 536,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.996678352355957,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3822ecad4aae3429f08969809df22be4b30267973b8a93f63bdf9756519a261e"
+        },
+        "ruined": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.996678352355957,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "329e037932b3c833158ffeedcd680c50e576e5f6525e7e3bae084139ec28c46e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001064",
+      "name": "Granite Extraction Face",
+      "geometry_signature": "Granite tall angular broken gray face and high natural mound, stone gabled shelter",
+      "material": "shared extraction face natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001064 Granite Extraction Face",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001064_MASTER",
+          "triangles": 394,
+          "vertices": 772
+        },
+        "R0": {
+          "object": "BLD-001064_R0",
+          "triangles": 394,
+          "vertices": 772
+        },
+        "R1": {
+          "object": "BLD-001064_R1",
+          "triangles": 272,
+          "vertices": 534
+        },
+        "R2": {
+          "object": "BLD-001064_R2",
+          "triangles": 108,
+          "vertices": 216
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001064_frame",
+          "triangles": 260
+        },
+        "damaged": {
+          "object": "BLD-001064_damaged",
+          "triangles": 268
+        },
+        "ruined": {
+          "object": "BLD-001064_ruined",
+          "triangles": 152
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 394,
+          "vertices": 772,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.145686149597168,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b9368cd7bcf51f9d5abe9d84ccd69e5ed202ee191fda189a12ec5eca1ef2b257"
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 534,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.145686149597168,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0583523442e30e4088b5c4bb1a27c9139e2dda74b5a6074ffa722260b8acee18"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.145686149597168,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "713490265fe375ddc38ee2a4d4d9cbcb709681780f0a1bb81a701ae389ac560e"
+        },
+        "frame": {
+          "triangles": 260,
+          "vertices": 506,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.145686149597168,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bbb034c1628c714b6c8fcb9d694abfd694cf67aa56b861dfbfc0c4d9c92ab83a"
+        },
+        "damaged": {
+          "triangles": 268,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.145686149597168,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b7158ae94d4c8243bfce19ef630229f4030301c8d0ee9b4bdc862b04fc6646d"
+        },
+        "ruined": {
+          "triangles": 152,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.145686149597168,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ede17952aa78b3cedef97a7acabb93da914ad524135b2eadff48b43e3e652e38"
+        }
+      }
+    },
+    {
+      "id": "BLD-001065",
+      "name": "Marble Extraction Face",
+      "geometry_signature": "Marble light-colored layered face and separated pale specimen cues under open hipped shade",
+      "material": "shared extraction face natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001065 Marble Extraction Face",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001065_MASTER",
+          "triangles": 334,
+          "vertices": 642
+        },
+        "R0": {
+          "object": "BLD-001065_R0",
+          "triangles": 334,
+          "vertices": 642
+        },
+        "R1": {
+          "object": "BLD-001065_R1",
+          "triangles": 246,
+          "vertices": 480
+        },
+        "R2": {
+          "object": "BLD-001065_R2",
+          "triangles": 80,
+          "vertices": 162
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001065_frame",
+          "triangles": 148
+        },
+        "damaged": {
+          "object": "BLD-001065_damaged",
+          "triangles": 241
+        },
+        "ruined": {
+          "object": "BLD-001065_ruined",
+          "triangles": 184
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 334,
+          "vertices": 642,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.4480059146881104,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f9b07542e50cbdd1b62e67001ecbd77c8a8f37262d2d299d0954074877b55876"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.4480059146881104,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9e9d2315dff41b6c2daec9c0f82107df8bd9e4e2c09872efb4f30028baec57a"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 162,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.3765645027160645,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c55205c88347b3b448312ec5645bddcf813ada69d3800010f0a87a5e49fb4ee"
+        },
+        "frame": {
+          "triangles": 148,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.4480059146881104,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e920608fb673d119fcdc88c049e6d8dcdd8bd1993823ad7bcda525371656a24"
+        },
+        "damaged": {
+          "triangles": 241,
+          "vertices": 469,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.4480059146881104,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71edd1a7e045e5a0d9cc6d9389905891e80f90e8d1718e04ceba12fad8d626f9"
+        },
+        "ruined": {
+          "triangles": 184,
+          "vertices": 362,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.4480059146881104,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "496a9765185f1b0b79f2d85710ee4460709e56b4f88acaeed3fc0d6dcf72608c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001066",
+      "name": "Clay Extraction Face",
+      "geometry_signature": "Clay uneven low earthen bank and damp shallow patch, compact flat mud shelter",
+      "material": "shared extraction face natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001066 Clay Extraction Face",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001066_MASTER",
+          "triangles": 372,
+          "vertices": 726
+        },
+        "R0": {
+          "object": "BLD-001066_R0",
+          "triangles": 372,
+          "vertices": 726
+        },
+        "R1": {
+          "object": "BLD-001066_R1",
+          "triangles": 290,
+          "vertices": 568
+        },
+        "R2": {
+          "object": "BLD-001066_R2",
+          "triangles": 100,
+          "vertices": 200
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001066_frame",
+          "triangles": 272
+        },
+        "damaged": {
+          "object": "BLD-001066_damaged",
+          "triangles": 302
+        },
+        "ruined": {
+          "object": "BLD-001066_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 372,
+          "vertices": 726,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.4149999618530273,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "75e93562c2f5d6398b78e78281cdfbcfd57b971148990362c6fc997f2172867f"
+        },
+        "R1": {
+          "triangles": 290,
+          "vertices": 568,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.4149999618530273,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0987d4435e11a300ab6f26fc03c79cfeea37416f2f764abb919b35bfc3ccebe"
+        },
+        "R2": {
+          "triangles": 100,
+          "vertices": 200,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.2699999809265137,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b93c91b6a6eaa4a6de93cedee67798bc341c42ed458e1ddc2bf4af15e55cbf87"
+        },
+        "frame": {
+          "triangles": 272,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.181218385696411,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b4ea2490d41b48366749c61ef719d5a9005f03bb75ea1149f087453d8b9f482e"
+        },
+        "damaged": {
+          "triangles": 302,
+          "vertices": 592,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.4149999618530273,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b54874e5652c05084bca7a62c95a628b558456f1811a7b4a6314823efd7aa5f5"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 324,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.0723793506622314,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0640ee2ddc95a4ec31dfdf6d0a7b34bd5c2b9f76e185c67e0471abc69b553942"
+        }
+      }
+    },
+    {
+      "id": "BLD-001067",
+      "name": "Sand Extraction Face",
+      "geometry_signature": "Sand broad low loose ochre bank and natural rounded mound with screened shade",
+      "material": "shared extraction face natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001067 Sand Extraction Face",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001067_MASTER",
+          "triangles": 592,
+          "vertices": 1220
+        },
+        "R0": {
+          "object": "BLD-001067_R0",
+          "triangles": 592,
+          "vertices": 1220
+        },
+        "R1": {
+          "object": "BLD-001067_R1",
+          "triangles": 288,
+          "vertices": 572
+        },
+        "R2": {
+          "object": "BLD-001067_R2",
+          "triangles": 72,
+          "vertices": 144
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001067_frame",
+          "triangles": 156
+        },
+        "damaged": {
+          "object": "BLD-001067_damaged",
+          "triangles": 288
+        },
+        "ruined": {
+          "object": "BLD-001067_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 592,
+          "vertices": 1220,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            2.662163019180298,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "37b6c6e982ca7a52ce4cb255e20a37a08c5bacacfa72230f1c6fb85c060a411c"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 572,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            2.662163019180298,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0c08f2a2b8cd899d792820c467b0be4ef2a908ba875419379ae16fb8aba3783"
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 144,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            2.6500000953674316,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2bb5fb69a274432a3e32434a9159d90deedf5496aee3ecd7a4879198f89f0402"
+        },
+        "frame": {
+          "triangles": 156,
+          "vertices": 310,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            2.290402412414551,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "656d2f096b02c28aaa6c9c36aeb7e9573a14e184d2665255208cdf337a4805ed"
+        },
+        "damaged": {
+          "triangles": 288,
+          "vertices": 572,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            2.662163019180298,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a86f7133d974700732d35097b536985b064a9abf46fde56be9d6a08f8a9533a3"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 334,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            2.0982940196990967,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f9bd9c0b37a9c316ce3e2737a07be1555891f3c0baeb8b09f20c9d3bf4f60781"
+        }
+      }
+    },
+    {
+      "id": "BLD-001068",
+      "name": "Copper Ore Extraction Face",
+      "geometry_signature": "Copper ore muted green mineral color on broad rock face and secondary mound, gabled timber base",
+      "material": "shared extraction face natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001068 Copper Ore Extraction Face",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001068_MASTER",
+          "triangles": 430,
+          "vertices": 844
+        },
+        "R0": {
+          "object": "BLD-001068_R0",
+          "triangles": 430,
+          "vertices": 844
+        },
+        "R1": {
+          "object": "BLD-001068_R1",
+          "triangles": 262,
+          "vertices": 514
+        },
+        "R2": {
+          "object": "BLD-001068_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001068_frame",
+          "triangles": 268
+        },
+        "damaged": {
+          "object": "BLD-001068_damaged",
+          "triangles": 258
+        },
+        "ruined": {
+          "object": "BLD-001068_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 430,
+          "vertices": 844,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.8277218341827393,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8de150bd504520d541cba28bc1f700b787915eee906818159e923872611ce11"
+        },
+        "R1": {
+          "triangles": 262,
+          "vertices": 514,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.81740140914917,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "81e9a697535e8e886a3cb26d15390d8a9034c2a6ec40b174a2ce807e16a1e1fb"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.8224449157714844,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b21392b37d6b01e662f460e2b7822a3aceac5aad05b00fa2167f187ef7044ed2"
+        },
+        "frame": {
+          "triangles": 268,
+          "vertices": 522,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.409365653991699,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d5fba83109a3e4727e38461cc52b6252fef9c65aace5f9ed41fc00d38c054554"
+        },
+        "damaged": {
+          "triangles": 258,
+          "vertices": 508,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.7208893299102783,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2cb4d28c381fcbddc17d3f83f5bed3c442af2c92ca3f00a21610efe0145d0f8e"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.409365653991699,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36a96b6aa9ec501cf8557e87a0e842c6b0439bc39d80446d91cec5cfd535bf49"
+        }
+      }
+    },
+    {
+      "id": "BLD-001069",
+      "name": "Iron Ore Extraction Face",
+      "geometry_signature": "Iron ore rust-colored exposed irregular cliff and low ledge, mono-slope stone shelter",
+      "material": "shared extraction face natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001069 Iron Ore Extraction Face",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001069_MASTER",
+          "triangles": 370,
+          "vertices": 728
+        },
+        "R0": {
+          "object": "BLD-001069_R0",
+          "triangles": 370,
+          "vertices": 728
+        },
+        "R1": {
+          "object": "BLD-001069_R1",
+          "triangles": 282,
+          "vertices": 558
+        },
+        "R2": {
+          "object": "BLD-001069_R2",
+          "triangles": 124,
+          "vertices": 250
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001069_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001069_damaged",
+          "triangles": 294
+        },
+        "ruined": {
+          "object": "BLD-001069_ruined",
+          "triangles": 216
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 370,
+          "vertices": 728,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.5799999237060547,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "604cefecdd097fb3ec991f901f724d5cc4ed20337be6301eb507d7f8dd78355f"
+        },
+        "R1": {
+          "triangles": 282,
+          "vertices": 558,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.5799999237060547,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "279df566cdd2d4caa054895213a0b59f86250a0bd53b612cdb2259e1b2e9731b"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 250,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.5799999237060547,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9a313a02ee9d2e361dc24ef1ee5d2c35be0801d61bb8e055711a0a80e35fa170"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.5579097270965576,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ad923693ea6e17e6b7a31bc241a191d32ead96862da869f8046b1d0a26c1fd0"
+        },
+        "damaged": {
+          "triangles": 294,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.5799999237060547,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4265cb20c87fd9de2587761e8e5b0a6a9b81bc004a7dcca5f88c8800658f7fc9"
+        },
+        "ruined": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.5579097270965576,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af2cf480552f770ce7d103dc7ba1f725d0848602876336f8d5da3bf3736f02e9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001070",
+      "name": "Coal Extraction Face",
+      "geometry_signature": "Coal dark seam color in sedimentary gray cliff, dark spoil mound and low dark field shell",
+      "material": "shared extraction face natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001070 Coal Extraction Face",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001070_MASTER",
+          "triangles": 430,
+          "vertices": 844
+        },
+        "R0": {
+          "object": "BLD-001070_R0",
+          "triangles": 430,
+          "vertices": 844
+        },
+        "R1": {
+          "object": "BLD-001070_R1",
+          "triangles": 296,
+          "vertices": 582
+        },
+        "R2": {
+          "object": "BLD-001070_R2",
+          "triangles": 126,
+          "vertices": 252
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001070_frame",
+          "triangles": 284
+        },
+        "damaged": {
+          "object": "BLD-001070_damaged",
+          "triangles": 292
+        },
+        "ruined": {
+          "object": "BLD-001070_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 430,
+          "vertices": 844,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.9299776554107666,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab3be3f6fa4b679ca5694a9c82726a7ec109b71d079cbef5175d76fe8b65d4cd"
+        },
+        "R1": {
+          "triangles": 296,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.9299776554107666,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7cf75833bf82b3728ee45aaa85298fdd1cacc3dc1b5b135fc5271df41ff6c886"
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.9299776554107666,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bfa30319ffd186627e3fceebcf652feafe1e0a2f45272ca65a63db080a87c7d7"
+        },
+        "frame": {
+          "triangles": 284,
+          "vertices": 554,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.9299776554107666,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b0e6f45d90f47127487dffdb740f94bac645dc1752ddb7793a85811aff75d191"
+        },
+        "damaged": {
+          "triangles": 292,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.9299776554107666,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c5b8e7404cbc4a4371b4ae3688878dd0c7689a5cd0b1d69c6986bd1177748f5d"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 350,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.9299776554107666,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3f3a40156aed50949a579e2f64f0c5dbb18e43b3bfb7cc4dee69ae224001749"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 21 x 17 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001061\u2013001070",
+    "design_scope": "Exterior only; Technology-dependent extraction face exterior architecture, geologically differentiated outcrop and specimen visual proxies only; no extraction gameplay, functional mining design, interior or operational guidance."
+  },
+  "map_atlas": {
+    "file": "Extraction_Faces_107_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001061": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001062": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001063": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001064": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001065": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001066": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001067": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001068": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001069": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001070": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
