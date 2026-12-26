@@ -1,6 +1,6 @@
 # OriginFall — Building Catalog Register
 
-**Planning only. No implementation authorized.** This register lists the 160 sequential building design IDs submitted in Batches 001–004, checked for contiguous IDs and exact normalized name uniqueness. It is an index, not an independent collection or completed gameplay inventory. Four research-category examples remain provisional and are not added to the sequential count. The initial 60 examples in the construction and location specification are illustrative examples, not additional catalog IDs.
+**Planning only. No implementation authorized.** This register retains the original 160 detailed building design IDs from Batches 001–004. The [extended catalog manifest](extended_catalog_manifest.md) now records the verified full 10,000 sequential drafted IDs and maps all original source files. It is an index, not an independent collection or completed gameplay inventory. Four research-category examples remain provisional and are not added to the sequential count. The initial 60 examples in the construction and location specification are illustrative examples, not additional catalog IDs.
 
 | Batch | IDs | Scope | Count |
 |---|---|---|---:|
@@ -10,7 +10,7 @@
 | [004](originfall_buildings_batch_004.md) | BLD-000121–000160 | Forestry, timber, charcoal and wood manufacturing | 40 |
 | Total | BLD-000001–000160 | Distinct authored candidate designs | 160 |
 
-**Next:** Batch 005, BLD-000161–000200: mining, quarrying, geological resource gathering and mineral processing, per latest user decision. Earlier tentative batch schedules in the original documents are superseded, but their original text is preserved. Reserve a dedicated research category across all eras; reconcile provisional research IDs with the sequential registry before assigning final IDs.
+**Catalog extension:** Batch 005 and all later mega batches are now preserved; see the [extended manifest](extended_catalog_manifest.md) and [10,000-ID index](building_id_index.csv.gz). Earlier tentative batch schedules in the original documents are superseded, but their original text is preserved. Reserve a dedicated research category across all eras; reconcile provisional research IDs with the sequential registry before assigning final IDs.
 
 ## Design identity and overlap review
 
@@ -217,4 +217,4 @@ Do not renumber or delete near-overlapping source designs without a recorded map
 
 See [technology research specification](../research/originfall_technology_research_buildings.md) and [research system requirements](../research/research_system_requirements.md). Assign canonical names and stable IDs only after checking existing building definitions, alternative designs and technology prerequisites.
 
-Planning count: 160/10,000 submitted sequential candidate designs (1.6%); plus four provisional research examples. Catalog coverage is not gameplay completion.
+Planning count: this early lookup retains 160 detailed IDs. The extended catalog manifest confirms the full 10,000 drafted sequential IDs, plus four separately provisional research examples. Catalog coverage is not gameplay completion.
