@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 910.** 5460 named runtime meshes, plus 910 transparent map icons (all 910 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 950.** 5700 named runtime meshes, plus 950 transparent map icons (all 950 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 26. Combined primary asset count: 1365.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 26. Combined primary asset count: 1405.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -1768,6 +1768,82 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 **Water exterior visuals:** 10 WTR primary, 63 static mesh nodes including three steel variants (alias WTR026 shares WTR025 family), 2 optional decorative motion clips excluded from count. [Water status](water_status.md) and [crosswalk](water_visual_crosswalk.csv). No hydraulic, water-quality, structural or gameplay certification.
 
+
+
+## ✅ Created primary exterior shells (Batch 092: Experimental workshops)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000911 | Stone Tools Experimental Workshop | 832 | 314 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000912 | Fire Management Experimental Workshop | 868 | 294 | 64 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000913 | Crop Selection Experimental Workshop | 1548 | 444 | 212 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000914 | Animal Breeding Experimental Workshop | 930 | 446 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000915 | Metallurgy Experimental Workshop | 1178 | 368 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000916 | Mechanics Experimental Workshop | 574 | 490 | 122 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000917 | Chemistry Experimental Workshop | 576 | 450 | 180 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000918 | Electricity Experimental Workshop | 520 | 394 | 180 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000919 | Computing Experimental Workshop | 544 | 454 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000920 | Space Systems Experimental Workshop | 398 | 284 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Experimental_Workshops_092.blend) · [Runtime GLB](../../assets/runtime/buildings/Experimental_Workshops_092.glb) · [Actual intact sheet](../../assets/qa/experimental_workshops_092_contact.jpg) · [Condition sheet](../../assets/qa/experimental_workshops_092_states.jpg) · [Distance LOD sheet](../../assets/qa/experimental_workshops_092_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Experimental_Workshops_092_map.png) · [QA manifest](../../assets/qa/experimental_workshops_092_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. distinct visual-only research workshop shells: hipped stone-tool shelter, round fire-management earth lodge with decorative weathered court, raised crop workshop, empty animal-viewing court, vaulted metallurgy shell, mechanics sawtooth pavilion, chemistry monitor and flat building, electricity stepped/faceted wing, computing glazed terrace, space ground-side faceted structure. Inert sealed samples and architecture only, no experiments, operational machinery, chemical/biological/electrical procedures or vehicle/launch engineering. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 093: Applied research laboratories)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000921 | Stone Tools Applied Research Laboratory | 1204 | 262 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000922 | Fire Management Applied Research Laboratory | 558 | 374 | 76 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000923 | Crop Selection Applied Research Laboratory | 628 | 428 | 118 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000924 | Animal Breeding Applied Research Laboratory | 692 | 542 | 182 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000925 | Metallurgy Applied Research Laboratory | 468 | 362 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000926 | Mechanics Applied Research Laboratory | 646 | 520 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000927 | Chemistry Applied Research Laboratory | 426 | 356 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000928 | Electricity Applied Research Laboratory | 418 | 364 | 146 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000929 | Computing Applied Research Laboratory | 476 | 410 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000930 | Space Systems Applied Research Laboratory | 398 | 328 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Applied_Research_Laboratories_093.blend) · [Runtime GLB](../../assets/runtime/buildings/Applied_Research_Laboratories_093.glb) · [Actual intact sheet](../../assets/qa/applied_research_laboratories_093_contact.jpg) · [Condition sheet](../../assets/qa/applied_research_laboratories_093_states.jpg) · [Distance LOD sheet](../../assets/qa/applied_research_laboratories_093_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Applied_Research_Laboratories_093_map.png) · [QA manifest](../../assets/qa/applied_research_laboratories_093_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. separate visual-only research structures: gabled stone tools and round sample pavilion, fire-management hip/lean-to and weathered court, crop paired hip/gable wings, animal monitor and empty fenced shelter, metallurgy vaulted and sloped annex, mechanics sawtooth and taller block, chemistry stepped/polygonal, electricity terraced/slope, computing faceted/modern wing, space ground-side stepped/angular office. Nonfunctional decorative exterior elements only; no technical equipment, operating experiments, dangerous processes, chemical/biological/electrical systems, aerospace or weapons. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 094: Prototype testing facilities)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000931 | Stone Tools Prototype Testing Facility | 1126 | 382 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000932 | Fire Management Prototype Testing Facility | 1186 | 340 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000933 | Crop Selection Prototype Testing Facility | 938 | 334 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000934 | Animal Breeding Prototype Testing Facility | 750 | 434 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000935 | Metallurgy Prototype Testing Facility | 890 | 364 | 102 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000936 | Mechanics Prototype Testing Facility | 632 | 506 | 160 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000937 | Chemistry Prototype Testing Facility | 598 | 422 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000938 | Electricity Prototype Testing Facility | 386 | 316 | 158 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000939 | Computing Prototype Testing Facility | 744 | 474 | 166 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000940 | Space Systems Prototype Testing Facility | 436 | 322 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Prototype_Testing_Facilities_094.blend) · [Runtime GLB](../../assets/runtime/buildings/Prototype_Testing_Facilities_094.glb) · [Actual intact sheet](../../assets/qa/prototype_testing_facilities_094_contact.jpg) · [Condition sheet](../../assets/qa/prototype_testing_facilities_094_states.jpg) · [Distance LOD sheet](../../assets/qa/prototype_testing_facilities_094_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Prototype_Testing_Facilities_094_map.png) · [QA manifest](../../assets/qa/prototype_testing_facilities_094_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. distinct visual-only exterior facilities: hipped craft pavilion, round records shelter, field lodge/raised view, gambrel empty animal court, heavy vaulted stone shell, sawtooth hall and orthogonal office, separate monitor/shed blocks, stepped/faceted wing, glazed/polygonal campus, terrestrial faceted and vaulted facility. Generic decorative scenery only, no prototypes, functional testing apparatus, dangerous processes, operational technical procedures or aerospace/weapon engineering. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 095: Research archives)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000941 | Stone Tools Research Archive | 728 | 320 | 154 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000942 | Fire Management Research Archive | 848 | 428 | 158 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000943 | Crop Selection Research Archive | 1172 | 452 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000944 | Animal Breeding Research Archive | 858 | 534 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000945 | Metallurgy Research Archive | 512 | 360 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000946 | Mechanics Research Archive | 546 | 422 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000947 | Chemistry Research Archive | 520 | 404 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000948 | Electricity Research Archive | 500 | 448 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000949 | Computing Research Archive | 476 | 410 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000950 | Space Systems Research Archive | 510 | 392 | 184 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Research_Archives_095.blend) · [Runtime GLB](../../assets/runtime/buildings/Research_Archives_095.glb) · [Actual intact sheet](../../assets/qa/research_archives_095_contact.jpg) · [Condition sheet](../../assets/qa/research_archives_095_states.jpg) · [Distance LOD sheet](../../assets/qa/research_archives_095_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Research_Archives_095_map.png) · [QA manifest](../../assets/qa/research_archives_095_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct civic archive exteriors; original visual-only designs and no equipment or technical systems. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000911 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000951 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
