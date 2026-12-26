@@ -1,0 +1,1573 @@
+{
+  "pack": "Maintenance Bays 120",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001191",
+      "name": "Orbital Maintenance Bay",
+      "geometry_signature": "Orbital chamfered crown closed facade and small hex wing",
+      "material": "shared maintenance bay natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001191 Orbital Maintenance Bay",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001191_MASTER",
+          "triangles": 294,
+          "vertices": 590
+        },
+        "R0": {
+          "object": "BLD-001191_R0",
+          "triangles": 294,
+          "vertices": 590
+        },
+        "R1": {
+          "object": "BLD-001191_R1",
+          "triangles": 198,
+          "vertices": 398
+        },
+        "R2": {
+          "object": "BLD-001191_R2",
+          "triangles": 94,
+          "vertices": 190
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001191_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001191_damaged",
+          "triangles": 178
+        },
+        "ruined": {
+          "object": "BLD-001191_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 294,
+          "vertices": 590,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.829999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "480cde7ec1dcbe5919aebe6716f21227a1acdb7afa28ac5a8b727519b4398fce"
+        },
+        "R1": {
+          "triangles": 198,
+          "vertices": 398,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.829999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29cf77b3b6748a429c1cc751877b66371eabd5ab111901d296c44a37ca247868"
+        },
+        "R2": {
+          "triangles": 94,
+          "vertices": 190,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.829999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "81daccf360663c241742c9ec6430dd1f40ff1822dab11a6a6b0767e74387b4dc"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.559999942779541,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1039a51a0356afbac7df17ca430547857ad58644f9089daa58849c59b94400e1"
+        },
+        "damaged": {
+          "triangles": 178,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.829999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "04404c2f9f6e7a9103f8708e1910e5e92ad4853efd9db962c1333716f64f9b9f"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            0.6286588907241821,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "11213a98b99e08b8c1fa2819f63fb8ae66a797c8371f66d7677b94dc00e10ff8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001192",
+      "name": "Lunar Maintenance Bay",
+      "geometry_signature": "Lunar broad barrel-vault building with angular annex",
+      "material": "shared maintenance bay natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001192 Lunar Maintenance Bay",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001192_MASTER",
+          "triangles": 342,
+          "vertices": 684
+        },
+        "R0": {
+          "object": "BLD-001192_R0",
+          "triangles": 342,
+          "vertices": 684
+        },
+        "R1": {
+          "object": "BLD-001192_R1",
+          "triangles": 190,
+          "vertices": 384
+        },
+        "R2": {
+          "object": "BLD-001192_R2",
+          "triangles": 94,
+          "vertices": 192
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001192_frame",
+          "triangles": 244
+        },
+        "damaged": {
+          "object": "BLD-001192_damaged",
+          "triangles": 186
+        },
+        "ruined": {
+          "object": "BLD-001192_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 342,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.927000045776367,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8fabaa16b6ade33583bd6e8bb6723356a96224a0ebced62de6f139c505fa49f"
+        },
+        "R1": {
+          "triangles": 190,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.927000045776367,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9876be93cb12c01bd061ed17d36c2ec7955fc3f42bc45b3882bce5b85418cb77"
+        },
+        "R2": {
+          "triangles": 94,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.927000045776367,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd72a4442763fa4e401f0c08a90c523593aef277d394aa46fd50b789e9047b68"
+        },
+        "frame": {
+          "triangles": 244,
+          "vertices": 486,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.368000030517578,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07d06e629b62a0767387721361cc54af33996b766332ec0115cba6f4cf02ebe1"
+        },
+        "damaged": {
+          "triangles": 186,
+          "vertices": 376,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.927000045776367,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5afd1714b46d8f11c63463ad5ba9a640c438c2c4fe6bb83e5815b34311944933"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            0.6422116160392761,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb173fb42f7feb55b2213632b53fb14f67a5c6b3d62e00d25faaedccbcf051ac"
+        }
+      }
+    },
+    {
+      "id": "BLD-001193",
+      "name": "Martian Maintenance Bay",
+      "geometry_signature": "Martian twin asymmetric slope and fold roof buildings",
+      "material": "shared maintenance bay natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001193 Martian Maintenance Bay",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001193_MASTER",
+          "triangles": 274,
+          "vertices": 548
+        },
+        "R0": {
+          "object": "BLD-001193_R0",
+          "triangles": 274,
+          "vertices": 548
+        },
+        "R1": {
+          "object": "BLD-001193_R1",
+          "triangles": 176,
+          "vertices": 356
+        },
+        "R2": {
+          "object": "BLD-001193_R2",
+          "triangles": 92,
+          "vertices": 188
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001193_frame",
+          "triangles": 268
+        },
+        "damaged": {
+          "object": "BLD-001193_damaged",
+          "triangles": 172
+        },
+        "ruined": {
+          "object": "BLD-001193_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 274,
+          "vertices": 548,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.875,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f0e945a57c5cca4b6b2b13437de4a5e3a9d708eed49d5965e6108866ba05c1c4"
+        },
+        "R1": {
+          "triangles": 176,
+          "vertices": 356,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.875,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aea970c6615d74999ca25215455a9693ed7f3d83029f917dd5e7347daeaa2269"
+        },
+        "R2": {
+          "triangles": 92,
+          "vertices": 188,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.875,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd2a8ff820fac490b4c27cc54262fcdd88ec9c00f445d38bf018463488ae027f"
+        },
+        "frame": {
+          "triangles": 268,
+          "vertices": 534,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.559999942779541,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "08472c78f0c8f311452a8f931a78eee2a41e2609a9281d1326979a6819cc9077"
+        },
+        "damaged": {
+          "triangles": 172,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.875,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fcc7b3868a1c90b4b711002ee42071d75b524d8c7c3fb5b216c5d56194910e7e"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            0.637674868106842,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29e968a29901474c1f52f26143c4d039e26354ff601860ad4f81e20ff976c097"
+        }
+      }
+    },
+    {
+      "id": "BLD-001194",
+      "name": "Asteroid Maintenance Bay",
+      "geometry_signature": "Asteroid rotated double-fold silhouette and offset polygonal annex",
+      "material": "shared maintenance bay natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001194 Asteroid Maintenance Bay",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001194_MASTER",
+          "triangles": 364,
+          "vertices": 726
+        },
+        "R0": {
+          "object": "BLD-001194_R0",
+          "triangles": 364,
+          "vertices": 726
+        },
+        "R1": {
+          "object": "BLD-001194_R1",
+          "triangles": 236,
+          "vertices": 474
+        },
+        "R2": {
+          "object": "BLD-001194_R2",
+          "triangles": 126,
+          "vertices": 254
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001194_frame",
+          "triangles": 340
+        },
+        "damaged": {
+          "object": "BLD-001194_damaged",
+          "triangles": 214
+        },
+        "ruined": {
+          "object": "BLD-001194_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 364,
+          "vertices": 726,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.340000152587891,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4632ccae91c95b3a26d4ab14800f10fb1b504b6a1971f22cc26be48e2dbf98ab"
+        },
+        "R1": {
+          "triangles": 236,
+          "vertices": 474,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.340000152587891,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "90a6d8d267f193ee3ea231039b26ee4a70863ebad1d4c6bb713f965fd05ca206"
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 254,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.340000152587891,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e049320058bd2f73735508bf9dab5b19925487f1289305916707cd4cd40082a"
+        },
+        "frame": {
+          "triangles": 340,
+          "vertices": 678,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.176000118255615,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df9972977d8e9fa1c1d9cd4b3dec374b6e00e796bccec661751bbb132cac0874"
+        },
+        "damaged": {
+          "triangles": 214,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.340000152587891,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2cdb7038918fa787008ff47e522760b10460316b236f361d6c4b0627c6bc4ff1"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            0.6505927443504333,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b9cc3060168a2cfd33416ad5cf30050643f4182f9c3eb72bdb7c7344d90ba39"
+        }
+      }
+    },
+    {
+      "id": "BLD-001195",
+      "name": "Deep Space Maintenance Bay",
+      "geometry_signature": "Deep space paired curved-roof closed civic buildings",
+      "material": "shared maintenance bay natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001195 Deep Space Maintenance Bay",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001195_MASTER",
+          "triangles": 362,
+          "vertices": 732
+        },
+        "R0": {
+          "object": "BLD-001195_R0",
+          "triangles": 362,
+          "vertices": 732
+        },
+        "R1": {
+          "object": "BLD-001195_R1",
+          "triangles": 242,
+          "vertices": 492
+        },
+        "R2": {
+          "object": "BLD-001195_R2",
+          "triangles": 118,
+          "vertices": 244
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001195_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001195_damaged",
+          "triangles": 238
+        },
+        "ruined": {
+          "object": "BLD-001195_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 362,
+          "vertices": 732,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.817999839782715,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85be6f7a278037430ed7e84937141fc6534e15f5cdf21a68052f2ca2506a9ef7"
+        },
+        "R1": {
+          "triangles": 242,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.817999839782715,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4923344f56cf95286c86af402d67a223ccfb0e797d7788fb8601fbfeed7abfc4"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 244,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.817999839782715,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fd195fb06b8aa94b7c8fb2c380beb7a1e7d1f5aa1eade5bc9ef1b28987537ef9"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.271999835968018,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "302adeb2f62b1e98598790e0491a5f75261138901eb92a801f7de0b3a329af9d"
+        },
+        "damaged": {
+          "triangles": 238,
+          "vertices": 484,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.817999839782715,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d08b6cfc3453075c2ea8cb50a286c7cda808efd6464e6e4f9e782e4bdb30990b"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            0.6285197138786316,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "44272ecb31615e51d59e4aa2b2ff63d327b29fc31cf1564f6455be42b5b1bc60"
+        }
+      }
+    },
+    {
+      "id": "BLD-001196",
+      "name": "Cryogenic Maintenance Bay",
+      "geometry_signature": "Cryogenic pale folded-roof hall and compact step wing",
+      "material": "shared maintenance bay natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001196 Cryogenic Maintenance Bay",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001196_MASTER",
+          "triangles": 318,
+          "vertices": 634
+        },
+        "R0": {
+          "object": "BLD-001196_R0",
+          "triangles": 318,
+          "vertices": 634
+        },
+        "R1": {
+          "object": "BLD-001196_R1",
+          "triangles": 190,
+          "vertices": 382
+        },
+        "R2": {
+          "object": "BLD-001196_R2",
+          "triangles": 106,
+          "vertices": 214
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001196_frame",
+          "triangles": 244
+        },
+        "damaged": {
+          "object": "BLD-001196_damaged",
+          "triangles": 176
+        },
+        "ruined": {
+          "object": "BLD-001196_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 318,
+          "vertices": 634,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.625999927520752,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9ee2595c0ede81b684cdca307e1cc67894928fe7fad1cae9747a1870461b8fa1"
+        },
+        "R1": {
+          "triangles": 190,
+          "vertices": 382,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.625999927520752,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb437c637788b81fd9a0d66773d1d5b7ea1e6851d12db327b46874f812dbb774"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 214,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.625999927520752,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4e3f5fc4a42945416037fc329c197935682513d6a39ae91f3e51db3ade276c8c"
+        },
+        "frame": {
+          "triangles": 244,
+          "vertices": 486,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.368000030517578,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e08d38935d2b98539a6108d529636033d97afb6b32f5739746a955b53be163ae"
+        },
+        "damaged": {
+          "triangles": 176,
+          "vertices": 354,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.625999927520752,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2f19b31a633e0d47a54a093f90ac48ed7505efba0ea81c4c7c6ae17812d0be36"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            0.6337930560112,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7f5b55f99f202a2d20c15bbdaccf5cf4142861005aef119471303c56b1c3c38a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001197",
+      "name": "Vacuum Maintenance Bay",
+      "geometry_signature": "Vacuum perpendicular long arched building and slant wing",
+      "material": "shared maintenance bay natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001197 Vacuum Maintenance Bay",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001197_MASTER",
+          "triangles": 306,
+          "vertices": 618
+        },
+        "R0": {
+          "object": "BLD-001197_R0",
+          "triangles": 306,
+          "vertices": 618
+        },
+        "R1": {
+          "object": "BLD-001197_R1",
+          "triangles": 186,
+          "vertices": 378
+        },
+        "R2": {
+          "object": "BLD-001197_R2",
+          "triangles": 82,
+          "vertices": 170
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001197_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001197_damaged",
+          "triangles": 182
+        },
+        "ruined": {
+          "object": "BLD-001197_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 306,
+          "vertices": 618,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            5.035999774932861,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7fd2da0bf868ba465c09cd44658d74c2ceb38f5931369675647d0c0c4d00286a"
+        },
+        "R1": {
+          "triangles": 186,
+          "vertices": 378,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            5.035999774932861,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f679de3bcdf50a5380b8d17859e152bdbbb16b0572ce6dfe2dd8dd026b1b3370"
+        },
+        "R2": {
+          "triangles": 82,
+          "vertices": 170,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            5.035999774932861,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a261c851b414bbbf877195d3ce457e5f74c559148ad548fde507266f4e3f67b3"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            4.464000225067139,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed5bc67a5cf24c42156602ad7933a2e19ddbe60a47fbeff9503775c032000d92"
+        },
+        "damaged": {
+          "triangles": 182,
+          "vertices": 370,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            5.035999774932861,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c11b1f70da93c59c6ef1266a58a7d0a154697ad805f2c77a1bf4c49abc8d4e8"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            0.6336295008659363,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "904ef42a38494c7da55b3380751f71bdda072b1c38c751562cda361c6b284ec9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001198",
+      "name": "Radiation Shielded Maintenance Bay",
+      "geometry_signature": "Radiation shielded catalog identity, generic opaque double-fold roof shell only",
+      "material": "shared maintenance bay natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001198 Radiation Shielded Maintenance Bay",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001198_MASTER",
+          "triangles": 344,
+          "vertices": 688
+        },
+        "R0": {
+          "object": "BLD-001198_R0",
+          "triangles": 344,
+          "vertices": 688
+        },
+        "R1": {
+          "object": "BLD-001198_R1",
+          "triangles": 216,
+          "vertices": 436
+        },
+        "R2": {
+          "object": "BLD-001198_R2",
+          "triangles": 112,
+          "vertices": 228
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001198_frame",
+          "triangles": 292
+        },
+        "damaged": {
+          "object": "BLD-001198_damaged",
+          "triangles": 196
+        },
+        "ruined": {
+          "object": "BLD-001198_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 344,
+          "vertices": 688,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.639999866485596,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fe991e77c20dedbbd3f2d44da931c8532986b23f83f580715160380aed1efbaa"
+        },
+        "R1": {
+          "triangles": 216,
+          "vertices": 436,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.639999866485596,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "55e07da6955ddab22a16e2639cff72a9c42cba784c9164e7abbe6fd0b7cc4f13"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.639999866485596,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5beeb74685fc0dd9f5bc132d5948903eede75034710f0a4e50128ff549ae4028"
+        },
+        "frame": {
+          "triangles": 292,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.464000225067139,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d1a213d3971feb356223b7edeb113a50f6a1ecec105988dfcf6524977604facd"
+        },
+        "damaged": {
+          "triangles": 196,
+          "vertices": 398,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.639999866485596,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d1019cbd859b4ad5509f37da585be7d413f93825b04868404df9f3c50e4540f7"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            0.6503857374191284,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c54309961e2bb0559fdb33ebb273d5553520e9d7f1cc13ca95c8f8f1e569653"
+        }
+      }
+    },
+    {
+      "id": "BLD-001199",
+      "name": "Microgravity Maintenance Bay",
+      "geometry_signature": "Microgravity angled paired fold/slant roofs and curved front annex",
+      "material": "shared maintenance bay natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001199 Microgravity Maintenance Bay",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001199_MASTER",
+          "triangles": 270,
+          "vertices": 540
+        },
+        "R0": {
+          "object": "BLD-001199_R0",
+          "triangles": 270,
+          "vertices": 540
+        },
+        "R1": {
+          "object": "BLD-001199_R1",
+          "triangles": 204,
+          "vertices": 408
+        },
+        "R2": {
+          "object": "BLD-001199_R2",
+          "triangles": 104,
+          "vertices": 212
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001199_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001199_damaged",
+          "triangles": 198
+        },
+        "ruined": {
+          "object": "BLD-001199_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 270,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.625999927520752,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e7deeb3174bcce34824777de8c82296589fc58b4c609a9183ea73d197c1edf9"
+        },
+        "R1": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.625999927520752,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d59816ff82b4587e77dee04ee8e1aafd0e55a8429df72651139c36a30d8f3aa8"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 212,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.625999927520752,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a10afd2f2b4fe0f01b4dd4e1876de8d147f021e52bdd5134792fd09a99d7f94b"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 696,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.368000030517578,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cddedeff7997f2dd9915570c5df7cb8442a7d41b6c8b082a93fe60e5d5d906c9"
+        },
+        "damaged": {
+          "triangles": 198,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.625999927520752,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73d8176f0ae75bdb6b2c236fb1db890bd5d4847db7d90c26010e8f111d15b446"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            0.6320809721946716,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b3265ccede2d0251fe5e80c88bd017a1035deb5ba9aa46593f2611fc89076915"
+        }
+      }
+    },
+    {
+      "id": "BLD-001200",
+      "name": "Closed Loop Maintenance Bay",
+      "geometry_signature": "Closed loop U-shape three differently profiled enclosed bays and courtyard",
+      "material": "shared maintenance bay natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001200 Closed Loop Maintenance Bay",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001200_MASTER",
+          "triangles": 326,
+          "vertices": 662
+        },
+        "R0": {
+          "object": "BLD-001200_R0",
+          "triangles": 326,
+          "vertices": 662
+        },
+        "R1": {
+          "object": "BLD-001200_R1",
+          "triangles": 230,
+          "vertices": 470
+        },
+        "R2": {
+          "object": "BLD-001200_R2",
+          "triangles": 110,
+          "vertices": 230
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001200_frame",
+          "triangles": 372
+        },
+        "damaged": {
+          "object": "BLD-001200_damaged",
+          "triangles": 224
+        },
+        "ruined": {
+          "object": "BLD-001200_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 326,
+          "vertices": 662,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.156000137329102,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06036105ee28b1ab359a42702ed649d9d71aece5ec9f716374f155051d706faa"
+        },
+        "R1": {
+          "triangles": 230,
+          "vertices": 470,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.156000137329102,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "22064572221ab6bb12cb06523eb08ffe5598c6f16fca417a710c9c5db729ae53"
+        },
+        "R2": {
+          "triangles": 110,
+          "vertices": 230,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.156000137329102,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ede413d11f870e19ba204a3dc27bb117f577072274156db6b693c46119227354"
+        },
+        "frame": {
+          "triangles": 372,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.464000225067139,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d1520ba611f229bdb799620426fb739d6d037fcb4ee981d5608219ca7de70dde"
+        },
+        "damaged": {
+          "triangles": 224,
+          "vertices": 458,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.156000137329102,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8e47900ec9a35a02509f343c69920976813bca55296c779c60739e6aa51f169f"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            0.633881151676178,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e98765e371bcf509848d58ec9fd1911da4988b6eaf64f771e6e00fdc836a9bc"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 29 x 25 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001191\u2013001200",
+    "design_scope": "Speculative inert civilian exterior art and generic terrain/architectural shell silhouettes only; no process equipment, pressure/shielding design, hazardous processing, propulsion, weapons, interiors, gameplay or operational engineering."
+  },
+  "map_atlas": {
+    "file": "Maintenance_Bays_120_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001191": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001192": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001193": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001194": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001195": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001196": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001197": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001198": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001199": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001200": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

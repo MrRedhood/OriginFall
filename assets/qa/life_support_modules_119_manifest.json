@@ -1,0 +1,1573 @@
+{
+  "pack": "Life Support Modules 119",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001181",
+      "name": "Orbital Life Support Module",
+      "geometry_signature": "Orbital elongated rounded architectural shell and polygonal annex",
+      "material": "shared life support module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001181 Orbital Life Support Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001181_MASTER",
+          "triangles": 298,
+          "vertices": 578
+        },
+        "R0": {
+          "object": "BLD-001181_R0",
+          "triangles": 298,
+          "vertices": 578
+        },
+        "R1": {
+          "object": "BLD-001181_R1",
+          "triangles": 250,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-001181_R2",
+          "triangles": 122,
+          "vertices": 238
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001181_frame",
+          "triangles": 468
+        },
+        "damaged": {
+          "object": "BLD-001181_damaged",
+          "triangles": 228
+        },
+        "ruined": {
+          "object": "BLD-001181_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 298,
+          "vertices": 578,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.4629998207092285,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd2e210cf650214ed4ebe503fb6811623c0eea337a76e9d77127a2e82ad8f629"
+        },
+        "R1": {
+          "triangles": 250,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.4629998207092285,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0495f50ba71a11fb2e0260df20b2484e1f6bbdd7a63bc4b9d03be618cecfbee2"
+        },
+        "R2": {
+          "triangles": 122,
+          "vertices": 238,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.188352108001709,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8e3f24acd187ab2ac927cc83a5dd6a52851bc7246c36aaf03600aca844502e2"
+        },
+        "frame": {
+          "triangles": 468,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.533078193664551,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "464cf21f0a64db4820e6d5c40630091c6f000ae660a75216f361dff0c8cd920a"
+        },
+        "damaged": {
+          "triangles": 228,
+          "vertices": 448,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.4629998207092285,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d9e59caa54d7c5671330857181a9d9a326a9e69ff476c493e8bba5097200c56"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            0.6324532628059387,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cce95fb63808f948aba6788d895143f36ae96c2616716ccca19d5a6215368c8c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001182",
+      "name": "Lunar Life Support Module",
+      "geometry_signature": "Lunar longitudinal raised rounded hall and slant-roof wing",
+      "material": "shared life support module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001182 Lunar Life Support Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001182_MASTER",
+          "triangles": 304,
+          "vertices": 588
+        },
+        "R0": {
+          "object": "BLD-001182_R0",
+          "triangles": 304,
+          "vertices": 588
+        },
+        "R1": {
+          "object": "BLD-001182_R1",
+          "triangles": 224,
+          "vertices": 440
+        },
+        "R2": {
+          "object": "BLD-001182_R2",
+          "triangles": 116,
+          "vertices": 228
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001182_frame",
+          "triangles": 436
+        },
+        "damaged": {
+          "object": "BLD-001182_damaged",
+          "triangles": 218
+        },
+        "ruined": {
+          "object": "BLD-001182_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 304,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.256999969482422,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2dcd4c9393c4ca74355d8c5b46f1e680cf1a9b267af718198b0bbde3e14e5ba5"
+        },
+        "R1": {
+          "triangles": 224,
+          "vertices": 440,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.256999969482422,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "47ffb788a40028fbc475615ee9ff45549c7668b2da3f068b92f0cbd457edba22"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            3.9957494735717773,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c795971896919024b408da1ab734bd25cb5aa6faa54aa964f0507f925fe95b92"
+        },
+        "frame": {
+          "triangles": 436,
+          "vertices": 870,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.326643466949463,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a078e405c5b9574f649475e139e48dbf1ff87ff1f5db0df996a5a69319f2d7da"
+        },
+        "damaged": {
+          "triangles": 218,
+          "vertices": 428,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.256999969482422,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7df4f037df26cdc7e00100d22555780e932096d778f1a8d8d588e19132ce4677"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            0.6519904732704163,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ed3f0a70e8954a2df555ec167b09bd7761a248f98aad47526086a4ec31cb4d3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001183",
+      "name": "Martian Life Support Module",
+      "geometry_signature": "Martian broad rounded hall plus asymmetric hex and step wings",
+      "material": "shared life support module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001183 Martian Life Support Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001183_MASTER",
+          "triangles": 392,
+          "vertices": 760
+        },
+        "R0": {
+          "object": "BLD-001183_R0",
+          "triangles": 392,
+          "vertices": 760
+        },
+        "R1": {
+          "object": "BLD-001183_R1",
+          "triangles": 312,
+          "vertices": 612
+        },
+        "R2": {
+          "object": "BLD-001183_R2",
+          "triangles": 176,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001183_frame",
+          "triangles": 580
+        },
+        "damaged": {
+          "object": "BLD-001183_damaged",
+          "triangles": 278
+        },
+        "ruined": {
+          "object": "BLD-001183_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 392,
+          "vertices": 760,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.360000133514404,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a93ded11ecb0dff915252adad940c6ad8f8ff918a69f9dea539a35f43f396c30"
+        },
+        "R1": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.360000133514404,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0dec3f2f95402d39e538a77c282cac850440936ce9f4ea26d2aaede2f6fc74ea"
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.092051029205322,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fe72651b56b5962fe90658bc1a3fc597de0e69416f770cf8b9f856a26a987f68"
+        },
+        "frame": {
+          "triangles": 580,
+          "vertices": 1158,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.430119037628174,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3270d54e495cc752e0651ceaf0131731d9fc4c7d91c4a3c397730b180921c5cb"
+        },
+        "damaged": {
+          "triangles": 278,
+          "vertices": 546,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.360000133514404,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b59167a1e2fcbea6984c56bfe276b3222e4b32d4bf6f3ffd8576841807e77cc"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            0.6374941468238831,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eba252ce2e55252933c521894dddf08dce6cbac4f82409fc5cc7352f39504a69"
+        }
+      }
+    },
+    {
+      "id": "BLD-001184",
+      "name": "Asteroid Life Support Module",
+      "geometry_signature": "Asteroid diagonally offset rounded and chamfered opaque shells",
+      "material": "shared life support module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001184 Asteroid Life Support Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001184_MASTER",
+          "triangles": 366,
+          "vertices": 706
+        },
+        "R0": {
+          "object": "BLD-001184_R0",
+          "triangles": 366,
+          "vertices": 706
+        },
+        "R1": {
+          "object": "BLD-001184_R1",
+          "triangles": 286,
+          "vertices": 558
+        },
+        "R2": {
+          "object": "BLD-001184_R2",
+          "triangles": 152,
+          "vertices": 294
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001184_frame",
+          "triangles": 532
+        },
+        "damaged": {
+          "object": "BLD-001184_damaged",
+          "triangles": 262
+        },
+        "ruined": {
+          "object": "BLD-001184_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 366,
+          "vertices": 706,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.669000148773193,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb5dbfb8aafadcd9b0f34c08d822707e5288eaa9be7d9b298bb610c26c31ccbb"
+        },
+        "R1": {
+          "triangles": 286,
+          "vertices": 558,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.669000148773193,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "89cc726029ce8b19bfb833d45f68eb3ecabccbbf68e7bf7efdd93fcf40338c6b"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.380954742431641,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "191b658dfce4781d75e1dfe20d1042e38547e5b0d54591c8ccd5ccf7bed5fa42"
+        },
+        "frame": {
+          "triangles": 532,
+          "vertices": 1062,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.738797664642334,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1474e412a8690196ae0ecad2f49cb90cde6339aa4e25c7e2f077cce4a5c38933"
+        },
+        "damaged": {
+          "triangles": 262,
+          "vertices": 514,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.669000148773193,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "28fb6e631388309723c8d72e647c596ceed6ca69c4b1b1922c3774da37e7b452"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            0.6465747952461243,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a15bcaba4cdea1de14c34a1b78d010015f69194106bc9e5775aab0fdfc358289"
+        }
+      }
+    },
+    {
+      "id": "BLD-001185",
+      "name": "Deep Space Life Support Module",
+      "geometry_signature": "Deep space twin rounded halls joined by short exterior link",
+      "material": "shared life support module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001185 Deep Space Life Support Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001185_MASTER",
+          "triangles": 358,
+          "vertices": 692
+        },
+        "R0": {
+          "object": "BLD-001185_R0",
+          "triangles": 358,
+          "vertices": 692
+        },
+        "R1": {
+          "object": "BLD-001185_R1",
+          "triangles": 310,
+          "vertices": 604
+        },
+        "R2": {
+          "object": "BLD-001185_R2",
+          "triangles": 162,
+          "vertices": 316
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001185_frame",
+          "triangles": 684
+        },
+        "damaged": {
+          "object": "BLD-001185_damaged",
+          "triangles": 302
+        },
+        "ruined": {
+          "object": "BLD-001185_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 358,
+          "vertices": 692,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.4629998207092285,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "22a619bd72f594b8032f30724483bf80a1004d5d77406ea2878fe9bb8aa1f165"
+        },
+        "R1": {
+          "triangles": 310,
+          "vertices": 604,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.4629998207092285,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee702ab75df79fe7ddb268719f405e3f290cf77e221263819eb182f0f2061a3e"
+        },
+        "R2": {
+          "triangles": 162,
+          "vertices": 316,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.188352108001709,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40c606987bdbf155646d83a8a81dbbeafc2642bf8bcb290fde6f190ce96f9aa2"
+        },
+        "frame": {
+          "triangles": 684,
+          "vertices": 1368,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.532802581787109,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "04400000f0cee039e84836fec3ebd2ac37b58c614adab39d81d685cb237fd4d2"
+        },
+        "damaged": {
+          "triangles": 302,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.4629998207092285,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e13123c885017cb44b98882d6327eeece8f221691324172af6b500925dd76ffe"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            0.6328129768371582,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "051bd781000e38006ec40590800460525f0f9b5ae84b5c7745df763c4cb79bf6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001186",
+      "name": "Cryogenic Life Support Module",
+      "geometry_signature": "Cryogenic pale rounded hall blue-accent small polygonal annex",
+      "material": "shared life support module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001186 Cryogenic Life Support Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001186_MASTER",
+          "triangles": 346,
+          "vertices": 668
+        },
+        "R0": {
+          "object": "BLD-001186_R0",
+          "triangles": 346,
+          "vertices": 668
+        },
+        "R1": {
+          "object": "BLD-001186_R1",
+          "triangles": 266,
+          "vertices": 520
+        },
+        "R2": {
+          "object": "BLD-001186_R2",
+          "triangles": 138,
+          "vertices": 268
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001186_frame",
+          "triangles": 484
+        },
+        "damaged": {
+          "object": "BLD-001186_damaged",
+          "triangles": 244
+        },
+        "ruined": {
+          "object": "BLD-001186_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 346,
+          "vertices": 668,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.4629998207092285,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71f3e1449880b77be144771e21b24816b9c415704891c4a978d570b022fd811f"
+        },
+        "R1": {
+          "triangles": 266,
+          "vertices": 520,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.4629998207092285,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61679397a8c446f6606ad976b4e7baa5047c7c099b47a0989a36d73c428ab9d0"
+        },
+        "R2": {
+          "triangles": 138,
+          "vertices": 268,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.188352108001709,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3fef0d86c84623b339621182c1e18b042bd351435b39473f563f89df078a469a"
+        },
+        "frame": {
+          "triangles": 484,
+          "vertices": 966,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.533078193664551,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f85f869b42c228f3961fd4baccf8a3a5b0295257af4c2fd3575f4bf714de6490"
+        },
+        "damaged": {
+          "triangles": 244,
+          "vertices": 478,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            4.4629998207092285,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "893b044e952bc043d94b5f973b0b53fc4c15c222ef232481557733813a0089b9"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.0,
+            0.6541315913200378,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "55666bfde78393b8b46d241bc1747ec366ae706526cad9ebeafb36f8504f0d9f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001187",
+      "name": "Vacuum Life Support Module",
+      "geometry_signature": "Vacuum perpendicular capsule pair and forecourt",
+      "material": "shared life support module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001187 Vacuum Life Support Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001187_MASTER",
+          "triangles": 332,
+          "vertices": 640
+        },
+        "R0": {
+          "object": "BLD-001187_R0",
+          "triangles": 332,
+          "vertices": 640
+        },
+        "R1": {
+          "object": "BLD-001187_R1",
+          "triangles": 284,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001187_R2",
+          "triangles": 136,
+          "vertices": 264
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001187_frame",
+          "triangles": 636
+        },
+        "damaged": {
+          "object": "BLD-001187_damaged",
+          "triangles": 276
+        },
+        "ruined": {
+          "object": "BLD-001187_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 332,
+          "vertices": 640,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            4.669000148773193,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc990c5b572c7da49efc4f2f1ef52e2e6a20ff04b3f79c4a894d6cb4f4731fcb"
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            4.669000148773193,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0cc0564ceec64156d4683e47ef5c7892c051d0991ba0195cf937d2ab34a6b253"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            4.380954742431641,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b32b66d67d7e7f67e092820ce1695ff6e5ded2cf4d63befa79e5309f1dee4431"
+        },
+        "frame": {
+          "triangles": 636,
+          "vertices": 1272,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            4.738797664642334,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "478a205ee46017751085af120f26de4f9151ed014a6a41d857746bab565b9bf2"
+        },
+        "damaged": {
+          "triangles": 276,
+          "vertices": 536,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            4.669000148773193,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a7b1ac42abf0d2dc1ce8cbaff27df9e62e539f525fb5d99688506e5afe539433"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            13.5,
+            0.6317209601402283,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "857db4f7ea796da61a67da6f8eefb5956e16d543085aaf0d0f332bf138ce4b78"
+        }
+      }
+    },
+    {
+      "id": "BLD-001188",
+      "name": "Radiation Shielded Life Support Module",
+      "geometry_signature": "Radiation shielded catalog identity, broad generic opaque architecture and small rounded annex only",
+      "material": "shared life support module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001188 Radiation Shielded Life Support Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001188_MASTER",
+          "triangles": 362,
+          "vertices": 706
+        },
+        "R0": {
+          "object": "BLD-001188_R0",
+          "triangles": 362,
+          "vertices": 706
+        },
+        "R1": {
+          "object": "BLD-001188_R1",
+          "triangles": 286,
+          "vertices": 558
+        },
+        "R2": {
+          "object": "BLD-001188_R2",
+          "triangles": 152,
+          "vertices": 294
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001188_frame",
+          "triangles": 532
+        },
+        "damaged": {
+          "object": "BLD-001188_damaged",
+          "triangles": 262
+        },
+        "ruined": {
+          "object": "BLD-001188_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 362,
+          "vertices": 706,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.03000020980835,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3934cebf5b2dfb0f0706948210ee261facfbda45a703cf367ef233437ea230c8"
+        },
+        "R1": {
+          "triangles": 286,
+          "vertices": 558,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.03000020980835,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d9203d024a6c460b244e16ac868ebd6612e60a1f47a54bdd39a088056a36aa4f"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            3.950000047683716,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f3403f16b3842667df6b556809ca9ca7c19f4cca37de4e0d71aa59f874c80ef"
+        },
+        "frame": {
+          "triangles": 532,
+          "vertices": 1062,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            3.936751365661621,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1bf89aaf7afe9300c8ccc14f3b22bda76d66df54db22e44b34ff00780fa4dca4"
+        },
+        "damaged": {
+          "triangles": 262,
+          "vertices": 514,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            3.940000057220459,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c63fcb9f65bc7eec29f86dacad4a8b15b019bd22b9a2d1307a18a67ebe9b2e5b"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            0.647926390171051,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c286c0289830232751d3e961305ac313cca53043a128548850979cd20f0c9b56"
+        }
+      }
+    },
+    {
+      "id": "BLD-001189",
+      "name": "Microgravity Life Support Module",
+      "geometry_signature": "Microgravity two diagonal rounded halls and short stepped frontage",
+      "material": "shared life support module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001189 Microgravity Life Support Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001189_MASTER",
+          "triangles": 378,
+          "vertices": 732
+        },
+        "R0": {
+          "object": "BLD-001189_R0",
+          "triangles": 378,
+          "vertices": 732
+        },
+        "R1": {
+          "object": "BLD-001189_R1",
+          "triangles": 330,
+          "vertices": 644
+        },
+        "R2": {
+          "object": "BLD-001189_R2",
+          "triangles": 174,
+          "vertices": 340
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001189_frame",
+          "triangles": 732
+        },
+        "damaged": {
+          "object": "BLD-001189_damaged",
+          "triangles": 310
+        },
+        "ruined": {
+          "object": "BLD-001189_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 378,
+          "vertices": 732,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.565999984741211,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "58a1d37556c6df5699c51049dcda8c045fa75f29676cdefecd4cbcdd8a54d15c"
+        },
+        "R1": {
+          "triangles": 330,
+          "vertices": 644,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.565999984741211,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fd410f9f568e90a70f2e865df7cb1d1e2199ed05b4e007f16463dc18165a6360"
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 340,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.284653186798096,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fff53adbe29f5da6ddf46b233f0ed5663dd81bfd205ecae2e702a811265b7e75"
+        },
+        "frame": {
+          "triangles": 732,
+          "vertices": 1464,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.635763168334961,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d4a906ee82e6d9f9304291a2f30d369a21011f0f6b4a5ca378aa84befbc4c7d"
+        },
+        "damaged": {
+          "triangles": 310,
+          "vertices": 604,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.565999984741211,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "518d2d95ffaab4b5bf0e3a831a00e40ffe590412470253197a65f17c0c58d2ec"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            0.6334304213523865,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f27c773cac68c5248fa7afae5f03853867f03390bbf5b3bca7a562234a870c5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001190",
+      "name": "Closed Loop Life Support Module",
+      "geometry_signature": "Closed loop U-shaped rounded and varied rectangular wings around civic court",
+      "material": "shared life support module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001190 Closed Loop Life Support Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001190_MASTER",
+          "triangles": 318,
+          "vertices": 614
+        },
+        "R0": {
+          "object": "BLD-001190_R0",
+          "triangles": 318,
+          "vertices": 614
+        },
+        "R1": {
+          "object": "BLD-001190_R1",
+          "triangles": 270,
+          "vertices": 526
+        },
+        "R2": {
+          "object": "BLD-001190_R2",
+          "triangles": 146,
+          "vertices": 286
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001190_frame",
+          "triangles": 516
+        },
+        "damaged": {
+          "object": "BLD-001190_damaged",
+          "triangles": 252
+        },
+        "ruined": {
+          "object": "BLD-001190_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 318,
+          "vertices": 614,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.669000148773193,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "20b4df1f4b3ca908b08ad6032b6d027c7747c806e3640356d9d62f73b7a6cc73"
+        },
+        "R1": {
+          "triangles": 270,
+          "vertices": 526,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.669000148773193,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d86c125cd3fc5efc6952018b92caf6551d10b5079442a2756db2f0f8065b6c77"
+        },
+        "R2": {
+          "triangles": 146,
+          "vertices": 286,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.380954742431641,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ccfa26fed24ebebcdb78a9ae2b491b4e49979e9f50b6211382bbddc1cd3bf08"
+        },
+        "frame": {
+          "triangles": 516,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.738935470581055,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab0a5326e63654068c2abccb96a2816fbca77cc8953bc1d71a16d3691d243080"
+        },
+        "damaged": {
+          "triangles": 252,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.669000148773193,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a519425eddcce5933a44d71d095298e1123af233cfd1c5dc84e934d3029b8b03"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            0.6320774555206299,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "386396a615720adee86c4764b5ade2e68d925e4c4032e7a4c9dbf4216eaa11a9"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 29 x 25 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001181\u2013001190",
+    "design_scope": "Speculative inert civilian exterior art and generic terrain/architectural shell silhouettes only; no process equipment, pressure/shielding design, hazardous processing, propulsion, weapons, interiors, gameplay or operational engineering."
+  },
+  "map_atlas": {
+    "file": "Life_Support_Modules_119_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001181": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001182": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001183": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001184": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001185": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001186": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001187": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001188": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001189": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001190": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

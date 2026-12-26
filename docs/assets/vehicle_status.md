@@ -1,6 +1,6 @@
 # Civilian vehicle exterior asset catalog
 
-First 64 canonical profiles reviewed: 60 unique civilian exterior primaries, four military/dual-use profiles excluded. Exterior art only.
+First 74 canonical profiles reviewed: 70 unique civilian exterior primaries, four military/dual-use profiles excluded. Exterior art only.
 
 ## Vehicle 001 — human-powered civilian exterior vehicles
 
@@ -108,3 +108,21 @@ VEH-000047/048/051 excluded under civilian-only scope. Ten standalone new civili
 | ✅ | VEH-000064 | Intercity coach — tall rounded long-distance passenger shell, darker lower luggage-band exterior | 682 | 260 | map |
 
 Ten standalone new civilian road vehicle exterior silhouettes, canonically far map/route token only. Ten decorative wheel roll clips, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.
+
+
+## Vehicle 007 — civilian freight and service vehicle exterior silhouettes
+
+| Status | ID | Visual | R0 | R1 | R2 map |
+|---|---|---|---:|---:|---:|
+| ✅ | VEH-000065 | Delivery box truck — modern compact flat-nose cab and tall rectangular urban freight box | 526 | 214 | map |
+| ✅ | VEH-000066 | Heavy articulated truck — elongated freight trailer and separately silhouetted tall cab, three paired wheel groups | 726 | 270 | map |
+| ✅ | VEH-000067 | Fuel road tanker — long civilian sealed rounded cylindrical trailer exterior, separated pale cab | 884 | 290 | map |
+| ✅ | VEH-000068 | Water tanker truck — short broad turquoise oval tank shell on compact civilian rigid truck silhouette | 696 | 272 | map |
+| ✅ | VEH-000069 | Fire engine — bright red civilian rescue vehicle, opaque exterior cabinet markings and rooftop light-like blocks | 550 | 246 | map |
+| ✅ | VEH-000070 | Ambulance — tall closed pale patient-transport van with teal side stripe and orange marker graphics | 508 | 216 | map |
+| ✅ | VEH-000071 | Electric compact car — smooth grille-free compact curved passenger shell and tall rounded window line | 512 | 220 | map |
+| ✅ | VEH-000072 | Hydrogen fuel-cell bus — long pale civilian bus and isolated broad roof cover silhouette; no fuel system | 560 | 260 | map |
+| ✅ | VEH-000073 | Autonomous electric shuttle — symmetric rounded small passenger pod, dark wraparound window graphics | 500 | 204 | map |
+| ✅ | VEH-000074 | Modular freight convoy pod — compact smooth rectangular cargo pod with rounded corners and wide shadow seals | 476 | 188 | map |
+
+Ten standalone new civilian freight and service vehicle exterior silhouettes, canonically far map/route token only. Ten decorative wheel roll clips, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.

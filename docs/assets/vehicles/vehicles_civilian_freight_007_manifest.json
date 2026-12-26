@@ -1,0 +1,1329 @@
+{
+  "pack": "Vehicles Civilian Freight 007",
+  "records": [
+    {
+      "id": "VEH-000065",
+      "name": "Delivery box truck",
+      "description": "modern compact flat-nose cab and tall rectangular urban freight box",
+      "nodes": {
+        "MASTER": {
+          "triangles": 526,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 526,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 214,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 214,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 214,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 218,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 526,
+          "vertices": 932,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "11c43095bfcc6f13334aad4bc2fe57c6872a14d3d153c7bd8ed4158d53a816c3",
+          "uv_pos_sha256": "2943f284a922c98c92fd80485c22914773df28e0090b8fcc8cd26de2187b4655",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.0799999237060547,
+            0.0434928834438324,
+            -1.0929999351501465
+          ],
+          "bounds_max": [
+            3.0799999237060547,
+            2.9700000286102295,
+            1.0929999351501465
+          ]
+        },
+        "R1": {
+          "triangles": 214,
+          "vertices": 388,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "7fd37a497031912c32159a8d15158dea84f406640dbcf375166ffd7cc99d8fef",
+          "uv_pos_sha256": "3c4eb9dec288d25ed3b853d0c2f783764794092b341dc94ff2be7d4c1e592c4f",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.0799999237060547,
+            0.08430781960487366,
+            -1.087999939918518
+          ],
+          "bounds_max": [
+            3.0799999237060547,
+            2.9700000286102295,
+            1.087999939918518
+          ]
+        },
+        "used": {
+          "triangles": 214,
+          "vertices": 388,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "7fd37a497031912c32159a8d15158dea84f406640dbcf375166ffd7cc99d8fef",
+          "uv_pos_sha256": "f87d114f2c4fb3689265fea2f2c4507ebf8858c02f2cc784294ea3602e3270e7",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.0799999237060547,
+            0.08430781960487366,
+            -1.087999939918518
+          ],
+          "bounds_max": [
+            3.0799999237060547,
+            2.9700000286102295,
+            1.087999939918518
+          ]
+        },
+        "damaged": {
+          "triangles": 214,
+          "vertices": 388,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "600a6f977403b9f19ff70eefd10c926020802ebc8d370e790e38681fea3d2909",
+          "uv_pos_sha256": "21296f4fe04100d5ffa23a84c7baf6c34eb9f624fd08056c70cedecec0d76940",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.0799999237060547,
+            0.08430781960487366,
+            -1.087999939918518
+          ],
+          "bounds_max": [
+            3.0799999237060547,
+            2.9700000286102295,
+            1.087999939918518
+          ]
+        },
+        "maintenance": {
+          "triangles": 218,
+          "vertices": 396,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "e2c31eb66e2de6fc3af7963351d40318aa03c527cdaa5d6d7ebdee7b8d566a27",
+          "uv_pos_sha256": "9cc1199f346c471c8d6d6af3081cca09b0498b9390a89555095bf111a2623246",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.0799999237060547,
+            0.08430781960487366,
+            -1.087999939918518
+          ],
+          "bounds_max": [
+            3.0799999237060547,
+            2.9700000286102295,
+            1.087999939918518
+          ]
+        }
+      }
+    },
+    {
+      "id": "VEH-000066",
+      "name": "Heavy articulated truck",
+      "description": "elongated freight trailer and separately silhouetted tall cab, three paired wheel groups",
+      "nodes": {
+        "MASTER": {
+          "triangles": 726,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 726,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 270,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 270,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 270,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 276,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 726,
+          "vertices": 1276,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "ca7b69f0fd9acb1178e2241f47056c793bca956d25b878b5869ca88edd752d76",
+          "uv_pos_sha256": "8261c4fd11345aafa2650a60629a10ff37e97dc612d0c24cbdec4c460c323de9",
+          "degenerate": 0,
+          "bounds_min": [
+            -6.340000152587891,
+            0.05594003200531006,
+            -1.2430000305175781
+          ],
+          "bounds_max": [
+            6.288000106811523,
+            3.4850001335144043,
+            1.2430000305175781
+          ]
+        },
+        "R1": {
+          "triangles": 270,
+          "vertices": 484,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f1982b7601a188b0053a75715898dd6673ac035e596ad31e4b7a2f4ecb5d6c21",
+          "uv_pos_sha256": "57fc80c61ae3270f5a1ee9fad28679f69f329e0c80f88329a58e6f9f21044e66",
+          "degenerate": 0,
+          "bounds_min": [
+            -6.340000152587891,
+            0.10100653767585754,
+            -1.2380000352859497
+          ],
+          "bounds_max": [
+            6.288000106811523,
+            3.4700000286102295,
+            1.2380000352859497
+          ]
+        },
+        "used": {
+          "triangles": 270,
+          "vertices": 484,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f1982b7601a188b0053a75715898dd6673ac035e596ad31e4b7a2f4ecb5d6c21",
+          "uv_pos_sha256": "eebaa0e058b497044c34379bbc0dcc9147f889601a880e08fd7d0879d26da2d2",
+          "degenerate": 0,
+          "bounds_min": [
+            -6.340000152587891,
+            0.10100653767585754,
+            -1.2380000352859497
+          ],
+          "bounds_max": [
+            6.288000106811523,
+            3.4700000286102295,
+            1.2380000352859497
+          ]
+        },
+        "damaged": {
+          "triangles": 270,
+          "vertices": 484,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "513027f1bdb9d8e6944542fa94ed1d2edef9b2c08bc17ef1de02b079040b6dfd",
+          "uv_pos_sha256": "1d483f9b6441364528f5aa8d5874370256dd32a980458ba3ba465ef8d914c8d6",
+          "degenerate": 0,
+          "bounds_min": [
+            -6.340000152587891,
+            0.10100653767585754,
+            -1.2380000352859497
+          ],
+          "bounds_max": [
+            6.288000106811523,
+            3.4700000286102295,
+            1.2380000352859497
+          ]
+        },
+        "maintenance": {
+          "triangles": 276,
+          "vertices": 496,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "a97be496b45ea1c0c8b53ec4268611a6d929ef207028b36399a0e474db83d062",
+          "uv_pos_sha256": "2af0cc546463f751cf440d78fe56e27eb4927e9ddcb9d2a5496f49fe93445d37",
+          "degenerate": 0,
+          "bounds_min": [
+            -6.340000152587891,
+            0.10100653767585754,
+            -1.2380000352859497
+          ],
+          "bounds_max": [
+            6.288000106811523,
+            3.4700000286102295,
+            1.2380000352859497
+          ]
+        }
+      }
+    },
+    {
+      "id": "VEH-000067",
+      "name": "Fuel road tanker",
+      "description": "long civilian sealed rounded cylindrical trailer exterior, separated pale cab",
+      "nodes": {
+        "MASTER": {
+          "triangles": 884,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 884,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 290,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 290,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 290,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 294,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 884,
+          "vertices": 1572,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "adf5a36b4121b9a4f8743a16003bfef8c0c0a76bdfc9f4267d38c7a5b84909da",
+          "uv_pos_sha256": "09bb33162e02d1939bfcc3eac8b8fd4da0788b9acc1c80d842d6c85b270a4e73",
+          "degenerate": 0,
+          "bounds_min": [
+            -5.849999904632568,
+            0.04545062780380249,
+            -1.2029999494552612
+          ],
+          "bounds_max": [
+            5.8379998207092285,
+            3.1700000762939453,
+            1.2029999494552612
+          ]
+        },
+        "R1": {
+          "triangles": 290,
+          "vertices": 516,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "061a469408a1d080ad276e24be50fa44e41a54ee74766851a2459a10aa4c6eca",
+          "uv_pos_sha256": "5302b9e092fc6e3aa6d8415e83998e376d9a131c35473679bfbec7ed2ba9c2f2",
+          "degenerate": 0,
+          "bounds_min": [
+            -5.849999904632568,
+            0.08966681361198425,
+            -1.1979999542236328
+          ],
+          "bounds_max": [
+            5.8379998207092285,
+            3.1700000762939453,
+            1.1979999542236328
+          ]
+        },
+        "used": {
+          "triangles": 290,
+          "vertices": 516,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "061a469408a1d080ad276e24be50fa44e41a54ee74766851a2459a10aa4c6eca",
+          "uv_pos_sha256": "10fc7e7b0c863aeafa20da5233f125352b71949d7be5fa40a6553f0887190d0c",
+          "degenerate": 0,
+          "bounds_min": [
+            -5.849999904632568,
+            0.08966681361198425,
+            -1.1979999542236328
+          ],
+          "bounds_max": [
+            5.8379998207092285,
+            3.1700000762939453,
+            1.1979999542236328
+          ]
+        },
+        "damaged": {
+          "triangles": 290,
+          "vertices": 516,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "d582ae45a2f4a03c9a3cff16675f4db9e3c4f12020963bae6d34715d92418986",
+          "uv_pos_sha256": "0b70a3c7f6cf7512c522676258b19889749f6192711b6c9ea7f44be022b75f7f",
+          "degenerate": 0,
+          "bounds_min": [
+            -5.849999904632568,
+            0.08966681361198425,
+            -1.1979999542236328
+          ],
+          "bounds_max": [
+            5.8379998207092285,
+            3.1700000762939453,
+            1.1979999542236328
+          ]
+        },
+        "maintenance": {
+          "triangles": 294,
+          "vertices": 524,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "02bc645dc35407d4e6dc05bde0bae2e0f8fda6944f502d2c4caa0e3a945f8575",
+          "uv_pos_sha256": "6ade8b1857c755cbeff462326e12dfca3f8a4bdfcf1f764fc1a2fc8d8102cde1",
+          "degenerate": 0,
+          "bounds_min": [
+            -5.849999904632568,
+            0.08966681361198425,
+            -1.1979999542236328
+          ],
+          "bounds_max": [
+            5.8379998207092285,
+            3.1700000762939453,
+            1.1979999542236328
+          ]
+        }
+      }
+    },
+    {
+      "id": "VEH-000068",
+      "name": "Water tanker truck",
+      "description": "short broad turquoise oval tank shell on compact civilian rigid truck silhouette",
+      "nodes": {
+        "MASTER": {
+          "triangles": 696,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 696,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 272,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 272,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 272,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 276,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1252,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "eb585588343a4f335e6f164bd274fe5cd931e64811ac31e96ea1bfe69ce4fb88",
+          "uv_pos_sha256": "6b213ee481139cb447dcd75b7fa4f8eb68b3a1b6ba5911830f73fe189034f045",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.2300000190734863,
+            0.04300343990325928,
+            -1.0829999446868896
+          ],
+          "bounds_max": [
+            3.3000001907348633,
+            2.619999885559082,
+            1.0829999446868896
+          ]
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 496,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "fed7d442aa5f06eb5c796f661bcf58facdc4baf0f721940578ef2e3ba80a2fa5",
+          "uv_pos_sha256": "c2cbfa06ab699f3e51c89ae2a189b216945b1651731b0f14d2653e1b4fed50f6",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.2300000190734863,
+            0.08296805620193481,
+            -1.0779999494552612
+          ],
+          "bounds_max": [
+            3.3000001907348633,
+            2.619999885559082,
+            1.0779999494552612
+          ]
+        },
+        "used": {
+          "triangles": 272,
+          "vertices": 496,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "238a9a7a5dd39e0968905d07f614b5f2c409d040ccbe7c99eca0b24259cce65a",
+          "uv_pos_sha256": "81fb835e2bdacf28f5baa9c8267562efdbd58fc3d6dcdf9372eb464eb20b07ea",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.2300000190734863,
+            0.08296805620193481,
+            -1.0779999494552612
+          ],
+          "bounds_max": [
+            3.3000001907348633,
+            2.619999885559082,
+            1.0779999494552612
+          ]
+        },
+        "damaged": {
+          "triangles": 272,
+          "vertices": 496,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f0ec63f2211c3448155c6dfcc57607ace74be6471a171c6a1daa1b401cb066e1",
+          "uv_pos_sha256": "d5dcf76886e583ea8994ee8b8b35755e7d5ba57774c6e65dae147fd758c38006",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.2300000190734863,
+            0.08296805620193481,
+            -1.0779999494552612
+          ],
+          "bounds_max": [
+            3.3000001907348633,
+            2.619999885559082,
+            1.0779999494552612
+          ]
+        },
+        "maintenance": {
+          "triangles": 276,
+          "vertices": 504,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "6af93533859b8cd4fa440d62798ae878d2afc77e8df4572dac3b405f20dfadae",
+          "uv_pos_sha256": "76a491953e0bcf613b224160c45ceee00829562fa7d313bc941db16e8ebe15b9",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.2300000190734863,
+            0.08296805620193481,
+            -1.0779999494552612
+          ],
+          "bounds_max": [
+            3.3000001907348633,
+            2.619999885559082,
+            1.0779999494552612
+          ]
+        }
+      }
+    },
+    {
+      "id": "VEH-000069",
+      "name": "Fire engine",
+      "description": "bright red civilian rescue vehicle, opaque exterior cabinet markings and rooftop light-like blocks",
+      "nodes": {
+        "MASTER": {
+          "triangles": 550,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 550,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 246,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 246,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 246,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 252,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 550,
+          "vertices": 980,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "caa51b7e4e8c9fc031ba2d3fd64f5026a5af96d40f9b5e6c9ac10ec50499492b",
+          "uv_pos_sha256": "c04c46979d990dab0151b46e492aa259b13b6f4335e901de3f8ab75bcd52dbef",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.819999933242798,
+            0.04496115446090698,
+            -1.2380000352859497
+          ],
+          "bounds_max": [
+            3.819999933242798,
+            3.129999876022339,
+            1.2380000352859497
+          ]
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 452,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "728163ce59722d497072532a5e515c6d83467f80b573668d830ad40a2a0fb6ae",
+          "uv_pos_sha256": "c12b41c4dfd438ad3f2832067250cd82de1a5f1351ede70e8e54552e348e79b2",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.819999933242798,
+            0.08832702040672302,
+            -1.2330000400543213
+          ],
+          "bounds_max": [
+            3.819999933242798,
+            3.129999876022339,
+            1.2330000400543213
+          ]
+        },
+        "used": {
+          "triangles": 246,
+          "vertices": 452,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "728163ce59722d497072532a5e515c6d83467f80b573668d830ad40a2a0fb6ae",
+          "uv_pos_sha256": "2fa3043e1630e2f40e14a81df61c5b9a18bb6e728a00658016cff778e2e35a7b",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.819999933242798,
+            0.08832702040672302,
+            -1.2330000400543213
+          ],
+          "bounds_max": [
+            3.819999933242798,
+            3.129999876022339,
+            1.2330000400543213
+          ]
+        },
+        "damaged": {
+          "triangles": 246,
+          "vertices": 452,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "14f895aefa5d70f3f0e07ba3e6e2846262ee6c5d7a1a12baed4c3d470229c62b",
+          "uv_pos_sha256": "0b656c07bfcad4d10cf899b5b79bd802d8255524778cf7dcb5307c2f2580fe54",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.819999933242798,
+            0.08832702040672302,
+            -1.2330000400543213
+          ],
+          "bounds_max": [
+            3.819999933242798,
+            3.129999876022339,
+            1.2330000400543213
+          ]
+        },
+        "maintenance": {
+          "triangles": 252,
+          "vertices": 464,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "4098e4258d4d1ae4d9076b98deceff35b3d29a05639e9e505c23e9dc7d613a50",
+          "uv_pos_sha256": "b85c107f0b94aeb6ef6c8565dda18880d5a2d5d776bba0c34ebeb9c06b203db4",
+          "degenerate": 0,
+          "bounds_min": [
+            -3.819999933242798,
+            0.08832702040672302,
+            -1.2330000400543213
+          ],
+          "bounds_max": [
+            3.819999933242798,
+            3.129999876022339,
+            1.2330000400543213
+          ]
+        }
+      }
+    },
+    {
+      "id": "VEH-000070",
+      "name": "Ambulance",
+      "description": "tall closed pale patient-transport van with teal side stripe and orange marker graphics",
+      "nodes": {
+        "MASTER": {
+          "triangles": 508,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 508,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 216,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 216,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 218,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 218,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 508,
+          "vertices": 896,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "ec96ee18a411e694c102989574d8c70006b6acd9990f15648e378e370926e4cb",
+          "uv_pos_sha256": "3335088708b2b7b796ea5a91138d7145d6bb1beb19a4854397b6076e2cfc9c06",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.8399999141693115,
+            0.04006683826446533,
+            -1.0329999923706055
+          ],
+          "bounds_max": [
+            2.8610000610351562,
+            2.5899999141693115,
+            1.0329999923706055
+          ]
+        },
+        "R1": {
+          "triangles": 216,
+          "vertices": 392,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "0538d22477e07010f10fdf9249dce2a31d25bd695f575a9073f8643196a20ab7",
+          "uv_pos_sha256": "c119de19ca19407348f1495d15e547eb505c27a200ce791e85be35a2e1ef6035",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.8399999141693115,
+            0.07492959499359131,
+            -1.027999997138977
+          ],
+          "bounds_max": [
+            2.8610000610351562,
+            2.5899999141693115,
+            1.027999997138977
+          ]
+        },
+        "used": {
+          "triangles": 216,
+          "vertices": 392,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "535d34346db73653d28e5c358490604ead357893082f38db3ff880e0b26e40fc",
+          "uv_pos_sha256": "798b393293e15cc7f60b086e5f4b189b1182992799f99a248d22731f6803aa79",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.8399999141693115,
+            0.07492959499359131,
+            -1.027999997138977
+          ],
+          "bounds_max": [
+            2.8610000610351562,
+            2.5899999141693115,
+            1.027999997138977
+          ]
+        },
+        "damaged": {
+          "triangles": 218,
+          "vertices": 396,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "06724635074782e75b397bd8580a6ed1eb3ffd6f98f013f93e47f00a1020ef42",
+          "uv_pos_sha256": "2a7c267d75d473d040b20303bacbe86c96e5cb3a00d0697e6aa3ab28d3c6dfb3",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.8399999141693115,
+            0.07492959499359131,
+            -1.027999997138977
+          ],
+          "bounds_max": [
+            2.8610000610351562,
+            2.5899999141693115,
+            1.027999997138977
+          ]
+        },
+        "maintenance": {
+          "triangles": 218,
+          "vertices": 396,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "3fa93f205fcfba55a2f6216593a2b3070a8eddfd712c7924d8aa405d08fc555d",
+          "uv_pos_sha256": "f6107bcf14c8c51a4f899b8ea71cdc05f1c3c0c9585f11940b65aa8dabda8c8f",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.8399999141693115,
+            0.07492959499359131,
+            -1.027999997138977
+          ],
+          "bounds_max": [
+            2.8610000610351562,
+            2.5899999141693115,
+            1.027999997138977
+          ]
+        }
+      }
+    },
+    {
+      "id": "VEH-000071",
+      "name": "Electric compact car",
+      "description": "smooth grille-free compact curved passenger shell and tall rounded window line",
+      "nodes": {
+        "MASTER": {
+          "triangles": 512,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 512,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 220,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 220,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 222,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 222,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 512,
+          "vertices": 904,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "7eaac04b6065ec658af1c7f3f5143edb3750fe39f7f74b341a2883fe71872880",
+          "uv_pos_sha256": "6ab314345c7f65441cde4ae85d1bbd1f162844e41e1d2d9113918679f508095b",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.8680000305175781,
+            0.036151349544525146,
+            -0.8849999904632568
+          ],
+          "bounds_max": [
+            1.8489999771118164,
+            1.6200000047683716,
+            0.8849999904632568
+          ]
+        },
+        "R1": {
+          "triangles": 220,
+          "vertices": 400,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "9a105578b747e4f8d5645698b285b937665ed56ec68c0d6fa5860690796e0816",
+          "uv_pos_sha256": "effdb0c4c8b81c09276d67552cc8c565304358d7250155ae7db9b736997d4e0c",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.8680000305175781,
+            0.06421160697937012,
+            -0.8849999904632568
+          ],
+          "bounds_max": [
+            1.8489999771118164,
+            1.6200000047683716,
+            0.8849999904632568
+          ]
+        },
+        "used": {
+          "triangles": 220,
+          "vertices": 400,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "74740babc89879a73d2be4d41ccd41637ef133d441f1503f99850f4e7df3b966",
+          "uv_pos_sha256": "c4a5d780a726bd375ce51f1d1cbb3691b0922498180a8fc6249ba7ab9b0193eb",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.8680000305175781,
+            0.06421160697937012,
+            -0.8849999904632568
+          ],
+          "bounds_max": [
+            1.8489999771118164,
+            1.6200000047683716,
+            0.8849999904632568
+          ]
+        },
+        "damaged": {
+          "triangles": 222,
+          "vertices": 404,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "c235f7e838f708c4475d0ec26a64516cd9c2b6d5ffae85ce37572453321de423",
+          "uv_pos_sha256": "5900d035a01f3434b0f87a7265e692970e2ed50ca8ad8afcd3c39803d95c3982",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.8680000305175781,
+            0.06421160697937012,
+            -0.8849999904632568
+          ],
+          "bounds_max": [
+            1.8489999771118164,
+            1.6200000047683716,
+            0.8849999904632568
+          ]
+        },
+        "maintenance": {
+          "triangles": 222,
+          "vertices": 404,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "d6a935e2300f72b21689e1c1b2153487722e4b99b0ac782e33f5844397152398",
+          "uv_pos_sha256": "34292c86200673afe9132e600fbcf14bf8d33f2772267640843d9f68eb04553b",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.8680000305175781,
+            0.06421160697937012,
+            -0.8849999904632568
+          ],
+          "bounds_max": [
+            1.8489999771118164,
+            1.6200000047683716,
+            0.8849999904632568
+          ]
+        }
+      }
+    },
+    {
+      "id": "VEH-000072",
+      "name": "Hydrogen fuel-cell bus",
+      "description": "long pale civilian bus and isolated broad roof cover silhouette; no fuel system",
+      "nodes": {
+        "MASTER": {
+          "triangles": 560,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 560,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 260,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 260,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 260,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 262,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 560,
+          "vertices": 992,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "637d06a27ecadf5b647150bd6388c696ae92bc24d6104fb33f8a47de0a504b44",
+          "uv_pos_sha256": "d9dc5f55d98c97fbce9b7274377b8e0b84265c3d446a7482c92e3c2d74c2e740",
+          "degenerate": 0,
+          "bounds_min": [
+            -5.4120001792907715,
+            0.04447171092033386,
+            -1.2829999923706055
+          ],
+          "bounds_max": [
+            5.415999889373779,
+            3.430000066757202,
+            1.2829999923706055
+          ]
+        },
+        "R1": {
+          "triangles": 260,
+          "vertices": 472,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "12ca982a135cb64d125d3541e39dca8089d724f19392d932ca7fd9b4b639ae4e",
+          "uv_pos_sha256": "8cad4309f39e1cc9be4e7ec12a84c2562f4258d223017999b49ef83a14039717",
+          "degenerate": 0,
+          "bounds_min": [
+            -5.4120001792907715,
+            0.08698728680610657,
+            -1.277999997138977
+          ],
+          "bounds_max": [
+            5.415999889373779,
+            3.430000066757202,
+            1.277999997138977
+          ]
+        },
+        "used": {
+          "triangles": 260,
+          "vertices": 472,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "914e9f78246a8fa1e252a97e41b34fcc893a197235f5742606c62af4169c07c0",
+          "uv_pos_sha256": "8595c54a1bbbdad3f19e4ca50ec0bbbaa02b0b240e9787c3e6dd8de8fe312546",
+          "degenerate": 0,
+          "bounds_min": [
+            -5.4120001792907715,
+            0.08698728680610657,
+            -1.277999997138977
+          ],
+          "bounds_max": [
+            5.415999889373779,
+            3.430000066757202,
+            1.277999997138977
+          ]
+        },
+        "damaged": {
+          "triangles": 260,
+          "vertices": 472,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "12ca982a135cb64d125d3541e39dca8089d724f19392d932ca7fd9b4b639ae4e",
+          "uv_pos_sha256": "c897087c2dbf0251d006927fcf69d38991239b6df24c74cd58fe0061232e7ba2",
+          "degenerate": 0,
+          "bounds_min": [
+            -5.4120001792907715,
+            0.08698728680610657,
+            -1.277999997138977
+          ],
+          "bounds_max": [
+            5.415999889373779,
+            3.430000066757202,
+            1.277999997138977
+          ]
+        },
+        "maintenance": {
+          "triangles": 262,
+          "vertices": 476,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "73361f757aee94f593375e0d5f0f67703830aecd44407f4de110ec50443b2e4a",
+          "uv_pos_sha256": "a74167bcea712410242837f73ba55b89b209cdd7f85ec54ccad9ac84278f041b",
+          "degenerate": 0,
+          "bounds_min": [
+            -5.4120001792907715,
+            0.08698728680610657,
+            -1.277999997138977
+          ],
+          "bounds_max": [
+            5.415999889373779,
+            3.430000066757202,
+            1.277999997138977
+          ]
+        }
+      }
+    },
+    {
+      "id": "VEH-000073",
+      "name": "Autonomous electric shuttle",
+      "description": "symmetric rounded small passenger pod, dark wraparound window graphics",
+      "nodes": {
+        "MASTER": {
+          "triangles": 500,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 500,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 204,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 204,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 204,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 206,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 500,
+          "vertices": 880,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f9bc8dcdd910fe9d1323cdf3e77f58d9aeb278b92e419e278f93928bb1b39884",
+          "uv_pos_sha256": "743b94291e802e8688ca47e15860f6068a7e6e61cfbd0cf9766d73eea600ff1d",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.055999994277954,
+            0.03713023662567139,
+            -0.9819999933242798
+          ],
+          "bounds_max": [
+            2.055999994277954,
+            2.2100000381469727,
+            0.9819999933242798
+          ]
+        },
+        "R1": {
+          "triangles": 204,
+          "vertices": 368,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "07f6d8fafd2e8963877e78d952b50692d307c4ac36acd862168b8c51ab0c1f49",
+          "uv_pos_sha256": "d7f3a092827d3cda2609e66eb933e0f8b78935ae79cb1c0a8d31a4cf89d213ec",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.049999952316284,
+            0.06689110398292542,
+            -0.9819999933242798
+          ],
+          "bounds_max": [
+            2.049999952316284,
+            2.2100000381469727,
+            0.9819999933242798
+          ]
+        },
+        "used": {
+          "triangles": 204,
+          "vertices": 368,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "0386fbe9e1c94ce119345c8d829eeb10fe2453b2bbf1e79e566f4f8fbeae7cc1",
+          "uv_pos_sha256": "0590b0730f7ede31c25522ee5331fd83d9315966cab7634c8bc3ec5ad1f8af98",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.049999952316284,
+            0.06689110398292542,
+            -0.9819999933242798
+          ],
+          "bounds_max": [
+            2.049999952316284,
+            2.2100000381469727,
+            0.9819999933242798
+          ]
+        },
+        "damaged": {
+          "triangles": 204,
+          "vertices": 368,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "07f6d8fafd2e8963877e78d952b50692d307c4ac36acd862168b8c51ab0c1f49",
+          "uv_pos_sha256": "132185f148ae0efd917097beb5542a9dec0cba56a955173d13a2e682112cc506",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.049999952316284,
+            0.06689110398292542,
+            -0.9819999933242798
+          ],
+          "bounds_max": [
+            2.049999952316284,
+            2.2100000381469727,
+            0.9819999933242798
+          ]
+        },
+        "maintenance": {
+          "triangles": 206,
+          "vertices": 372,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f613d2cd9f962def11f56d62d93430687f8a63d37f0d0fee644fe220689291c6",
+          "uv_pos_sha256": "db2eaa21430cd55e741cb640c99d631d77fc76149484b68e4c8c98163bd60037",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.049999952316284,
+            0.06689110398292542,
+            -0.9819999933242798
+          ],
+          "bounds_max": [
+            2.049999952316284,
+            2.2100000381469727,
+            0.9869999885559082
+          ]
+        }
+      }
+    },
+    {
+      "id": "VEH-000074",
+      "name": "Modular freight convoy pod",
+      "description": "compact smooth rectangular cargo pod with rounded corners and wide shadow seals",
+      "nodes": {
+        "MASTER": {
+          "triangles": 476,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 476,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 188,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 188,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 190,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 190,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 476,
+          "vertices": 832,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "73f725b278b4457558525ebb116af795d97d8fa60775b83192772f4805bdcee2",
+          "uv_pos_sha256": "567415c6e05955bd581eb43ed2c1d2343a522fac8d9d232dc0a6d8148882cec2",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.180000066757202,
+            0.03810906410217285,
+            -0.9629999995231628
+          ],
+          "bounds_max": [
+            2.180000066757202,
+            2.130000114440918,
+            0.9629999995231628
+          ]
+        },
+        "R1": {
+          "triangles": 188,
+          "vertices": 336,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "9c265f8aa339d5f44587e9c6d75518eccc4edea28dd9ccb10ea5c73572b503f8",
+          "uv_pos_sha256": "cee16f15727b124ef31807869670e67b2ccb1e0ccd0efd925d4dc099bdb1f597",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.180000066757202,
+            0.06957060098648071,
+            -0.9579999446868896
+          ],
+          "bounds_max": [
+            2.180000066757202,
+            2.130000114440918,
+            0.9579999446868896
+          ]
+        },
+        "used": {
+          "triangles": 188,
+          "vertices": 336,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "9c265f8aa339d5f44587e9c6d75518eccc4edea28dd9ccb10ea5c73572b503f8",
+          "uv_pos_sha256": "fa60b0f7597af3efb3b2983fc789c9afbc943c1d83cf69f971ced0dfa09d6a0a",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.180000066757202,
+            0.06957060098648071,
+            -0.9579999446868896
+          ],
+          "bounds_max": [
+            2.180000066757202,
+            2.130000114440918,
+            0.9579999446868896
+          ]
+        },
+        "damaged": {
+          "triangles": 190,
+          "vertices": 340,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "ebec8a6704ddb7b371b714193445f83130ab979d9d29eabda536d5412f0d6b49",
+          "uv_pos_sha256": "11378d36360656fa09c9baa14dad695dcac881fa7154f5e13f48f8f62a4fe96b",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.180000066757202,
+            0.06957060098648071,
+            -0.9579999446868896
+          ],
+          "bounds_max": [
+            2.180000066757202,
+            2.130000114440918,
+            0.9579999446868896
+          ]
+        },
+        "maintenance": {
+          "triangles": 190,
+          "vertices": 340,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "fa105834b41bec8cd740529b08240850f4d86c6925a06944b16c2ded1c08d912",
+          "uv_pos_sha256": "9844afa59e6e917fb8c97dbb0ec208f209a7241e9b34ed649d08b40e9758878b",
+          "degenerate": 0,
+          "bounds_min": [
+            -2.180000066757202,
+            0.06957060098648071,
+            -0.9579999446868896
+          ],
+          "bounds_max": [
+            2.180000066757202,
+            2.130000114440918,
+            0.9579999446868896
+          ]
+        }
+      }
+    }
+  ],
+  "blender": "4.3.2",
+  "scope": "Civilian vehicle visual exteriors only; no riders, real mechanics, engineering, transport or gameplay.",
+  "verification": {
+    "actual_godot_import": 50,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 1,
+    "images": 1,
+    "masked_surfaces": 0,
+    "R0_budget": 900,
+    "R1_budget": 300,
+    "R2_budget": 0,
+    "state_budget": 300,
+    "R2_policy": "Map/route symbol only, no R2 3D geometry.",
+    "physical_android_fps": "Unmeasured. No gameplay.",
+    "images_decoded_rgba_bytes": 4194304,
+    "unique_transparent_map_icons": 10
+  },
+  "canonical_blob": "e0135e7a9ce424fe8f81e4d14f4e92d5f52448a2",
+  "canonical_source": "docs/transport/vehicles/originfall_vehicles_shot_01_of_03_VEH_000001_000144.md.gz",
+  "motion": {
+    "replacement_R0_only": true,
+    "gameplay": false,
+    "roll_wheel_counts": {
+      "VEH-000065": 4,
+      "VEH-000066": 6,
+      "VEH-000067": 6,
+      "VEH-000068": 4,
+      "VEH-000069": 4,
+      "VEH-000070": 4,
+      "VEH-000071": 4,
+      "VEH-000072": 4,
+      "VEH-000073": 4,
+      "VEH-000074": 4
+    },
+    "duration_s": 2.04166674613953,
+    "actual_meshes": 54
+  },
+  "sha256": {
+    "assets/blender/vehicles/Vehicles_Civilian_Freight_007.blend": "d70aa1dfc7257e959633481e01565c9984b6c84fb1fd2a3ae0820a515b1814fe",
+    "assets/blender/vehicles/Vehicles_Civilian_Freight_Motion_007.blend": "53b7fb49591ac6e70ba6637d3b330610cadc1df223c12bc472b8c602406fc75f",
+    "assets/runtime/vehicles/Vehicles_Civilian_Freight_Motion_007.glb": "394a9cc23f28a69702576d51672e25e834213b1b2901a0e0dd322fc55706c213",
+    "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb": "cc39ba9b762a9e09447e4349f576925f96406e8244c0cc71e357389a07cb6f6e"
+  }
+}
