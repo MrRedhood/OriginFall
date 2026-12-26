@@ -9,7 +9,7 @@ def acc(i):
  typ={5123:'<u2',5125:'<u4',5126:'<f4'}[a['componentType']];n={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}[a['type']]
  return np.ndarray((a['count'],n),dtype=typ,buffer=buf,offset=offset,strides=(v.get('byteStride',n*np.dtype(typ).itemsize),np.dtype(typ).itemsize))
 manifest=json.loads((p/'manifest.json').read_text());godot=json.loads(log.read_text().split('GODOT IMPORT: ')[1].splitlines()[0])
-expected=len(manifest['records'])*5;assert len(j['nodes'])==expected and len(j['meshes'])==expected and len(j['materials'])==1 and len(j['images'])==2
+expected=sum(3+len(r['states']) for r in manifest['records']);assert len(j['nodes'])==expected and len(j['meshes'])==expected and len(j['materials'])==1 and len(j['images'])==2
 results={};digests=set();degenerate=0
 for node in j['nodes']:
  name=node['name'];m=j['meshes'][node['mesh']];assert len(m['primitives'])==1
@@ -24,7 +24,7 @@ for node in j['nodes']:
 for item in manifest['records']:
  aid=item['id'];r=[results[aid+'_'+x]['triangles'] for x in ('R0','R1','R2')];assert r[0]>=r[1]>=r[2],(aid,r);assert r[0]<=2500,(aid,r)
  bounds=results[aid+'_R0']; assert all(b-a>.035 for a,b in zip(bounds['min_meters'],bounds['max_meters'])), (aid,bounds)
- item['game_ready']={x:results[aid+'_'+x] for x in ('R0','R1','R2','frame','damaged')}
+ item['game_ready']={x:results[aid+'_'+x] for x in ['R0','R1','R2']+list(item['states'])}
 assert degenerate==0,degenerate
 manifest['asset_validation']={'glb_format':f'valid glTF2, {expected} named meshes; 1 shared material, 2 atlas textures','godot_import':f'Godot 4.8.stable headless GL Compatibility project; all {expected} mesh triangle counts match GLB','unique_mesh_digests':len(digests),'degenerate_triangles':degenerate,'visual_review':'actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only','android_performance':'No physical Android device FPS measured. Mesh and material budget validated only.'}
 print('validated',len(results),'unique',len(digests),'degenerate',degenerate,'R0 range',min(i['game_ready']['R0']['triangles'] for i in manifest['records']),max(i['game_ready']['R0']['triangles'] for i in manifest['records']))
