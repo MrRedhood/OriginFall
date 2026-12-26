@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 90.** Source profiles PLT-000001–000091 (one shared visual alias, 90 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 100.** Source profiles PLT-000001–000101 (one shared visual alias, 100 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -173,3 +173,22 @@ Original botanical field crop forms: elongated barley and rye heads, branched oa
 [Editable Blender source](../../assets/blender/flora/Legume_Amaranth_Flora_009.blend) · [Runtime GLB](../../assets/runtime/flora/Legume_Amaranth_Flora_009.glb) · [Actual master and R0 sheet](../../assets/qa/legume_amaranth_flora_009_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/legume_amaranth_flora_009_lods.jpg) · [State visuals](../../assets/qa/legume_amaranth_flora_009_states.jpg) · [32px projection](../../assets/qa/legume_amaranth_flora_009_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Legume_Amaranth_Flora_009_map.png) · [Validation manifest](../../assets/qa/legume_amaranth_flora_009_manifest.json).
 
 Original botanical crop forms: dense amaranth panicle, paired lentil/chickpea leaflets and different pods, pea tendrils, upright fava, trifoliate soy and bean variants with different pods, upright mung and trailing cowpea. R0 296–720, R1 88–198, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
+
+## Batch 010: Root crops and pulses
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000092 | Pigeon pea | 736 | 188 | 6 | pigeonpea; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000093 | Peanut | 424 | 222 | 6 | peanut; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000094 | Potato | 568 | 172 | 6 | potato; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000095 | Sweet potato | 540 | 168 | 6 | sweetpotato; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000096 | Cassava | 656 | 138 | 6 | cassava; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000097 | Yam | 472 | 114 | 6 | yam; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000098 | Carrot | 760 | 150 | 6 | carrot; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000099 | Turnip | 168 | 64 | 6 | turnip; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000100 | Beetroot | 168 | 64 | 6 | beet; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000101 | Parsnip | 820 | 150 | 6 | parsnip; mature, seedling, fruitless, dead. |
+
+[Editable Blender source](../../assets/blender/flora/Roots_And_Pulses_Flora_010.blend) · [Runtime GLB](../../assets/runtime/flora/Roots_And_Pulses_Flora_010.glb) · [Actual master and R0 sheet](../../assets/qa/roots_and_pulses_flora_010_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/roots_and_pulses_flora_010_lods.jpg) · [State visuals](../../assets/qa/roots_and_pulses_flora_010_states.jpg) · [32px projection](../../assets/qa/roots_and_pulses_flora_010_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Roots_And_Pulses_Flora_010_map.png) · [Validation manifest](../../assets/qa/roots_and_pulses_flora_010_manifest.json).
+
+Original crop forms: upright pigeon pea, low peanut and flowering potato, broad creeping sweet-potato vine, distinct palmate cassava, climbing yam, lacy carrot, broad turnip, red-petiole beet and pinnate parsnip. R0 168–820, R1 64–222, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
