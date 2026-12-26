@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 30.** Source profiles PLT-000001–000030 from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 40.** Source profiles PLT-000001–000041 (one shared visual alias, 40 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -59,3 +59,22 @@ Distinct forms include low prostrate lingonberry, upright cloudberry herb, thick
 [Editable Blender source](../../assets/blender/flora/Wild_Fruits_Flora_003.blend) · [Runtime GLB](../../assets/runtime/flora/Wild_Fruits_Flora_003.glb) · [Actual master and R0 sheet](../../assets/qa/wild_fruits_flora_003_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/wild_fruits_flora_003_lods.jpg) · [State visuals](../../assets/qa/wild_fruits_flora_003_states.jpg) · [32px projection](../../assets/qa/wild_fruits_flora_003_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Wild_Fruits_Flora_003_map.png) · [Validation manifest](../../assets/qa/wild_fruits_flora_003_manifest.json).
 
 Original distinct branching architecture, bark and foliage/fruit textures; prickly pear real closed opaque pad forms, passionfruit climbing on a representative host branch. Oak/acorn and beech/beechnut refer to one species archetype each rather than duplicating tree entity for timber. R0 256–804, R1 176–282, R2 6 triangles, verified actual Godot 60 meshes, unique primary geometry and zero degenerates. 80 source meshes reopened and three packed textures. No physical Android FPS or game logic. Growth/harvest ecology remains pending; near source textures and geometry preserved after far color calibration.
+
+## Batch 004: Nut trees, coconut, and dandelion
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000031 | Pine nut | 680 | 226 | 6 | tree_stone_pine; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000032 | Hickory nut | 520 | 176 | 6 | tree_hickory; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000033 | Pecan | 432 | 204 | 6 | tree_pecan; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000035 | Coconut | 280 | 152 | 6 | palm; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000036 | Brazil nut | 432 | 204 | 6 | tree_brazil; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000037 | Cashew nut | 524 | 184 | 6 | tree_cashew; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000038 | Macadamia nut | 520 | 176 | 6 | tree_macadamia; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000039 | Shea nut | 524 | 184 | 6 | tree_shea; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000040 | Kola nut | 520 | 176 | 6 | tree_kola; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000041 | Dandelion leaf | 236 | 156 | 6 | dandelion; mature, seedling, fruitless, dead. |
+
+[Editable Blender source](../../assets/blender/flora/Nut_Trees_Flora_004.blend) · [Runtime GLB](../../assets/runtime/flora/Nut_Trees_Flora_004.glb) · [Actual master and R0 sheet](../../assets/qa/nut_trees_flora_004_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/nut_trees_flora_004_lods.jpg) · [State visuals](../../assets/qa/nut_trees_flora_004_states.jpg) · [32px projection](../../assets/qa/nut_trees_flora_004_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Nut_Trees_Flora_004_map.png) · [Validation manifest](../../assets/qa/nut_trees_flora_004_manifest.json).
+
+Original distinct crown and branching architecture, stone pine needle sprays, coconut curved trunk and pinnate fronds, dandelion opaque serrated rosette and golden flower stalks. Beech mast PLT-000034 shares verified PLT-000028 tree exterior, distinct harvest remains in source catalog; no duplicate primary counted. R0 236–680, R1 152–226, R2 six triangles; actual Godot 60 meshes, unique primary geometry, zero degenerates, 80 editable source meshes reopened and three packed textures. No physical Android FPS or game logic. Near/state geometry preserved after far color calibration; far palm and rosette plane heights adjusted to real canopy.
