@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 250.** 1500 named runtime meshes, plus 250 transparent map icons (all 250 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 260.** 1560 named runtime meshes, plus 260 transparent map icons (all 260 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 2. Combined primary asset count: 272.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 2. Combined primary asset count: 282.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 20.** 120 named runtime botanical meshes and 20 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -501,6 +501,24 @@ BLD-000033 R1 is now 769 triangles with actual 2-angle pass, original R2 stays 7
 
 Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/metal_finishing_025_lods.jpg) and [LOD renderer](../../assets/authoring/render_metal_finishing_025_lods.py). R1 118–460 and R2 78–212 triangles.
 
+
+## ✅ Created primary exterior shells (Batch 026: Clay Preparation 026)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000251 | Adobe Clay Preparation Yard | 298 | 232 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000252 | Fired Clay Clay Preparation Yard | 512 | 280 | 158 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000253 | Terracotta Clay Preparation Yard | 896 | 282 | 193 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000254 | Stoneware Clay Preparation Yard | 920 | 282 | 102 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000255 | Porcelain Clay Preparation Yard | 630 | 270 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000256 | Refractory Clay Clay Preparation Yard | 1052 | 352 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000257 | Lime Clay Preparation Yard | 342 | 200 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000258 | Gypsum Clay Preparation Yard | 854 | 332 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000259 | Concrete Clay Preparation Yard | 876 | 360 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000260 | Composite Masonry Clay Preparation Yard | 1608 | 396 | 178 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Clay_Preparation_026.blend) · [Runtime GLB](../../assets/runtime/buildings/Clay_Preparation_026.glb) · [Actual intact contact sheet](../../assets/qa/clay_preparation_026_contact.jpg) · [Actual condition sheet](../../assets/qa/clay_preparation_026_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Clay_Preparation_026_map.png) · [QA manifest](../../assets/qa/clay_preparation_026_manifest.json) · [Authoring script](../../assets/authoring/clay_preparation_026.py) · [State QA render](../../assets/authoring/render_clay_preparation_026_states.py). 10 primary assets; R0 298–1608 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
+
 ## Verification and next step
 
-All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000251 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000261 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

@@ -167,6 +167,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - Flora batch 002 PLT-000011–000020: [Blender](assets/blender/flora/Wild_Fruits_Flora_002.blend), [GLB](assets/runtime/flora/Wild_Fruits_Flora_002.glb), [actual master and R0](assets/qa/wild_fruits_flora_002_contact.jpg), [R1/R2](assets/qa/wild_fruits_flora_002_lods.jpg), [growth states](assets/qa/wild_fruits_flora_002_states.jpg), [32px projection](assets/qa/wild_fruits_flora_002_projected_small.jpg), [map atlas](assets/runtime/map_icons/Wild_Fruits_Flora_002_map.png), [manifest](assets/qa/wild_fruits_flora_002_manifest.json). Same atlas and baked-view workflow with species-specific architecture and palettes; independent reproducible scripts under assets/authoring/flora/batch002. No gameplay or extra primary variants.
 
+- [Batch 026 Blender source](assets/blender/buildings/Clay_Preparation_026.blend), [Android GLB](assets/runtime/buildings/Clay_Preparation_026.glb), [intact renders](assets/qa/clay_preparation_026_contact.jpg), [condition sheet](assets/qa/clay_preparation_026_states.jpg), [R3 map atlas](assets/runtime/map_icons/Clay_Preparation_026_map.png), [QA manifest](assets/qa/clay_preparation_026_manifest.json), [authoring script](assets/authoring/clay_preparation_026.py), [state QA render](assets/authoring/render_clay_preparation_026_states.py): BLD-000251–000260, Clay Preparation 026. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
@@ -300,3 +302,4 @@ All 42 uploaded files were checked byte-for-byte and deduplicated against the ex
 
 Blender assets and related validation are authorized. Game code, gameplay implementation, playable scenes and app builds remain on hold until the user explicitly authorizes them.
 
+- [Clay preparation 026 LOD render script](assets/authoring/render_clay_preparation_026_lods.py): regenerates actual R1/R2 contact sheet for reviewed BLD-000251–260; do not use far meshes as close-up substitutes.
