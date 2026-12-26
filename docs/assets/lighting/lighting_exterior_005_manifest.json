@@ -1,0 +1,929 @@
+{
+  "pack": "Lighting Exterior 005",
+  "records": [
+    {
+      "id": "LGT-000062",
+      "name": "Airport taxiway edge light",
+      "description": "raised enclosed blue ground marker, alternate white visual",
+      "nodes": {
+        "MASTER": {
+          "triangles": 288,
+          "emissive_faces": 42
+        },
+        "R0_lit": {
+          "triangles": 288,
+          "emissive_faces": 42
+        },
+        "R1_lit": {
+          "triangles": 180,
+          "emissive_faces": 24
+        },
+        "R0_off": {
+          "triangles": 288,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 180,
+          "emissive_faces": 0
+        },
+        "R2_lit": {
+          "triangles": 4,
+          "emissive_faces": 2
+        },
+        "R0_white": {
+          "triangles": 288,
+          "emissive_faces": 42
+        },
+        "R1_white": {
+          "triangles": 180,
+          "emissive_faces": 24
+        },
+        "R2_white": {
+          "triangles": 4,
+          "emissive_faces": 2
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 288,
+          "vertices": 249,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "43eb514a91c6f594a22024a711262ff6906100e119ee861c64435fdbcff653b0",
+          "uv_pos_sha256": "99dc3bd933deb7e91aff86e2f8ddd892112d8eb52d3a04eed5a50eb4bd0d181e",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 180,
+          "vertices": 165,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "a7e27d3526c883c39c436c9f503c961d5475e18a22092ebf4712db61bb540fbf",
+          "uv_pos_sha256": "ee354fde09afdc48fb1d0951c7cbd42086433e85f0cf2f77771e7d3430a71a31",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 288,
+          "vertices": 249,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "7f49f44ae7cf52c7b39115011bad1f183e5510dd36e1a0a3081f5d7e20a9f59b",
+          "uv_pos_sha256": "eeb796b03cdb7d2867ad45d946df181272e5aba12d5162c990bccdbe27a4d4ad",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 180,
+          "vertices": 165,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "4201394bc42f7eddc8cf180681df8454ada4cc036c0e0c8d36c562ca82bc07ae",
+          "uv_pos_sha256": "46be11e8154afd71f10e101fc2840fe8264bf860068a6b9f4a7b184a9e325ede",
+          "degenerate": 0
+        },
+        "R2_lit": {
+          "triangles": 4,
+          "vertices": 8,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "c2c9cac5400fe2cb7d169b9e30cafc01434382f3a6492b1148610dae446804e9",
+          "uv_pos_sha256": "04c0b4ab0d1354d2e3f9f436d315f7fd62f6398354bd8df3cb01df24b59cd9ba",
+          "degenerate": 0
+        },
+        "R0_white": {
+          "triangles": 288,
+          "vertices": 249,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "43eb514a91c6f594a22024a711262ff6906100e119ee861c64435fdbcff653b0",
+          "uv_pos_sha256": "b371fa838ce6ede09166b125eff422b0d4eac0a8cc73fe06d0ef27f49ee270a4",
+          "degenerate": 0
+        },
+        "R1_white": {
+          "triangles": 180,
+          "vertices": 165,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "a7e27d3526c883c39c436c9f503c961d5475e18a22092ebf4712db61bb540fbf",
+          "uv_pos_sha256": "670c229ba826f3f9af7d5e36acc2c322d51e5c48f126c09cb0a7bbf9fb1d28ca",
+          "degenerate": 0
+        },
+        "R2_white": {
+          "triangles": 4,
+          "vertices": 8,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "c2c9cac5400fe2cb7d169b9e30cafc01434382f3a6492b1148610dae446804e9",
+          "uv_pos_sha256": "62bf4e793be3820f1b3aa7df397cbccce25343b63b8d91791c5b95d68e360bd8",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000065",
+      "name": "Emergency exit exterior lamp",
+      "description": "closed green exterior light panel with neutral pictogram",
+      "nodes": {
+        "MASTER": {
+          "triangles": 38,
+          "emissive_faces": 1
+        },
+        "R0_lit": {
+          "triangles": 38,
+          "emissive_faces": 1
+        },
+        "R1_lit": {
+          "triangles": 38,
+          "emissive_faces": 1
+        },
+        "R0_off": {
+          "triangles": 38,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 38,
+          "emissive_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 38,
+          "vertices": 64,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "ca221e2176b5fe03f3ef17353f743e5fe6a0df3c672a6698d19e10d39fc21479",
+          "uv_pos_sha256": "bfbbc26a68c3f7e28e471c51fa1eda3faabb520d99aba247994e7db25769b2e3",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 38,
+          "vertices": 64,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "ca221e2176b5fe03f3ef17353f743e5fe6a0df3c672a6698d19e10d39fc21479",
+          "uv_pos_sha256": "bfbbc26a68c3f7e28e471c51fa1eda3faabb520d99aba247994e7db25769b2e3",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 38,
+          "vertices": 64,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "4007a5518ed257eafe5ba9af176827d18a39ba6e357f8e3246aa2e6c5c83ba5d",
+          "uv_pos_sha256": "e3d7436efcad6b22080050d6fb2173d7d0d95d85e69f3e30ce6d521d34be184b",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 38,
+          "vertices": 64,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "4007a5518ed257eafe5ba9af176827d18a39ba6e357f8e3246aa2e6c5c83ba5d",
+          "uv_pos_sha256": "e3d7436efcad6b22080050d6fb2173d7d0d95d85e69f3e30ce6d521d34be184b",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000066",
+      "name": "Security motion floodlight",
+      "description": "closed twin rectangular lamps and small sensor cover",
+      "nodes": {
+        "MASTER": {
+          "triangles": 108,
+          "emissive_faces": 2
+        },
+        "R0_lit": {
+          "triangles": 108,
+          "emissive_faces": 2
+        },
+        "R1_lit": {
+          "triangles": 96,
+          "emissive_faces": 2
+        },
+        "R0_off": {
+          "triangles": 108,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 96,
+          "emissive_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 108,
+          "vertices": 147,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "4aedbd1f420341d29ce64661b8ef41c3334ee16976bb61c61e9c065a941a1cf5",
+          "uv_pos_sha256": "94127a0157cbc921e3a8af91651e565abd1b698083444675e5c27c7eed6cb409",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 96,
+          "vertices": 137,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "0d8d9c31b9f5eca0ab11133b89814a16f9318519c19a68d87b1a3d8868ebcf07",
+          "uv_pos_sha256": "84e31e5de06bbdcd7ad4cf3315adb938d30825b0f2c26604adfff7d07ec2595d",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 108,
+          "vertices": 147,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "2dab07d2feec80f3a3be3a2a4d4c4b45e9dfaaf6304f7ead721a70864290fe21",
+          "uv_pos_sha256": "643970789c5418012578820b59b269218b7aa8f106975b845e96bcbba110ee92",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 96,
+          "vertices": 137,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "44178ee3b239bf9a6128cacaddcf2bd503c62ed843f7dd671ab8809f69ef6cf6",
+          "uv_pos_sha256": "be2a1e1a556ccaec50503cace0497f89920bc856a41d9fc842445d0fb97cab45",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000067",
+      "name": "Stadium exterior floodlight",
+      "description": "stadium mast crown with rectangular high-density array",
+      "nodes": {
+        "MASTER": {
+          "triangles": 264,
+          "emissive_faces": 6
+        },
+        "R0_lit": {
+          "triangles": 264,
+          "emissive_faces": 6
+        },
+        "R1_lit": {
+          "triangles": 140,
+          "emissive_faces": 6
+        },
+        "R0_off": {
+          "triangles": 264,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 140,
+          "emissive_faces": 0
+        },
+        "R2_lit": {
+          "triangles": 4,
+          "emissive_faces": 2
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 264,
+          "vertices": 303,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "9da530ea4221e1710b1095bc9cd10605ef419a9d8a91decc8697dd42c3f76189",
+          "uv_pos_sha256": "9d0cfd8f2eba04a1499ccb00b8747b2213e0debc94978360434dd9492db240d5",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 140,
+          "vertices": 159,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "718de1082bca256ace1385784cf9e3cd01422620ff8b24f8cbbca6c02e2d90c1",
+          "uv_pos_sha256": "28f90906310b1bf5bf16f9a4ae3ecdf2388c58e7ab7a8a07e5b2debf32a0049e",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 264,
+          "vertices": 303,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "0bd70e2b42bd2efcb89bd314cd9152c379e2b73cccf0b3f13bf7f78bd42ebafa",
+          "uv_pos_sha256": "787e597200ad5875a2d5d99f3d22e16c096647c39b2e680b9ff5b2ef4f1da487",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 140,
+          "vertices": 159,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "287b23ede8357c9155e2944530a0a6816b0e045e16842ec1b73de09d540f39e4",
+          "uv_pos_sha256": "394d76c80f3870ab44fb902583498fe97250b9e11b0803d59febbaee0ce2a939",
+          "degenerate": 0
+        },
+        "R2_lit": {
+          "triangles": 4,
+          "vertices": 8,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "32382be427e16e99e2117a15be3dc43ae74230c6725686f9dd27b18dbc99a197",
+          "uv_pos_sha256": "ad96457165ae3be462f0a2e051c366c20e31c507a6d4c850b7cd4f91c27c2d32",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000068",
+      "name": "Construction site light tower",
+      "description": "mobile closed trailer and telescoping exterior mast lamp",
+      "nodes": {
+        "MASTER": {
+          "triangles": 268,
+          "emissive_faces": 2
+        },
+        "R0_lit": {
+          "triangles": 268,
+          "emissive_faces": 2
+        },
+        "R1_lit": {
+          "triangles": 202,
+          "emissive_faces": 2
+        },
+        "R0_off": {
+          "triangles": 268,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 202,
+          "emissive_faces": 0
+        },
+        "R2_lit": {
+          "triangles": 4,
+          "emissive_faces": 2
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 268,
+          "vertices": 423,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "a3e3d369b6cd8147e9ddddc5cdc54fbe724f5baec3b555ea19972c27d74f3804",
+          "uv_pos_sha256": "4aeea1f3dd42088ff9bf91b539deda74559cf99439ff4bbfa49e61d6e201d7b7",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 202,
+          "vertices": 321,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "d044be0dfcaea19a6480ea297b4267beb2ec9e6187ce373dde939b2dd86bc44e",
+          "uv_pos_sha256": "735cd040b6efb201afb3cb0d5382c7775bdd15e2398ec199f6c8695af16f77f4",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 268,
+          "vertices": 423,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "d90850e9077625361ceb7531a585bf3995daf9a50f7c8176c92bb36d79f048e1",
+          "uv_pos_sha256": "51589e32ac31e407213520fe6dd4315666225e973fd97faca9d4e43eca84cf01",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 202,
+          "vertices": 321,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "3a35dbd6ee1955f6fd4d2eeb1a1557e1897076dfbf9150d38a40257782c52dcc",
+          "uv_pos_sha256": "b0657b0b78d2fda5ffcd478d48437a56238ea66df3135b82d97fa86130c7ee2f",
+          "degenerate": 0
+        },
+        "R2_lit": {
+          "triangles": 4,
+          "vertices": 8,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "13a06eaaea683c25c470d3f3d53f57c45d3a65c6a4ee268880b2a99ba44ebf3d",
+          "uv_pos_sha256": "d0a5a0b3024ecfe99f55aed5f2f92b6c6c5e86b1a2e1d66e5aeda678f5bec168",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000069",
+      "name": "Porch ceiling lamp",
+      "description": "shallow circular ceiling-mounted warm diffuser",
+      "nodes": {
+        "MASTER": {
+          "triangles": 218,
+          "emissive_faces": 33
+        },
+        "R0_lit": {
+          "triangles": 218,
+          "emissive_faces": 33
+        },
+        "R1_lit": {
+          "triangles": 114,
+          "emissive_faces": 17
+        },
+        "R0_off": {
+          "triangles": 218,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 114,
+          "emissive_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 218,
+          "vertices": 179,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "0ef345dab754ffe92ad21047cf134ecd89ae47a1cd93ab9e6d2794504dc477a2",
+          "uv_pos_sha256": "b99dca91abb3879a89441a197e1fb44dd9c3b8ab156ba1e607d23ae5da2346a0",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 114,
+          "vertices": 99,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "ef50feea08a9cecd4981bf74aacadf2b035636a8d24f8ecbe2a245a09da4b2ee",
+          "uv_pos_sha256": "369f7d8916ff808fc73fa83aed4dfb611a083181b15d742987bfa0f89f284293",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 218,
+          "vertices": 179,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "786a0a16bc22ad507fa868a99e21911fb3d0b964832da756f8733c642a468845",
+          "uv_pos_sha256": "be8b53806afc820534d697529108c756b7d69b09171e96bd0a36baa798a01039",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 114,
+          "vertices": 99,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "91fcef18449e6daf0a2be49eed99850f47e48d56c0ed9fc1cd07064b434407f9",
+          "uv_pos_sha256": "42b050a3528fe775cc9254f94302aa639e2580a3dd3cb3da16b049d3aeddad96",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000070",
+      "name": "Doorway wall sconce",
+      "description": "slim shielded bowed wall fixture",
+      "nodes": {
+        "MASTER": {
+          "triangles": 46,
+          "emissive_faces": 1
+        },
+        "R0_lit": {
+          "triangles": 46,
+          "emissive_faces": 1
+        },
+        "R1_lit": {
+          "triangles": 46,
+          "emissive_faces": 1
+        },
+        "R0_off": {
+          "triangles": 46,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 46,
+          "emissive_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "622ecfaab132ee08c16d5930782121cbe9a6da2602bd11d3142af0b97a576263",
+          "uv_pos_sha256": "6db602dac9e692d6c6f6bf6752dce6c97546df51d64d4a67e53237717d5eecd2",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "622ecfaab132ee08c16d5930782121cbe9a6da2602bd11d3142af0b97a576263",
+          "uv_pos_sha256": "6db602dac9e692d6c6f6bf6752dce6c97546df51d64d4a67e53237717d5eecd2",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "44d158b276ad1d6d5f9baedfb44e0be148eed29f89e5f5c0d784d462528276e9",
+          "uv_pos_sha256": "353d8b846690b5e3cdce0cea10bc43ce12547cfd531102aeac44ee426653f5e5",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "44d158b276ad1d6d5f9baedfb44e0be148eed29f89e5f5c0d784d462528276e9",
+          "uv_pos_sha256": "353d8b846690b5e3cdce0cea10bc43ce12547cfd531102aeac44ee426653f5e5",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000072",
+      "name": "Garden path marker",
+      "description": "small hooded warm stake on garden pathway",
+      "nodes": {
+        "MASTER": {
+          "triangles": 192,
+          "emissive_faces": 36
+        },
+        "R0_lit": {
+          "triangles": 192,
+          "emissive_faces": 36
+        },
+        "R1_lit": {
+          "triangles": 124,
+          "emissive_faces": 24
+        },
+        "R0_off": {
+          "triangles": 192,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 124,
+          "emissive_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 192,
+          "vertices": 162,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "8d8bc2bdb192ed2d74bf750841702c24294b9f4a542c3f54ab4fc4046da54697",
+          "uv_pos_sha256": "58b302fb2e9d738adf20df8571f39f50eaa784e142be2f8674a254bc2ac39587",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 124,
+          "vertices": 110,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "6503f9a867d88d452288a88f9738f124ea3d93a3cf8313cd5de63a690b6b7f2b",
+          "uv_pos_sha256": "6220f87f43772a183be7f7225a3e5aab162a18d829b16877d54d4304dbb3b267",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 192,
+          "vertices": 162,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "77d2b2418e07ec15fd70cb85462a9c7eb54d20fd27151beb66c9a1aa7fb30f6c",
+          "uv_pos_sha256": "0f277ba5ebd60145bec53952d1aafa1b6f7b8c81a9f21634d11efdd6d6936e0c",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 124,
+          "vertices": 110,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "3019b921e0697484d9cbf8052d0a38d5d97a8f3bcd3c51893cada4278d304d5b",
+          "uv_pos_sha256": "d58b07aa1c953027b85f81b5c41e768df96870e5783935e6ce6ff7530ee1e9c7",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000073",
+      "name": "Courtyard string lights",
+      "description": "drooping outdoor cable and distinct hanging bulb rhythm",
+      "nodes": {
+        "MASTER": {
+          "triangles": 488,
+          "emissive_faces": 168
+        },
+        "R0_lit": {
+          "triangles": 488,
+          "emissive_faces": 168
+        },
+        "R1_lit": {
+          "triangles": 274,
+          "emissive_faces": 84
+        },
+        "R0_off": {
+          "triangles": 488,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 274,
+          "emissive_faces": 0
+        },
+        "R2_lit": {
+          "triangles": 28,
+          "emissive_faces": 14
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 488,
+          "vertices": 431,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "d5da7b243b6fca506230a3c5b8a7b64ba1e9a276b9ccbe370872a793362a4947",
+          "uv_pos_sha256": "59d9a6329dfea60a5a686e287e06c4dd08919e674ef55d3d2611c2c04a7c141f",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 274,
+          "vertices": 280,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "1d63260a30e5664cd95c6192f756ed411b73706cc890bc0f6c8ad004556b65e7",
+          "uv_pos_sha256": "b534e60fe25de02169dbce71f6a147c072f50b5fd6b24985d8a5b0162da393df",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 488,
+          "vertices": 431,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "6a798deb0ea903a3112853f0da62769dc03ec8edb45cb25f39cfc3f438c48c52",
+          "uv_pos_sha256": "574a248aea8f027143caa395f73a3ae86d7ebf7fe6cbe4e03b54b4f3f0ba1367",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 274,
+          "vertices": 280,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "43c322c54c314366966eaf52e57dd30e3f04af1ebe580dbf249670f4f4077c42",
+          "uv_pos_sha256": "356ef811ff5ac0282685fe76c7737100d5aa4c33b01400152582778c529e2b53",
+          "degenerate": 0
+        },
+        "R2_lit": {
+          "triangles": 28,
+          "vertices": 56,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "7521807d57bbd1a0f97ee492bb757571fb9771ad865d6c1147f521eb98704d8d",
+          "uv_pos_sha256": "68b5453e5cca808317f0d60684dfb001db7ac893be4eab0a69c3004ed8b294e8",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000079",
+      "name": "Factory warning beacon",
+      "description": "compact closed amber dome, optional red visual variant",
+      "nodes": {
+        "MASTER": {
+          "triangles": 232,
+          "emissive_faces": 24
+        },
+        "R0_lit": {
+          "triangles": 232,
+          "emissive_faces": 24
+        },
+        "R1_lit": {
+          "triangles": 152,
+          "emissive_faces": 16
+        },
+        "R0_off": {
+          "triangles": 232,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 152,
+          "emissive_faces": 0
+        },
+        "R2_lit": {
+          "triangles": 4,
+          "emissive_faces": 2
+        },
+        "R0_red": {
+          "triangles": 232,
+          "emissive_faces": 24
+        },
+        "R1_red": {
+          "triangles": 152,
+          "emissive_faces": 16
+        },
+        "R2_red": {
+          "triangles": 4,
+          "emissive_faces": 2
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 232,
+          "vertices": 190,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "3b64dd122b6358362bcb6c6df67816a50ef1121801fae43c87851dfbebad5606",
+          "uv_pos_sha256": "f247d26ad5a1305ae61bdc9b049fa76f3c24d9178c3293eef31d0fbba3a42c9d",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 152,
+          "vertices": 136,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "20d8ef516c4e403edd434f09f7cee47317a6079ee8c72eb0957c4c447403093a",
+          "uv_pos_sha256": "7d6a3ca08ef013e96af27469927b9a50af298e211feab30b9842635802653586",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 232,
+          "vertices": 185,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "f94e6e24c5439b33b02aa464d94ac31ddee3d177947ba2dd7fd573e866fa824a",
+          "uv_pos_sha256": "37d6b8f03c399b8b8083278a0f2c89fa9bd2270d366fa88ddd49682ad2975d8d",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 152,
+          "vertices": 131,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "adc0315101d06d78bed47b47fd9bfc397531444894fe3100cb0d85d1a98c053c",
+          "uv_pos_sha256": "5a01dd9132dd40494c3989f17122ceee2b56dd789787f062b01d63f6ad020314",
+          "degenerate": 0
+        },
+        "R2_lit": {
+          "triangles": 4,
+          "vertices": 8,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "536e6915468c0a023e609690d3dec57348a03daf4f61f8f7287d0c05e5559586",
+          "uv_pos_sha256": "3302c308a00c1781b62b927d7d6f362b4cd88dc4931614c648810f02ebf36f53",
+          "degenerate": 0
+        },
+        "R0_red": {
+          "triangles": 232,
+          "vertices": 190,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "3b64dd122b6358362bcb6c6df67816a50ef1121801fae43c87851dfbebad5606",
+          "uv_pos_sha256": "b4ec8f3e108e2584a93b4c56d05a7c3f155348d094d85588b7306671f0e5f620",
+          "degenerate": 0
+        },
+        "R1_red": {
+          "triangles": 152,
+          "vertices": 136,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "20d8ef516c4e403edd434f09f7cee47317a6079ee8c72eb0957c4c447403093a",
+          "uv_pos_sha256": "2cf350306cb69fe1f507c8aace2dfc847fbe97cbd4ce52adc7362e00c412044b",
+          "degenerate": 0
+        },
+        "R2_red": {
+          "triangles": 4,
+          "vertices": 8,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "536e6915468c0a023e609690d3dec57348a03daf4f61f8f7287d0c05e5559586",
+          "uv_pos_sha256": "cc6420cf9326a2d8cdcc42d3e295c9024b2d980662ff384acf76178fa43379cb",
+          "degenerate": 0
+        }
+      }
+    }
+  ],
+  "blender": "4.3.2",
+  "scope": "Exterior decorative visual emission only; no light objects, gameplay, fuel simulation, or terrain illumination. R2 cull for small props and all unlit.",
+  "verification": {
+    "actual_godot_import": 51,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 2,
+    "images": 2,
+    "punctual_lights": 0,
+    "R0_budget": 900,
+    "R1_budget": 300,
+    "R2_budget": 200,
+    "physical_android_fps": "Unmeasured; gameplay not implemented.",
+    "night_render_pixel_checks": {
+      "LGT-000062": {
+        "off_max_rgb": 1,
+        "lit_max_rgb": 209
+      },
+      "LGT-000065": {
+        "off_max_rgb": 1,
+        "lit_max_rgb": 181
+      },
+      "LGT-000066": {
+        "off_max_rgb": 1,
+        "lit_max_rgb": 196
+      },
+      "LGT-000067": {
+        "off_max_rgb": 1,
+        "lit_max_rgb": 196
+      },
+      "LGT-000068": {
+        "off_max_rgb": 1,
+        "lit_max_rgb": 196
+      },
+      "LGT-000069": {
+        "off_max_rgb": 1,
+        "lit_max_rgb": 216
+      },
+      "LGT-000070": {
+        "off_max_rgb": 1,
+        "lit_max_rgb": 207
+      },
+      "LGT-000072": {
+        "off_max_rgb": 1,
+        "lit_max_rgb": 210
+      },
+      "LGT-000073": {
+        "off_max_rgb": 1,
+        "lit_max_rgb": 217
+      },
+      "LGT-000079": {
+        "off_max_rgb": 1,
+        "lit_max_rgb": 210
+      }
+    },
+    "images_decoded_rgba_bytes": 4456448,
+    "variant_rgb_max": {
+      "LGT-000062": {
+        "R0_lit_day": [
+          140,
+          176,
+          229
+        ],
+        "R0_lit_night": [
+          78,
+          138,
+          209
+        ],
+        "R0_white_night": [
+          198,
+          197,
+          193
+        ],
+        "R0_off_night": [
+          1,
+          1,
+          1
+        ],
+        "R2_white_night": [
+          210,
+          209,
+          205
+        ]
+      },
+      "LGT-000079": {
+        "R0_lit_day": [
+          229,
+          187,
+          158
+        ],
+        "R0_lit_night": [
+          210,
+          150,
+          93
+        ],
+        "R0_red_night": [
+          216,
+          67,
+          43
+        ],
+        "R0_off_night": [
+          1,
+          1,
+          1
+        ],
+        "R2_red_night": [
+          233,
+          88,
+          67
+        ]
+      }
+    }
+  },
+  "canonical_blob": "42ea3f80d8a7cb271089b1d5f820331747e98e61",
+  "canonical_source": "docs/infrastructure/lighting/originfall_lighting_night_illumination_master_plan_001_LGT_000001_000120.md.gz",
+  "motion": {
+    "clips": [
+      "Factory_Indicator_Decorative_Rotation"
+    ],
+    "replacement_R0_only": [
+      "LGT-000079"
+    ],
+    "gameplay": false,
+    "note": "Visual rotation only; blue/white and amber/red meshes are discrete states."
+  },
+  "sha256": {
+    "assets/blender/lighting/Lighting_Exterior_005.blend": "63358882828a115435d3d33fa0463329203bf0e9c04ff73f472ca8c0040e47f2",
+    "assets/blender/lighting/Lighting_Exterior_Motion_005.blend": "56259a023e430a40c64bea5fbc21609b30ad0ac69799331b90c3da13e6393d25",
+    "assets/runtime/lighting/Lighting_Exterior_Motion_005.glb": "9826ce0a67f37ed2f19c1a9511bee2c89f4cdc2508a49dd140a09ed31af758f3",
+    "assets/runtime/lighting/Lighting_Exterior_005.glb": "4de90303e8689248ed2c5f5fdcb49dd3dece260488c81a85910e9686e6c21ad4"
+  }
+}

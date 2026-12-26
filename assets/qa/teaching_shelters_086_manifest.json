@@ -1,0 +1,1573 @@
+{
+  "pack": "Teaching Shelters 086",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000851",
+      "name": "Literacy Teaching Shelter",
+      "geometry_signature": "Literacy thatched open gathering classroom and small timber book store with exterior benches",
+      "material": "shared teaching shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000851 Literacy Teaching Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000851_MASTER",
+          "triangles": 1516,
+          "vertices": 3328
+        },
+        "R0": {
+          "object": "BLD-000851_R0",
+          "triangles": 878,
+          "vertices": 1846
+        },
+        "R1": {
+          "object": "BLD-000851_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-000851_R2",
+          "triangles": 176,
+          "vertices": 352
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000851_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-000851_damaged",
+          "triangles": 279
+        },
+        "ruined": {
+          "object": "BLD-000851_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 878,
+          "vertices": 1846,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.176582336425781,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ad38abf53286d215d8e01c6cb28539df03ff3423cf3d954939dc208c21d66e3"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.186594009399414,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1fc50db28938739073faa17df6d19ac5bbc5924048efdfaae135590107fd5147"
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 352,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.188372611999512,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8002cced2c598aa26deb4b07a32e27f03baaaab522bfddb9ff28c40f9541f15c"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            2.8399999141693115,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0181aba1853ad301632e0ca9c51e789a2c99a1b3f6e197f57730cc0482802677"
+        },
+        "damaged": {
+          "triangles": 279,
+          "vertices": 559,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.080291748046875,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e5f7663e561dab4f0d7f4a5baf0037be03a00e8351033f676e40c5a39736619"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            0.6700000166893005,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c57099608ac00b97fad346cc90a3a15fa0a18ceb9f1963c3d645df1fb8dfe6ab"
+        }
+      }
+    },
+    {
+      "id": "BLD-000852",
+      "name": "Numeracy Teaching Shelter",
+      "geometry_signature": "Numeracy octagonal earth school and broad lean-to learning pavilion",
+      "material": "shared teaching shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000852 Numeracy Teaching Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000852_MASTER",
+          "triangles": 420,
+          "vertices": 848
+        },
+        "R0": {
+          "object": "BLD-000852_R0",
+          "triangles": 408,
+          "vertices": 824
+        },
+        "R1": {
+          "object": "BLD-000852_R1",
+          "triangles": 322,
+          "vertices": 652
+        },
+        "R2": {
+          "object": "BLD-000852_R2",
+          "triangles": 128,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000852_frame",
+          "triangles": 144
+        },
+        "damaged": {
+          "object": "BLD-000852_damaged",
+          "triangles": 280
+        },
+        "ruined": {
+          "object": "BLD-000852_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 408,
+          "vertices": 824,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.567999839782715,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "afdaea67b7a1f45b61cb069c8959fe00836da90f721d98502247d41abc27f611"
+        },
+        "R1": {
+          "triangles": 322,
+          "vertices": 652,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.567999839782715,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de771e0bc09e73165c9f5d84f3e7a628d537fefe375ce5e3ade6d6e5054858ac"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.567999839782715,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d23235de0c423304f39032822018419247f3b3f8497bd1e7dc965673bfb2f7ae"
+        },
+        "frame": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.690000057220459,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b2e94e18229a5a1e5879fa1642e54005cebdcf3e85bbdcdbaff2d1c1ad328e5e"
+        },
+        "damaged": {
+          "triangles": 280,
+          "vertices": 566,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.567999839782715,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ad83912ceadfa32838b72798867c0751de94e14a39b022911d4257c5849cce23"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            0.6700000166893005,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc015334b74efd12b2366cf7546191cbcd0073ce4f90b81ec7f9133c899ba318"
+        }
+      }
+    },
+    {
+      "id": "BLD-000853",
+      "name": "Agronomy Teaching Shelter",
+      "geometry_signature": "Agronomy raised field teaching house and shaded annex beside decorative planted rows",
+      "material": "shared teaching shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000853 Agronomy Teaching Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000853_MASTER",
+          "triangles": 2684,
+          "vertices": 5960
+        },
+        "R0": {
+          "object": "BLD-000853_R0",
+          "triangles": 1456,
+          "vertices": 3092
+        },
+        "R1": {
+          "object": "BLD-000853_R1",
+          "triangles": 492,
+          "vertices": 982
+        },
+        "R2": {
+          "object": "BLD-000853_R2",
+          "triangles": 246,
+          "vertices": 490
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000853_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-000853_damaged",
+          "triangles": 448
+        },
+        "ruined": {
+          "object": "BLD-000853_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1456,
+          "vertices": 3092,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.8773722648620605,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c18897a75394bd777e3331761e90581ad3db4d6fab2bf5a5abe1e1599cf1ddd2"
+        },
+        "R1": {
+          "triangles": 492,
+          "vertices": 982,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.868349075317383,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d10b3681eb8bc5866e830f8578d54b41279c2c0b37721385b1cc3095f87b74e9"
+        },
+        "R2": {
+          "triangles": 246,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.868349075317383,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "814826a0272ee230eeaac9f3f05ba27f4c0421e96f9722c5a2bc6bee28eeee38"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.5999999046325684,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4b6ee5869a537acd1d4ce6ba455a885728005c6ba9ec7e7e4b796bfaaab29591"
+        },
+        "damaged": {
+          "triangles": 448,
+          "vertices": 898,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.770908355712891,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1996d11b8d67a2050efda973d6653947a58768d136c1899245f3441dc22dd83d"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.6700000166893005,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7971b6e20cc3f461c8b8036eeab3130851532e9ba9d1d39e77dbf16b8d5454ca"
+        }
+      }
+    },
+    {
+      "id": "BLD-000854",
+      "name": "Carpentry Teaching Shelter",
+      "geometry_signature": "Carpentry hipped timber instruction workshop and open canopy with static board props",
+      "material": "shared teaching shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000854 Carpentry Teaching Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000854_MASTER",
+          "triangles": 916,
+          "vertices": 1822
+        },
+        "R0": {
+          "object": "BLD-000854_R0",
+          "triangles": 880,
+          "vertices": 1750
+        },
+        "R1": {
+          "object": "BLD-000854_R1",
+          "triangles": 346,
+          "vertices": 694
+        },
+        "R2": {
+          "object": "BLD-000854_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000854_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-000854_damaged",
+          "triangles": 353
+        },
+        "ruined": {
+          "object": "BLD-000854_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 880,
+          "vertices": 1750,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.504689693450928,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a12f4261335138763846aaf3cc198f90cb3d86b70527766cfc086d9d4db004c"
+        },
+        "R1": {
+          "triangles": 346,
+          "vertices": 694,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.504689693450928,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2f3756581b8d4ca290158952c7a590d66e484a92a7c4cd682f7af7ec6e7b31e"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.504689693450928,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98527d5aa73d024bde3a24720f2110a2362ed8d5930100f0fd5384692f7f97e9"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            3.2258009910583496,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97cd6257de8ae3377ada4e399d9a9417847e6e702391fa950d1733651bcfc5c6"
+        },
+        "damaged": {
+          "triangles": 353,
+          "vertices": 707,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.504689693450928,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5afd48b442a4993a54bce4bd721d5e38fdf992b31a6eed1ba5ca3e5ff213dda"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            0.6700000166893005,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8b1e7492e0a0730760ea1e647660080ffccef378afe79ca09f70a7acd396ee36"
+        }
+      }
+    },
+    {
+      "id": "BLD-000855",
+      "name": "Masonry Teaching Shelter",
+      "geometry_signature": "Masonry gambrel stone teaching hall and open shelter with sample blocks",
+      "material": "shared teaching shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000855 Masonry Teaching Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000855_MASTER",
+          "triangles": 718,
+          "vertices": 1434
+        },
+        "R0": {
+          "object": "BLD-000855_R0",
+          "triangles": 682,
+          "vertices": 1362
+        },
+        "R1": {
+          "object": "BLD-000855_R1",
+          "triangles": 314,
+          "vertices": 626
+        },
+        "R2": {
+          "object": "BLD-000855_R2",
+          "triangles": 112,
+          "vertices": 222
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000855_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-000855_damaged",
+          "triangles": 324
+        },
+        "ruined": {
+          "object": "BLD-000855_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 682,
+          "vertices": 1362,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.396191120147705,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31b1a5d8fc243e4f1d44152d5134e168f9ffe7c2809c43520f35c265167c67cd"
+        },
+        "R1": {
+          "triangles": 314,
+          "vertices": 626,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.409779071807861,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21afd135af0668c417766543a166ec6a240b925d0acfaba6651b27652a1c054f"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.406739711761475,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b5d40c56018efa5088a979bb5f321620d7a4246f302b0411b9b4e7f03e79be49"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.3755035400390625,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "99cc6bb227f535ba6c4ff320aa620cdbeca10a0765441f13056ce4831592bc54"
+        },
+        "damaged": {
+          "triangles": 324,
+          "vertices": 646,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.3986077308654785,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb96d78495328a174299c44daf7be50e83f8e1a878db89a6fa448d5ba11fa576"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.6700000166893005,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "22fc0a158d7437412ba02252d0bd16a6b7df661a03211e622675bbd64aeb2365"
+        }
+      }
+    },
+    {
+      "id": "BLD-000856",
+      "name": "Metallurgy Teaching Shelter",
+      "geometry_signature": "Metallurgy stone monitor roof learning hall, shaded instruction area and inert generic samples",
+      "material": "shared teaching shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000856 Metallurgy Teaching Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000856_MASTER",
+          "triangles": 1988,
+          "vertices": 4320
+        },
+        "R0": {
+          "object": "BLD-000856_R0",
+          "triangles": 1324,
+          "vertices": 2748
+        },
+        "R1": {
+          "object": "BLD-000856_R1",
+          "triangles": 500,
+          "vertices": 998
+        },
+        "R2": {
+          "object": "BLD-000856_R2",
+          "triangles": 158,
+          "vertices": 314
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000856_frame",
+          "triangles": 360
+        },
+        "damaged": {
+          "object": "BLD-000856_damaged",
+          "triangles": 460
+        },
+        "ruined": {
+          "object": "BLD-000856_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1324,
+          "vertices": 2748,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.885762691497803,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "521d4c73acf6328044b66e835af3b85ff4e1bc2337ed05ef598ececbd69df108"
+        },
+        "R1": {
+          "triangles": 500,
+          "vertices": 998,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.892250061035156,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96614b6205a6d0f21039a271dcc31e24058c13d63401a4db37988851a1a369ca"
+        },
+        "R2": {
+          "triangles": 158,
+          "vertices": 314,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.892250061035156,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed2d5b367d7c523aff7544b27309199c20beac6c95965b8401ecd405b8c11363"
+        },
+        "frame": {
+          "triangles": 360,
+          "vertices": 708,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            3.475130796432495,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "69ff4fee9f42a10f439cf24738e95a4acb5985bc48127d133951e49956cf0961"
+        },
+        "damaged": {
+          "triangles": 460,
+          "vertices": 920,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.777326583862305,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "45f1d8cab906cbc98f8a3ee00930843eaff417634342764f6d4ce8cb0e4f9275"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            0.6700000166893005,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e70f8af08728e95dab77298dee0d7e5c4a53707ac3938b7996d696d6ee4760e2"
+        }
+      }
+    },
+    {
+      "id": "BLD-000857",
+      "name": "Navigation Teaching Shelter",
+      "geometry_signature": "Navigation raised architectural lookout and hipped learning house, open teaching terrace",
+      "material": "shared teaching shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000857 Navigation Teaching Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000857_MASTER",
+          "triangles": 1024,
+          "vertices": 2038
+        },
+        "R0": {
+          "object": "BLD-000857_R0",
+          "triangles": 1000,
+          "vertices": 1990
+        },
+        "R1": {
+          "object": "BLD-000857_R1",
+          "triangles": 418,
+          "vertices": 838
+        },
+        "R2": {
+          "object": "BLD-000857_R2",
+          "triangles": 118,
+          "vertices": 238
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000857_frame",
+          "triangles": 468
+        },
+        "damaged": {
+          "object": "BLD-000857_damaged",
+          "triangles": 387
+        },
+        "ruined": {
+          "object": "BLD-000857_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1000,
+          "vertices": 1990,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.559999942779541,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f19b1699337a3bc2d86f1bf766e96019bfc87475f62d7e41b9daff0c97f2e3b"
+        },
+        "R1": {
+          "triangles": 418,
+          "vertices": 838,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.559999942779541,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b36caeb3ce75a56d8984ab34399c8c917019cfd156f08f6af2f5330f56a7056a"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 238,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.559999942779541,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "20f83c53e1922cf46593a581557e21da1ce05ced0ffb8d8f574d22e32a4798a0"
+        },
+        "frame": {
+          "triangles": 468,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.723475456237793,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d52f5d0f2bd865ae65596b297d746ffc61f4ff6f5d59691cf68fcfd1c4ec540"
+        },
+        "damaged": {
+          "triangles": 387,
+          "vertices": 775,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.559999942779541,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "497a2289eafba45c57f80d41b694276a1a65a3fbcb76d2fb5b714cab7df4186d"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            0.6700000166893005,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "afbf27785a9aa3ea259e165a0141abd1651a03ffad4655eb99718ff0d5e62b37"
+        }
+      }
+    },
+    {
+      "id": "BLD-000858",
+      "name": "Medicine Teaching Shelter",
+      "geometry_signature": "Medicine vaulted masonry instruction wing and covered reading porch, ornamental garden",
+      "material": "shared teaching shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000858 Medicine Teaching Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000858_MASTER",
+          "triangles": 1780,
+          "vertices": 3744
+        },
+        "R0": {
+          "object": "BLD-000858_R0",
+          "triangles": 1142,
+          "vertices": 2322
+        },
+        "R1": {
+          "object": "BLD-000858_R1",
+          "triangles": 426,
+          "vertices": 840
+        },
+        "R2": {
+          "object": "BLD-000858_R2",
+          "triangles": 176,
+          "vertices": 346
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000858_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-000858_damaged",
+          "triangles": 356
+        },
+        "ruined": {
+          "object": "BLD-000858_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1142,
+          "vertices": 2322,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.451177597045898,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85c50d9d5a4adce4f9e666b843521850822afc2efd199c5ce7db4788a6fde8b0"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.443041801452637,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e6a8be8b2d88d6f550925d2fa9427e6b697350641da6463a5d1dc93d0787506"
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 346,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.392622470855713,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5826598487dbd4cf008c4cec765f74da38d4114d05fc587024bc1ff71ab45b61"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.4377427101135254,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "28edaaa231c665035620552405bdac28cb219edffef2c92aed532480f936ffa7"
+        },
+        "damaged": {
+          "triangles": 356,
+          "vertices": 702,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.440427303314209,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8bfeb14990009a0378c8f14b99f28bcd020c85579529ecd2bbde94d9d59c54e9"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.6700000166893005,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65af3a10bd7d0467646cada51d79efe1698adab9182d9188a0d94c5bb836c40d"
+        }
+      }
+    },
+    {
+      "id": "BLD-000859",
+      "name": "Engineering Teaching Shelter",
+      "geometry_signature": "Engineering sawtooth study hall and open drafting veranda, abstract boards and benches",
+      "material": "shared teaching shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000859 Engineering Teaching Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000859_MASTER",
+          "triangles": 612,
+          "vertices": 1230
+        },
+        "R0": {
+          "object": "BLD-000859_R0",
+          "triangles": 600,
+          "vertices": 1206
+        },
+        "R1": {
+          "object": "BLD-000859_R1",
+          "triangles": 516,
+          "vertices": 1038
+        },
+        "R2": {
+          "object": "BLD-000859_R2",
+          "triangles": 134,
+          "vertices": 274
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000859_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-000859_damaged",
+          "triangles": 478
+        },
+        "ruined": {
+          "object": "BLD-000859_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 600,
+          "vertices": 1206,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            4.579999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a54a615787bc8c0959472ffd057b4182805122a836717ba5068e00e7b180a1dc"
+        },
+        "R1": {
+          "triangles": 516,
+          "vertices": 1038,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            4.579999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "091168385bfd8ef9dd731d7c959dd8cad5e1f21902dd5bb4c11b6657f19053ab"
+        },
+        "R2": {
+          "triangles": 134,
+          "vertices": 274,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            4.579999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4e8b7d33e99d532f7b091f63af856ce7342771723a9b1d36bbf494e38ddfeb74"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            3.7512831687927246,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f1552194f8e9207aac6b341196dba225d5473fe6c4afd7812f83dc9b53452ba"
+        },
+        "damaged": {
+          "triangles": 478,
+          "vertices": 962,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            4.579999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54174a18baceaee9c9cf273aee1175c3f665bce0c919e680116af926f9d46848"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            0.6700000166893005,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2631785d7938d3963e178221b2325faa0569838c8661c4a222ea10e2d79f2a8"
+        }
+      }
+    },
+    {
+      "id": "BLD-000860",
+      "name": "Computing Teaching Shelter",
+      "geometry_signature": "Computing contemporary flat/terraced study pavilion and covered classroom court",
+      "material": "shared teaching shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000860 Computing Teaching Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000860_MASTER",
+          "triangles": 556,
+          "vertices": 1112
+        },
+        "R0": {
+          "object": "BLD-000860_R0",
+          "triangles": 556,
+          "vertices": 1112
+        },
+        "R1": {
+          "object": "BLD-000860_R1",
+          "triangles": 466,
+          "vertices": 932
+        },
+        "R2": {
+          "object": "BLD-000860_R2",
+          "triangles": 174,
+          "vertices": 348
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000860_frame",
+          "triangles": 480
+        },
+        "damaged": {
+          "object": "BLD-000860_damaged",
+          "triangles": 440
+        },
+        "ruined": {
+          "object": "BLD-000860_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 556,
+          "vertices": 1112,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.039999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3aef999ea4b14644b2078d7c9775c7ce1c947bce757509ff83315aa329afb082"
+        },
+        "R1": {
+          "triangles": 466,
+          "vertices": 932,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.039999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f876c9a39c2e04a14d8335383112015998a29b586ecf89e2aacc25d6a494690b"
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.039999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b59262687dac7a3aed3dd43ce24640083ca299545f142548ea3beaedfd935c8"
+        },
+        "frame": {
+          "triangles": 480,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.279562473297119,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b1dcdbbbef93e027b835574e3bf3079235cbd0815ad5f656f7a45355a232899"
+        },
+        "damaged": {
+          "triangles": 440,
+          "vertices": 880,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.039999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb9d21dfaae3e9c9354277f9f213e554f844b59af23479070db4865c259cede3"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.6700000166893005,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf37f2b80fd2b361a60037940b17c9f4f966b2d93deef10203a187216d06366b"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 27 x 22 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000851\u2013000860",
+    "design_scope": "Exterior only; education-specialization teaching shelter architecture, exterior seating, planted courts and art-only study/craft props; no functional equipment, instruction or interiors."
+  },
+  "map_atlas": {
+    "file": "Teaching_Shelters_086_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000851": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000852": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000853": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000854": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000855": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000856": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000857": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000858": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000859": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000860": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

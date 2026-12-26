@@ -1,0 +1,1573 @@
+{
+  "pack": "Medical Supply Facilities 085",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000841",
+      "name": "Herbal Care Medical Supply Facility",
+      "geometry_signature": "Herbal care raised rustic dry store and hipped store with sealed cargo and ornamental garden",
+      "material": "shared medical supply facility natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000841 Herbal Care Medical Supply Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000841_MASTER",
+          "triangles": 2486,
+          "vertices": 5374
+        },
+        "R0": {
+          "object": "BLD-000841_R0",
+          "triangles": 1770,
+          "vertices": 3658
+        },
+        "R1": {
+          "object": "BLD-000841_R1",
+          "triangles": 436,
+          "vertices": 874
+        },
+        "R2": {
+          "object": "BLD-000841_R2",
+          "triangles": 164,
+          "vertices": 330
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000841_frame",
+          "triangles": 360
+        },
+        "damaged": {
+          "object": "BLD-000841_damaged",
+          "triangles": 415
+        },
+        "ruined": {
+          "object": "BLD-000841_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1770,
+          "vertices": 3658,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            5.269461631774902,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "312a7dc7af63dafdeff920f7cccf5597f4436278cd9ccd980693423516071a23"
+        },
+        "R1": {
+          "triangles": 436,
+          "vertices": 874,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            5.267145156860352,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "03770a52585eaa072851388f4b66dad19667b52575845598810b5eb7352a5c68"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 330,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            5.267145156860352,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "134798b0e77ee463798a013909b11851d3215325caf0c1def18566be9fa8ca1f"
+        },
+        "frame": {
+          "triangles": 360,
+          "vertices": 708,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.950000047683716,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92a7c66df5de2461edb195dfcaeefd797dd57e22f060e413d0317c0f55ecf83a"
+        },
+        "damaged": {
+          "triangles": 415,
+          "vertices": 833,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            5.172248840332031,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "845e1dd0e5c2b81e90e8a9c74542d547095e95360197db0354c513e392d640cd"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.7599999904632568,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5ad4c92aebd8ee38270bb943d097ac746db14b4572fc0b49507075c03d35d087"
+        }
+      }
+    },
+    {
+      "id": "BLD-000842",
+      "name": "Midwifery Medical Supply Facility",
+      "geometry_signature": "Midwifery long hipped light masonry warehouse with offset gabled wing and covered loading",
+      "material": "shared medical supply facility natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000842 Midwifery Medical Supply Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000842_MASTER",
+          "triangles": 726,
+          "vertices": 1454
+        },
+        "R0": {
+          "object": "BLD-000842_R0",
+          "triangles": 726,
+          "vertices": 1454
+        },
+        "R1": {
+          "object": "BLD-000842_R1",
+          "triangles": 440,
+          "vertices": 882
+        },
+        "R2": {
+          "object": "BLD-000842_R2",
+          "triangles": 164,
+          "vertices": 330
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000842_frame",
+          "triangles": 480
+        },
+        "damaged": {
+          "object": "BLD-000842_damaged",
+          "triangles": 443
+        },
+        "ruined": {
+          "object": "BLD-000842_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 726,
+          "vertices": 1454,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            5.063896179199219,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "16cdb522abe2a2534789037c5f7e00f4932c91cc78dee97ab03d16dd5821726b"
+        },
+        "R1": {
+          "triangles": 440,
+          "vertices": 882,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            5.063896179199219,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0f8bda9e80e02cfb1f0761771b31e22e88b89874236d2d6e7072cb545a57a5f3"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 330,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            5.052731990814209,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "705d6423f9a6853064e0ae11f426dcb4ad164e428b63bf19948c14a3fb14b420"
+        },
+        "frame": {
+          "triangles": 480,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.8848764896392822,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8b2987022ecc24a821769c91f556603c8645bdf2a2d6ac19036af43b239dee4"
+        },
+        "damaged": {
+          "triangles": 443,
+          "vertices": 889,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            5.052731990814209,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "807f1ed6745734b11e174371673c3460330c19885435e0ce13e64d6a182b9fb8"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            0.7599999904632568,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa3e4f8579c278e0c6e53d9273d387740d1d9d4edb71478715758127dddb9491"
+        }
+      }
+    },
+    {
+      "id": "BLD-000843",
+      "name": "Trauma Care Medical Supply Facility",
+      "geometry_signature": "Trauma sawtooth depot, low office and broad closed-crate court",
+      "material": "shared medical supply facility natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000843 Trauma Care Medical Supply Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000843_MASTER",
+          "triangles": 776,
+          "vertices": 1558
+        },
+        "R0": {
+          "object": "BLD-000843_R0",
+          "triangles": 776,
+          "vertices": 1558
+        },
+        "R1": {
+          "object": "BLD-000843_R1",
+          "triangles": 518,
+          "vertices": 1042
+        },
+        "R2": {
+          "object": "BLD-000843_R2",
+          "triangles": 112,
+          "vertices": 230
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000843_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-000843_damaged",
+          "triangles": 528
+        },
+        "ruined": {
+          "object": "BLD-000843_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 776,
+          "vertices": 1558,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.03000020980835,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9baa9a5fdd0016238969f97ae94cc13b222b9d1b51dc7d055a5524ca5ae77313"
+        },
+        "R1": {
+          "triangles": 518,
+          "vertices": 1042,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.03000020980835,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8d660e455a735503d8db702acd3ca158e52efa377e2e2579b6b179ea2b4a2d8"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 230,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.03000020980835,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bba1ad84edb50d78c6dbcd4eaeb0c13c7cfa6098af56c471f1b80c9129927db0"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.2012834548950195,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e0f8c97058d026aa1b584bafada3a800797fff02ccb39ff51843dc71a06b0953"
+        },
+        "damaged": {
+          "triangles": 528,
+          "vertices": 1062,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.03000020980835,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5c1c772255677e3381fd9f51255a24a0df0ef81f55ab24661abedf37b79262b"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.7599999904632568,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e2d343e388888cc9322c0f64b83d5c5d8f15ac031193665306345952ce06733"
+        }
+      }
+    },
+    {
+      "id": "BLD-000844",
+      "name": "Infection Control Medical Supply Facility",
+      "geometry_signature": "Infection-control detached opaque monitor and shed roof store blocks; visual only",
+      "material": "shared medical supply facility natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000844 Infection Control Medical Supply Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000844_MASTER",
+          "triangles": 714,
+          "vertices": 1430
+        },
+        "R0": {
+          "object": "BLD-000844_R0",
+          "triangles": 714,
+          "vertices": 1430
+        },
+        "R1": {
+          "object": "BLD-000844_R1",
+          "triangles": 468,
+          "vertices": 938
+        },
+        "R2": {
+          "object": "BLD-000844_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000844_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-000844_damaged",
+          "triangles": 492
+        },
+        "ruined": {
+          "object": "BLD-000844_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 714,
+          "vertices": 1430,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            5.269999980926514,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ebea96810dc14aa17423a7f0fff2dba0b77699eac2047e4428e2e07dba87694c"
+        },
+        "R1": {
+          "triangles": 468,
+          "vertices": 938,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            5.269999980926514,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "db64b6cee74fb1885a90b9c088232158194b03c105973cc3a989ffc41faff2a7"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            5.269999980926514,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8e8774d9c00b653562767842d0a767d5af16a701d5a65e3d596b1185e974fcb6"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            4.2348761558532715,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "895ea8866f68f26d288d7c201a1c3035366b72928069dbf7fef175af4ef57d1b"
+        },
+        "damaged": {
+          "triangles": 492,
+          "vertices": 986,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            5.269999980926514,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ea112e54a6424c26a502f363f2afb6674e59cb504a4c5b81eede900838b8e7e"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            0.7599999904632568,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "269ae3b57ea853bc31b59984502cb55c637d150944a64e4af5f2894f997c3893"
+        }
+      }
+    },
+    {
+      "id": "BLD-000845",
+      "name": "Dentistry Medical Supply Facility",
+      "geometry_signature": "Dental tall gabled central store with perpendicular low annex and covered delivery",
+      "material": "shared medical supply facility natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000845 Dentistry Medical Supply Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000845_MASTER",
+          "triangles": 860,
+          "vertices": 1722
+        },
+        "R0": {
+          "object": "BLD-000845_R0",
+          "triangles": 860,
+          "vertices": 1722
+        },
+        "R1": {
+          "object": "BLD-000845_R1",
+          "triangles": 408,
+          "vertices": 818
+        },
+        "R2": {
+          "object": "BLD-000845_R2",
+          "triangles": 162,
+          "vertices": 326
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000845_frame",
+          "triangles": 504
+        },
+        "damaged": {
+          "object": "BLD-000845_damaged",
+          "triangles": 416
+        },
+        "ruined": {
+          "object": "BLD-000845_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 860,
+          "vertices": 1722,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            6.423466682434082,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "676103d8349b936fb16f7910d110f603e8b6d2d3bbff319ceaea144fc509fd20"
+        },
+        "R1": {
+          "triangles": 408,
+          "vertices": 818,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            6.418014049530029,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "370600f1df8aefd8c0a60eaa9e34ad16c19e030ccfb2937fe560e0c7f3314ccd"
+        },
+        "R2": {
+          "triangles": 162,
+          "vertices": 326,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            6.412833213806152,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70224323e0e6d3334517e792718cd22d10f457dad4c23b28cd0be20e7c3fc2f8"
+        },
+        "frame": {
+          "triangles": 504,
+          "vertices": 984,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.034876346588135,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc05ad8232f8962fc0e01d338e05049ab33a85cc7b6d51115b590479dc44b949"
+        },
+        "damaged": {
+          "triangles": 416,
+          "vertices": 836,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            6.3163909912109375,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "95789cb21e34d15ab5a58ea325a965f0a5aeeedd6839d8178ca818c3ef907193"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            0.7599999904632568,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68810756abc604ecc28d6a1cbcabe29826afcd6f02cd9d7219f3a3fd4c4f5f69"
+        }
+      }
+    },
+    {
+      "id": "BLD-000846",
+      "name": "Surgery Medical Supply Facility",
+      "geometry_signature": "Surgery tall vaulted warehouse and stepped service block, generic closed cargo",
+      "material": "shared medical supply facility natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000846 Surgery Medical Supply Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000846_MASTER",
+          "triangles": 1236,
+          "vertices": 2450
+        },
+        "R0": {
+          "object": "BLD-000846_R0",
+          "triangles": 1152,
+          "vertices": 2282
+        },
+        "R1": {
+          "object": "BLD-000846_R1",
+          "triangles": 482,
+          "vertices": 954
+        },
+        "R2": {
+          "object": "BLD-000846_R2",
+          "triangles": 126,
+          "vertices": 248
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000846_frame",
+          "triangles": 480
+        },
+        "damaged": {
+          "object": "BLD-000846_damaged",
+          "triangles": 488
+        },
+        "ruined": {
+          "object": "BLD-000846_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1152,
+          "vertices": 2282,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.897633075714111,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "27a2d312a1ca1dff9e83023b215767f43f1c33044abcbab9508de0e60bb757a7"
+        },
+        "R1": {
+          "triangles": 482,
+          "vertices": 954,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.900097370147705,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e94041372504eef51028a2aa255738b8fc13cc10eafa91923c773e87aa49312e"
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 248,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.817294597625732,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53cb716175195eaf562ccbd03f1b2f194e676e97eeed4c027fca40ff2fea3073"
+        },
+        "frame": {
+          "triangles": 480,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            4.328310489654541,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b0e0ab51c7f2d6e77d00b24390719963450076d9d85ea89b0e8e22ff1886434"
+        },
+        "damaged": {
+          "triangles": 488,
+          "vertices": 966,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.900097370147705,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e064df8644f34c41d1ccf3e338cb28ae979fe32222c0235f3440820a20fca6c"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            0.7599999904632568,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f434e0155e17bc7bf1395374efbd9ad529ba663c9f0cfb007bb1fe8a2d3345b5"
+        }
+      }
+    },
+    {
+      "id": "BLD-000847",
+      "name": "Maternal Care Medical Supply Facility",
+      "geometry_signature": "Maternal U-shaped roof layout: hipped center and perpendicular storage wings, court",
+      "material": "shared medical supply facility natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000847 Maternal Care Medical Supply Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000847_MASTER",
+          "triangles": 1240,
+          "vertices": 2482
+        },
+        "R0": {
+          "object": "BLD-000847_R0",
+          "triangles": 1240,
+          "vertices": 2482
+        },
+        "R1": {
+          "object": "BLD-000847_R1",
+          "triangles": 510,
+          "vertices": 1022
+        },
+        "R2": {
+          "object": "BLD-000847_R2",
+          "triangles": 150,
+          "vertices": 302
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000847_frame",
+          "triangles": 672
+        },
+        "damaged": {
+          "object": "BLD-000847_damaged",
+          "triangles": 509
+        },
+        "ruined": {
+          "object": "BLD-000847_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1240,
+          "vertices": 2482,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            5.351362228393555,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "189e36cccee946bb12d33b1cff8a99b929df0db7cc618b916b674de0e0f73327"
+        },
+        "R1": {
+          "triangles": 510,
+          "vertices": 1022,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            5.346701622009277,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "438483a440a32ff09291006731d872098a21a00d2fe220d18fc80b204acfc175"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            5.346303939819336,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "edf0eebb7ef1c4a40144d2ed1f7d4742731f1fd66b31de056454891cb532e0d5"
+        },
+        "frame": {
+          "triangles": 672,
+          "vertices": 1308,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            4.2348761558532715,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc6b111907aa9ac67a0700ce8a7872e0a4a192bc69dc8680d3a40e033b35d4f1"
+        },
+        "damaged": {
+          "triangles": 509,
+          "vertices": 1023,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            5.346303939819336,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5998e2c6684578d2bc19c9e9cd0a83a013fe83fa99b9dd47b32e0864e1ca471e"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            0.7599999904632568,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6b4c413e9bc5fe6fd1c842b540fc7868288794312c05901c48aa4c6c5364b35"
+        }
+      }
+    },
+    {
+      "id": "BLD-000848",
+      "name": "Pediatrics Medical Supply Facility",
+      "geometry_signature": "Pediatric polygonal closed store beside monitor warehouse, generic cargo and ornamental garden",
+      "material": "shared medical supply facility natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000848 Pediatrics Medical Supply Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000848_MASTER",
+          "triangles": 656,
+          "vertices": 1320
+        },
+        "R0": {
+          "object": "BLD-000848_R0",
+          "triangles": 656,
+          "vertices": 1320
+        },
+        "R1": {
+          "object": "BLD-000848_R1",
+          "triangles": 410,
+          "vertices": 828
+        },
+        "R2": {
+          "object": "BLD-000848_R2",
+          "triangles": 136,
+          "vertices": 278
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000848_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-000848_damaged",
+          "triangles": 404
+        },
+        "ruined": {
+          "object": "BLD-000848_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 656,
+          "vertices": 1320,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            6.201000213623047,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cee1d7e5494427b47388aa835a75a1372831ac6cb000e7f90c9f7a7643e59a49"
+        },
+        "R1": {
+          "triangles": 410,
+          "vertices": 828,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            6.201000213623047,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42d73b484ed1858735abff6c2e25d6c4e06c10fa0c203033a65b9304a654ce4f"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 278,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            6.201000213623047,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f749ae56bebfe3daede5973e458cd8a8ae56121fcfb8148f8a617750a57d0ca"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            4.134876251220703,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c6090f0807d368c7598fb897227858fdb5d81a2a2e2ce89d3b300fe5d8278e0"
+        },
+        "damaged": {
+          "triangles": 404,
+          "vertices": 814,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            6.201000213623047,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a3c09b670e151fa7a5eae8e22a03adf55ba9e3cf9ced96903be43b2e77698ad"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            0.7599999904632568,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d31e4ee8cca3f0f918b343c38dab8e9508242b514df3ef3016bc8b2f682cda28"
+        }
+      }
+    },
+    {
+      "id": "BLD-000849",
+      "name": "Rehabilitation Medical Supply Facility",
+      "geometry_signature": "Rehabilitation long flat warehouse, stepped office and protected loading platform",
+      "material": "shared medical supply facility natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000849 Rehabilitation Medical Supply Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000849_MASTER",
+          "triangles": 568,
+          "vertices": 1136
+        },
+        "R0": {
+          "object": "BLD-000849_R0",
+          "triangles": 568,
+          "vertices": 1136
+        },
+        "R1": {
+          "object": "BLD-000849_R1",
+          "triangles": 394,
+          "vertices": 788
+        },
+        "R2": {
+          "object": "BLD-000849_R2",
+          "triangles": 178,
+          "vertices": 356
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000849_frame",
+          "triangles": 480
+        },
+        "damaged": {
+          "object": "BLD-000849_damaged",
+          "triangles": 416
+        },
+        "ruined": {
+          "object": "BLD-000849_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 568,
+          "vertices": 1136,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.940000057220459,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a51ed191cd7defc8ca00279ca03ded3bf498570d984137c2012ab9d8a157fc62"
+        },
+        "R1": {
+          "triangles": 394,
+          "vertices": 788,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.940000057220459,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3eb5dd7b663f60b29b21370c0b8d604a174c88e28ede3911cc7817a2fb42d232"
+        },
+        "R2": {
+          "triangles": 178,
+          "vertices": 356,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.940000057220459,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1285d3d463c4f648a90b6b539b21bf64ff0c3674efd745b603e46033769f489d"
+        },
+        "frame": {
+          "triangles": 480,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.023475170135498,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "251eb18a87660982c4d209b7476c584595abcfa3f6f853c011d553e4bbde6337"
+        },
+        "damaged": {
+          "triangles": 416,
+          "vertices": 832,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.940000057220459,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c7663e330a9f57639aa5984941c96d9cc17983945c8f78ceaeb0f0ff9561f69"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            0.7599999904632568,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3aea7548075b368b89efcdf4e076adfdb6f17f2653da23fc1e391cb3a3481fb5"
+        }
+      }
+    },
+    {
+      "id": "BLD-000850",
+      "name": "Emergency Care Medical Supply Facility",
+      "geometry_signature": "Emergency faceted high-volume warehouse, monitor roof receiving block, covered delivery court",
+      "material": "shared medical supply facility natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000850 Emergency Care Medical Supply Facility",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000850_MASTER",
+          "triangles": 542,
+          "vertices": 1084
+        },
+        "R0": {
+          "object": "BLD-000850_R0",
+          "triangles": 542,
+          "vertices": 1084
+        },
+        "R1": {
+          "object": "BLD-000850_R1",
+          "triangles": 440,
+          "vertices": 880
+        },
+        "R2": {
+          "object": "BLD-000850_R2",
+          "triangles": 178,
+          "vertices": 356
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000850_frame",
+          "triangles": 480
+        },
+        "damaged": {
+          "object": "BLD-000850_damaged",
+          "triangles": 452
+        },
+        "ruined": {
+          "object": "BLD-000850_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 542,
+          "vertices": 1084,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.820000171661377,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e7e4e7e74deb5cd3d55d0c84694ed7a1a28d64ba29c0c9c0f249fe3c3362ae92"
+        },
+        "R1": {
+          "triangles": 440,
+          "vertices": 880,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.820000171661377,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29968d626a7f65b2a105b271ae8ba46b37be6b2a2f3ef783d583a9aa40979121"
+        },
+        "R2": {
+          "triangles": 178,
+          "vertices": 356,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.820000171661377,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29c363e93004952e8530dcd9fc78e1dea86b54dbe335d3e10ced21a287fdb321"
+        },
+        "frame": {
+          "triangles": 480,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            4.916257858276367,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "11c4e02f8ffdbfa8e9f41b445fda2863324af1e5f1b3b8a449beeae4fd90e65b"
+        },
+        "damaged": {
+          "triangles": 452,
+          "vertices": 904,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.820000171661377,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e80bf01dde7ab67e0e223456d0f98a270274db29c88c86b914e154386aeba873"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            0.7599999904632568,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "405307d6ebff926779dfd1ad67b65c3697cd143acbba0a2e794f6875535b37b7"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 33 x 25 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000841\u2013000850",
+    "design_scope": "Exterior only; healthcare-specialization medical supply facility architecture, generic sealed cargo, planted courts and reception proxies only; no pharmaceutical production, medical or biological procedures, or interior simulation."
+  },
+  "map_atlas": {
+    "file": "Medical_Supply_Facilities_085_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000841": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000842": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000843": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000844": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000845": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000846": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000847": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000848": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000849": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000850": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

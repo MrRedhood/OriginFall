@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 840.** 5040 named runtime meshes, plus 840 transparent map icons (all 840 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 870.** 5220 named runtime meshes, plus 870 transparent map icons (all 870 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 25. Combined primary asset count: 1252.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 25. Combined primary asset count: 1302.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -1593,7 +1593,7 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Treatment_Clinics_082.blend) · [Runtime GLB](../../assets/runtime/buildings/Treatment_Clinics_082.glb) · [Actual intact sheet](../../assets/qa/treatment_clinics_082_contact.jpg) · [Condition sheet](../../assets/qa/treatment_clinics_082_states.jpg) · [Distance LOD sheet](../../assets/qa/treatment_clinics_082_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Treatment_Clinics_082_map.png) · [QA manifest](../../assets/qa/treatment_clinics_082_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct L/U courts, two-story clinic, vault, separate pavilions, polygon reception, enclosed garden care and covered arrivals. Static exteriors, no medical procedures or game operation. No game simulation or physical-device FPS.
 
-**Lighting visuals:** 30 original LGT primaries, 137 static lit/off/medium/distant mesh nodes including mutually exclusive signal color states, five actual optional R0 flicker clips excluded from primary count. [Lighting status](lighting_status.md) and [crosswalk](lighting_visual_crosswalk.csv). No live lights, fuel, terrain illumination or physical-device FPS.
+**Lighting visuals:** 50 original LGT primaries, 241 static lit/off/medium/distant mesh nodes including mutually exclusive color states, seven actual optional R0 motion clips excluded from primary count. [Lighting status](lighting_status.md) and [crosswalk](lighting_visual_crosswalk.csv). No live lights, fuel, terrain illumination or physical-device FPS.
 
 
 
@@ -1633,6 +1633,63 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Diagnostic_Laboratories_084.blend) · [Runtime GLB](../../assets/runtime/buildings/Diagnostic_Laboratories_084.glb) · [Actual intact sheet](../../assets/qa/diagnostic_laboratories_084_contact.jpg) · [Condition sheet](../../assets/qa/diagnostic_laboratories_084_states.jpg) · [Distance LOD sheet](../../assets/qa/diagnostic_laboratories_084_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Diagnostic_Laboratories_084_map.png) · [QA manifest](../../assets/qa/diagnostic_laboratories_084_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct monitor, hip, shed and gable, transverse annex, faceted polygon, stepped tower twin wings, staggered triple volumes, sloping ribbon and terraced arrivals; exterior visual only, no scientific equipment or operational detail. No game simulation or physical-device FPS.
 
+
+
+## ✅ Created primary exterior shells (Batch 085: Medical supply facility exteriors)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000841 | Herbal Care Medical Supply Facility | 1770 | 436 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000842 | Midwifery Medical Supply Facility | 726 | 440 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000843 | Trauma Care Medical Supply Facility | 776 | 518 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000844 | Infection Control Medical Supply Facility | 714 | 468 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000845 | Dentistry Medical Supply Facility | 860 | 408 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000846 | Surgery Medical Supply Facility | 1152 | 482 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000847 | Maternal Care Medical Supply Facility | 1240 | 510 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000848 | Pediatrics Medical Supply Facility | 656 | 410 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000849 | Rehabilitation Medical Supply Facility | 568 | 394 | 178 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000850 | Emergency Care Medical Supply Facility | 542 | 440 | 178 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Medical_Supply_Facilities_085.blend) · [Runtime GLB](../../assets/runtime/buildings/Medical_Supply_Facilities_085.glb) · [Actual intact sheet](../../assets/qa/medical_supply_facilities_085_contact.jpg) · [Condition sheet](../../assets/qa/medical_supply_facilities_085_states.jpg) · [Distance LOD sheet](../../assets/qa/medical_supply_facilities_085_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Medical_Supply_Facilities_085_map.png) · [QA manifest](../../assets/qa/medical_supply_facilities_085_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct raised dry store, hip, sawtooth, separate monitor/shed, tall gable, vault, U court, polygon, terraced and faceted cargo shells; sealed generic cargo only, no operational medical systems. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 086: Teaching shelter exteriors)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000851 | Literacy Teaching Shelter | 878 | 336 | 176 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000852 | Numeracy Teaching Shelter | 408 | 322 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000853 | Agronomy Teaching Shelter | 1456 | 492 | 246 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000854 | Carpentry Teaching Shelter | 880 | 346 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000855 | Masonry Teaching Shelter | 682 | 314 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000856 | Metallurgy Teaching Shelter | 1324 | 500 | 158 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000857 | Navigation Teaching Shelter | 1000 | 418 | 118 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000858 | Medicine Teaching Shelter | 1142 | 426 | 176 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000859 | Engineering Teaching Shelter | 600 | 516 | 134 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000860 | Computing Teaching Shelter | 556 | 466 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Teaching_Shelters_086.blend) · [Runtime GLB](../../assets/runtime/buildings/Teaching_Shelters_086.glb) · [Actual intact sheet](../../assets/qa/teaching_shelters_086_contact.jpg) · [Condition sheet](../../assets/qa/teaching_shelters_086_states.jpg) · [Distance LOD sheet](../../assets/qa/teaching_shelters_086_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Teaching_Shelters_086_map.png) · [QA manifest](../../assets/qa/teaching_shelters_086_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Thatched literacy, octagonal study, raised agronomy garden, hipped carpentry, gambrel masonry, monitor metallurgy, elevated navigation, vault, sawtooth engineering and terraced computing; exterior visual props only. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 087: Apprenticeship workshop exteriors)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000861 | Literacy Apprenticeship Workshop | 1592 | 374 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000862 | Numeracy Apprenticeship Workshop | 950 | 342 | 98 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000863 | Agronomy Apprenticeship Workshop | 1060 | 424 | 200 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000864 | Carpentry Apprenticeship Workshop | 1642 | 624 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000865 | Masonry Apprenticeship Workshop | 1146 | 320 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000866 | Metallurgy Apprenticeship Workshop | 776 | 518 | 160 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000867 | Navigation Apprenticeship Workshop | 736 | 514 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000868 | Medicine Apprenticeship Workshop | 842 | 448 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000869 | Engineering Apprenticeship Workshop | 582 | 504 | 190 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000870 | Computing Apprenticeship Workshop | 496 | 490 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Apprenticeship_Workshops_087.blend) · [Runtime GLB](../../assets/runtime/buildings/Apprenticeship_Workshops_087.glb) · [Actual intact sheet](../../assets/qa/apprenticeship_workshops_087_contact.jpg) · [Condition sheet](../../assets/qa/apprenticeship_workshops_087_states.jpg) · [Distance LOD sheet](../../assets/qa/apprenticeship_workshops_087_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Apprenticeship_Workshops_087_map.png) · [QA manifest](../../assets/qa/apprenticeship_workshops_087_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct hip, round, gambrel, monitor, vault, sawtooth, tower, modern and other apprenticeship study/craft exteriors, corrected workyard paving. Static visual only. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000841 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000871 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

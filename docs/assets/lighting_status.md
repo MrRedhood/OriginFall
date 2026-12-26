@@ -1,6 +1,6 @@
 # Lighting exterior visual catalog
 
-120 source profiles, first 46 reviewed: 30 original primaries, six shared and ten host composition candidates; 74 pending review. No punctual lights; actual visual emission only.
+120 source profiles, first 79 reviewed: 50 original primaries, nine shared and 20 host/composition/UI candidates; 41 pending review. No punctual lights; actual visual emission only.
 ## Lighting 001 — primitive exterior night fixtures
 
 | Status | ID | Visual | R0 lit | R1 lit | R2 lit |
@@ -49,3 +49,35 @@ Four host/placement compositions are not unique primaries. Lit/off states share 
 | ✅ | LGT-000046 | Rail signal lamp — closed trackside visual signal housing and red/green alternate | 228 | 148 | 3 |
 
 Three shared visual aliases and five host/placement compositions are not unique primaries. Lit/off states share one opaque and one emission atlas; no real lights, runtime fuel, terrain illumination, or physical Android FPS verification.
+## Lighting 004 — modern exterior night infrastructure
+
+| Status | ID | Visual | R0 lit | R1 lit | R2 lit |
+|---|---|---|---:|---:|---:|
+| ✅ | LGT-000047 | Factory exterior bulkhead lamp — oval protective cast-cage wall light | 118 | 86 | cull |
+| ✅ | LGT-000048 | Early electric harbor beacon — small weathered mast-cap white beacon light module | 348 | 244 | 4 |
+| ✅ | LGT-000049 | Residential streetlight — warm downward swept neighborhood lamp | 296 | 184 | 4 |
+| ✅ | LGT-000050 | Highway mast light — tall multihead white-luminaire lighting mast | 316 | 248 | 4 |
+| ✅ | LGT-000051 | LED streetlight — flat cutoff LED head on narrow cantilever post | 214 | 134 | 4 |
+| ✅ | LGT-000052 | Solar streetlight — angled panel silhouette and compact off-grid lamp | 210 | 148 | 4 |
+| ✅ | LGT-000054 | Pedestrian crossing beacon — compact amber round safety-marker exterior on striped post | 126 | 86 | 4 |
+| ✅ | LGT-000055 | Traffic signal head — three separate visored red amber green exterior lenses | 90 | 66 | 4 |
+| ✅ | LGT-000057 | Bridge railing light — compact horizontal weatherproof linear rail fixture | 50 | 50 | cull |
+| ✅ | LGT-000058 | Park bollard lamp — short cylindrical outdoor diffuse lamp with cap | 300 | 168 | cull |
+
+One shared visual alias and one concealed host-pending profile are not unique primaries. Lit/off states share one opaque and one emission atlas; no real lights, runtime fuel, terrain illumination, or physical Android FPS verification.
+## Lighting 005 — exterior public and worksite night fixtures
+
+| Status | ID | Visual | R0 lit | R1 lit | R2 lit |
+|---|---|---|---:|---:|---:|
+| ✅ | LGT-000062 | Airport taxiway edge light — raised enclosed blue ground marker, alternate white visual | 288 | 180 | 4 |
+| ✅ | LGT-000065 | Emergency exit exterior lamp — closed green exterior light panel with neutral pictogram | 38 | 38 | cull |
+| ✅ | LGT-000066 | Security motion floodlight — closed twin rectangular lamps and small sensor cover | 108 | 96 | cull |
+| ✅ | LGT-000067 | Stadium exterior floodlight — stadium mast crown with rectangular high-density array | 264 | 140 | 4 |
+| ✅ | LGT-000068 | Construction site light tower — mobile closed trailer and telescoping exterior mast lamp | 268 | 202 | 4 |
+| ✅ | LGT-000069 | Porch ceiling lamp — shallow circular ceiling-mounted warm diffuser | 218 | 114 | cull |
+| ✅ | LGT-000070 | Doorway wall sconce — slim shielded bowed wall fixture | 46 | 46 | cull |
+| ✅ | LGT-000072 | Garden path marker — small hooded warm stake on garden pathway | 192 | 124 | cull |
+| ✅ | LGT-000073 | Courtyard string lights — drooping outdoor cable and distinct hanging bulb rhythm | 488 | 274 | 28 |
+| ✅ | LGT-000079 | Factory warning beacon — compact closed amber dome, optional red visual variant | 232 | 152 | 4 |
+
+Two shared visual aliases, seven host compositions and two host-shader pending profiles are not unique primaries. Lit/off states share one opaque and one emission atlas; no real lights, runtime fuel, terrain illumination, or physical Android FPS verification.
