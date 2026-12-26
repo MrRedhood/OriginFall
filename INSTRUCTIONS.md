@@ -77,6 +77,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - Wildlife (FAU-000002): [Asian elephant master](assets/blender/fauna/Asian_Elephant_MASTER.blend), [rigged Blender](assets/blender/fauna/Asian_Elephant_RIGGED.blend), [mobile](assets/runtime/fauna/Asian_Elephant_mobile.glb), [optional selected HQ](assets/runtime/fauna/Asian_Elephant_HQ.glb), [map icon](assets/runtime/map_icons/Asian_Elephant_map.png), [actual model QA](assets/qa/asian_elephant_contact.jpg), [actual pose QA](assets/qa/asian_elephant_poses.jpg), [manifest](assets/qa/asian_elephant_manifest.json). Adult male only. Use same authoring family with Asian argument, separate anatomy and retargeted bones. No gameplay or measured FPS.
 
+- [Batch 017 Blender source](assets/blender/buildings/Geological_Gathering_017.blend), [Android GLB](assets/runtime/buildings/Geological_Gathering_017.glb), [intact renders](assets/qa/geological_gathering_017_contact.jpg), [condition sheet](assets/qa/geological_gathering_017_states.jpg), [R3 map atlas](assets/runtime/map_icons/Geological_Gathering_017_map.png), [QA manifest](assets/qa/geological_gathering_017_manifest.json), [authoring script](assets/authoring/geological_gathering_017.py), [state QA render](assets/authoring/render_geological_gathering_017_states.py): BLD-000161–000170, Geological Gathering 017. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
