@@ -1,0 +1,1565 @@
+{
+  "pack": "Wood Sorting Yards 046",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000451",
+      "name": "Oak Sorting Yard",
+      "geometry_signature": "oak heavy hardwood orthogonal log court",
+      "material": "shared wood sorting yard natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000451 Oak Sorting Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000451_MASTER",
+          "triangles": 1452,
+          "vertices": 2850
+        },
+        "R0": {
+          "object": "BLD-000451_R0",
+          "triangles": 934,
+          "vertices": 1704
+        },
+        "R1": {
+          "object": "BLD-000451_R1",
+          "triangles": 396,
+          "vertices": 738
+        },
+        "R2": {
+          "object": "BLD-000451_R2",
+          "triangles": 192,
+          "vertices": 382
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000451_frame",
+          "triangles": 96
+        },
+        "damaged": {
+          "object": "BLD-000451_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-000451_ruined",
+          "triangles": 152
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 934,
+          "vertices": 1704,
+          "materials": 1,
+          "min_meters": [
+            -8.191948890686035,
+            -0.005545274820178747,
+            -6.183459281921387
+          ],
+          "max_meters": [
+            8.191690444946289,
+            3.5916385650634766,
+            6.182125568389893
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e674b0d610e59cebd7c75ba76d3b6776da1422f1b27e19aa88c05f5bbfe29eb9"
+        },
+        "R1": {
+          "triangles": 396,
+          "vertices": 738,
+          "materials": 1,
+          "min_meters": [
+            -8.191948890686035,
+            -0.005545274820178747,
+            -6.183459281921387
+          ],
+          "max_meters": [
+            8.191690444946289,
+            3.5966742038726807,
+            6.182125568389893
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "edcee787d229d01bd8809c7ff0e6fec7f717b5657942776694b62231b38245ff"
+        },
+        "R2": {
+          "triangles": 192,
+          "vertices": 382,
+          "materials": 1,
+          "min_meters": [
+            -8.191948890686035,
+            -0.005545274820178747,
+            -6.183459281921387
+          ],
+          "max_meters": [
+            8.191690444946289,
+            3.586721658706665,
+            6.182125568389893
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d62e17281711825889ee6ff7df3c6d8681f8d9f86e089ca8d02ae2646aeb3fbe"
+        },
+        "frame": {
+          "triangles": 96,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -8.191948890686035,
+            -0.005545274820178747,
+            -6.183459281921387
+          ],
+          "max_meters": [
+            8.191690444946289,
+            2.740000009536743,
+            6.182125568389893
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a7c5fa80bedf2d292e75de2bc4b80e7afbfd9081123b13301d888bf456f38b15"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 708,
+          "materials": 1,
+          "min_meters": [
+            -8.191948890686035,
+            -0.005545274820178747,
+            -6.183459281921387
+          ],
+          "max_meters": [
+            8.191690444946289,
+            3.4857985973358154,
+            6.182125568389893
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d80c0ab0c05476f40c7f59a5a42ad463ae9b1550e32939eaff463f278f31f5f"
+        },
+        "ruined": {
+          "triangles": 152,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -8.191948890686035,
+            -0.005545274820178747,
+            -6.183459281921387
+          ],
+          "max_meters": [
+            8.191690444946289,
+            0.699999988079071,
+            6.182125568389893
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "791aa999736e764eb3ab4c06851962a346197159646721aeebfa4b049c195a2d"
+        }
+      }
+    },
+    {
+      "id": "BLD-000452",
+      "name": "Pine Sorting Yard",
+      "geometry_signature": "long pine log lanes and broad receiving shade",
+      "material": "shared wood sorting yard natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000452 Pine Sorting Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000452_MASTER",
+          "triangles": 862,
+          "vertices": 1472
+        },
+        "R0": {
+          "object": "BLD-000452_R0",
+          "triangles": 850,
+          "vertices": 1448
+        },
+        "R1": {
+          "object": "BLD-000452_R1",
+          "triangles": 388,
+          "vertices": 716
+        },
+        "R2": {
+          "object": "BLD-000452_R2",
+          "triangles": 170,
+          "vertices": 340
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000452_frame",
+          "triangles": 84
+        },
+        "damaged": {
+          "object": "BLD-000452_damaged",
+          "triangles": 388
+        },
+        "ruined": {
+          "object": "BLD-000452_ruined",
+          "triangles": 156
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 850,
+          "vertices": 1448,
+          "materials": 1,
+          "min_meters": [
+            -9.136643409729004,
+            -0.017435014247894287,
+            -6.385735988616943
+          ],
+          "max_meters": [
+            9.140911102294922,
+            3.1585896015167236,
+            6.391410827636719
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2414ce35902244097384ea30d8c75d095e87dc9bb3d925e6188b8e963884340c"
+        },
+        "R1": {
+          "triangles": 388,
+          "vertices": 716,
+          "materials": 1,
+          "min_meters": [
+            -9.136643409729004,
+            -0.017435014247894287,
+            -6.385735988616943
+          ],
+          "max_meters": [
+            9.140911102294922,
+            3.1575872898101807,
+            6.391410827636719
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "572ba59b1f8a5c04170462d300896919fb447590c296470ab027a8ded1bb7583"
+        },
+        "R2": {
+          "triangles": 170,
+          "vertices": 340,
+          "materials": 1,
+          "min_meters": [
+            -9.136643409729004,
+            -0.017435014247894287,
+            -6.385735988616943
+          ],
+          "max_meters": [
+            9.140911102294922,
+            3.154850721359253,
+            6.391410827636719
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "885fae2293f83e9370827e3a9ec942322753e956783039c0283d5d46c1cff1de"
+        },
+        "frame": {
+          "triangles": 84,
+          "vertices": 168,
+          "materials": 1,
+          "min_meters": [
+            -9.136643409729004,
+            -0.017435014247894287,
+            -6.385735988616943
+          ],
+          "max_meters": [
+            9.140911102294922,
+            2.7899999618530273,
+            6.391410827636719
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d3878a03d665fe49fe3123abc7446b9945192b95850997cc889ec0a9bf8b28a"
+        },
+        "damaged": {
+          "triangles": 388,
+          "vertices": 716,
+          "materials": 1,
+          "min_meters": [
+            -9.136643409729004,
+            -0.017435014247894287,
+            -6.385735988616943
+          ],
+          "max_meters": [
+            9.140911102294922,
+            3.1575872898101807,
+            6.391410827636719
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73260542b93808db4ea59f5030f912c838ba0d6b5c0b77e1b83b2f36d9badb38"
+        },
+        "ruined": {
+          "triangles": 156,
+          "vertices": 300,
+          "materials": 1,
+          "min_meters": [
+            -9.136643409729004,
+            -0.017435014247894287,
+            -6.385735988616943
+          ],
+          "max_meters": [
+            9.140911102294922,
+            0.699999988079071,
+            6.391410827636719
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f634f91a812a8357456a0254ab6f6bd6878580e778415a0ee8b159118caf323"
+        }
+      }
+    },
+    {
+      "id": "BLD-000453",
+      "name": "Birch Sorting Yard",
+      "geometry_signature": "birch pale short-log yard and small weigh office",
+      "material": "shared wood sorting yard natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000453 Birch Sorting Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000453_MASTER",
+          "triangles": 1148,
+          "vertices": 2070
+        },
+        "R0": {
+          "object": "BLD-000453_R0",
+          "triangles": 1124,
+          "vertices": 2022
+        },
+        "R1": {
+          "object": "BLD-000453_R1",
+          "triangles": 400,
+          "vertices": 750
+        },
+        "R2": {
+          "object": "BLD-000453_R2",
+          "triangles": 176,
+          "vertices": 354
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000453_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000453_damaged",
+          "triangles": 412
+        },
+        "ruined": {
+          "object": "BLD-000453_ruined",
+          "triangles": 196
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1124,
+          "vertices": 2022,
+          "materials": 1,
+          "min_meters": [
+            -7.7910003662109375,
+            -0.004020704887807369,
+            -6.146449565887451
+          ],
+          "max_meters": [
+            7.79375696182251,
+            3.695244789123535,
+            6.137790203094482
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c92c59b6570fff8aa8c7d636277dda0cf866ced6ea8d8bed5abceb6df3d085d4"
+        },
+        "R1": {
+          "triangles": 400,
+          "vertices": 750,
+          "materials": 1,
+          "min_meters": [
+            -7.7910003662109375,
+            -0.004020704887807369,
+            -6.146449565887451
+          ],
+          "max_meters": [
+            7.79375696182251,
+            3.693645477294922,
+            6.137790203094482
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cca9a177b1d2b4c0836b879f12252fe35fa88e88678524fe0aa2c38a847d1ba3"
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 354,
+          "materials": 1,
+          "min_meters": [
+            -7.7910003662109375,
+            -0.004020704887807369,
+            -6.146449565887451
+          ],
+          "max_meters": [
+            7.79375696182251,
+            3.6971423625946045,
+            6.137790203094482
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a07ee6fb67a89487c2cb8df897e5f2e2998868d22458ac05f2c5f8dff0c753e6"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -7.7910003662109375,
+            -0.004020704887807369,
+            -6.146449565887451
+          ],
+          "max_meters": [
+            7.79375696182251,
+            2.879009246826172,
+            6.137790203094482
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00da1a82fbe75d85c46c1d72b59c505ad2b9ca1ac80752123bc8b1d65a365465"
+        },
+        "damaged": {
+          "triangles": 412,
+          "vertices": 774,
+          "materials": 1,
+          "min_meters": [
+            -7.7910003662109375,
+            -0.004020704887807369,
+            -6.146449565887451
+          ],
+          "max_meters": [
+            7.79375696182251,
+            3.6971423625946045,
+            6.137790203094482
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "13b90e790c959b30e7f10a23b7a6a2b9479481ed602a48e7ecb968d8f180573f"
+        },
+        "ruined": {
+          "triangles": 196,
+          "vertices": 378,
+          "materials": 1,
+          "min_meters": [
+            -7.7910003662109375,
+            -0.004020704887807369,
+            -6.146449565887451
+          ],
+          "max_meters": [
+            7.79375696182251,
+            0.75,
+            6.137790203094482
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "333e7ea06410ed17deb7919f8ee6edc76648707f39d9c80058e98bb68001546b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000454",
+      "name": "Bamboo Sorting Yard",
+      "geometry_signature": "long slim bamboo bundles under wide pavilion",
+      "material": "shared wood sorting yard natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000454 Bamboo Sorting Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000454_MASTER",
+          "triangles": 1734,
+          "vertices": 3684
+        },
+        "R0": {
+          "object": "BLD-000454_R0",
+          "triangles": 1036,
+          "vertices": 1998
+        },
+        "R1": {
+          "object": "BLD-000454_R1",
+          "triangles": 408,
+          "vertices": 762
+        },
+        "R2": {
+          "object": "BLD-000454_R2",
+          "triangles": 204,
+          "vertices": 406
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000454_frame",
+          "triangles": 84
+        },
+        "damaged": {
+          "object": "BLD-000454_damaged",
+          "triangles": 392
+        },
+        "ruined": {
+          "object": "BLD-000454_ruined",
+          "triangles": 188
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1036,
+          "vertices": 1998,
+          "materials": 1,
+          "min_meters": [
+            -7.983212947845459,
+            -0.015323182567954063,
+            -5.939168930053711
+          ],
+          "max_meters": [
+            7.987296104431152,
+            3.876971483230591,
+            5.944033622741699
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85c074c6b2d79b29ba0ece7f69110d06d75145d3025caf61be5dccac03ebb5fe"
+        },
+        "R1": {
+          "triangles": 408,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -7.983212947845459,
+            -0.015323182567954063,
+            -5.939168930053711
+          ],
+          "max_meters": [
+            7.987296104431152,
+            3.8763277530670166,
+            5.944033622741699
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8020684f1fe931760543f3988a0e2aa5d679104ad69e3b5a0ff962743a8e2f5d"
+        },
+        "R2": {
+          "triangles": 204,
+          "vertices": 406,
+          "materials": 1,
+          "min_meters": [
+            -7.983212947845459,
+            -0.015323182567954063,
+            -5.939168930053711
+          ],
+          "max_meters": [
+            7.987296104431152,
+            3.8744707107543945,
+            5.944033622741699
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d667bbd8e7448946ceb8a8544865360ea82ec4754e21d0d85a765e29e8dda1a"
+        },
+        "frame": {
+          "triangles": 84,
+          "vertices": 168,
+          "materials": 1,
+          "min_meters": [
+            -7.983212947845459,
+            -0.015323182567954063,
+            -5.939168930053711
+          ],
+          "max_meters": [
+            7.987296104431152,
+            2.7899999618530273,
+            5.944033622741699
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6590823f95f2e5ce672163da012bc24d351cd35582dbb5cbda904fd24108e90"
+        },
+        "damaged": {
+          "triangles": 392,
+          "vertices": 732,
+          "materials": 1,
+          "min_meters": [
+            -7.983212947845459,
+            -0.015323182567954063,
+            -5.939168930053711
+          ],
+          "max_meters": [
+            7.987296104431152,
+            3.768127202987671,
+            5.944033622741699
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "25bc0a7ee3137990e480e00283014503fc8eb9154bc2e67ec12606f025830f09"
+        },
+        "ruined": {
+          "triangles": 188,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -7.983212947845459,
+            -0.015323182567954063,
+            -5.939168930053711
+          ],
+          "max_meters": [
+            7.987296104431152,
+            0.699999988079071,
+            5.944033622741699
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "79797e394df4ffe83f1a3a48d020158ddd4c5529f070bbb1bb6087f4939abfab"
+        }
+      }
+    },
+    {
+      "id": "BLD-000455",
+      "name": "Cedar Sorting Yard",
+      "geometry_signature": "cedar reddish logs and plank deck",
+      "material": "shared wood sorting yard natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000455 Cedar Sorting Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000455_MASTER",
+          "triangles": 2204,
+          "vertices": 4608
+        },
+        "R0": {
+          "object": "BLD-000455_R0",
+          "triangles": 1554,
+          "vertices": 3078
+        },
+        "R1": {
+          "object": "BLD-000455_R1",
+          "triangles": 386,
+          "vertices": 740
+        },
+        "R2": {
+          "object": "BLD-000455_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000455_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000455_damaged",
+          "triangles": 382
+        },
+        "ruined": {
+          "object": "BLD-000455_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1554,
+          "vertices": 3078,
+          "materials": 1,
+          "min_meters": [
+            -8.292981147766113,
+            0.007672933861613274,
+            -6.397017955780029
+          ],
+          "max_meters": [
+            8.287989616394043,
+            4.036999702453613,
+            6.371392726898193
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "265f0dcc228ddc5b2a75c23ee38c079327d2ebe2ae62e17551088e641c551f9d"
+        },
+        "R1": {
+          "triangles": 386,
+          "vertices": 740,
+          "materials": 1,
+          "min_meters": [
+            -8.292981147766113,
+            0.007672933861613274,
+            -6.397017955780029
+          ],
+          "max_meters": [
+            8.287989616394043,
+            4.04320764541626,
+            6.371392726898193
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96563f1b939cb1eb8bdd92abff1f16554b966326a08e7c49484f94a3663b7544"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -8.292981147766113,
+            0.007672933861613274,
+            -6.397017955780029
+          ],
+          "max_meters": [
+            8.287989616394043,
+            4.04320764541626,
+            6.371392726898193
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb9ba1cfa5770c87844bcf19d7613d042bdcfb5ab769f63f2af8cca4aa2d1918"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -8.292981147766113,
+            0.007672933861613274,
+            -6.397017955780029
+          ],
+          "max_meters": [
+            8.287989616394043,
+            2.9773404598236084,
+            6.371392726898193
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dbccb3d06b46f268bf62e42b902e14cd768d4823dfbf6530534b561d86a067f4"
+        },
+        "damaged": {
+          "triangles": 382,
+          "vertices": 734,
+          "materials": 1,
+          "min_meters": [
+            -8.292981147766113,
+            0.007672933861613274,
+            -6.397017955780029
+          ],
+          "max_meters": [
+            8.287989616394043,
+            3.9355876445770264,
+            6.371392726898193
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1fcf6c4ebe4731ee46b31a0ee3d151ef659a3982ccd1522dc35663cd28fb5c4f"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -8.292981147766113,
+            0.007672933861613274,
+            -6.397017955780029
+          ],
+          "max_meters": [
+            8.287989616394043,
+            0.75,
+            6.371392726898193
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "748896f40efd5481e43fca5fb0c27f613523af246fbf93fd9a43f7bd6db5ede4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000456",
+      "name": "Teak Sorting Yard",
+      "geometry_signature": "teak two zones of protected hardwood stock",
+      "material": "shared wood sorting yard natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000456 Teak Sorting Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000456_MASTER",
+          "triangles": 1132,
+          "vertices": 2170
+        },
+        "R0": {
+          "object": "BLD-000456_R0",
+          "triangles": 1096,
+          "vertices": 2098
+        },
+        "R1": {
+          "object": "BLD-000456_R1",
+          "triangles": 314,
+          "vertices": 610
+        },
+        "R2": {
+          "object": "BLD-000456_R2",
+          "triangles": 140,
+          "vertices": 282
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000456_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000456_damaged",
+          "triangles": 309
+        },
+        "ruined": {
+          "object": "BLD-000456_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1096,
+          "vertices": 2098,
+          "materials": 1,
+          "min_meters": [
+            -8.446389198303223,
+            -0.017080407589673996,
+            -6.535159111022949
+          ],
+          "max_meters": [
+            8.425816535949707,
+            4.504479885101318,
+            6.546280384063721
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b46d2c48d304d916b1ef9b6932fcb8703e43b99579d5fcf3b10a19cfa5dd4a8"
+        },
+        "R1": {
+          "triangles": 314,
+          "vertices": 610,
+          "materials": 1,
+          "min_meters": [
+            -8.446389198303223,
+            -0.017080407589673996,
+            -6.535159111022949
+          ],
+          "max_meters": [
+            8.425816535949707,
+            4.504479885101318,
+            6.546280384063721
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7522519abcf1be9f047c1ebb38084ecb70a3c68ce86358bc8cdc86392b04b3b7"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -8.446389198303223,
+            -0.017080407589673996,
+            -6.535159111022949
+          ],
+          "max_meters": [
+            8.425816535949707,
+            4.500606060028076,
+            6.546280384063721
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "276acb3be06a5ba780c6437b93c147c93886e906164265f2ecb3dab3f5771d3a"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -8.446389198303223,
+            -0.017080407589673996,
+            -6.535159111022949
+          ],
+          "max_meters": [
+            8.425816535949707,
+            3.3367433547973633,
+            6.546280384063721
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26436d7fc6498bf6ba902fd7a6db951854759dc233bbfa02260000fabf7a9d48"
+        },
+        "damaged": {
+          "triangles": 309,
+          "vertices": 599,
+          "materials": 1,
+          "min_meters": [
+            -8.446389198303223,
+            -0.017080407589673996,
+            -6.535159111022949
+          ],
+          "max_meters": [
+            8.425816535949707,
+            4.500606060028076,
+            6.546280384063721
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e0266cbabe353bda7921b9056b39935042787e56d6f69fce19b976ec6ada697"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -8.446389198303223,
+            -0.017080407589673996,
+            -6.535159111022949
+          ],
+          "max_meters": [
+            8.425816535949707,
+            0.75,
+            6.546280384063721
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "30c447cdf31a35884db37a1e76d98bdb360355ec290af913067ed3edf68a9713"
+        }
+      }
+    },
+    {
+      "id": "BLD-000457",
+      "name": "Palm Sorting Yard",
+      "geometry_signature": "palm rough stem sections and open paired shelters",
+      "material": "shared wood sorting yard natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000457 Palm Sorting Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000457_MASTER",
+          "triangles": 1588,
+          "vertices": 3188
+        },
+        "R0": {
+          "object": "BLD-000457_R0",
+          "triangles": 1046,
+          "vertices": 1982
+        },
+        "R1": {
+          "object": "BLD-000457_R1",
+          "triangles": 436,
+          "vertices": 830
+        },
+        "R2": {
+          "object": "BLD-000457_R2",
+          "triangles": 218,
+          "vertices": 434
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000457_frame",
+          "triangles": 156
+        },
+        "damaged": {
+          "object": "BLD-000457_damaged",
+          "triangles": 420
+        },
+        "ruined": {
+          "object": "BLD-000457_ruined",
+          "triangles": 204
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1046,
+          "vertices": 1982,
+          "materials": 1,
+          "min_meters": [
+            -7.322352886199951,
+            -0.019888030365109444,
+            -5.995627403259277
+          ],
+          "max_meters": [
+            7.335816383361816,
+            3.5431716442108154,
+            5.98764705657959
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01f5e8f81e038b8ea7b9dc6dd926128b47602e00ed629197d1f1e6b55ab5bfae"
+        },
+        "R1": {
+          "triangles": 436,
+          "vertices": 830,
+          "materials": 1,
+          "min_meters": [
+            -7.322352886199951,
+            -0.019888030365109444,
+            -5.995627403259277
+          ],
+          "max_meters": [
+            7.335816383361816,
+            3.557809829711914,
+            5.98764705657959
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51f10416dc24d2cd3d0072aba2fb89d80e7c3e27e5138abb9c4218b682170e1a"
+        },
+        "R2": {
+          "triangles": 218,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -7.322352886199951,
+            -0.019888030365109444,
+            -5.995627403259277
+          ],
+          "max_meters": [
+            7.335816383361816,
+            3.555802583694458,
+            5.98764705657959
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b39d942e8dcd6a965b398df38309e2db2f6414acc7d7739e0304a830caf7647d"
+        },
+        "frame": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -7.322352886199951,
+            -0.019888030365109444,
+            -5.995627403259277
+          ],
+          "max_meters": [
+            7.335816383361816,
+            2.740000009536743,
+            5.98764705657959
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5182b37a491a5424e6f769878635f7d47cddda205073006d02b1d671e8ee5a26"
+        },
+        "damaged": {
+          "triangles": 420,
+          "vertices": 800,
+          "materials": 1,
+          "min_meters": [
+            -7.322352886199951,
+            -0.019888030365109444,
+            -5.995627403259277
+          ],
+          "max_meters": [
+            7.335816383361816,
+            3.441748857498169,
+            5.98764705657959
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "117fb5c3585eb822e916ffefb623083a25cf2f3d9c903e0cdb2edee7b4a80c73"
+        },
+        "ruined": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -7.322352886199951,
+            -0.019888030365109444,
+            -5.995627403259277
+          ],
+          "max_meters": [
+            7.335816383361816,
+            0.699999988079071,
+            5.98764705657959
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "932494daada90b09299d9bb4ab1ce05fd0e7821bae33a6bc211ff8f6c0755402"
+        }
+      }
+    },
+    {
+      "id": "BLD-000458",
+      "name": "Willow Sorting Yard",
+      "geometry_signature": "willow slim pole bundle court with low enclosure",
+      "material": "shared wood sorting yard natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000458 Willow Sorting Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000458_MASTER",
+          "triangles": 890,
+          "vertices": 1602
+        },
+        "R0": {
+          "object": "BLD-000458_R0",
+          "triangles": 878,
+          "vertices": 1578
+        },
+        "R1": {
+          "object": "BLD-000458_R1",
+          "triangles": 292,
+          "vertices": 546
+        },
+        "R2": {
+          "object": "BLD-000458_R2",
+          "triangles": 138,
+          "vertices": 278
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000458_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-000458_damaged",
+          "triangles": 304
+        },
+        "ruined": {
+          "object": "BLD-000458_ruined",
+          "triangles": 196
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 878,
+          "vertices": 1578,
+          "materials": 1,
+          "min_meters": [
+            -6.425343990325928,
+            -0.013391091488301754,
+            -5.746833324432373
+          ],
+          "max_meters": [
+            6.435404300689697,
+            3.4438233375549316,
+            5.749406337738037
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d118f3f5ad14e509ba76dc2fb21c4602da31bc86fee03b8a1238bd60b4e9ecd6"
+        },
+        "R1": {
+          "triangles": 292,
+          "vertices": 546,
+          "materials": 1,
+          "min_meters": [
+            -6.425343990325928,
+            -0.013391091488301754,
+            -5.746833324432373
+          ],
+          "max_meters": [
+            6.435404300689697,
+            3.437941789627075,
+            5.749406337738037
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "944ba026d5ad53e95895aa1abdb3c055994eb7b78407c4c7b7afb3c88f32abaa"
+        },
+        "R2": {
+          "triangles": 138,
+          "vertices": 278,
+          "materials": 1,
+          "min_meters": [
+            -6.425343990325928,
+            -0.013391091488301754,
+            -5.746833324432373
+          ],
+          "max_meters": [
+            6.435404300689697,
+            3.445180892944336,
+            5.749406337738037
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "187c9b938bc85de2cd719e477c3ff82a6c08e42b2b87a19208e460e515b7af03"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -6.425343990325928,
+            -0.013391091488301754,
+            -5.746833324432373
+          ],
+          "max_meters": [
+            6.435404300689697,
+            2.636826276779175,
+            5.749406337738037
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b3705880be371360a32e022408d86e1450c0e4c33d71084f04da7506b2e9b727"
+        },
+        "damaged": {
+          "triangles": 304,
+          "vertices": 570,
+          "materials": 1,
+          "min_meters": [
+            -6.425343990325928,
+            -0.013391091488301754,
+            -5.746833324432373
+          ],
+          "max_meters": [
+            6.435404300689697,
+            3.44582200050354,
+            5.749406337738037
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "304e18cc71f368b44e88e11d297a80df864caca653d8af3f593ea1c3fb7ca478"
+        },
+        "ruined": {
+          "triangles": 196,
+          "vertices": 378,
+          "materials": 1,
+          "min_meters": [
+            -6.425343990325928,
+            -0.013391091488301754,
+            -5.746833324432373
+          ],
+          "max_meters": [
+            6.435404300689697,
+            0.699999988079071,
+            5.749406337738037
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aae4b63ab60417b6dc13534d6f5260ffb615d349a4e7f2b15d7efe8353a109c4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000459",
+      "name": "Cork Sorting Yard",
+      "geometry_signature": "cork flattened bark stocks and narrow covered staging",
+      "material": "shared wood sorting yard natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000459 Cork Sorting Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000459_MASTER",
+          "triangles": 2144,
+          "vertices": 4596
+        },
+        "R0": {
+          "object": "BLD-000459_R0",
+          "triangles": 1510,
+          "vertices": 3114
+        },
+        "R1": {
+          "object": "BLD-000459_R1",
+          "triangles": 298,
+          "vertices": 596
+        },
+        "R2": {
+          "object": "BLD-000459_R2",
+          "triangles": 136,
+          "vertices": 272
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000459_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000459_damaged",
+          "triangles": 294
+        },
+        "ruined": {
+          "object": "BLD-000459_ruined",
+          "triangles": 212
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1510,
+          "vertices": 3114,
+          "materials": 1,
+          "min_meters": [
+            -6.749694347381592,
+            -0.012960169464349747,
+            -6.192195892333984
+          ],
+          "max_meters": [
+            6.748181343078613,
+            3.838955879211426,
+            6.1952643394470215
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6e076419ba62bd696f66289b07b86d34e041c13d679be62fc9c743617360732"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 596,
+          "materials": 1,
+          "min_meters": [
+            -6.749694347381592,
+            -0.012960169464349747,
+            -6.192195892333984
+          ],
+          "max_meters": [
+            6.748181343078613,
+            3.8253254890441895,
+            6.1952643394470215
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e7c10428f22d7d9771d3cb8f665be9370cded86d8f52143d6032ace140fe4ed1"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 272,
+          "materials": 1,
+          "min_meters": [
+            -6.749694347381592,
+            -0.012960169464349747,
+            -6.192195892333984
+          ],
+          "max_meters": [
+            6.748181343078613,
+            3.8253254890441895,
+            6.1952643394470215
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "77734e567207cec597c740d30c47aa187040c692c30228b002f9dc7b2c3a4efc"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -6.749694347381592,
+            -0.012960169464349747,
+            -6.192195892333984
+          ],
+          "max_meters": [
+            6.748181343078613,
+            2.833284854888916,
+            6.1952643394470215
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f2bd252a094d6f873c3ca7a00663194017246bc54ac10f67afe14a51aa8905c6"
+        },
+        "damaged": {
+          "triangles": 294,
+          "vertices": 590,
+          "materials": 1,
+          "min_meters": [
+            -6.749694347381592,
+            -0.012960169464349747,
+            -6.192195892333984
+          ],
+          "max_meters": [
+            6.748181343078613,
+            3.72624135017395,
+            6.1952643394470215
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ac592894979a20f5d2ed9e3f132e13a2fa259dcefdfd5b6020a778057aac36d"
+        },
+        "ruined": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -6.749694347381592,
+            -0.012960169464349747,
+            -6.192195892333984
+          ],
+          "max_meters": [
+            6.748181343078613,
+            0.75,
+            6.1952643394470215
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "942d6433ead087705c3146a6fea61313510e935d7f7c4864c51eae2a0c81e0d1"
+        }
+      }
+    },
+    {
+      "id": "BLD-000460",
+      "name": "Recycled Wood Sorting Yard",
+      "geometry_signature": "urban recycled wood sorting and segregated scrap and depot",
+      "material": "shared wood sorting yard natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000460 Recycled Wood Sorting Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000460_MASTER",
+          "triangles": 2518,
+          "vertices": 5180
+        },
+        "R0": {
+          "object": "BLD-000460_R0",
+          "triangles": 1956,
+          "vertices": 3902
+        },
+        "R1": {
+          "object": "BLD-000460_R1",
+          "triangles": 436,
+          "vertices": 858
+        },
+        "R2": {
+          "object": "BLD-000460_R2",
+          "triangles": 180,
+          "vertices": 358
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000460_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000460_damaged",
+          "triangles": 444
+        },
+        "ruined": {
+          "object": "BLD-000460_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1956,
+          "vertices": 3902,
+          "materials": 1,
+          "min_meters": [
+            -10.498805046081543,
+            -0.003492647549137473,
+            -7.591046333312988
+          ],
+          "max_meters": [
+            10.493927001953125,
+            5.392613887786865,
+            7.596855640411377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e6a807e74fa7fc0709d72a9a90080d98b25745ed5c319b8320dc097681e1624"
+        },
+        "R1": {
+          "triangles": 436,
+          "vertices": 858,
+          "materials": 1,
+          "min_meters": [
+            -10.498805046081543,
+            -0.003492647549137473,
+            -7.591046333312988
+          ],
+          "max_meters": [
+            10.493927001953125,
+            5.380629539489746,
+            7.596855640411377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f3982a1184fcaed57d8c13b856cb805e1c665a3232707a14bf107fc569700549"
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 358,
+          "materials": 1,
+          "min_meters": [
+            -10.498805046081543,
+            -0.003492647549137473,
+            -7.591046333312988
+          ],
+          "max_meters": [
+            10.493927001953125,
+            5.380629539489746,
+            7.596855640411377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef03e1540282ad727a29d9238b106bf5727237308ad745743a72bd46cd3c70f3"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -10.498805046081543,
+            -0.003492647549137473,
+            -7.591046333312988
+          ],
+          "max_meters": [
+            10.493927001953125,
+            3.9669508934020996,
+            7.596855640411377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "621d52caaf1e156e9108f4a82ee7853482c6c518279a09cac8f1b9dffb27673a"
+        },
+        "damaged": {
+          "triangles": 444,
+          "vertices": 876,
+          "materials": 1,
+          "min_meters": [
+            -10.498805046081543,
+            -0.003492647549137473,
+            -7.591046333312988
+          ],
+          "max_meters": [
+            10.493927001953125,
+            5.284958839416504,
+            7.596855640411377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb33e465bbf84ef73ebe1a0c1f7da6bb6e76e6d50c5fc1811fe539c4e7ba2e03"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -10.498805046081543,
+            -0.003492647549137473,
+            -7.591046333312988
+          ],
+          "max_meters": [
+            10.493927001953125,
+            0.75,
+            7.596855640411377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a72785804de72afa859f61eb285e94ab18a98fec3e3543f01e3ce07761a5d00d"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual master/near, sequential frame/damaged/ruined and R0/R1/R2 sheets reviewed: distinct shed/warehouse footprints, yard arrangements, roof profiles, bark palettes and stock geometry; distance silhouettes retained. No physical Android benchmark.",
+    "lod_visual_sheet": "assets/qa/wood_sorting_yards_046_lods.jpg"
+  },
+  "map_atlas": {
+    "file": "Wood_Sorting_Yards_046_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000451": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000452": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000453": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000454": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000455": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000456": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000457": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000458": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000459": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000460": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent background"
+  }
+}

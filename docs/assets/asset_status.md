@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 450.** 2700 named runtime meshes, plus 450 transparent map icons (all 450 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 460.** 2760 named runtime meshes, plus 460 transparent map icons (all 460 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 7. Combined primary asset count: 587.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 7. Combined primary asset count: 597.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 130.** 780 named runtime botanical meshes and 130 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -861,6 +861,24 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 
 [Blender source](../../assets/blender/buildings/Textile_Finishing_Works_045.blend) · [Runtime GLB](../../assets/runtime/buildings/Textile_Finishing_Works_045.glb) · [Actual intact contact sheet](../../assets/qa/textile_finishing_works_045_contact.jpg) · [Actual condition sheet](../../assets/qa/textile_finishing_works_045_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Textile_Finishing_Works_045_map.png) · [QA manifest](../../assets/qa/textile_finishing_works_045_manifest.json) · [Authoring script](../../assets/authoring/textile_finishing_works_045.py) · [State QA render](../../assets/authoring/render_textile_finishing_works_045_states.py). 10 primary assets; R0 772–2326 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
+
+## ✅ Created primary exterior shells (Batch 046: Wood Sorting Yards 046)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000451 | Oak Sorting Yard | 934 | 396 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000452 | Pine Sorting Yard | 850 | 388 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000453 | Birch Sorting Yard | 1124 | 400 | 176 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000454 | Bamboo Sorting Yard | 1036 | 408 | 204 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000455 | Cedar Sorting Yard | 1554 | 386 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000456 | Teak Sorting Yard | 1096 | 314 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000457 | Palm Sorting Yard | 1046 | 436 | 218 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000458 | Willow Sorting Yard | 878 | 292 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000459 | Cork Sorting Yard | 1510 | 298 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000460 | Recycled Wood Sorting Yard | 1956 | 436 | 180 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Wood_Sorting_Yards_046.blend) · [Runtime GLB](../../assets/runtime/buildings/Wood_Sorting_Yards_046.glb) · [Actual intact contact sheet](../../assets/qa/wood_sorting_yards_046_contact.jpg) · [Actual condition sheet](../../assets/qa/wood_sorting_yards_046_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Wood_Sorting_Yards_046_map.png) · [QA manifest](../../assets/qa/wood_sorting_yards_046_manifest.json) · [Authoring script](../../assets/authoring/wood_sorting_yards_046.py) · [State QA render](../../assets/authoring/render_wood_sorting_yards_046_states.py) · [LOD QA sheet](../../assets/qa/wood_sorting_yards_046_lods.jpg). 10 primary assets; R0 850–1956 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000451 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000461 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

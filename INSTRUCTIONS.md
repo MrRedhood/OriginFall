@@ -207,6 +207,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 045 Blender source](assets/blender/buildings/Textile_Finishing_Works_045.blend), [Android GLB](assets/runtime/buildings/Textile_Finishing_Works_045.glb), [intact renders](assets/qa/textile_finishing_works_045_contact.jpg), [condition sheet](assets/qa/textile_finishing_works_045_states.jpg), [R3 map atlas](assets/runtime/map_icons/Textile_Finishing_Works_045_map.png), [QA manifest](assets/qa/textile_finishing_works_045_manifest.json), [authoring script](assets/authoring/textile_finishing_works_045.py), [state QA render](assets/authoring/render_textile_finishing_works_045_states.py): BLD-000441–000450, Textile Finishing Works 045. Use named meshes, not entire library scene; no game simulation.
 
+- [Batch 046 Blender source](assets/blender/buildings/Wood_Sorting_Yards_046.blend), [Android GLB](assets/runtime/buildings/Wood_Sorting_Yards_046.glb), [intact renders](assets/qa/wood_sorting_yards_046_contact.jpg), [condition sheet](assets/qa/wood_sorting_yards_046_states.jpg), [R3 map atlas](assets/runtime/map_icons/Wood_Sorting_Yards_046_map.png), [QA manifest](assets/qa/wood_sorting_yards_046_manifest.json), [authoring script](assets/authoring/wood_sorting_yards_046.py), [state QA render](assets/authoring/render_wood_sorting_yards_046_states.py), [LOD QA sheet](assets/qa/wood_sorting_yards_046_lods.jpg), [LOD render script](assets/authoring/render_wood_sorting_yards_046_lods.py): BLD-000451–000460, Wood Sorting Yards 046. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
