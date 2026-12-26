@@ -1,0 +1,1573 @@
+{
+  "pack": "Raised Shore Cottages 121",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001201",
+      "name": "Tropical Palm Raised Shore Cottage",
+      "geometry_signature": "Tropical high hip thatch reed cottage with contextual palm",
+      "material": "shared raised shore cottage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001201 Tropical Palm Raised Shore Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001201_MASTER",
+          "triangles": 546,
+          "vertices": 1084
+        },
+        "R0": {
+          "object": "BLD-001201_R0",
+          "triangles": 546,
+          "vertices": 1084
+        },
+        "R1": {
+          "object": "BLD-001201_R1",
+          "triangles": 362,
+          "vertices": 720
+        },
+        "R2": {
+          "object": "BLD-001201_R2",
+          "triangles": 86,
+          "vertices": 174
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001201_frame",
+          "triangles": 298
+        },
+        "damaged": {
+          "object": "BLD-001201_damaged",
+          "triangles": 369
+        },
+        "ruined": {
+          "object": "BLD-001201_ruined",
+          "triangles": 142
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 546,
+          "vertices": 1084,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.010900000110268593,
+            -7.0
+          ],
+          "max_meters": [
+            7.5,
+            5.197866439819336,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a858bffeeaaeda1b5c2f7736da6b10c240642196766bb4cffb9f9b9acdd51ebf"
+        },
+        "R1": {
+          "triangles": 362,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.010900000110268593,
+            -7.0
+          ],
+          "max_meters": [
+            7.5,
+            5.197866439819336,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f9381e8f8808026b673a7388455428313ed6db89b70e6919a2694b61a0133e2"
+        },
+        "R2": {
+          "triangles": 86,
+          "vertices": 174,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            7.5,
+            5.196385860443115,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc3931d6455d5b102fe9602c3c66cb787fb22bf9ece4a971e2fd4e357166081a"
+        },
+        "frame": {
+          "triangles": 298,
+          "vertices": 578,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            7.5,
+            3.5312185287475586,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f36a40f9266200843eb5e910badccfc3db5becbd8e55f597d153ebeadf430b6d"
+        },
+        "damaged": {
+          "triangles": 369,
+          "vertices": 733,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.010900000110268593,
+            -7.0
+          ],
+          "max_meters": [
+            7.5,
+            5.196385860443115,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e576dd93148c22079fd45b54c99221a2494715938a39c14fa7f9bc1db06d8770"
+        },
+        "ruined": {
+          "triangles": 142,
+          "vertices": 278,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            7.5,
+            3.5035130977630615,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12ff2a099dca8295855b28f04d1c3538242a7c2b67a9e2ee97cd775e553f55b9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001202",
+      "name": "Temperate Timber Raised Shore Cottage",
+      "geometry_signature": "Temperate timber gable tiled roof and modest porch",
+      "material": "shared raised shore cottage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001202 Temperate Timber Raised Shore Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001202_MASTER",
+          "triangles": 612,
+          "vertices": 1216
+        },
+        "R0": {
+          "object": "BLD-001202_R0",
+          "triangles": 612,
+          "vertices": 1216
+        },
+        "R1": {
+          "object": "BLD-001202_R1",
+          "triangles": 404,
+          "vertices": 804
+        },
+        "R2": {
+          "object": "BLD-001202_R2",
+          "triangles": 106,
+          "vertices": 212
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001202_frame",
+          "triangles": 272
+        },
+        "damaged": {
+          "object": "BLD-001202_damaged",
+          "triangles": 400
+        },
+        "ruined": {
+          "object": "BLD-001202_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 612,
+          "vertices": 1216,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.00930000003427267,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            5.160983562469482,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f983e6ad60dc62d20fd19c295db5f8934f074a06cf9a3e172fac6038cd52240b"
+        },
+        "R1": {
+          "triangles": 404,
+          "vertices": 804,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.00930000003427267,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            5.154052734375,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1a05428e555935339191281876b5b46202391ed538d448a88f9d9a9c3eb0c260"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 212,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            5.170743942260742,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9bff7b6bba0311e498804ddda5f27038072be2708f26b2e939db7cc6e9e69ed2"
+        },
+        "frame": {
+          "triangles": 272,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.62121844291687,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "58aba9b65dfb679107a0d48ca847ee222f66bd5256d458ca20564c31eb6644e8"
+        },
+        "damaged": {
+          "triangles": 400,
+          "vertices": 798,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.00930000003427267,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            5.059994697570801,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2f2c94c328e4a5b0968fbe6c58f9dca2efb9f2f64f90f8aeb04031a8d1800b90"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            0.5480334162712097,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c23e4c49feae2e7eb061eff5ee351f6c5835f6217e1ae517050a4f2c53409b09"
+        }
+      }
+    },
+    {
+      "id": "BLD-001203",
+      "name": "Coral-Lime Masonry Raised Shore Cottage",
+      "geometry_signature": "Coral-lime pale masonry hip cottage raised on stone supports",
+      "material": "shared raised shore cottage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001203 Coral-Lime Masonry Raised Shore Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001203_MASTER",
+          "triangles": 526,
+          "vertices": 1046
+        },
+        "R0": {
+          "object": "BLD-001203_R0",
+          "triangles": 526,
+          "vertices": 1046
+        },
+        "R1": {
+          "object": "BLD-001203_R1",
+          "triangles": 396,
+          "vertices": 790
+        },
+        "R2": {
+          "object": "BLD-001203_R2",
+          "triangles": 86,
+          "vertices": 174
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001203_frame",
+          "triangles": 272
+        },
+        "damaged": {
+          "object": "BLD-001203_damaged",
+          "triangles": 403
+        },
+        "ruined": {
+          "object": "BLD-001203_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 526,
+          "vertices": 1046,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.010499999858438969,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            4.81207799911499,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d2136c33c8d51d0bb66130befe6535da0ba38f74a4f5fb6544ccddb10d410d14"
+        },
+        "R1": {
+          "triangles": 396,
+          "vertices": 790,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.010499999858438969,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            4.806521415710449,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3786ec8b5abe86fb8fe83d9109429aa91cd433f5d859c9327973606407d53e4"
+        },
+        "R2": {
+          "triangles": 86,
+          "vertices": 174,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            4.806521415710449,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "33859bf211c9e60d2c1c5f14867c1544b8309d1f15a173783f7821683ed5dc59"
+        },
+        "frame": {
+          "triangles": 272,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            3.7912185192108154,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5b95331003f9d7213d6e5648e896a19a0ba991be66bb13e1d5e7b726c7e5a627"
+        },
+        "damaged": {
+          "triangles": 403,
+          "vertices": 803,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.010499999858438969,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            4.806521415710449,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a7581f8d07359499f4ffe79e609edc6c2dc14e318af0110162a6601d06911a30"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            0.5486125946044922,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "960057539afd1c2c512b76d478499dc4163706e4283c87ecc77c5533dd9804c5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001204",
+      "name": "Volcanic Basalt Raised Shore Cottage",
+      "geometry_signature": "Volcanic basalt dark masonry steep grey gable and dark rock shore",
+      "material": "shared raised shore cottage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001204 Volcanic Basalt Raised Shore Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001204_MASTER",
+          "triangles": 638,
+          "vertices": 1258
+        },
+        "R0": {
+          "object": "BLD-001204_R0",
+          "triangles": 638,
+          "vertices": 1258
+        },
+        "R1": {
+          "object": "BLD-001204_R1",
+          "triangles": 428,
+          "vertices": 846
+        },
+        "R2": {
+          "object": "BLD-001204_R2",
+          "triangles": 118,
+          "vertices": 236
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001204_frame",
+          "triangles": 304
+        },
+        "damaged": {
+          "object": "BLD-001204_damaged",
+          "triangles": 424
+        },
+        "ruined": {
+          "object": "BLD-001204_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1258,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.01209999993443489,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            5.390983581542969,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b3fcbac10f6628c08c4ec375669a612c577932118ad15d4145e3dfa8bc720773"
+        },
+        "R1": {
+          "triangles": 428,
+          "vertices": 846,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.01209999993443489,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            5.384052753448486,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3328f79c568346c07acaabfcec3e575c6a11f5c93c78a844b133cea6dd6bf12e"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 236,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            5.4007439613342285,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3d87f26881e870f10b6eb4985431052e5a86bbabb60eea1719b232cd71e2856"
+        },
+        "frame": {
+          "triangles": 304,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            3.701218366622925,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b1cfd0a3d2d97fa1a4290ef4a1e938a6a4f09d51777fe7add76917bf643a337"
+        },
+        "damaged": {
+          "triangles": 424,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.01209999993443489,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            5.289994716644287,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ae6a76c4121e8748e0a5e41136fa8856e14751a04a61e8075e36b93a5dc31b47"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            0.6422611474990845,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3603a90ee92b132c861368e375ece9d6dd33ddd2091d3db6b0552eaff0fb385e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001205",
+      "name": "Mangrove Pile Raised Shore Cottage",
+      "geometry_signature": "Mangrove timber pile cottage high above shoreline with raised access walk",
+      "material": "shared raised shore cottage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001205 Mangrove Pile Raised Shore Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001205_MASTER",
+          "triangles": 688,
+          "vertices": 1364
+        },
+        "R0": {
+          "object": "BLD-001205_R0",
+          "triangles": 688,
+          "vertices": 1364
+        },
+        "R1": {
+          "object": "BLD-001205_R1",
+          "triangles": 456,
+          "vertices": 904
+        },
+        "R2": {
+          "object": "BLD-001205_R2",
+          "triangles": 118,
+          "vertices": 236
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001205_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001205_damaged",
+          "triangles": 452
+        },
+        "ruined": {
+          "object": "BLD-001205_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 688,
+          "vertices": 1364,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.016300000250339508,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            5.660983562469482,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7fcf46cfb9f40d3e846595f814a4a1033fe2d413a04f1784c2e4728b6ba7d4f5"
+        },
+        "R1": {
+          "triangles": 456,
+          "vertices": 904,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.016300000250339508,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            5.654052734375,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b6464f596b5b7f9475082b6e073df6b87ae814d1cc40364134c740fbdd96234"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 236,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            5.670743942260742,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "840df22f8787cc0887ea070b04b889a4f98feecc4770efcbbb1ed9cfdaa2d374"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 628,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            4.021218776702881,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ad115880d177fe3e5fc16fd9df9b9b770cea4ae86af9d2fcb8e9a8d5321b5a6a"
+        },
+        "damaged": {
+          "triangles": 452,
+          "vertices": 898,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.016300000250339508,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            5.559994697570801,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dee850c9b823fbc7d07f19d3161a29ee228697075ea9f39ffdd7b4a1f84791b3"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            8.5,
+            2.604717254638672,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8afff09cb873d85b3e7ada28fc1eaffcf65d7e7e2a9fc8dd9392c2471a13688c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001206",
+      "name": "Windward Island Raised Shore Cottage",
+      "geometry_signature": "Windward island turned low masonry hip cottage with side-facing porch and courtyard wall",
+      "material": "shared raised shore cottage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001206 Windward Island Raised Shore Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001206_MASTER",
+          "triangles": 530,
+          "vertices": 1046
+        },
+        "R0": {
+          "object": "BLD-001206_R0",
+          "triangles": 530,
+          "vertices": 1046
+        },
+        "R1": {
+          "object": "BLD-001206_R1",
+          "triangles": 392,
+          "vertices": 778
+        },
+        "R2": {
+          "object": "BLD-001206_R2",
+          "triangles": 110,
+          "vertices": 222
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001206_frame",
+          "triangles": 304
+        },
+        "damaged": {
+          "object": "BLD-001206_damaged",
+          "triangles": 399
+        },
+        "ruined": {
+          "object": "BLD-001206_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 530,
+          "vertices": 1046,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.009600000455975533,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.273919105529785,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dee0c11fd348ff56f2d537244eade9fc14fdb04bca78623b6bd86477188ee530"
+        },
+        "R1": {
+          "triangles": 392,
+          "vertices": 778,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.009600000455975533,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.273612022399902,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b204fc14fb6665692eb0f0e8a42fb4b5734261d0c7caa2a6a590a3a83f70465e"
+        },
+        "R2": {
+          "triangles": 110,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.273612022399902,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "026b224e5d82f215dc347d56e9bf4c5e5430163e0f47766ff7a607bd572e721a"
+        },
+        "frame": {
+          "triangles": 304,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            3.4012184143066406,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8aeb8db5d0e7459543bb18dec918206e954c08eb888eaaf11d264c59da9507e"
+        },
+        "damaged": {
+          "triangles": 399,
+          "vertices": 791,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.009600000455975533,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            4.273612022399902,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "db0564948b1a415ba1d67946909a61da28a033b083e84b7e241caf406ccb54cf"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            0.6434990763664246,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bfacc3ba1b81d482c17b3e86bd9b99f46a039e759e33f2d41492a5cfbe205438"
+        }
+      }
+    },
+    {
+      "id": "BLD-001207",
+      "name": "Cyclone-Resistant Raised Shore Cottage",
+      "geometry_signature": "Cyclone-resistant named visual cottage compact hip and stone supports, no real engineering claim",
+      "material": "shared raised shore cottage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001207 Cyclone-Resistant Raised Shore Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001207_MASTER",
+          "triangles": 498,
+          "vertices": 986
+        },
+        "R0": {
+          "object": "BLD-001207_R0",
+          "triangles": 498,
+          "vertices": 986
+        },
+        "R1": {
+          "object": "BLD-001207_R1",
+          "triangles": 368,
+          "vertices": 730
+        },
+        "R2": {
+          "object": "BLD-001207_R2",
+          "triangles": 86,
+          "vertices": 174
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001207_frame",
+          "triangles": 272
+        },
+        "damaged": {
+          "object": "BLD-001207_damaged",
+          "triangles": 375
+        },
+        "ruined": {
+          "object": "BLD-001207_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 498,
+          "vertices": 986,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.012000000104308128,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            4.53397798538208,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf6b39dd5c0f6f98b554d94141d1b22e4c552fabe505e218e071df8bcce7079e"
+        },
+        "R1": {
+          "triangles": 368,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.012000000104308128,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            4.5318284034729,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4297ba1cb5f417f9d9e2453e0a7dc69f801aa7327ceaadbc0febf8fc3b33f237"
+        },
+        "R2": {
+          "triangles": 86,
+          "vertices": 174,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            4.5271430015563965,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ae4e50be37c7f7494734b273e441d54bfb35759b1675fd08691bf7cac6df01ac"
+        },
+        "frame": {
+          "triangles": 272,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            3.6112184524536133,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "288f4cf60e7836c7cbe769d9561bd51c0b260a5893a92a389a0786dd5d597e80"
+        },
+        "damaged": {
+          "triangles": 375,
+          "vertices": 743,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.012000000104308128,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            4.5271430015563965,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e4d8c3b75212376a3e79066cac5be01a6ff903b2edff796de2fd6ace7e0adc9"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            0.5479711890220642,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4e074c72519cbffe8334a13fbd521e663c9579c66ed6efb2fe5d6278094f9c0c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001208",
+      "name": "Tidal Lagoon Raised Shore Cottage",
+      "geometry_signature": "Tidal lagoon higher timber cottage adjacent raised side deck",
+      "material": "shared raised shore cottage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001208 Tidal Lagoon Raised Shore Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001208_MASTER",
+          "triangles": 660,
+          "vertices": 1312
+        },
+        "R0": {
+          "object": "BLD-001208_R0",
+          "triangles": 660,
+          "vertices": 1312
+        },
+        "R1": {
+          "object": "BLD-001208_R1",
+          "triangles": 428,
+          "vertices": 852
+        },
+        "R2": {
+          "object": "BLD-001208_R2",
+          "triangles": 118,
+          "vertices": 236
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001208_frame",
+          "triangles": 272
+        },
+        "damaged": {
+          "object": "BLD-001208_damaged",
+          "triangles": 424
+        },
+        "ruined": {
+          "object": "BLD-001208_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 660,
+          "vertices": 1312,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.016499999910593033,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            5.730983734130859,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf83bf6086d192836921b68ac3305157147cabbef4dfddc34c70069f29a28a70"
+        },
+        "R1": {
+          "triangles": 428,
+          "vertices": 852,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.016499999910593033,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            5.724052906036377,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0f205f72af57a6809ec697b74d6d08ebda871aae32acb7be864d7eb2bceb85e2"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 236,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            5.740744113922119,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bca0c9e72842954ff58ca0d732832a760ba0f2cea2024a9fb6b56b227bf5990b"
+        },
+        "frame": {
+          "triangles": 272,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            4.141218662261963,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f8638f58ca0a3ff11ca853ae3e704578810fd628c5e0c4395f4f30231636e469"
+        },
+        "damaged": {
+          "triangles": 424,
+          "vertices": 846,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.016499999910593033,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            5.6299943923950195,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "613c80c8147aeac6f5b6abaaaf198bea07f8d8549f32afb0fcc7d30e9f418369"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.0,
+            0.5457736849784851,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ebadd75a87e8d4d747a5f71e89590750081bde7a987b5131a7875d283cf23b16"
+        }
+      }
+    },
+    {
+      "id": "BLD-001209",
+      "name": "Cold Maritime Raised Shore Cottage",
+      "geometry_signature": "Cold maritime steep gabled timber cottage with exterior chimney silhouette",
+      "material": "shared raised shore cottage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001209 Cold Maritime Raised Shore Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001209_MASTER",
+          "triangles": 664,
+          "vertices": 1312
+        },
+        "R0": {
+          "object": "BLD-001209_R0",
+          "triangles": 664,
+          "vertices": 1312
+        },
+        "R1": {
+          "object": "BLD-001209_R1",
+          "triangles": 424,
+          "vertices": 840
+        },
+        "R2": {
+          "object": "BLD-001209_R2",
+          "triangles": 118,
+          "vertices": 236
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001209_frame",
+          "triangles": 304
+        },
+        "damaged": {
+          "object": "BLD-001209_damaged",
+          "triangles": 420
+        },
+        "ruined": {
+          "object": "BLD-001209_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 664,
+          "vertices": 1312,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.00989999994635582,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            6.03000020980835,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51a1ab8160487dce7bf6508503b66b1d02c081132e9c9668bc60a46ff6a34425"
+        },
+        "R1": {
+          "triangles": 424,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.00989999994635582,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            6.03000020980835,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "205d34c816789ca9802c33a39036ea6b7413d3fb160c03777f494f06c9739b78"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 236,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            5.889999866485596,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f061688374aab586fd00c96ffcfe9afed5e50cff8deaef3b29d2fe1c948bc93f"
+        },
+        "frame": {
+          "triangles": 304,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            3.7812185287475586,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0655cd357648045f2493092f5852fd59851a2bb1e6e2e70e75bee138aff5f17"
+        },
+        "damaged": {
+          "triangles": 420,
+          "vertices": 834,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            -0.00989999994635582,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            6.03000020980835,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8785ebc068d051d30c7b82950b52aadd31c0de5e84be34da53d4b15d2041378b"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.0,
+            0.6430339217185974,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31955f8156db9d92d62762039df68902b2e3178f86bd47abd42a57b814fd66a8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001210",
+      "name": "Salt-Resistant Modern Raised Shore Cottage",
+      "geometry_signature": "Salt-resistant modern named visual cubic flat roof cottage and side terrace, no real engineering claim",
+      "material": "shared raised shore cottage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001210 Salt-Resistant Modern Raised Shore Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001210_MASTER",
+          "triangles": 556,
+          "vertices": 1104
+        },
+        "R0": {
+          "object": "BLD-001210_R0",
+          "triangles": 556,
+          "vertices": 1104
+        },
+        "R1": {
+          "object": "BLD-001210_R1",
+          "triangles": 434,
+          "vertices": 864
+        },
+        "R2": {
+          "object": "BLD-001210_R2",
+          "triangles": 104,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001210_frame",
+          "triangles": 272
+        },
+        "damaged": {
+          "object": "BLD-001210_damaged",
+          "triangles": 446
+        },
+        "ruined": {
+          "object": "BLD-001210_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 556,
+          "vertices": 1104,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.01140000019222498,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.114999771118164,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9a0357dff67a18d3365bdfb28fadee5b46dcb515f9d04c221c8b24830995e12"
+        },
+        "R1": {
+          "triangles": 434,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.01140000019222498,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.114999771118164,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df763ac73fefd088d0204a3d106b4f839ea06c9f71b6d7acf7d8258115f53b70"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.9700000286102295,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc8b355a2335eb87ce4237f4052485dce0f712b4370b5ab4f9c140c41675be73"
+        },
+        "frame": {
+          "triangles": 272,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.881218433380127,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d7a6a355d6c6c6808eeb49e086b42d903f53e95176c2de9d8f44b38e476a606"
+        },
+        "damaged": {
+          "triangles": 446,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.01140000019222498,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            4.114999771118164,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "448ffc3cec6371eadafb11407e0735a384ef2a4b78e27bd0b2761bff66e3d4db"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            0.5471031665802002,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40f1f5bffb1876f40a0863e090b806c26193bd7896970d5fdcc938ff3fa01512"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 18 x 17 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "cb0572e9ddf5b49bebcf2884a8791eb08a985e78",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": "BLD-001201\u2013001210",
+    "design_scope": "Exterior art only; biome-specific raised shore cottages, static contextual shoreline, varied material and silhouette. No real structural or hazard resistance certification, interiors, occupancy, or game implementation."
+  },
+  "map_atlas": {
+    "file": "Raised_Shore_Cottages_121_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001201": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001202": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001203": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001204": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001205": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001206": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001207": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001208": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001209": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001210": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

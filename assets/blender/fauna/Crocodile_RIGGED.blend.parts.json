@@ -1,0 +1,48 @@
+{
+  "reconstruct_to": "Crocodile_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Crocodile_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "2bd8996b6ef83268abff573ae0664a48366ca1a02707f2fcf9005b401b7642b7"
+    },
+    {
+      "path": "Crocodile_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "cc555dc6e6da997d12aefad07e77cc7087de8eeabfe988e9c9350c954b711c66"
+    },
+    {
+      "path": "Crocodile_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "48ac769bf8b11b3637e2325a135acf0b0370492ff4c3e143614d620a34e78fb0"
+    },
+    {
+      "path": "Crocodile_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "cb348c28c79cc4f31a53b3e49bcda8bbc78be3dc34e3477ece579732b8aef9bb"
+    },
+    {
+      "path": "Crocodile_RIGGED.blend.part05",
+      "size": 3500000,
+      "sha256": "10e16d513091f60ab64135d8d173ad37e39491516b3481c87fe132964f3910f5"
+    },
+    {
+      "path": "Crocodile_RIGGED.blend.part06",
+      "size": 3500000,
+      "sha256": "69ffb962019d2e63a4c24f8206438c7512fccd9b4a68fa3f3bea819e38e48377"
+    },
+    {
+      "path": "Crocodile_RIGGED.blend.part07",
+      "size": 3500000,
+      "sha256": "8da892089f92fc00dca031b7a8341833965b858a6f58fab2c2316af331daaf9b"
+    },
+    {
+      "path": "Crocodile_RIGGED.blend.part08",
+      "size": 215937,
+      "sha256": "b43d8ee6c29cab3d09223378796229a86872bf66607d1ad5cc6efbf7e6f75f3c"
+    }
+  ],
+  "size": 24715937,
+  "sha256": "0a774834f9ddffd19d86fe0a9545fac15851325608f55874a83c81ef23239bfb",
+  "note": "Lossless transport parts; join and verify before opening."
+}

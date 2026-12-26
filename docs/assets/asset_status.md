@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 1200.** 7200 named runtime meshes, plus 1200 transparent map icons (all 1200 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 1210.** 7260 named runtime meshes, plus 1210 transparent map icons (all 1210 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 34. Combined primary asset count: 1832.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 35. Combined primary asset count: 1853.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -2133,7 +2133,7 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Mine_Safety_Stations_110.blend) · [Runtime GLB](../../assets/runtime/buildings/Mine_Safety_Stations_110.glb) · [Actual intact sheet](../../assets/qa/mine_safety_stations_110_contact.jpg) · [Condition sheet](../../assets/qa/mine_safety_stations_110_states.jpg) · [Distance LOD sheet](../../assets/qa/mine_safety_stations_110_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Mine_Safety_Stations_110_map.png) · [QA manifest](../../assets/qa/mine_safety_stations_110_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original inert check-in/refuge exterior designs, covered/rest courtyards and decorative geological setting, no operational safety engineering. No game simulation or physical-device FPS.
 
-**Vehicle exteriors:** 70 unique civilian VEH primary, 350 static mesh nodes, far route-token only, sixty-five decorative motion clips. [Status](vehicle_status.md), [crosswalk](vehicle_visual_crosswalk.csv). No real mechanics, rider/transport/gameplay.
+**Vehicle exteriors:** 80 unique civilian VEH primary, 400 static mesh nodes, far route-token only, seventy-four decorative motion clips. [Status](vehicle_status.md), [crosswalk](vehicle_visual_crosswalk.csv). No real mechanics, rider/transport/gameplay.
 
 
 
@@ -2325,6 +2325,25 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Maintenance_Bays_120.blend) · [Runtime GLB](../../assets/runtime/buildings/Maintenance_Bays_120.glb) · [Actual intact sheet](../../assets/qa/maintenance_bays_120_contact.jpg) · [Condition sheet](../../assets/qa/maintenance_bays_120_states.jpg) · [Distance LOD sheet](../../assets/qa/maintenance_bays_120_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Maintenance_Bays_120_map.png) · [QA manifest](../../assets/qa/maintenance_bays_120_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct civilian inert facade and curved/fold/slant/double roof architecture; no apparatus or operational engineering. No game simulation or physical-device FPS.
 
+
+
+## ✅ Created primary exterior shells (Batch 121: Raised Shore Cottages)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001201 | Tropical Palm Raised Shore Cottage | 546 | 362 | 86 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001202 | Temperate Timber Raised Shore Cottage | 612 | 404 | 106 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001203 | Coral-Lime Masonry Raised Shore Cottage | 526 | 396 | 86 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001204 | Volcanic Basalt Raised Shore Cottage | 638 | 428 | 118 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001205 | Mangrove Pile Raised Shore Cottage | 688 | 456 | 118 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001206 | Windward Island Raised Shore Cottage | 530 | 392 | 110 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001207 | Cyclone-Resistant Raised Shore Cottage | 498 | 368 | 86 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001208 | Tidal Lagoon Raised Shore Cottage | 660 | 428 | 118 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001209 | Cold Maritime Raised Shore Cottage | 664 | 424 | 118 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001210 | Salt-Resistant Modern Raised Shore Cottage | 556 | 434 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Raised_Shore_Cottages_121.blend) · [Runtime GLB](../../assets/runtime/buildings/Raised_Shore_Cottages_121.glb) · [Actual intact sheet](../../assets/qa/raised_shore_cottages_121_contact.jpg) · [Condition sheet](../../assets/qa/raised_shore_cottages_121_states.jpg) · [Distance LOD sheet](../../assets/qa/raised_shore_cottages_121_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Raised_Shore_Cottages_121_map.png) · [QA manifest](../../assets/qa/raised_shore_cottages_121_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original civilian shore exteriors in varied tropical, temperate, coral-lime, basalt, mangrove, lagoon and cold maritime landscape; inert architecture only, no storm engineering or functionality. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001201 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001211 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

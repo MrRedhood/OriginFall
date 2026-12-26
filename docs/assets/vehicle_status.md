@@ -1,6 +1,6 @@
 # Civilian vehicle exterior asset catalog
 
-First 74 canonical profiles reviewed: 70 unique civilian exterior primaries, four military/dual-use profiles excluded. Exterior art only.
+First 84 canonical profiles reviewed: 80 unique civilian exterior primaries, four military/dual-use profiles excluded. Exterior art only.
 
 ## Vehicle 001 — human-powered civilian exterior vehicles
 
@@ -126,3 +126,21 @@ Ten standalone new civilian road vehicle exterior silhouettes, canonically far m
 | ✅ | VEH-000074 | Modular freight convoy pod — compact smooth rectangular cargo pod with rounded corners and wide shadow seals | 476 | 188 | map |
 
 Ten standalone new civilian freight and service vehicle exterior silhouettes, canonically far map/route token only. Ten decorative wheel roll clips, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.
+
+
+## Vehicle 008 — civilian farm vehicle exterior silhouettes
+
+| Status | ID | Visual | R0 | R1 | R2 map |
+|---|---|---|---:|---:|---:|
+| ✅ | VEH-000075 | Animal-drawn ard plow — simple long angular ancient timber implement, blunt broad dark share-like exterior | 105 | 77 | map |
+| ✅ | VEH-000076 | Horse-drawn reaper — wide low timber platform and broad inert metal-like bar, old-style open wheel silhouette | 422 | 190 | map |
+| ✅ | VEH-000077 | Steam traction plow engine — large dark cylindrical exterior, enclosed rear cab and broad iron wheel silhouette | 880 | 276 | map |
+| ✅ | VEH-000078 | Small utility tractor — compact civilian open operator silhouette, short rounded hood and modest back wheels | 576 | 260 | map |
+| ✅ | VEH-000079 | Row-crop tractor — tall rear wheel silhouette, narrow high hood and slim front wheels | 580 | 232 | map |
+| ✅ | VEH-000080 | Heavy field tractor — wide high enclosed operator shell, oversized paired wheels and broad front/rear housings | 632 | 272 | map |
+| ✅ | VEH-000081 | Combine harvester — wide rectangular front header cover and tall closed grain-bin-like rear silhouette | 632 | 292 | map |
+| ✅ | VEH-000082 | Forage harvester — tall closed body, slender raised capped spout-like art and broad low pickup cover | 680 | 284 | map |
+| ✅ | VEH-000083 | Rice transplanter — light small narrow wheel silhouette, sloped raised green seedling-like tray graphics | 764 | 248 | map |
+| ✅ | VEH-000084 | Seed drill — wide low hopper exterior, blunt repeated lower tab shapes and two visible wheels | 310 | 160 | map |
+
+Ten standalone new civilian farm vehicle exterior silhouettes, canonically far map/route token only. Nine decorative wheel roll clips; VEH075 static, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.
