@@ -2,11 +2,11 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 540.** 3240 named runtime meshes, plus 540 transparent map icons (all 540 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 570.** 3420 named runtime meshes, plus 570 transparent map icons (all 570 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 14. Combined primary asset count: 764.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 15. Combined primary asset count: 805.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
-**Verified flora primary models: 210.** 1260 named runtime botanical meshes and 210 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
+**Verified flora primary models: 220.** 1320 named runtime botanical meshes and 220 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -1025,6 +1025,63 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 
 [Blender source](../../assets/blender/buildings/Crop_Harvest_Handling_Yards_054.blend) · [Runtime GLB](../../assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb) · [Actual intact sheet](../../assets/qa/crop_harvest_handling_yards_054_contact.jpg) · [Condition sheet](../../assets/qa/crop_harvest_handling_yards_054_states.jpg) · [Distance LOD sheet](../../assets/qa/crop_harvest_handling_yards_054_lods.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Crop_Harvest_Handling_Yards_054_map.png) · [QA manifest](../../assets/qa/crop_harvest_handling_yards_054_manifest.json). 10 unique primary exterior assets, 60 unique geometry fingerprints and actual Godot imports. No farming, logistics or physical device FPS claim.
 
+
+
+## ✅ Created primary exterior shells (Batch 055: Crop storage facilities)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000541 | Wheat Crop Storage Facility | 1262 | 430 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000542 | Rice Crop Storage Facility | 1276 | 488 | 122 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000543 | Maize Crop Storage Facility | 1518 | 508 | 102 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000544 | Barley Crop Storage Facility | 958 | 396 | 46 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000545 | Millet Crop Storage Facility | 780 | 496 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000546 | Potato Crop Storage Facility | 580 | 364 | 56 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000547 | Legume Crop Storage Facility | 1192 | 430 | 60 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000548 | Cotton Crop Storage Facility | 1366 | 504 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000549 | Flax Crop Storage Facility | 674 | 342 | 50 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000550 | Vegetable Crop Storage Facility | 1062 | 408 | 92 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Crop_Storage_Facilities_055.blend) · [Runtime GLB](../../assets/runtime/buildings/Crop_Storage_Facilities_055.glb) · [Actual intact sheet](../../assets/qa/crop_storage_facilities_055_contact.jpg) · [Condition sheet](../../assets/qa/crop_storage_facilities_055_states.jpg) · [Distance LOD sheet](../../assets/qa/crop_storage_facilities_055_lods.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Crop_Storage_Facilities_055_map.png) · [QA manifest](../../assets/qa/crop_storage_facilities_055_manifest.json). 10 unique primary exterior assets, 60 unique geometry fingerprints and actual Godot imports. No crop storage, breeding, feed logistics or physical device FPS claim.
+
+
+
+## ✅ Created primary exterior shells (Batch 056: Animal breeding shelters)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000551 | Cattle Breeding Shelter | 1030 | 632 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000552 | Sheep Breeding Shelter | 954 | 552 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000553 | Goat Breeding Shelter | 1310 | 600 | 190 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000554 | Pig Breeding Shelter | 1164 | 478 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000555 | Chicken Breeding Shelter | 1208 | 588 | 216 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000556 | Duck Breeding Shelter | 1258 | 522 | 158 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000557 | Horse Breeding Shelter | 1746 | 670 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000558 | Camel Breeding Shelter | 1120 | 670 | 206 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000559 | Yak Breeding Shelter | 952 | 486 | 100 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000560 | Buffalo Breeding Shelter | 1002 | 546 | 186 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Animal_Breeding_Shelters_056.blend) · [Runtime GLB](../../assets/runtime/buildings/Animal_Breeding_Shelters_056.glb) · [Actual intact sheet](../../assets/qa/animal_breeding_shelters_056_contact.jpg) · [Condition sheet](../../assets/qa/animal_breeding_shelters_056_states.jpg) · [Distance LOD sheet](../../assets/qa/animal_breeding_shelters_056_lods.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Animal_Breeding_Shelters_056_map.png) · [QA manifest](../../assets/qa/animal_breeding_shelters_056_manifest.json). 10 unique primary exterior assets, 60 unique geometry fingerprints and actual Godot imports. No crop storage, breeding, feed logistics or physical device FPS claim.
+
+
+
+## ✅ Created primary exterior shells (Batch 057: Animal feed preparation houses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000561 | Cattle Feed Preparation House | 962 | 524 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000562 | Sheep Feed Preparation House | 1108 | 490 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000563 | Goat Feed Preparation House | 924 | 492 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000564 | Pig Feed Preparation House | 1294 | 502 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000565 | Chicken Feed Preparation House | 1314 | 580 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000566 | Duck Feed Preparation House | 1306 | 536 | 146 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000567 | Horse Feed Preparation House | 1466 | 458 | 98 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000568 | Camel Feed Preparation House | 1042 | 568 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000569 | Yak Feed Preparation House | 1128 | 464 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000570 | Buffalo Feed Preparation House | 1538 | 578 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Animal_Feed_Preparation_Houses_057.blend) · [Runtime GLB](../../assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb) · [Actual intact sheet](../../assets/qa/animal_feed_preparation_houses_057_contact.jpg) · [Condition sheet](../../assets/qa/animal_feed_preparation_houses_057_states.jpg) · [Distance LOD sheet](../../assets/qa/animal_feed_preparation_houses_057_lods.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Animal_Feed_Preparation_Houses_057_map.png) · [QA manifest](../../assets/qa/animal_feed_preparation_houses_057_manifest.json). 10 unique primary exterior assets, 60 unique geometry fingerprints and actual Godot imports. No crop storage, breeding, feed logistics or physical device FPS claim.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000541 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000571 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

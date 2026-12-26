@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 210.** Source profiles PLT-000001–000229 (nineteen shared visual aliases, 210 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 220.** Source profiles PLT-000001–000240 (twenty shared visual aliases, 220 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -378,7 +378,7 @@ No new shared visual aliases. All ten resource IDs pending source registry mappi
 Original forest/coastal/ornamental trees with distinct architectures, leaf/flower textures and bark atlas. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with species-specific masked world-space canopy sprays (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
 
 
-## Batch 019: tropical trees, arid succulents and shrubs
+## Batch 020: tropical trees, arid succulents and shrubs
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -419,3 +419,24 @@ Shared visuals (not new primaries): PLT219 Juniper shrub → PLT066 Juniper berr
 [Editable Blender source](../../assets/blender/flora/Spice_Coastal_Herb_Flora_021.blend) · [Runtime GLB](../../assets/runtime/flora/Spice_Coastal_Herb_Flora_021.glb) · [Actual master and R0 sheet](../../assets/qa/spice_coastal_herb_flora_021_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/spice_coastal_herb_flora_021_lods.jpg) · [Growth state sheet](../../assets/qa/spice_coastal_herb_flora_021_states.jpg) · [32px projection](../../assets/qa/spice_coastal_herb_flora_021_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Spice_Coastal_Herb_Flora_021_map.png) · [Validation manifest](../../assets/qa/spice_coastal_herb_flora_021_manifest.json).
 
 Original coastal berry shrub, tropical climbing spice vines and woody spice trees, leaf-sheath herbs and saffron crocus with distinct botanical morphologies. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with species-specific masked world-space woody foliage, real opaque vine/herb leaf/flower geometry (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
+
+## Batch 022: culinary herbs and cultivated vegetables
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000230 | Basil | 842 | 250 | 154 | basil; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000232 | Oregano | 806 | 218 | 146 | oregano; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000233 | Coriander | 708 | 272 | 192 | coriander; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000234 | Parsley | 552 | 248 | 96 | parsley; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000235 | Dill | 708 | 272 | 192 | dill; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000236 | Chili pepper | 764 | 168 | 148 | chili_pepper; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000237 | Bell pepper | 816 | 180 | 148 | bell_pepper; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000238 | Broccoli | 780 | 266 | 174 | broccoli; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000239 | Cauliflower | 754 | 266 | 174 | cauliflower; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000240 | Brussels sprouts | 582 | 248 | 176 | brussels_sprouts; mature, juvenile, postharvest, dead. |
+
+Shared visual (not a new primary): PLT231 Mint → PLT056 Peppermint leaf. Existing peppermint_leaf remains; the new generic leaves product mapping pending. Distinct chili/bell and broccoli/cauliflower/Brussels cultivated harvest morphologies remain separate visuals.
+
+[Editable Blender source](../../assets/blender/flora/Culinary_Herb_Vegetable_Flora_022.blend) · [Runtime GLB](../../assets/runtime/flora/Culinary_Herb_Vegetable_Flora_022.glb) · [Actual master and R0 sheet](../../assets/qa/culinary_herb_vegetable_flora_022_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/culinary_herb_vegetable_flora_022_lods.jpg) · [Growth state sheet](../../assets/qa/culinary_herb_vegetable_flora_022_states.jpg) · [32px projection](../../assets/qa/culinary_herb_vegetable_flora_022_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Culinary_Herb_Vegetable_Flora_022_map.png) · [Validation manifest](../../assets/qa/culinary_herb_vegetable_flora_022_manifest.json).
+
+Original culinary herbs and distinct vegetable cultivar forms with true closed pepper fruit, flower head and axillary bud meshes. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with species-specific masked fine herb foliage and actual opaque leaf/fruit/floret meshes (not camera-facing billboards), no ecology simulation or measured physical Android FPS.

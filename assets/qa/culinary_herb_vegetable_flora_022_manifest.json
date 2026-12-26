@@ -1,0 +1,1803 @@
+{
+  "pack": "Culinary Herb and Vegetable Flora 022",
+  "records": [
+    {
+      "id": "PLT-000230",
+      "name": "Basil",
+      "resource_reference": null,
+      "archetype": "basil",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct culinary herbs and cultivated vegetable crop forms; common-name taxa or cultivar parameters pending. Fruit, flower heads and Brussels buds are closed or open exterior geometry as botanically applicable; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 5448,
+          "vertices": 5712
+        },
+        "R0": {
+          "triangles": 842,
+          "vertices": 805
+        },
+        "R1": {
+          "triangles": 250,
+          "vertices": 264
+        },
+        "R2": {
+          "triangles": 154,
+          "vertices": 156
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 124,
+          "vertices": 120
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 42,
+          "vertices": 27
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.2990565598011017,
+            0.004117033910006285,
+            -0.2438092827796936
+          ],
+          "bounds_max": [
+            0.3033594489097595,
+            0.5739801526069641,
+            0.30230265855789185
+          ],
+          "triangles": 842,
+          "vertices": 946,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "898528bf629c03990915817db5d95c42e2fa9eb7fb05ccec9af8cb8529a3265c",
+          "uv_and_position_sha256": "714b3744aee3a22d3b70fd7136a4d20dfaae015803427c76d55026c21a27ca5a",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.23945346474647522,
+            0.004117033910006285,
+            -0.2438092827796936
+          ],
+          "bounds_max": [
+            0.29402053356170654,
+            0.5572043657302856,
+            0.2929879426956177
+          ],
+          "triangles": 250,
+          "vertices": 351,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "286f1fcb055e20bd7c71862d271d6eff55fb6e01427a43d0f2c8650cbc31fd66",
+          "uv_and_position_sha256": "74ba846b614b9b7de158b07e3d6ed7e70d3516a6c45a7d7153d5411e76ec4894",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.239421546459198,
+            0.004117033910006285,
+            -0.2438092827796936
+          ],
+          "bounds_max": [
+            0.29402053356170654,
+            0.5572043657302856,
+            0.2929580807685852
+          ],
+          "triangles": 154,
+          "vertices": 243,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e6399df40058363541b9abf545445bdc17d437d3be2718975ed74d762d1a1865",
+          "uv_and_position_sha256": "84be2e168c3568266b4a921805ccaac36f05f1165b43ab73c616ae1255334061",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.0652778223156929,
+            0.006186972837895155,
+            -0.07314278185367584
+          ],
+          "bounds_max": [
+            0.08820615708827972,
+            0.1455848067998886,
+            0.07314278185367584
+          ],
+          "triangles": 124,
+          "vertices": 162,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d241806fc99afedb2bd281fa88b36e5fd81d8f654e2b02410048e67fccdd02c2",
+          "uv_and_position_sha256": "172f7ccb15b63c4207b5333781fe4912b9edb7c930a45264a3a39271761d5a01",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.041969362646341324,
+            0.0010151560418307781,
+            -0.03921777755022049
+          ],
+          "bounds_max": [
+            0.05612475052475929,
+            0.059440191835165024,
+            0.056705813854932785
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0431f133c44c0fc6318228ec30958b79308702ef4f512651a3668b5717a5bfad",
+          "uv_and_position_sha256": "d3e7f68b4319996bc83883ff5d71fab1db05d360b274db1a110ff85974badfda",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.09940221905708313,
+            0.004385459236800671,
+            -0.09216667711734772
+          ],
+          "bounds_max": [
+            0.13431845605373383,
+            0.5050595998764038,
+            0.13476504385471344
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a6a6dcaec8c722d202ad0366af2abfd827aa38aa3e896c41cfb721afb788ce15",
+          "uv_and_position_sha256": "4bb793bc9f3fc8be9398c98c363243fa2d0b465d83998b4181f4b9c669be7a31",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "leaves"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible culinary garden or cultivated field, not universal placement. Basil and peppers prefer warmer growth conditions; brassicas and parsley/dill/coriander have distinct growth requirements pending species-level calibration."
+    },
+    {
+      "id": "PLT-000232",
+      "name": "Oregano",
+      "resource_reference": null,
+      "archetype": "oregano",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct culinary herbs and cultivated vegetable crop forms; common-name taxa or cultivar parameters pending. Fruit, flower heads and Brussels buds are closed or open exterior geometry as botanically applicable; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4392,
+          "vertices": 4200
+        },
+        "R0": {
+          "triangles": 806,
+          "vertices": 769
+        },
+        "R1": {
+          "triangles": 218,
+          "vertices": 228
+        },
+        "R2": {
+          "triangles": 146,
+          "vertices": 156
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 124,
+          "vertices": 120
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 42,
+          "vertices": 27
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.33702319860458374,
+            0.0029118345119059086,
+            -0.2708697021007538
+          ],
+          "bounds_max": [
+            0.34192442893981934,
+            0.4602724015712738,
+            0.34070560336112976
+          ],
+          "triangles": 806,
+          "vertices": 874,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "bb53e2747791fe596e1747424e4c36da50ec11f71bd95e2876ee51a4c4b41fd6",
+          "uv_and_position_sha256": "46c7cbb29ff1473b4401ec01ce39846f8fc73e543a50199273387b8000e931e8",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.24569229781627655,
+            0.00342980632558465,
+            -0.23810940980911255
+          ],
+          "bounds_max": [
+            0.2907000184059143,
+            0.42634397745132446,
+            0.2897118926048279
+          ],
+          "triangles": 218,
+          "vertices": 291,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "cd6b1e1e2862213d5d5ab4570017625bdddc6dfa972c58a2fc015abda382b704",
+          "uv_and_position_sha256": "9bf51e2d398db8a8921636bdd90d3eadf5a244799ec31a7ae897ffe6eec134a0",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.24533739686012268,
+            0.00342980632558465,
+            -0.2377847582101822
+          ],
+          "bounds_max": [
+            0.2907000184059143,
+            0.42634397745132446,
+            0.2897118926048279
+          ],
+          "triangles": 146,
+          "vertices": 219,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "213e174d8649503fe2a753ef97ea58c05bbd78e784fd01eef46b62c808beb4f3",
+          "uv_and_position_sha256": "a7f02b2776e697ef0a6a53fce53cde5f0ae03f32b49a96dcd729db28380d9b27",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.0739557072520256,
+            0.006154097616672516,
+            -0.0716596394777298
+          ],
+          "bounds_max": [
+            0.08276547491550446,
+            0.1159290075302124,
+            0.04535193741321564
+          ],
+          "triangles": 124,
+          "vertices": 162,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a0988ac178d70f8de772986ddbd1b5406da77d3eb76df9c88558ef120c460fa0",
+          "uv_and_position_sha256": "a96e8ae61234576f65ddbc7ce2dc7ee4f8eee284e1863a78e6d95f995bebc92f",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.0408342108130455,
+            0.0025657187215983868,
+            -0.03772284463047981
+          ],
+          "bounds_max": [
+            0.054180268198251724,
+            0.04816492646932602,
+            0.0544729121029377
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b9a9dab4bef81664382a8d0be324516b4e46cf209da301d1ab990682ae838b50",
+          "uv_and_position_sha256": "4b6384fc6acf52c9169443e58010fa244fb986f3ec19ebdba9180e08ea21b849",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.1836462765932083,
+            0.00342980632558465,
+            -0.1688002645969391
+          ],
+          "bounds_max": [
+            0.24799533188343048,
+            0.40946289896965027,
+            0.24770741164684296
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "cac7906412a5385e353eebf0ebc0e53d43493479595b1fcf159a8ff5b6d6dae9",
+          "uv_and_position_sha256": "1b579f9cc74a5efba75ed6b4dcc4ec260de7fcd9bdc96fa7643e9cc7db7c06dd",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "leaves"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible culinary garden or cultivated field, not universal placement. Basil and peppers prefer warmer growth conditions; brassicas and parsley/dill/coriander have distinct growth requirements pending species-level calibration."
+    },
+    {
+      "id": "PLT-000233",
+      "name": "Coriander",
+      "resource_reference": null,
+      "archetype": "coriander",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct culinary herbs and cultivated vegetable crop forms; common-name taxa or cultivar parameters pending. Fruit, flower heads and Brussels buds are closed or open exterior geometry as botanically applicable; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4104,
+          "vertices": 5172
+        },
+        "R0": {
+          "triangles": 708,
+          "vertices": 810
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 324
+        },
+        "R2": {
+          "triangles": 192,
+          "vertices": 222
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 88,
+          "vertices": 108
+        },
+        "harvested": {
+          "triangles": 24,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 32,
+          "vertices": 24
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3623253107070923,
+            0.0057313097640872,
+            -0.3047100007534027
+          ],
+          "bounds_max": [
+            0.35756075382232666,
+            0.724220335483551,
+            0.34618228673934937
+          ],
+          "triangles": 708,
+          "vertices": 1134,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "177650d11a44049def3ac8b347dd76e213b8e4a3cc34eddca9fcfe4e11d5df5f",
+          "uv_and_position_sha256": "48a4d09681e79cf4071aa6c1d9dbc733f03460a93ecbeb652fcb5c6c24a212ac",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.2902469038963318,
+            0.004820693284273148,
+            -0.3171152174472809
+          ],
+          "bounds_max": [
+            0.34749406576156616,
+            0.6815395951271057,
+            0.3100041449069977
+          ],
+          "triangles": 272,
+          "vertices": 444,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "2ca9a928ad21e2ccef8bff4f3f7ff11f51d2fd8cfad596d88a8a318ca63a1436",
+          "uv_and_position_sha256": "14f6be367bb3b139771ff65024cffc87337272f61ab740227c0949d58b4c351f",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.3265383839607239,
+            0.004820693284273148,
+            -0.2684764266014099
+          ],
+          "bounds_max": [
+            0.36318501830101013,
+            0.6234203577041626,
+            0.35624489188194275
+          ],
+          "triangles": 192,
+          "vertices": 330,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "bfefc46768ae1bf6a64816252d2c8b8574051f5c7421620d2e25612094d88e9b",
+          "uv_and_position_sha256": "8476e0ab48da19541e405acb04a5e96b55311869450729e880fabf425caa8a7f",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.094082772731781,
+            0.007003418169915676,
+            -0.08012468367815018
+          ],
+          "bounds_max": [
+            0.10462085902690887,
+            0.18934506177902222,
+            0.046413954347372055
+          ],
+          "triangles": 88,
+          "vertices": 132,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "de4063cf852115cec23f5a5001ca80a3cc446b4a89430687ab3175751d71bc8f",
+          "uv_and_position_sha256": "be08edc90378b4c2389935007d5c1517994b34b4d7f068656357b1137d35cce7",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.04693736881017685,
+            0.0034688697196543217,
+            -0.043126288801431656
+          ],
+          "bounds_max": [
+            0.06318586319684982,
+            0.06359643489122391,
+            0.0627884566783905
+          ],
+          "triangles": 24,
+          "vertices": 54,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a88e9065d2b96a2c82a876bc345a2612b871a88d60024200f714650935351e91",
+          "uv_and_position_sha256": "5eb48c8c005ef353b807c8e0c0e353501fd69c3eb3dbce86656c3c3226c44db8",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.14755851030349731,
+            0.004820693284273148,
+            -0.15843968093395233
+          ],
+          "bounds_max": [
+            0.19978046417236328,
+            0.554656445980072,
+            0.19889385998249054
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "bb146081ee364b01a28e95c4a557e8029483741fe1b18a6144d8c3beb5707dca",
+          "uv_and_position_sha256": "a4ba93c6327f87116e1a72530dd36275a46ca946c71aef7a76cef5f44ab9c501",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "leaves",
+        "seeds"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible culinary garden or cultivated field, not universal placement. Basil and peppers prefer warmer growth conditions; brassicas and parsley/dill/coriander have distinct growth requirements pending species-level calibration."
+    },
+    {
+      "id": "PLT-000234",
+      "name": "Parsley",
+      "resource_reference": null,
+      "archetype": "parsley",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct culinary herbs and cultivated vegetable crop forms; common-name taxa or cultivar parameters pending. Fruit, flower heads and Brussels buds are closed or open exterior geometry as botanically applicable; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2400,
+          "vertices": 3024
+        },
+        "R0": {
+          "triangles": 552,
+          "vertices": 648
+        },
+        "R1": {
+          "triangles": 248,
+          "vertices": 312
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 114
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 124,
+          "vertices": 156
+        },
+        "harvested": {
+          "triangles": 24,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 32,
+          "vertices": 24
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3654954731464386,
+            0.0034842584282159805,
+            -0.3318741023540497
+          ],
+          "bounds_max": [
+            0.3727339506149292,
+            0.5272253751754761,
+            0.366327702999115
+          ],
+          "triangles": 552,
+          "vertices": 792,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "523897971d10a8c9893394f0040db9fb179f5ea6fdcf7cc15fba50f184f8396c",
+          "uv_and_position_sha256": "0721b96f0290e1882786e0941954eb5b9980a75ea772766fd5ec1640ff804741",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.3184013366699219,
+            0.003679318819195032,
+            -0.325238436460495
+          ],
+          "bounds_max": [
+            0.3541489839553833,
+            0.4419279396533966,
+            0.37097877264022827
+          ],
+          "triangles": 248,
+          "vertices": 360,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "8035ffb2f76c6aa9ece8fedb361c0f2efe8bd5abbdff2ce97610a555056a7201",
+          "uv_and_position_sha256": "7f9d83285342907729b4b084ce479c4740b128036b4b78c081f1f06b18628429",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.34665447473526,
+            0.003679318819195032,
+            -0.26847994327545166
+          ],
+          "bounds_max": [
+            0.402637243270874,
+            0.48173654079437256,
+            0.35493379831314087
+          ],
+          "triangles": 96,
+          "vertices": 150,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "bdf9b192bafc3b990c2ae5e6aa1c0f82155417e7126fd743fa5fbf612cdb43ae",
+          "uv_and_position_sha256": "66ab6d1378b9fac7bf5e77e4b1ed2749943215fa98ff8c3e482898fba1b0c4ba",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.09662756323814392,
+            0.006626174785196781,
+            -0.08697862178087234
+          ],
+          "bounds_max": [
+            0.10625532269477844,
+            0.13224782049655914,
+            0.044565144926309586
+          ],
+          "triangles": 124,
+          "vertices": 180,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "095b1e4b91645d6fcbf0caab344c62ad819f08743c6f5b5fa8c293b6d9fe54a4",
+          "uv_and_position_sha256": "e7af2954c13fe2363798d2e79c7768e51c4eff41113b84516c8f73cd1a044c66",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.03939732164144516,
+            0.0025671152397990227,
+            -0.036343056708574295
+          ],
+          "bounds_max": [
+            0.05333650857210159,
+            0.03966732695698738,
+            0.05294865369796753
+          ],
+          "triangles": 24,
+          "vertices": 54,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "899f97daab52adb4021c196453137670eb1381163b34545b58f393008fc73ee0",
+          "uv_and_position_sha256": "c84b03fad2ca854508e48ca79320a1c8fe3e4dd4ed8b9e04c9eaadba4a7501fd",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.16337023675441742,
+            0.003574129194021225,
+            -0.17571134865283966
+          ],
+          "bounds_max": [
+            0.22170202434062958,
+            0.34347963333129883,
+            0.22072039544582367
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d500c0af868783697938a3cb6012c40ae72f55f54fcd10c0a156e81b422259b4",
+          "uv_and_position_sha256": "304649b5c2deb9bb4ed9392cd8398622606b96dd3c380d0f0efb0d23c0320931",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "leaves"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible culinary garden or cultivated field, not universal placement. Basil and peppers prefer warmer growth conditions; brassicas and parsley/dill/coriander have distinct growth requirements pending species-level calibration."
+    },
+    {
+      "id": "PLT-000235",
+      "name": "Dill",
+      "resource_reference": null,
+      "archetype": "dill",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct culinary herbs and cultivated vegetable crop forms; common-name taxa or cultivar parameters pending. Fruit, flower heads and Brussels buds are closed or open exterior geometry as botanically applicable; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4104,
+          "vertices": 5172
+        },
+        "R0": {
+          "triangles": 708,
+          "vertices": 810
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 324
+        },
+        "R2": {
+          "triangles": 192,
+          "vertices": 222
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 88,
+          "vertices": 108
+        },
+        "harvested": {
+          "triangles": 24,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 32,
+          "vertices": 24
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.2766759395599365,
+            0.0057497816160321236,
+            -0.23926512897014618
+          ],
+          "bounds_max": [
+            0.28613999485969543,
+            1.039522409439087,
+            0.2838386297225952
+          ],
+          "triangles": 708,
+          "vertices": 1134,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "476df73463f47cbad17c56b86bf4a97ee6c2b44e384d2b8b13e64e190a514635",
+          "uv_and_position_sha256": "a5805648ac7ddffcaefc2900584c0b4820aba246b683bf1d0874dd415ad9b6d4",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.22600458562374115,
+            0.0058579761534929276,
+            -0.22613820433616638
+          ],
+          "bounds_max": [
+            0.28613999485969543,
+            0.9019224047660828,
+            0.2592131197452545
+          ],
+          "triangles": 272,
+          "vertices": 444,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "02c7ff8b532eef5d9a498d6e4be56805f4c86a064e34ac5d5373ac3ca4008ff0",
+          "uv_and_position_sha256": "e670ecf7d2ff8ad55151b84e6347f2b34657e4ced91f26794760362245fb6d28",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.23551912605762482,
+            0.0058579761534929276,
+            -0.22426408529281616
+          ],
+          "bounds_max": [
+            0.28613999485969543,
+            0.9019224047660828,
+            0.22295603156089783
+          ],
+          "triangles": 192,
+          "vertices": 330,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1c621ee477f87f22a0d78c6109b82d79426292aff1a8eb53b060944c1a412675",
+          "uv_and_position_sha256": "17a396f72ebfcb16f26383f38db7bc8034ab93c31b253c6f25608c4ec4ee65b5",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.06468161940574646,
+            0.007335596717894077,
+            -0.06238376349210739
+          ],
+          "bounds_max": [
+            0.07970370352268219,
+            0.22735700011253357,
+            0.035459429025650024
+          ],
+          "triangles": 88,
+          "vertices": 132,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "345d2fd9892e7b9deade3d3314a2fac03d1e382cd15834485e753255607508f2",
+          "uv_and_position_sha256": "4842cf17660b69690b5d1882ed579d2e447253cde8480203b52960932c23d866",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.04621930792927742,
+            0.0032881703227758408,
+            -0.04234832152724266
+          ],
+          "bounds_max": [
+            0.06192386895418167,
+            0.08659911900758743,
+            0.06155385449528694
+          ],
+          "triangles": 24,
+          "vertices": 54,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "49593dd951d9ef2062b15d0c5c40650c409c88aa847c6676e4f259f15f0825a9",
+          "uv_and_position_sha256": "b27e9e14c2af78c5f91468094b46e14de23cc7c0a5030c02def97f1451d56ccd",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.09947922080755234,
+            0.0058579761534929276,
+            -0.10672905296087265
+          ],
+          "bounds_max": [
+            0.13422511518001556,
+            0.7570151686668396,
+            0.133591428399086
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4632439df166df35b9082f943697184946a38641063b4773e53a48f77d39ae9b",
+          "uv_and_position_sha256": "c444699a7b702586e83c9500efa2e2ff48d968c445b2f8d39a6d96ca6daa436d",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "leaves",
+        "seeds"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible culinary garden or cultivated field, not universal placement. Basil and peppers prefer warmer growth conditions; brassicas and parsley/dill/coriander have distinct growth requirements pending species-level calibration."
+    },
+    {
+      "id": "PLT-000236",
+      "name": "Chili pepper",
+      "resource_reference": null,
+      "archetype": "chili_pepper",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct culinary herbs and cultivated vegetable crop forms; common-name taxa or cultivar parameters pending. Fruit, flower heads and Brussels buds are closed or open exterior geometry as botanically applicable; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 3176,
+          "vertices": 2096
+        },
+        "R0": {
+          "triangles": 764,
+          "vertices": 560
+        },
+        "R1": {
+          "triangles": 168,
+          "vertices": 138
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 126
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 60,
+          "vertices": 54
+        },
+        "harvested": {
+          "triangles": 20,
+          "vertices": 12
+        },
+        "dead": {
+          "triangles": 52,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.393389493227005,
+            0.0075570461340248585,
+            -0.380209743976593
+          ],
+          "bounds_max": [
+            0.42959582805633545,
+            0.7455053329467773,
+            0.3856598734855652
+          ],
+          "triangles": 764,
+          "vertices": 1024,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "352c8711479ffa7e153eb2b317ea30c576bd17596d505b761c944a09f551429a",
+          "uv_and_position_sha256": "a43063b1cfd5dd1bbbed24b6b48953a2c52cf7d1ae4b104643dfa9f5cfb40ba8",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.2854054868221283,
+            0.0075570461340248585,
+            -0.33438926935195923
+          ],
+          "bounds_max": [
+            0.39542797207832336,
+            0.7344000339508057,
+            0.37798523902893066
+          ],
+          "triangles": 168,
+          "vertices": 290,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a675a67f4dcdcee16b1acba2c0e3d8abedbb407d949445b3502a72053ed4f1ba",
+          "uv_and_position_sha256": "34d5ec6fa87d6bb24c1ac54db81718bcd41212ffb58e60533b4963943fc90206",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.3743283152580261,
+            0.0075570461340248585,
+            -0.309344619512558
+          ],
+          "bounds_max": [
+            0.4292193353176117,
+            0.7344000339508057,
+            0.36998796463012695
+          ],
+          "triangles": 148,
+          "vertices": 248,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "27a7088d59419eef64c2e519532085cf568be4832971b66b3f8c46bc8e64c8a0",
+          "uv_and_position_sha256": "e7637fd72adb802baae0b0b8101ad7d16fb80c66b90a15cfb0061bc33f4d14f8",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.08207361400127411,
+            0.008524741046130657,
+            -0.08868613839149475
+          ],
+          "bounds_max": [
+            0.11862839758396149,
+            0.2276640087366104,
+            0.05012574419379234
+          ],
+          "triangles": 60,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c97735fba69c7fc221a690479f204f904b56daf9121051303bb3da65276065a3",
+          "uv_and_position_sha256": "68af802dc87c0ea2f9459971a865e7bf12d4ad0ab3abc601da36b85474818349",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.012020386755466461,
+            -0.0010997019708156586,
+            -0.01988057792186737
+          ],
+          "bounds_max": [
+            0.04027136042714119,
+            0.0876823216676712,
+            0.01795700564980507
+          ],
+          "triangles": 20,
+          "vertices": 42,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "154a8c0ebafcd692b89a4b357a32a5d9f9493bca75297e84d4a8d9e7d5c998a6",
+          "uv_and_position_sha256": "538391a2bedfd12c0694bc9d05db7664f12a118f42f6ec8c49fa12192ec88dd1",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.2200939804315567,
+            0.0075570461340248585,
+            -0.20206895470619202
+          ],
+          "bounds_max": [
+            0.32712283730506897,
+            0.6844685077667236,
+            0.26881054043769836
+          ],
+          "triangles": 52,
+          "vertices": 114,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "dcf9dc6ead0f833d34ab7b68f9f42a2a68c61fae428b49ffbb1b32adb1ff44e5",
+          "uv_and_position_sha256": "1abb17f4e1f1e853a1a12256b0d3af247e8bdfea380981ab5857e6ad9457e9e6",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "fruit"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible culinary garden or cultivated field, not universal placement. Basil and peppers prefer warmer growth conditions; brassicas and parsley/dill/coriander have distinct growth requirements pending species-level calibration.",
+      "crop_variant_note": "Separate recognizable cultivated fruit forms: elongated pointed chili vs blocky sweet pepper, not simple color aliases."
+    },
+    {
+      "id": "PLT-000237",
+      "name": "Bell pepper",
+      "resource_reference": null,
+      "archetype": "bell_pepper",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct culinary herbs and cultivated vegetable crop forms; common-name taxa or cultivar parameters pending. Fruit, flower heads and Brussels buds are closed or open exterior geometry as botanically applicable; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 3640,
+          "vertices": 2312
+        },
+        "R0": {
+          "triangles": 816,
+          "vertices": 578
+        },
+        "R1": {
+          "triangles": 180,
+          "vertices": 144
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 126
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 60,
+          "vertices": 54
+        },
+        "harvested": {
+          "triangles": 20,
+          "vertices": 12
+        },
+        "dead": {
+          "triangles": 52,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.5017697215080261,
+            0.007325948681682348,
+            -0.4856193959712982
+          ],
+          "bounds_max": [
+            0.5345456004142761,
+            0.8293070197105408,
+            0.49181029200553894
+          ],
+          "triangles": 816,
+          "vertices": 1060,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "50a588a874b6f97fb5525cac626c45e407f41703c67c06ef5fac04f6eac6f6a0",
+          "uv_and_position_sha256": "dfa7e343245ffa2fa828941309390b1b131262f359e762a58182bfe8cd48bfec",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.36501914262771606,
+            0.007335992529988289,
+            -0.42445749044418335
+          ],
+          "bounds_max": [
+            0.5047999620437622,
+            0.809865415096283,
+            0.4843529462814331
+          ],
+          "triangles": 180,
+          "vertices": 306,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "52ee89b5c6c7edca15ea7b43ec6cc172e0930d3b5860740ff13f1c26bf55eae4",
+          "uv_and_position_sha256": "2e5d5785c39dc79021c77d9fbcb947a3afe01711e50bd546b00249735c156660",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.4796074628829956,
+            0.007335992529988289,
+            -0.3953358232975006
+          ],
+          "bounds_max": [
+            0.5265750885009766,
+            0.809865415096283,
+            0.4750537872314453
+          ],
+          "triangles": 148,
+          "vertices": 248,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "42166f792a48f75f86e30e9c78117337ad6f4118d28c2341e8cf642a8c849f0c",
+          "uv_and_position_sha256": "36002863fc112bf8a8c0e49e3d8e827bf6e5db9ec848f2c8e0f5b5f61ea3f4bc",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.105380117893219,
+            0.008456820622086525,
+            -0.11381324380636215
+          ],
+          "bounds_max": [
+            0.15143999457359314,
+            0.25073114037513733,
+            0.07173630595207214
+          ],
+          "triangles": 60,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "261fcaf92295e09b163ecb79c86c8da1917547de6692bc9f94b96b4bbf4da112",
+          "uv_and_position_sha256": "1a996cf4b8741a41a9a0e59df973db636acbe8c69bf1f7327f8cdba586be60d8",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.01259656623005867,
+            -0.0025814585387706757,
+            -0.02334471419453621
+          ],
+          "bounds_max": [
+            0.04688851907849312,
+            0.09628577530384064,
+            0.020458998158574104
+          ],
+          "triangles": 20,
+          "vertices": 42,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5e984f228769c2762b11f069f52fbb246b832de58a590cd68e2b7a21c0402c23",
+          "uv_and_position_sha256": "265ea70fcb0ec068c5c6e87bc6082821c4c52b7a3dbba1a4a49afc0e4d7f2ff9",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.25580424070358276,
+            0.007335992529988289,
+            -0.23488938808441162
+          ],
+          "bounds_max": [
+            0.380440890789032,
+            0.7510101199150085,
+            0.3125550150871277
+          ],
+          "triangles": 52,
+          "vertices": 114,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c316ac49177e6211a22c0f902a990fab6f06b8948db74f23e104141ea935a515",
+          "uv_and_position_sha256": "584ff77ca94b8c49dc0d3be20372bcce5a97021a4f4ba96dc778c532c1ab2b34",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "fruit"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible culinary garden or cultivated field, not universal placement. Basil and peppers prefer warmer growth conditions; brassicas and parsley/dill/coriander have distinct growth requirements pending species-level calibration.",
+      "crop_variant_note": "Separate recognizable cultivated fruit forms: elongated pointed chili vs blocky sweet pepper, not simple color aliases."
+    },
+    {
+      "id": "PLT-000238",
+      "name": "Broccoli",
+      "resource_reference": null,
+      "archetype": "broccoli",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct culinary herbs and cultivated vegetable crop forms; common-name taxa or cultivar parameters pending. Fruit, flower heads and Brussels buds are closed or open exterior geometry as botanically applicable; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 7644,
+          "vertices": 4530
+        },
+        "R0": {
+          "triangles": 780,
+          "vertices": 513
+        },
+        "R1": {
+          "triangles": 266,
+          "vertices": 186
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 119
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 84,
+          "vertices": 72
+        },
+        "harvested": {
+          "triangles": 20,
+          "vertices": 12
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 42
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3452607989311218,
+            0.008999999612569809,
+            -0.3886873722076416
+          ],
+          "bounds_max": [
+            0.4018000066280365,
+            0.5174196362495422,
+            0.30996546149253845
+          ],
+          "triangles": 780,
+          "vertices": 1377,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4b5e2e7d1505b10bc7953e3f750857d4b1c6d2bb9d6dd90144db557051c7c144",
+          "uv_and_position_sha256": "6d3bb5df2b1d40b87af6398241f6b911aa4bbd394070742eae6f34b588c3db31",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.34528058767318726,
+            0.008999999612569809,
+            -0.31841206550598145
+          ],
+          "bounds_max": [
+            0.4018000066280365,
+            0.53114914894104,
+            0.29781949520111084
+          ],
+          "triangles": 266,
+          "vertices": 473,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "13eb624fcfe5d499399c66547c0f9d365a2025b03ebe647fc76171d37bc75350",
+          "uv_and_position_sha256": "a30acaef52248676e7f3ae7fa814a09a7f15ced236a4ed73ceabef48b9a50f23",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.25810912251472473,
+            0.008999999612569809,
+            -0.3181610107421875
+          ],
+          "bounds_max": [
+            0.4018000066280365,
+            0.5405713319778442,
+            0.2978053092956543
+          ],
+          "triangles": 174,
+          "vertices": 322,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "fe3cf7ae4804e837698eae99a15aaec0a7c9d9ad34bc3f916b9bcc193e973d95",
+          "uv_and_position_sha256": "cd77f21cccc9e8985a0d333671ad73c51a2d88089389e0eee8dcaeb02997fb8a",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.07771173119544983,
+            0.008999999612569809,
+            -0.09569887816905975
+          ],
+          "bounds_max": [
+            0.12054000049829483,
+            0.120899997651577,
+            0.08935511112213135
+          ],
+          "triangles": 84,
+          "vertices": 144,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e75e1696a1f11c06403d544a3b1202ad587d194908a3eb43f82b7ffa7bb822e5",
+          "uv_and_position_sha256": "3d36873a571d05340966933ba796dd79c30963957a14feb66b7a52c5773eb46a",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.03409065678715706,
+            0.008999999612569809,
+            -0.03425382077693939
+          ],
+          "bounds_max": [
+            0.03241442143917084,
+            0.05400000140070915,
+            0.03281043469905853
+          ],
+          "triangles": 20,
+          "vertices": 36,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3b85b2870de89b09ee2e0beb1dbc2025701837516dfd564903ae3100e6cbbfe7",
+          "uv_and_position_sha256": "e6c21b7edb2339a249276cef5786b9907b9a0b19be49af2955bbcac4ea695b5e",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.11320663243532181,
+            0.008999999612569809,
+            -0.1040850356221199
+          ],
+          "bounds_max": [
+            0.12733763456344604,
+            0.38999998569488525,
+            0.10091235488653183
+          ],
+          "triangles": 60,
+          "vertices": 126,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "68b1ae15642bcd88aa1699a1df53d0667f84935fb13a1dcae475cd7c959e86ec",
+          "uv_and_position_sha256": "1c3cb7a4bc03e2bf9d2a6f2f49d8d4b7334d2bc56172abc7e0b1c337bdeb1ac9",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "flower heads"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible culinary garden or cultivated field, not universal placement. Basil and peppers prefer warmer growth conditions; brassicas and parsley/dill/coriander have distinct growth requirements pending species-level calibration.",
+      "crop_variant_note": "Distinct cultivated brassica phenotypes: broccoli inflorescence, pale cauliflower curd, Brussels axillary buds. Common species does not imply interchangeable geometry."
+    },
+    {
+      "id": "PLT-000239",
+      "name": "Cauliflower",
+      "resource_reference": null,
+      "archetype": "cauliflower",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct culinary herbs and cultivated vegetable crop forms; common-name taxa or cultivar parameters pending. Fruit, flower heads and Brussels buds are closed or open exterior geometry as botanically applicable; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 8212,
+          "vertices": 4854
+        },
+        "R0": {
+          "triangles": 754,
+          "vertices": 498
+        },
+        "R1": {
+          "triangles": 266,
+          "vertices": 186
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 119
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 84,
+          "vertices": 72
+        },
+        "harvested": {
+          "triangles": 20,
+          "vertices": 12
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 42
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3524938225746155,
+            0.008999999612569809,
+            -0.42660611867904663
+          ],
+          "bounds_max": [
+            0.4410000145435333,
+            0.3537968397140503,
+            0.31645673513412476
+          ],
+          "triangles": 754,
+          "vertices": 1327,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "6318c303a20a46bf6dba5ada8853bc6a9f60232c6c601731ae3b3604e542429c",
+          "uv_and_position_sha256": "f604f70f762d33933c2e3eeb873977ef8123e76174ef94e63f9a03f3246c5584",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.3525160253047943,
+            0.008999999612569809,
+            -0.34945493936538696
+          ],
+          "bounds_max": [
+            0.4410000145435333,
+            0.34085866808891296,
+            0.27339503169059753
+          ],
+          "triangles": 266,
+          "vertices": 473,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4ecf1ee984b80109fd865c443fd2c829c5230d353bbebe2de0ca26c3ec101cd7",
+          "uv_and_position_sha256": "1d49b88f43931b78f505b09f3bb6ca2efbe821509997f8e8eb9895e046b850fb",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.26352399587631226,
+            0.008999999612569809,
+            -0.34920111298561096
+          ],
+          "bounds_max": [
+            0.4410000145435333,
+            0.3514343798160553,
+            0.27339503169059753
+          ],
+          "triangles": 174,
+          "vertices": 322,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "bc0ba0dbf9d28aeda35882f9526ebf3cd39a7dfbaa95353ff32fa85574ced330",
+          "uv_and_position_sha256": "9918b30592ff9fb6a44f0d4062d04a4a4d5d2c385754690c7ff5b5f8c9230827",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.07933079451322556,
+            0.008999999612569809,
+            -0.10501375794410706
+          ],
+          "bounds_max": [
+            0.13230000436306,
+            0.10570597648620605,
+            0.08201850950717926
+          ],
+          "triangles": 84,
+          "vertices": 144,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7279a67940ff22498c49c1bde26472aa13a51c9e2de3c129032125557a6d0ea6",
+          "uv_and_position_sha256": "c6a29771f73675a5658ced2a7073b38152dc20edd41002ec02472a706c8f9bbc",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.02776537835597992,
+            0.008999999612569809,
+            -0.026044083759188652
+          ],
+          "bounds_max": [
+            0.025541750714182854,
+            0.04320000112056732,
+            0.025353088974952698
+          ],
+          "triangles": 20,
+          "vertices": 36,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "28f3dc0e32a2959a7a90cc1e62a398b07e2090c60a9481181e062b161871f95c",
+          "uv_and_position_sha256": "1fa6ac11e215e11a51a8cac925b7d4e58c1acc51534ba263792a1875aac870eb",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.11529016494750977,
+            0.008999999612569809,
+            -0.11138760298490524
+          ],
+          "bounds_max": [
+            0.13783647119998932,
+            0.2303999960422516,
+            0.09585899114608765
+          ],
+          "triangles": 60,
+          "vertices": 126,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ab13aa8872d79eca69399ee27c775a6707ff7a030316d8b099cacba3be64fa17",
+          "uv_and_position_sha256": "7cc508561abf218b812d97ecf98578f494bce81a9bbde122b7cee5bd0f671afa",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "flower heads"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible culinary garden or cultivated field, not universal placement. Basil and peppers prefer warmer growth conditions; brassicas and parsley/dill/coriander have distinct growth requirements pending species-level calibration.",
+      "crop_variant_note": "Distinct cultivated brassica phenotypes: broccoli inflorescence, pale cauliflower curd, Brussels axillary buds. Common species does not imply interchangeable geometry."
+    },
+    {
+      "id": "PLT-000240",
+      "name": "Brussels sprouts",
+      "resource_reference": null,
+      "archetype": "brussels_sprouts",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct culinary herbs and cultivated vegetable crop forms; common-name taxa or cultivar parameters pending. Fruit, flower heads and Brussels buds are closed or open exterior geometry as botanically applicable; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 3212,
+          "vertices": 2534
+        },
+        "R0": {
+          "triangles": 582,
+          "vertices": 465
+        },
+        "R1": {
+          "triangles": 248,
+          "vertices": 175
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 120
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 92,
+          "vertices": 76
+        },
+        "harvested": {
+          "triangles": 28,
+          "vertices": 16
+        },
+        "dead": {
+          "triangles": 68,
+          "vertices": 46
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.2872149348258972,
+            0.005638984497636557,
+            -0.264265775680542
+          ],
+          "bounds_max": [
+            0.328000009059906,
+            0.9163727760314941,
+            0.308592826128006
+          ],
+          "triangles": 582,
+          "vertices": 936,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "97bd9a8eabe05eb400ec28c055b82cc07a0504fbc1438579437c12a2f0a1101a",
+          "uv_and_position_sha256": "952eeec1d0577da025ec787ee047a489fb389954e5cec9bbc7cfa0779e123cbf",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.26018473505973816,
+            0.005777451209723949,
+            -0.2219609022140503
+          ],
+          "bounds_max": [
+            0.328000009059906,
+            0.9120668768882751,
+            0.2949310839176178
+          ],
+          "triangles": 248,
+          "vertices": 439,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "187561e7756818d0a8140fc5a414b58fa686eb71173975dea193b3e683cd9908",
+          "uv_and_position_sha256": "2ec7b46e723313774d976a3fcb21d407bafda39dd4053be1af0607c8a89c0868",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.22592681646347046,
+            0.005777451209723949,
+            -0.20904555916786194
+          ],
+          "bounds_max": [
+            0.328000009059906,
+            0.9120000004768372,
+            0.28428834676742554
+          ],
+          "triangles": 176,
+          "vertices": 324,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "22348ebf14b54ad0902f6dc454be64e399b211f6a4bc22c70144663af458c029",
+          "uv_and_position_sha256": "6ff5de8ec91e920ba0c6ef1e2592df8bae9223258d44b5f2299c7fde62d6a733",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.06805777549743652,
+            0.007294821087270975,
+            -0.06295592337846756
+          ],
+          "bounds_max": [
+            0.09839999675750732,
+            0.2827865183353424,
+            0.0852985754609108
+          ],
+          "triangles": 92,
+          "vertices": 160,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "374eba5960c9ecf4f357bfdecd5c71552555859b15a134c762275d1f6232815d",
+          "uv_and_position_sha256": "3cad5025857a06ccdc21b640c9603adad0452cb4e133eba88d82ea52027a3051",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.03966075927019119,
+            -0.00650284718722105,
+            -0.04451105743646622
+          ],
+          "bounds_max": [
+            0.051858045160770416,
+            0.11619574576616287,
+            0.03878597915172577
+          ],
+          "triangles": 28,
+          "vertices": 52,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "6f1ba0ef17edc216ed83cdae202d9c21499b83153c058a6aa737d57648b107ef",
+          "uv_and_position_sha256": "cf5184e6c232fa7fc3508b451408969cfd3fe909dd91f5fd8d1b81a56b699431",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.11094788461923599,
+            0.005777451209723949,
+            -0.09393762797117233
+          ],
+          "bounds_max": [
+            0.13358832895755768,
+            0.8464670181274414,
+            0.12289120256900787
+          ],
+          "triangles": 68,
+          "vertices": 142,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9f4ee0f6909cadefd4018e6b5e6a2aa74c230831200e4dcc9d07f9dd3d5b822f",
+          "uv_and_position_sha256": "80aba35907d33a3358f3cc4f3b89f5804a503e35636c49ec19873a48195455df",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "buds"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented.",
+      "placement": "species-compatible culinary garden or cultivated field, not universal placement. Basil and peppers prefer warmer growth conditions; brassicas and parsley/dill/coriander have distinct growth requirements pending species-level calibration.",
+      "crop_variant_note": "Distinct cultivated brassica phenotypes: broccoli inflorescence, pale cauliflower curd, Brussels axillary buds. Common species does not imply interchangeable geometry."
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Original exterior botanical architecture, two shared atlases; no gameplay or physical FPS measurement.",
+  "verification": {
+    "runtime_meshes": 60,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 2,
+    "maximum_surfaces_per_model": 2,
+    "foliage_cutoff": 0.42,
+    "far_geometry": "Original reduced stems, curved leaves and closed fruit/floret/bud geometry; fine coriander, parsley and dill use world-space leaf spray cutouts only. No camera-facing billboard.",
+    "actual_godot_import": 60,
+    "r0_triangle_budget": 900,
+    "r1_triangle_budget": 300,
+    "r2_triangle_budget": 200,
+    "physical_android_fps": "Unmeasured; no gameplay implementation.",
+    "source_reopen": "70 meshes (10 master, 60 runtime/state), two packed textures; verified by reopen check.",
+    "visual_review": "Actual master and exported near/middle/far, juvenile, postharvest, dead and projected 32px views reviewed.",
+    "plant_identity": "Basil broad opposite oval leaves and white flower whorls; oregano smaller oval subshrub leaf and terminal clusters; coriander lower lobes and upper fine sprays with pale umbels; parsley compact curly tripinnate mound; dill fine filament leaves and yellow umbels; elongated curved pointed chili fruit; blocky four-lobed bell fruit; broccoli clustered dark green flower heads; cauliflower ivory head among upright wrapper leaves; Brussels sprouts tall stalk with axillary green buds. Representative common-name and cultivated phenotype archetypes, not calibrated taxa or simulation.",
+    "glb_sha256": "44a162d4a668281e090ca56929434bd02cf2f95df9b9bb5400c5648eff25023d",
+    "blend_sha256": "df8ae2b357429739e34dc64b81232480e48dae799542b001978c743c93904b67"
+  },
+  "map_atlas": {
+    "file": "Culinary_Herb_Vegetable_Flora_022_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "PLT-000230": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "PLT-000232": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "PLT-000233": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "PLT-000234": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "PLT-000235": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "PLT-000236": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "PLT-000237": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "PLT-000238": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "PLT-000239": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "PLT-000240": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "Actual R0 export round-trip renders; transparent background"
+  },
+  "shared_visual_aliases": {
+    "PLT-000231": {
+      "alias_of": "PLT-000056",
+      "reason": "Generic mint and existing peppermint leaf use the same representative mint plant visual; exact generic taxon not prescribed. No additional primary unless a distinct botanical visual is defined.",
+      "resource_references": [
+        "peppermint_leaf"
+      ],
+      "resource_names_pending": [
+        "leaves"
+      ]
+    }
+  }
+}

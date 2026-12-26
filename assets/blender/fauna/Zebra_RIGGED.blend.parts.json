@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Zebra_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Zebra_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "bd1c263a09370cb38ec7504c7fb0207dbd391dacb667811a57719a53b9fd9587"
+    },
+    {
+      "path": "Zebra_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "35194f885214b96281e5c4d6b81ebbb618163cb3d7497eb74ae682fc00b8d043"
+    },
+    {
+      "path": "Zebra_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "3d8cdedbd0cf9132fbf9b053b0cb7b045cde1a293e1e55c3dc4bb5288b74e0e7"
+    },
+    {
+      "path": "Zebra_RIGGED.blend.part04",
+      "size": 2058935,
+      "sha256": "14e45112aae8761403a07fedbf427a298c59ff481612a573f304ed3d0587ef34"
+    }
+  ],
+  "size": 12558935,
+  "sha256": "282b398c722c2bcf56763ebcd28c10996120827fed73ddfb46a82581be154f19",
+  "note": "Lossless transport parts; join and verify before opening."
+}
