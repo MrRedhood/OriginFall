@@ -79,6 +79,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 017 Blender source](assets/blender/buildings/Geological_Gathering_017.blend), [Android GLB](assets/runtime/buildings/Geological_Gathering_017.glb), [intact renders](assets/qa/geological_gathering_017_contact.jpg), [condition sheet](assets/qa/geological_gathering_017_states.jpg), [R3 map atlas](assets/runtime/map_icons/Geological_Gathering_017_map.png), [QA manifest](assets/qa/geological_gathering_017_manifest.json), [authoring script](assets/authoring/geological_gathering_017.py), [state QA render](assets/authoring/render_geological_gathering_017_states.py): BLD-000161–000170, Geological Gathering 017. Use named meshes, not entire library scene; no game simulation.
 
+- [Batch 018 Blender source](assets/blender/buildings/Quarry_Exteriors_018.blend), [Android GLB](assets/runtime/buildings/Quarry_Exteriors_018.glb), [intact renders](assets/qa/quarry_exteriors_018_contact.jpg), [condition sheet](assets/qa/quarry_exteriors_018_states.jpg), [R3 map atlas](assets/runtime/map_icons/Quarry_Exteriors_018_map.png), [QA manifest](assets/qa/quarry_exteriors_018_manifest.json), [authoring script](assets/authoring/quarry_exteriors_018.py), [state QA render](assets/authoring/render_quarry_exteriors_018_states.py): BLD-000171–000180, Quarry Exteriors 018. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
