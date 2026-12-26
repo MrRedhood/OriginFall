@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 230.** 1380 named runtime meshes, plus 230 transparent map icons (all 230 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 240.** 1440 named runtime meshes, plus 240 transparent map icons (all 240 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 2. Combined primary asset count: 232.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 2. Combined primary asset count: 242.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -76,7 +76,7 @@
 |---|---|---|---:|---:|---:|---|
 | ✅ | BLD-000031 | Communal Fire Hearth | 606 | 516 | 240 | Static hearth and coal exterior; actual fuel/glow, embers and smoke state later tied to simulation. |
 | ✅ | BLD-000032 | Rainwater Catchment Pit | 440 | 280 | 184 | Basin, partial cover and representative water surface; actual water-level/contamination state integration pending. |
-| ✅ | BLD-000033 | Hand-Dug Well | 1092 | 960 | 750 | Masonry ring, post frame, rope and bucket; lifting animation and groundwater simulation pending. |
+| ✅ | BLD-000033 | Hand-Dug Well | 1092 | 769 | 750 | Masonry ring, post frame, rope and bucket; lifting animation and groundwater simulation pending. |
 | ✅ | BLD-000034 | Village Latrine | 720 | 344 | 240 | Private exterior shelter only; latrine stock/closure state abstract, specific closure variant pending. |
 | ✅ | BLD-000035 | Palisade Segment | 576 | 448 | 240 | Modular visual stockade; abstract defense state and placement, detailed breach states pending. |
 | ✅ | BLD-000036 | Timber Watchtower | 978 | 768 | 248 | Timber platform/access ladder; signal/fire state and activity animation pending. |
@@ -455,6 +455,30 @@ Batch 023 includes [actual intermediate/far LOD comparisons](../../assets/qa/cas
 
 89 additional earlier R1/R2 meshes now meet target. Across 230 original buildings, 142 of 144 previously over-budget distance meshes have been revised and verified. All but BLD-000033 well R1/R2 now meet proposed triangle caps; retained its original versions when far mesh failed silhouette fidelity and revised mid mesh would have broken ordered LOD sizes. Original masters, packed images and unchanged runtime mesh hashes matched; actual two-angle GLB render review and Godot import passed. See [revision result and remaining queue](distance_lod_progress_230.json). No game-level Android FPS claim.
 
+
+## ✅ Created primary exterior shells (Batch 024: Forging Workshops 024)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000231 | Copper Forging Workshop | 830 | 250 | 184 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000232 | Tin Forging Workshop | 750 | 182 | 134 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000233 | Bronze Forging Workshop | 1258 | 318 | 220 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000234 | Iron Forging Workshop | 1366 | 330 | 184 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000235 | Steel Forging Workshop | 1632 | 388 | 196 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000236 | Lead Forging Workshop | 574 | 220 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000237 | Zinc Forging Workshop | 872 | 248 | 122 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000238 | Silver Forging Workshop | 998 | 240 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000239 | Gold Forging Workshop | 590 | 144 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000240 | Aluminum Forging Workshop | 1788 | 464 | 222 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Forging_Workshops_024.blend) · [Runtime GLB](../../assets/runtime/buildings/Forging_Workshops_024.glb) · [Actual intact contact sheet](../../assets/qa/forging_workshops_024_contact.jpg) · [Actual condition sheet](../../assets/qa/forging_workshops_024_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Forging_Workshops_024_map.png) · [QA manifest](../../assets/qa/forging_workshops_024_manifest.json) · [Authoring script](../../assets/authoring/forging_workshops_024.py) · [State QA render](../../assets/authoring/render_forging_workshops_024_states.py). 10 primary assets; R0 574–1788 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
+
+Batch 024 also includes [actual intermediate/far LOD comparisons](../../assets/qa/forging_workshops_024_lods.jpg) and [LOD QA renderer](../../assets/authoring/render_forging_workshops_024_lods.py). R1 144–464 and R2 120–222 triangles.
+
+### Well intermediate tier refinement
+
+BLD-000033 R1 is now 769 triangles with actual 2-angle pass, original R2 stays 750 until its silhouette-preserving far proxy passes. [Actual well R1 comparison](../../assets/qa/distance_lod_004_well_mid_comparison.jpg). 143/144 prior over-budget distance variants corrected. No new primary count for this refinement; only the far well remains above the provisional cap in the 230-building audit.
+
 ## Verification and next step
 
-All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000231 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000241 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

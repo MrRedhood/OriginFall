@@ -711,15 +711,15 @@
       "id": "BLD-000130",
       "tier": "R2",
       "triangles": 240
+    },
+    {
+      "id": "BLD-000033",
+      "tier": "R1",
+      "triangles": 769
     }
   ],
   "remaining_above_target": {
-    "R1": [
-      {
-        "id": "BLD-000033",
-        "triangles": 960
-      }
-    ],
+    "R1": [],
     "R2": [
       {
         "id": "BLD-000033",
@@ -728,5 +728,5 @@
     ]
   },
   "proof": "Merged original runtime libraries, exact unchanged geometry and original master/packed atlas fingerprints, actual Godot import, two-angle round-trip visual checks; physical Android device FPS unmeasured.",
-  "remaining_note": "BLD-000033 well: keep original R1/R2 intact until an acceptable silhouette-preserving lower tier passes. Earlier trial rejected; no false budget claim."
+  "remaining_note": "Only BLD-000033 well R2 remains; R1 now 769 verified, original R2 750 retained to preserve silhouette. Rejected 248 triangle candidate below fidelity threshold. Continue with a better far visual proxy."
 }

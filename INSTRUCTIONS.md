@@ -141,6 +141,12 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Original source fingerprint checker](assets/authoring/lod_optimization/source_fingerprint.py), [duplicate authoring atlas cleanup](assets/authoring/lod_optimization/clean_source_duplicates.py), [source-specific thin detail optimizer](assets/authoring/lod_optimization/optimize_early_lods.py), [fodder-rack art](assets/authoring/lod_optimization/fodder_006_lod_art.py), [net drying rack art](assets/authoring/lod_optimization/net_007_lod_art.py), [original master/packed atlas fingerprint record](docs/assets/source_fingerprints_001_021.json): validated far-tier art and source fingerprint preservation, no change in primary count. BLD-000033 R1/R2 remains unresolved, preserve original until approved.
 
+- [Batch 024 Blender source](assets/blender/buildings/Forging_Workshops_024.blend), [Android GLB](assets/runtime/buildings/Forging_Workshops_024.glb), [intact renders](assets/qa/forging_workshops_024_contact.jpg), [condition sheet](assets/qa/forging_workshops_024_states.jpg), [R3 map atlas](assets/runtime/map_icons/Forging_Workshops_024_map.png), [QA manifest](assets/qa/forging_workshops_024_manifest.json), [authoring script](assets/authoring/forging_workshops_024.py), [state QA render](assets/authoring/render_forging_workshops_024_states.py): BLD-000231–000240, Forging Workshops 024. Use named meshes, not entire library scene; no game simulation.
+
+- [Forging workshops actual R1/R2 QA](assets/qa/forging_workshops_024_lods.jpg), [LOD QA renderer](assets/authoring/render_forging_workshops_024_lods.py): tested meaningful silhouettes at distance and static exterior art.
+
+- [Well intermediate LOD QA](assets/qa/distance_lod_004_well_mid_comparison.jpg): R1 769 triangles, real round-trip validation and unchanged original source masters/atlas. The original R2 750 remains pending; do not count discarded candidate.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation

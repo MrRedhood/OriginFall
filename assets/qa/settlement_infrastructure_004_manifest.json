@@ -278,8 +278,10 @@
         },
         "R1": {
           "object": "BLD-000033_R1",
-          "triangles": 960,
-          "vertices": 1858
+          "triangles": 788,
+          "vertices": 1858,
+          "runtime_triangles": 769,
+          "optimization_from": 960
         },
         "R2": {
           "object": "BLD-000033_R2",
@@ -316,8 +318,8 @@
           "mesh_sha256": "dfc914fe9f31d5e5f0a206edbdcfc7ca89d496cd4c591bb26f0f53fa2e54c6af"
         },
         "R1": {
-          "triangles": 960,
-          "vertices": 1858,
+          "triangles": 769,
+          "vertices": 2263,
           "materials": 1,
           "min_meters": [
             -1.2200000286102295,
@@ -330,7 +332,7 @@
             1.108060359954834
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "4877f9812056e506903ef1f6cdc450259e4b06c0ba043b46ce6c88fd193c01d9"
+          "mesh_sha256": "00c1e86859989ec8be99c0204fdcf2ab11e47a30a131dcaedf4298aa9e9b2991"
         },
         "R2": {
           "triangles": 750,
@@ -1298,14 +1300,16 @@
     "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
     "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
     "distance_lod_optimization": {
-      "optimized_meshes": 8,
-      "untouched_meshes_verified_exact": 42,
+      "optimized_meshes": 9,
+      "untouched_meshes_verified_exact": 49,
       "actual_godot_import": "exact triangle matching for all meshes",
       "original_source_master_preserved": true,
       "visual_proof": "Before vs actual round-trip GLB, 2 orthographic views per changed mesh. Per-mesh details in distance_lod_validation.",
       "android_fps": "not measured",
-      "proof_file": "distance_lod_004_comparison.jpg",
-      "master_and_original_packed_atlas_fingerprint": "exact original versus revised authoring source"
+      "latest_untouched_meshes_verified_exact": 49,
+      "original_source_master_preserved_and_packed_atlas_fingerprint": "exact",
+      "proof_file": "distance_lod_004_comparison.jpg and distance_lod_004_well_mid_comparison.jpg",
+      "remaining": "BLD-000033 far R2 remains 750; rejected lower-tier art because silhouette fidelity failed"
     }
   },
   "distance_lod_validation": [
@@ -1523,6 +1527,33 @@
       ],
       "rendered_after": "Blender round-trip imported actual GLB",
       "exporter_omitted_triangles": 2,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000033",
+      "source": "BLD-000033_R1",
+      "optimized": "BLD-000033_R1_OPT",
+      "source_triangles": 960,
+      "triangles": 788,
+      "target": 800,
+      "glb_triangles": 769,
+      "godot_triangles": 769,
+      "degenerate": 0,
+      "mesh_sha256": "00c1e86859989ec8be99c0204fdcf2ab11e47a30a131dcaedf4298aa9e9b2991",
+      "material_count": 1,
+      "vertex_count": 2263,
+      "views": [
+        {
+          "silhouette_iou": 0.99206,
+          "mean_rgb_error": 0.0141
+        },
+        {
+          "silhouette_iou": 0.98812,
+          "mean_rgb_error": 0.01629
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 19,
       "pass": true
     }
   ]
