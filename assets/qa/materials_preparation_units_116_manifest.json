@@ -1,0 +1,1573 @@
+{
+  "pack": "Materials Preparation Units 116",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001151",
+      "name": "Orbital Materials Preparation Unit",
+      "geometry_signature": "Orbital chamfer and hexagonal joined visual shell group",
+      "material": "shared materials preparation unit natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001151 Orbital Materials Preparation Unit",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001151_MASTER",
+          "triangles": 258,
+          "vertices": 510
+        },
+        "R0": {
+          "object": "BLD-001151_R0",
+          "triangles": 258,
+          "vertices": 510
+        },
+        "R1": {
+          "object": "BLD-001151_R1",
+          "triangles": 214,
+          "vertices": 422
+        },
+        "R2": {
+          "object": "BLD-001151_R2",
+          "triangles": 148,
+          "vertices": 290
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001151_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-001151_damaged",
+          "triangles": 176
+        },
+        "ruined": {
+          "object": "BLD-001151_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 258,
+          "vertices": 510,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.130000114440918,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c2bf22dfbf0ce8a8815057954804f766940c95d8c25cd7124cb04abb5266dfe7"
+        },
+        "R1": {
+          "triangles": 214,
+          "vertices": 422,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.130000114440918,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39cebbb224be2f4d6ff836ac6d73f64cf1658e5a5c7e03d4d66a9186d03d46d9"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.050000190734863,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f7bcc359983b0d3995a74cd0f74c43357c93e1f12cad02950062914260d45505"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.0347514152526855,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "341449d86dcbdeb28855bbfc7eca2259ac6a9bb2abe19d51b6a72ab0cfa8386a"
+        },
+        "damaged": {
+          "triangles": 176,
+          "vertices": 352,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.039999961853027,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b1081d469cae2453782098bca570118f4ba680fc94069dbdc8243bf0d783f476"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            0.632941722869873,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d92e04a319538e310e0b0b7aab1803ef9d9a8715b594038f61b3aa2833fc5fa0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001152",
+      "name": "Lunar Materials Preparation Unit",
+      "geometry_signature": "Lunar low oval shell with offset angular wing on grey regolith art",
+      "material": "shared materials preparation unit natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001152 Lunar Materials Preparation Unit",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001152_MASTER",
+          "triangles": 360,
+          "vertices": 702
+        },
+        "R0": {
+          "object": "BLD-001152_R0",
+          "triangles": 360,
+          "vertices": 702
+        },
+        "R1": {
+          "object": "BLD-001152_R1",
+          "triangles": 224,
+          "vertices": 438
+        },
+        "R2": {
+          "object": "BLD-001152_R2",
+          "triangles": 138,
+          "vertices": 268
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001152_frame",
+          "triangles": 412
+        },
+        "damaged": {
+          "object": "BLD-001152_damaged",
+          "triangles": 184
+        },
+        "ruined": {
+          "object": "BLD-001152_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 360,
+          "vertices": 702,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            3.7300000190734863,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "86d3dda2026fd468e197f64b39b735c0b3a026f3fabe637e38fd3b822f2e5286"
+        },
+        "R1": {
+          "triangles": 224,
+          "vertices": 438,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            3.7300000190734863,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "10725c44676a1fdb1d0cb540859f39557db7a9f85f96e892c212976e40077646"
+        },
+        "R2": {
+          "triangles": 138,
+          "vertices": 268,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            3.6500000953674316,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b9cf9143805e4e8cae671a0b3394009faefd53cb936a4a1dc5699d428d05893a"
+        },
+        "frame": {
+          "triangles": 412,
+          "vertices": 822,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            3.6427512168884277,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf751c253bf3e933f9b40499beacb7358d357f687fbec76f5f8f56d206a64b51"
+        },
+        "damaged": {
+          "triangles": 184,
+          "vertices": 366,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            3.640000104904175,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa439072a8d847851164720a8437b2333caa13cb25da6f2a0a3bca42d2bc1725"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            0.6629676222801208,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc8ed2ce26b082a1578d0aca41e080df70b6144b28cf5f2746a846ab0d1f5b25"
+        }
+      }
+    },
+    {
+      "id": "BLD-001153",
+      "name": "Martian Materials Preparation Unit",
+      "geometry_signature": "Martian broad angular block with two small hexagonal annexes, ochre ground",
+      "material": "shared materials preparation unit natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001153 Martian Materials Preparation Unit",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001153_MASTER",
+          "triangles": 350,
+          "vertices": 686
+        },
+        "R0": {
+          "object": "BLD-001153_R0",
+          "triangles": 350,
+          "vertices": 686
+        },
+        "R1": {
+          "object": "BLD-001153_R1",
+          "triangles": 274,
+          "vertices": 538
+        },
+        "R2": {
+          "object": "BLD-001153_R2",
+          "triangles": 180,
+          "vertices": 350
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001153_frame",
+          "triangles": 508
+        },
+        "damaged": {
+          "object": "BLD-001153_damaged",
+          "triangles": 218
+        },
+        "ruined": {
+          "object": "BLD-001153_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 350,
+          "vertices": 686,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            3.930000066757202,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a2fa76e2f63d138783d9d55bc169df3866c94e09e98d3e74b10638be9671e57"
+        },
+        "R1": {
+          "triangles": 274,
+          "vertices": 538,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            3.930000066757202,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b8523fee1c4fbb1a52c062e93c5d8a967022bb0e96878eb3c69822f8d3b86dd"
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 350,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            3.8499999046325684,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e33e1aa38db19a2f9a5b7b793b202a8fa707297b74bdae9f0d910d8bd33f9db3"
+        },
+        "frame": {
+          "triangles": 508,
+          "vertices": 1014,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            3.8387513160705566,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0aa0cc160617ddc63feac7c51ccbf1e2e8a70ac8d5cd4b1200eda43a7b510c07"
+        },
+        "damaged": {
+          "triangles": 218,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            3.8399999141693115,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7c43c54f40110676a8a6eb981a0f57c3ed72256acd103385e312cb75b3b20902"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            0.6714252233505249,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2725660a0c8a07fe57079badd3a875ae201d6d0523d397952a3003bd3200a898"
+        }
+      }
+    },
+    {
+      "id": "BLD-001154",
+      "name": "Asteroid Materials Preparation Unit",
+      "geometry_signature": "Asteroid diagonal paired asymmetric angular shell forms on dark terrain",
+      "material": "shared materials preparation unit natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001154 Asteroid Materials Preparation Unit",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001154_MASTER",
+          "triangles": 296,
+          "vertices": 580
+        },
+        "R0": {
+          "object": "BLD-001154_R0",
+          "triangles": 296,
+          "vertices": 580
+        },
+        "R1": {
+          "object": "BLD-001154_R1",
+          "triangles": 230,
+          "vertices": 452
+        },
+        "R2": {
+          "object": "BLD-001154_R2",
+          "triangles": 164,
+          "vertices": 320
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001154_frame",
+          "triangles": 412
+        },
+        "damaged": {
+          "object": "BLD-001154_damaged",
+          "triangles": 192
+        },
+        "ruined": {
+          "object": "BLD-001154_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 296,
+          "vertices": 580,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.730000019073486,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9cfe128e8c109bcbe67b13b0f18b386543302943cc180a5fddf4eb2b622fd754"
+        },
+        "R1": {
+          "triangles": 230,
+          "vertices": 452,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.730000019073486,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0850d8f7173fedd2328bf3bccf674d59e653da6b07d07f470aa0aa46fd44e2c"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 320,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.650000095367432,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "985ea81768d3a1f7a5319b6248d3a52fb8f5621b15e07b105a18966c8e9738ff"
+        },
+        "frame": {
+          "triangles": 412,
+          "vertices": 822,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.622751712799072,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f5a02f1b68b278a8fbc097473b898038941cd1df1c53a0595163767adf09a5e"
+        },
+        "damaged": {
+          "triangles": 192,
+          "vertices": 382,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.639999866485596,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ded6c069994d0c0150024648f9ba9ab142401ef77f4e4cd58d717fffc825d5de"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            0.666567862033844,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "334d1d3c455225a2544768cef01682db3ee51f11445f4ab85e7f40e6881b2e5c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001155",
+      "name": "Deep Space Materials Preparation Unit",
+      "geometry_signature": "Deep space long paired polygonal and rounded shells",
+      "material": "shared materials preparation unit natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001155 Deep Space Materials Preparation Unit",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001155_MASTER",
+          "triangles": 278,
+          "vertices": 548
+        },
+        "R0": {
+          "object": "BLD-001155_R0",
+          "triangles": 278,
+          "vertices": 548
+        },
+        "R1": {
+          "object": "BLD-001155_R1",
+          "triangles": 234,
+          "vertices": 460
+        },
+        "R2": {
+          "object": "BLD-001155_R2",
+          "triangles": 148,
+          "vertices": 290
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001155_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-001155_damaged",
+          "triangles": 194
+        },
+        "ruined": {
+          "object": "BLD-001155_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 278,
+          "vertices": 548,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            14.5,
+            4.130000114440918,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb731e9dcdf2ee7ef701fe1edf9f36441a54d658f4565ed71447f3a197ad7b0a"
+        },
+        "R1": {
+          "triangles": 234,
+          "vertices": 460,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            14.5,
+            4.130000114440918,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "35c025b1208a56b0564ed89ad5472b271a9fb7c823e76180d1cd00512e9d2d7e"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            14.5,
+            4.050000190734863,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "945ca6f0be96d977e410c2615ddccf9f8e99026739cb7513095dd85c96a05b63"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            14.5,
+            4.0347514152526855,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4359d436b8f58b539726e626fa784114880e0f4a63d17d9e5a40c0d89e611915"
+        },
+        "damaged": {
+          "triangles": 194,
+          "vertices": 388,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            14.5,
+            4.039999961853027,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e6102c31bcb0f81e6d22e8c00bf58184122c18e42644fb0c6a17bcbf990ec87"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            14.5,
+            0.6317606568336487,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5900535ef1ecc045ca86bb5871285f60abff01a19fa0ab5ffef4f08d670f8ef"
+        }
+      }
+    },
+    {
+      "id": "BLD-001156",
+      "name": "Cryogenic Materials Preparation Unit",
+      "geometry_signature": "Cryogenic rounded pale central hall and twin cool-color annexes",
+      "material": "shared materials preparation unit natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001156 Cryogenic Materials Preparation Unit",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001156_MASTER",
+          "triangles": 410,
+          "vertices": 802
+        },
+        "R0": {
+          "object": "BLD-001156_R0",
+          "triangles": 410,
+          "vertices": 802
+        },
+        "R1": {
+          "object": "BLD-001156_R1",
+          "triangles": 274,
+          "vertices": 538
+        },
+        "R2": {
+          "object": "BLD-001156_R2",
+          "triangles": 166,
+          "vertices": 324
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001156_frame",
+          "triangles": 508
+        },
+        "damaged": {
+          "object": "BLD-001156_damaged",
+          "triangles": 218
+        },
+        "ruined": {
+          "object": "BLD-001156_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 410,
+          "vertices": 802,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            12.5,
+            4.03000020980835,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4cf366dbdbf9cc1a9cd8c61736d95cc5d6097d752e79f98b2b87b065d62f138f"
+        },
+        "R1": {
+          "triangles": 274,
+          "vertices": 538,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            12.5,
+            4.03000020980835,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "942fd738ed8b7aaa16abd8546c8a162066c97181a4647e2482cc6c91b2ccff2d"
+        },
+        "R2": {
+          "triangles": 166,
+          "vertices": 324,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            12.5,
+            3.950000047683716,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "662656cb2ed4ec45ba41410549fbc892a4abf3a57ae1f03547e4995cb9ff870f"
+        },
+        "frame": {
+          "triangles": 508,
+          "vertices": 1014,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            12.5,
+            3.936751365661621,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "43f2388d94b097d411786aab07d418582dfa33bf63ebe13fdbba9dcc7783c761"
+        },
+        "damaged": {
+          "triangles": 218,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            12.5,
+            3.940000057220459,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "879282ce60c62daaa385b1eaf865023c46276ec08422a7a140f148aede756781"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            12.5,
+            0.6721951365470886,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57a4ed59afbe378f7d64aa3b8ccc7d8f63b14c62cece3a2d73412512e2e0dd6a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001157",
+      "name": "Vacuum Materials Preparation Unit",
+      "geometry_signature": "Vacuum elongated transverse L-shaped closed external shell arrangement",
+      "material": "shared materials preparation unit natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001157 Vacuum Materials Preparation Unit",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001157_MASTER",
+          "triangles": 278,
+          "vertices": 548
+        },
+        "R0": {
+          "object": "BLD-001157_R0",
+          "triangles": 278,
+          "vertices": 548
+        },
+        "R1": {
+          "object": "BLD-001157_R1",
+          "triangles": 234,
+          "vertices": 460
+        },
+        "R2": {
+          "object": "BLD-001157_R2",
+          "triangles": 162,
+          "vertices": 316
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001157_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-001157_damaged",
+          "triangles": 194
+        },
+        "ruined": {
+          "object": "BLD-001157_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 278,
+          "vertices": 548,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.429999828338623,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "127ebfbee85c91a8f0b439f374d1dacc816108aea665f2c80bd6b681c43e8103"
+        },
+        "R1": {
+          "triangles": 234,
+          "vertices": 460,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.429999828338623,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2dee3dce9858caaec506bdf5e2bf0f7c17cbc12c61dfc8228e25d45f97d785ef"
+        },
+        "R2": {
+          "triangles": 162,
+          "vertices": 316,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.349999904632568,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e891d84c2623e9257e34fbf17c1ef2dcdf3ade12d3e91624fd5115dd7aa7af5a"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.328751564025879,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "90df05711c2e7b090a54bc1791808a7a0e21f8063cd035becf40380abc68984c"
+        },
+        "damaged": {
+          "triangles": 194,
+          "vertices": 388,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.340000152587891,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e28ed86932f9ef367bf1a85afbabef132745f68123e2ef9106b4f9d525788b33"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            0.6315188407897949,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8a888719f49d5b86e5e67b64aba28d121538914c1d7c955321536d9ce0a25e5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001158",
+      "name": "Radiation Shielded Materials Preparation Unit",
+      "geometry_signature": "Radiation shielded named catalog only, broad visually closed stepped opaque shell and small annex, no shielding design",
+      "material": "shared materials preparation unit natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001158 Radiation Shielded Materials Preparation Unit",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001158_MASTER",
+          "triangles": 280,
+          "vertices": 548
+        },
+        "R0": {
+          "object": "BLD-001158_R0",
+          "triangles": 280,
+          "vertices": 548
+        },
+        "R1": {
+          "object": "BLD-001158_R1",
+          "triangles": 204,
+          "vertices": 400
+        },
+        "R2": {
+          "object": "BLD-001158_R2",
+          "triangles": 138,
+          "vertices": 268
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001158_frame",
+          "triangles": 364
+        },
+        "damaged": {
+          "object": "BLD-001158_damaged",
+          "triangles": 166
+        },
+        "ruined": {
+          "object": "BLD-001158_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 280,
+          "vertices": 548,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.230000019073486,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "721bd7f0b1d1e3a03d7c21003bf5867bc3555baccacb1ea8aeab73c39f1b44fe"
+        },
+        "R1": {
+          "triangles": 204,
+          "vertices": 400,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.230000019073486,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6fb8fa539ab6b106a3970ec980deed532d7679897eef973ad193c4d342b5fd5b"
+        },
+        "R2": {
+          "triangles": 138,
+          "vertices": 268,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.150000095367432,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9439b50be2becf6b8f0d4385e43b00ba826d5b64bab9f39ee8063eb5a6f1f74b"
+        },
+        "frame": {
+          "triangles": 364,
+          "vertices": 726,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.13275146484375,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6361c79066bb40c0249b8c1dbb345bb7fd4a324d28575c20341ec5264dcccda7"
+        },
+        "damaged": {
+          "triangles": 166,
+          "vertices": 330,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.139999866485596,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f2441b8afb0b408d86488a63685275c189ee96452a09096642881ed8844659be"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.6366301774978638,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "299a846350bc464758c0d9678c542f678315c4551236a3b5fa40b7346e727686"
+        }
+      }
+    },
+    {
+      "id": "BLD-001159",
+      "name": "Microgravity Materials Preparation Unit",
+      "geometry_signature": "Microgravity triangular grouping of oval and angular external volumes",
+      "material": "shared materials preparation unit natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001159 Microgravity Materials Preparation Unit",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001159_MASTER",
+          "triangles": 362,
+          "vertices": 712
+        },
+        "R0": {
+          "object": "BLD-001159_R0",
+          "triangles": 362,
+          "vertices": 712
+        },
+        "R1": {
+          "object": "BLD-001159_R1",
+          "triangles": 258,
+          "vertices": 508
+        },
+        "R2": {
+          "object": "BLD-001159_R2",
+          "triangles": 150,
+          "vertices": 294
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001159_frame",
+          "triangles": 492
+        },
+        "damaged": {
+          "object": "BLD-001159_damaged",
+          "triangles": 202
+        },
+        "ruined": {
+          "object": "BLD-001159_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 362,
+          "vertices": 712,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            4.53000020980835,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29fd38ad89cb8e4f131bae8e21c5a8342dd4ee096ddcb9fa5a9ce67d34d1a506"
+        },
+        "R1": {
+          "triangles": 258,
+          "vertices": 508,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            4.53000020980835,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "150f273fd3a44573c1358ec8cc58d46387d9321a4398abc580ed38efd04d7455"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            4.449999809265137,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3c47c46d94705ab233f32a9e1558d6cb042bb84680a497b48d262204a8511d93"
+        },
+        "frame": {
+          "triangles": 492,
+          "vertices": 984,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            4.426751613616943,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f379365015f43dd51b21c55c55cdffe2a2474a8ce47660ee7e88776a719312f8"
+        },
+        "damaged": {
+          "triangles": 202,
+          "vertices": 404,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            4.440000057220459,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e727247c4141949a24485d37b75126a791c47d28730d637c9121fb9c5b5e1669"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            0.6316103339195251,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a551ad1e6126d8fca788177187391842076007d98e16b64e68210d07d5677413"
+        }
+      }
+    },
+    {
+      "id": "BLD-001160",
+      "name": "Closed Loop Materials Preparation Unit",
+      "geometry_signature": "Closed loop U-shaped grouping around open public court, inert exterior only",
+      "material": "shared materials preparation unit natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001160 Closed Loop Materials Preparation Unit",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001160_MASTER",
+          "triangles": 402,
+          "vertices": 788
+        },
+        "R0": {
+          "object": "BLD-001160_R0",
+          "triangles": 402,
+          "vertices": 788
+        },
+        "R1": {
+          "object": "BLD-001160_R1",
+          "triangles": 298,
+          "vertices": 584
+        },
+        "R2": {
+          "object": "BLD-001160_R2",
+          "triangles": 178,
+          "vertices": 346
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001160_frame",
+          "triangles": 588
+        },
+        "damaged": {
+          "object": "BLD-001160_damaged",
+          "triangles": 238
+        },
+        "ruined": {
+          "object": "BLD-001160_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 402,
+          "vertices": 788,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            13.5,
+            4.130000114440918,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2f2f84d9c707e2c2d29e37bbb83beaebcf91bf8374c8c8963cd5b46987a5f07c"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 584,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            13.5,
+            4.130000114440918,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e7b7929f47d4fdbd2ba978bcafe69e155062d0ab1ef5f3d2efca1951fa5ec22a"
+        },
+        "R2": {
+          "triangles": 178,
+          "vertices": 346,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            13.5,
+            4.050000190734863,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "efda16d7b9373573ee9ad4e0fa9a2e6ab6befeba811e561152b7b3bc7faf3b65"
+        },
+        "frame": {
+          "triangles": 588,
+          "vertices": 1176,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            13.5,
+            4.0347514152526855,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4b560431f563311e8701c35c1cd31242b04f24205bb97778613a378ad5226f35"
+        },
+        "damaged": {
+          "triangles": 238,
+          "vertices": 476,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            13.5,
+            4.039999961853027,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3bc4bd65aa300426586d77cb509acff4e565eeccc72add1366da17cfa89fbf62"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            13.5,
+            0.6281938552856445,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ac2b5b59f2db3dc9edd00f16f6dc5633b4e25c3754dda008b32e09053a2f95f"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 29 x 25 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001151\u2013001160",
+    "design_scope": "Speculative inert civilian exterior art and generic terrain/architectural shell silhouettes only; no process equipment, pressure/shielding design, hazardous processing, propulsion, weapons, interiors, gameplay or operational engineering."
+  },
+  "map_atlas": {
+    "file": "Materials_Preparation_Units_116_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001151": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001152": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001153": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001154": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001155": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001156": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001157": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001158": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001159": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001160": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

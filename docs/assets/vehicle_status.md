@@ -1,6 +1,6 @@
 # Civilian vehicle exterior asset catalog
 
-First 41 canonical profiles reviewed: 40 unique civilian exterior primaries, one military/dual-use profile excluded. Exterior art only.
+First 54 canonical profiles reviewed: 50 unique civilian exterior primaries, four military/dual-use profiles excluded. Exterior art only.
 
 ## Vehicle 001 — human-powered civilian exterior vehicles
 
@@ -72,3 +72,21 @@ Ten standalone new civilian wagon and rivercraft exterior silhouettes, Canonical
 | ✅ | VEH-000041 | Rescue lifeboat — bright orange enclosed lifeboat silhouette with dark windows and curved raised bow | 228 | 122 | map |
 
 VEH-000031 excluded under civilian-only scope. Ten standalone new civilian watercraft exterior silhouettes, canonically far map/route token only. Ten whole-shell rocking visual clips, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.
+
+
+## Vehicle 005 — civilian transition vehicle exterior silhouettes
+
+| Status | ID | Visual | R0 | R1 | R2 map |
+|---|---|---|---:|---:|---:|
+| ✅ | VEH-000042 | Hydrofoil commuter — sleek swept cabin exterior and inert stylized underside silhouette | 258 | 126 | map |
+| ✅ | VEH-000043 | Electric river ferry — low broad twin hull with long glazed rectangular passenger cabin | 416 | 228 | map |
+| ✅ | VEH-000044 | Autonomous survey vessel — small twin-hull civilian survey craft, sealed exterior mast shape | 396 | 220 | map |
+| ✅ | VEH-000045 | Diving bell — rounded brass-toned hanging bell shell with dark base rim | 386 | 202 | map |
+| ✅ | VEH-000046 | Hand-cranked submersible — historically inspired rounded rivet-like sealed capsule and small circular window | 470 | 77 | map |
+| ✅ | VEH-000049 | Scientific research submersible — spherical pale research capsule, broad observation viewport | 286 | 144 | map |
+| ✅ | VEH-000050 | Remotely operated underwater vehicle — small bright square art frame with opaque enclosed box and decorative lamp lenses | 200 | 76 | map |
+| ✅ | VEH-000052 | Undersea cargo pod — wide squat closed cargo capsule with broad pale ring bands and rounded ends | 308 | 152 | map |
+| ✅ | VEH-000053 | Steam road tractor — large exposed decorative iron wheel silhouette under dark cylindrical exterior body | 880 | 286 | map |
+| ✅ | VEH-000054 | Early petrol motorcycle — historic bicycle-like open frame with dark wheels and sealed small body casing | 760 | 236 | map |
+
+VEH-000047/048/051 excluded under civilian-only scope. Ten standalone new civilian transition vehicle exterior silhouettes, canonically far map/route token only. Eight whole-shell rocking visual clips and two decorative wheel roll clips, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.
