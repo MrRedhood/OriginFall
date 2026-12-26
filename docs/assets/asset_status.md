@@ -11,11 +11,11 @@
 | Status | ID | Name | Android R0 triangles | R1 | R2 | Remaining variants / scope |
 |---|---|---|---:|---:|---:|---|
 | ✅ | BLD-000001 | Lean-to Branch Shelter | 814 | 280 | 188 | Dedicated collapsed cover/ruin included in supplement; generic damaged proxy retained. |
-| ✅ | BLD-000002 | Reed Windbreak | 1876 | 440 | 316 | Dedicated weathered version review pending; damaged reed proxy included. |
+| ✅ | BLD-000002 | Reed Windbreak | 1876 | 440 | 232 | Dedicated weathered version review pending; damaged reed proxy included. |
 | ✅ | BLD-000003 | Hide Tent | 539 | 299 | 139 | Packed and snow-covered tent variants pending. |
-| ✅ | BLD-000004 | Brushwood Dome Hut | 1392 | 964 | 224 | Detailed staged rib/brush assembly pending; frame proxy included. |
-| ✅ | BLD-000005 | Grass-Thatch Roundhouse | 1167 | 762 | 368 | Daub/wattle intermediate state refinement pending; frame/damaged proxies included. |
-| ✅ | BLD-000006 | Pit House | 723 | 429 | 361 | Excavation and flooded variants pending; roof-frame proxy included. |
+| ✅ | BLD-000004 | Brushwood Dome Hut | 1392 | 767 | 224 | Detailed staged rib/brush assembly pending; frame proxy included. |
+| ✅ | BLD-000005 | Grass-Thatch Roundhouse | 1167 | 762 | 232 | Daub/wattle intermediate state refinement pending; frame/damaged proxies included. |
+| ✅ | BLD-000006 | Pit House | 723 | 429 | 239 | Excavation and flooded variants pending; roof-frame proxy included. |
 | ✅ | BLD-000007 | Rock Overhang Enclosure | 852 | 428 | 248 | Requires actual terrain rock overhang; attachment only. Site integration pending game creation. |
 | ✅ | BLD-000008 | Timber Post Shelter | 688 | 412 | 240 | Additional damage/repair state refinement pending. |
 | ✅ | BLD-000009 | Snow Shelter | 598 | 478 | 94 | Melted/collapsed variant pending; partial construction/damaged proxies included. |
@@ -36,13 +36,13 @@
 
 | Status | ID | Name | R0 triangles | R1 | R2 | Remaining variants / scope |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000011 | Wattle-and-Daub Cottage | 1586 | 918 | 530 | Lattice frame and roof damage proxy; granular daub/ruin stages pending. |
+| ✅ | BLD-000011 | Wattle-and-Daub Cottage | 1586 | 768 | 240 | Lattice frame and roof damage proxy; granular daub/ruin stages pending. |
 | ✅ | BLD-000012 | Adobe Brick House | 1176 | 360 | 156 | Low wall construction and roof damage proxies; brick stacks and weather-specific rain damage pending. |
 | ✅ | BLD-000013 | Fieldstone Cottage | 1322 | 414 | 122 | Wall lift and damaged roof proxies; masonry weathering refinement pending. |
-| ✅ | BLD-000014 | Timber Longhouse | 1490 | 1202 | 586 | Modular bays and roof damage included; additional designed roof variants pending. |
-| ✅ | BLD-000015 | Courtyard Mudbrick House | 1060 | 964 | 364 | Open-air courtyard, abstract indoor rooms; detailed staged walls/shade refinements pending. |
+| ✅ | BLD-000014 | Timber Longhouse | 1490 | 755 | 222 | Modular bays and roof damage included; additional designed roof variants pending. |
+| ✅ | BLD-000015 | Courtyard Mudbrick House | 1060 | 768 | 240 | Open-air courtyard, abstract indoor rooms; detailed staged walls/shade refinements pending. |
 | ✅ | BLD-000016 | Fired-Brick Cottage | 1402 | 450 | 158 | Brick wall-lift and damaged roof proxies; alternate plaster states pending. |
-| ✅ | BLD-000017 | Stilt Village House | 1270 | 1102 | 690 | Raised piles, deck, exterior steps and roof; flooded/roof variants pending. |
+| ✅ | BLD-000017 | Stilt Village House | 1270 | 768 | 225 | Raised piles, deck, exterior steps and roof; flooded/roof variants pending. |
 | ✅ | BLD-000018 | Earth-Sheltered Dwelling | 484 | 276 | 160 | Site requires terrain cut; exterior retaining shell, source-specific drainage/terrain integration pending. |
 | ✅ | BLD-000019 | Plastered Stone House | 1366 | 454 | 134 | Lime-plaster and stone, wall/roof states; alternative plaster/roof variants pending. |
 | ✅ | BLD-000020 | Early Urban Rowhouse | 1686 | 630 | 174 | Two-storey narrow street-facing exterior; source-specific additional construction and damage stages pending. |
@@ -56,16 +56,16 @@
 
 | Status | ID | Name | R0 triangles | R1 | R2 | Remaining variants / scope |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000021 | Raised Basket Cache | 762 | 578 | 574 | Weathered basket weave refinement pending; actual exterior raised cache and basket cluster. |
+| ✅ | BLD-000021 | Raised Basket Cache | 762 | 578 | 234 | Weathered basket weave refinement pending; actual exterior raised cache and basket cluster. |
 | ✅ | BLD-000022 | Underground Storage Pit | 179 | 161 | 134 | Sealed lid, excavation rim and damage proxies; linked underground logical storage and lined-pit stage pending. |
-| ✅ | BLD-000023 | Clay Jar Storehouse | 1236 | 784 | 316 | Exterior loading jars and covered alcove; interior racks simulated abstractly, detailed stage variants pending. |
-| ✅ | BLD-000024 | Raised Timber Granary | 1018 | 874 | 750 | Raised legs with rodent baffles, door and steps; abstract interior bins, additional staged/decay variants pending. |
+| ✅ | BLD-000023 | Clay Jar Storehouse | 1236 | 784 | 240 | Exterior loading jars and covered alcove; interior racks simulated abstractly, detailed stage variants pending. |
+| ✅ | BLD-000024 | Raised Timber Granary | 1018 | 768 | 228 | Raised legs with rodent baffles, door and steps; abstract interior bins, additional staged/decay variants pending. |
 | ✅ | BLD-000025 | Smoke-Drying Hut | 634 | 258 | 152 | Exterior drying rack and chimney; smoke emission only from actual operating state later, indoor hearth abstract. |
 | ✅ | BLD-000026 | Root Cellar | 344 | 228 | 222 | Earth mound, entrance and vents; actual terrain integration and flood state pending. |
 | ✅ | BLD-000027 | Community Granary | 1002 | 786 | 218 | Large storage exterior, loading platform/piers; bins abstract, additional variants pending. |
-| ✅ | BLD-000028 | Salted-Food Store | 1798 | 1126 | 386 | Exterior barrel staging and covered access; internal racks/bins abstract, staged variants pending. |
+| ✅ | BLD-000028 | Salted-Food Store | 1798 | 732 | 221 | Exterior barrel staging and covered access; internal racks/bins abstract, staged variants pending. |
 | ✅ | BLD-000029 | Ice House | 728 | 330 | 116 | Round thick insulated stone chamber and thatch; ice inventory and melt state abstract, integrated terrain pending. |
-| ✅ | BLD-000030 | Early Trade Warehouse | 1314 | 1062 | 326 | Warehouse facade, three cargo doors and exterior crates/loading platform; handling and detailed stage variants pending. |
+| ✅ | BLD-000030 | Early Trade Warehouse | 1314 | 767 | 240 | Warehouse facade, three cargo doors and exterior crates/loading platform; handling and detailed stage variants pending. |
 
 [Blender pack](../../assets/blender/buildings/Storage_Preservation_003.blend) · [Android GLB pack](../../assets/runtime/buildings/Storage_Preservation_003.glb) · [actual contact sheet](../../assets/qa/storage_preservation_003_contact.jpg) · [validation manifest](../../assets/qa/storage_preservation_003_manifest.json) · [Blender source script](../../assets/authoring/storage_preservation_003.py). 10 separate exterior silhouettes/functions; 179–1,798 near triangles, 50 unique meshes of one surface, 0 degenerate triangles, 60 source meshes including 10 masters and two packed atlas images. Exact Godot import count 50, real master and R0 contact renders inspected. First trial 2,586-triangle rodent-baffle granary exceeded ordinary asset target; reduced unnecessary hoop geometry to 1,018 triangles without removing its functional disk baffles. No modeled inner rooms. Android FPS not yet measured.
 
@@ -74,16 +74,16 @@
 
 | Status | ID | Name | R0 triangles | R1 | R2 | Remaining variants / scope |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000031 | Communal Fire Hearth | 606 | 516 | 340 | Static hearth and coal exterior; actual fuel/glow, embers and smoke state later tied to simulation. |
+| ✅ | BLD-000031 | Communal Fire Hearth | 606 | 516 | 240 | Static hearth and coal exterior; actual fuel/glow, embers and smoke state later tied to simulation. |
 | ✅ | BLD-000032 | Rainwater Catchment Pit | 440 | 280 | 184 | Basin, partial cover and representative water surface; actual water-level/contamination state integration pending. |
 | ✅ | BLD-000033 | Hand-Dug Well | 1092 | 960 | 750 | Masonry ring, post frame, rope and bucket; lifting animation and groundwater simulation pending. |
-| ✅ | BLD-000034 | Village Latrine | 720 | 344 | 268 | Private exterior shelter only; latrine stock/closure state abstract, specific closure variant pending. |
-| ✅ | BLD-000035 | Palisade Segment | 576 | 448 | 288 | Modular visual stockade; abstract defense state and placement, detailed breach states pending. |
-| ✅ | BLD-000036 | Timber Watchtower | 978 | 860 | 684 | Timber platform/access ladder; signal/fire state and activity animation pending. |
-| ✅ | BLD-000037 | Village Meeting Shelter | 896 | 672 | 584 | Open exterior assembly hall; no indoor seating/furniture, decoration variants pending. |
+| ✅ | BLD-000034 | Village Latrine | 720 | 344 | 240 | Private exterior shelter only; latrine stock/closure state abstract, specific closure variant pending. |
+| ✅ | BLD-000035 | Palisade Segment | 576 | 448 | 240 | Modular visual stockade; abstract defense state and placement, detailed breach states pending. |
+| ✅ | BLD-000036 | Timber Watchtower | 978 | 768 | 248 | Timber platform/access ladder; signal/fire state and activity animation pending. |
+| ✅ | BLD-000037 | Village Meeting Shelter | 896 | 672 | 240 | Open exterior assembly hall; no indoor seating/furniture, decoration variants pending. |
 | ✅ | BLD-000038 | Dirt Road Segment | 652 | 104 | 54 | 100 m flat road strip with rut/mud proxy; terrain stitching, routing, surface state and traffic after authorization. |
-| ✅ | BLD-000039 | Wooden Footbridge | 676 | 556 | 364 | 8 m timber deck/abutment; terrain alignment, load/decay and precise broken state pending. |
-| ✅ | BLD-000040 | Village Pottery Kiln | 672 | 624 | 404 | Exterior kiln and pottery stock; firing glow/smoke only with game operation later; no interior. |
+| ✅ | BLD-000039 | Wooden Footbridge | 676 | 556 | 240 | 8 m timber deck/abutment; terrain alignment, load/decay and precise broken state pending. |
+| ✅ | BLD-000040 | Village Pottery Kiln | 672 | 624 | 238 | Exterior kiln and pottery stock; firing glow/smoke only with game operation later; no interior. |
 
 [Blender pack](../../assets/blender/buildings/Settlement_Infrastructure_004.blend) · [Android GLB pack](../../assets/runtime/buildings/Settlement_Infrastructure_004.glb) · [actual contact sheet](../../assets/qa/settlement_infrastructure_004_contact.jpg) · [validation manifest](../../assets/qa/settlement_infrastructure_004_manifest.json) · [Blender source](../../assets/authoring/settlement_infrastructure_004.py). 440–1,092 R0 triangles, actual Godot import 50 named meshes, one shared material and two atlas images; all 50 geometry hashes unique, zero degenerate. Catchment and well had duplicate R0/R1 first draft geometry; reduced intermediate ring/edge detail and revalidated. Road and tower separately reframed in visual QA. No actual game state, colliders, stock or FPS implementation.
 
@@ -93,14 +93,14 @@
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
 | ✅ | BLD-000041 | Communal Field Shelter | 310 | 270 | 220 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
-| ✅ | BLD-000042 | Seed Sorting Hut | 1242 | 654 | 438 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
-| ✅ | BLD-000043 | Raised Seed Store | 580 | 362 | 304 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
+| ✅ | BLD-000042 | Seed Sorting Hut | 1242 | 654 | 238 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
+| ✅ | BLD-000043 | Raised Seed Store | 580 | 362 | 239 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
 | ✅ | BLD-000044 | Hand-Tool Shed | 560 | 268 | 216 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
-| ✅ | BLD-000045 | Threshing Floor | 718 | 566 | 260 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
-| ✅ | BLD-000046 | Small Farmhouse | 1720 | 1050 | 658 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
-| ✅ | BLD-000047 | Field Boundary Fence | 648 | 392 | 344 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
-| ✅ | BLD-000048 | Terrace Retaining Wall | 1452 | 636 | 332 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
-| ✅ | BLD-000049 | Orchard Care Shelter | 336 | 332 | 288 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
+| ✅ | BLD-000045 | Threshing Floor | 718 | 566 | 240 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
+| ✅ | BLD-000046 | Small Farmhouse | 1720 | 767 | 236 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
+| ✅ | BLD-000047 | Field Boundary Fence | 648 | 392 | 225 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
+| ✅ | BLD-000048 | Terrace Retaining Wall | 1452 | 636 | 240 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
+| ✅ | BLD-000049 | Orchard Care Shelter | 336 | 332 | 240 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
 | ✅ | BLD-000050 | Primitive Nursery Bed | 416 | 278 | 230 | Finished exterior, frame, damaged, distinctive ruined, R0/R1/R2, transparent R3 map icon verified at asset level. Game integration/colliders and physical Android FPS pending. |
 
 [Blender pack](../../assets/blender/buildings/Early_Agriculture_005.blend) · [Android GLB pack](../../assets/runtime/buildings/Early_Agriculture_005.glb) · [actual intact contact sheet](../../assets/qa/early_agriculture_005_contact.jpg) · [actual construction/damage/ruin contact sheet](../../assets/qa/early_agriculture_005_states.jpg) · [transparent R3 map icon atlas](../../assets/runtime/map_icons/Early_Agriculture_005_map.png) · [validation manifest and atlas rectangles](../../assets/qa/early_agriculture_005_manifest.json) · [Blender source script](../../assets/authoring/early_agriculture_005.py) · [state QA render script](../../assets/authoring/render_agriculture_states_005.py). Real Blender source reload: 70 meshes, 10 source masters. 310–1,720 near triangles, 60 unique mesh geometries and zero degenerate triangles, one shared material and actual Godot import triangle count matching. Finished, construction, damaged and asset-specific ruined exterior geometry, plus transparent 128x128 per-profile icons packed into 640×256 atlas. Individually rendered and visually reviewed; a first generic ruin set was redesigned to preserve the original functions (round seed-bin remains, shutter, round floor, porch masonry, orchard rack and nursery rows). No game logic or physical Android FPS test.
@@ -110,16 +110,16 @@
 
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000051 | Woven Animal Pen | 1122 | 614 | 572 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000051 | Woven Animal Pen | 1122 | 614 | 226 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000052 | Goat Shelter | 680 | 192 | 174 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000053 | Sheep Fold | 1022 | 626 | 518 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000054 | Cattle Byre | 656 | 440 | 352 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000055 | Pig Enclosure | 960 | 636 | 464 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000056 | Poultry Coop | 674 | 540 | 368 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000057 | Fodder Drying Rack | 2412 | 1620 | 1092 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000058 | Hay Barn | 922 | 730 | 446 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000053 | Sheep Fold | 1022 | 626 | 232 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000054 | Cattle Byre | 656 | 440 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000055 | Pig Enclosure | 960 | 636 | 230 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000056 | Poultry Coop | 674 | 540 | 237 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000057 | Fodder Drying Rack | 2412 | 648 | 192 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000058 | Hay Barn | 922 | 730 | 226 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000059 | Animal Watering Trough | 110 | 62 | 20 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000060 | Primitive Milking Shed | 1274 | 646 | 414 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000060 | Primitive Milking Shed | 1274 | 646 | 236 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 
 [Blender pack](../../assets/blender/buildings/Early_Livestock_006.blend) · [Android GLB pack](../../assets/runtime/buildings/Early_Livestock_006.glb) · [actual intact contact sheet](../../assets/qa/early_livestock_006_contact.jpg) · [actual condition sheet](../../assets/qa/early_livestock_006_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Early_Livestock_006_map.png) · [validation manifest and icon rectangles](../../assets/qa/early_livestock_006_manifest.json) · [Blender source](../../assets/authoring/early_livestock_006.py) · [state QA render](../../assets/authoring/render_early_livestock_006_states.py). 10 real primary assets, 110–2412 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
 
@@ -128,16 +128,16 @@
 
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000061 | Riverbank Fishing Shelter | 410 | 406 | 324 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000062 | Net-Drying Frame | 672 | 480 | 352 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000061 | Riverbank Fishing Shelter | 410 | 406 | 238 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000062 | Net-Drying Frame | 672 | 480 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000063 | Fish Smoking Hut | 894 | 338 | 186 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000064 | Fish Drying Platform | 1032 | 720 | 492 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000065 | Small Fishing Jetty | 836 | 620 | 452 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000066 | Reed Fishing Weir | 520 | 394 | 268 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000067 | Canoe Landing | 652 | 556 | 356 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000068 | Shellfish Gathering Station | 528 | 524 | 520 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000069 | Earthen Fish Pond | 536 | 376 | 280 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000070 | Fishing Gear Workshop | 1268 | 676 | 448 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000064 | Fish Drying Platform | 1032 | 720 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000065 | Small Fishing Jetty | 836 | 620 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000066 | Reed Fishing Weir | 520 | 394 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000067 | Canoe Landing | 652 | 556 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000068 | Shellfish Gathering Station | 528 | 524 | 236 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000069 | Earthen Fish Pond | 536 | 376 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000070 | Fishing Gear Workshop | 1268 | 676 | 232 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 
 [Blender pack](../../assets/blender/buildings/Early_Fishing_007.blend) · [Android GLB pack](../../assets/runtime/buildings/Early_Fishing_007.glb) · [actual intact contact sheet](../../assets/qa/early_fishing_007_contact.jpg) · [actual condition sheet](../../assets/qa/early_fishing_007_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Early_Fishing_007_map.png) · [validation manifest and icon rectangles](../../assets/qa/early_fishing_007_manifest.json) · [Blender source](../../assets/authoring/early_fishing_007.py) · [state QA render](../../assets/authoring/render_early_fishing_007_states.py). 10 real primary assets, 410–1268 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
 
@@ -151,8 +151,8 @@
 | ✅ | BLD-000073 | Small Earthen Reservoir | 446 | 278 | 66 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000074 | Primitive Water-Lifting Station | 560 | 272 | 248 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000075 | Grain Grinding Hut | 970 | 352 | 224 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000076 | Hand-Press Oil Workshop | 1132 | 616 | 412 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000077 | Fermentation House | 1035 | 580 | 294 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000076 | Hand-Press Oil Workshop | 1132 | 616 | 239 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000077 | Fermentation House | 1035 | 580 | 238 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000078 | Community Bread Oven | 1007 | 270 | 182 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000079 | Root Crop Storage Cellar | 662 | 134 | 102 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000080 | Water Distribution Cistern | 648 | 164 | 160 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
@@ -164,16 +164,16 @@
 
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000081 | Primitive Butcher’s Shelter | 364 | 348 | 312 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000082 | Butcher’s Workshop | 1238 | 600 | 404 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000083 | Slaughter Yard | 746 | 502 | 430 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000081 | Primitive Butcher’s Shelter | 364 | 348 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000082 | Butcher’s Workshop | 1238 | 600 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000083 | Slaughter Yard | 746 | 502 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000084 | Slaughterhouse | 2094 | 686 | 242 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000085 | Smoke-Curing Hut | 694 | 178 | 106 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000086 | Meat Drying Racks | 240 | 224 | 176 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000087 | Fat-Rendering Hut | 810 | 314 | 278 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000088 | Bone Workshop | 1008 | 580 | 392 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000089 | Horn Workshop | 1126 | 582 | 322 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000090 | Glue-Making Workshop | 1175 | 560 | 364 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000087 | Fat-Rendering Hut | 810 | 314 | 238 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000088 | Bone Workshop | 1008 | 580 | 239 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000089 | Horn Workshop | 1126 | 582 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000090 | Glue-Making Workshop | 1175 | 560 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 
 [Blender pack](../../assets/blender/buildings/Animal_Processing_009.blend) · [Android GLB pack](../../assets/runtime/buildings/Animal_Processing_009.glb) · [actual intact contact sheet](../../assets/qa/animal_processing_009_contact.jpg) · [actual condition sheet](../../assets/qa/animal_processing_009_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Animal_Processing_009_map.png) · [validation manifest and icon rectangles](../../assets/qa/animal_processing_009_manifest.json) · [Blender source](../../assets/authoring/animal_processing_009.py) · [state QA render](../../assets/authoring/render_animal_processing_009_states.py). 10 real primary assets, 240–2094 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
 
@@ -183,13 +183,13 @@
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
 | ✅ | BLD-000091 | Hide Scraping Shelter | 243 | 232 | 157 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000092 | Hide Curing Shed | 1147 | 544 | 321 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000093 | Primitive Tannery | 978 | 414 | 266 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000094 | Vegetable Tannery | 1646 | 670 | 526 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000095 | Leatherworking Workshop | 1121 | 666 | 375 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000092 | Hide Curing Shed | 1147 | 544 | 239 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000093 | Primitive Tannery | 978 | 414 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000094 | Vegetable Tannery | 1646 | 670 | 233 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000095 | Leatherworking Workshop | 1121 | 666 | 237 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000096 | Fur-Processing Hut | 437 | 192 | 103 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000097 | Wool Washing Station | 750 | 302 | 262 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000098 | Wool Carding Workshop | 1126 | 574 | 354 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000097 | Wool Washing Station | 750 | 302 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000098 | Wool Carding Workshop | 1126 | 574 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000099 | Spinning Hut | 518 | 246 | 116 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000100 | Felt-Making Workshop | 748 | 244 | 196 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 
@@ -200,16 +200,16 @@
 
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000101 | Milking Shelter | 1002 | 446 | 338 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000102 | Milk Collection House | 1440 | 702 | 346 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000101 | Milking Shelter | 1002 | 446 | 239 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000102 | Milk Collection House | 1440 | 702 | 239 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000103 | Butter-Churning Hut | 769 | 326 | 128 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000104 | Cheesemaking Hut | 1296 | 742 | 410 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000105 | Creamery | 2040 | 808 | 264 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000106 | Dairy Processing House | 1970 | 1010 | 414 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000104 | Cheesemaking Hut | 1296 | 742 | 237 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000105 | Creamery | 2040 | 768 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000106 | Dairy Processing House | 1970 | 767 | 237 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000107 | Honey Extraction Hut | 1224 | 374 | 208 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000108 | Beeswax Workshop | 908 | 416 | 328 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000109 | Fish Cleaning Station | 853 | 347 | 291 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000110 | Fish Smoking House | 1220 | 552 | 368 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000108 | Beeswax Workshop | 908 | 416 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000109 | Fish Cleaning Station | 853 | 347 | 239 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000110 | Fish Smoking House | 1220 | 552 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 
 [Blender pack](../../assets/blender/buildings/Dairy_Food_011.blend) · [Android GLB pack](../../assets/runtime/buildings/Dairy_Food_011.glb) · [actual intact contact sheet](../../assets/qa/dairy_food_011_contact.jpg) · [actual condition sheet](../../assets/qa/dairy_food_011_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Dairy_Food_011_map.png) · [validation manifest and icon rectangles](../../assets/qa/dairy_food_011_manifest.json) · [Blender source](../../assets/authoring/dairy_food_011.py) · [state QA render](../../assets/authoring/render_dairy_food_011_states.py). 10 real primary assets, 769–2040 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
 
@@ -230,14 +230,14 @@
 |---|---|---|---:|---:|---:|---|
 | ✅ | BLD-000111 | Fiber Retting Station | 872 | 280 | 224 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000112 | Flax Breaking Workshop | 844 | 324 | 220 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000113 | Hemp Fiber Workshop | 1212 | 692 | 428 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000114 | Cotton Ginning Workshop | 1274 | 658 | 326 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000113 | Hemp Fiber Workshop | 1212 | 692 | 239 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000114 | Cotton Ginning Workshop | 1274 | 658 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000115 | Oilseed Pressing Hut | 657 | 346 | 220 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000116 | Herbal Drying House | 822 | 596 | 320 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000116 | Herbal Drying House | 822 | 596 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000117 | Dye Extraction Workshop | 998 | 366 | 246 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000118 | Basket Weaving Hut | 715 | 314 | 160 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000119 | Rope-Making Workshop | 262 | 258 | 190 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000120 | Plant Starch Processing Hut | 1112 | 548 | 352 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000120 | Plant Starch Processing Hut | 1112 | 548 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 
 [Blender pack](../../assets/blender/buildings/Plant_Processing_012.blend) · [Android GLB pack](../../assets/runtime/buildings/Plant_Processing_012.glb) · [actual intact contact sheet](../../assets/qa/plant_processing_012_contact.jpg) · [actual condition sheet](../../assets/qa/plant_processing_012_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Plant_Processing_012_map.png) · [validation manifest and icon rectangles](../../assets/qa/plant_processing_012_manifest.json) · [Blender source](../../assets/authoring/plant_processing_012.py) · [state QA render](../../assets/authoring/render_plant_processing_012_states.py). 10 real primary assets, 262–1274 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
 
@@ -247,15 +247,15 @@
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
 | ✅ | BLD-000121 | Primitive Wood Gathering Camp | 396 | 206 | 134 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000122 | Forest Logging Shelter | 1428 | 634 | 374 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000123 | Woodland Resource Depot | 2112 | 628 | 360 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000124 | Tree Felling Station | 510 | 370 | 254 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000122 | Forest Logging Shelter | 1428 | 634 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000123 | Woodland Resource Depot | 2112 | 628 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000124 | Tree Felling Station | 510 | 370 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000125 | Forest Survey Hut | 226 | 222 | 154 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000126 | Bark Harvesting Shelter | 812 | 324 | 244 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000127 | Tree Resin Collection Station | 881 | 477 | 281 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000128 | Tree Sap Collection Hut | 908 | 508 | 256 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000127 | Tree Resin Collection Station | 881 | 477 | 239 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000128 | Tree Sap Collection Hut | 908 | 508 | 239 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 | ✅ | BLD-000129 | Forest Mushroom Gathering Camp | 561 | 348 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
-| ✅ | BLD-000130 | Forest Fruit and Nut Gathering Hut | 1297 | 656 | 352 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000130 | Forest Fruit and Nut Gathering Hut | 1297 | 656 | 240 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
 
 [Blender pack](../../assets/blender/buildings/Forest_Gathering_013.blend) · [Android GLB pack](../../assets/runtime/buildings/Forest_Gathering_013.glb) · [actual intact contact sheet](../../assets/qa/forest_gathering_013_contact.jpg) · [actual condition sheet](../../assets/qa/forest_gathering_013_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Forest_Gathering_013_map.png) · [validation manifest and icon rectangles](../../assets/qa/forest_gathering_013_manifest.json) · [Blender source](../../assets/authoring/forest_gathering_013.py) · [state QA render](../../assets/authoring/render_forest_gathering_013_states.py). 10 real primary assets, 226–2112 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
 
@@ -450,6 +450,10 @@ Batch 023 includes [actual intermediate/far LOD comparisons](../../assets/qa/cas
 ### Distance optimization progress — original batch 014–021 revisions
 
 [Verified revised LOD registry](distance_lod_progress_230.json): 53 earlier distance meshes now meet target (R1/R2 remaining above target: 14/77). The 8 original Blender source packs and GLBs were revised in place, keeping original masters, unaffected runtime mesh hashes, atlas bytes, original IDs and primary counts. Actual Godot import and before/after round-trip renders at two angles confirmed. No additional primary asset count or physical device FPS claim.
+
+### Distance optimization progress — original batch 001–013 revisions
+
+89 additional earlier R1/R2 meshes now meet target. Across 230 original buildings, 142 of 144 previously over-budget distance meshes have been revised and verified. All but BLD-000033 well R1/R2 now meet proposed triangle caps; retained its original versions when far mesh failed silhouette fidelity and revised mid mesh would have broken ordered LOD sizes. Original masters, packed images and unchanged runtime mesh hashes matched; actual two-angle GLB render review and Godot import passed. See [revision result and remaining queue](distance_lod_progress_230.json). No game-level Android FPS claim.
 
 ## Verification and next step
 

@@ -113,6 +113,34 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Distance LOD optimization registry](docs/assets/distance_lod_progress_230.json) and [derivation](assets/authoring/lod_optimization/optimize_lod.py), [actual round-trip renderer](assets/authoring/lod_optimization/render_exported.py), [candidate validation](assets/authoring/lod_optimization/qa_optimized_lod.py), [source integration](assets/authoring/lod_optimization/merge_optimized_lods.py), [preserved-mesh validation](assets/authoring/lod_optimization/validate_merged.py): reproducible tier-only revisions; retain original source IDs and atlas, do not count as new assets.
 
+- [Distance LOD comparison batch 001](assets/qa/distance_lod_001_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Distance LOD comparison batch 002](assets/qa/distance_lod_002_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Distance LOD comparison batch 003](assets/qa/distance_lod_003_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Distance LOD comparison batch 004](assets/qa/distance_lod_004_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Distance LOD comparison batch 005](assets/qa/distance_lod_005_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Distance LOD comparison batch 006](assets/qa/distance_lod_006_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Distance LOD comparison batch 007](assets/qa/distance_lod_007_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Distance LOD comparison batch 008](assets/qa/distance_lod_008_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Distance LOD comparison batch 009](assets/qa/distance_lod_009_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Distance LOD comparison batch 010](assets/qa/distance_lod_010_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Distance LOD comparison batch 011](assets/qa/distance_lod_011_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Distance LOD comparison batch 012](assets/qa/distance_lod_012_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Distance LOD comparison batch 013](assets/qa/distance_lod_013_comparison.jpg): before vs actual round-trip GLB in two views; source masters and atlas fingerprints exact, no new primary IDs.
+
+- [Original source fingerprint checker](assets/authoring/lod_optimization/source_fingerprint.py), [duplicate authoring atlas cleanup](assets/authoring/lod_optimization/clean_source_duplicates.py), [source-specific thin detail optimizer](assets/authoring/lod_optimization/optimize_early_lods.py), [fodder-rack art](assets/authoring/lod_optimization/fodder_006_lod_art.py), [net drying rack art](assets/authoring/lod_optimization/net_007_lod_art.py), [original master/packed atlas fingerprint record](docs/assets/source_fingerprints_001_021.json): validated far-tier art and source fingerprint preservation, no change in primary count. BLD-000033 R1/R2 remains unresolved, preserve original until approved.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation

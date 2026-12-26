@@ -767,8 +767,10 @@
         },
         "R2": {
           "object": "BLD-000076_R2",
-          "triangles": 412,
-          "vertices": 798
+          "triangles": 240,
+          "vertices": 798,
+          "runtime_triangles": 239,
+          "optimization_from": 412
         }
       },
       "states": {
@@ -821,8 +823,8 @@
           "mesh_sha256": "1141db180e86af49bead6d89b76de54a41e517947890712a28b82dceed2debe8"
         },
         "R2": {
-          "triangles": 412,
-          "vertices": 798,
+          "triangles": 239,
+          "vertices": 669,
           "materials": 1,
           "min_meters": [
             -2.9861087799072266,
@@ -835,7 +837,7 @@
             2.5799999237060547
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "cd98e491bff697e8a26f7824ad516e98e6bd1693427b6636da672f77700a799a"
+          "mesh_sha256": "73b3e97c09a84ac67846bc631ffd9b3de4409f4842bd12f93d2b9c63e76128d3"
         },
         "frame": {
           "triangles": 252,
@@ -915,8 +917,10 @@
         },
         "R2": {
           "object": "BLD-000077_R2",
-          "triangles": 294,
-          "vertices": 564
+          "triangles": 239,
+          "vertices": 564,
+          "runtime_triangles": 238,
+          "optimization_from": 294
         }
       },
       "states": {
@@ -969,21 +973,21 @@
           "mesh_sha256": "2eeb309fca29d27de4d7f72c71765bbffe8a6a191c855eb300fabe3a225f7d65"
         },
         "R2": {
-          "triangles": 294,
-          "vertices": 564,
+          "triangles": 238,
+          "vertices": 696,
           "materials": 1,
           "min_meters": [
             -2.509474754333496,
-            0.009999999776482582,
+            0.02092888578772545,
             -2.6097404956817627
           ],
           "max_meters": [
             2.6500000953674316,
-            3.554640054702759,
-            2.6365063190460205
+            3.5544939041137695,
+            2.6311068534851074
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "99f0403d0e76fe582e1c67817cfe3b885da4f049d5e55d12e9d9de757864feed"
+          "mesh_sha256": "57c7e660f56896a1d3c054f55a3156108d478f205a7b8f1d588312dabf30c182"
         },
         "frame": {
           "triangles": 352,
@@ -1491,7 +1495,17 @@
     "degenerate_triangles": 0,
     "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
     "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
-    "state_visual_review": "Reviewed actual rendered frame, damage and ruin contact sheet and complete MASTER/R0 comparison; exterior forms checked. Physical Android performance not tested."
+    "state_visual_review": "Reviewed actual rendered frame, damage and ruin contact sheet and complete MASTER/R0 comparison; exterior forms checked. Physical Android performance not tested.",
+    "distance_lod_optimization": {
+      "optimized_meshes": 2,
+      "untouched_meshes_verified_exact": 58,
+      "actual_godot_import": "exact triangle matching for all meshes",
+      "original_source_master_preserved": true,
+      "visual_proof": "Before vs actual round-trip GLB, 2 orthographic views per changed mesh. Per-mesh details in distance_lod_validation.",
+      "android_fps": "not measured",
+      "proof_file": "distance_lod_008_comparison.jpg",
+      "master_and_original_packed_atlas_fingerprint": "exact original versus revised authoring source"
+    }
   },
   "map_atlas": {
     "file": "Early_Water_008_map.png",
@@ -1561,5 +1575,61 @@
     },
     "source": "actual rendered R0 transparent background, not game simulation"
   },
-  "runtime_integration_note": "BLD-000071 through 000073 require terrain cut/bed blending; asset includes visible water surface and banks, not terrain or water simulation. BLD-000074 requires later pivot animation and operating logic."
+  "runtime_integration_note": "BLD-000071 through 000073 require terrain cut/bed blending; asset includes visible water surface and banks, not terrain or water simulation. BLD-000074 requires later pivot animation and operating logic.",
+  "distance_lod_validation": [
+    {
+      "asset_id": "BLD-000076",
+      "source": "BLD-000076_R2",
+      "optimized": "BLD-000076_R2_OPT",
+      "source_triangles": 412,
+      "triangles": 240,
+      "target": 250,
+      "glb_triangles": 239,
+      "godot_triangles": 239,
+      "degenerate": 0,
+      "mesh_sha256": "73b3e97c09a84ac67846bc631ffd9b3de4409f4842bd12f93d2b9c63e76128d3",
+      "material_count": 1,
+      "vertex_count": 669,
+      "views": [
+        {
+          "silhouette_iou": 0.99529,
+          "mean_rgb_error": 0.00549
+        },
+        {
+          "silhouette_iou": 0.99524,
+          "mean_rgb_error": 0.00384
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 1,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000077",
+      "source": "BLD-000077_R2",
+      "optimized": "BLD-000077_R2_OPT",
+      "source_triangles": 294,
+      "triangles": 239,
+      "target": 250,
+      "glb_triangles": 238,
+      "godot_triangles": 238,
+      "degenerate": 0,
+      "mesh_sha256": "57c7e660f56896a1d3c054f55a3156108d478f205a7b8f1d588312dabf30c182",
+      "material_count": 1,
+      "vertex_count": 696,
+      "views": [
+        {
+          "silhouette_iou": 0.9988,
+          "mean_rgb_error": 0.01253
+        },
+        {
+          "silhouette_iou": 0.99773,
+          "mean_rgb_error": 0.01207
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 1,
+      "pass": true
+    }
+  ]
 }

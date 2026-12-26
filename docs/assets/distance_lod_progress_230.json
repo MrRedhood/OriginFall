@@ -266,377 +266,467 @@
       "id": "BLD-000210",
       "tier": "R2",
       "triangles": 236
+    },
+    {
+      "id": "BLD-000002",
+      "tier": "R2",
+      "triangles": 232
+    },
+    {
+      "id": "BLD-000004",
+      "tier": "R1",
+      "triangles": 767
+    },
+    {
+      "id": "BLD-000005",
+      "tier": "R2",
+      "triangles": 232
+    },
+    {
+      "id": "BLD-000006",
+      "tier": "R2",
+      "triangles": 239
+    },
+    {
+      "id": "BLD-000011",
+      "tier": "R1",
+      "triangles": 768
+    },
+    {
+      "id": "BLD-000011",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000014",
+      "tier": "R1",
+      "triangles": 755
+    },
+    {
+      "id": "BLD-000014",
+      "tier": "R2",
+      "triangles": 222
+    },
+    {
+      "id": "BLD-000015",
+      "tier": "R1",
+      "triangles": 768
+    },
+    {
+      "id": "BLD-000015",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000017",
+      "tier": "R1",
+      "triangles": 768
+    },
+    {
+      "id": "BLD-000017",
+      "tier": "R2",
+      "triangles": 225
+    },
+    {
+      "id": "BLD-000021",
+      "tier": "R2",
+      "triangles": 234
+    },
+    {
+      "id": "BLD-000023",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000024",
+      "tier": "R1",
+      "triangles": 768
+    },
+    {
+      "id": "BLD-000024",
+      "tier": "R2",
+      "triangles": 228
+    },
+    {
+      "id": "BLD-000028",
+      "tier": "R1",
+      "triangles": 732
+    },
+    {
+      "id": "BLD-000028",
+      "tier": "R2",
+      "triangles": 221
+    },
+    {
+      "id": "BLD-000030",
+      "tier": "R1",
+      "triangles": 767
+    },
+    {
+      "id": "BLD-000030",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000031",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000034",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000035",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000036",
+      "tier": "R1",
+      "triangles": 768
+    },
+    {
+      "id": "BLD-000036",
+      "tier": "R2",
+      "triangles": 248
+    },
+    {
+      "id": "BLD-000037",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000039",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000040",
+      "tier": "R2",
+      "triangles": 238
+    },
+    {
+      "id": "BLD-000042",
+      "tier": "R2",
+      "triangles": 238
+    },
+    {
+      "id": "BLD-000043",
+      "tier": "R2",
+      "triangles": 239
+    },
+    {
+      "id": "BLD-000045",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000046",
+      "tier": "R1",
+      "triangles": 767
+    },
+    {
+      "id": "BLD-000046",
+      "tier": "R2",
+      "triangles": 236
+    },
+    {
+      "id": "BLD-000047",
+      "tier": "R2",
+      "triangles": 225
+    },
+    {
+      "id": "BLD-000048",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000049",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000051",
+      "tier": "R2",
+      "triangles": 226
+    },
+    {
+      "id": "BLD-000053",
+      "tier": "R2",
+      "triangles": 232
+    },
+    {
+      "id": "BLD-000054",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000055",
+      "tier": "R2",
+      "triangles": 230
+    },
+    {
+      "id": "BLD-000056",
+      "tier": "R2",
+      "triangles": 237
+    },
+    {
+      "id": "BLD-000057",
+      "tier": "R1",
+      "triangles": 648
+    },
+    {
+      "id": "BLD-000057",
+      "tier": "R2",
+      "triangles": 192
+    },
+    {
+      "id": "BLD-000058",
+      "tier": "R2",
+      "triangles": 226
+    },
+    {
+      "id": "BLD-000060",
+      "tier": "R2",
+      "triangles": 236
+    },
+    {
+      "id": "BLD-000061",
+      "tier": "R2",
+      "triangles": 238
+    },
+    {
+      "id": "BLD-000062",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000064",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000065",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000066",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000067",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000068",
+      "tier": "R2",
+      "triangles": 236
+    },
+    {
+      "id": "BLD-000069",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000070",
+      "tier": "R2",
+      "triangles": 232
+    },
+    {
+      "id": "BLD-000076",
+      "tier": "R2",
+      "triangles": 239
+    },
+    {
+      "id": "BLD-000077",
+      "tier": "R2",
+      "triangles": 238
+    },
+    {
+      "id": "BLD-000081",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000082",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000083",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000087",
+      "tier": "R2",
+      "triangles": 238
+    },
+    {
+      "id": "BLD-000088",
+      "tier": "R2",
+      "triangles": 239
+    },
+    {
+      "id": "BLD-000089",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000090",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000092",
+      "tier": "R2",
+      "triangles": 239
+    },
+    {
+      "id": "BLD-000093",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000094",
+      "tier": "R2",
+      "triangles": 233
+    },
+    {
+      "id": "BLD-000095",
+      "tier": "R2",
+      "triangles": 237
+    },
+    {
+      "id": "BLD-000097",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000098",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000101",
+      "tier": "R2",
+      "triangles": 239
+    },
+    {
+      "id": "BLD-000102",
+      "tier": "R2",
+      "triangles": 239
+    },
+    {
+      "id": "BLD-000104",
+      "tier": "R2",
+      "triangles": 237
+    },
+    {
+      "id": "BLD-000105",
+      "tier": "R1",
+      "triangles": 768
+    },
+    {
+      "id": "BLD-000105",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000106",
+      "tier": "R1",
+      "triangles": 767
+    },
+    {
+      "id": "BLD-000106",
+      "tier": "R2",
+      "triangles": 237
+    },
+    {
+      "id": "BLD-000108",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000109",
+      "tier": "R2",
+      "triangles": 239
+    },
+    {
+      "id": "BLD-000110",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000113",
+      "tier": "R2",
+      "triangles": 239
+    },
+    {
+      "id": "BLD-000114",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000116",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000120",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000122",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000123",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000124",
+      "tier": "R2",
+      "triangles": 240
+    },
+    {
+      "id": "BLD-000127",
+      "tier": "R2",
+      "triangles": 239
+    },
+    {
+      "id": "BLD-000128",
+      "tier": "R2",
+      "triangles": 239
+    },
+    {
+      "id": "BLD-000130",
+      "tier": "R2",
+      "triangles": 240
     }
   ],
   "remaining_above_target": {
     "R1": [
       {
-        "id": "BLD-000004",
-        "triangles": 964
-      },
-      {
-        "id": "BLD-000011",
-        "triangles": 918
-      },
-      {
-        "id": "BLD-000014",
-        "triangles": 1202
-      },
-      {
-        "id": "BLD-000015",
-        "triangles": 964
-      },
-      {
-        "id": "BLD-000017",
-        "triangles": 1102
-      },
-      {
-        "id": "BLD-000024",
-        "triangles": 874
-      },
-      {
-        "id": "BLD-000028",
-        "triangles": 1126
-      },
-      {
-        "id": "BLD-000030",
-        "triangles": 1062
-      },
-      {
         "id": "BLD-000033",
         "triangles": 960
-      },
-      {
-        "id": "BLD-000036",
-        "triangles": 860
-      },
-      {
-        "id": "BLD-000046",
-        "triangles": 1050
-      },
-      {
-        "id": "BLD-000057",
-        "triangles": 1620
-      },
-      {
-        "id": "BLD-000105",
-        "triangles": 808
-      },
-      {
-        "id": "BLD-000106",
-        "triangles": 1010
       }
     ],
     "R2": [
       {
-        "id": "BLD-000002",
-        "triangles": 316
-      },
-      {
-        "id": "BLD-000005",
-        "triangles": 368
-      },
-      {
-        "id": "BLD-000006",
-        "triangles": 361
-      },
-      {
-        "id": "BLD-000011",
-        "triangles": 530
-      },
-      {
-        "id": "BLD-000014",
-        "triangles": 586
-      },
-      {
-        "id": "BLD-000015",
-        "triangles": 364
-      },
-      {
-        "id": "BLD-000017",
-        "triangles": 690
-      },
-      {
-        "id": "BLD-000021",
-        "triangles": 574
-      },
-      {
-        "id": "BLD-000023",
-        "triangles": 316
-      },
-      {
-        "id": "BLD-000024",
-        "triangles": 750
-      },
-      {
-        "id": "BLD-000028",
-        "triangles": 386
-      },
-      {
-        "id": "BLD-000030",
-        "triangles": 326
-      },
-      {
-        "id": "BLD-000031",
-        "triangles": 340
-      },
-      {
         "id": "BLD-000033",
         "triangles": 750
-      },
-      {
-        "id": "BLD-000034",
-        "triangles": 268
-      },
-      {
-        "id": "BLD-000035",
-        "triangles": 288
-      },
-      {
-        "id": "BLD-000036",
-        "triangles": 684
-      },
-      {
-        "id": "BLD-000037",
-        "triangles": 584
-      },
-      {
-        "id": "BLD-000039",
-        "triangles": 364
-      },
-      {
-        "id": "BLD-000040",
-        "triangles": 404
-      },
-      {
-        "id": "BLD-000042",
-        "triangles": 438
-      },
-      {
-        "id": "BLD-000043",
-        "triangles": 304
-      },
-      {
-        "id": "BLD-000045",
-        "triangles": 260
-      },
-      {
-        "id": "BLD-000046",
-        "triangles": 658
-      },
-      {
-        "id": "BLD-000047",
-        "triangles": 344
-      },
-      {
-        "id": "BLD-000048",
-        "triangles": 332
-      },
-      {
-        "id": "BLD-000049",
-        "triangles": 288
-      },
-      {
-        "id": "BLD-000051",
-        "triangles": 572
-      },
-      {
-        "id": "BLD-000053",
-        "triangles": 518
-      },
-      {
-        "id": "BLD-000054",
-        "triangles": 352
-      },
-      {
-        "id": "BLD-000055",
-        "triangles": 464
-      },
-      {
-        "id": "BLD-000056",
-        "triangles": 368
-      },
-      {
-        "id": "BLD-000057",
-        "triangles": 1092
-      },
-      {
-        "id": "BLD-000058",
-        "triangles": 446
-      },
-      {
-        "id": "BLD-000060",
-        "triangles": 414
-      },
-      {
-        "id": "BLD-000061",
-        "triangles": 324
-      },
-      {
-        "id": "BLD-000062",
-        "triangles": 352
-      },
-      {
-        "id": "BLD-000064",
-        "triangles": 492
-      },
-      {
-        "id": "BLD-000065",
-        "triangles": 452
-      },
-      {
-        "id": "BLD-000066",
-        "triangles": 268
-      },
-      {
-        "id": "BLD-000067",
-        "triangles": 356
-      },
-      {
-        "id": "BLD-000068",
-        "triangles": 520
-      },
-      {
-        "id": "BLD-000069",
-        "triangles": 280
-      },
-      {
-        "id": "BLD-000070",
-        "triangles": 448
-      },
-      {
-        "id": "BLD-000076",
-        "triangles": 412
-      },
-      {
-        "id": "BLD-000077",
-        "triangles": 294
-      },
-      {
-        "id": "BLD-000081",
-        "triangles": 312
-      },
-      {
-        "id": "BLD-000082",
-        "triangles": 404
-      },
-      {
-        "id": "BLD-000083",
-        "triangles": 430
-      },
-      {
-        "id": "BLD-000087",
-        "triangles": 278
-      },
-      {
-        "id": "BLD-000088",
-        "triangles": 392
-      },
-      {
-        "id": "BLD-000089",
-        "triangles": 322
-      },
-      {
-        "id": "BLD-000090",
-        "triangles": 364
-      },
-      {
-        "id": "BLD-000092",
-        "triangles": 321
-      },
-      {
-        "id": "BLD-000093",
-        "triangles": 266
-      },
-      {
-        "id": "BLD-000094",
-        "triangles": 526
-      },
-      {
-        "id": "BLD-000095",
-        "triangles": 375
-      },
-      {
-        "id": "BLD-000097",
-        "triangles": 262
-      },
-      {
-        "id": "BLD-000098",
-        "triangles": 354
-      },
-      {
-        "id": "BLD-000101",
-        "triangles": 338
-      },
-      {
-        "id": "BLD-000102",
-        "triangles": 346
-      },
-      {
-        "id": "BLD-000104",
-        "triangles": 410
-      },
-      {
-        "id": "BLD-000105",
-        "triangles": 264
-      },
-      {
-        "id": "BLD-000106",
-        "triangles": 414
-      },
-      {
-        "id": "BLD-000108",
-        "triangles": 328
-      },
-      {
-        "id": "BLD-000109",
-        "triangles": 291
-      },
-      {
-        "id": "BLD-000110",
-        "triangles": 368
-      },
-      {
-        "id": "BLD-000113",
-        "triangles": 428
-      },
-      {
-        "id": "BLD-000114",
-        "triangles": 326
-      },
-      {
-        "id": "BLD-000116",
-        "triangles": 320
-      },
-      {
-        "id": "BLD-000120",
-        "triangles": 352
-      },
-      {
-        "id": "BLD-000122",
-        "triangles": 374
-      },
-      {
-        "id": "BLD-000123",
-        "triangles": 360
-      },
-      {
-        "id": "BLD-000124",
-        "triangles": 254
-      },
-      {
-        "id": "BLD-000127",
-        "triangles": 281
-      },
-      {
-        "id": "BLD-000128",
-        "triangles": 256
-      },
-      {
-        "id": "BLD-000130",
-        "triangles": 352
       }
     ]
   },
-  "proof": "Merged original runtime libraries, exact unchanged geometry and atlas byte matches, actual Godot import, two angle round-trip visual checks; physical Android device FPS unmeasured."
+  "proof": "Merged original runtime libraries, exact unchanged geometry and original master/packed atlas fingerprints, actual Godot import, two-angle round-trip visual checks; physical Android device FPS unmeasured.",
+  "remaining_note": "BLD-000033 well: keep original R1/R2 intact until an acceptable silhouette-preserving lower tier passes. Earlier trial rejected; no false budget claim."
 }
