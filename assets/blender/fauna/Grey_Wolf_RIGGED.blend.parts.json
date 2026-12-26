@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Grey_Wolf_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Grey_Wolf_RIGGED.blend.part01",
+      "size": 10485760,
+      "sha256": "6b0db14fc4ceb7ea70000a0b8bd06c6204fc98a5a58c184793335f6f7bc2b40e"
+    },
+    {
+      "path": "Grey_Wolf_RIGGED.blend.part02",
+      "size": 4747465,
+      "sha256": "a583f88a2f8a9dcd91ce21e486a432e544c9c5931f257606b7247af2ce993cca"
+    }
+  ],
+  "size": 15233225,
+  "sha256": "0f03eb4d88b1f9c7a99e51ed4206d47d01581e511b73dc804716d3ae7061b141",
+  "note": "Lossless split for repository transport. Join before opening. Runtime GLBs intact."
+}

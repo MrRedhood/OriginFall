@@ -1,0 +1,436 @@
+{
+  "id": "FAU-000006",
+  "profile_source": "docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz",
+  "profile_source_sha": "dd1c3ef63c1b6ff2e2bb660befa71eb0179308c2",
+  "original_profile_label": "FAU-00006",
+  "scope": "Representative adult grey wolf, independent canid skull with tapered elongated muzzle, upright ears, longer distal legs, sloping ruff and pendant brush tail; naturally grizzled coat, not feline reskin. City-camera realistic anatomy-inspired visual, not photoreal closeup. Other age/sex/health/seasonal variants and distant animated impostor pending.",
+  "master_triangles": 289440,
+  "near_and_mid": {
+    "meshes": [
+      {
+        "name": "FAU-000006_R0",
+        "triangles": 1168,
+        "vertices": 1227,
+        "degenerate": 0,
+        "mesh_sha256": "16baf1d362fee715583219a37febd83f89e75fd6e80795db8ee4d668c00e6237"
+      },
+      {
+        "name": "FAU-000006_R1",
+        "triangles": 322,
+        "vertices": 450,
+        "degenerate": 0,
+        "mesh_sha256": "4aa67f621abcc7d18504e97fd507ee32d1d62a584571425edea91af37233bfad"
+      }
+    ],
+    "bones": 23,
+    "materials": 2,
+    "images": 4,
+    "clips": {
+      "idle": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 7
+      },
+      "walk": {
+        "duration_seconds": 2.0416667461395264,
+        "moving_tracks": 21
+      },
+      "trot": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 21
+      },
+      "run": {
+        "duration_seconds": 1.0416666269302368,
+        "moving_tracks": 21
+      },
+      "sniff_walk": {
+        "duration_seconds": 2.7083332538604736,
+        "moving_tracks": 21
+      },
+      "alert": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "drink": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "groom": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "rest": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "rise": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "social_rub": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "howl_pose": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "leap": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "hurt": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "death": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 16
+      }
+    },
+    "physical_android_fps": "not measured"
+  },
+  "hq": {
+    "meshes": [
+      {
+        "name": "FAU-000006_HQ",
+        "triangles": 6744,
+        "vertices": 5381,
+        "degenerate": 0,
+        "mesh_sha256": "ea3cbae59f302f9017cc32bccb0710b058308d0b8f3f7253823ec77276e251df"
+      }
+    ],
+    "bones": 23,
+    "materials": 1,
+    "images": 2,
+    "clips": {
+      "idle": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 7
+      },
+      "walk": {
+        "duration_seconds": 2.0416667461395264,
+        "moving_tracks": 21
+      },
+      "trot": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 21
+      },
+      "run": {
+        "duration_seconds": 1.0416666269302368,
+        "moving_tracks": 21
+      },
+      "sniff_walk": {
+        "duration_seconds": 2.7083332538604736,
+        "moving_tracks": 21
+      },
+      "alert": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "drink": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "groom": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "rest": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "rise": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "social_rub": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "howl_pose": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "leap": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "hurt": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "death": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 16
+      }
+    },
+    "physical_android_fps": "not measured"
+  },
+  "godot_verification": {
+    "mobile": "FAUNA_IMPORT_OK {\"FAU-000006_R0\":1168,\"FAU-000006_R1\":322} bones 23 clips 15",
+    "HQ": "FAUNA_IMPORT_OK {\"FAU-000006_HQ\":6744} bones 23 clips 15"
+  },
+  "pose_bounds": [
+    {
+      "clip": "idle",
+      "frame": 1,
+      "bounds": [
+        [
+          -0.19498580694198608,
+          0.1954297423362732
+        ],
+        [
+          -1.1294505596160889,
+          1.0664728879928589
+        ],
+        [
+          0.005999992601573467,
+          1.159827709197998
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 13,
+      "bounds": [
+        [
+          -0.1950063705444336,
+          0.195592999458313
+        ],
+        [
+          -1.1310898065567017,
+          1.0712616443634033
+        ],
+        [
+          0.005999981425702572,
+          1.1308708190917969
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 25,
+      "bounds": [
+        [
+          -0.19534055888652802,
+          0.19563841819763184
+        ],
+        [
+          -1.1308587789535522,
+          1.0266376733779907
+        ],
+        [
+          0.0060000112280249596,
+          1.1402591466903687
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.19527539610862732,
+          0.22007831931114197
+        ],
+        [
+          -1.1258691549301147,
+          1.0116106271743774
+        ],
+        [
+          0.005999988876283169,
+          1.1541979312896729
+        ]
+      ]
+    },
+    {
+      "clip": "trot",
+      "frame": 17,
+      "bounds": [
+        [
+          -0.19573093950748444,
+          0.19569756090641022
+        ],
+        [
+          -1.1308587789535522,
+          1.0266376733779907
+        ],
+        [
+          0.006000007502734661,
+          1.1411335468292236
+        ]
+      ]
+    },
+    {
+      "clip": "drink",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.1954112946987152,
+          0.19566594064235687
+        ],
+        [
+          -1.0213048458099365,
+          1.0266376733779907
+        ],
+        [
+          0.005999993532896042,
+          0.7826792597770691
+        ]
+      ]
+    },
+    {
+      "clip": "alert",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.19498580694198608,
+          0.1954297423362732
+        ],
+        [
+          -1.1062021255493164,
+          1.0266376733779907
+        ],
+        [
+          0.005999992601573467,
+          1.1902122497558594
+        ]
+      ]
+    },
+    {
+      "clip": "howl_pose",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.19498580694198608,
+          0.1954297423362732
+        ],
+        [
+          -0.9694977402687073,
+          1.0266376733779907
+        ],
+        [
+          0.0059999991208314896,
+          1.26139235496521
+        ]
+      ]
+    },
+    {
+      "clip": "sniff_walk",
+      "frame": 33,
+      "bounds": [
+        [
+          -0.19501952826976776,
+          0.1957295835018158
+        ],
+        [
+          -1.1064289808273315,
+          1.0266376733779907
+        ],
+        [
+          0.005999992601573467,
+          0.9123861789703369
+        ]
+      ]
+    },
+    {
+      "clip": "run",
+      "frame": 13,
+      "bounds": [
+        [
+          -0.19605068862438202,
+          0.1958104968070984
+        ],
+        [
+          -1.1308587789535522,
+          1.0266376733779907
+        ],
+        [
+          0.0060000186786055565,
+          1.1189625263214111
+        ]
+      ]
+    },
+    {
+      "clip": "rest",
+      "frame": 73,
+      "bounds": [
+        [
+          -0.19593872129917145,
+          0.19546930491924286
+        ],
+        [
+          -1.1398398876190186,
+          1.2388958930969238
+        ],
+        [
+          0.006000000983476639,
+          0.7802839875221252
+        ]
+      ]
+    },
+    {
+      "clip": "leap",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.19501028954982758,
+          0.19545212388038635
+        ],
+        [
+          -1.1158664226531982,
+          1.0266376733779907
+        ],
+        [
+          0.31344500184059143,
+          1.3704439401626587
+        ]
+      ]
+    },
+    {
+      "clip": "death",
+      "frame": 73,
+      "bounds": [
+        [
+          -0.5899503231048584,
+          0.5903397798538208
+        ],
+        [
+          -1.1294505596160889,
+          1.0664728879928589
+        ],
+        [
+          0.0059999730437994,
+          0.4174373149871826
+        ]
+      ]
+    }
+  ],
+  "reopen": "Four meshes, one armature, 15 actions and eight packed images.",
+  "source_transport": {
+    "reconstruct_to": "Grey_Wolf_RIGGED.blend",
+    "parts": [
+      {
+        "path": "Grey_Wolf_RIGGED.blend.part01",
+        "size": 10485760,
+        "sha256": "6b0db14fc4ceb7ea70000a0b8bd06c6204fc98a5a58c184793335f6f7bc2b40e"
+      },
+      {
+        "path": "Grey_Wolf_RIGGED.blend.part02",
+        "size": 4747465,
+        "sha256": "a583f88a2f8a9dcd91ce21e486a432e544c9c5931f257606b7247af2ce993cca"
+      }
+    ],
+    "size": 15233225,
+    "sha256": "0f03eb4d88b1f9c7a99e51ed4206d47d01581e511b73dc804716d3ae7061b141",
+    "note": "Lossless split for repository transport. Join before opening. Runtime GLBs intact."
+  },
+  "map": "Actual transparent R0 render.",
+  "visual_review": "Actual 13 sampled ground/air poses, source master and exported HQ/R0/R1 roundtrip reviewed. Grizzled coat retained in baked tiers; canine endpoints and tail/ear weights with new sniff-walk and howl-pose clips. Howl posture only, no full mouth animation or audio. Far tier only for small projected size.",
+  "physical_android_fps": "Not measured.",
+  "artifact_sha256": {
+    "Grey_Wolf_rigged.blend": "0f03eb4d88b1f9c7a99e51ed4206d47d01581e511b73dc804716d3ae7061b141",
+    "Grey_Wolf_HQ.glb": "acd4fc81e75e6603d432e5ef6aeff1ec84557712c36b487fd5ee86c4d5fb392c",
+    "Grey_Wolf_mobile.glb": "af831f02567f9f4e2adc27976f12046c93f1733ef2699dbe28c013db5c8fa6de"
+  }
+}
