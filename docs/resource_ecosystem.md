@@ -333,3 +333,13 @@ Verified 353 new unique IDs/names, zero exact ID/name overlap against existing r
 | Common reed culm | Common reed culms |
 
 The source attachment is unchanged. Planning only; no code or assets until the owner explicitly authorizes game development.
+
+## 16. Batch 005, cumulative catalog and extraction planning
+
+- [Batch 005](resource_catalog_batch_005.md) and [Batch 005 provisional yields](originfall_resource_batch_005_yields.csv).
+- [Cumulative detailed catalog (001–004, original Markdown view)](resource_catalog_cumulative_001_004.md) and [cumulative detailed catalog (001–005 CSV, deduplicated)](originfall_resource_catalog_cumulative.csv).
+- [Master resource names CSV](originfall_resources.csv), [extraction/production instructions CSV](originfall_extraction_instructions.csv), and [extraction/production instructions Markdown](originfall_extraction_instructions.md).
+
+Batch 005 supplied 115 named rows and matching yield profiles; 11 were previously identified singular/plural aliases of existing catalog definitions and are excluded consistently from Batch 005, its yields and the cumulative catalog. The remaining 104 detailed rows add source/acquisition/use and illustrative equipment conditions to names already included in the master index, giving **2,368 detailed candidate definitions and provisional yield profiles** across the existing complete 2,264-profile yield CSV and the separate 104-row Batch 005 yield CSV. These are still unverified balancing estimates. The older 001–004 cumulative Markdown is preserved as an alternate view, not separately counted.
+
+The supplied 10,000-row master/extraction CSVs and Markdown aligned by numeric source ID/name/order. They have been filtered consistently to the **9,985 canonical names** in [resource.md](resource.md), omitting the same 15 duplicate aliases already documented above. Their original numeric source IDs and sequence are preserved (15 gaps intentionally retained); these are reference keys, not replacements for stable named catalog IDs. Every retained CSV field and extraction Markdown entry is preserved; only duplicate rows and the descriptive count note are removed/updated. The retained review status counts are 2,368 existing-catalog methods needing review, 6,201 category templates, and 1,416 suffix templates. No extraction rates or validated production recipes are inferred from template text. All nine original attachments remain unchanged; the two duplicate resource.md copies were not committed again. No game implementation, assets or code are authorized.
