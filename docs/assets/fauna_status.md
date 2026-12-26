@@ -5,6 +5,7 @@ Only actual Blender source and runtime-validated primary assets count. A species
 | ✅ | FAU-000001 | Adult male African elephant | 226848 | 1388 | 398 | 7556 | 21 / 15 |
 | ✅ | FAU-000002 | Adult male Asian elephant | 229608 | 1400 | 402 | 7622 | 21 / 15 |
 | ✅ | FAU-000003 | Adult male African lion | 454452 | 1328 | 446 | 7630 | 23 / 15 |
+| ✅ | FAU-000004 | Adult Bengal tiger | 338764 | 1191 | 353 | 7231 | 23 / 15 |
 - [Master sculpt](../../assets/blender/fauna/African_Elephant_MASTER.blend), [rigged source](../../assets/blender/fauna/African_Elephant_RIGGED.blend), [mobile GLB](../../assets/runtime/fauna/African_Elephant_mobile.glb), [optional close detail GLB](../../assets/runtime/fauna/African_Elephant_HQ.glb).
 - [Actual model comparison](../../assets/qa/african_elephant_contact.jpg), [actual pose test sheet](../../assets/qa/african_elephant_poses.jpg), [map icon](../../assets/runtime/map_icons/African_Elephant_map.png), [validation manifest](../../assets/qa/african_elephant_manifest.json).
 - All 15 named clips imported and moved actual skeleton bones in Godot, 21 joints; normalized weights, zero degenerate triangles and exact triangle totals checked. Near R0 at normal city-camera scale; R1 only at small projected district size. Optional HQ separate from baseline file. Physical Android performance and gameplay behavior not measured.
@@ -21,3 +22,8 @@ Only actual Blender source and runtime-validated primary assets count. A species
 - Original anatomically inspired continuous sculpt with directional mane, pale muzzle, whisker detail and baked diffuse/normal atlases. 23-bone rig, 15 real clips all passed both actual Godot imports; separate HQ for close viewing. City-scale representative adult male only. Other sex/age/health/seasonal variants, distant animated impostor, game terrain/behavior integration and actual Android FPS remain pending. No claim of close-up photorealism.
 
 Lion Blender source is split losslessly into ordered parts because the repository connection cannot upload the full file in a single request. Download the parts from the index and run the authoring join script to reconstruct byte-identical African_Lion_RIGGED.blend before opening. Mobile and HQ GLB files are intact.
+
+## Bengal tiger
+- [Editable master/rigged Blender source (lossless parts index)](../../assets/blender/fauna/Bengal_Tiger_RIGGED.blend.parts.json), [mobile GLB](../../assets/runtime/fauna/Bengal_Tiger_mobile.glb), [optional HQ](../../assets/runtime/fauna/Bengal_Tiger_HQ.glb). Join source parts using assets/authoring/fauna/tiger/join_blender_source.py.
+- [Source and LOD comparison](../../assets/qa/bengal_tiger_contact.jpg), [actual GLB roundtrip](../../assets/qa/bengal_tiger_glb_roundtrip.jpg), [pose sheet](../../assets/qa/bengal_tiger_poses.jpg), [transparent map icon](../../assets/runtime/map_icons/Bengal_Tiger_map.png), [verification manifest](../../assets/qa/bengal_tiger_manifest.json).
+- Independent tiger anatomy and irregular stripe paint, no mane or tuft; shared compatible retargeted feline skeleton (extended tail). 23 bones, 15 real clips checked in both actual Godot imports, HQ kept separate. Authoring and validation scripts under assets/authoring/fauna/tiger. Other variants, animated distant impostor, game integration and physical FPS pending.

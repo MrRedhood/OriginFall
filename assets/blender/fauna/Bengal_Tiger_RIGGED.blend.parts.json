@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Bengal_Tiger_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Bengal_Tiger_RIGGED.blend.part01",
+      "size": 10485760,
+      "sha256": "54c85f94bd7455d34c7c8d2f14078e4289f13ee49e1f5fbdfa7fd14f046f236a"
+    },
+    {
+      "path": "Bengal_Tiger_RIGGED.blend.part02",
+      "size": 6778977,
+      "sha256": "fb3affdaff8fe3c50af66b6f958125c5ab142066004f9b0a534273bc5273eafe"
+    }
+  ],
+  "size": 17264737,
+  "sha256": "0948cbbb445f02889e96ad580f6361c10ab3cc576567f248d9311a300a130e62",
+  "note": "Lossless exact Blender source split for repository transport size; join before opening. Runtime GLBs are intact."
+}

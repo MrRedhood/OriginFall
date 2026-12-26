@@ -1,0 +1,434 @@
+{
+  "id": "FAU-000004",
+  "profile_source": "docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz",
+  "profile_source_sha": "dd1c3ef63c1b6ff2e2bb660befa71eb0179308c2",
+  "original_profile_label": "FAU-00004",
+  "scope": "Representative adult Bengal tiger, original broader tiger skull, enlarged paired shoulders and paws, continuous body without lion mane, long ringed non-tuft tail, independently painted stripes. City-camera realistic anatomy-inspired visual, not photoreal closeup. Sex/age/health/seasonal variants and animated distant impostor pending; no game behavior.",
+  "master_triangles": 338764,
+  "near_and_mid": {
+    "meshes": [
+      {
+        "name": "FAU-000004_R0",
+        "triangles": 1191,
+        "vertices": 1366,
+        "degenerate": 0,
+        "mesh_sha256": "c2de0e79f139c74826deb6cc2ce46cba838d9e7394090cda94b16918a98db76a"
+      },
+      {
+        "name": "FAU-000004_R1",
+        "triangles": 353,
+        "vertices": 551,
+        "degenerate": 0,
+        "mesh_sha256": "a91d606881a518eb266b8bcabc1c36d04223d05cc97463f2f2d55357236f4505"
+      }
+    ],
+    "bones": 23,
+    "materials": 2,
+    "images": 4,
+    "clips": {
+      "idle": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 7
+      },
+      "walk": {
+        "duration_seconds": 2.0416667461395264,
+        "moving_tracks": 21
+      },
+      "trot": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 21
+      },
+      "run": {
+        "duration_seconds": 1.0416666269302368,
+        "moving_tracks": 21
+      },
+      "stalk": {
+        "duration_seconds": 2.7083332538604736,
+        "moving_tracks": 21
+      },
+      "alert": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "drink": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "groom": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "rest": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "rise": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "social_rub": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "roar_pose": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "pounce": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "hurt": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "death": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 16
+      }
+    },
+    "physical_android_fps": "not measured"
+  },
+  "hq": {
+    "meshes": [
+      {
+        "name": "FAU-000004_HQ",
+        "triangles": 7231,
+        "vertices": 6213,
+        "degenerate": 0,
+        "mesh_sha256": "6dddc905df4749f26831e0a6a4d494c70c98edefe1dff6967b3240d3ca145298"
+      }
+    ],
+    "bones": 23,
+    "materials": 1,
+    "images": 2,
+    "clips": {
+      "idle": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 7
+      },
+      "walk": {
+        "duration_seconds": 2.0416667461395264,
+        "moving_tracks": 21
+      },
+      "trot": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 21
+      },
+      "run": {
+        "duration_seconds": 1.0416666269302368,
+        "moving_tracks": 21
+      },
+      "stalk": {
+        "duration_seconds": 2.7083332538604736,
+        "moving_tracks": 21
+      },
+      "alert": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "drink": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "groom": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "rest": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "rise": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "social_rub": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "roar_pose": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "pounce": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "hurt": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "death": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 16
+      }
+    },
+    "physical_android_fps": "not measured"
+  },
+  "actual_Godot": {
+    "mobile": [
+      "CLIP_MOTION idle 6 3.04166674613953",
+      "CLIP_MOTION walk 20 2.04166674613953",
+      "CLIP_MOTION trot 20 1.375",
+      "CLIP_MOTION run 20 1.04166662693024",
+      "CLIP_MOTION stalk 20 2.70833325386047",
+      "CLIP_MOTION alert 8 3.04166674613953",
+      "CLIP_MOTION drink 20 3.04166674613953",
+      "CLIP_MOTION groom 20 3.04166674613953",
+      "CLIP_MOTION rest 19 3.04166674613953",
+      "CLIP_MOTION rise 19 3.04166674613953",
+      "CLIP_MOTION social_rub 8 3.04166674613953",
+      "CLIP_MOTION roar_pose 8 3.04166674613953",
+      "CLIP_MOTION pounce 19 3.04166674613953",
+      "CLIP_MOTION hurt 19 3.04166674613953",
+      "CLIP_MOTION death 15 3.04166674613953",
+      "FAUNA_IMPORT_OK {\"FAU-000004_R0\":1191,\"FAU-000004_R1\":353} bones 23 clips 15"
+    ],
+    "HQ": [
+      "CLIP_MOTION idle 6 3.04166674613953",
+      "CLIP_MOTION walk 20 2.04166674613953",
+      "CLIP_MOTION trot 20 1.375",
+      "CLIP_MOTION run 20 1.04166662693024",
+      "CLIP_MOTION stalk 20 2.70833325386047",
+      "CLIP_MOTION alert 8 3.04166674613953",
+      "CLIP_MOTION drink 20 3.04166674613953",
+      "CLIP_MOTION groom 20 3.04166674613953",
+      "CLIP_MOTION rest 19 3.04166674613953",
+      "CLIP_MOTION rise 19 3.04166674613953",
+      "CLIP_MOTION social_rub 8 3.04166674613953",
+      "CLIP_MOTION roar_pose 8 3.04166674613953",
+      "CLIP_MOTION pounce 19 3.04166674613953",
+      "CLIP_MOTION hurt 19 3.04166674613953",
+      "CLIP_MOTION death 15 3.04166674613953",
+      "FAUNA_IMPORT_OK {\"FAU-000004_HQ\":7231} bones 23 clips 15"
+    ]
+  },
+  "pose_bounds": [
+    {
+      "clip": "idle",
+      "frame": 1,
+      "bounds": [
+        [
+          -0.3682512640953064,
+          0.37057191133499146
+        ],
+        [
+          -1.4253950119018555,
+          2.078479766845703
+        ],
+        [
+          0.0059999991208314896,
+          1.3612825870513916
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 13,
+      "bounds": [
+        [
+          -0.3682618737220764,
+          0.37072908878326416
+        ],
+        [
+          -1.4290252923965454,
+          2.078479766845703
+        ],
+        [
+          0.005999991670250893,
+          1.3174970149993896
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 25,
+      "bounds": [
+        [
+          -0.3689485192298889,
+          0.37104225158691406
+        ],
+        [
+          -1.4261410236358643,
+          2.078479766845703
+        ],
+        [
+          0.0059999749064445496,
+          1.326716423034668
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.3684106767177582,
+          0.44907209277153015
+        ],
+        [
+          -1.4195401668548584,
+          2.078479766845703
+        ],
+        [
+          0.005999991670250893,
+          1.3460693359375
+        ]
+      ]
+    },
+    {
+      "clip": "trot",
+      "frame": 17,
+      "bounds": [
+        [
+          -0.36961638927459717,
+          0.3712044954299927
+        ],
+        [
+          -1.4261410236358643,
+          2.078479766845703
+        ],
+        [
+          0.005999952554702759,
+          1.3270330429077148
+        ]
+      ]
+    },
+    {
+      "clip": "drink",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.36843475699424744,
+          0.3707444369792938
+        ],
+        [
+          -1.3137160539627075,
+          2.078479766845703
+        ],
+        [
+          0.005999945104122162,
+          1.0631487369537354
+        ]
+      ]
+    },
+    {
+      "clip": "alert",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.3682512640953064,
+          0.37057191133499146
+        ],
+        [
+          -1.397087812423706,
+          2.078479766845703
+        ],
+        [
+          0.0059999991208314896,
+          1.4047807455062866
+        ]
+      ]
+    },
+    {
+      "clip": "run",
+      "frame": 13,
+      "bounds": [
+        [
+          -0.370400995016098,
+          0.37146759033203125
+        ],
+        [
+          -1.4261410236358643,
+          2.078479766845703
+        ],
+        [
+          0.006000012159347534,
+          1.2988818883895874
+        ]
+      ]
+    },
+    {
+      "clip": "rest",
+      "frame": 73,
+      "bounds": [
+        [
+          -0.3688551187515259,
+          0.37136998772621155
+        ],
+        [
+          -1.438977599143982,
+          2.078479766845703
+        ],
+        [
+          0.005999963730573654,
+          1.0923477411270142
+        ]
+      ]
+    },
+    {
+      "clip": "pounce",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.36838090419769287,
+          0.3706861734390259
+        ],
+        [
+          -1.4079121351242065,
+          2.078479766845703
+        ],
+        [
+          0.3578783869743347,
+          1.655214548110962
+        ]
+      ]
+    },
+    {
+      "clip": "death",
+      "frame": 73,
+      "bounds": [
+        [
+          -0.7716284394264221,
+          0.636590301990509
+        ],
+        [
+          -1.4253950119018555,
+          2.078479766845703
+        ],
+        [
+          0.006000034511089325,
+          0.7611006498336792
+        ]
+      ]
+    }
+  ],
+  "reopen": "Four meshes, one armature, 15 actions and eight packed images.",
+  "source_transport": {
+    "reconstruct_to": "Bengal_Tiger_RIGGED.blend",
+    "parts": [
+      {
+        "path": "Bengal_Tiger_RIGGED.blend.part01",
+        "size": 10485760,
+        "sha256": "54c85f94bd7455d34c7c8d2f14078e4289f13ee49e1f5fbdfa7fd14f046f236a"
+      },
+      {
+        "path": "Bengal_Tiger_RIGGED.blend.part02",
+        "size": 6778977,
+        "sha256": "fb3affdaff8fe3c50af66b6f958125c5ab142066004f9b0a534273bc5273eafe"
+      }
+    ],
+    "size": 17264737,
+    "sha256": "0948cbbb445f02889e96ad580f6361c10ab3cc576567f248d9311a300a130e62",
+    "note": "Lossless exact Blender source split for repository transport size; join before opening. Runtime GLBs are intact."
+  },
+  "map": "Actual transparent R0 render.",
+  "visual_review": "11 source pose samples plus four source tiers and exact mobile/HQ GLB roundtrip reviewed. Stripe thickness retuned against source and transferred to baked low tiers, natural pale ventral coat. Retargeted feline joint skeleton with extended tail endpoints.",
+  "physical_android_fps": "Not measured.",
+  "artifact_sha256": {
+    "Bengal_Tiger_rigged.blend": "0948cbbb445f02889e96ad580f6361c10ab3cc576567f248d9311a300a130e62",
+    "Bengal_Tiger_mobile.glb": "baf00f71ab85f6edb3633ad85a6435e73f6223b91d7201cef3eeb9103649f8b2",
+    "Bengal_Tiger_HQ.glb": "a131f79d54a8cfa48e7df94d39ebf5af4c2c17aa66aee0a5b08815a340fc2aca"
+  }
+}
