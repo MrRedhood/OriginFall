@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 60.** Source profiles PLT-000001–000061 (one shared visual alias, 60 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 70.** Source profiles PLT-000001–000071 (one shared visual alias, 70 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -116,3 +116,22 @@ Original distinct leaf and stem architecture: nettle upright foliage, broad whit
 [Editable Blender source](../../assets/blender/flora/Botanical_Herbs_Flora_006.blend) · [Runtime GLB](../../assets/runtime/flora/Botanical_Herbs_Flora_006.glb) · [Actual master and R0 sheet](../../assets/qa/botanical_herbs_flora_006_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/botanical_herbs_flora_006_lods.jpg) · [State visuals](../../assets/qa/botanical_herbs_flora_006_states.jpg) · [32px projection](../../assets/qa/botanical_herbs_flora_006_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Botanical_Herbs_Flora_006_map.png) · [Validation manifest](../../assets/qa/botanical_herbs_flora_006_manifest.json).
 
 Original distinct leaf and stem architecture: fern fronds, yarrow umbels, chamomile flower heads, willow drooping crown, mint textured foliage, sage leaves, low thyme, lavender spikes, woody rosemary and plantain rosette. R0 160–712, R1 92–280, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
+
+## Batch 007: Medicinal plants and early grain species
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000062 | Calendula flower | 414 | 196 | 6 | calendula; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000063 | Valerian root | 768 | 204 | 6 | valerian; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000064 | Echinacea | 196 | 66 | 6 | echinacea; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000065 | Aloe leaf | 256 | 80 | 6 | aloe; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000066 | Juniper berry | 372 | 128 | 6 | juniper; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000067 | Mugwort | 609 | 80 | 6 | mugwort; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000068 | Einkorn wheat | 320 | 138 | 6 | einkorn; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000069 | Emmer wheat | 416 | 138 | 6 | emmer; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000070 | Bread wheat | 416 | 138 | 6 | breadwheat; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000071 | Durum wheat | 416 | 150 | 6 | durum; mature, seedling, fruitless, dead. |
+
+[Editable Blender source](../../assets/blender/flora/Medicinal_Grains_Flora_007.blend) · [Runtime GLB](../../assets/runtime/flora/Medicinal_Grains_Flora_007.glb) · [Actual master and R0 sheet](../../assets/qa/medicinal_grains_flora_007_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/medicinal_grains_flora_007_lods.jpg) · [State visuals](../../assets/qa/medicinal_grains_flora_007_states.jpg) · [32px projection](../../assets/qa/medicinal_grains_flora_007_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Medicinal_Grains_Flora_007_map.png) · [Validation manifest](../../assets/qa/medicinal_grains_flora_007_manifest.json).
+
+Original botanical forms: orange calendula, clustered valerian, drooping echinacea petals, fleshy aloe rosette, dense juniper needles, lobed mugwort, and four related wheat forms with distinct spine/awn widths. R0 196–768, R1 66–204, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
