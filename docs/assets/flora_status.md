@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 50.** Source profiles PLT-000001–000051 (one shared visual alias, 50 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 60.** Source profiles PLT-000001–000061 (one shared visual alias, 60 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -97,3 +97,22 @@ Original distinct crown and branching architecture, stone pine needle sprays, co
 [Editable Blender source](../../assets/blender/flora/Wild_Herbs_Flora_005.blend) · [Runtime GLB](../../assets/runtime/flora/Wild_Herbs_Flora_005.glb) · [Actual master and R0 sheet](../../assets/qa/wild_herbs_flora_005_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/wild_herbs_flora_005_lods.jpg) · [State visuals](../../assets/qa/wild_herbs_flora_005_states.jpg) · [32px projection](../../assets/qa/wild_herbs_flora_005_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Wild_Herbs_Flora_005_map.png) · [Validation manifest](../../assets/qa/wild_herbs_flora_005_manifest.json).
 
 Original distinct leaf and stem architecture: nettle upright foliage, broad white-flowering garlic, narrow purple onion, brown-spiked cattail, broad burdock, blue chicory, creeping watercress, sorrel, low purslane, and lambsquarters. Underground harvest types retain above-ground live exterior. R0 240–584, R1 102–280, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
+
+## Batch 006: Herbs, fern and willow
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000052 | Fiddlehead fern | 700 | 184 | 6 | fern; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000053 | Yarrow | 696 | 220 | 6 | yarrow; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000054 | Chamomile | 396 | 212 | 6 | chamomile; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000055 | Willow bark | 712 | 280 | 6 | willow; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000056 | Peppermint leaf | 258 | 92 | 6 | mint; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000057 | Sage leaf | 402 | 108 | 6 | sage; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000058 | Thyme | 536 | 108 | 6 | thyme; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000059 | Lavender | 608 | 124 | 6 | lavender; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000060 | Rosemary | 680 | 132 | 6 | rosemary; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000061 | Plantain leaf | 160 | 112 | 6 | plantain; mature, seedling, fruitless, dead. |
+
+[Editable Blender source](../../assets/blender/flora/Botanical_Herbs_Flora_006.blend) · [Runtime GLB](../../assets/runtime/flora/Botanical_Herbs_Flora_006.glb) · [Actual master and R0 sheet](../../assets/qa/botanical_herbs_flora_006_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/botanical_herbs_flora_006_lods.jpg) · [State visuals](../../assets/qa/botanical_herbs_flora_006_states.jpg) · [32px projection](../../assets/qa/botanical_herbs_flora_006_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Botanical_Herbs_Flora_006_map.png) · [Validation manifest](../../assets/qa/botanical_herbs_flora_006_manifest.json).
+
+Original distinct leaf and stem architecture: fern fronds, yarrow umbels, chamomile flower heads, willow drooping crown, mint textured foliage, sage leaves, low thyme, lavender spikes, woody rosemary and plantain rosette. R0 160–712, R1 92–280, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
