@@ -185,6 +185,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 034 Blender source](assets/blender/buildings/Crop_Baking_Houses_034.blend), [Android GLB](assets/runtime/buildings/Crop_Baking_Houses_034.glb), [intact renders](assets/qa/crop_baking_houses_034_contact.jpg), [condition sheet](assets/qa/crop_baking_houses_034_states.jpg), [R3 map atlas](assets/runtime/map_icons/Crop_Baking_Houses_034_map.png), [QA manifest](assets/qa/crop_baking_houses_034_manifest.json), [authoring script](assets/authoring/crop_baking_houses_034.py), [state QA render](assets/authoring/render_crop_baking_houses_034_states.py): BLD-000331–000340, Crop Baking Houses 034. Use named meshes, not entire library scene; no game simulation.
 
+- [Batch 035 Blender source](assets/blender/buildings/Crop_Food_Packaging_Works_035.blend), [Android GLB](assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb), [intact renders](assets/qa/crop_food_packaging_works_035_contact.jpg), [condition sheet](assets/qa/crop_food_packaging_works_035_states.jpg), [R3 map atlas](assets/runtime/map_icons/Crop_Food_Packaging_Works_035_map.png), [QA manifest](assets/qa/crop_food_packaging_works_035_manifest.json), [authoring script](assets/authoring/crop_food_packaging_works_035.py), [state QA render](assets/authoring/render_crop_food_packaging_works_035_states.py): BLD-000341–000350, Crop Food Packaging Works 035. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
@@ -343,3 +345,5 @@ Fermentation houses 033: inspect `assets/qa/fermentation_houses_033_lods.jpg`; r
 - Flora batch 006 PLT-000052–000061: [editable Blender](assets/blender/flora/Botanical_Herbs_Flora_006.blend), [GLB](assets/runtime/flora/Botanical_Herbs_Flora_006.glb), [actual master and R0](assets/qa/botanical_herbs_flora_006_contact.jpg), [R1/R2](assets/qa/botanical_herbs_flora_006_lods.jpg), [growth states](assets/qa/botanical_herbs_flora_006_states.jpg), [32px projection](assets/qa/botanical_herbs_flora_006_projected_small.jpg), [map atlas](assets/runtime/map_icons/Botanical_Herbs_Flora_006_map.png), [manifest](assets/qa/botanical_herbs_flora_006_manifest.json); independent authoring, packaging, import and QA scripts under assets/authoring/flora/batch006. Actual varied botanical leaf silhouettes, fern fronds, willow canopy and herb flowers; resource-linked visual archetypes only. Resolve taxonomy, harvesting and ecology during authorized implementation. R2 only tiny projected size.
 
 Crop baking houses 034: actual LOD visual review `assets/qa/crop_baking_houses_034_lods.jpg`; reproducible script `assets/authoring/render_crop_baking_houses_034_lods.py`.
+
+Crop food packaging works 035: actual LOD visual review `assets/qa/crop_food_packaging_works_035_lods.jpg`; reproducible script `assets/authoring/render_crop_food_packaging_works_035_lods.py`.
