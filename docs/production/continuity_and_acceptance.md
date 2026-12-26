@@ -1,0 +1,35 @@
+# OriginFall — Session continuity and mandatory acceptance checklist
+
+This is a decision and working discipline for Dot when context is lost or a task resumes. **Planning only until explicit user authorization to begin implementation.** Do not implement assets/game code merely because this file exists.
+
+## Start each work session
+
+- Read root INSTRUCTIONS.md and production START_HERE.md first, latest committed changes and last continuity checkpoint. Verify current main HEAD, desired milestone, exact owner authorization, blockers, pending tasks and known defects. Preserve existing working functionality.
+- Read relevant original source by ID and exact source range from design routing index; use original catalog as evidence, not generic templates or quarantined retrofit. Check manifest/hash if compressed, reference related categories and overlap ledger. Do not treat a planning example as empirical data. Follow new owner decisions if they override old generic thresholds, and document the override.
+- Select one testable end-to-end work unit; specify expected user-visible behavior/actual state transition, failure modes, dependencies, source IDs, design diversity signatures, asset performance budget and tests before coding. Avoid partial features and isolated placeholder buttons.
+- Confirm where changes belong (exact existing main, checked nonforce; no uncontrolled publication, release, secrets or destructive writes). No changes to unrelated project/repository. Work on reversible changes within already-authorized scope.
+
+## Before creating an asset
+
+Read full original record, establish canonical mapping and function/era/biome/geometry/site; compare closest existing designs, justify modules and visible differences, keep editable source and provenance; produce low-cost variants/LODs and actual game/readability test. For inventory-only/internal abstractions no detailed model. Record source hash and part/asset version, geometry and texture budget, contact-sheet review and exceptions. Reject inconsistent historical/biome design, duplicated cosmetic-only count or unsupported technology. Save original planning IDs even when common runtime archetype is used.
+
+## Before marking a feature complete
+
+1. Actual source code or data and actual usable asset exist (after explicit start). Correct canonical ID and typed data connections. No giant generic placeholders.
+2. Real gameplay entry point works, including expected failure handling, save/load, pause/resume, related UI interaction, Android touch and accessibility.
+3. Unit/integration tests for input/output conservation, reference resolvability, event order, deterministic replay, camera/FPS/SLOD invariance, invalid operations and persistence. Resource/technology data checks before game asset expansion. No fake success from animation, mock result, empty source or bypassed test.
+4. Validate art in actual game at minimum visual quality and representative density; record FPS/1% low, p95/p99 CPU/GPU, peak PSS, memory/thermal, loads, touch and relevant scenario. Android7/API24 functional verification plus actual physical 3 GB old hardware performance proof. If measured target unmet, diagnose and optimize; don't claim passed. Cap high-end embellishments until minimum tier passes.
+5. Independent review or additional reproducible QA where available; rerun affected tests, preserve current working functionality. Record exact commit, build/run/seed, device, tests passed/failed/skipped and limitations. Deliver only validated milestone result with exact remaining tasks.
+
+## Checkpoint template (create/update actual continuity file only after authorized development)
+
+- Date, user authorization, active milestone and exact main/source version.
+- Completed systems + canonical IDs and asset fingerprints; why choices were made; real test evidence and source references.
+- Current outstanding requirements, known bugs, blockers, unresolved assumptions, risks, approved visual reuse and semantic alias decisions, pending tests; no passwords/API keys/private signing material.
+- Performance by device/OS/GPU/ABI/build/preset/scene/seed; 35–60 baseline target vs measured outcomes, 60+ only measured. Regression baseline and budget changes.
+- Next smallest coherent unit, files and source records to read, dependency ordering, precise acceptance conditions, no repeated implementation.
+- On pause or stop: save safe coherent work, update status honestly, stop any unauthorized continuous work. If new user directions arrive, update root instructions and precedence.
+
+## New planning sources
+
+Preserve exact originals, byte lengths and SHA-256, avoid duplicates, record any quarantined conflicts; use subsystem-specific files not the huge master plan. Add all new file paths and intended later use to root INSTRUCTIONS.md; update relevant canonical registry/overlap/routing index. New IDs must not renumber old ones. Crosswalk shared entities rather than double-counting them. Use separate notes for draft, approved, implemented, verified, blocked. No game code or assets until explicit authorization.

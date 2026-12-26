@@ -1,0 +1,47 @@
+# OriginFall — Procedural world, environments and ecological placement
+
+**Planning only; implementation requires owner approval.** The world is a persistent simulation built from physical/ecological relationships instead of decorative random scatter.
+
+## 1. World generation sequence and regional identity
+
+Use a reproducible world seed and generator/schema version; independent named random streams for terrain, geology, climate, ecology, civilizations, resources and visual variation. Do not change saved world geography when upgrading generator. Persist world seed/version, edited chunks and known features; lazily generate unchanged chunks from deterministic rules. Start small enough for measured 3 GB device; larger regions use hierarchical data, not one monolithic mesh.
+
+1. Establish global map scale/latitude, elevation and broad continental/island forms from seeded multi-scale topography; hydrological flow and drainage basins from elevations, lakes, river paths, floodplains and coasts. Preserve downstream continuity across chunk edges. Terrain chunk borders share samples and LOD stitching. Water is finite/renewable flux, not decorative infinite inventory.
+2. Regional geology: bedrock, sediment, volcanic/tectonic settings, weathering, soils and mineral deposits; use prescribed deposit families from resource catalog with grade, depth, finite stock, exposure and discovery prerequisites. Do not put every ore in every mountain. Represent underground geography as logical deposits and exterior cave entrances, not huge rendered underground volumes. Keep sources hazardous/accessible according to game-state rules.
+3. Climate and seasons from latitude, altitude, proximity to water, rainfall, prevailing seasonal patterns and microclimate. Temperature, precipitation, soil moisture, fertility, salinity, freeze/thaw, floods, wind and fire risk drive actual ecology and placement. Hemisphere-specific calendar; monsoon/equatorial wet/dry cycles. Time and climate change at fixed simulation ticks, never renderer clock.
+4. Assign continuous biome suitability (not arbitrary checkerboard): tropical forest, temperate woodland, boreal forest, savanna/grassland, desert, wetland, tundra/alpine, coastal and freshwater/marine zones; blend ecotones based on climate/geology and drainage. Fictional/future ecosystems explicitly tagged and gated. Habitat distributions and populations depend on ecological constraints.
+5. Seed populations and vegetation density as stocks/cohorts before visual scatter. Materialized tree, animal or crop belongs to existing population/resource identity, never newly spawns harvestable stock when camera arrives. Species/guild/sapient ecology use canonical crosslinks. Preserve seasonal regeneration, pollination, feeding, predators, migration, disease abstractly, competition and overharvest. Land use changes the state and visual cover. Preserve genuine emergent autonomous settlements.
+6. Find valid starting homeland and neighboring tribe site: water, shelter, edible plants, stone/timber and accessible terrain, spacing and routes. Seed citizens and resource stock according to actual rules; do not guarantee unlimited supplies. Store seed, scenario, start criteria, starting identities and allocated inventories. Existing master plan governs 30 initial adults and homeland continuity.
+7. Stream presentation only: low-res heightfield/tiles and far terrain cover, near chunk terrain triangulation with camera-bound budget; use consistent shader/atlas/material layers, spatial instancing vegetation and rocks, simplified water and shoreline; avoid per-object terrain material and per-leaf physics. Maintain world-space origin discipline; use deterministic chunk coordinates and relative render origin if needed.
+
+## 2. Distinct environmental design language
+| Region | Terrain and color/material identity | Ecological / operational constraints | Visual economy |
+|---|---|---|---|
+| Tropical forest/coast | dense broad-leaf canopy, irregular root systems, humid dark bark, sand/mud coastal transitional zone | wet seasons, flood, soil-specific species, rot and storm hazards | grouped canopy meshes; near diverse trunks, far canopy coverage |
+| Temperate woodland / farmland | mixed deciduous/conifer silhouettes, varied loam, rock outcrops, seasonal field colors | leaf loss, seasonal crops, rainfall, timber regeneration | instanced tree species families and field textures |
+| Boreal / alpine / tundra | conifer silhouettes, rocky slopes, snowline, sparse shrubs/moss | snow, freeze, seasonal access, fragile soils, slope and avalanche exposure | snow mask and roughness variations, far low geometry |
+| Grassland / savanna | open horizons, grass communities, sparse trees, dry-season color | grazing, fire, variable rain, water scarcity/migration | clustered grass cards/coverage, wind only near camera |
+| Desert / arid plateau | dunes or rocky desert, wind erosion, warm mineral palette, dry channels and oasis edges | limited water and fertility; shade, heat and wind adaptation | terrain layers and sparse vegetation; no expensive sand particles |
+| Wetlands / floodplains | low terrain, reeds, shallow channels, saturated soil, seasonal water boundaries | flood/salinity, bearing capacity, water flow, habitat protection | simplified water masks, reeds batched by cell |
+| Marine / freshwater | shorelines, riverbeds, depth gradients, aquatic habitats and fishing areas | currents, freshwater vs saline, oxygen and spawning/growth, transport access | inexpensive surface shader; no real-time ocean simulation per pixel |
+| Urban / industrial | street pattern and material age, plots, utility corridors, vegetation, visible functional logistics | zoning, access, noise, pollution, terrain and utility demand; real resource flows | modular districts, far roof silhouettes, roads and vehicles aggregated |
+| Future/offworld | clearly fictional/material-specific landform, lighting and habitat constraints | knowledge, pressure/energy/water/resources and compatible transport requirements | separate optional future content pack, not early-world load |
+
+Do not reuse the same mountain silhouette, tree scatter or settlement layout across biomes. Seed variation by geology, moisture gradient, altitude, erosion and regional architecture; use varied shape and grouping, not solely recolored materials. Maintain compatible art language and readability. Generate shore/road edges and terrain supports from local geometry; avoid floating buildings or vegetation penetrating roads. Use hand-reviewed landmark family patterns and procedurally compatible decals/props. Track terrain edits and environmental effects as persisted state.
+
+## 3. Dynamic environment and placement
+
+Site assessment = suitable/conditional/prohibited. Test each footprint and adjacent operational area for slope, soil bearing, groundwater, flood/seismic/weather/extreme temperature risk, deposit proximity, transport, water, utilities, legal permissions and environmental restrictions. Missing essential stock or prerequisites prohibits operation. Conditional construction consumes real site preparation, foundations, mitigation and labor; weathering and upkeep reflect local conditions. Roads span actual connected terrain; water treatments and canals feed actual networks. Baseline numeric quantities are provisional game values and require calibration.
+
+Seasons and disasters alter visuals via data-driven masks, material tints, selective snow/wetness, vegetation growth, and bounded effects. Model climate impacts in simulation independent of decorative effects. Use a day/night directional light with low-end ambient/baked shading, warm/cool gradient and exposure changes. Occupied/powered windows use shared emissive material parameters, turn off during blackout; fuel-based light sources consume stock when operating. No per-building real-time lights. No interior rendering.
+
+## 4. Simulation/LOD bridge and ecology correctness
+
+Use the earlier S0–S4 authoritative simulation and R0–R3 presentation model, but never decide world-state evolution by camera. Importance/event criteria may promote simulation fidelity; visuals are independently pooled. Populations, inventories, ownership, deposits, weather state, hazards and travel survive chunk unload and save/load. Plant/crop and wild/domestic links use one biological identity; unknown species or species-specific rates need review. Show natural sources and depletion; use exact resource and unit mappings and validate all transformations/renewal and waste.
+
+## 5. Acceptance tests
+
+- Identical seed and commands reproduce terrain, river continuity, climate, deposit stock and starting scenario across camera routes and FPS; boundary/LOD transitions do not crack terrain or change actual stock.
+- Every biome has several meaningful visual/physical distinctions, coherent transition zones and correct habitat; seasonal availability and growth tested. Revisit unloaded region: exact state and identity restored.
+- Building site valid/conditional/prohibited examples, road/river crossings, conservation/renewal, environmental damage and restoration, citizen/faction independent development.
+- Physical old 3 GB Android phone: rapid pan/zoom, dense forest, water/coast, weather/day/night, urban test scenes, chunk streaming and thermal soak; no unbounded CPU/GPU/RAM, no decorative stalls. Defer quality features that fail budget.
