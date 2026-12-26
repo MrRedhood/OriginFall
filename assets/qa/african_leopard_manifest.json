@@ -1,0 +1,400 @@
+{
+  "id": "FAU-000005",
+  "profile_source": "docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz",
+  "profile_source_sha": "dd1c3ef63c1b6ff2e2bb660befa71eb0179308c2",
+  "original_profile_label": "FAU-00005",
+  "scope": "Representative adult African leopard, separately sculpted compact slender feline, shorter shoulder height, elongated tail and irregular open rosette coat, not a tiger recolor. City-camera realistic anatomy-inspired visual, not photoreal closeup. Other age/sex/health/seasonal variants and distant animated impostor pending.",
+  "master_triangles": 314268,
+  "near_and_mid": {
+    "meshes": [
+      {
+        "name": "FAU-000005_R0",
+        "triangles": 1253,
+        "vertices": 1492,
+        "degenerate": 0,
+        "mesh_sha256": "7580b17b0da8dc9fd5e10d454e61b34ae396c1c95cec2146e089ab3f64e6d912"
+      },
+      {
+        "name": "FAU-000005_R1",
+        "triangles": 347,
+        "vertices": 560,
+        "degenerate": 0,
+        "mesh_sha256": "c114ae24ceaa874965834fe2f9bf118447d583fdf2a22f47b9f76ad2639b68d8"
+      }
+    ],
+    "bones": 23,
+    "materials": 2,
+    "images": 4,
+    "clips": {
+      "idle": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 7
+      },
+      "walk": {
+        "duration_seconds": 2.0416667461395264,
+        "moving_tracks": 21
+      },
+      "trot": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 21
+      },
+      "run": {
+        "duration_seconds": 1.0416666269302368,
+        "moving_tracks": 21
+      },
+      "stalk": {
+        "duration_seconds": 2.7083332538604736,
+        "moving_tracks": 21
+      },
+      "alert": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "drink": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "groom": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "rest": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "rise": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "social_rub": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "roar_pose": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "pounce": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "hurt": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "death": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 16
+      }
+    },
+    "physical_android_fps": "not measured"
+  },
+  "hq": {
+    "meshes": [
+      {
+        "name": "FAU-000005_HQ",
+        "triangles": 7373,
+        "vertices": 6534,
+        "degenerate": 0,
+        "mesh_sha256": "cb6e5202b83b7f423ad350fb224ee2962d6a3a6d49e1da58151312048108103a"
+      }
+    ],
+    "bones": 23,
+    "materials": 1,
+    "images": 2,
+    "clips": {
+      "idle": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 7
+      },
+      "walk": {
+        "duration_seconds": 2.0416667461395264,
+        "moving_tracks": 21
+      },
+      "trot": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 21
+      },
+      "run": {
+        "duration_seconds": 1.0416666269302368,
+        "moving_tracks": 21
+      },
+      "stalk": {
+        "duration_seconds": 2.7083332538604736,
+        "moving_tracks": 21
+      },
+      "alert": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "drink": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "groom": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 21
+      },
+      "rest": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "rise": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "social_rub": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "roar_pose": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "pounce": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "hurt": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "death": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 16
+      }
+    },
+    "physical_android_fps": "not measured"
+  },
+  "godot_verification": {
+    "mobile": "FAUNA_IMPORT_OK {\"FAU-000005_R0\":1253,\"FAU-000005_R1\":347} bones 23 clips 15",
+    "HQ": "FAUNA_IMPORT_OK {\"FAU-000005_HQ\":7373} bones 23 clips 15"
+  },
+  "pose_bounds": [
+    {
+      "clip": "idle",
+      "frame": 1,
+      "bounds": [
+        [
+          -0.24828103184700012,
+          0.2508573532104492
+        ],
+        [
+          -0.9692685604095459,
+          1.4897596836090088
+        ],
+        [
+          0.006000002846121788,
+          0.9157997369766235
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 13,
+      "bounds": [
+        [
+          -0.24828971922397614,
+          0.2509901225566864
+        ],
+        [
+          -0.9717373251914978,
+          1.4897596836090088
+        ],
+        [
+          0.0059999823570251465,
+          0.8899088501930237
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 25,
+      "bounds": [
+        [
+          -0.24886105954647064,
+          0.2512599229812622
+        ],
+        [
+          -0.969775915145874,
+          1.4897596836090088
+        ],
+        [
+          0.006000027060508728,
+          0.8989370465278625
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.24840956926345825,
+          0.32434117794036865
+        ],
+        [
+          -0.9652872681617737,
+          1.4897596836090088
+        ],
+        [
+          0.006000027060508728,
+          0.9094134569168091
+        ]
+      ]
+    },
+    {
+      "clip": "trot",
+      "frame": 17,
+      "bounds": [
+        [
+          -0.24942336976528168,
+          0.2514007091522217
+        ],
+        [
+          -0.969775915145874,
+          1.4897596836090088
+        ],
+        [
+          0.006000008434057236,
+          0.8987671732902527
+        ]
+      ]
+    },
+    {
+      "clip": "drink",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.24843351542949677,
+          0.2510020434856415
+        ],
+        [
+          -0.8811426162719727,
+          1.4897596836090088
+        ],
+        [
+          0.006000004708766937,
+          0.668748676776886
+        ]
+      ]
+    },
+    {
+      "clip": "alert",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.24828103184700012,
+          0.2508573532104492
+        ],
+        [
+          -0.9500198364257812,
+          1.4897596836090088
+        ],
+        [
+          0.006000002846121788,
+          0.9442755579948425
+        ]
+      ]
+    },
+    {
+      "clip": "run",
+      "frame": 13,
+      "bounds": [
+        [
+          -0.2500874102115631,
+          0.2516349256038666
+        ],
+        [
+          -0.969775915145874,
+          1.4897596836090088
+        ],
+        [
+          0.005999993532896042,
+          0.8801389336585999
+        ]
+      ]
+    },
+    {
+      "clip": "rest",
+      "frame": 73,
+      "bounds": [
+        [
+          -0.2487145960330963,
+          0.25153613090515137
+        ],
+        [
+          -0.9785048365592957,
+          1.4897596836090088
+        ],
+        [
+          0.006000015884637833,
+          0.6730923652648926
+        ]
+      ]
+    },
+    {
+      "clip": "pounce",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.2483907788991928,
+          0.25095289945602417
+        ],
+        [
+          -0.9573803544044495,
+          1.4897596836090088
+        ],
+        [
+          0.27533918619155884,
+          1.114532232284546
+        ]
+      ]
+    },
+    {
+      "clip": "death",
+      "frame": 73,
+      "bounds": [
+        [
+          -0.5221187472343445,
+          0.4212123155593872
+        ],
+        [
+          -0.9692685604095459,
+          1.4897596836090088
+        ],
+        [
+          0.005999989807605743,
+          0.5098716020584106
+        ]
+      ]
+    }
+  ],
+  "reopen": "Four meshes, one armature, 15 actions and eight packed images.",
+  "source_transport": {
+    "reconstruct_to": "African_Leopard_RIGGED.blend",
+    "parts": [
+      {
+        "path": "African_Leopard_RIGGED.blend.part01",
+        "size": 10485760,
+        "sha256": "cf1607a2c6a663bd18177185171b71c017db363970a0d24c0f8fe23eaa1d6818"
+      },
+      {
+        "path": "African_Leopard_RIGGED.blend.part02",
+        "size": 5777039,
+        "sha256": "7cfc77800c11f96aa99ebec017222f191977d2ac354c5048b67c781c0467f12c"
+      }
+    ],
+    "size": 16262799,
+    "sha256": "a4ce1eaab76b3e656d23939c172865e6ae76d5cd301f4d5e16b2f20793c910db",
+    "note": "Lossless split for repository transport. Join before opening. Runtime GLBs intact."
+  },
+  "map": "Actual transparent R0 render.",
+  "visual_review": "Actual 11 sampled ground/air poses, source master and exported HQ/R0/R1 roundtrip reviewed. Original open rosettes retained in baked low tiers. Shared feline rig retargeted to smaller proportions. Far tier only for small projected size.",
+  "physical_android_fps": "Not measured.",
+  "artifact_sha256": {
+    "African_Leopard_rigged.blend": "a4ce1eaab76b3e656d23939c172865e6ae76d5cd301f4d5e16b2f20793c910db",
+    "African_Leopard_HQ.glb": "69c47b7edd6a36d102f2c2f4e3fd05ee4be7c144508eeb57652d7c5d94b1d4ac",
+    "African_Leopard_mobile.glb": "3a2571b4f95ef09ffdd8dd50d2c204324b17c28e9948ea09f238a51614de48d9"
+  }
+}
