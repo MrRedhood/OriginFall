@@ -1,0 +1,1565 @@
+{
+  "pack": "Grain Cleaning Mills 031",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000301",
+      "name": "Wheat Cleaning Mill",
+      "geometry_signature": "gabled wheat loft and round sheltered granary",
+      "material": "shared grain mill facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000301 Wheat Cleaning Mill",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000301_MASTER",
+          "triangles": 1662,
+          "vertices": 3516
+        },
+        "R0": {
+          "object": "BLD-000301_R0",
+          "triangles": 1102,
+          "vertices": 2244
+        },
+        "R1": {
+          "object": "BLD-000301_R1",
+          "triangles": 262,
+          "vertices": 528
+        },
+        "R2": {
+          "object": "BLD-000301_R2",
+          "triangles": 80,
+          "vertices": 166
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000301_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-000301_damaged",
+          "triangles": 256
+        },
+        "ruined": {
+          "object": "BLD-000301_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1102,
+          "vertices": 2244,
+          "materials": 1,
+          "min_meters": [
+            -5.498307704925537,
+            -0.019999999552965164,
+            -4.146010398864746
+          ],
+          "max_meters": [
+            5.495551586151123,
+            4.9764275550842285,
+            4.146832466125488
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c5386c9150b56e140f2e5640e3fd019282c6273a541230beb2b9cf03a6c729c"
+        },
+        "R1": {
+          "triangles": 262,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -5.498307704925537,
+            -0.003880719654262066,
+            -4.146010398864746
+          ],
+          "max_meters": [
+            5.495551586151123,
+            4.962915420532227,
+            4.146832466125488
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e03250e8905057debd4d2d35f912d4b798221de6412d1d6c3e2f1238f65cd049"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 166,
+          "materials": 1,
+          "min_meters": [
+            -5.498307704925537,
+            -0.003880719654262066,
+            -4.146010398864746
+          ],
+          "max_meters": [
+            5.495551586151123,
+            4.962915420532227,
+            4.146832466125488
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c85b893520bd80520486d66eab1cfbf2cb6a068582d4a0543b755afadc9b5914"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -5.498307704925537,
+            -0.003880719654262066,
+            -4.146010398864746
+          ],
+          "max_meters": [
+            5.495551586151123,
+            3.6375296115875244,
+            4.146832466125488
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a89baa16fb1dcff0364117945d1bc7e06b88751fef97a01e0b421711d037f9a6"
+        },
+        "damaged": {
+          "triangles": 256,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -5.498307704925537,
+            -0.003880719654262066,
+            -4.146010398864746
+          ],
+          "max_meters": [
+            5.495551586151123,
+            4.862448215484619,
+            4.146832466125488
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07869eb9cf1cbaba1637469ab917745d8919f61488797b97c011529adb54109e"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -5.498307704925537,
+            -0.003880719654262066,
+            -4.146010398864746
+          ],
+          "max_meters": [
+            5.495551586151123,
+            0.7099999785423279,
+            4.146832466125488
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "938b390e8dc7a1484ec95706eeecf60bbe8454545cd7365df5b47fd6953147bc"
+        }
+      }
+    },
+    {
+      "id": "BLD-000302",
+      "name": "Barley Cleaning Mill",
+      "geometry_signature": "barley low shed with covered drying reception",
+      "material": "shared grain mill facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000302 Barley Cleaning Mill",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000302_MASTER",
+          "triangles": 1518,
+          "vertices": 3156
+        },
+        "R0": {
+          "object": "BLD-000302_R0",
+          "triangles": 988,
+          "vertices": 1986
+        },
+        "R1": {
+          "object": "BLD-000302_R1",
+          "triangles": 336,
+          "vertices": 668
+        },
+        "R2": {
+          "object": "BLD-000302_R2",
+          "triangles": 126,
+          "vertices": 252
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000302_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000302_damaged",
+          "triangles": 332
+        },
+        "ruined": {
+          "object": "BLD-000302_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 988,
+          "vertices": 1986,
+          "materials": 1,
+          "min_meters": [
+            -6.041725158691406,
+            -0.015393481589853764,
+            -4.349412441253662
+          ],
+          "max_meters": [
+            6.0389485359191895,
+            4.127403259277344,
+            4.348700046539307
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5595bc3eee344112bd202a0c2fa8f10a3930a1c32a1c690a1d7602141ed983e"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 668,
+          "materials": 1,
+          "min_meters": [
+            -6.041725158691406,
+            -0.015393481589853764,
+            -4.349412441253662
+          ],
+          "max_meters": [
+            6.0389485359191895,
+            4.121366500854492,
+            4.348700046539307
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1bb2366ad0af93270c43dad1c035a1796206def3833b162d3573a405efc29f3a"
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -6.041725158691406,
+            -0.015393481589853764,
+            -4.349412441253662
+          ],
+          "max_meters": [
+            6.0389485359191895,
+            4.120594501495361,
+            4.348700046539307
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c2b90c3cac802ad2165978cf9ef5cffb422a7e56029e2ca7981ddcfca51206d7"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -6.041725158691406,
+            -0.015393481589853764,
+            -4.349412441253662
+          ],
+          "max_meters": [
+            6.0389485359191895,
+            2.928804636001587,
+            4.348700046539307
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b6d8b08bb3301d863da4d616c108c30d1ad547e6cd711586b04f97721e6100c"
+        },
+        "damaged": {
+          "triangles": 332,
+          "vertices": 662,
+          "materials": 1,
+          "min_meters": [
+            -6.041725158691406,
+            -0.015393481589853764,
+            -4.349412441253662
+          ],
+          "max_meters": [
+            6.0389485359191895,
+            4.028022289276123,
+            4.348700046539307
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce9abe2f56b0b08c551aa4fa6f2a781e810efe44b165e1b50256091d06a093e2"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -6.041725158691406,
+            -0.015393481589853764,
+            -4.349412441253662
+          ],
+          "max_meters": [
+            6.0389485359191895,
+            0.7099999785423279,
+            4.348700046539307
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "453a0b0f51fa2f5d4684232a743e94164f7031a4a98ec2788bca9834f0bb7d0e"
+        }
+      }
+    },
+    {
+      "id": "BLD-000303",
+      "name": "Rye Cleaning Mill",
+      "geometry_signature": "narrow steep rye loft and lean-to storage",
+      "material": "shared grain mill facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000303 Rye Cleaning Mill",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000303_MASTER",
+          "triangles": 1764,
+          "vertices": 3654
+        },
+        "R0": {
+          "object": "BLD-000303_R0",
+          "triangles": 1224,
+          "vertices": 2454
+        },
+        "R1": {
+          "object": "BLD-000303_R1",
+          "triangles": 218,
+          "vertices": 434
+        },
+        "R2": {
+          "object": "BLD-000303_R2",
+          "triangles": 80,
+          "vertices": 162
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000303_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-000303_damaged",
+          "triangles": 226
+        },
+        "ruined": {
+          "object": "BLD-000303_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1224,
+          "vertices": 2454,
+          "materials": 1,
+          "min_meters": [
+            -5.499569416046143,
+            -0.019999999552965164,
+            -4.748332500457764
+          ],
+          "max_meters": [
+            5.490485191345215,
+            6.286892414093018,
+            4.743387699127197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c1721237d0d1f7a174eab9c7949d8df57d913020b3b16b04a9de44276cf89ff1"
+        },
+        "R1": {
+          "triangles": 218,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -5.499569416046143,
+            -0.016288423910737038,
+            -4.748332500457764
+          ],
+          "max_meters": [
+            5.490485191345215,
+            6.277132034301758,
+            4.743387699127197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "95475dc982995b5f374ae0e074735e85c870c07072ffb95b0839f34281e46719"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 162,
+          "materials": 1,
+          "min_meters": [
+            -5.499569416046143,
+            -0.016288423910737038,
+            -4.748332500457764
+          ],
+          "max_meters": [
+            5.490485191345215,
+            6.277132034301758,
+            4.743387699127197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49d66715723aafd86a15a59bdc638e7cd3277a6422bf8fb872f0d1b11a0806e4"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -5.499569416046143,
+            -0.016288423910737038,
+            -4.748332500457764
+          ],
+          "max_meters": [
+            5.490485191345215,
+            4.72761344909668,
+            4.743387699127197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8266266e95b7646ea7d13569479e3ea8f5dd4c615d5e375fcdb0128c8c49637b"
+        },
+        "damaged": {
+          "triangles": 226,
+          "vertices": 452,
+          "materials": 1,
+          "min_meters": [
+            -5.499569416046143,
+            -0.016288423910737038,
+            -4.748332500457764
+          ],
+          "max_meters": [
+            5.490485191345215,
+            6.17606258392334,
+            4.743387699127197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b0545ea1cd5295099d10d74d56ac6de98daa6b19d7fd1e8a7617abfef259f748"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -5.499569416046143,
+            -0.016288423910737038,
+            -4.748332500457764
+          ],
+          "max_meters": [
+            5.490485191345215,
+            0.7099999785423279,
+            4.743387699127197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f83e1997af15921e545ea38f27afa2e8020ecaffbaf6f325fb5556c8a61451e2"
+        }
+      }
+    },
+    {
+      "id": "BLD-000304",
+      "name": "Oat Cleaning Mill",
+      "geometry_signature": "oat raised clerestory and side loading trays",
+      "material": "shared grain mill facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000304 Oat Cleaning Mill",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000304_MASTER",
+          "triangles": 2092,
+          "vertices": 4364
+        },
+        "R0": {
+          "object": "BLD-000304_R0",
+          "triangles": 1508,
+          "vertices": 3020
+        },
+        "R1": {
+          "object": "BLD-000304_R1",
+          "triangles": 408,
+          "vertices": 806
+        },
+        "R2": {
+          "object": "BLD-000304_R2",
+          "triangles": 108,
+          "vertices": 214
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000304_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-000304_damaged",
+          "triangles": 404
+        },
+        "ruined": {
+          "object": "BLD-000304_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1508,
+          "vertices": 3020,
+          "materials": 1,
+          "min_meters": [
+            -6.940821170806885,
+            -0.015240846201777458,
+            -5.099985599517822
+          ],
+          "max_meters": [
+            6.947593688964844,
+            4.9855499267578125,
+            5.095365047454834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d4125cfaa8a68dd7e7727f644ef2a005dcaec159ac1928c70af700da64d27668"
+        },
+        "R1": {
+          "triangles": 408,
+          "vertices": 806,
+          "materials": 1,
+          "min_meters": [
+            -6.940821170806885,
+            -0.015240846201777458,
+            -5.099985599517822
+          ],
+          "max_meters": [
+            6.947593688964844,
+            4.984012603759766,
+            5.095365047454834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7989899bfa5ce7e18e9dd362ef8de7b7588934523c4bf49ba34a8c704367a466"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 214,
+          "materials": 1,
+          "min_meters": [
+            -6.940821170806885,
+            -0.015240846201777458,
+            -5.099985599517822
+          ],
+          "max_meters": [
+            6.947593688964844,
+            4.984012603759766,
+            5.095365047454834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d26ebfd7150091f71797b103ab03950a8c37546601a89c75ac2a569889d1391"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -6.940821170806885,
+            -0.015240846201777458,
+            -5.099985599517822
+          ],
+          "max_meters": [
+            6.947593688964844,
+            3.5879733562469482,
+            5.095365047454834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c01ca1c06a7964fce6605a517dc59da5fc9c5be13d979c07065cf435d2ddf213"
+        },
+        "damaged": {
+          "triangles": 404,
+          "vertices": 800,
+          "materials": 1,
+          "min_meters": [
+            -6.940821170806885,
+            -0.015240846201777458,
+            -5.099985599517822
+          ],
+          "max_meters": [
+            6.947593688964844,
+            4.8785929679870605,
+            5.095365047454834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "30df64cc20cf6ca6fdaf6436154cbf9321f4acb1b4ecd291a2af4327f2036cd7"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -6.940821170806885,
+            -0.015240846201777458,
+            -5.099985599517822
+          ],
+          "max_meters": [
+            6.947593688964844,
+            0.7099999785423279,
+            5.095365047454834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "018906bd2cf78452cb99117a2ac9536443501aba1617fdda60a4787604668232"
+        }
+      }
+    },
+    {
+      "id": "BLD-000305",
+      "name": "Rice Cleaning Mill",
+      "geometry_signature": "rice raised timber deck and wet-field covered trays",
+      "material": "shared grain mill facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000305 Rice Cleaning Mill",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000305_MASTER",
+          "triangles": 1480,
+          "vertices": 3156
+        },
+        "R0": {
+          "object": "BLD-000305_R0",
+          "triangles": 920,
+          "vertices": 1896
+        },
+        "R1": {
+          "object": "BLD-000305_R1",
+          "triangles": 378,
+          "vertices": 756
+        },
+        "R2": {
+          "object": "BLD-000305_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000305_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-000305_damaged",
+          "triangles": 374
+        },
+        "ruined": {
+          "object": "BLD-000305_ruined",
+          "triangles": 100
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 920,
+          "vertices": 1896,
+          "materials": 1,
+          "min_meters": [
+            -6.246318817138672,
+            -0.008302655071020126,
+            -5.435807228088379
+          ],
+          "max_meters": [
+            6.242417812347412,
+            4.571300506591797,
+            5.431201457977295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "35196c604b6d0322523fdc613854179de1fd0776b7898aae682b03edb93089d3"
+        },
+        "R1": {
+          "triangles": 378,
+          "vertices": 756,
+          "materials": 1,
+          "min_meters": [
+            -6.246318817138672,
+            -0.008302655071020126,
+            -5.435807228088379
+          ],
+          "max_meters": [
+            6.242417812347412,
+            4.569746494293213,
+            5.431201457977295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "82d90b9e77eb35bfbf25791c1d205b5ad922e2b5338de49fb0671c304675bf31"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -6.246318817138672,
+            -0.008302655071020126,
+            -5.435807228088379
+          ],
+          "max_meters": [
+            6.242417812347412,
+            4.569746494293213,
+            5.431201457977295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c132a66f5aa9284cf27dbf9a19aa2bdad1f8d0aefa80b9da836c590771cbd631"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -6.246318817138672,
+            -0.008302655071020126,
+            -5.435807228088379
+          ],
+          "max_meters": [
+            6.242417812347412,
+            3.200000047683716,
+            5.431201457977295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "356a7421d597faa33a3e0b6fadc9f86ab28124fc408b2a8e2e28512371bd975e"
+        },
+        "damaged": {
+          "triangles": 374,
+          "vertices": 750,
+          "materials": 1,
+          "min_meters": [
+            -6.246318817138672,
+            -0.008302655071020126,
+            -5.435807228088379
+          ],
+          "max_meters": [
+            6.242417812347412,
+            4.462552547454834,
+            5.431201457977295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac5152d1a9766f58989b8ced522724be4e491b310ca5e3c09ffeb6b534befd39"
+        },
+        "ruined": {
+          "triangles": 100,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -6.246318817138672,
+            -0.008302655071020126,
+            -5.435807228088379
+          ],
+          "max_meters": [
+            6.242417812347412,
+            0.7099999785423279,
+            5.431201457977295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "82872ee63824b471b75ae6b28652d1116cdb68a4f1041c51f01a6d544c2810a8"
+        }
+      }
+    },
+    {
+      "id": "BLD-000306",
+      "name": "Maize Cleaning Mill",
+      "geometry_signature": "maize broad barrel warehouse and paired bins",
+      "material": "shared grain mill facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000306 Maize Cleaning Mill",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000306_MASTER",
+          "triangles": 1050,
+          "vertices": 2062
+        },
+        "R0": {
+          "object": "BLD-000306_R0",
+          "triangles": 1050,
+          "vertices": 2062
+        },
+        "R1": {
+          "object": "BLD-000306_R1",
+          "triangles": 296,
+          "vertices": 600
+        },
+        "R2": {
+          "object": "BLD-000306_R2",
+          "triangles": 82,
+          "vertices": 176
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000306_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000306_damaged",
+          "triangles": 304
+        },
+        "ruined": {
+          "object": "BLD-000306_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1050,
+          "vertices": 2062,
+          "materials": 1,
+          "min_meters": [
+            -8.037710189819336,
+            0.0008651823154650629,
+            -5.798208236694336
+          ],
+          "max_meters": [
+            8.046003341674805,
+            4.753421306610107,
+            5.793798446655273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f23054195e3cb606276a9349d68bfe0cee1e94b25d735c22b0e75d7477f38940"
+        },
+        "R1": {
+          "triangles": 296,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -8.037710189819336,
+            0.0008651823154650629,
+            -5.798208236694336
+          ],
+          "max_meters": [
+            8.046003341674805,
+            4.696197986602783,
+            5.793798446655273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3c44d20780e3b81d44b14e3ef1251cb09c7efd56762972ca7bba77e9db81c8ee"
+        },
+        "R2": {
+          "triangles": 82,
+          "vertices": 176,
+          "materials": 1,
+          "min_meters": [
+            -8.037710189819336,
+            0.0008651823154650629,
+            -5.798208236694336
+          ],
+          "max_meters": [
+            8.046003341674805,
+            4.599156379699707,
+            5.793798446655273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "33212359661cd503922e9eb984c4ebffd91594ac681f534e196dceea82d28d7f"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -8.037710189819336,
+            0.0008651823154650629,
+            -5.798208236694336
+          ],
+          "max_meters": [
+            8.046003341674805,
+            3.6820173263549805,
+            5.793798446655273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eeaf232899aa1c0c18db088f7cc72927369ee7752efb7379238f7dd38a7e908d"
+        },
+        "damaged": {
+          "triangles": 304,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -8.037710189819336,
+            0.0008651823154650629,
+            -5.798208236694336
+          ],
+          "max_meters": [
+            8.046003341674805,
+            4.697210311889648,
+            5.793798446655273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a357fadd2e1282ed78fd98f18cf794a366d89126c45bbe35f9ab14a7371a6a1b"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -8.037710189819336,
+            0.0008651823154650629,
+            -5.798208236694336
+          ],
+          "max_meters": [
+            8.046003341674805,
+            0.7099999785423279,
+            5.793798446655273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b4d9fb008dc2ad42d6e20660fedc466bdcd35d91be869f99dbb5ff031faedaa1"
+        }
+      }
+    },
+    {
+      "id": "BLD-000307",
+      "name": "Millet Cleaning Mill",
+      "geometry_signature": "millet compact round earthen granaries under thatch",
+      "material": "shared grain mill facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000307 Millet Cleaning Mill",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000307_MASTER",
+          "triangles": 1014,
+          "vertices": 2168
+        },
+        "R0": {
+          "object": "BLD-000307_R0",
+          "triangles": 524,
+          "vertices": 1106
+        },
+        "R1": {
+          "object": "BLD-000307_R1",
+          "triangles": 376,
+          "vertices": 766
+        },
+        "R2": {
+          "object": "BLD-000307_R2",
+          "triangles": 132,
+          "vertices": 274
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000307_frame",
+          "triangles": 180
+        },
+        "damaged": {
+          "object": "BLD-000307_damaged",
+          "triangles": 356
+        },
+        "ruined": {
+          "object": "BLD-000307_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 524,
+          "vertices": 1106,
+          "materials": 1,
+          "min_meters": [
+            -5.19328498840332,
+            -0.018658524379134178,
+            -4.498599052429199
+          ],
+          "max_meters": [
+            5.185868740081787,
+            3.3347718715667725,
+            4.486297130584717
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a55e5f2d48977f6af4d613921ba9742378073e3b3a1b322e2736bb8e093d7050"
+        },
+        "R1": {
+          "triangles": 376,
+          "vertices": 766,
+          "materials": 1,
+          "min_meters": [
+            -5.19328498840332,
+            -0.018658524379134178,
+            -4.498599052429199
+          ],
+          "max_meters": [
+            5.185868740081787,
+            3.319923162460327,
+            4.486297130584717
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb54465f030003370bdc4c970400229c691b78dab860bf87eb5fcdf1f13bc20f"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 274,
+          "materials": 1,
+          "min_meters": [
+            -5.19328498840332,
+            -0.018658524379134178,
+            -4.498599052429199
+          ],
+          "max_meters": [
+            5.185868740081787,
+            3.3277268409729004,
+            4.486297130584717
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef11bc891b2dd307e26cc08bc7f7d2f1f871c1e435be92bb9fac9ca8e9c38b6a"
+        },
+        "frame": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -5.19328498840332,
+            -0.018658524379134178,
+            -4.498599052429199
+          ],
+          "max_meters": [
+            5.185868740081787,
+            2.3399999141693115,
+            4.486297130584717
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9926f394d64ecd3281aaefb8ee33a80dd7b9b240619a71671f5f86dcd334af3d"
+        },
+        "damaged": {
+          "triangles": 356,
+          "vertices": 724,
+          "materials": 1,
+          "min_meters": [
+            -5.19328498840332,
+            -0.018658524379134178,
+            -4.498599052429199
+          ],
+          "max_meters": [
+            5.185868740081787,
+            3.2313730716705322,
+            4.486297130584717
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36c5f5f4e831b9dbb9e23513dd140f190266d1f7be6b62ac49507e2904200e57"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -5.19328498840332,
+            -0.018658524379134178,
+            -4.498599052429199
+          ],
+          "max_meters": [
+            5.185868740081787,
+            0.7099999785423279,
+            4.486297130584717
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b60c94fc6be7914b81191cb3567f6a3be0eec5f323156b101050b66ee0a92491"
+        }
+      }
+    },
+    {
+      "id": "BLD-000308",
+      "name": "Sorghum Cleaning Mill",
+      "geometry_signature": "sorghum tall receiving tower with low rear warehouse",
+      "material": "shared grain mill facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000308 Sorghum Cleaning Mill",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000308_MASTER",
+          "triangles": 2104,
+          "vertices": 4322
+        },
+        "R0": {
+          "object": "BLD-000308_R0",
+          "triangles": 1566,
+          "vertices": 3128
+        },
+        "R1": {
+          "object": "BLD-000308_R1",
+          "triangles": 370,
+          "vertices": 736
+        },
+        "R2": {
+          "object": "BLD-000308_R2",
+          "triangles": 184,
+          "vertices": 368
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000308_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000308_damaged",
+          "triangles": 378
+        },
+        "ruined": {
+          "object": "BLD-000308_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1566,
+          "vertices": 3128,
+          "materials": 1,
+          "min_meters": [
+            -8.148314476013184,
+            -0.019999999552965164,
+            -5.48809814453125
+          ],
+          "max_meters": [
+            8.139100074768066,
+            6.324576377868652,
+            5.485385894775391
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5f0af8f031d2035772b1f14d4c752a27339668f0f3ae29f655cf3f889e76698"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 736,
+          "materials": 1,
+          "min_meters": [
+            -8.148314476013184,
+            -0.019391171634197235,
+            -5.48809814453125
+          ],
+          "max_meters": [
+            8.139100074768066,
+            6.324146747589111,
+            5.485385894775391
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc8aba1c2ff9d8aee7d78db9577b02b578ef0a94f9cad0e2bb2de7e9084c4855"
+        },
+        "R2": {
+          "triangles": 184,
+          "vertices": 368,
+          "materials": 1,
+          "min_meters": [
+            -8.148314476013184,
+            -0.019391171634197235,
+            -5.48809814453125
+          ],
+          "max_meters": [
+            8.139100074768066,
+            6.324146747589111,
+            5.485385894775391
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a458448f101124def74872d7ab9e00a7b9d60f8bd57099ead98ca7f5a46e92a"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -8.148314476013184,
+            -0.019391171634197235,
+            -5.48809814453125
+          ],
+          "max_meters": [
+            8.139100074768066,
+            4.932283401489258,
+            5.485385894775391
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c98409162b82908340e8c7bfc2ec0af90cba1d384e7cadea11fdaf10baec38e8"
+        },
+        "damaged": {
+          "triangles": 378,
+          "vertices": 754,
+          "materials": 1,
+          "min_meters": [
+            -8.148314476013184,
+            -0.019391171634197235,
+            -5.48809814453125
+          ],
+          "max_meters": [
+            8.139100074768066,
+            6.224008083343506,
+            5.485385894775391
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6c55f43d6b9d70a4d4824192f32af6d67dfb90f4716e524fba3b96e510b4f51"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -8.148314476013184,
+            -0.019391171634197235,
+            -5.48809814453125
+          ],
+          "max_meters": [
+            8.139100074768066,
+            0.7099999785423279,
+            5.485385894775391
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "19c5b5f0fd39e7ce6d937475e61fb23670e256b94c22bc3d3e167661779c263b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000309",
+      "name": "Buckwheat Cleaning Mill",
+      "geometry_signature": "buckwheat hipped small mill and enclosed sorting court",
+      "material": "shared grain mill facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000309 Buckwheat Cleaning Mill",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000309_MASTER",
+          "triangles": 664,
+          "vertices": 1318
+        },
+        "R0": {
+          "object": "BLD-000309_R0",
+          "triangles": 628,
+          "vertices": 1246
+        },
+        "R1": {
+          "object": "BLD-000309_R1",
+          "triangles": 286,
+          "vertices": 574
+        },
+        "R2": {
+          "object": "BLD-000309_R2",
+          "triangles": 128,
+          "vertices": 258
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000309_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-000309_damaged",
+          "triangles": 281
+        },
+        "ruined": {
+          "object": "BLD-000309_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 628,
+          "vertices": 1246,
+          "materials": 1,
+          "min_meters": [
+            -4.942507266998291,
+            -0.01567056030035019,
+            -4.2989020347595215
+          ],
+          "max_meters": [
+            4.949941158294678,
+            4.0537848472595215,
+            4.297865390777588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c655898be64d3dcb0c4535fe0a9a85da9fb5d280b9aa544d7abed26800c075e4"
+        },
+        "R1": {
+          "triangles": 286,
+          "vertices": 574,
+          "materials": 1,
+          "min_meters": [
+            -4.942507266998291,
+            -0.01567056030035019,
+            -4.2989020347595215
+          ],
+          "max_meters": [
+            4.949941158294678,
+            4.052633762359619,
+            4.297865390777588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dfcadfc879692ac1b79424b44a049974783f4625f1889fd16abec9df332e0fe3"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 258,
+          "materials": 1,
+          "min_meters": [
+            -4.942507266998291,
+            -0.01567056030035019,
+            -4.2989020347595215
+          ],
+          "max_meters": [
+            4.949941158294678,
+            4.052572250366211,
+            4.297865390777588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc8f083b2e9b7cc2e8dd89b0ccbea599ba0f3945dd40397a4aff99d849b6bbbe"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -4.942507266998291,
+            -0.01567056030035019,
+            -4.2989020347595215
+          ],
+          "max_meters": [
+            4.949941158294678,
+            2.984288215637207,
+            4.297865390777588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8df08d4e1acc56826a727a126ce6a0a87eb69c76a43059812bb5c5dfa7cd5b43"
+        },
+        "damaged": {
+          "triangles": 281,
+          "vertices": 563,
+          "materials": 1,
+          "min_meters": [
+            -4.942507266998291,
+            -0.01567056030035019,
+            -4.2989020347595215
+          ],
+          "max_meters": [
+            4.949941158294678,
+            4.052572250366211,
+            4.297865390777588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6fc0c59a384d3a35535e3b1951ab8a2a12aa0be39966b83ab4c6a5c56d92a89e"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -4.942507266998291,
+            -0.01567056030035019,
+            -4.2989020347595215
+          ],
+          "max_meters": [
+            4.949941158294678,
+            0.7099999785423279,
+            4.297865390777588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "039fd82a165aec83af3ce64ec326ee974f7b259da782e698903703baabcb0c75"
+        }
+      }
+    },
+    {
+      "id": "BLD-000310",
+      "name": "Cassava Cleaning Mill",
+      "geometry_signature": "cassava washable root receiving yard and open drying trays",
+      "material": "shared grain mill facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000310 Cassava Cleaning Mill",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000310_MASTER",
+          "triangles": 852,
+          "vertices": 1688
+        },
+        "R0": {
+          "object": "BLD-000310_R0",
+          "triangles": 828,
+          "vertices": 1640
+        },
+        "R1": {
+          "object": "BLD-000310_R1",
+          "triangles": 340,
+          "vertices": 680
+        },
+        "R2": {
+          "object": "BLD-000310_R2",
+          "triangles": 168,
+          "vertices": 336
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000310_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-000310_damaged",
+          "triangles": 352
+        },
+        "ruined": {
+          "object": "BLD-000310_ruined",
+          "triangles": 100
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 828,
+          "vertices": 1640,
+          "materials": 1,
+          "min_meters": [
+            -6.939695835113525,
+            -0.015281314961612225,
+            -5.746825695037842
+          ],
+          "max_meters": [
+            6.941420078277588,
+            3.541761875152588,
+            5.749549388885498
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "538ce58894807afa9a02e6deb89e390871cccc1c5905026f15bb033a18803f31"
+        },
+        "R1": {
+          "triangles": 340,
+          "vertices": 680,
+          "materials": 1,
+          "min_meters": [
+            -6.939695835113525,
+            -0.015281314961612225,
+            -5.746825695037842
+          ],
+          "max_meters": [
+            6.941420078277588,
+            3.529505491256714,
+            5.749549388885498
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d5353fb6182cf8e3bbf2f81604a186ecd0bb5f61e2976624a00226b2dd9fc54"
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -6.939695835113525,
+            -0.01570221595466137,
+            -5.746825695037842
+          ],
+          "max_meters": [
+            6.941420078277588,
+            3.5396509170532227,
+            5.749549388885498
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "43f888a5d72c0581b85ecfc38675d38034d126d466faf5a210ceafaeefae6e15"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -6.939695835113525,
+            -0.011817220598459244,
+            -5.746825695037842
+          ],
+          "max_meters": [
+            6.941420078277588,
+            2.732548952102661,
+            5.749549388885498
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e693e26688e6dae2af2a352d6d336a65832e29721391d285e90eb00f8556d7a7"
+        },
+        "damaged": {
+          "triangles": 352,
+          "vertices": 704,
+          "materials": 1,
+          "min_meters": [
+            -6.939695835113525,
+            -0.015281314961612225,
+            -5.746825695037842
+          ],
+          "max_meters": [
+            6.941420078277588,
+            3.5396509170532227,
+            5.749549388885498
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c49881d11141e69069690554073abc3b171cd98cc2a6f48aafea9d51f39bfc7f"
+        },
+        "ruined": {
+          "triangles": 100,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -6.939695835113525,
+            -0.011817220598459244,
+            -5.746825695037842
+          ],
+          "max_meters": [
+            6.941420078277588,
+            0.7099999785423279,
+            5.749549388885498
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8c3ad564a81c88e5062c76fa4b0146189f8d296788b63e23926ded9deba2c338"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "Actual source MASTER and exported R0 previews inspected after closing grain sack forms. Functionally differentiated crop reception layouts; no operational machinery or food recipes.",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "All 30 frame/damaged/ruined proxy renders reviewed.",
+    "lod_visual_review": "Actual R1/R2 contact reviewed, preserving distinct covered intake, silo and raised deck shapes."
+  },
+  "map_atlas": {
+    "file": "Grain_Cleaning_Mills_031_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000301": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000302": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000303": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000304": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000305": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000306": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000307": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000308": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000309": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000310": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent background"
+  }
+}
