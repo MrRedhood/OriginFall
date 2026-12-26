@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 130.** Source profiles PLT-000001–000131 (one shared visual alias, 130 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 140.** Source profiles PLT-000001–000141 (one shared visual alias, 140 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -249,3 +249,22 @@ Original crop forms: fruiting tomato and eggplant, tall palmate okra, spinach ro
 [Editable Blender source](../../assets/blender/flora/Mediterranean_Tropical_Flora_013.blend) · [Runtime GLB](../../assets/runtime/flora/Mediterranean_Tropical_Flora_013.glb) · [Actual master and R0 sheet](../../assets/qa/mediterranean_tropical_flora_013_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/mediterranean_tropical_flora_013_lods.jpg) · [State visuals](../../assets/qa/mediterranean_tropical_flora_013_states.jpg) · [32px projection](../../assets/qa/mediterranean_tropical_flora_013_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Mediterranean_Tropical_Flora_013_map.png) · [Validation manifest](../../assets/qa/mediterranean_tropical_flora_013_manifest.json).
 
 Original crop forms: gnarled silver-leaved olive, tall pinnate date palm, broad banana with curved fruit clusters, distinct orange, lemon and compact lime, supported grapevine, lower multi-stem pomegranate, cultivated mango, fruiting pineapple rosette. R0 424–816, R1 148–274, six-triangle far. Horizontal far canopy plane adjusted to actual crown rather than trunk center; no measured device transition/FPS. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
+
+## Batch 014: plantation and fiber crops
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000132 | Cacao tree | 660 | 298 | 6 | cacao_tree; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000133 | Coffee shrub | 860 | 208 | 6 | coffee_shrub; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000134 | Tea shrub | 340 | 128 | 6 | tea_shrub; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000135 | Sugarcane | 600 | 132 | 6 | sugarcane; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000136 | Sugar beet | 250 | 122 | 6 | sugar_beet_rosette; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000137 | Flax | 784 | 296 | 6 | flax_blue_flower; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000138 | Hemp | 684 | 220 | 6 | hemp_palmate; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000139 | Cotton | 816 | 228 | 6 | cotton_white_boll; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000140 | Jute | 600 | 192 | 6 | jute_straight_stem; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000141 | Sisal | 224 | 96 | 6 | sisal_sword_rosette; mature, seedling, fruitless, dead. |
+
+[Editable Blender source](../../assets/blender/flora/Plantation_Fiber_Flora_014.blend) · [Runtime GLB](../../assets/runtime/flora/Plantation_Fiber_Flora_014.glb) · [Actual master and R0 sheet](../../assets/qa/plantation_fiber_flora_014_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/plantation_fiber_flora_014_lods.jpg) · [State visuals](../../assets/qa/plantation_fiber_flora_014_states.jpg) · [32px projection](../../assets/qa/plantation_fiber_flora_014_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Plantation_Fiber_Flora_014_map.png) · [Validation manifest](../../assets/qa/plantation_fiber_flora_014_manifest.json).
+
+Original plantation and fiber crop forms. R0 224–860, R1 96–298, six-triangle masked far. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. No ecological behavior or measured physical Android FPS.
