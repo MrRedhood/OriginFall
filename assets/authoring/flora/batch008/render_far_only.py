@@ -1,0 +1,29 @@
+"""Actual round-trip exported foliage GLB and icon preview; no game-side code."""
+import bpy,sys,json
+from pathlib import Path
+from mathutils import Vector
+p=Path(sys.argv[sys.argv.index('--')+1]).resolve()
+bpy.ops.import_scene.gltf(filepath=str(p/'Cereal_Field_Flora_008.glb'))
+scene=bpy.context.scene
+for o in bpy.data.objects:
+ if o.type=='MESH':o.hide_render=True
+world=scene.world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.54,.66,.78,1);world.node_tree.nodes['Background'].inputs[1].default_value=.85
+def aim(o,p):o.rotation_euler=(Vector(p)-o.location).to_track_quat('-Z','Y').to_euler()
+bpy.ops.object.light_add(type='SUN');sun=bpy.context.object;sun.data.energy=2;sun.rotation_euler=(.45,-.5,-.65)
+bpy.ops.object.camera_add();cam=bpy.context.object;scene.camera=cam;cam.data.type='ORTHO';scene.render.engine='CYCLES';scene.cycles.samples=16;scene.cycles.transparent_max_bounces=128;scene.cycles.use_denoising=False;scene.render.resolution_x=320;scene.render.resolution_y=320;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.film_transparent=True;scene.view_settings.view_transform='AgX'
+# Original Blender source already contains objects with same names; imported copies
+# receive .001 suffix. Inspect actual imported objects (not source geometry).
+for i in range(72,82):
+ aid=f'PLT-{i:06}';master=bpy.data.objects[aid+'_MASTER'];base=master.location;span=max(master.dimensions)
+ for label in ['R2']:
+  ob=bpy.data.objects.get(aid+'_'+label+'.001')
+  assert ob is not None,(aid,label)
+  ob.location=base;ob.hide_set(False);ob.hide_render=False
+  pt=base+Vector((0,0,master.dimensions.z*.49));cam.location=pt+Vector((13,-17,8));aim(cam,pt);cam.data.ortho_scale=max(.35,span*1.35)
+  scene.render.resolution_x=320 if label=='R0' else 256;scene.render.resolution_y=scene.render.resolution_x;scene.cycles.samples=16 if label=='R0' else 8
+  scene.render.filepath=str(p/f'{aid}_{label}_exported.png');bpy.ops.render.render(write_still=True)
+  if label=='R0':
+   scene.render.resolution_x=128;scene.render.resolution_y=128;scene.cycles.samples=8
+   scene.render.filepath=str(p/f'{aid}_map.png');bpy.ops.render.render(write_still=True)
+  ob.hide_render=True;ob.location=(0,0,0)
+print('FLORA_EXPORTED_RENDER_OK')

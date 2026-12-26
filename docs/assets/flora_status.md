@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 70.** Source profiles PLT-000001–000071 (one shared visual alias, 70 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 80.** Source profiles PLT-000001–000081 (one shared visual alias, 80 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -135,3 +135,22 @@ Original distinct leaf and stem architecture: fern fronds, yarrow umbels, chamom
 [Editable Blender source](../../assets/blender/flora/Medicinal_Grains_Flora_007.blend) · [Runtime GLB](../../assets/runtime/flora/Medicinal_Grains_Flora_007.glb) · [Actual master and R0 sheet](../../assets/qa/medicinal_grains_flora_007_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/medicinal_grains_flora_007_lods.jpg) · [State visuals](../../assets/qa/medicinal_grains_flora_007_states.jpg) · [32px projection](../../assets/qa/medicinal_grains_flora_007_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Medicinal_Grains_Flora_007_map.png) · [Validation manifest](../../assets/qa/medicinal_grains_flora_007_manifest.json).
 
 Original botanical forms: orange calendula, clustered valerian, drooping echinacea petals, fleshy aloe rosette, dense juniper needles, lobed mugwort, and four related wheat forms with distinct spine/awn widths. R0 196–768, R1 66–204, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
+
+## Batch 008: Cereal and field crop species
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000072 | Barley | 440 | 94 | 6 | barley; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000073 | Rye | 440 | 94 | 6 | rye; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000074 | Oats | 560 | 128 | 6 | oats; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000075 | Rice | 560 | 128 | 6 | rice; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000076 | Millet | 284 | 64 | 6 | millet; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000077 | Sorghum | 736 | 158 | 6 | sorghum; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000078 | Maize | 334 | 166 | 6 | maize; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000079 | Quinoa | 744 | 228 | 6 | quinoa; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000080 | Buckwheat | 732 | 200 | 6 | buckwheat; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000081 | Teff | 560 | 128 | 6 | teff; mature, seedling, fruitless, dead. |
+
+[Editable Blender source](../../assets/blender/flora/Cereal_Field_Flora_008.blend) · [Runtime GLB](../../assets/runtime/flora/Cereal_Field_Flora_008.glb) · [Actual master and R0 sheet](../../assets/qa/cereal_field_flora_008_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/cereal_field_flora_008_lods.jpg) · [State visuals](../../assets/qa/cereal_field_flora_008_states.jpg) · [32px projection](../../assets/qa/cereal_field_flora_008_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Cereal_Field_Flora_008_map.png) · [Validation manifest](../../assets/qa/cereal_field_flora_008_manifest.json).
+
+Original botanical field crop forms: elongated barley and rye heads, branched oat and teff panicles, drooping rice, compact millet head, dense red-brown sorghum cluster, maize cob and tassel, quinoa and white buckwheat flowers. R0 284–744, R1 64–228, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
