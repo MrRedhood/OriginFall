@@ -63,6 +63,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 012 Blender source](assets/blender/buildings/Plant_Processing_012.blend), [Android GLB](assets/runtime/buildings/Plant_Processing_012.glb), [intact contact sheet](assets/qa/plant_processing_012_contact.jpg), [condition sheet](assets/qa/plant_processing_012_states.jpg), [R3 map atlas](assets/runtime/map_icons/Plant_Processing_012_map.png), [validation/atlas rectangles](assets/qa/plant_processing_012_manifest.json), [Blender script](assets/authoring/plant_processing_012.py), [state QA render](assets/authoring/render_plant_processing_012_states.py): BLD-000111–000120 Plant Processing 012. Three mesh LODs, construction/damage/ruin, transparent map icon; use named mesh and exact source, no game simulation or FPS proof.
 
+- [Batch 013 Blender source](assets/blender/buildings/Forest_Gathering_013.blend), [Android GLB](assets/runtime/buildings/Forest_Gathering_013.glb), [intact contact sheet](assets/qa/forest_gathering_013_contact.jpg), [condition sheet](assets/qa/forest_gathering_013_states.jpg), [R3 map atlas](assets/runtime/map_icons/Forest_Gathering_013_map.png), [validation/atlas rectangles](assets/qa/forest_gathering_013_manifest.json), [Blender script](assets/authoring/forest_gathering_013.py), [state QA render](assets/authoring/render_forest_gathering_013_states.py): BLD-000121–000130 Forest Gathering 013. Three mesh LODs, construction/damage/ruin, transparent map icon; use named mesh and exact source, no game simulation or FPS proof.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
