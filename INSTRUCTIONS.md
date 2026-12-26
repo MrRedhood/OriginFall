@@ -81,6 +81,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 018 Blender source](assets/blender/buildings/Quarry_Exteriors_018.blend), [Android GLB](assets/runtime/buildings/Quarry_Exteriors_018.glb), [intact renders](assets/qa/quarry_exteriors_018_contact.jpg), [condition sheet](assets/qa/quarry_exteriors_018_states.jpg), [R3 map atlas](assets/runtime/map_icons/Quarry_Exteriors_018_map.png), [QA manifest](assets/qa/quarry_exteriors_018_manifest.json), [authoring script](assets/authoring/quarry_exteriors_018.py), [state QA render](assets/authoring/render_quarry_exteriors_018_states.py): BLD-000171–000180, Quarry Exteriors 018. Use named meshes, not entire library scene; no game simulation.
 
+- [Batch 019 Blender source](assets/blender/buildings/Mining_Exteriors_019.blend), [Android GLB](assets/runtime/buildings/Mining_Exteriors_019.glb), [intact renders](assets/qa/mining_exteriors_019_contact.jpg), [condition sheet](assets/qa/mining_exteriors_019_states.jpg), [R3 map atlas](assets/runtime/map_icons/Mining_Exteriors_019_map.png), [QA manifest](assets/qa/mining_exteriors_019_manifest.json), [authoring script](assets/authoring/mining_exteriors_019.py), [state QA render](assets/authoring/render_mining_exteriors_019_states.py): BLD-000181–000190, Mining Exteriors 019. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
