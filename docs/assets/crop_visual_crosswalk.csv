@@ -1,0 +1,194 @@
+crop_id,crop_name,canonical_source_plant_reference,canonical_previous_resource_ids,canonical_products_and_uses,visual_status,visual_primary_id,visual_primary_name,visual_decision
+CRP-000001,Wild apple,`PLT-000001`,`wild_apple`.,Wild apple,SHARED_VISUAL,PLT-000001,Wild apple,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000002,Wild pear,`PLT-000002`,`wild_pear`.,Wild pear,SHARED_VISUAL,PLT-000002,Wild pear,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000003,Crabapple,`PLT-000003`,`crabapple`.,Crabapple,SHARED_VISUAL,PLT-000003,Crabapple,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000004,Blackberry,`PLT-000004`,`blackberry`.,Blackberry,SHARED_VISUAL,PLT-000004,Blackberry,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000005,Raspberry,`PLT-000005`,`raspberry`.,Raspberry,SHARED_VISUAL,PLT-000005,Raspberry,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000006,Blueberry,`PLT-000006`,`blueberry`.,Blueberry,SHARED_VISUAL,PLT-000006,Blueberry,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000007,Elderberry,`PLT-000007`,`elderberry`.,Elderberry,SHARED_VISUAL,PLT-000007,Elderberry,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000008,Wild strawberry,`PLT-000008`,`wild_strawberry`.,Wild strawberry,SHARED_VISUAL,PLT-000008,Wild strawberry,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000009,Sloe,`PLT-000009`,`sloe`.,Sloe,SHARED_VISUAL,PLT-000009,Sloe,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000010,Hawthorn berry,`PLT-000010`,`hawthorn_berry`.,Hawthorn berry,SHARED_VISUAL,PLT-000010,Hawthorn berry,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000011,Rose hip,`PLT-000011`,`rose_hip`.,Rose hip,SHARED_VISUAL,PLT-000011,Rose hip,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000012,Bilberry,`PLT-000012`,`bilberry`.,Bilberry,SHARED_VISUAL,PLT-000012,Bilberry,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000013,Lingonberry,`PLT-000013`,`lingonberry`.,Lingonberry,SHARED_VISUAL,PLT-000013,Lingonberry,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000014,Cloudberry,`PLT-000014`,`cloudberry`.,Cloudberry,SHARED_VISUAL,PLT-000014,Cloudberry,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000015,Mulberry,`PLT-000015`,`mulberry`.,Mulberry,SHARED_VISUAL,PLT-000015,Mulberry,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000016,Wild fig,`PLT-000016`,`wild_fig`.,Wild fig,SHARED_VISUAL,PLT-000016,Wild fig,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000017,Baobab fruit,`PLT-000017`,`baobab_fruit`.,Baobab fruit,SHARED_VISUAL,PLT-000017,Baobab fruit,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000018,Marula fruit,`PLT-000018`,`marula_fruit`.,Marula fruit,SHARED_VISUAL,PLT-000018,Marula fruit,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000019,Tamarind pod,`PLT-000019`,`tamarind_pod`.,Tamarind pod,SHARED_VISUAL,PLT-000019,Tamarind pod,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000020,Wild mango,`PLT-000020`,`wild_mango`.,Wild mango,SHARED_VISUAL,PLT-000020,Wild mango,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000021,Breadfruit,`PLT-000021`,`breadfruit`.,Breadfruit,SHARED_VISUAL,PLT-000021,Breadfruit,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000022,Jackfruit,`PLT-000022`,`jackfruit`.,Jackfruit,SHARED_VISUAL,PLT-000022,Jackfruit,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000023,Guava,`PLT-000023`,`guava`.,Guava,SHARED_VISUAL,PLT-000023,Guava,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000024,Passion fruit,`PLT-000024`,`passion_fruit`.,Passion fruit,SHARED_VISUAL,PLT-000024,Passion fruit,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000025,Prickly pear fruit,`PLT-000025`,`prickly_pear_fruit`.,Prickly pear fruit,SHARED_VISUAL,PLT-000025,Prickly pear fruit,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000026,Acorn,`PLT-000026`,`acorn`.,Acorn,SHARED_VISUAL,PLT-000026,Acorn,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000027,Hazelnut,`PLT-000027`,`hazelnut`.,Hazelnut,SHARED_VISUAL,PLT-000027,Hazelnut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000028,Beechnut,`PLT-000028`,`beechnut`.,Beechnut,SHARED_VISUAL,PLT-000028,Beechnut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000029,Chestnut,`PLT-000029`,"`chestnut`, `chestnut_log`.","Chestnut, Chestnut log",SHARED_VISUAL,PLT-000029,Chestnut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000030,Walnut,`PLT-000030`,`walnut`.,Walnut,SHARED_VISUAL,PLT-000030,Walnut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000031,Pine nut,`PLT-000031`,`pine_nut`.,Pine nut,SHARED_VISUAL,PLT-000031,Pine nut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000032,Hickory nut,`PLT-000032`,`hickory_nut`.,Hickory nut,SHARED_VISUAL,PLT-000032,Hickory nut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000033,Pecan,`PLT-000033`,`pecan`.,Pecan,SHARED_VISUAL,PLT-000033,Pecan,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000034,Beech mast,`PLT-000034`,`beech_mast`.,Beech mast,SHARED_VISUAL,PLT-000028,Beechnut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000035,Coconut,`PLT-000035`,`coconut`.,Coconut,SHARED_VISUAL,PLT-000035,Coconut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000036,Brazil nut,`PLT-000036`,`brazil_nut`.,Brazil nut,SHARED_VISUAL,PLT-000036,Brazil nut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000037,Cashew nut,`PLT-000037`,`cashew_nut`.,Cashew nut,SHARED_VISUAL,PLT-000037,Cashew nut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000038,Macadamia nut,`PLT-000038`,`macadamia_nut`.,Macadamia nut,SHARED_VISUAL,PLT-000038,Macadamia nut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000039,Shea nut,`PLT-000039`,`shea_nut`.,Shea nut,SHARED_VISUAL,PLT-000039,Shea nut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000040,Kola nut,`PLT-000040`,`kola_nut`.,Kola nut,SHARED_VISUAL,PLT-000040,Kola nut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000041,Yarrow,`PLT-000053`,`yarrow`.,Yarrow,SHARED_VISUAL,PLT-000053,Yarrow,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000042,Chamomile,`PLT-000054`,`chamomile`.,Chamomile,SHARED_VISUAL,PLT-000054,Chamomile,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000043,Willow bark,`PLT-000055`,`willow_bark`.,Willow bark,SHARED_VISUAL,PLT-000055,Willow bark,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000044,Peppermint leaf,`PLT-000056`,`peppermint_leaf`.,Peppermint leaf,SHARED_VISUAL,PLT-000056,Peppermint leaf,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000045,Sage leaf,`PLT-000057`,`sage_leaf`.,Sage leaf,SHARED_VISUAL,PLT-000057,Sage leaf,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000046,Thyme,`PLT-000058`,`thyme`.,"Thyme, leaves",SHARED_VISUAL,PLT-000058,Thyme,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000047,Lavender,`PLT-000059`,`lavender`.,Lavender,SHARED_VISUAL,PLT-000059,Lavender,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000048,Rosemary,`PLT-000060`,`rosemary`.,"Rosemary, leaves",SHARED_VISUAL,PLT-000060,Rosemary,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000049,Plantain leaf,`PLT-000061`,`plantain_leaf`.,Plantain leaf,SHARED_VISUAL,PLT-000061,Plantain leaf,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000050,Calendula flower,`PLT-000062`,`calendula_flower`.,Calendula flower,SHARED_VISUAL,PLT-000062,Calendula flower,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000051,Valerian root,`PLT-000063`,`valerian_root`.,Valerian root,SHARED_VISUAL,PLT-000063,Valerian root,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000052,Echinacea,`PLT-000064`,`echinacea`.,Echinacea,SHARED_VISUAL,PLT-000064,Echinacea,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000053,Aloe leaf,`PLT-000065`,`aloe_leaf`.,Aloe leaf,SHARED_VISUAL,PLT-000065,Aloe leaf,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000054,Juniper berry,`PLT-000066`,`juniper_berry`.,Juniper berry,SHARED_VISUAL,PLT-000066,Juniper berry,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000055,Mugwort,`PLT-000067`,`mugwort`.,Mugwort,SHARED_VISUAL,PLT-000067,Mugwort,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000056,Einkorn wheat,`PLT-000068`,`einkorn_wheat`.,Einkorn wheat,SHARED_VISUAL,PLT-000068,Einkorn wheat,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000057,Emmer wheat,`PLT-000069`,`emmer_wheat`.,Emmer wheat,SHARED_VISUAL,PLT-000069,Emmer wheat,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000058,Bread wheat,`PLT-000070`,`bread_wheat`.,Bread wheat,SHARED_VISUAL,PLT-000070,Bread wheat,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000059,Durum wheat,`PLT-000071`,`durum_wheat`.,Durum wheat,SHARED_VISUAL,PLT-000071,Durum wheat,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000060,Barley,`PLT-000072`,`barley`.,Barley,SHARED_VISUAL,PLT-000072,Barley,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000061,Rye,`PLT-000073`,`rye`.,"Rye, grain, straw",SHARED_VISUAL,PLT-000073,Rye,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000062,Oats,`PLT-000074`,`oats`.,"Oats, grain, straw",SHARED_VISUAL,PLT-000074,Oats,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000063,Rice,`PLT-000075`,`rice`.,Rice,SHARED_VISUAL,PLT-000075,Rice,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000064,Millet,`PLT-000076`,`millet`.,Millet,SHARED_VISUAL,PLT-000076,Millet,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000065,Sorghum,`PLT-000077`,`sorghum`.,"Sorghum, grain, stalks",SHARED_VISUAL,PLT-000077,Sorghum,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000066,Maize,`PLT-000078`,`maize`.,Maize,SHARED_VISUAL,PLT-000078,Maize,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000067,Quinoa,`PLT-000079`,`quinoa`.,"Quinoa, seeds, leaves",SHARED_VISUAL,PLT-000079,Quinoa,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000068,Buckwheat,`PLT-000080`,`buckwheat`.,"Buckwheat, seeds, nectar",SHARED_VISUAL,PLT-000080,Buckwheat,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000069,Teff,`PLT-000081`,`teff`.,"Teff, grain, straw",SHARED_VISUAL,PLT-000081,Teff,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000070,Amaranth grain,`PLT-000082`,`amaranth_grain`.,"Amaranth grain, seeds, leaves",SHARED_VISUAL,PLT-000082,Amaranth grain,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000071,Lentil,`PLT-000083`,`lentil`.,Lentil,SHARED_VISUAL,PLT-000083,Lentil,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000072,Chickpea,`PLT-000084`,`chickpea`.,"Chickpea, seeds, residue",SHARED_VISUAL,PLT-000084,Chickpea,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000073,Pea,`PLT-000085`,`pea`.,Pea,SHARED_VISUAL,PLT-000085,Pea,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000074,Fava bean,`PLT-000086`,`fava_bean`.,Fava bean,SHARED_VISUAL,PLT-000086,Fava bean,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000075,Soybean,`PLT-000087`,`soybean`.,"Soybean, seeds, oil, meal",SHARED_VISUAL,PLT-000087,Soybean,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000076,Kidney bean,`PLT-000088`,`kidney_bean`.,Kidney bean,SHARED_VISUAL,PLT-000088,Kidney bean,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000077,Black bean,`PLT-000089`,`black_bean`.,Black bean,SHARED_VISUAL,PLT-000089,Black bean,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000078,Mung bean,`PLT-000090`,`mung_bean`.,Mung bean,SHARED_VISUAL,PLT-000090,Mung bean,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000079,Cowpea,`PLT-000091`,`cowpea`.,"Cowpea, seeds, fodder",SHARED_VISUAL,PLT-000091,Cowpea,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000080,Pigeon pea,`PLT-000092`,`pigeon_pea`.,"Pigeon pea, seeds, nitrogen fixation",SHARED_VISUAL,PLT-000092,Pigeon pea,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000081,Peanut,`PLT-000093`,`peanut`.,Peanut,SHARED_VISUAL,PLT-000093,Peanut,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000082,Potato,`PLT-000094`,`potato`.,Potato,SHARED_VISUAL,PLT-000094,Potato,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000083,Sweet potato,`PLT-000095`,`sweet_potato`.,Sweet potato,SHARED_VISUAL,PLT-000095,Sweet potato,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000084,Cassava,`PLT-000096`,`cassava`.,Cassava,SHARED_VISUAL,PLT-000096,Cassava,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000085,Yam,`PLT-000097`,`yam`.,Yam,SHARED_VISUAL,PLT-000097,Yam,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000086,Carrot,`PLT-000098`,`carrot`.,Carrot,SHARED_VISUAL,PLT-000098,Carrot,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000087,Turnip,`PLT-000099`,`turnip`.,Turnip,SHARED_VISUAL,PLT-000099,Turnip,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000088,Beetroot,`PLT-000100`,`beetroot`.,Beetroot,SHARED_VISUAL,PLT-000100,Beetroot,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000089,Parsnip,`PLT-000101`,`parsnip`.,Parsnip,SHARED_VISUAL,PLT-000101,Parsnip,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000090,Radish,`PLT-000102`,`radish`.,Radish,SHARED_VISUAL,PLT-000102,Radish,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000091,Onion,`PLT-000103`,`onion`.,Onion,SHARED_VISUAL,PLT-000103,Onion,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000092,Garlic,`PLT-000104`,`garlic`.,Garlic,SHARED_VISUAL,PLT-000104,Garlic,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000093,Leek,`PLT-000105`,`leek`.,Leek,SHARED_VISUAL,PLT-000105,Leek,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000094,Cabbage,`PLT-000106`,`cabbage`.,Cabbage,SHARED_VISUAL,PLT-000106,Cabbage,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000095,Kale,`PLT-000107`,`kale`.,Kale,SHARED_VISUAL,PLT-000107,Kale,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000096,Lettuce,`PLT-000108`,`lettuce`.,Lettuce,SHARED_VISUAL,PLT-000108,Lettuce,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000097,Cucumber,`PLT-000109`,`cucumber`.,Cucumber,SHARED_VISUAL,PLT-000109,Cucumber,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000098,Pumpkin,`PLT-000110`,`pumpkin`.,Pumpkin,SHARED_VISUAL,PLT-000110,Pumpkin,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000099,Squash,`PLT-000111`,`squash`.,Squash,SHARED_VISUAL,PLT-000111,Squash,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000100,Tomato,`PLT-000112`,`tomato`.,Tomato,SHARED_VISUAL,PLT-000112,Tomato,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000101,Eggplant,`PLT-000113`,`eggplant`.,Eggplant,SHARED_VISUAL,PLT-000113,Eggplant,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000102,Okra,`PLT-000114`,`okra`.,Okra,SHARED_VISUAL,PLT-000114,Okra,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000103,Spinach,`PLT-000115`,`spinach`.,Spinach,SHARED_VISUAL,PLT-000115,Spinach,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000104,Apple tree,`PLT-000116`,`cultivated_apple`.,Cultivated apple,SHARED_VISUAL,PLT-000116,Apple tree,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000105,Pear tree,`PLT-000117`,`cultivated_pear`.,Cultivated pear,SHARED_VISUAL,PLT-000117,Pear tree,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000106,Peach,`PLT-000118`,`peach`.,Peach,SHARED_VISUAL,PLT-000118,Peach,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000107,Plum,`PLT-000119`,`plum`.,Plum,SHARED_VISUAL,PLT-000119,Plum,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000108,Apricot,`PLT-000120`,`apricot`.,Apricot,SHARED_VISUAL,PLT-000120,Apricot,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000109,Cherry,`PLT-000121`,`cherry`.,Cherry,SHARED_VISUAL,PLT-000121,Cherry,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000110,Olive tree,`PLT-000122`,`olive`.,Olive,SHARED_VISUAL,PLT-000122,Olive tree,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000111,Date palm,`PLT-000123`,`date`.,Date,SHARED_VISUAL,PLT-000123,Date palm,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000112,Banana plant,`PLT-000124`,`banana`.,Banana,SHARED_VISUAL,PLT-000124,Banana plant,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000113,Orange,`PLT-000125`,`orange`.,Orange,SHARED_VISUAL,PLT-000125,Orange,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000114,Lemon,`PLT-000126`,`lemon`.,Lemon,SHARED_VISUAL,PLT-000126,Lemon,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000115,Lime,`PLT-000127`,`lime`.,Lime,SHARED_VISUAL,PLT-000127,Lime,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000116,Grapevine,`PLT-000128`,`grape`.,Grape,SHARED_VISUAL,PLT-000128,Grapevine,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000117,Pomegranate,`PLT-000129`,`pomegranate`.,Pomegranate,SHARED_VISUAL,PLT-000129,Pomegranate,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000118,Mango,`PLT-000130`,`mango`.,Mango,SHARED_VISUAL,PLT-000130,Mango,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000119,Pineapple,`PLT-000131`,`pineapple`.,Pineapple,SHARED_VISUAL,PLT-000131,Pineapple,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000120,Cacao tree,`PLT-000132`,`cocoa_bean`.,Cocoa bean,SHARED_VISUAL,PLT-000132,Cacao tree,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000121,Coffee shrub,`PLT-000133`,`coffee_cherry`.,Coffee cherry,SHARED_VISUAL,PLT-000133,Coffee shrub,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000122,Tea shrub,`PLT-000134`,`tea_leaf`.,Tea leaf,SHARED_VISUAL,PLT-000134,Tea shrub,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000123,Sugarcane,`PLT-000135`,`sugarcane`.,Sugarcane,SHARED_VISUAL,PLT-000135,Sugarcane,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000124,Sugar beet,`PLT-000136`,`sugar_beet`.,Sugar beet,SHARED_VISUAL,PLT-000136,Sugar beet,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000125,Flax,`PLT-000137`,`flax_stalk`.,Flax stalk,SHARED_VISUAL,PLT-000137,Flax,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000126,Hemp,`PLT-000138`,`hemp_stalk`.,Hemp stalk,SHARED_VISUAL,PLT-000138,Hemp,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000127,Cotton,`PLT-000139`,`cotton_boll`.,Cotton boll,SHARED_VISUAL,PLT-000139,Cotton,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000128,Jute,`PLT-000140`,`jute_stalk`.,Jute stalk,SHARED_VISUAL,PLT-000140,Jute,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000129,Sisal,`PLT-000141`,`sisal_leaf`.,Sisal leaf,SHARED_VISUAL,PLT-000141,Sisal,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000130,Ramie,`PLT-000142`,`ramie_stalk`.,Ramie stalk,SHARED_VISUAL,PLT-000142,Ramie,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000131,Kenaf,`PLT-000143`,`kenaf_stalk`.,Kenaf stalk,SHARED_VISUAL,PLT-000143,Kenaf,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000132,Abaca,`PLT-000144`,`abaca_fiber`.,Abaca fiber,SHARED_VISUAL,PLT-000144,Abaca,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000133,Common reed,`PLT-000171`,"`common_reed`, `common_reed_culms`, `common_reed_leaves`.","Common reed, Common reed culms, Common reed leaves",SHARED_VISUAL,PLT-000171,Common reed,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000134,Cattail,`PLT-000172`,"`cattail_leaf`, `cattail_leaves`, `cattail_seed_fluff`.","Cattail leaf, Cattail leaves, Cattail seed fluff",SHARED_VISUAL,PLT-000045,Cattail rhizome,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000135,Papyrus,`PLT-000173`,`papyrus_stalk`.,Papyrus stalk,SHARED_VISUAL,PLT-000173,Papyrus,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000136,Bulrush,`PLT-000174`,"`bulrush_stem`, `bulrush_stems`, `bulrush_rhizomes`.","Bulrush stem, Bulrush stems, Bulrush rhizomes",SHARED_VISUAL,PLT-000174,Bulrush,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000137,Sedge,`PLT-000175`,"`sedge_fiber`, `sedge_stems`, `sedge_seeds`.","Sedge fiber, Sedge stems, Sedge seeds",SHARED_VISUAL,PLT-000175,Sedge,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000138,Water lily,`PLT-000176`,"`water_lily_seed`, `water_lily_rhizomes`, `water_lily_seeds`.","Water lily seed, Water lily rhizomes, Water lily seeds",SHARED_VISUAL,PLT-000176,Water lily,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000139,Lotus,`PLT-000177`,"`lotus_rhizome`, `lotus_seeds`, `lotus_rhizomes`.","Lotus rhizome, Lotus seeds, Lotus rhizomes",SHARED_VISUAL,PLT-000177,Lotus,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000140,Water chestnut corms,`PLT-000183`,`water_chestnut_corms`.,Water chestnut corms,SHARED_VISUAL,PLT-000183,Water chestnut corms,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000141,Watercress leaves,`PLT-000184`,`watercress_leaves`.,Watercress leaves,SHARED_VISUAL,PLT-000048,Watercress,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000142,Duckweed biomass,`PLT-000185`,`duckweed_biomass`.,Duckweed biomass,SHARED_VISUAL,PLT-000185,Duckweed biomass,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000143,Azolla biomass,`PLT-000186`,`azolla_biomass`.,Azolla biomass,SHARED_VISUAL,PLT-000186,Azolla biomass,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000144,Marsh mallow roots,`PLT-000187`,`marsh_mallow_roots`.,Marsh mallow roots,SHARED_VISUAL,PLT-000187,Marsh mallow roots,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000145,Marsh marigold seeds,`PLT-000188`,`marsh_marigold_seeds`.,Marsh marigold seeds,SHARED_VISUAL,PLT-000188,Marsh marigold seeds,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000146,Pickerelweed seeds,`PLT-000189`,`pickerelweed_seeds`.,Pickerelweed seeds,SHARED_VISUAL,PLT-000189,Pickerelweed seeds,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000147,Fonio,`PLT-000246`,new crop resource definitions required.,"fonio grain, straw",SHARED_VISUAL,PLT-000246,Fonio,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000148,Triticale,`PLT-000245`,new crop resource definitions required.,"triticale grain, straw",SHARED_VISUAL,PLT-000245,Triticale,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000149,Spelt,new PLT reference pending,new crop resource definitions required.,"spelt grain, straw",NEW_VISUAL_PENDING,,,"Spelt wheat elongated lax hulled ear, distinguish from bread wheat; provisional representative cultivar."
+CRP-000150,Pearl millet,new PLT reference pending,new crop resource definitions required.,"pearl millet grain, stalks",NEW_VISUAL_PENDING,,,Pearl millet cylindrical thick bristled heads; canonical row incorrectly describes a fruit tree; botanical cereal identity controls visuals only.
+CRP-000151,Finger millet,new PLT reference pending,new crop resource definitions required.,"finger millet grain, fodder",NEW_VISUAL_PENDING,,,Finger millet radial digitated seed spikes.
+CRP-000152,Black gram,new PLT reference pending,new crop resource definitions required.,"black gram beans, fodder",NEW_VISUAL_PENDING,,,Black gram trifoliate leaves and dark elongated pods.
+CRP-000153,Lupin,new PLT reference pending,new crop resource definitions required.,"lupin seeds, fodder",NEW_VISUAL_PENDING,,,Lupin palmate leaves and tall flowering racemes.
+CRP-000154,Adzuki bean,new PLT reference pending,new crop resource definitions required.,"adzuki beans, fodder",NEW_VISUAL_PENDING,,,Adzuki bean trifoliate foliage with narrow pendulous mature pods.
+CRP-000155,Lentil red cultivar,new PLT reference pending,new crop resource definitions required.,"red lentils, straw",SHARED_VISUAL,PLT-000083,Lentil,Red lentil seed/cotyledon color does not require separate standing lentil plant; preserve separate product.
+CRP-000156,Winged bean,new PLT reference pending,new crop resource definitions required.,"winged bean pods, leaves",NEW_VISUAL_PENDING,,,Winged bean climbing vine and unmistakably four-winged pods.
+CRP-000157,Broccoli,`PLT-000238`,new crop resource definitions required.,"broccoli heads, leaves",SHARED_VISUAL,PLT-000238,Broccoli,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000158,Cauliflower,`PLT-000239`,new crop resource definitions required.,"cauliflower curds, leaves",SHARED_VISUAL,PLT-000239,Cauliflower,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000159,Brussels sprouts,`PLT-000240`,new crop resource definitions required.,"sprouts, stalks",SHARED_VISUAL,PLT-000240,Brussels sprouts,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000160,Asparagus,`PLT-000241`,new crop resource definitions required.,asparagus spears,SHARED_VISUAL,PLT-000241,Asparagus,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000161,Celery,`PLT-000243`,new crop resource definitions required.,"celery stalks, leaves",SHARED_VISUAL,PLT-000243,Celery,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000162,Bell pepper,`PLT-000237`,new crop resource definitions required.,sweet peppers,SHARED_VISUAL,PLT-000237,Bell pepper,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000163,Chili pepper,`PLT-000236`,new crop resource definitions required.,chili peppers,SHARED_VISUAL,PLT-000236,Chili pepper,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000164,Zucchini,new PLT reference pending,new crop resource definitions required.,zucchini fruit,NEW_VISUAL_PENDING,,,Zucchini bush-type squash with elongated near-ground fruit; generic prior squash fruit differs.
+CRP-000165,Artichoke,`PLT-000242`,new crop resource definitions required.,artichoke buds,SHARED_VISUAL,PLT-000242,Artichoke,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000166,Taro,`PLT-000262`,new crop resource definitions required.,"taro corms, leaves",SHARED_VISUAL,PLT-000262,Taro,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000167,Ginger,`PLT-000227`,new crop resource definitions required.,ginger rhizomes,SHARED_VISUAL,PLT-000227,Ginger,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000168,Turmeric,`PLT-000228`,new crop resource definitions required.,turmeric rhizomes,SHARED_VISUAL,PLT-000228,Turmeric,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000169,Strawberry cultivated,new PLT reference pending,new crop resource definitions required.,"strawberries, runners",NEW_VISUAL_PENDING,,,Cultivated strawberry robust leaf crown and larger red accessory fruit; separate visible orchard cultivar archetype from wild strawberry.
+CRP-000170,Avocado,new PLT reference pending,new crop resource definitions required.,"avocados, wood prunings",SHARED_VISUAL,PLT-000206,Avocado tree,Avocado crop and existing avocado tree visual are the same biological source.
+CRP-000171,Papaya,new PLT reference pending,new crop resource definitions required.,"papayas, seeds",SHARED_VISUAL,PLT-000208,Papaya plant,Papaya crop and papaya plant visual are the same biological source.
+CRP-000172,Dragon fruit,new PLT reference pending,new crop resource definitions required.,dragon fruits,SHARED_VISUAL,PLT-000209,Dragon fruit cactus,Dragon fruit and dragon fruit cactus visual are the same biological source.
+CRP-000173,Kiwi fruit,new PLT reference pending,new crop resource definitions required.,kiwi fruits,NEW_VISUAL_PENDING,,,Kiwi climbing woody vine with broad leaves and hanging fuzzy brown fruit.
+CRP-000174,Fig cultivated,new PLT reference pending,new crop resource definitions required.,"figs, wood prunings",SHARED_VISUAL,PLT-000016,Wild fig,Cultivated fig and prior wild fig representative Ficus crown/fruit visual; source does not specify cultivar morphology.
+CRP-000175,Pistachio,new PLT reference pending,new crop resource definitions required.,pistachio nuts,NEW_VISUAL_PENDING,,,Pistachio rounded tree with distinct clustered reddish/split nuts.
+CRP-000176,Almond,new PLT reference pending,new crop resource definitions required.,"almonds, shells",NEW_VISUAL_PENDING,,,Almond tree with lanceolate leaves and fuzzy drupes.
+CRP-000177,Cashew,new PLT reference pending,new crop resource definitions required.,"cashew nuts, cashew apples",SHARED_VISUAL,PLT-000037,Cashew nut,Cashew nut/apple already represented in existing cashew host plant.
+CRP-000178,Sunflower,new PLT reference pending,new crop resource definitions required.,"sunflower seeds, oil, stalks",NEW_VISUAL_PENDING,,,"Sunflower tall tall stalk, radiating yellow ligules and brown seed head."
+CRP-000179,Rapeseed,new PLT reference pending,new crop resource definitions required.,"rapeseed, oil, meal",NEW_VISUAL_PENDING,,,"Rapeseed branched yellow flowering racemes, blue-green lobed leaves and narrow siliques."
+CRP-000180,Sesame,new PLT reference pending,new crop resource definitions required.,"sesame seeds, oil",NEW_VISUAL_PENDING,,,Sesame erect leafy crop and upright narrow capsules.
+CRP-000181,Safflower,new PLT reference pending,new crop resource definitions required.,"safflower seeds, oil, dye",NEW_VISUAL_PENDING,,,Safflower thorny-like narrow leaves and orange-red flower heads.
+CRP-000182,Castor bean,new PLT reference pending,new crop resource definitions required.,"castor seeds, industrial oil",NEW_VISUAL_PENDING,,,Castor bean large palmate leaves and clustered spiny fruit; represent visual only.
+CRP-000183,Oil palm,new PLT reference pending,new crop resource definitions required.,"palm fruit bunches, palm oil",NEW_VISUAL_PENDING,,,Oil palm massive dense red-orange fruit bunch at crown base; distinct from coconut/date palms.
+CRP-000184,Mustard seed,new PLT reference pending,new crop resource definitions required.,"mustard seeds, greens",NEW_VISUAL_PENDING,,,Mustard seed representative narrow-leaved mustard; source does not specify species; differentiate visible erect racemes and pale siliques from rapeseed.
+CRP-000185,Niger seed,new PLT reference pending,new crop resource definitions required.,"niger seeds, oil",NEW_VISUAL_PENDING,,,Niger seed branching slender plant with smaller yellow ray flowers.
+CRP-000186,Alfalfa,`PLT-000247`,new crop resource definitions required.,"alfalfa hay, forage",SHARED_VISUAL,PLT-000247,Alfalfa,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000187,Clover fodder,new PLT reference pending,new crop resource definitions required.,"clover hay, forage",SHARED_VISUAL,PLT-000248,Clover red,Generic clover forage shares existing red-clover visual by default; use white clover PLT-000249 for explicitly white-clover fields; no new species specified.
+CRP-000188,Napier grass,new PLT reference pending,new crop resource definitions required.,elephant grass fodder,NEW_VISUAL_PENDING,,,Napier grass tall lush basal clump and long bristly inflorescences.
+CRP-000189,Ryegrass pasture,new PLT reference pending,new crop resource definitions required.,"grazing biomass, hay",SHARED_VISUAL,PLT-000251,Ryegrass,Pasture use of same ryegrass representative standing plant.
+CRP-000190,Timothy grass,`PLT-000250`,new crop resource definitions required.,"hay, forage",SHARED_VISUAL,PLT-000250,Timothy grass,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000191,Vetiver,new PLT reference pending,new crop resource definitions required.,"roots for erosion control, aromatic oil",NEW_VISUAL_PENDING,,,Vetiver dense upright narrow blade tussock and slender panicles.
+CRP-000192,Miscanthus,`PLT-000253`,new crop resource definitions required.,"biomass, thatch",SHARED_VISUAL,PLT-000253,Miscanthus,Explicit canonical plant reference; keep each crop/use/harvest ID separate.
+CRP-000193,Switchgrass,`PLT-000252`,new crop resource definitions required.,"biomass, forage",SHARED_VISUAL,PLT-000252,Switchgrass,Explicit canonical plant reference; keep each crop/use/harvest ID separate.

@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 250.** Source profiles PLT-000001–000272 (twenty-two shared visual aliases, 250 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 271.** Source profiles PLT-000001–000293 (twenty-two shared visual aliases, 271 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -503,3 +503,46 @@ No new visual aliases: distinct wild rice Zizania-like form, named carnivorous t
 [Editable Blender source](../../assets/blender/flora/Wetland_Epiphyte_Bryophyte_Flora_025.blend) · [Runtime GLB](../../assets/runtime/flora/Wetland_Epiphyte_Bryophyte_Flora_025.glb) · [Actual master and R0 sheet](../../assets/qa/wetland_epiphyte_bryophyte_flora_025_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/wetland_epiphyte_bryophyte_flora_025_lods.jpg) · [Growth state sheet](../../assets/qa/wetland_epiphyte_bryophyte_flora_025_states.jpg) · [32px projection](../../assets/qa/wetland_epiphyte_bryophyte_flora_025_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Wetland_Epiphyte_Bryophyte_Flora_025_map.png) · [Validation manifest](../../assets/qa/wetland_epiphyte_bryophyte_flora_025_manifest.json).
 
 Original wetland wild rice, three functional-looking static plant-trap morphologies, non-vanilla epiphytic orchid, tank bromeliad, narrow air plant, real-scale moss/Sphagnum/liverwort colonies. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with actual opaque leaf, trap, blossom and colony surfaces plus Sphagnum small world-space capitula masks only (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
+
+## Batch 026: fern, tundra and Moonleaf plants
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000273 | Fern bracken | 368 | 156 | 110 | bracken_fern; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000274 | Tree fern | 492 | 192 | 138 | tree_fern; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000275 | Horsetail | 808 | 290 | 152 | horsetail; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000276 | Clubmoss | 622 | 132 | 94 | clubmoss; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000277 | Arctic willow | 686 | 272 | 150 | arctic_willow; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000278 | Dwarf birch | 686 | 272 | 150 | dwarf_birch; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000279 | Arctic poppy | 402 | 212 | 82 | arctic_poppy; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000280 | Snow grass | 352 | 148 | 78 | snow_grass; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000281 | Edelweiss | 564 | 232 | 88 | edelweiss; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000282 | Moonleaf shrub | 686 | 272 | 150 | moonleaf_shrub; mature, juvenile, postharvest, dead. |
+
+No new visual aliases: truly distinct bracken/tree fern fronds, horsetail joints, clubmoss, prostrate Arctic willow and dwarf birch shrubs vs prior mature trees, native alpine blooms, fictional Moonleaf. Product IDs pending source registry.
+
+[Editable Blender source](../../assets/blender/flora/Fern_Tundra_Moonleaf_Flora_026.blend) · [Runtime GLB](../../assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb) · [Actual master and R0 sheet](../../assets/qa/fern_tundra_moonleaf_flora_026_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/fern_tundra_moonleaf_flora_026_lods.jpg) · [Growth state sheet](../../assets/qa/fern_tundra_moonleaf_flora_026_states.jpg) · [32px projection](../../assets/qa/fern_tundra_moonleaf_flora_026_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Fern_Tundra_Moonleaf_Flora_026_map.png) · [Validation manifest](../../assets/qa/fern_tundra_moonleaf_flora_026_manifest.json).
+
+Original fern and spore-bearing species, tundra dwarf shrubby forms and alpine flowers, and fictional silver-blue Moonleaf foliage (visual only). Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with actual opaque stems, frond rachis and alpine floral anatomy; masked world-space fern pinnae and shrub leaves (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
+
+## Batch 027: final fictional biome botanical profiles
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000283 | Ironroot tree | 696 | 246 | 156 | ironroot_tree; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000284 | Mistcap reed | 636 | 234 | 150 | mistcap_reed; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000285 | Starglass cactus | 506 | 136 | 72 | starglass_cactus; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000286 | Glowfern | 306 | 156 | 88 | glowfern; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000287 | Stormbark cedar | 636 | 222 | 132 | stormbark_cedar; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000288 | Deepwater ribbonweed | 336 | 108 | 48 | deepwater_ribbonweed; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000289 | Amberfruit vine | 624 | 196 | 140 | amberfruit_vine; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000290 | Ashflower bush | 752 | 232 | 146 | ashflower_bush; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000291 | Frostsilk grass | 432 | 200 | 100 | frostsilk_grass; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000292 | Skyvine | 624 | 196 | 140 | skyvine; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000293 | Duskberry shrub | 800 | 240 | 154 | duskberry_shrub; mature, juvenile, postharvest, dead. |
+
+No new visual aliases. Final PLT283–293 complete source botanical profile coverage 293 (271 unique primary assets plus 22 shared visual aliases cumulative). Fictional canon traits interpreted visually only, all product IDs pending.
+
+[Editable Blender source](../../assets/blender/flora/Fictional_Biome_Flora_027.blend) · [Runtime GLB](../../assets/runtime/flora/Fictional_Biome_Flora_027.glb) · [Actual master and R0 sheet](../../assets/qa/fictional_biome_flora_027_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/fictional_biome_flora_027_lods.jpg) · [Growth state sheet](../../assets/qa/fictional_biome_flora_027_states.jpg) · [32px projection](../../assets/qa/fictional_biome_flora_027_projected_small.jpg) · [Glowfern dark render](../../assets/qa/fictional_biome_flora_027_glowfern_dark.jpg) · [Map atlas](../../assets/runtime/map_icons/Fictional_Biome_Flora_027_map.png) · [Validation manifest](../../assets/qa/fictional_biome_flora_027_manifest.json).
+
+Original fictional tree, reed, cactus, fern, aquatic ribbon, vine, shrub and grass forms. Actual Godot 66 meshes, eleven unique primary geometries, zero degenerates, editable 77 source meshes, three packed textures (two shared materials). Far geometry uses actual opaque anatomy and masked world-space foliage/plumes, isolated faint Glowfern emission texture (not camera-facing billboards), no ecology simulation or measured physical Android FPS.

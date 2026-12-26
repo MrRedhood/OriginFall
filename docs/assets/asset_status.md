@@ -2,11 +2,13 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 640.** 3840 named runtime meshes, plus 640 transparent map icons (all 640 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 650.** 3900 named runtime meshes, plus 650 transparent map icons (all 650 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 18. Combined primary asset count: 908.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 18. Combined primary asset count: 939.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
-**Verified flora primary models: 250.** 1500 named runtime botanical meshes and 250 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
+**Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
+
+**Crop visual crosswalk:** 171 of 193 source crop profiles share verified botanical visuals; 22 distinct candidates pending. [Crop status and crosswalk](crop_status.md). Shared crop visuals do not increment primary counts; preserve crop/product/harvest records.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -1215,6 +1217,25 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 
 [Blender source](../../assets/blender/buildings/Aquatic_Catch_Processing_Houses_064.blend) · [Runtime GLB](../../assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb) · [Actual intact sheet](../../assets/qa/aquatic_catch_processing_houses_064_contact.jpg) · [Condition sheet](../../assets/qa/aquatic_catch_processing_houses_064_states.jpg) · [Distance LOD sheet](../../assets/qa/aquatic_catch_processing_houses_064_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Aquatic_Catch_Processing_Houses_064_map.png) · [QA manifest](../../assets/qa/aquatic_catch_processing_houses_064_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct loading decks, handling trays, drying surfaces, shading, sealed-goods staging and shore roof architecture; no processing or logistics simulation. No game simulation or physical-device FPS.
 
+
+
+## ✅ Created primary exterior shells (Batch 065: Aquatic cold storage stations)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000641 | River Fish Cold Storage Station | 784 | 222 | 70 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000642 | Lake Fish Cold Storage Station | 858 | 240 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000643 | Coastal Fish Cold Storage Station | 882 | 402 | 72 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000644 | Deepwater Fish Cold Storage Station | 840 | 360 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000645 | Shrimp Cold Storage Station | 652 | 316 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000646 | Crab Cold Storage Station | 1060 | 388 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000647 | Oyster Cold Storage Station | 2268 | 480 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000648 | Mussel Cold Storage Station | 1760 | 404 | 154 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000649 | Seaweed Cold Storage Station | 1114 | 366 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000650 | Freshwater Algae Cold Storage Station | 588 | 336 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Aquatic_Cold_Storage_Stations_065.blend) · [Runtime GLB](../../assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb) · [Actual intact sheet](../../assets/qa/aquatic_cold_storage_stations_065_contact.jpg) · [Condition sheet](../../assets/qa/aquatic_cold_storage_stations_065_states.jpg) · [Distance LOD sheet](../../assets/qa/aquatic_cold_storage_stations_065_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Aquatic_Cold_Storage_Stations_065_map.png) · [QA manifest](../../assets/qa/aquatic_cold_storage_stations_065_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Diverse massing: earth vault, octagonal chamber, industrial sawtooth roof, raised polygon pod, twin cylinders/breezeway, U-courtyard, perpendicular vault/gable wings, barrel and green roof stepped suite; no refrigeration, terrain or storage operation. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000641 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000651 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

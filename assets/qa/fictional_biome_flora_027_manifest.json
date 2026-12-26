@@ -1,0 +1,2061 @@
+{
+  "pack": "Fictional Biome Flora 027",
+  "records": [
+    {
+      "id": "PLT-000283",
+      "name": "Ironroot tree",
+      "resource_reference": null,
+      "archetype": "ironroot_tree",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Fictional canonical representative external art only; exact biological parameters, material yield and biome thresholds pending. Glowfern canon subtle bioluminescence represented by isolated faint emissive texture only, no dynamic lights/gameplay. No fabricated physical, medicinal or magical systems. No host/support, terrain or simulation geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 5420,
+          "vertices": 6030
+        },
+        "R0": {
+          "triangles": 696,
+          "vertices": 689
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 259
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 152
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 202,
+          "vertices": 205
+        },
+        "harvested": {
+          "triangles": 26,
+          "vertices": 15
+        },
+        "dead": {
+          "triangles": 102,
+          "vertices": 67
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -7.932087421417236,
+            -0.07478486001491547,
+            -8.191533088684082
+          ],
+          "bounds_max": [
+            7.113146781921387,
+            13.798653602600098,
+            7.262123107910156
+          ],
+          "triangles": 696,
+          "vertices": 1098,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "b00695d54c426f5593028223c2eee0e23910632bbeb591f02841e9b1093979a2",
+          "uv_and_position_sha256": "a03b8bb6208d9f2f3c9fa29612240300e1fb9a01cc55c11d95e546aaa4ca6c4b",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -7.748475551605225,
+            -0.07177288830280304,
+            -5.792781829833984
+          ],
+          "bounds_max": [
+            6.8706488609313965,
+            13.366971969604492,
+            6.78068733215332
+          ],
+          "triangles": 246,
+          "vertices": 408,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "c0d5a7b34a48db8d0d85cf681d8fce1262343446d3a1921f726be96a48e222e1",
+          "uv_and_position_sha256": "e7b8d926ad2bc57589a987796f84d546501e5fb2492876e00ec05b6991d4714b",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -8.029422760009766,
+            -0.07177288830280304,
+            -5.2368998527526855
+          ],
+          "bounds_max": [
+            6.4756550788879395,
+            14.654897689819336,
+            5.097975730895996
+          ],
+          "triangles": 156,
+          "vertices": 272,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "0c67ee3e254150b2affbc80168237676cf8adaed220eecdadf39f0b08b1a245d",
+          "uv_and_position_sha256": "f203d9073f8cd41a9314184e8fc1d83c19368f734a485099114c7b6d00f8e65e",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -2.148803949356079,
+            -0.013163404539227486,
+            -1.3958295583724976
+          ],
+          "bounds_max": [
+            1.9237816333770752,
+            3.356074810028076,
+            1.4926719665527344
+          ],
+          "triangles": 202,
+          "vertices": 342,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "5835a7823cd43bf3062cd4a0182792bc89a7766cee3b54438b1295d8ece11492",
+          "uv_and_position_sha256": "774e608d714cc9b96ade2b7ab974f721a68da603f9abfc42ef33702acc3f3187",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.7261551022529602,
+            -0.11711977422237396,
+            -0.8329764604568481
+          ],
+          "bounds_max": [
+            0.8304398059844971,
+            1.3837751150131226,
+            0.7640566825866699
+          ],
+          "triangles": 26,
+          "vertices": 50,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "2db8591444497ebbdd51c42697f35d4549fa48966313ac5ff95615df1716948f",
+          "uv_and_position_sha256": "239de1d8acb21c35d9077da67149443ebcbe9689ae3952f03cf639d326ce3732",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -4.941135883331299,
+            -0.07177288830280304,
+            -2.893937826156616
+          ],
+          "bounds_max": [
+            4.066646575927734,
+            12.35828685760498,
+            3.9971251487731934
+          ],
+          "triangles": 102,
+          "vertices": 216,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "88c2656b066514d0201f573e230970f8486a4534740223134af15f7aec012540",
+          "uv_and_position_sha256": "eb02d69a1a9d0a4cff2d05338578dc9185c9705634b6d959c53cd3a6219e06e0",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "dense structural wood"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat/wetland filtration not inventory.",
+      "placement": "species-compatible woodland per canon, exact fictional ecology unresolved",
+      "fiction_note": "Representative visual interpretation of canonical name, anatomy and stated harvest traits; no invented physical properties, thresholds, processing, edible safety beyond canon or gameplay."
+    },
+    {
+      "id": "PLT-000284",
+      "name": "Mistcap reed",
+      "resource_reference": null,
+      "archetype": "mistcap_reed",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Fictional canonical representative external art only; exact biological parameters, material yield and biome thresholds pending. Glowfern canon subtle bioluminescence represented by isolated faint emissive texture only, no dynamic lights/gameplay. No fabricated physical, medicinal or magical systems. No host/support, terrain or simulation geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 10512,
+          "vertices": 7488
+        },
+        "R0": {
+          "triangles": 636,
+          "vertices": 486
+        },
+        "R1": {
+          "triangles": 234,
+          "vertices": 165
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 111
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 88,
+          "vertices": 76
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 42,
+          "vertices": 27
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.4471342861652374,
+            0.004552818369120359,
+            -0.40896812081336975
+          ],
+          "bounds_max": [
+            0.4537520110607147,
+            1.6222901344299316,
+            0.45209020376205444
+          ],
+          "triangles": 636,
+          "vertices": 1044,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "834f498707525717302b0fb59393a5071e45ad68fff8163753924f5c4d67548a",
+          "uv_and_position_sha256": "b1de0c2d0351fc2acb30dfa2de707fafcde9ea52c524a16f0d8b9926b70a8427",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.33428719639778137,
+            0.004552818369120359,
+            -0.306827187538147
+          ],
+          "bounds_max": [
+            0.4537520110607147,
+            1.3796576261520386,
+            0.45209020376205444
+          ],
+          "triangles": 234,
+          "vertices": 444,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "d14ece69d86f1444789249fa7350a7c6ca31ece7cd072aa51cf78a18d21ea2f9",
+          "uv_and_position_sha256": "c8f7aa8aa34ea9545db2e12d0cb045c1daeabc7bea7cd812df66dcf52235a0f1",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.33428719639778137,
+            0.004552818369120359,
+            -0.306827187538147
+          ],
+          "bounds_max": [
+            0.4537520110607147,
+            1.3450576066970825,
+            0.45209020376205444
+          ],
+          "triangles": 150,
+          "vertices": 282,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "ba81c9f6400b4ed7842d80b9286b8fe952e81cd66a0c0662a5cc220f9007f257",
+          "uv_and_position_sha256": "5254b0cfec7f1c451b28f4c4c57fbf47c0b301b6ca834779158ee56e17e4f102",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.09360042214393616,
+            0.005583285354077816,
+            -0.1006036177277565
+          ],
+          "bounds_max": [
+            0.12705056369304657,
+            0.41658297181129456,
+            0.1265852451324463
+          ],
+          "triangles": 88,
+          "vertices": 160,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "4733ccf18f844209b011083228a1595e2e14460d603e65e9b3588d8f44fdbcc0",
+          "uv_and_position_sha256": "4341ad3d8d689c8b9365dde2e417ef50b61a3a550862a2d3767e7ec9856efb18",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.05883188173174858,
+            0.000266173854470253,
+            -0.05543495714664459
+          ],
+          "bounds_max": [
+            0.07808411866426468,
+            0.156535804271698,
+            0.0782744511961937
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "34859dcdf75270a8d360a918415f6a27d6bd19b0ea208310fa1417a245704a4e",
+          "uv_and_position_sha256": "0f58a7e683a6e5159f59a19bb71198ff96fc4dc717c176ca0e986b598e8a1a9e",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.12395498156547546,
+            0.004552818369120359,
+            -0.1151934415102005
+          ],
+          "bounds_max": [
+            0.16643764078617096,
+            1.1992499828338623,
+            0.1663360744714737
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "bd9f0f1517e36aacaa97aeba4e394818ffc28904c8323dcc634fb1a6c9752fe4",
+          "uv_and_position_sha256": "57f2c51f0de6ea2077fc53d4350a380e081d54dad25227cbd7aa87f6d52dfc67",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "fiber",
+        "wetland filtration"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat/wetland filtration not inventory.",
+      "placement": "wetland source habitat per canon",
+      "fiction_note": "Representative visual interpretation of canonical name, anatomy and stated harvest traits; no invented physical properties, thresholds, processing, edible safety beyond canon or gameplay."
+    },
+    {
+      "id": "PLT-000285",
+      "name": "Starglass cactus",
+      "resource_reference": null,
+      "archetype": "starglass_cactus",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Fictional canonical representative external art only; exact biological parameters, material yield and biome thresholds pending. Glowfern canon subtle bioluminescence represented by isolated faint emissive texture only, no dynamic lights/gameplay. No fabricated physical, medicinal or magical systems. No host/support, terrain or simulation geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1336,
+          "vertices": 992
+        },
+        "R0": {
+          "triangles": 506,
+          "vertices": 344
+        },
+        "R1": {
+          "triangles": 136,
+          "vertices": 78
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 42
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 64,
+          "vertices": 36
+        },
+        "harvested": {
+          "triangles": 96,
+          "vertices": 54
+        },
+        "dead": {
+          "triangles": 96,
+          "vertices": 54
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.6729424595832825,
+            -0.051227688789367676,
+            -0.544822096824646
+          ],
+          "bounds_max": [
+            0.660845935344696,
+            2.230583906173706,
+            0.6875687837600708
+          ],
+          "triangles": 506,
+          "vertices": 770,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "bf416d97b394946e9e0271d48428087de7c7447c870dfd9dc5ca092b72cd41ea",
+          "uv_and_position_sha256": "d7a8dc9269d642502a41508e3a4a8070987dd7f5c8e104a5e75fa92972920ecb",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.4426651895046234,
+            -0.04219362512230873,
+            -0.3779352307319641
+          ],
+          "bounds_max": [
+            0.660845935344696,
+            1.992581844329834,
+            0.6994282603263855
+          ],
+          "triangles": 136,
+          "vertices": 216,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "ac98b2af272170a207196272d37e3e08112f64dd3ec9707a48f788e5292de1af",
+          "uv_and_position_sha256": "8281dd7bcea91f3f03db7cca9f703f22d82bfac27b567850d6fb5e953326bde8",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.4173557162284851,
+            -0.029022343456745148,
+            -0.3779352307319641
+          ],
+          "bounds_max": [
+            0.660845935344696,
+            1.7229292392730713,
+            0.19397099316120148
+          ],
+          "triangles": 72,
+          "vertices": 116,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "8eff684713f5dd1b965e2ee3690e7b45f6039a2e909df2faff451b1e0d33da2a",
+          "uv_and_position_sha256": "4b9e228f65d7342c7d7d121790a1f9d86cbb4d201b04116bcdf9e96cf2172ae6",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.12406802177429199,
+            -0.006924859248101711,
+            -0.10582186281681061
+          ],
+          "bounds_max": [
+            0.15185780823230743,
+            0.5172499418258667,
+            0.054311878979206085
+          ],
+          "triangles": 64,
+          "vertices": 96,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "22e1cdd6ffc8c85ec56b0dbddbfa6fc393360f47f3835e1e7fc2cfba20013cc0",
+          "uv_and_position_sha256": "e67aad1abf853d79028c2cf4b4e50aef076303ac46d0d88a2c7320923fb6778e",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.30491161346435547,
+            -0.055681921541690826,
+            -0.25150415301322937
+          ],
+          "bounds_max": [
+            0.292176216840744,
+            0.26963815093040466,
+            0.3224184513092041
+          ],
+          "triangles": 96,
+          "vertices": 144,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "7b4489e050b92a657cc61c38dbbfa2d4c1a157006967135e6535889b822a64a7",
+          "uv_and_position_sha256": "b7c8e411db3a561d76b2685ccaf86e478f9914073965d6f24ff9ce75ace322d3",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.4426651895046234,
+            -0.04219362512230873,
+            -0.3779352307319641
+          ],
+          "bounds_max": [
+            0.5422206521034241,
+            1.9802372455596924,
+            0.5479221940040588
+          ],
+          "triangles": 96,
+          "vertices": 144,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "3ee465f981e22cb5cdb72c6e532547fc44762dcd9c52ced1c1806c5395e3c9b1",
+          "uv_and_position_sha256": "1530ef34b0dbeb92c5b71424785131751f0f2d77353d478a63fce13d2d2dd198",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "desert fruit",
+        "ornamental"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat/wetland filtration not inventory.",
+      "placement": "arid scrub/rocky desert per canon",
+      "fiction_note": "Representative visual interpretation of canonical name, anatomy and stated harvest traits; no invented physical properties, thresholds, processing, edible safety beyond canon or gameplay."
+    },
+    {
+      "id": "PLT-000286",
+      "name": "Glowfern",
+      "resource_reference": null,
+      "archetype": "glowfern",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Fictional canonical representative external art only; exact biological parameters, material yield and biome thresholds pending. Glowfern canon subtle bioluminescence represented by isolated faint emissive texture only, no dynamic lights/gameplay. No fabricated physical, medicinal or magical systems. No host/support, terrain or simulation geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1320,
+          "vertices": 960
+        },
+        "R0": {
+          "triangles": 306,
+          "vertices": 243
+        },
+        "R1": {
+          "triangles": 156,
+          "vertices": 126
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 72
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 104,
+          "vertices": 84
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 84,
+          "vertices": 54
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.5169656276702881,
+            0.002518860623240471,
+            -0.4322971999645233
+          ],
+          "bounds_max": [
+            0.510612964630127,
+            0.7328605055809021,
+            0.4308159351348877
+          ],
+          "triangles": 306,
+          "vertices": 630,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "0de84008fc50aa4696676ee5a815db0ad38caafa8d01c9552a03f9196dcbf94a",
+          "uv_and_position_sha256": "451d2e94c767595fca43c01f1f5c527bb2d459ec2460d7bce17c31599d2d50a0",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.5169656276702881,
+            0.003041277639567852,
+            -0.37703055143356323
+          ],
+          "bounds_max": [
+            0.510612964630127,
+            0.7187291979789734,
+            0.4308159351348877
+          ],
+          "triangles": 156,
+          "vertices": 324,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "62e0e5b0172d4d93972cfa81cd3f01ceee701eee425c5f45449231ecd43612b4",
+          "uv_and_position_sha256": "c031421ea93591850ddf82467046672678b30d106074e39fa2e2648a01d540b1",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.40036189556121826,
+            0.003041277639567852,
+            -0.37703055143356323
+          ],
+          "bounds_max": [
+            0.510612964630127,
+            0.6800608038902283,
+            0.4308159351348877
+          ],
+          "triangles": 88,
+          "vertices": 184,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "12266b8ce74c3b34f24bdddaa1e1d8d75cc0eaf0e2dff5d5953559b631b0dcd6",
+          "uv_and_position_sha256": "4c7ea1faecc10cd9bb2d9c8fcb409f068546b2ab167d717611e3bd14ba7f6caf",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.11210133135318756,
+            0.0058430954813957214,
+            -0.1055685505270958
+          ],
+          "bounds_max": [
+            0.14298036694526672,
+            0.2143477350473404,
+            0.12062845379114151
+          ],
+          "triangles": 104,
+          "vertices": 216,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "a88f5af6e33b6c3c2b78c2cb577bb589d1b244e21bd120afe6e5d88b33515665",
+          "uv_and_position_sha256": "3aab19e9939f0fc662412f3939a66309274b7ebba9a57e43aa896db5e0f26c05",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.06939003616571426,
+            -0.0025481153279542923,
+            -0.06423650681972504
+          ],
+          "bounds_max": [
+            0.09412510693073273,
+            0.06508871912956238,
+            0.09392372518777847
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "3ce294b3ce23b72ff5f189e20cd320a3850c23a867cfd846c7153bc2cd53ff49",
+          "uv_and_position_sha256": "4788642c411154b856072809538584399e79c5427c4dc62ef224885eb8d237cf",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.5033813714981079,
+            0.003041277639567852,
+            -0.31736719608306885
+          ],
+          "bounds_max": [
+            0.510612964630127,
+            0.6623042821884155,
+            0.424111545085907
+          ],
+          "triangles": 84,
+          "vertices": 180,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "b79e1a02d4ce0f5e0649b2bef7ee20a68cd7d424acc1a4cfb952347c12347266",
+          "uv_and_position_sha256": "a8faf0c2a250f4366883ced3153e1363ce1019cb7340e3feec171a1cbf41edc9",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "subtle bioluminescent foliage"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat/wetland filtration not inventory.",
+      "placement": "rare fictional biome per canon, exact habitat requirements/calibration pending",
+      "fiction_note": "Canonical subtle bioluminescent foliage represented as faint isolated emissive texture on mature fronds only. No dynamic light entity, shader-driven gameplay, harvest effect or fabricated bioluminescence strength in canon."
+    },
+    {
+      "id": "PLT-000287",
+      "name": "Stormbark cedar",
+      "resource_reference": null,
+      "archetype": "stormbark_cedar",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Fictional canonical representative external art only; exact biological parameters, material yield and biome thresholds pending. Glowfern canon subtle bioluminescence represented by isolated faint emissive texture only, no dynamic lights/gameplay. No fabricated physical, medicinal or magical systems. No host/support, terrain or simulation geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 5228,
+          "vertices": 5910
+        },
+        "R0": {
+          "triangles": 636,
+          "vertices": 649
+        },
+        "R1": {
+          "triangles": 222,
+          "vertices": 241
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 134
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 178,
+          "vertices": 187
+        },
+        "harvested": {
+          "triangles": 26,
+          "vertices": 15
+        },
+        "dead": {
+          "triangles": 78,
+          "vertices": 49
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -7.62459659576416,
+            -0.0341196283698082,
+            -6.600314140319824
+          ],
+          "bounds_max": [
+            7.511643886566162,
+            18.629596710205078,
+            5.900028228759766
+          ],
+          "triangles": 636,
+          "vertices": 998,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "831cc44e848e06dbd0f56fa4ac856cd8384c6692a8b0e229d5bbdd7a05fb6bb1",
+          "uv_and_position_sha256": "d31826799e3ce049d4a0ef3d6af8facf0f588eb279751eeebe4422da695567ba",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -7.231603622436523,
+            -0.032773010432720184,
+            -5.1170525550842285
+          ],
+          "bounds_max": [
+            6.973632335662842,
+            18.265050888061523,
+            6.100750923156738
+          ],
+          "triangles": 222,
+          "vertices": 354,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "8b8c09476c47696d17e965d3c02ad15604a118a37684c3c161d0b272ba9b0550",
+          "uv_and_position_sha256": "72bdfb468889e04025a9d46616eeb86de5fa413fb3ed858f338cba6bd9407c52",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -6.854414463043213,
+            -0.038947030901908875,
+            -3.5206634998321533
+          ],
+          "bounds_max": [
+            6.646452903747559,
+            17.925125122070312,
+            6.353379249572754
+          ],
+          "triangles": 132,
+          "vertices": 218,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "2fa6ade5f33410ffc7403843a7676d5eaba5d792eb211e1c4177c5a0c053cc77",
+          "uv_and_position_sha256": "15b15bead682814e1449795186ab9c776909363e4dac8dbea9d43ee38750d92a",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -2.0248491764068604,
+            -0.0018204143270850182,
+            -0.8202924728393555
+          ],
+          "bounds_max": [
+            1.7708158493041992,
+            4.274665832519531,
+            1.7082101106643677
+          ],
+          "triangles": 178,
+          "vertices": 288,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "bbc34d31784c68472c2ca7c993684e71c2e117447063af07f24854369ed58fdd",
+          "uv_and_position_sha256": "fc3718ab581d3ef225201b3b84a2d0f282c09dcd74b7308422e667daae03925b",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.5904953479766846,
+            -0.05656449496746063,
+            -0.6136119365692139
+          ],
+          "bounds_max": [
+            0.5355939269065857,
+            1.6644492149353027,
+            0.6069095134735107
+          ],
+          "triangles": 26,
+          "vertices": 50,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "9a857262b90febc2c529428e419f614228d232731b168a135aecb6eda8cdc0cd",
+          "uv_and_position_sha256": "ed5361777fe1e61709a6272cca02a06a9ed5edb05ef89076ac1aabc23e11a4d3",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -4.142190933227539,
+            -0.032773010432720184,
+            -2.151116132736206
+          ],
+          "bounds_max": [
+            3.5512444972991943,
+            15.79733943939209,
+            2.111696720123291
+          ],
+          "triangles": 78,
+          "vertices": 162,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "c9f8b07268ac92eb7f4e6307ea8dfbb0291155d3795d418de6dc9ce3f0d04fdf",
+          "uv_and_position_sha256": "01431581a2c994a65c6d1a91de1f4ff9132c9922d8d4592fcafeca1441bed495",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "weather-resistant bark"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat/wetland filtration not inventory.",
+      "placement": "species-compatible woodland per canon, exact fictional ecology unresolved",
+      "fiction_note": "Representative visual interpretation of canonical name, anatomy and stated harvest traits; no invented physical properties, thresholds, processing, edible safety beyond canon or gameplay."
+    },
+    {
+      "id": "PLT-000288",
+      "name": "Deepwater ribbonweed",
+      "resource_reference": null,
+      "archetype": "deepwater_ribbonweed",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Fictional canonical representative external art only; exact biological parameters, material yield and biome thresholds pending. Glowfern canon subtle bioluminescence represented by isolated faint emissive texture only, no dynamic lights/gameplay. No fabricated physical, medicinal or magical systems. No host/support, terrain or simulation geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1768,
+          "vertices": 1428
+        },
+        "R0": {
+          "triangles": 336,
+          "vertices": 294
+        },
+        "R1": {
+          "triangles": 108,
+          "vertices": 108
+        },
+        "R2": {
+          "triangles": 48,
+          "vertices": 54
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 48,
+          "vertices": 48
+        },
+        "harvested": {
+          "triangles": 48,
+          "vertices": 48
+        },
+        "dead": {
+          "triangles": 108,
+          "vertices": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3870980739593506,
+            0.003928734455257654,
+            -0.5074757933616638
+          ],
+          "bounds_max": [
+            0.3841312825679779,
+            1.8228360414505005,
+            0.47205305099487305
+          ],
+          "triangles": 336,
+          "vertices": 294,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "69de5cd7f760e7c57c42b776826adf15c1c1f7da0e6a5db5616d8382a3055361",
+          "uv_and_position_sha256": "58a158103d2abf90e40cb87e0d174783a33218162f86a5f60ce281ea1f37c4a4",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.3870980739593506,
+            0.003938811365514994,
+            -0.4344557523727417
+          ],
+          "bounds_max": [
+            0.32626062631607056,
+            1.822824239730835,
+            0.47205305099487305
+          ],
+          "triangles": 108,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "ce4c6eab7b7e09f4544b4b1209c199a7f23b6c9a985bca240cdf78e706a13a95",
+          "uv_and_position_sha256": "1cc7c890de19420725d2734198cd7ddfe3df6ad503e998c0bd2d5fe3eb440e6d",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.2765031158924103,
+            0.003944316878914833,
+            -0.4469622075557709
+          ],
+          "bounds_max": [
+            0.32626062631607056,
+            1.822824239730835,
+            0.4476388394832611
+          ],
+          "triangles": 48,
+          "vertices": 54,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "37b01333b62fb29190a0ede339b0d101f16902fd74f45c40d5621c0eebb51d22",
+          "uv_and_position_sha256": "e345fbf64b4d10788f53a6f83ac8f97c3baea4089719f9ea6e6b529136c80407",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.0830410048365593,
+            0.003947471268475056,
+            -0.11852770298719406
+          ],
+          "bounds_max": [
+            0.09166741371154785,
+            0.4924558997154236,
+            0.13400983810424805
+          ],
+          "triangles": 48,
+          "vertices": 48,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "9741209e289e87f9def6e227295d13576891eaf9cbc5b020bc1b73b65f6134dd",
+          "uv_and_position_sha256": "4505ac82b45e445e1e92ada31a17c80e0a6c7d5bdfe571686bc9dbb64f6e44b1",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.07069108635187149,
+            0.003964327275753021,
+            -0.07535426318645477
+          ],
+          "bounds_max": [
+            0.06619739532470703,
+            0.13023440539836884,
+            0.08371175825595856
+          ],
+          "triangles": 48,
+          "vertices": 48,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "750b6d268c585272242a518e4a78ab6fa22da3e66581fbcbc2f58bb61adcd03c",
+          "uv_and_position_sha256": "d74d6ffe6829ced7b6c34bc1975f4e2b763d152cd8e46335d492f45460c15cb0",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.4553050398826599,
+            0.003863521385937929,
+            -0.44688940048217773
+          ],
+          "bounds_max": [
+            0.46215108036994934,
+            0.48373177647590637,
+            0.46040886640548706
+          ],
+          "triangles": 108,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "35e7c64bd23f3a1d02d95e9b0ad371ea262b48d295a8e19f49b8d31840cf52c3",
+          "uv_and_position_sha256": "34633b3970220e79d5fe9e9c7dbf356a13f2648ef2813e7662cabdffca7ada98",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "aquatic biomass"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat/wetland filtration not inventory.",
+      "placement": "aquatic fictional habitat, exact water conditions pending",
+      "fiction_note": "Representative visual interpretation of canonical name, anatomy and stated harvest traits; no invented physical properties, thresholds, processing, edible safety beyond canon or gameplay."
+    },
+    {
+      "id": "PLT-000289",
+      "name": "Amberfruit vine",
+      "resource_reference": null,
+      "archetype": "amberfruit_vine",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Fictional canonical representative external art only; exact biological parameters, material yield and biome thresholds pending. Glowfern canon subtle bioluminescence represented by isolated faint emissive texture only, no dynamic lights/gameplay. No fabricated physical, medicinal or magical systems. No host/support, terrain or simulation geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 5730,
+          "vertices": 3715
+        },
+        "R0": {
+          "triangles": 624,
+          "vertices": 432
+        },
+        "R1": {
+          "triangles": 196,
+          "vertices": 150
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 106
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 70,
+          "vertices": 57
+        },
+        "harvested": {
+          "triangles": 16,
+          "vertices": 12
+        },
+        "dead": {
+          "triangles": 76,
+          "vertices": 42
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.6705202460289001,
+            -0.018021831288933754,
+            -0.7905434370040894
+          ],
+          "bounds_max": [
+            0.7832000255584717,
+            2.1684951782226562,
+            0.6187242269515991
+          ],
+          "triangles": 624,
+          "vertices": 1072,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "cff6b7dfc8683aa4bd48d17a4374fc1b8b33e99e398040f6a6be983677a49630",
+          "uv_and_position_sha256": "de3e9bca9c955b047732529676bc914062c1f98848c13ee47e3f6f15ca290827",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.5773168802261353,
+            -0.01473519392311573,
+            -0.6457309126853943
+          ],
+          "bounds_max": [
+            0.7832000255584717,
+            2.167001724243164,
+            0.7881445288658142
+          ],
+          "triangles": 196,
+          "vertices": 336,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "84086f1e3dfd6e6c8cc4ffa6ed970f42ea10f9a5d9e33c139a12006cc6bac425",
+          "uv_and_position_sha256": "c028ab3312f40c7f5c471678960637cb3c22a7a049201038e8ecde5c75de8448",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.5769974589347839,
+            -0.01055997982621193,
+            -0.5948204398155212
+          ],
+          "bounds_max": [
+            0.7832000255584717,
+            2.1639842987060547,
+            0.6187067031860352
+          ],
+          "triangles": 140,
+          "vertices": 256,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "19afded478bc21f55e87dfc5ceae86d5b2374cbf9fee1fe1ca01a5093ddb011d",
+          "uv_and_position_sha256": "9fb8b803b39bab3c17516608ae8e1b6893530a497cc088d4e4c979bd3b06ff03",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.12978573143482208,
+            -0.003912380896508694,
+            -0.18105635046958923
+          ],
+          "bounds_max": [
+            0.21929599344730377,
+            0.6072137355804443,
+            0.14041711390018463
+          ],
+          "triangles": 70,
+          "vertices": 114,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "295640f119359dd27da16ed14debb0adabc7fb6091f196960aa636d9dbca6d7d",
+          "uv_and_position_sha256": "fae6f3ff7dc0cdda32ae3dd0be2cf2e002719f7382e7749b7e607ebdf2d86b71",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.023747386410832405,
+            -0.006733938120305538,
+            -0.06091495603322983
+          ],
+          "bounds_max": [
+            0.10492117702960968,
+            0.21581187844276428,
+            0.029159529134631157
+          ],
+          "triangles": 16,
+          "vertices": 36,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "200957ecab4459259d517758aac4788b85cd9bcd8212a13c6c45a23b08dcc721",
+          "uv_and_position_sha256": "c9d89f46ece95dbd4b9f01b26880fa3ae74525b1a5570401058b991b245edabb",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.27691832184791565,
+            -0.01473519392311573,
+            -0.2649434506893158
+          ],
+          "bounds_max": [
+            0.2104727029800415,
+            2.1663286685943604,
+            0.2370082139968872
+          ],
+          "triangles": 76,
+          "vertices": 156,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "e5a671bbce2d07ca8315c40482b1fb0e75de193b5a3ac782abacfb9f2972c251",
+          "uv_and_position_sha256": "93a3f1c8f27f1c408a276be50b97d9231673386ce67d954dfaadcc5cee25d247",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "sweet fruit"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat/wetland filtration not inventory.",
+      "placement": "rare fictional biome per canon, exact habitat requirements/calibration pending; climbing support external",
+      "fiction_note": "Representative visual interpretation of canonical name, anatomy and stated harvest traits; no invented physical properties, thresholds, processing, edible safety beyond canon or gameplay."
+    },
+    {
+      "id": "PLT-000290",
+      "name": "Ashflower bush",
+      "resource_reference": null,
+      "archetype": "ashflower_bush",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Fictional canonical representative external art only; exact biological parameters, material yield and biome thresholds pending. Glowfern canon subtle bioluminescence represented by isolated faint emissive texture only, no dynamic lights/gameplay. No fabricated physical, medicinal or magical systems. No host/support, terrain or simulation geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4256,
+          "vertices": 5520
+        },
+        "R0": {
+          "triangles": 752,
+          "vertices": 897
+        },
+        "R1": {
+          "triangles": 232,
+          "vertices": 276
+        },
+        "R2": {
+          "triangles": 146,
+          "vertices": 171
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 150,
+          "vertices": 171
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.8257917165756226,
+            -0.005877058021724224,
+            -0.7046931385993958
+          ],
+          "bounds_max": [
+            0.8578341007232666,
+            1.030025601387024,
+            0.739078938961029
+          ],
+          "triangles": 752,
+          "vertices": 1142,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "d974238efc6d508e8b0373cbd9e7ded6cb64f5c093225cd5bf5826f302d95ff5",
+          "uv_and_position_sha256": "28e92953a5b82850f63a1faad1710c0e477a8be2d21bae223dcbf57781ba8aa2",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.6478389501571655,
+            -0.005877058021724224,
+            -0.6550867557525635
+          ],
+          "bounds_max": [
+            0.7961074709892273,
+            1.077319622039795,
+            0.7097330093383789
+          ],
+          "triangles": 232,
+          "vertices": 360,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "2a2b4248acf9c5a63acde416a613ecccd59fbabf1ab29100e502c8cabbcf965c",
+          "uv_and_position_sha256": "72f3caf0ddb55925e99c28bb60124702c0994ca98f556ec912ea3e578034fb7d",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.6707353591918945,
+            -0.005877058021724224,
+            -0.5826847553253174
+          ],
+          "bounds_max": [
+            0.8067424893379211,
+            0.927089512348175,
+            0.7201554775238037
+          ],
+          "triangles": 146,
+          "vertices": 234,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "885c8442dce6b4ae7f1dd6d5f1c338d033a3f123918b9e6782bc8a58dfa64488",
+          "uv_and_position_sha256": "a542b7800e1ed9e2c60cf62a3e6a3e599994766d62bbac5c682de0c81c80286f",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.18202902376651764,
+            0.0025228410959243774,
+            -0.1759151816368103
+          ],
+          "bounds_max": [
+            0.2234194129705429,
+            0.2784792184829712,
+            0.20246976613998413
+          ],
+          "triangles": 150,
+          "vertices": 234,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "6577ea2a4baa26353ceb18fbe8a4bea14866f7843b43c236d94d517e84e1f8e4",
+          "uv_and_position_sha256": "4609782027fb4194aff40251a3079dff3e408290d777181e425fd6521d23e1fc",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.09823880344629288,
+            -0.014776316471397877,
+            -0.0902777910232544
+          ],
+          "bounds_max": [
+            0.13326212763786316,
+            0.08683358132839203,
+            0.13288594782352448
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "0159b360a11e2fcb6aa56061037b17d7bcd8a43fd7bacefaca27aaed787ec126",
+          "uv_and_position_sha256": "7cd9755225da2aa50601a8b9023b396651a509bc2984092a9ecc4ce4f0792f39",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.38605496287345886,
+            -0.005938253365457058,
+            -0.35743463039398193
+          ],
+          "bounds_max": [
+            0.5603196620941162,
+            0.8435419201850891,
+            0.48578256368637085
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "244250b3fc38e57155a03be3e73ff81ddf33e4f77726cdd9bad792c3d59d2780",
+          "uv_and_position_sha256": "be5ba5e0a26a8bd484dd1de46d8a7771712ffb17464c18c399e4b8735327ca10",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "fire-following nectar"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat/wetland filtration not inventory.",
+      "placement": "rare fictional biome per canon, exact habitat requirements/calibration pending",
+      "fiction_note": "Representative visual interpretation of canonical name, anatomy and stated harvest traits; no invented physical properties, thresholds, processing, edible safety beyond canon or gameplay."
+    },
+    {
+      "id": "PLT-000291",
+      "name": "Frostsilk grass",
+      "resource_reference": null,
+      "archetype": "frostsilk_grass",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Fictional canonical representative external art only; exact biological parameters, material yield and biome thresholds pending. Glowfern canon subtle bioluminescence represented by isolated faint emissive texture only, no dynamic lights/gameplay. No fabricated physical, medicinal or magical systems. No host/support, terrain or simulation geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1744,
+          "vertices": 1652
+        },
+        "R0": {
+          "triangles": 432,
+          "vertices": 444
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 216
+        },
+        "R2": {
+          "triangles": 100,
+          "vertices": 111
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 48,
+          "vertices": 48
+        },
+        "harvested": {
+          "triangles": 48,
+          "vertices": 48
+        },
+        "dead": {
+          "triangles": 96,
+          "vertices": 96
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.262504518032074,
+            0.004172882996499538,
+            -0.20042170584201813
+          ],
+          "bounds_max": [
+            0.266400009393692,
+            0.8529446125030518,
+            0.21186253428459167
+          ],
+          "triangles": 432,
+          "vertices": 516,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "84a3dfb3233f12130e950e9640f98e49be4736723397e13c336de24e081f6601",
+          "uv_and_position_sha256": "2b8ce1ac0f4f2eae8472dc63826aa8df1d323fee81bb85acc5e943db8dde4192",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.262504518032074,
+            0.004172882996499538,
+            -0.20042170584201813
+          ],
+          "bounds_max": [
+            0.266400009393692,
+            0.8499274253845215,
+            0.21257758140563965
+          ],
+          "triangles": 200,
+          "vertices": 264,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "cef1b6a0c86d7d8f791c109cef9a1030ac1c262997aa64a4914f6cf9b481846d",
+          "uv_and_position_sha256": "8251f376ce29c0422bbc6263f9890e3872053f9b14612347ebc8dfcc62e7abfb",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.262504518032074,
+            0.004172882996499538,
+            -0.16657134890556335
+          ],
+          "bounds_max": [
+            0.266400009393692,
+            0.8387362360954285,
+            0.20644113421440125
+          ],
+          "triangles": 100,
+          "vertices": 147,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "67bb723f8a1819992b238ec3adeb8aa1e4d60b883f2ec1121ed943c8673853be",
+          "uv_and_position_sha256": "3b8ae02788b153e7f7a3b85dc4d3d163f6f90e54362375bfd34dece5b3da6f05",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.04910626262426376,
+            0.004999999888241291,
+            -0.04513046517968178
+          ],
+          "bounds_max": [
+            0.07459200173616409,
+            0.18002896010875702,
+            0.057803522795438766
+          ],
+          "triangles": 48,
+          "vertices": 48,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "7863da9fa15407ead25ab28e8b6307a2fc75f79864418223d2cb29079a75104a",
+          "uv_and_position_sha256": "99c31da0cb34b9aad4c33630ab90994313b430266bbd05b1e32ad8b5249cbd04",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.03623770549893379,
+            0.004999999888241291,
+            -0.038308028131723404
+          ],
+          "bounds_max": [
+            0.04809999838471413,
+            0.056304123252630234,
+            0.04792384058237076
+          ],
+          "triangles": 48,
+          "vertices": 48,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "9a82c8080291b9e49bd867e135b308bf0c502d058839ff42c3f6c54fedafdade",
+          "uv_and_position_sha256": "c9175622b08d84123fcbe9c210f748972e15ccc6b51a3b0abf357d4869d15308",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.27345505356788635,
+            0.004999999888241291,
+            -0.26845380663871765
+          ],
+          "bounds_max": [
+            0.2775000035762787,
+            0.20358166098594666,
+            0.2764836847782135
+          ],
+          "triangles": 96,
+          "vertices": 96,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "04d27a58a673f318b86b953d1c695b2705554c7aa3790b5462c9b098d7557060",
+          "uv_and_position_sha256": "b3670587f52cadcee568510af9682add03213dbcada41a0a3cb3d0951354263a",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "insulating fiber"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat/wetland filtration not inventory.",
+      "placement": "rare fictional biome per canon, exact habitat requirements/calibration pending",
+      "fiction_note": "Representative visual interpretation of canonical name, anatomy and stated harvest traits; no invented physical properties, thresholds, processing, edible safety beyond canon or gameplay."
+    },
+    {
+      "id": "PLT-000292",
+      "name": "Skyvine",
+      "resource_reference": null,
+      "archetype": "skyvine",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Fictional canonical representative external art only; exact biological parameters, material yield and biome thresholds pending. Glowfern canon subtle bioluminescence represented by isolated faint emissive texture only, no dynamic lights/gameplay. No fabricated physical, medicinal or magical systems. No host/support, terrain or simulation geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 5730,
+          "vertices": 3715
+        },
+        "R0": {
+          "triangles": 624,
+          "vertices": 432
+        },
+        "R1": {
+          "triangles": 196,
+          "vertices": 150
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 106
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 70,
+          "vertices": 57
+        },
+        "harvested": {
+          "triangles": 16,
+          "vertices": 12
+        },
+        "dead": {
+          "triangles": 76,
+          "vertices": 42
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.8609927892684937,
+            -0.01069739181548357,
+            -0.6493663191795349
+          ],
+          "bounds_max": [
+            0.9107999801635742,
+            2.88464093208313,
+            0.6713572144508362
+          ],
+          "triangles": 624,
+          "vertices": 1072,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "b48180fccee6ad40f1b12f07f3a076670d371a19a387f0d4faf7a43f7ab74628",
+          "uv_and_position_sha256": "f177fb71503c4f27afc1ff457635e49b957b9acfefcf38499245ae231b13c191",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.6713099479675293,
+            -0.009007205255329609,
+            -0.7172474265098572
+          ],
+          "bounds_max": [
+            0.9107999801635742,
+            2.8835811614990234,
+            0.8174110651016235
+          ],
+          "triangles": 196,
+          "vertices": 336,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "f75b817d34d868643d080f59ca2e76c16acdabcecdbe3062578f5a61a67827ff",
+          "uv_and_position_sha256": "810d919b58c29dbf86b68978e793be77af5156a6ccd860d09cd2b55cdd46026f",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.7957381010055542,
+            -0.0061823599971830845,
+            -0.7292718291282654
+          ],
+          "bounds_max": [
+            0.9107999801635742,
+            2.88136887550354,
+            0.6713560223579407
+          ],
+          "triangles": 140,
+          "vertices": 256,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "7f1e348d31a540bb707af85737f223ef2bc3e94792d668d49bae89748f349184",
+          "uv_and_position_sha256": "8e52b2b97cc0ba17f08a90a70af5183937799964a7e46a6b6af5b42781dc003a",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.12007829546928406,
+            -0.0023694958072155714,
+            -0.20107243955135345
+          ],
+          "bounds_max": [
+            0.2550240159034729,
+            0.8084390759468079,
+            0.15509867668151855
+          ],
+          "triangles": 70,
+          "vertices": 114,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "c8bb8c003213496752e9266ce821951ef703a2a9437bca33c581813e28771be9",
+          "uv_and_position_sha256": "42ceb29f954718aadc3ab0f70a5fb5b04d4167660ca510038cafc7e11f517402",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.02844754233956337,
+            -0.0035217180848121643,
+            -0.0661592185497284
+          ],
+          "bounds_max": [
+            0.1109883189201355,
+            0.2871531546115875,
+            0.029829543083906174
+          ],
+          "triangles": 16,
+          "vertices": 36,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "b024e93cd7130a837a9c233dc53dac069e0c0f249d628c08d31d7c0918a3caa7",
+          "uv_and_position_sha256": "d4025c5379934e9007175d66fc81e567dd09b06d6d7e258587467cd6105d1e00",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.29114535450935364,
+            -0.009007205255329609,
+            -0.24762463569641113
+          ],
+          "bounds_max": [
+            0.2501711845397949,
+            2.8837621212005615,
+            0.15366433560848236
+          ],
+          "triangles": 76,
+          "vertices": 156,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "85974e5b74ad1b79d18a45b4284e6281f76a4676863e7a7c1e6653feb83caa60",
+          "uv_and_position_sha256": "e19c35bc785788eacab2b917cc69285b01c82271eaf91266de491fcd599de3b2",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "climbing fiber",
+        "fruit"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat/wetland filtration not inventory.",
+      "placement": "rare fictional biome per canon, exact habitat requirements/calibration pending; climbing support external",
+      "fiction_note": "Representative visual interpretation of canonical name, anatomy and stated harvest traits; no invented physical properties, thresholds, processing, edible safety beyond canon or gameplay."
+    },
+    {
+      "id": "PLT-000293",
+      "name": "Duskberry shrub",
+      "resource_reference": null,
+      "archetype": "duskberry_shrub",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Fictional canonical representative external art only; exact biological parameters, material yield and biome thresholds pending. Glowfern canon subtle bioluminescence represented by isolated faint emissive texture only, no dynamic lights/gameplay. No fabricated physical, medicinal or magical systems. No host/support, terrain or simulation geometry.",
+      "lods": {
+        "MASTER": {
+          "triangles": 5344,
+          "vertices": 5232
+        },
+        "R0": {
+          "triangles": 800,
+          "vertices": 753
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 252
+        },
+        "R2": {
+          "triangles": 154,
+          "vertices": 147
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 150,
+          "vertices": 171
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -1.3109296560287476,
+            -0.012078757397830486,
+            -1.105774998664856
+          ],
+          "bounds_max": [
+            1.2209771871566772,
+            1.6628422737121582,
+            1.1202051639556885
+          ],
+          "triangles": 800,
+          "vertices": 1286,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "f5b62d153814a1cddb4d5ab671618248e66e950d34847cd5932a8f78a651792c",
+          "uv_and_position_sha256": "e2a6aab171d08e7b6b010fff34480c8d20259e4aafbd2fce14ea606845270603",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -1.0157390832901,
+            -0.012075130827724934,
+            -1.030746579170227
+          ],
+          "bounds_max": [
+            1.3175373077392578,
+            1.7055981159210205,
+            1.0860230922698975
+          ],
+          "triangles": 240,
+          "vertices": 384,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "e81429593240fd20b6882f039543dc06266e5af3e35bebe1199ca99e0130eeae",
+          "uv_and_position_sha256": "7f4c44e15ee56f4d49bfef4d8e06b12b6169143c3fcaa8d65555dffee6bbe188",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -1.0582329034805298,
+            -0.009559945203363895,
+            -0.8666258454322815
+          ],
+          "bounds_max": [
+            1.2422906160354614,
+            1.496514916419983,
+            1.1673288345336914
+          ],
+          "triangles": 154,
+          "vertices": 258,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "45a4cef64cd6199b66c3d586b709a9ee1523bbbcaced47e234bfaf568df81895",
+          "uv_and_position_sha256": "f25245c7461d653f4c5fda74222ac80725be1a709f218cbf884b65c2cb58765e",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.28507640957832336,
+            0.0007779537700116634,
+            -0.28852319717407227
+          ],
+          "bounds_max": [
+            0.37370312213897705,
+            0.4691072702407837,
+            0.3079553544521332
+          ],
+          "triangles": 150,
+          "vertices": 234,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 1,
+          "mesh_sha256": "3119ed2e785f9b3d6b5ec4388860405aa7253a2dc36bfc9ffdb6938f22c10276",
+          "uv_and_position_sha256": "21abd81593138e0057a87d3756a3a3d8cd68580752e88ba097ab14eb4e45f9f8",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.15093167126178741,
+            -0.020968500524759293,
+            -0.13864408433437347
+          ],
+          "bounds_max": [
+            0.2027493715286255,
+            0.14017431437969208,
+            0.20173509418964386
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "5a44b2bf1b2760d366a0edaf51dc8ddf2a824b43873b9f46613dca6efd621fd5",
+          "uv_and_position_sha256": "96d4952cae5aff87fa1e99b28bdd02187ef3e09064a45e622740d5724a56aa91",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.5890103578567505,
+            -0.010204753838479519,
+            -0.5426046252250671
+          ],
+          "bounds_max": [
+            0.8526795506477356,
+            1.353666067123413,
+            0.7387531995773315
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "1030a6362330057eaa6e9ef70df24bf384286ed85d77eba1fd641be7382d07e3",
+          "uv_and_position_sha256": "b7da6ebd780b61719b0a3ebe79148dbfe675a84024603c05179105371f2b22d2",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "edible berries"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Habitat/wetland filtration not inventory.",
+      "placement": "rare fictional biome per canon, exact habitat requirements/calibration pending",
+      "fiction_note": "Representative visual interpretation of canonical name, anatomy and stated harvest traits; no invented physical properties, thresholds, processing, edible safety beyond canon or gameplay."
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Original exterior botanical architecture, two shared atlases; no gameplay or physical FPS measurement.",
+  "verification": {
+    "runtime_meshes": 66,
+    "unique_primary_r0_geometry": 11,
+    "zero_degenerate": true,
+    "materials": 2,
+    "images": 3,
+    "emission_texture_verified": "Non-black pixels only mature Glowfern atlas tile 3; actual Godot emission material imported; no dynamic light.",
+    "emissive_factor": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "maximum_surfaces_per_model": 2,
+    "foliage_cutoff": 0.42,
+    "far_geometry": "Original fictional woody, reed, cactus, fern, ribbonweed, climbing vine, shrub and grass forms; masked world-space foliage and fine fiber plumes only; faint isolated Glowfern emissive texture. No camera-facing billboard.",
+    "actual_godot_import": 66,
+    "r0_triangle_budget": 900,
+    "r1_triangle_budget": 300,
+    "r2_triangle_budget": 200,
+    "physical_android_fps": "Unmeasured; no gameplay implementation.",
+    "source_reopen": "77 meshes (11 master, 66 runtime/state), three packed textures; verified by reopen check.",
+    "visual_review": "Actual master and exported near/middle/far, juvenile, postharvest, dead and projected 32px views reviewed.",
+    "plant_identity": "Ironroot thick fluted hardwood trunk and spreading crown; Mistcap wetland reed pale clustered cap panicles; Starglass waxy pale ribbed cactus and desert fruit (not actual glass); Glowfern curved mature fronds with subtle isolated emissive texture; Stormbark cedar tall deeply fissured conifer-like crown; Deepwater ribbonweed submerged curved lamina; Amberfruit looping climber with amber-colored fruit; Ashflower low grey-green shrub and warm flowers; Frostsilk pale fine silky plumes; Skyvine climbing stems and tendrils with contrasting fruit; Duskberry shrub dark indigo berries. Representative fictional art based on canonical name, anatomy and stated harvest traits, not calibrated biology/mechanics.",
+    "glb_sha256": "5aa29a8e7b535512bd1ba081206e41b488208aaf97a9b870d2a1ea58e0d8ef5c",
+    "blend_sha256": "606c0cbbf6ba387a2334358c14865da65715e601e608ce1d371dbb733e03171a",
+    "dark_comparison": {
+      "glowfern": {
+        "pixels": 14291,
+        "mean_rgb": 41.65677699251277,
+        "max_rgb": 109
+      },
+      "non_emitting_reference": {
+        "pixels": 18840,
+        "mean_rgb": 0.414755838641189,
+        "max_rgb": 1
+      },
+      "no_ambient_or_sun": true,
+      "scope": "Actual imported GLB dark render with no dynamic light; not gameplay."
+    }
+  },
+  "map_atlas": {
+    "file": "Fictional_Biome_Flora_027_map.png",
+    "width": 768,
+    "height": 256,
+    "rects_pixels": {
+      "PLT-000283": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "PLT-000284": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "PLT-000285": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "PLT-000286": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "PLT-000287": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "PLT-000288": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "PLT-000289": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "PLT-000290": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "PLT-000291": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "PLT-000292": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "PLT-000293": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "Actual R0 export round-trip renders; transparent background"
+  },
+  "shared_visual_aliases": {}
+}

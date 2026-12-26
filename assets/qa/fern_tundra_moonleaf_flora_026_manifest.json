@@ -1,0 +1,1801 @@
+{
+  "pack": "Fern, Tundra and Moonleaf Flora 026",
+  "records": [
+    {
+      "id": "PLT-000273",
+      "name": "Fern bracken",
+      "resource_reference": null,
+      "archetype": "bracken_fern",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct fern/spore-bearing, alpine tundra and fictional Moonleaf visual archetypes. Bracken and tree fern separate morphology, prostrate Arctic willow and dwarf birch unlike trees, no flowers on spore plants. Fictional pale Moonleaf foliage is representative art only; no fabricated night-light or herbal effects. No gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 992,
+          "vertices": 720
+        },
+        "R0": {
+          "triangles": 368,
+          "vertices": 264
+        },
+        "R1": {
+          "triangles": 156,
+          "vertices": 126
+        },
+        "R2": {
+          "triangles": 110,
+          "vertices": 90
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 78,
+          "vertices": 63
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 84,
+          "vertices": 54
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.7611406445503235,
+            -0.00033977068960666656,
+            -0.6551517844200134
+          ],
+          "bounds_max": [
+            0.7377488017082214,
+            0.9811400175094604,
+            0.6388893127441406
+          ],
+          "triangles": 368,
+          "vertices": 720,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "dd6aa68371519cb4ee42a484c54b599e35f04661d4c251711e8bda43614f1969",
+          "uv_and_position_sha256": "017e2a2c4cdf522d9f6f53ebf84318625ed165465a26d3b365f6c74461998a6c",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.7611406445503235,
+            0.0004835282452404499,
+            -0.610637366771698
+          ],
+          "bounds_max": [
+            0.7377081513404846,
+            0.9811400175094604,
+            0.6388893127441406
+          ],
+          "triangles": 156,
+          "vertices": 324,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9ee0006a1f3bca2b8e556ad54a25018a646f558b36ad74e63c66a60cd54ce1d4",
+          "uv_and_position_sha256": "dfe1af68bdd9f5e931a4a1382291229d9f65421a489a3271c8b00ab50b71f7d9",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.7611406445503235,
+            0.0004835282452404499,
+            -0.610637366771698
+          ],
+          "bounds_max": [
+            0.7377081513404846,
+            0.9811400175094604,
+            0.6388893127441406
+          ],
+          "triangles": 110,
+          "vertices": 230,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "56aa07add63df50503983b4e213344d8913005bbbb6481fa0c274bde04a3ad36",
+          "uv_and_position_sha256": "f837c4a357600f80de7f1b40e7fb8ac1fc74bdf069b671d2b182ab8e496bc0c2",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.19822844862937927,
+            0.00424454640597105,
+            -0.18929757177829742
+          ],
+          "bounds_max": [
+            0.2286895215511322,
+            0.2654654085636139,
+            0.1980556845664978
+          ],
+          "triangles": 78,
+          "vertices": 162,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "36a30aea39aabffeaf021dfa165b74c9a49ebb46d85ceadfbe4e985171489787",
+          "uv_and_position_sha256": "f5a42671b62c47d7830969b68d1a30e2cd78e0939aef898788f6e68b21268dfe",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.08560441434383392,
+            -0.0014480901882052422,
+            -0.0784350037574768
+          ],
+          "bounds_max": [
+            0.11515346169471741,
+            0.09426327794790268,
+            0.114348404109478
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "35b41520bad816bd7015e9f74213a6ce188000295fe5dc69807d1634099d2c84",
+          "uv_and_position_sha256": "ac15f6c8f3aca758da6a2019d303f8d5a9495bf3590a19299a21803d907806be",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.7268840670585632,
+            0.0004835282452404499,
+            -0.46165069937705994
+          ],
+          "bounds_max": [
+            0.7377081513404846,
+            0.9479429721832275,
+            0.622265636920929
+          ],
+          "triangles": 84,
+          "vertices": 180,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c01f4e6a5223729d4aff2ae328b886aaeb690f78b282dc3c24cb5a0a634bc0b4",
+          "uv_and_position_sha256": "c1a93f1388ed350c751064c9b0e2a8473b1432ca7b491e8eb51a8317b73e3e29",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "leaf biomass",
+        "habitat"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services not fabricated as inventory goods.",
+      "placement": "species-compatible fern/spore plant habitat, suitable moisture and substrate; exact taxa pending",
+      "taxon_note": "Bracken-like broad triangular tripinnate foliage distinct from earlier generic Fiddlehead52 fern.",
+      "state_note": "Spore-bearing plant, no actual flowers/seeds. Seedling label means young shoot/fern growth, not a flowering-plant seedling."
+    },
+    {
+      "id": "PLT-000274",
+      "name": "Tree fern",
+      "resource_reference": null,
+      "archetype": "tree_fern",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct fern/spore-bearing, alpine tundra and fictional Moonleaf visual archetypes. Bracken and tree fern separate morphology, prostrate Arctic willow and dwarf birch unlike trees, no flowers on spore plants. Fictional pale Moonleaf foliage is representative art only; no fabricated night-light or herbal effects. No gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1412,
+          "vertices": 988
+        },
+        "R0": {
+          "triangles": 492,
+          "vertices": 346
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 146
+        },
+        "R2": {
+          "triangles": 138,
+          "vertices": 106
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 114,
+          "vertices": 83
+        },
+        "harvested": {
+          "triangles": 36,
+          "vertices": 20
+        },
+        "dead": {
+          "triangles": 120,
+          "vertices": 74
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -2.590391159057617,
+            -0.00930530484765768,
+            -2.494948387145996
+          ],
+          "bounds_max": [
+            2.6960222721099854,
+            4.755512237548828,
+            2.3603057861328125
+          ],
+          "triangles": 492,
+          "vertices": 980,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ee4a2f1c710f8824fd43e569c04b9a63d63aec62ddcb234fcb030d5450418095",
+          "uv_and_position_sha256": "c1e337da33b2c6191d51a8405dd315d7b18bde446b1484f3943e5e6b55a6ee49",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -2.590391159057617,
+            -0.008487588725984097,
+            -2.126437187194824
+          ],
+          "bounds_max": [
+            2.6959471702575684,
+            4.77203369140625,
+            2.3603057861328125
+          ],
+          "triangles": 192,
+          "vertices": 394,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7b3a0817f631bcda58020201b76651919105e46d3da02cb5d8fdf5361b8dde06",
+          "uv_and_position_sha256": "b8ae65e80e09916f188089a5e9e83333820e7f0d030e47b96a294bf168ded086",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -2.590391159057617,
+            -0.008487588725984097,
+            -2.126437187194824
+          ],
+          "bounds_max": [
+            2.6961231231689453,
+            4.680970191955566,
+            2.3603057861328125
+          ],
+          "triangles": 138,
+          "vertices": 282,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ae17be0ac7f5b8d0d4b313e9869403fb3200ed232cf1d2cb852e85b4b0bc8108",
+          "uv_and_position_sha256": "bfc5d4a6aaad6a07ddbf0480ab02e9a9766b0e7b7fbecfbfa38ad413c4afd012",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.6371706128120422,
+            0.0027604042552411556,
+            -0.6395062804222107
+          ],
+          "bounds_max": [
+            0.8357436060905457,
+            1.4404548406600952,
+            0.7316948175430298
+          ],
+          "triangles": 114,
+          "vertices": 232,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d05f4eca742cf3a6214c4e5fbc2390be4b59db2737086c65e887808b08b0bf59",
+          "uv_and_position_sha256": "bfed88fb9ee97cd71710412cdb7ae25b41b488b496342578ea3ffc375ef65d41",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.18477867543697357,
+            -0.043405044823884964,
+            -0.22480037808418274
+          ],
+          "bounds_max": [
+            0.21909892559051514,
+            1.1129562854766846,
+            0.2087225764989853
+          ],
+          "triangles": 36,
+          "vertices": 70,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "66d8b9dcc2c8ee31fce85dbdf9e989e0ec7587951feb1ee1cb13fefa081b8314",
+          "uv_and_position_sha256": "35e19ed15a1ab2c265c92f0eb0ea3cbed4f1172a84b77c6e1420876fdaf48021",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -2.5242109298706055,
+            -0.008487588725984097,
+            -1.8853708505630493
+          ],
+          "bounds_max": [
+            2.6959471702575684,
+            4.586255073547363,
+            2.326913595199585
+          ],
+          "triangles": 120,
+          "vertices": 250,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4a3b1e9aad73ee09ec59083d707bb3c25b31467edcdf1e4542a2e7fea27d1c1b",
+          "uv_and_position_sha256": "0b0a102aa88535cc4f46b0f80c65afd97b7d47b38f3b52c35c3e0457e3ad158b",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "forest understory habitat"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services not fabricated as inventory goods.",
+      "placement": "species-compatible fern/spore plant habitat, suitable moisture and substrate; exact taxa pending",
+      "state_note": "Spore-bearing plant, no actual flowers/seeds. Seedling label means young shoot/fern growth, not a flowering-plant seedling."
+    },
+    {
+      "id": "PLT-000275",
+      "name": "Horsetail",
+      "resource_reference": null,
+      "archetype": "horsetail",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct fern/spore-bearing, alpine tundra and fictional Moonleaf visual archetypes. Bracken and tree fern separate morphology, prostrate Arctic willow and dwarf birch unlike trees, no flowers on spore plants. Fictional pale Moonleaf foliage is representative art only; no fabricated night-light or herbal effects. No gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 30940,
+          "vertices": 26400
+        },
+        "R0": {
+          "triangles": 808,
+          "vertices": 639
+        },
+        "R1": {
+          "triangles": 290,
+          "vertices": 229
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 126
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 150,
+          "vertices": 123
+        },
+        "harvested": {
+          "triangles": 78,
+          "vertices": 45
+        },
+        "dead": {
+          "triangles": 130,
+          "vertices": 75
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.1671907752752304,
+            0.002324446802958846,
+            -0.15710411965847015
+          ],
+          "bounds_max": [
+            0.17575377225875854,
+            0.6600045561790466,
+            0.19147992134094238
+          ],
+          "triangles": 808,
+          "vertices": 1213,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "dfc41476f2db023bb665c4e0b143d89a7886f7d0c5f1d7946f00f881e73fe1a0",
+          "uv_and_position_sha256": "b685d42444e1c59cd540ea686bae6e01bf849b46365c324585a2b107951a2baf",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.16678792238235474,
+            0.003055163659155369,
+            -0.13431045413017273
+          ],
+          "bounds_max": [
+            0.1624320149421692,
+            0.6599578857421875,
+            0.18580827116966248
+          ],
+          "triangles": 290,
+          "vertices": 472,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "34c8e85d5b1e3eef88682412ae75402ad8bdc8fd3162eada5f7bada54fef2f68",
+          "uv_and_position_sha256": "692559f1ae21e91a4540dbb6d5a2d3cdbc26b84642c885a7c97befd6efab098e",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.14896923303604126,
+            0.002629585564136505,
+            -0.122479647397995
+          ],
+          "bounds_max": [
+            0.1624320149421692,
+            0.5877538919448853,
+            0.18580827116966248
+          ],
+          "triangles": 152,
+          "vertices": 240,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "57de7aa6f6a9568b2b9dbe04b59c4d294a3b8d7f9507e93d6d690199eeb2ec62",
+          "uv_and_position_sha256": "81b13038c74780e3f280b0d2d56e7dd62e9b19ff929af86afcb7c9d0ae9b0221",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.04618046060204506,
+            0.004383958876132965,
+            -0.03796868771314621
+          ],
+          "bounds_max": [
+            0.050353921949863434,
+            0.1823740005493164,
+            0.05760056525468826
+          ],
+          "triangles": 150,
+          "vertices": 240,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f8e5cd98cb34c031ce8ab740a95120cbb566e9f395089c80a03d8931ea44e52b",
+          "uv_and_position_sha256": "349e6714860835e19dd17de8ba8785329083127af887a18ec508c02c126ac3ea",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.026185598224401474,
+            0.002928146393969655,
+            -0.022421035915613174
+          ],
+          "bounds_max": [
+            0.030351413413882256,
+            0.055523812770843506,
+            0.03192852810025215
+          ],
+          "triangles": 78,
+          "vertices": 162,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d496a1b7bb815d9133ad234dc47646585d9c2697cd4c2b620424bb283d5c832a",
+          "uv_and_position_sha256": "9fb801ea681a9ddecd4b227e03c1abefc67ca5aa44114d45b8b682f2affbe3d5",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.09909770637750626,
+            0.003055163659155369,
+            -0.06988883763551712
+          ],
+          "bounds_max": [
+            0.07087536156177521,
+            0.6599578857421875,
+            0.13144591450691223
+          ],
+          "triangles": 130,
+          "vertices": 270,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e0456a569be566610ba841d999e076dae713f83b7cc71ea841f35bcd23306155",
+          "uv_and_position_sha256": "b5c5baa32e07f6427da59b060f18ab980940d3f6db192bf931350cbbf1d499fa",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "silica-rich stems"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services not fabricated as inventory goods.",
+      "placement": "species-compatible fern/spore plant habitat, suitable moisture and substrate; exact taxa pending",
+      "state_note": "Spore-bearing plant, no actual flowers/seeds. Seedling label means young shoot/fern growth, not a flowering-plant seedling."
+    },
+    {
+      "id": "PLT-000276",
+      "name": "Clubmoss",
+      "resource_reference": null,
+      "archetype": "clubmoss",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct fern/spore-bearing, alpine tundra and fictional Moonleaf visual archetypes. Bracken and tree fern separate morphology, prostrate Arctic willow and dwarf birch unlike trees, no flowers on spore plants. Fictional pale Moonleaf foliage is representative art only; no fabricated night-light or herbal effects. No gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4032,
+          "vertices": 6768
+        },
+        "R0": {
+          "triangles": 622,
+          "vertices": 753
+        },
+        "R1": {
+          "triangles": 132,
+          "vertices": 168
+        },
+        "R2": {
+          "triangles": 94,
+          "vertices": 87
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 69,
+          "vertices": 108
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.21957708895206451,
+            -0.0028761145658791065,
+            -0.18067388236522675
+          ],
+          "bounds_max": [
+            0.24776852130889893,
+            0.25659701228141785,
+            0.2620429992675781
+          ],
+          "triangles": 622,
+          "vertices": 1460,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "afac89ef04e9780d1591fbcceb11e32bd60ca31c512539a1b19ade405064aacb",
+          "uv_and_position_sha256": "b143a5003708cacfba893ec95c754b04c07588407dc018a7ff45a67b9265fa96",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.1684660166501999,
+            -0.0015897001139819622,
+            -0.18469208478927612
+          ],
+          "bounds_max": [
+            0.18096642196178436,
+            0.25659701228141785,
+            0.25178393721580505
+          ],
+          "triangles": 132,
+          "vertices": 300,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9a7d512958eaa8ab465db42ccefc9dee9b752fbf942f92ee8acae980159e17b8",
+          "uv_and_position_sha256": "51bbe09e0f75765fef0fc77992a82501658bcef8c3d5e119bd00d7d99b9bb799",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.15858186781406403,
+            -0.0015897001139819622,
+            -0.15254059433937073
+          ],
+          "bounds_max": [
+            0.17576640844345093,
+            0.25659701228141785,
+            0.24870923161506653
+          ],
+          "triangles": 94,
+          "vertices": 198,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "fb79b5970c1b01c3fb2ab8932c295cb1f761f8e86c6a5f70e7876417ba6f5559",
+          "uv_and_position_sha256": "6ff1f9b5c926d57ebf94590fd976a3ab316d97b122cb37d105c2a5779d56e64e",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.05222446098923683,
+            0.0022572907619178295,
+            -0.057254549115896225
+          ],
+          "bounds_max": [
+            0.05609959363937378,
+            0.07614302635192871,
+            0.07805301249027252
+          ],
+          "triangles": 69,
+          "vertices": 171,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "2d714d2d70d470a40df01c0b2df4b579c1508b63cef539bd1db2fd8181e008df",
+          "uv_and_position_sha256": "4178da31c046453108d276c3eb73137e5577b82da862c5cf1bf722d54b7f81e8",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.039329901337623596,
+            -0.0014850832521915436,
+            -0.03639131784439087
+          ],
+          "bounds_max": [
+            0.0526738278567791,
+            0.02312108688056469,
+            0.05268659442663193
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "de859e04762371790db2a9b3a58a833d7fd4b038e5749e6a8bc4a47ce9f45a86",
+          "uv_and_position_sha256": "d1c1b7f1f4421872c7986e95f4bff3ab1b9940f5a5b2fe134207f6acec907e0e",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.14276288449764252,
+            -0.0015897001139819622,
+            -0.1315700113773346
+          ],
+          "bounds_max": [
+            0.15690916776657104,
+            0.22250665724277496,
+            0.2291322648525238
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0f3929f3974ad471672b84a790bcf2c7af7e1a10c285d67ff24546f594e54eaf",
+          "uv_and_position_sha256": "4a8d40d5640ad1683234bf658c2f0642b7b6d63e5a8b9678e3659549461f4618",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "groundcover",
+        "spores"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services not fabricated as inventory goods.",
+      "placement": "species-compatible fern/spore plant habitat, suitable moisture and substrate; exact taxa pending",
+      "state_note": "Spore-bearing plant, no actual flowers/seeds. Seedling label means young shoot/fern growth, not a flowering-plant seedling."
+    },
+    {
+      "id": "PLT-000277",
+      "name": "Arctic willow",
+      "resource_reference": null,
+      "archetype": "arctic_willow",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct fern/spore-bearing, alpine tundra and fictional Moonleaf visual archetypes. Bracken and tree fern separate morphology, prostrate Arctic willow and dwarf birch unlike trees, no flowers on spore plants. Fictional pale Moonleaf foliage is representative art only; no fabricated night-light or herbal effects. No gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 3570,
+          "vertices": 4095
+        },
+        "R0": {
+          "triangles": 686,
+          "vertices": 777
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 324
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 171
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 204,
+          "vertices": 243
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.556023359298706,
+            -0.01906372606754303,
+            -0.5014458298683167
+          ],
+          "bounds_max": [
+            0.5599591732025146,
+            0.25679224729537964,
+            0.5150315761566162
+          ],
+          "triangles": 686,
+          "vertices": 1022,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "6eda137290ee64f436f89a04272820ef9dd858736b61ff43ac80a35062ce1bd8",
+          "uv_and_position_sha256": "c33b29740017c7f4f6f7ea63e3d2ed228d4c8351e5e4b1557ff2ecc7d14e5b2a",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.4180320203304291,
+            -0.013240929692983627,
+            -0.4177594482898712
+          ],
+          "bounds_max": [
+            0.5454946756362915,
+            0.26503270864486694,
+            0.5080269575119019
+          ],
+          "triangles": 272,
+          "vertices": 408,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d6b1386a70a07332c85463ebb44bbaaf761311c4aecd721f1da9e16cd976a31e",
+          "uv_and_position_sha256": "80b403d7e000c545270e7f58f1fc6c7a8f2a4a5d4205f5886d58891156b1b649",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.42383694648742676,
+            -0.016375461593270302,
+            -0.4259326756000519
+          ],
+          "bounds_max": [
+            0.5054552555084229,
+            0.24797406792640686,
+            0.4972454905509949
+          ],
+          "triangles": 150,
+          "vertices": 234,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "825407bec81c104ed21e7d41fced19d82e9a2b78a226dd16b9c203784521eb00",
+          "uv_and_position_sha256": "3121e7f9375bf6106f444801f7cc18fa09ad66e8ea1d3a9e4f77d9af659b2d27",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.12958993017673492,
+            0.0027608126401901245,
+            -0.12950542569160461
+          ],
+          "bounds_max": [
+            0.16910333931446075,
+            0.07810623943805695,
+            0.1574883610010147
+          ],
+          "triangles": 204,
+          "vertices": 306,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9a46983c28e67e4ceae8e62635b59e6dda93f318d2ce27ef41a039110eaab174",
+          "uv_and_position_sha256": "a6549554968f35486acf6ca5063134bc138ddaf3a12f05dfdb3371b9137acc7f",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.07883002609014511,
+            -0.006008646450936794,
+            -0.07231761515140533
+          ],
+          "bounds_max": [
+            0.10600624233484268,
+            0.021201984956860542,
+            0.10554928332567215
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c8bd1f1744e909c73daed9c376ec63058be8cb4976d013ddf630d1799cd940a0",
+          "uv_and_position_sha256": "1421a826f72405261dd07404c3f3321905b52cfbb0a8967250810463440378be",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.28041794896125793,
+            -0.005853956565260887,
+            -0.2636435329914093
+          ],
+          "bounds_max": [
+            0.4039088487625122,
+            0.2098538875579834,
+            0.3548707067966461
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a6b07e9ae9301c5b37701a650de26fc963117b6b05b553ae00b42afa544287e4",
+          "uv_and_position_sha256": "b18652f8f98453ff12e821736d16aef65256ee4a7cb6a6ed3580a29bb0d8d203",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "browse",
+        "habitat"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services not fabricated as inventory goods.",
+      "placement": "species-compatible tundra/alpine site, short growing season; no snow mesh or universal tundra spawning",
+      "taxon_note": "Prostrate Arctic willow dwarf form differs from prior drooping willow tree055."
+    },
+    {
+      "id": "PLT-000278",
+      "name": "Dwarf birch",
+      "resource_reference": null,
+      "archetype": "dwarf_birch",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct fern/spore-bearing, alpine tundra and fictional Moonleaf visual archetypes. Bracken and tree fern separate morphology, prostrate Arctic willow and dwarf birch unlike trees, no flowers on spore plants. Fictional pale Moonleaf foliage is representative art only; no fabricated night-light or herbal effects. No gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 3570,
+          "vertices": 4095
+        },
+        "R0": {
+          "triangles": 686,
+          "vertices": 777
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 324
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 171
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 204,
+          "vertices": 243
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.558134138584137,
+            -0.0029385173693299294,
+            -0.48788028955459595
+          ],
+          "bounds_max": [
+            0.5700364708900452,
+            0.6871045231819153,
+            0.5126450657844543
+          ],
+          "triangles": 686,
+          "vertices": 1022,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "847cad975923caf0612814e81b022ba4c1836e5460c695a94ea1d5c3db65e47e",
+          "uv_and_position_sha256": "00713120663e2bbba9609f34e5b62b01a4bd599c5d87240b0263cbcc098719d5",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.4308161437511444,
+            -0.0026342878118157387,
+            -0.4440820515155792
+          ],
+          "bounds_max": [
+            0.5681328177452087,
+            0.663146436214447,
+            0.52634197473526
+          ],
+          "triangles": 272,
+          "vertices": 408,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e21a3daa71ec53afab710e2c633983f0712aefdb39423b0b05170ccf34cc5cbc",
+          "uv_and_position_sha256": "2018888a4b7bec76f184464d9c96b748a5200a01d47205f5089f937b3df16cce",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.4385608434677124,
+            -0.00011171260848641396,
+            -0.43621915578842163
+          ],
+          "bounds_max": [
+            0.47181227803230286,
+            0.5811080932617188,
+            0.4717775881290436
+          ],
+          "triangles": 150,
+          "vertices": 234,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9bfed4a7ab5484f4551e3ddb731cce4369e26f2a39f6625ec3d10aae27e559e8",
+          "uv_and_position_sha256": "853ec60b46d6ae6a603096707d96029111620f76e55d3ade8976c5277228f76d",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.13355299830436707,
+            0.0038540796376764774,
+            -0.13766543567180634
+          ],
+          "bounds_max": [
+            0.17612117528915405,
+            0.1912059783935547,
+            0.16316601634025574
+          ],
+          "triangles": 204,
+          "vertices": 306,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f2663b6fbfb59fb48ea5a2adcee92b334e69e8460c2e55c1d383fbf493f7f913",
+          "uv_and_position_sha256": "5f5714545053c2540215162456d5dad91462c5fd059765f9be9a9f7fec603614",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.08516497164964676,
+            -0.011133435182273388,
+            -0.07830552011728287
+          ],
+          "bounds_max": [
+            0.1150132417678833,
+            0.053058549761772156,
+            0.11496435105800629
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b39e197e17f32be8a1e15842f1c795ffff1676732344e51b281932d3eb52700d",
+          "uv_and_position_sha256": "44e87605bfd35ed73fb7b9bbc9d6538945074cb0cb133fed03acf37e4ae5b24f",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.24759644269943237,
+            -0.0025296220555901527,
+            -0.22733484208583832
+          ],
+          "bounds_max": [
+            0.3645779490470886,
+            0.5420121550559998,
+            0.3054622709751129
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "07993d3fa9382014e9963f02e9d0ed5beea67210e5ae002cd4c5ef5559e1d1ea",
+          "uv_and_position_sha256": "075be56ebcc4bd022211524bf70d4b284c9a5f3193f481ac54e129a629746d5c",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "browse",
+        "soil cover"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services not fabricated as inventory goods.",
+      "placement": "species-compatible tundra/alpine site, short growing season; no snow mesh or universal tundra spawning",
+      "taxon_note": "Ground-level dwarf birch shrub differs from prior birch tree147."
+    },
+    {
+      "id": "PLT-000279",
+      "name": "Arctic poppy",
+      "resource_reference": null,
+      "archetype": "arctic_poppy",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct fern/spore-bearing, alpine tundra and fictional Moonleaf visual archetypes. Bracken and tree fern separate morphology, prostrate Arctic willow and dwarf birch unlike trees, no flowers on spore plants. Fictional pale Moonleaf foliage is representative art only; no fabricated night-light or herbal effects. No gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2422,
+          "vertices": 1881
+        },
+        "R0": {
+          "triangles": 402,
+          "vertices": 351
+        },
+        "R1": {
+          "triangles": 212,
+          "vertices": 192
+        },
+        "R2": {
+          "triangles": 82,
+          "vertices": 77
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 24,
+          "vertices": 27
+        },
+        "harvested": {
+          "triangles": 24,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 48,
+          "vertices": 54
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.09903212636709213,
+            0.0043487949296832085,
+            -0.10161978751420975
+          ],
+          "bounds_max": [
+            0.12800000607967377,
+            0.26464512944221497,
+            0.12761946022510529
+          ],
+          "triangles": 402,
+          "vertices": 486,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a2bc4181232486d037da4140a36c0d524eaa3a3dec8fdc2deb5ffa10a63256da",
+          "uv_and_position_sha256": "f8e35fb7215344949695dbc0a7129639e2922412333a2ddb275e4c3b0824ff08",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.09775856882333755,
+            0.0043487949296832085,
+            -0.10161978751420975
+          ],
+          "bounds_max": [
+            0.12800000607967377,
+            0.23584511876106262,
+            0.09883669018745422
+          ],
+          "triangles": 212,
+          "vertices": 282,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "52dc6cd37eafd832a0065dfe85d99e9c23d55094bdc743e234ae0493a7ab3079",
+          "uv_and_position_sha256": "885ba65a2342f0180e70846cacb95d458e5a834120059de7a1c1a1fc1d8fa4db",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.09429989010095596,
+            0.004449420142918825,
+            -0.1013554260134697
+          ],
+          "bounds_max": [
+            0.12800000607967377,
+            0.20704512298107147,
+            0.09883669018745422
+          ],
+          "triangles": 82,
+          "vertices": 122,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "98d50989ee664c757936fa0656174fc4e19a2cb9603bebd7fc3d433fc14c1844",
+          "uv_and_position_sha256": "376b5b3697d95d6f85402398eae7a0dd6c8e0bb3ecbe4e31923599de69a80c2b",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.029528724029660225,
+            0.004999999888241291,
+            -0.027161119505763054
+          ],
+          "bounds_max": [
+            0.030751999467611313,
+            0.031335942447185516,
+            0.030639374628663063
+          ],
+          "triangles": 24,
+          "vertices": 27,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1acb95d612e38b84dc065b6128439f631ff750d526e7845d566c1ba27746fe4c",
+          "uv_and_position_sha256": "8f6155e7d029f7540e2fb769596b9b4ac60f82ae13a6a6dfe2d3c57d79d068e0",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.02145138755440712,
+            0.004999999888241291,
+            -0.0218559168279171
+          ],
+          "bounds_max": [
+            0.020800000056624413,
+            0.014696679078042507,
+            0.020723821595311165
+          ],
+          "triangles": 24,
+          "vertices": 27,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "91f11bba25711628c14061cc0c35bd4148c90ab63393badb226079ab52b7ae85",
+          "uv_and_position_sha256": "46a1e780bef755149cd44df1ffb2336a874621a633fcd3efefdcd0490577d1d9",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.09775856882333755,
+            0.004999999888241291,
+            -0.10161978751420975
+          ],
+          "bounds_max": [
+            0.10787596553564072,
+            0.1008937805891037,
+            0.09883669018745422
+          ],
+          "triangles": 48,
+          "vertices": 54,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7e706c6a3eee3437aabf91c33c5b274b6bf08132921107771d486f56eec073f3",
+          "uv_and_position_sha256": "12eecc9bd30a49276002fc4fef6a26d8215e3caade4773aff26b5cbcbcafe5b1",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "nectar",
+        "seeds"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services not fabricated as inventory goods.",
+      "placement": "species-compatible tundra/alpine site, short growing season; no snow mesh or universal tundra spawning"
+    },
+    {
+      "id": "PLT-000280",
+      "name": "Snow grass",
+      "resource_reference": null,
+      "archetype": "snow_grass",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct fern/spore-bearing, alpine tundra and fictional Moonleaf visual archetypes. Bracken and tree fern separate morphology, prostrate Arctic willow and dwarf birch unlike trees, no flowers on spore plants. Fictional pale Moonleaf foliage is representative art only; no fabricated night-light or herbal effects. No gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1744,
+          "vertices": 1628
+        },
+        "R0": {
+          "triangles": 352,
+          "vertices": 360
+        },
+        "R1": {
+          "triangles": 148,
+          "vertices": 156
+        },
+        "R2": {
+          "triangles": 78,
+          "vertices": 90
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 60,
+          "vertices": 60
+        },
+        "harvested": {
+          "triangles": 48,
+          "vertices": 48
+        },
+        "dead": {
+          "triangles": 108,
+          "vertices": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.12517231702804565,
+            0.004000000189989805,
+            -0.1620050072669983
+          ],
+          "bounds_max": [
+            0.19140002131462097,
+            0.5174400210380554,
+            0.1742483526468277
+          ],
+          "triangles": 352,
+          "vertices": 432,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "15aade7185d5dd4931cfe49a1651aedf4e8980046d8664c693baf09a8a612ca8",
+          "uv_and_position_sha256": "31d0d405983e3e2c450d65e360d19e1c63769065ae671d6015553583f1c47e05",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.12364094704389572,
+            0.004000000189989805,
+            -0.1620050072669983
+          ],
+          "bounds_max": [
+            0.19140002131462097,
+            0.49980002641677856,
+            0.1430242657661438
+          ],
+          "triangles": 148,
+          "vertices": 204,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3cea39383be9caea6866930c3a8f4882cdabe44691eff66a2625ff9f39a40aba",
+          "uv_and_position_sha256": "8728bcdbf1b8414685fc4c9350d61183d3382558e93fd374e176f304fb5b1e49",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.12364094704389572,
+            0.004000000189989805,
+            -0.11354249715805054
+          ],
+          "bounds_max": [
+            0.19140002131462097,
+            0.49980002641677856,
+            0.1430242657661438
+          ],
+          "triangles": 78,
+          "vertices": 126,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c977c6cb56a15ccc9e9cf074ea7168378b367439b99bfb05a3b9a1754b69c32d",
+          "uv_and_position_sha256": "03ca3740a47ce678cf4f8f1c4e3297b745f297544bc4ff6c290356d8ba4c59bd",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.038507986813783646,
+            0.004000000189989805,
+            -0.03540278226137161
+          ],
+          "bounds_max": [
+            0.05933399870991707,
+            0.13217467069625854,
+            0.04433751851320267
+          ],
+          "triangles": 60,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0a978de7f1572482e023b5b9748fef1bc4af7670332d56adde5097cbe5efd4cc",
+          "uv_and_position_sha256": "7a76942d09cddd82041eab3abd599628f76ded9476cf9538ead37ae331fb43e2",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.029438121244311333,
+            0.004000000189989805,
+            -0.031582657247781754
+          ],
+          "bounds_max": [
+            0.03959999978542328,
+            0.03436564281582832,
+            0.03945497050881386
+          ],
+          "triangles": 48,
+          "vertices": 48,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "63821c2b33c6fca941e7462ef89ba29416f8765b2b49cd91262859c7a1c29418",
+          "uv_and_position_sha256": "f7ed9425723e2af184fd57c620f86635a7773acd686cfbc6210e181d1a49e412",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.2504127621650696,
+            0.004000000189989805,
+            -0.24583660066127777
+          ],
+          "bounds_max": [
+            0.2540999948978424,
+            0.14241158962249756,
+            0.25316938757896423
+          ],
+          "triangles": 108,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0ee8d34f918936842d5d4e8543a5afca37fbb688df9d11c6ac73446604f8e752",
+          "uv_and_position_sha256": "5731a517ce51a4a68b4c40ad06cc8129821722c1479fe62ee48a2217d4737a0d",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "fodder",
+        "erosion control"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services not fabricated as inventory goods.",
+      "placement": "species-compatible tundra/alpine site, short growing season; no snow mesh or universal tundra spawning"
+    },
+    {
+      "id": "PLT-000281",
+      "name": "Edelweiss",
+      "resource_reference": null,
+      "archetype": "edelweiss",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct fern/spore-bearing, alpine tundra and fictional Moonleaf visual archetypes. Bracken and tree fern separate morphology, prostrate Arctic willow and dwarf birch unlike trees, no flowers on spore plants. Fictional pale Moonleaf foliage is representative art only; no fabricated night-light or herbal effects. No gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 3168,
+          "vertices": 2307
+        },
+        "R0": {
+          "triangles": 564,
+          "vertices": 465
+        },
+        "R1": {
+          "triangles": 232,
+          "vertices": 187
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 75
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 24,
+          "vertices": 27
+        },
+        "harvested": {
+          "triangles": 24,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 40,
+          "vertices": 45
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.09209328889846802,
+            0.004000000189989805,
+            -0.08709591627120972
+          ],
+          "bounds_max": [
+            0.10284000635147095,
+            0.21974137425422668,
+            0.10853179544210434
+          ],
+          "triangles": 564,
+          "vertices": 789,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a1425aa3e4160f10f3aef400b67ec4fa5d2a4a95874a654f0dcb6812b4ccd60e",
+          "uv_and_position_sha256": "1889b67d6435963bf475cf1069b449998f9211048304a366c08a7b785c7678a4",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.08978653699159622,
+            0.004000000189989805,
+            -0.08413028717041016
+          ],
+          "bounds_max": [
+            0.10284000635147095,
+            0.1939278393983841,
+            0.08967038244009018
+          ],
+          "triangles": 232,
+          "vertices": 355,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "12a7c8cf3e81a456925a0ce80a69e1d9c6e01c9a5151527b338f394ff3522d98",
+          "uv_and_position_sha256": "7ac66d6d576c8ac039c6675382215c0c57630a794e66d64b5dde337fcbc14264",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.06630460917949677,
+            0.004000000189989805,
+            -0.07126553356647491
+          ],
+          "bounds_max": [
+            0.10284000635147095,
+            0.17082783579826355,
+            0.08967038244009018
+          ],
+          "triangles": 88,
+          "vertices": 135,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c515612b85c7d98924cf19287f696c999437f00ce35ae7a9cd200adb8ed584ef",
+          "uv_and_position_sha256": "b127c7359362cf8ce73c912ff5b6e4e97a5f02b13a6dce31987b7a204720ed1d",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.02082509547472,
+            0.004000000189989805,
+            -0.01917245052754879
+          ],
+          "bounds_max": [
+            0.027899999171495438,
+            0.043713465332984924,
+            0.027797820046544075
+          ],
+          "triangles": 24,
+          "vertices": 27,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4219d5eccec47e7aa813f92a20420ec3adf7c0e740d1a7a5f0cb2404da8a49c9",
+          "uv_and_position_sha256": "c134da2f6b54cbd32333209d8c132b4828781a9c8dfdc54bf5101f2bd90214a6",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.014019874855875969,
+            0.004000000189989805,
+            -0.013912788592278957
+          ],
+          "bounds_max": [
+            0.017999999225139618,
+            0.01658027619123459,
+            0.017934076488018036
+          ],
+          "triangles": 24,
+          "vertices": 27,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3486dc3007009f831af2a14db7237135eb097d927a2eb41bdc68292c0d23f1d2",
+          "uv_and_position_sha256": "997c1d117826b81f2f1775fd45dcf9446623ba454f63e4dad7981737fca6682a",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.08868395537137985,
+            0.004000000189989805,
+            -0.07150619477033615
+          ],
+          "bounds_max": [
+            0.09000000357627869,
+            0.140862375497818,
+            0.08967038244009018
+          ],
+          "triangles": 40,
+          "vertices": 45,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "61cc4037cd53137135b226e941f5012289d759cef7c325bd944b72c6b27d405a",
+          "uv_and_position_sha256": "96019a9e61869b6024c96f0cafd737752f4ce9685d3a3fce10b9e57a8891311d",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "nectar",
+        "ornamental"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services not fabricated as inventory goods.",
+      "placement": "species-compatible tundra/alpine site, short growing season; no snow mesh or universal tundra spawning"
+    },
+    {
+      "id": "PLT-000282",
+      "name": "Moonleaf shrub",
+      "resource_reference": null,
+      "archetype": "moonleaf_shrub",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct fern/spore-bearing, alpine tundra and fictional Moonleaf visual archetypes. Bracken and tree fern separate morphology, prostrate Arctic willow and dwarf birch unlike trees, no flowers on spore plants. Fictional pale Moonleaf foliage is representative art only; no fabricated night-light or herbal effects. No gameplay.",
+      "lods": {
+        "MASTER": {
+          "triangles": 3090,
+          "vertices": 3825
+        },
+        "R0": {
+          "triangles": 686,
+          "vertices": 777
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 324
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 171
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 204,
+          "vertices": 243
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.7075746059417725,
+            -0.004452338442206383,
+            -0.6218163371086121
+          ],
+          "bounds_max": [
+            0.6740444898605347,
+            0.8678213953971863,
+            0.6061416268348694
+          ],
+          "triangles": 686,
+          "vertices": 1022,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5716f1089bcbe68eac96da4db012fb8b9e0d33f9452698e8374bbd5f00b376b6",
+          "uv_and_position_sha256": "6725b5f288a563aa71e29addf5987aa89a08b6ac168f37127fe0362db3cc0861",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.5580264329910278,
+            -0.004357314668595791,
+            -0.4983934164047241
+          ],
+          "bounds_max": [
+            0.682938814163208,
+            0.9172974228858948,
+            0.6505898237228394
+          ],
+          "triangles": 272,
+          "vertices": 408,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "eeb817785b532ddcc372f62bde1c21d2135a0708ff9b9d3cc856a24a9fdd196f",
+          "uv_and_position_sha256": "d53504e236caa40dfd9f3dab985aa9772ac480ba6408060564476d5efd6c9412",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.5379375219345093,
+            -0.00424928218126297,
+            -0.4826236069202423
+          ],
+          "bounds_max": [
+            0.6740148067474365,
+            0.7663779854774475,
+            0.5982260704040527
+          ],
+          "triangles": 150,
+          "vertices": 234,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f18a766c5e3740228dbc60f2bfb098c308c1fa0be26f19135a489959a969afd1",
+          "uv_and_position_sha256": "b56c35c6ab8548eb78008db504974ff1b2220496e6a4a1d915926bae7a0750ad",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.1729881763458252,
+            0.003328281221911311,
+            -0.14985445141792297
+          ],
+          "bounds_max": [
+            0.21171103417873383,
+            0.24861806631088257,
+            0.20168285071849823
+          ],
+          "triangles": 204,
+          "vertices": 306,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0a2d8a4bfa5697045f352c9a7065681496c0d7c8c4b8605deb5969ec5ddbf456",
+          "uv_and_position_sha256": "02a505eceef4b8e2e2b46bfca1ba2247d2157a8128a80996406c2b2c4fc21627",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.10214682668447495,
+            -0.015035518445074558,
+            -0.09385117143392563
+          ],
+          "bounds_max": [
+            0.13795854151248932,
+            0.06648113578557968,
+            0.13732320070266724
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b72138de71f823963b9ea22a60fdf9b770fa2c458f9cd7725ff66ed688fbd3ee",
+          "uv_and_position_sha256": "20d876ef53209aff33fef93057fe370b44e7a64277079bd9328be0e2f3064de4",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.2958112955093384,
+            -0.00424928218126297,
+            -0.2712644636631012
+          ],
+          "bounds_max": [
+            0.4354721009731293,
+            0.6848727464675903,
+            0.36451494693756104
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4fe78e041306aab648619ccb046dab6da9ade388ff4b547db2eb82fdbf4fbf1f",
+          "uv_and_position_sha256": "531dd71d8b9a8970ec4a532a650bc80bef78da3315524f8da82d7085b050f891",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "night-visible foliage",
+        "herbal ingredient"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services not fabricated as inventory goods.",
+      "placement": "rare fictional biome per canonical plan; exact ecology and thresholds unresolved",
+      "fiction_note": "Canonical night-visible foliage property; artistic pale light-reflective silver-blue curved leaves only. No shader light, night gameplay, medicinal efficacy or scientific properties claimed."
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Original exterior botanical architecture, two shared atlases; no gameplay or physical FPS measurement.",
+  "verification": {
+    "runtime_meshes": 60,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 2,
+    "maximum_surfaces_per_model": 2,
+    "foliage_cutoff": 0.42,
+    "far_geometry": "Original spore stalks, jointed culms, arching frond rachis, low alpine flower and shrub geometry; only species-specific fern pinnae and shrub leaf sprays use masked world-space foliage. No camera-facing billboard.",
+    "actual_godot_import": 60,
+    "r0_triangle_budget": 900,
+    "r1_triangle_budget": 300,
+    "r2_triangle_budget": 200,
+    "physical_android_fps": "Unmeasured; no gameplay implementation.",
+    "source_reopen": "70 meshes (10 master, 60 runtime/state), two packed textures; verified by reopen check.",
+    "visual_review": "Actual master and exported near/middle/far, juvenile, postharvest, dead and projected 32px views reviewed.",
+    "plant_identity": "Broad triangular tripinnate bracken fronds; tall fibrous-caudex tree fern crown; jointed silica-rich horsetail culms with radial whorls and strobili; creeping forked clubmoss microphyll shoots and spore cones; prostrate Arctic willow small silver oval leaves; dwarf birch low serrate-leaved shrub; four cupped golden Arctic poppy petals; pale tufted alpine snow grass seedheads; silver-white Edelweiss star bracts and yellow florets; fictional Moonleaf shrub silver-blue crescent foliage. Representative common-name and fictional design archetypes only, no calibrated biology or gameplay.",
+    "glb_sha256": "f72cb90c602646e0dcb76c55b86ecfd5cd9f0e347e820cad4e96883daa7ad0e0",
+    "blend_sha256": "569d34492f4e0915eb98d6ec4931f480813aad8a59c9030b826596044465cb36"
+  },
+  "map_atlas": {
+    "file": "Fern_Tundra_Moonleaf_Flora_026_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "PLT-000273": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "PLT-000274": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "PLT-000275": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "PLT-000276": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "PLT-000277": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "PLT-000278": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "PLT-000279": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "PLT-000280": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "PLT-000281": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "PLT-000282": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "Actual R0 export round-trip renders; transparent background"
+  },
+  "shared_visual_aliases": {}
+}

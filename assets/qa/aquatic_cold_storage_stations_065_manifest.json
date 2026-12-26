@@ -1,0 +1,1572 @@
+{
+  "pack": "Aquatic Cold Storage Stations 065",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000641",
+      "name": "River Fish Cold Storage Station",
+      "geometry_signature": "River fish earth-insulated vaulted hillbank cold store with separate small masonry vestibule and loading apron",
+      "material": "shared aquatic cold storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000641 River Fish Cold Storage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000641_MASTER",
+          "triangles": 796,
+          "vertices": 1568
+        },
+        "R0": {
+          "object": "BLD-000641_R0",
+          "triangles": 784,
+          "vertices": 1544
+        },
+        "R1": {
+          "object": "BLD-000641_R1",
+          "triangles": 222,
+          "vertices": 440
+        },
+        "R2": {
+          "object": "BLD-000641_R2",
+          "triangles": 70,
+          "vertices": 140
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000641_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000641_damaged",
+          "triangles": 232
+        },
+        "ruined": {
+          "object": "BLD-000641_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 784,
+          "vertices": 1544,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -7.059999942779541
+          ],
+          "max_meters": [
+            8.0600004196167,
+            3.2899999618530273,
+            7.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38c21ee0022274206fc905f8deec6c23bc3ac305646ca5dd47a2a10ea4c6bba2"
+        },
+        "R1": {
+          "triangles": 222,
+          "vertices": 440,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -7.059999942779541
+          ],
+          "max_meters": [
+            8.0600004196167,
+            3.2899999618530273,
+            7.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "719e2dfc74076cbc5b8a5337597703de7a7a3c7421fafe7e95e87a259a591ad4"
+        },
+        "R2": {
+          "triangles": 70,
+          "vertices": 140,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -7.059999942779541
+          ],
+          "max_meters": [
+            8.0600004196167,
+            3.2899999618530273,
+            7.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7c3303d72484eda83d4cb6c2f91e625377fd914b86a5110d8391cd098da90cd0"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -7.059999942779541
+          ],
+          "max_meters": [
+            8.0600004196167,
+            2.4314680099487305,
+            7.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "114ac1ac14146127d2cbc946c96793b3fc1c55b4b1e3524673b822a72842ff71"
+        },
+        "damaged": {
+          "triangles": 232,
+          "vertices": 460,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -7.059999942779541
+          ],
+          "max_meters": [
+            8.0600004196167,
+            3.2899999618530273,
+            7.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ab991f6b816d1c8c05db68d7e93db32f19182c4ab9418797e7e217a496555d7"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 342,
+          "materials": 1,
+          "min_meters": [
+            -8.0600004196167,
+            0.0,
+            -7.059999942779541
+          ],
+          "max_meters": [
+            8.0600004196167,
+            0.6499999761581421,
+            7.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e57aee7e77fd924d78957cee11a27097d67b77a0a0ca02c6d37b852776d39cbd"
+        }
+      }
+    },
+    {
+      "id": "BLD-000642",
+      "name": "Lake Fish Cold Storage Station",
+      "geometry_signature": "Lake fish broad octagonal ice-store chamber with faceted cap and narrow sheltered entry extension",
+      "material": "shared aquatic cold storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000642 Lake Fish Cold Storage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000642_MASTER",
+          "triangles": 870,
+          "vertices": 1738
+        },
+        "R0": {
+          "object": "BLD-000642_R0",
+          "triangles": 858,
+          "vertices": 1714
+        },
+        "R1": {
+          "object": "BLD-000642_R1",
+          "triangles": 240,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-000642_R2",
+          "triangles": 84,
+          "vertices": 176
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000642_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-000642_damaged",
+          "triangles": 246
+        },
+        "ruined": {
+          "object": "BLD-000642_ruined",
+          "triangles": 204
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 858,
+          "vertices": 1714,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            8.5600004196167,
+            4.906000137329102,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e40ae3545574ab80eec44b536a66a9ef19934923ec50748cd3da683a4bcb973"
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            8.5600004196167,
+            4.906000137329102,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e31cea480f2b2f4fb309489a1f7912461ba1b5a93b9ef351121c4a0a8e7887e"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 176,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            8.5600004196167,
+            4.906000137329102,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0a055f64e0716c7da8c18c6daa7f4293bb5f8c83ad592217083b56ecb112d9cc"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            8.5600004196167,
+            3.2100000381469727,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a61193d3077914d1dad36d0d28d5bf13462de7becb50f6790f7c5fe52d6a39dd"
+        },
+        "damaged": {
+          "triangles": 246,
+          "vertices": 500,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            8.5600004196167,
+            4.906000137329102,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5501ea8255a8393e4feec2b1f82c509f44aaffba0e4fa109bdd5044c9c44ab0f"
+        },
+        "ruined": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            8.5600004196167,
+            0.6499999761581421,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "094d0f002628d439f88195215bba8fd84bea6b2a291869d9944ad5fa99dfb214"
+        }
+      }
+    },
+    {
+      "id": "BLD-000643",
+      "name": "Coastal Fish Cold Storage Station",
+      "geometry_signature": "Coastal fish long triple sawtooth roof insulated masonry cold store and multiple bays along cargo landing",
+      "material": "shared aquatic cold storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000643 Coastal Fish Cold Storage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000643_MASTER",
+          "triangles": 882,
+          "vertices": 1770
+        },
+        "R0": {
+          "object": "BLD-000643_R0",
+          "triangles": 882,
+          "vertices": 1770
+        },
+        "R1": {
+          "object": "BLD-000643_R1",
+          "triangles": 402,
+          "vertices": 810
+        },
+        "R2": {
+          "object": "BLD-000643_R2",
+          "triangles": 72,
+          "vertices": 150
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000643_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-000643_damaged",
+          "triangles": 400
+        },
+        "ruined": {
+          "object": "BLD-000643_ruined",
+          "triangles": 208
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 882,
+          "vertices": 1770,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            4.179999828338623,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40d68b2acd91c09c2e22374e15e5e5bd93ff1e35942763d749f9a46c97ad9a62"
+        },
+        "R1": {
+          "triangles": 402,
+          "vertices": 810,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            4.179999828338623,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "afdff1d43eaa4d0664d5042301be70e3bfafd2561b15066308e302af1cc0eeb1"
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 150,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            4.179999828338623,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d31b7926307bd3ef488199aea75aa63d0ab57b0067ee14385e4fd153a1909fc1"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            3.351283073425293,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "823dd4880a7ac667f2be342404ceb98f347453adfa184a16a7f98a6db4b60a02"
+        },
+        "damaged": {
+          "triangles": 400,
+          "vertices": 806,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            4.179999828338623,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c708374a3701ac6822004e750895974aac3a6b89731784fa04aee1119aee10f1"
+        },
+        "ruined": {
+          "triangles": 208,
+          "vertices": 402,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            0.6499999761581421,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b61306cfcfae47462d74f017e389928cb492faa5e63723f75276160b56e6e571"
+        }
+      }
+    },
+    {
+      "id": "BLD-000644",
+      "name": "Deepwater Fish Cold Storage Station",
+      "geometry_signature": "Deepwater fish stepped asymmetric large institutional industrial cold storage block with high offset volume and wide loading apron",
+      "material": "shared aquatic cold storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000644 Deepwater Fish Cold Storage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000644_MASTER",
+          "triangles": 840,
+          "vertices": 1680
+        },
+        "R0": {
+          "object": "BLD-000644_R0",
+          "triangles": 840,
+          "vertices": 1680
+        },
+        "R1": {
+          "object": "BLD-000644_R1",
+          "triangles": 360,
+          "vertices": 720
+        },
+        "R2": {
+          "object": "BLD-000644_R2",
+          "triangles": 96,
+          "vertices": 192
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000644_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-000644_damaged",
+          "triangles": 372
+        },
+        "ruined": {
+          "object": "BLD-000644_ruined",
+          "triangles": 224
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 840,
+          "vertices": 1680,
+          "materials": 1,
+          "min_meters": [
+            -11.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            11.0600004196167,
+            4.565000057220459,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "13eb5df1c991e15a0780d40cccf6bf75d914fc909ea52b54fccde6b51d9d3536"
+        },
+        "R1": {
+          "triangles": 360,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -11.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            11.0600004196167,
+            4.565000057220459,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d0adf8a85fe45ce6814153c9d4557cfc9a302c1b32c8dee257def8578686635"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -11.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            11.0600004196167,
+            4.565000057220459,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b1b0db12145ef73ee482b56fe8c19ad4c60fc119175011b817b528880b411578"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -11.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            11.0600004196167,
+            3.5467240810394287,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aca4790b246cf160f05e7fdfb05ef5de6f8051d41166c506cd59f6e500f0cdec"
+        },
+        "damaged": {
+          "triangles": 372,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -11.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            11.0600004196167,
+            4.565000057220459,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5c18a916c58c31aa53e39cf0b94cb2076c0d5e2b1692e27961c13b9ad97b473d"
+        },
+        "ruined": {
+          "triangles": 224,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -11.0600004196167,
+            0.0,
+            -8.5600004196167
+          ],
+          "max_meters": [
+            11.0600004196167,
+            0.6499999761581421,
+            8.5600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "09e659e4a76636b7aaf25822c37c7f8b963350767c7502efecff5276c26cfa98"
+        }
+      }
+    },
+    {
+      "id": "BLD-000645",
+      "name": "Shrimp Cold Storage Station",
+      "geometry_signature": "Shrimp humid-climate elevated polygon storage pod above timber piles and broad raised receiving deck",
+      "material": "shared aquatic cold storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000645 Shrimp Cold Storage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000645_MASTER",
+          "triangles": 652,
+          "vertices": 1312
+        },
+        "R0": {
+          "object": "BLD-000645_R0",
+          "triangles": 652,
+          "vertices": 1312
+        },
+        "R1": {
+          "object": "BLD-000645_R1",
+          "triangles": 316,
+          "vertices": 640
+        },
+        "R2": {
+          "object": "BLD-000645_R2",
+          "triangles": 114,
+          "vertices": 234
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000645_frame",
+          "triangles": 156
+        },
+        "damaged": {
+          "object": "BLD-000645_damaged",
+          "triangles": 310
+        },
+        "ruined": {
+          "object": "BLD-000645_ruined",
+          "triangles": 188
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 652,
+          "vertices": 1312,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            8.5600004196167,
+            4.932499885559082,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b51f5acc5a4a397ddafbc6ff394e9bcdee694f02d42e41836c20967ef321831"
+        },
+        "R1": {
+          "triangles": 316,
+          "vertices": 640,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            8.5600004196167,
+            4.932499885559082,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "55a4c3fd451aa06454507e8e0080510ca3f9ff53962baf814ff74a6a350dba8b"
+        },
+        "R2": {
+          "triangles": 114,
+          "vertices": 234,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            8.5600004196167,
+            4.932499885559082,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6eb9a0a530270af6bdcac5bfeb558002a91e9384c4d300740e5df084d29404f"
+        },
+        "frame": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            8.5600004196167,
+            3.2100000381469727,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b4f245b0dabe18f7ff57788c7645b8156dbebcb8cdc17634162a3cb422c5e600"
+        },
+        "damaged": {
+          "triangles": 310,
+          "vertices": 626,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            8.5600004196167,
+            4.932499885559082,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b74a052e6b91a942303590f18bd3b26ba881d0012d2b254ee8d09b4bf381164"
+        },
+        "ruined": {
+          "triangles": 188,
+          "vertices": 366,
+          "materials": 1,
+          "min_meters": [
+            -8.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            8.5600004196167,
+            0.6499999761581421,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48ed4c3022053f4a682fbfab989b0ada7b5a2c30b7f3a79897cb90db7e2f18a5"
+        }
+      }
+    },
+    {
+      "id": "BLD-000646",
+      "name": "Crab Cold Storage Station",
+      "geometry_signature": "Crab paired cylindrical faceted ice-store chambers connected by a low enclosed breezeway and long loading platform",
+      "material": "shared aquatic cold storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000646 Crab Cold Storage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000646_MASTER",
+          "triangles": 1060,
+          "vertices": 2122
+        },
+        "R0": {
+          "object": "BLD-000646_R0",
+          "triangles": 1060,
+          "vertices": 2122
+        },
+        "R1": {
+          "object": "BLD-000646_R1",
+          "triangles": 388,
+          "vertices": 796
+        },
+        "R2": {
+          "object": "BLD-000646_R2",
+          "triangles": 188,
+          "vertices": 392
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000646_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-000646_damaged",
+          "triangles": 388
+        },
+        "ruined": {
+          "object": "BLD-000646_ruined",
+          "triangles": 204
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1060,
+          "vertices": 2122,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            9.5600004196167,
+            4.420499801635742,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0834245c89bec8be329f7e2df03a7226af4d7df9e3f14436cfb6e376419fbd6"
+        },
+        "R1": {
+          "triangles": 388,
+          "vertices": 796,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            9.5600004196167,
+            4.420499801635742,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "acaa985ff39ef7cddb65f4459f69a42855fdc18e6df0a6f85c4c1b9b245ed06c"
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 392,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            9.5600004196167,
+            4.420499801635742,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de41bf816fb3bcaa711367b1b0dbe32a4d67c974ef755d506dadf6f9f245ed7e"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            9.5600004196167,
+            2.9100000858306885,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a1156559cf98b43ef0ed9a9d74dc4617dceded2a23c742c82f2d4dad732056be"
+        },
+        "damaged": {
+          "triangles": 388,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            9.5600004196167,
+            4.420499801635742,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8eebf74040149a920de9096be4417bf76925fbcdd02dbc57da0df225f7380c4"
+        },
+        "ruined": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -7.559999942779541
+          ],
+          "max_meters": [
+            9.5600004196167,
+            0.6499999761581421,
+            7.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8a24a2c4c68047731d983a413c917091ad3a296308a5210dc75d02974a35bd14"
+        }
+      }
+    },
+    {
+      "id": "BLD-000647",
+      "name": "Oyster Cold Storage Station",
+      "geometry_signature": "Oyster U-shaped flat-roof masonry cold-room suite surrounding a central service court",
+      "material": "shared aquatic cold storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000647 Oyster Cold Storage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000647_MASTER",
+          "triangles": 2268,
+          "vertices": 4482
+        },
+        "R0": {
+          "object": "BLD-000647_R0",
+          "triangles": 2268,
+          "vertices": 4482
+        },
+        "R1": {
+          "object": "BLD-000647_R1",
+          "triangles": 480,
+          "vertices": 960
+        },
+        "R2": {
+          "object": "BLD-000647_R2",
+          "triangles": 156,
+          "vertices": 312
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000647_frame",
+          "triangles": 684
+        },
+        "damaged": {
+          "object": "BLD-000647_damaged",
+          "triangles": 516
+        },
+        "ruined": {
+          "object": "BLD-000647_ruined",
+          "triangles": 208
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 2268,
+          "vertices": 4482,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.252495050430298,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5eb636351e43630f5fa88a30f770c7d0ef10d4dca6f13fcd484d99ed818228c"
+        },
+        "R1": {
+          "triangles": 480,
+          "vertices": 960,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.2572827339172363,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b1530bf7d8c2235296169b966cf37e65d18d0a71ac21aab3d6b935befe715362"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.255664825439453,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5437f60a9cfe191ece5340b14ab91b4c15ed4d978ea0bc61bc4e32cb01156c5f"
+        },
+        "frame": {
+          "triangles": 684,
+          "vertices": 1332,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            2.8843562602996826,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "08d5b0ace167a15088143254b8fdb852f5ecb0ab7117dc0fce4e6345799251f3"
+        },
+        "damaged": {
+          "triangles": 516,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.255664825439453,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "457fbe9657075c259d1c1f0ad8b9d1fbfd5bbf2fdc1d07cf9c845db9a190c337"
+        },
+        "ruined": {
+          "triangles": 208,
+          "vertices": 402,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            0.6499999761581421,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3994f1d9553073eddb3e1e422199653079503cea11fbce15b77c490e720c442e"
+        }
+      }
+    },
+    {
+      "id": "BLD-000648",
+      "name": "Mussel Cold Storage Station",
+      "geometry_signature": "Mussel transverse L-shaped cold-storage wings, contrasting vaulted and gabled roofs with central sheltered entry",
+      "material": "shared aquatic cold storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000648 Mussel Cold Storage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000648_MASTER",
+          "triangles": 2460,
+          "vertices": 5180
+        },
+        "R0": {
+          "object": "BLD-000648_R0",
+          "triangles": 1760,
+          "vertices": 3584
+        },
+        "R1": {
+          "object": "BLD-000648_R1",
+          "triangles": 404,
+          "vertices": 798
+        },
+        "R2": {
+          "object": "BLD-000648_R2",
+          "triangles": 154,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000648_frame",
+          "triangles": 492
+        },
+        "damaged": {
+          "object": "BLD-000648_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-000648_ruined",
+          "triangles": 224
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1760,
+          "vertices": 3584,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            3.892946720123291,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e7c59201fc4fbd9b8eb28815deca2710c9e31515795973a5cca3c1e0a28dc0ec"
+        },
+        "R1": {
+          "triangles": 404,
+          "vertices": 798,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            3.8856821060180664,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d69956775eb415f8e98f3db14656b52792ab943dc97b9b169472a97db762698"
+        },
+        "R2": {
+          "triangles": 154,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            3.8856821060180664,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d463941c56351c3c294c6c160d7bf2439a78465e72e38695e2e52e2aa507bb8"
+        },
+        "frame": {
+          "triangles": 492,
+          "vertices": 960,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            2.7832987308502197,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1fb02139a06c151cb2751c5f5f50eba6926068a41c78e4fb1587711a5ec09f31"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 780,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            3.784116744995117,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d42851000589c5348a1b415f940b628f27b3ac64aa06b26ead8460e94c159ca"
+        },
+        "ruined": {
+          "triangles": 224,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -10.0600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.0600004196167,
+            0.6499999761581421,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ac60730d3f6bdb3196e119dafccb20a1b30513ac76a33ea1943d407817bb610"
+        }
+      }
+    },
+    {
+      "id": "BLD-000649",
+      "name": "Seaweed Cold Storage Station",
+      "geometry_signature": "Seaweed long shallow barrel-vault cold-store and independent polygon cold chamber on end with wide dispatch apron",
+      "material": "shared aquatic cold storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000649 Seaweed Cold Storage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000649_MASTER",
+          "triangles": 1198,
+          "vertices": 2382
+        },
+        "R0": {
+          "object": "BLD-000649_R0",
+          "triangles": 1114,
+          "vertices": 2214
+        },
+        "R1": {
+          "object": "BLD-000649_R1",
+          "triangles": 366,
+          "vertices": 730
+        },
+        "R2": {
+          "object": "BLD-000649_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000649_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000649_damaged",
+          "triangles": 354
+        },
+        "ruined": {
+          "object": "BLD-000649_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1114,
+          "vertices": 2214,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            4.202499866485596,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c3612998ee1e2f529ecd8b6a3e229850c81157af01d70940f0af3ae8fccd5c4c"
+        },
+        "R1": {
+          "triangles": 366,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            4.202499866485596,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8255ec2553d96fd202d7341e0c036b3f33484afd988ef9b20664db27e0fbcc5"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            4.202499866485596,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e98d0b2578c81093368599e7c525fe2acbc7bc24436d4be7cf77cb3748c32603"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            3.009999990463257,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6a1457cf28b3bbd096933131e7145ca0344e1d07b20f6a90acdb969d6234325"
+        },
+        "damaged": {
+          "triangles": 354,
+          "vertices": 704,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            4.202499866485596,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8004f3b5af9a4a34a2f16af7db8e076090c1b8d760ad03077b196ae6124fdec"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 342,
+          "materials": 1,
+          "min_meters": [
+            -10.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            10.5600004196167,
+            0.6499999761581421,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af9d9d3b03dcb36c7c87e6dfa3978cc0d71bf4006a0aef5e8c490b9a68bad9f3"
+        }
+      }
+    },
+    {
+      "id": "BLD-000650",
+      "name": "Freshwater Algae Cold Storage Station",
+      "geometry_signature": "Freshwater algae low earth-bermed stepped storage suite with green roof and broad loading platform",
+      "material": "shared aquatic cold storage natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000650 Freshwater Algae Cold Storage Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000650_MASTER",
+          "triangles": 588,
+          "vertices": 1176
+        },
+        "R0": {
+          "object": "BLD-000650_R0",
+          "triangles": 588,
+          "vertices": 1176
+        },
+        "R1": {
+          "object": "BLD-000650_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-000650_R2",
+          "triangles": 108,
+          "vertices": 216
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000650_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-000650_damaged",
+          "triangles": 348
+        },
+        "ruined": {
+          "object": "BLD-000650_ruined",
+          "triangles": 192
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 588,
+          "vertices": 1176,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            3.515000104904175,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b30bc0d7e54c2dbff1d070de6ccf1d1d97264858944d118e4ef2516c8b41314e"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            3.515000104904175,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a39dfa3d693b5ffc1f28bbd607b1b6028e5b7f9cbb46285c79054b89a4d3bb1"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            3.515000104904175,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc2875b4e3ed02b47d893e756f027303dcb47b3adc4791a37cb872a6c99ae0bf"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            2.4967241287231445,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12486d45471c2d35f76929fd4ce54c7db513449ef71f7513b91d92235aecc7ed"
+        },
+        "damaged": {
+          "triangles": 348,
+          "vertices": 696,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            3.515000104904175,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "205b48475e5c454dc1913dd834ee72c2e9516e30606a5b52d53b696c01d6d45f"
+        },
+        "ruined": {
+          "triangles": 192,
+          "vertices": 372,
+          "materials": 1,
+          "min_meters": [
+            -9.5600004196167,
+            0.0,
+            -8.0600004196167
+          ],
+          "max_meters": [
+            9.5600004196167,
+            0.6499999761581421,
+            8.0600004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6ee5d64201dff9768c6f7cd14f340cb12d04c6d71a105bd7d485cce83e96cfa"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000641\u2013000650",
+    "design_scope": "Exterior only; aquatic habitat-specific cold-storage external massing, shore placement proxies and insulated chamber/loading forms are illustrative visual assets; no cold-storage, refrigeration, fluid simulation or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Aquatic_Cold_Storage_Stations_065_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000641": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000642": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000643": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000644": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000645": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000646": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000647": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000648": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000649": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000650": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
