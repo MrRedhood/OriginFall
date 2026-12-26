@@ -169,6 +169,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 026 Blender source](assets/blender/buildings/Clay_Preparation_026.blend), [Android GLB](assets/runtime/buildings/Clay_Preparation_026.glb), [intact renders](assets/qa/clay_preparation_026_contact.jpg), [condition sheet](assets/qa/clay_preparation_026_states.jpg), [R3 map atlas](assets/runtime/map_icons/Clay_Preparation_026_map.png), [QA manifest](assets/qa/clay_preparation_026_manifest.json), [authoring script](assets/authoring/clay_preparation_026.py), [state QA render](assets/authoring/render_clay_preparation_026_states.py): BLD-000251–000260, Clay Preparation 026. Use named meshes, not entire library scene; no game simulation.
 
+- [Batch 027 Blender source](assets/blender/buildings/Kiln_Complexes_027.blend), [Android GLB](assets/runtime/buildings/Kiln_Complexes_027.glb), [intact renders](assets/qa/kiln_complexes_027_contact.jpg), [condition sheet](assets/qa/kiln_complexes_027_states.jpg), [R3 map atlas](assets/runtime/map_icons/Kiln_Complexes_027_map.png), [QA manifest](assets/qa/kiln_complexes_027_manifest.json), [authoring script](assets/authoring/kiln_complexes_027.py), [state QA render](assets/authoring/render_kiln_complexes_027_states.py): BLD-000261–000270, Kiln Complexes 027. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
@@ -303,3 +305,5 @@ All 42 uploaded files were checked byte-for-byte and deduplicated against the ex
 Blender assets and related validation are authorized. Game code, gameplay implementation, playable scenes and app builds remain on hold until the user explicitly authorizes them.
 
 - [Clay preparation 026 LOD render script](assets/authoring/render_clay_preparation_026_lods.py): regenerates actual R1/R2 contact sheet for reviewed BLD-000251–260; do not use far meshes as close-up substitutes.
+
+- [Kiln 027 contact renderer](assets/authoring/render_kiln_complexes_027_intact.py) and [LOD renderer](assets/authoring/render_kiln_complexes_027_lods.py) regenerate actual QA sheets. Keep BLD-000261 adobe dry-yard and BLD-000269 binder-facility visual interpretation: adobe/finished concrete are not fired; review production mappings before gameplay.
