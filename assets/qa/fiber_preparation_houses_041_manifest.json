@@ -1,0 +1,1565 @@
+{
+  "pack": "Fiber Preparation Houses 041",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000401",
+      "name": "Flax Fiber Preparation House",
+      "geometry_signature": "transverse long drying porch and masonry store",
+      "material": "shared fiber preparation house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000401 Flax Fiber Preparation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000401_MASTER",
+          "triangles": 1798,
+          "vertices": 3882
+        },
+        "R0": {
+          "object": "BLD-000401_R0",
+          "triangles": 1178,
+          "vertices": 2442
+        },
+        "R1": {
+          "object": "BLD-000401_R1",
+          "triangles": 358,
+          "vertices": 716
+        },
+        "R2": {
+          "object": "BLD-000401_R2",
+          "triangles": 136,
+          "vertices": 272
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000401_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-000401_damaged",
+          "triangles": 354
+        },
+        "ruined": {
+          "object": "BLD-000401_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1178,
+          "vertices": 2442,
+          "materials": 1,
+          "min_meters": [
+            -6.0253095626831055,
+            -0.012643156573176384,
+            -4.998868465423584
+          ],
+          "max_meters": [
+            6.048042297363281,
+            3.8363757133483887,
+            4.992802619934082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40ffc2351d4ecb0aec471d3e0e5c3532e18521fd18d1d6d4999c17475c49d315"
+        },
+        "R1": {
+          "triangles": 358,
+          "vertices": 716,
+          "materials": 1,
+          "min_meters": [
+            -6.0253095626831055,
+            -0.012643156573176384,
+            -4.998868465423584
+          ],
+          "max_meters": [
+            6.048042297363281,
+            3.8257155418395996,
+            4.992802619934082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "648039884e39697c334b48206ba8abdcac1c6266b993a70dc530d6903cbf9a29"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 272,
+          "materials": 1,
+          "min_meters": [
+            -6.0253095626831055,
+            -0.012643156573176384,
+            -4.998868465423584
+          ],
+          "max_meters": [
+            6.048042297363281,
+            3.8257155418395996,
+            4.992802619934082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ae13980a28196ca56574ef00fd5980f93f12bcfa3049a4e353985d2b6462d99"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -6.0253095626831055,
+            -0.012643156573176384,
+            -4.998868465423584
+          ],
+          "max_meters": [
+            6.048042297363281,
+            2.822252035140991,
+            4.992802619934082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01668e97d89d5b46e966755d66a91e717a1225365cb87f4e677bfe4dad2ba636"
+        },
+        "damaged": {
+          "triangles": 354,
+          "vertices": 710,
+          "materials": 1,
+          "min_meters": [
+            -6.0253095626831055,
+            -0.012643156573176384,
+            -4.998868465423584
+          ],
+          "max_meters": [
+            6.048042297363281,
+            3.7281289100646973,
+            4.992802619934082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57392394cf297ed2ea5f665e55a3e8e66c471e352b1cf5d8df1842e5f122fa03"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -6.0253095626831055,
+            -0.012643156573176384,
+            -4.998868465423584
+          ],
+          "max_meters": [
+            6.048042297363281,
+            0.7900000214576721,
+            4.992802619934082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29590a4ddec89c884e7d0bf5a1415a402a0b49c359716eb0ad42d535ab374abf"
+        }
+      }
+    },
+    {
+      "id": "BLD-000402",
+      "name": "Hemp Fiber Preparation House",
+      "geometry_signature": "L-shaped gabled open drying shed and compact enclosed store",
+      "material": "shared fiber preparation house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000402 Hemp Fiber Preparation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000402_MASTER",
+          "triangles": 1354,
+          "vertices": 2848
+        },
+        "R0": {
+          "object": "BLD-000402_R0",
+          "triangles": 832,
+          "vertices": 1702
+        },
+        "R1": {
+          "object": "BLD-000402_R1",
+          "triangles": 308,
+          "vertices": 616
+        },
+        "R2": {
+          "object": "BLD-000402_R2",
+          "triangles": 150,
+          "vertices": 300
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000402_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-000402_damaged",
+          "triangles": 304
+        },
+        "ruined": {
+          "object": "BLD-000402_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 832,
+          "vertices": 1702,
+          "materials": 1,
+          "min_meters": [
+            -6.494451999664307,
+            -0.01919618248939514,
+            -5.246301651000977
+          ],
+          "max_meters": [
+            6.4917778968811035,
+            4.187136173248291,
+            5.2405476570129395
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1cb5edd8a53ea5543b86935d17627f3bf4e71bf285747d60f49b3f8f4e7862a9"
+        },
+        "R1": {
+          "triangles": 308,
+          "vertices": 616,
+          "materials": 1,
+          "min_meters": [
+            -6.494451999664307,
+            -0.01919618248939514,
+            -5.246301651000977
+          ],
+          "max_meters": [
+            6.4917778968811035,
+            4.187642574310303,
+            5.2405476570129395
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a4907ca41bde43ce6c44b39a1dbcb762c2fdff336424ccfb3d3a2918eef8e95b"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 300,
+          "materials": 1,
+          "min_meters": [
+            -6.494451999664307,
+            -0.01919618248939514,
+            -5.246301651000977
+          ],
+          "max_meters": [
+            6.4917778968811035,
+            4.1764936447143555,
+            5.2405476570129395
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5720d98b7b4c1a2249e01166fbb229e7a36daf636a37d0cbdae8424b997519f1"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -6.494451999664307,
+            -0.01919618248939514,
+            -5.246301651000977
+          ],
+          "max_meters": [
+            6.4917778968811035,
+            2.690000057220459,
+            5.2405476570129395
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02ecbf249e1b0e71631ba4b3252a974cdb8407ee4e44bfdcc06db6bad96f0e74"
+        },
+        "damaged": {
+          "triangles": 304,
+          "vertices": 610,
+          "materials": 1,
+          "min_meters": [
+            -6.494451999664307,
+            -0.01919618248939514,
+            -5.246301651000977
+          ],
+          "max_meters": [
+            6.4917778968811035,
+            4.0882697105407715,
+            5.2405476570129395
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5bf2ff7a40ee69ecd387afff85c1ab1fd24208cb3246568697647f107c6586d3"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -6.494451999664307,
+            -0.01919618248939514,
+            -5.246301651000977
+          ],
+          "max_meters": [
+            6.4917778968811035,
+            0.7099999785423279,
+            5.2405476570129395
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "606ec6cfb2e87f47e5a82f8518c04fc767b18f48e678bcc37dfff467b00c9cf2"
+        }
+      }
+    },
+    {
+      "id": "BLD-000403",
+      "name": "Cotton Fiber Preparation House",
+      "geometry_signature": "large daylight monitor roof and bale depot",
+      "material": "shared fiber preparation house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000403 Cotton Fiber Preparation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000403_MASTER",
+          "triangles": 2390,
+          "vertices": 5104
+        },
+        "R0": {
+          "object": "BLD-000403_R0",
+          "triangles": 1342,
+          "vertices": 2776
+        },
+        "R1": {
+          "object": "BLD-000403_R1",
+          "triangles": 464,
+          "vertices": 924
+        },
+        "R2": {
+          "object": "BLD-000403_R2",
+          "triangles": 204,
+          "vertices": 404
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000403_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000403_damaged",
+          "triangles": 444
+        },
+        "ruined": {
+          "object": "BLD-000403_ruined",
+          "triangles": 180
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1342,
+          "vertices": 2776,
+          "materials": 1,
+          "min_meters": [
+            -6.841599464416504,
+            -0.014966110698878765,
+            -5.292797088623047
+          ],
+          "max_meters": [
+            6.843073844909668,
+            5.026134490966797,
+            5.299850940704346
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a32a39c9b313bc0f113663465d6379548e1590cc3a4c38f5d2827277497b953e"
+        },
+        "R1": {
+          "triangles": 464,
+          "vertices": 924,
+          "materials": 1,
+          "min_meters": [
+            -6.841599464416504,
+            -0.014966110698878765,
+            -5.292797088623047
+          ],
+          "max_meters": [
+            6.843073844909668,
+            5.042189598083496,
+            5.299850940704346
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2f77490d60a5bbc803baf01dd535006c65197182897634f3e482451dfca53b73"
+        },
+        "R2": {
+          "triangles": 204,
+          "vertices": 404,
+          "materials": 1,
+          "min_meters": [
+            -6.841599464416504,
+            -0.014966110698878765,
+            -5.292797088623047
+          ],
+          "max_meters": [
+            6.843073844909668,
+            5.042189598083496,
+            5.299850940704346
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9df5c658f4fcffde5ca6ab96f13cc5a3422bb91aea98c78fbc107ba27c74bf1"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -6.841599464416504,
+            -0.014966110698878765,
+            -5.292797088623047
+          ],
+          "max_meters": [
+            6.843073844909668,
+            3.62141752243042,
+            5.299850940704346
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3624705e7a9da000ff0d4d73756f6fb6a014806fcf5a6bc8bff2fbc774cbabdd"
+        },
+        "damaged": {
+          "triangles": 444,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -6.841599464416504,
+            -0.014966110698878765,
+            -5.292797088623047
+          ],
+          "max_meters": [
+            6.843073844909668,
+            4.928169250488281,
+            5.299850940704346
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e3e322de6557b6dc42dcee4220d529e4dfe21a02d4a188caff835095234a6ba"
+        },
+        "ruined": {
+          "triangles": 180,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -6.841599464416504,
+            -0.014966110698878765,
+            -5.292797088623047
+          ],
+          "max_meters": [
+            6.843073844909668,
+            1.0,
+            5.299850940704346
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "17380c46b7c44240149c5b4164e762460ca514ed39e092eedfac0a05c37c4033"
+        }
+      }
+    },
+    {
+      "id": "BLD-000404",
+      "name": "Wool Fiber Preparation House",
+      "geometry_signature": "high stone loft with cross-side wool bale awning",
+      "material": "shared fiber preparation house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000404 Wool Fiber Preparation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000404_MASTER",
+          "triangles": 2150,
+          "vertices": 4630
+        },
+        "R0": {
+          "object": "BLD-000404_R0",
+          "triangles": 1102,
+          "vertices": 2302
+        },
+        "R1": {
+          "object": "BLD-000404_R1",
+          "triangles": 402,
+          "vertices": 802
+        },
+        "R2": {
+          "object": "BLD-000404_R2",
+          "triangles": 182,
+          "vertices": 362
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000404_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000404_damaged",
+          "triangles": 382
+        },
+        "ruined": {
+          "object": "BLD-000404_ruined",
+          "triangles": 196
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1102,
+          "vertices": 2302,
+          "materials": 1,
+          "min_meters": [
+            -5.78666353225708,
+            -0.019999999552965164,
+            -5.129305362701416
+          ],
+          "max_meters": [
+            5.790984153747559,
+            5.508188247680664,
+            5.1479997634887695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "13e08c88ad5398ac6fe33c5b53ffbfc8208a2ba42bcb54d3f3c85eeceeeb95e2"
+        },
+        "R1": {
+          "triangles": 402,
+          "vertices": 802,
+          "materials": 1,
+          "min_meters": [
+            -5.78666353225708,
+            -0.018167614936828613,
+            -5.129305362701416
+          ],
+          "max_meters": [
+            5.790984153747559,
+            5.516393184661865,
+            5.1479997634887695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5a6eeff09d7fee5d6c2d7f5f4b3628cdc30ee252c14a1240dad210399237b4c"
+        },
+        "R2": {
+          "triangles": 182,
+          "vertices": 362,
+          "materials": 1,
+          "min_meters": [
+            -5.78666353225708,
+            -0.018167614936828613,
+            -5.129305362701416
+          ],
+          "max_meters": [
+            5.790984153747559,
+            5.516393184661865,
+            5.1479997634887695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2aea7f0dfaaa3fd899adb3374824fa74832eec4a11af7849a11cf14bf4d1f294"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -5.78666353225708,
+            -0.018167614936828613,
+            -5.129305362701416
+          ],
+          "max_meters": [
+            5.790984153747559,
+            4.069509506225586,
+            5.1479997634887695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb289844af11c0e7ea613d8ee7531252700ffc3eb0ea0f89e6cdf3c97dd5cfa1"
+        },
+        "damaged": {
+          "triangles": 382,
+          "vertices": 766,
+          "materials": 1,
+          "min_meters": [
+            -5.78666353225708,
+            -0.018167614936828613,
+            -5.129305362701416
+          ],
+          "max_meters": [
+            5.790984153747559,
+            5.41021728515625,
+            5.1479997634887695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70f8eb7f653dcf22bf2ed328d6aaa7d1bd8cddbd63cf6e14bc0b78fed5a1aaeb"
+        },
+        "ruined": {
+          "triangles": 196,
+          "vertices": 378,
+          "materials": 1,
+          "min_meters": [
+            -5.78666353225708,
+            -0.018167614936828613,
+            -5.129305362701416
+          ],
+          "max_meters": [
+            5.790984153747559,
+            1.1699999570846558,
+            5.1479997634887695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "424390d5949d05f4c4fc774b4394e73d80036bcdaf072c7ffc6534bf58451813"
+        }
+      }
+    },
+    {
+      "id": "BLD-000405",
+      "name": "Silk Fiber Preparation House",
+      "geometry_signature": "two protected hipped pavilions linked by enclosed corridor",
+      "material": "shared fiber preparation house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000405 Silk Fiber Preparation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000405_MASTER",
+          "triangles": 1356,
+          "vertices": 2674
+        },
+        "R0": {
+          "object": "BLD-000405_R0",
+          "triangles": 1308,
+          "vertices": 2578
+        },
+        "R1": {
+          "object": "BLD-000405_R1",
+          "triangles": 312,
+          "vertices": 628
+        },
+        "R2": {
+          "object": "BLD-000405_R2",
+          "triangles": 156,
+          "vertices": 316
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000405_frame",
+          "triangles": 516
+        },
+        "damaged": {
+          "object": "BLD-000405_damaged",
+          "triangles": 314
+        },
+        "ruined": {
+          "object": "BLD-000405_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1308,
+          "vertices": 2578,
+          "materials": 1,
+          "min_meters": [
+            -6.542248249053955,
+            -0.019801340997219086,
+            -5.438831806182861
+          ],
+          "max_meters": [
+            6.542917251586914,
+            4.142090797424316,
+            5.449927806854248
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "574554a61cb71c5364fb0045186ff3171e21d51767860d51c792f8de763bfed7"
+        },
+        "R1": {
+          "triangles": 312,
+          "vertices": 628,
+          "materials": 1,
+          "min_meters": [
+            -6.542248249053955,
+            -0.019801340997219086,
+            -5.438831806182861
+          ],
+          "max_meters": [
+            6.542917251586914,
+            4.142090797424316,
+            5.449927806854248
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07bc2477ae1c09eeb17193dafc2d3bcf38954fa1e4c299c468d27755477f62b5"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 316,
+          "materials": 1,
+          "min_meters": [
+            -6.542248249053955,
+            -0.019801340997219086,
+            -5.438831806182861
+          ],
+          "max_meters": [
+            6.542917251586914,
+            4.142090797424316,
+            5.449927806854248
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b54028cd764fe1b9a2caf0ae5315cf05c24b9bc27b2c87d4db048d8e756c393"
+        },
+        "frame": {
+          "triangles": 516,
+          "vertices": 996,
+          "materials": 1,
+          "min_meters": [
+            -6.542248249053955,
+            -0.019801340997219086,
+            -5.438831806182861
+          ],
+          "max_meters": [
+            6.542917251586914,
+            2.9720616340637207,
+            5.449927806854248
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "daec75834ebf480e288e079d8ac08325bc48bc31ddf7ea2206800056a08348ab"
+        },
+        "damaged": {
+          "triangles": 314,
+          "vertices": 630,
+          "materials": 1,
+          "min_meters": [
+            -6.542248249053955,
+            -0.019801340997219086,
+            -5.438831806182861
+          ],
+          "max_meters": [
+            6.542917251586914,
+            4.142090797424316,
+            5.449927806854248
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "539dfb3e01dd1450eb7222c9f1455e6b3aa7b13f39b072ac2c8798c6028036e3"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 210,
+          "materials": 1,
+          "min_meters": [
+            -6.542248249053955,
+            -0.019801340997219086,
+            -5.438831806182861
+          ],
+          "max_meters": [
+            6.542917251586914,
+            0.8500000238418579,
+            5.449927806854248
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f102399a460f7be6d6cc7ddbbc1f0a6723cb75f7cd2a3652f9b6ce81d6552172"
+        }
+      }
+    },
+    {
+      "id": "BLD-000406",
+      "name": "Jute Fiber Preparation House",
+      "geometry_signature": "tall hipped central bale depot behind transverse roofed jute court",
+      "material": "shared fiber preparation house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000406 Jute Fiber Preparation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000406_MASTER",
+          "triangles": 1988,
+          "vertices": 4334
+        },
+        "R0": {
+          "object": "BLD-000406_R0",
+          "triangles": 1308,
+          "vertices": 2726
+        },
+        "R1": {
+          "object": "BLD-000406_R1",
+          "triangles": 490,
+          "vertices": 980
+        },
+        "R2": {
+          "object": "BLD-000406_R2",
+          "triangles": 186,
+          "vertices": 372
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000406_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-000406_damaged",
+          "triangles": 469
+        },
+        "ruined": {
+          "object": "BLD-000406_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1308,
+          "vertices": 2726,
+          "materials": 1,
+          "min_meters": [
+            -6.638507843017578,
+            -0.006397297140210867,
+            -5.395315647125244
+          ],
+          "max_meters": [
+            6.643802165985107,
+            5.002898693084717,
+            5.3997673988342285
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b3c25b4dcbea358c2063e8b7910800d6d15635fe592d0eaeed31b88e48d72bb5"
+        },
+        "R1": {
+          "triangles": 490,
+          "vertices": 980,
+          "materials": 1,
+          "min_meters": [
+            -6.638507843017578,
+            -0.006397297140210867,
+            -5.395315647125244
+          ],
+          "max_meters": [
+            6.643802165985107,
+            5.000859260559082,
+            5.3997673988342285
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "125917dd9a2b151d51c7bfa6ed0b18e1f1695b7e767d5b2674c8c1180234c918"
+        },
+        "R2": {
+          "triangles": 186,
+          "vertices": 372,
+          "materials": 1,
+          "min_meters": [
+            -6.638507843017578,
+            -0.006397297140210867,
+            -5.395315647125244
+          ],
+          "max_meters": [
+            6.643802165985107,
+            5.000859260559082,
+            5.3997673988342285
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f2d28d2b2b1c51acc5fe9d58568816d6775dbca2c6f8cea684b5619d73cf871"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -6.638507843017578,
+            -0.006397297140210867,
+            -5.395315647125244
+          ],
+          "max_meters": [
+            6.643802165985107,
+            4.1686530113220215,
+            5.3997673988342285
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c76e6bb687c8fb807efc207749ebe99ff730a8fa70d8297d918fa9c86c32cd6b"
+        },
+        "damaged": {
+          "triangles": 469,
+          "vertices": 939,
+          "materials": 1,
+          "min_meters": [
+            -6.638507843017578,
+            -0.006397297140210867,
+            -5.395315647125244
+          ],
+          "max_meters": [
+            6.643802165985107,
+            5.000859260559082,
+            5.3997673988342285
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "429052f6e27092967bbef4986b3f9b9205a3e2e38ea626e69919ad686450152c"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -6.638507843017578,
+            -0.006397297140210867,
+            -5.395315647125244
+          ],
+          "max_meters": [
+            6.643802165985107,
+            1.0700000524520874,
+            5.3997673988342285
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a85ce19f837a391c3876608b9458fef0c10571c1d85c92c8795732b54c8a51f4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000407",
+      "name": "Ramie Fiber Preparation House",
+      "geometry_signature": "humid raised long loft and paired front drying platforms",
+      "material": "shared fiber preparation house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000407 Ramie Fiber Preparation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000407_MASTER",
+          "triangles": 1962,
+          "vertices": 4236
+        },
+        "R0": {
+          "object": "BLD-000407_R0",
+          "triangles": 1338,
+          "vertices": 2772
+        },
+        "R1": {
+          "object": "BLD-000407_R1",
+          "triangles": 522,
+          "vertices": 1044
+        },
+        "R2": {
+          "object": "BLD-000407_R2",
+          "triangles": 170,
+          "vertices": 340
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000407_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-000407_damaged",
+          "triangles": 518
+        },
+        "ruined": {
+          "object": "BLD-000407_ruined",
+          "triangles": 236
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1338,
+          "vertices": 2772,
+          "materials": 1,
+          "min_meters": [
+            -6.04371452331543,
+            -0.01987581141293049,
+            -5.649326324462891
+          ],
+          "max_meters": [
+            6.037601947784424,
+            4.520454406738281,
+            5.648942947387695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51d5b088002f751344bea95be4545b09321708ce5e1b72b20e12ca19041f192d"
+        },
+        "R1": {
+          "triangles": 522,
+          "vertices": 1044,
+          "materials": 1,
+          "min_meters": [
+            -6.04371452331543,
+            -0.01987581141293049,
+            -5.649326324462891
+          ],
+          "max_meters": [
+            6.037601947784424,
+            4.515129566192627,
+            5.648942947387695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eae51b8ae4fbd161dcaef77a4f04c717ce0d5c4546d9b3a684ad6bb404568251"
+        },
+        "R2": {
+          "triangles": 170,
+          "vertices": 340,
+          "materials": 1,
+          "min_meters": [
+            -6.04371452331543,
+            -0.01987581141293049,
+            -5.649326324462891
+          ],
+          "max_meters": [
+            6.037601947784424,
+            4.515129566192627,
+            5.648942947387695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63a9bd996a9b85638047df822cdc85447f94b65a2a5acc3eec8279276dd93a1a"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -6.04371452331543,
+            -0.01987581141293049,
+            -5.649326324462891
+          ],
+          "max_meters": [
+            6.037601947784424,
+            3.5,
+            5.648942947387695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba327c9b7f523814611b244810316213eb16f0a34a13faf9a33e66efe664726c"
+        },
+        "damaged": {
+          "triangles": 518,
+          "vertices": 1038,
+          "materials": 1,
+          "min_meters": [
+            -6.04371452331543,
+            -0.01987581141293049,
+            -5.649326324462891
+          ],
+          "max_meters": [
+            6.037601947784424,
+            4.412777900695801,
+            5.648942947387695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9146d18f84d95a80392dde887a777b3b3afd810e426d96bbf974cccecde94844"
+        },
+        "ruined": {
+          "triangles": 236,
+          "vertices": 462,
+          "materials": 1,
+          "min_meters": [
+            -6.04371452331543,
+            -0.01987581141293049,
+            -5.649326324462891
+          ],
+          "max_meters": [
+            6.037601947784424,
+            0.699999988079071,
+            5.648942947387695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68afe3484de281d0f3e38933ea47a0af01d6b13f085625713c278e2b9b710b59"
+        }
+      }
+    },
+    {
+      "id": "BLD-000408",
+      "name": "Nettle Fiber Preparation House",
+      "geometry_signature": "small round nettle store with side rack",
+      "material": "shared fiber preparation house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000408 Nettle Fiber Preparation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000408_MASTER",
+          "triangles": 388,
+          "vertices": 786
+        },
+        "R0": {
+          "object": "BLD-000408_R0",
+          "triangles": 376,
+          "vertices": 762
+        },
+        "R1": {
+          "object": "BLD-000408_R1",
+          "triangles": 304,
+          "vertices": 616
+        },
+        "R2": {
+          "object": "BLD-000408_R2",
+          "triangles": 116,
+          "vertices": 238
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000408_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-000408_damaged",
+          "triangles": 302
+        },
+        "ruined": {
+          "object": "BLD-000408_ruined",
+          "triangles": 228
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 376,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -4.848934173583984,
+            -0.019171051681041718,
+            -4.390810489654541
+          ],
+          "max_meters": [
+            4.8375773429870605,
+            3.496999979019165,
+            4.386638164520264
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d62f2698210e06365797a37af658444645193486e90da613f7805cc105782623"
+        },
+        "R1": {
+          "triangles": 304,
+          "vertices": 616,
+          "materials": 1,
+          "min_meters": [
+            -4.848934173583984,
+            -0.019171051681041718,
+            -4.390810489654541
+          ],
+          "max_meters": [
+            4.8375773429870605,
+            3.496999979019165,
+            4.386638164520264
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "25b65faaec9dd2fd635fa452008e0728a58a30c67bce382014c55e635fa1ed5f"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 238,
+          "materials": 1,
+          "min_meters": [
+            -4.848934173583984,
+            -0.019171051681041718,
+            -4.390810489654541
+          ],
+          "max_meters": [
+            4.8375773429870605,
+            3.496999979019165,
+            4.386638164520264
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff94c222a4d061e3546826c9036390873e127b54c5e37a23ba9554c1e67316bf"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -4.848934173583984,
+            -0.019171051681041718,
+            -4.390810489654541
+          ],
+          "max_meters": [
+            4.8375773429870605,
+            2.2899999618530273,
+            4.386638164520264
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d8f842e38f13de41bbf00fe62875ade882c770d6fcdefe49a0c4ac937d94954"
+        },
+        "damaged": {
+          "triangles": 302,
+          "vertices": 610,
+          "materials": 1,
+          "min_meters": [
+            -4.848934173583984,
+            -0.019171051681041718,
+            -4.390810489654541
+          ],
+          "max_meters": [
+            4.8375773429870605,
+            3.496999979019165,
+            4.386638164520264
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab30db682c2de8c00ba62c31077d625fdeca7f26b716b573b75fcd86308cd7b3"
+        },
+        "ruined": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -4.848934173583984,
+            -0.019171051681041718,
+            -4.390810489654541
+          ],
+          "max_meters": [
+            4.8375773429870605,
+            0.699999988079071,
+            4.386638164520264
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4301810a7869a1b7a48c8a5f89ddfd5e44ecf78b6c976540ba88a5d2b75e9b48"
+        }
+      }
+    },
+    {
+      "id": "BLD-000409",
+      "name": "Bamboo Fiber Fiber Preparation House",
+      "geometry_signature": "parallel long tropical roof ridges and broad covered bamboo pole deck",
+      "material": "shared fiber preparation house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000409 Bamboo Fiber Fiber Preparation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000409_MASTER",
+          "triangles": 2920,
+          "vertices": 6588
+        },
+        "R0": {
+          "object": "BLD-000409_R0",
+          "triangles": 1596,
+          "vertices": 3432
+        },
+        "R1": {
+          "object": "BLD-000409_R1",
+          "triangles": 538,
+          "vertices": 1074
+        },
+        "R2": {
+          "object": "BLD-000409_R2",
+          "triangles": 242,
+          "vertices": 482
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000409_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-000409_damaged",
+          "triangles": 518
+        },
+        "ruined": {
+          "object": "BLD-000409_ruined",
+          "triangles": 220
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1596,
+          "vertices": 3432,
+          "materials": 1,
+          "min_meters": [
+            -7.446811199188232,
+            -0.007090833969414234,
+            -5.7424116134643555
+          ],
+          "max_meters": [
+            7.444850444793701,
+            4.211540222167969,
+            5.748765468597412
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b02ebf25952d69eb383e2226711846c1de345de77bb08807e865169107e6785c"
+        },
+        "R1": {
+          "triangles": 538,
+          "vertices": 1074,
+          "materials": 1,
+          "min_meters": [
+            -7.446811199188232,
+            -0.007090833969414234,
+            -5.7424116134643555
+          ],
+          "max_meters": [
+            7.444850444793701,
+            4.203388690948486,
+            5.748765468597412
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "50e18aafdad5cf5f496fa49db0ed15806d2971021638ddfaecf4f7764d9ce259"
+        },
+        "R2": {
+          "triangles": 242,
+          "vertices": 482,
+          "materials": 1,
+          "min_meters": [
+            -7.446811199188232,
+            -0.007090833969414234,
+            -5.7424116134643555
+          ],
+          "max_meters": [
+            7.444850444793701,
+            4.203388690948486,
+            5.748765468597412
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73d0e266747cb727d34d73e0a3799e2a64b39eeca9d3cc07f81dbcb9e9d6117b"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -7.446811199188232,
+            -0.007090833969414234,
+            -5.7424116134643555
+          ],
+          "max_meters": [
+            7.444850444793701,
+            3.5,
+            5.748765468597412
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b41e591e2df130f17404c72e8839d2aaeab2ba6613dc9e8e3a65a4b6dfd8ed82"
+        },
+        "damaged": {
+          "triangles": 518,
+          "vertices": 1038,
+          "materials": 1,
+          "min_meters": [
+            -7.446811199188232,
+            -0.007090833969414234,
+            -5.7424116134643555
+          ],
+          "max_meters": [
+            7.444850444793701,
+            4.111924648284912,
+            5.748765468597412
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "334f5068488289fae4a719a160eb65c9d1c5cd4fab0afa5ce9e5841775f88e32"
+        },
+        "ruined": {
+          "triangles": 220,
+          "vertices": 426,
+          "materials": 1,
+          "min_meters": [
+            -7.446811199188232,
+            -0.007090833969414234,
+            -5.7424116134643555
+          ],
+          "max_meters": [
+            7.444850444793701,
+            0.699999988079071,
+            5.748765468597412
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9df108dc8fef8ec27bea1097e352b664ad9b880a151fa4ca489adf91b3a9084f"
+        }
+      }
+    },
+    {
+      "id": "BLD-000410",
+      "name": "Synthetic Fiber Fiber Preparation House",
+      "geometry_signature": "industrial flat warehouse with high clerestory wing and loading canopy",
+      "material": "shared fiber preparation house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000410 Synthetic Fiber Fiber Preparation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000410_MASTER",
+          "triangles": 2186,
+          "vertices": 4466
+        },
+        "R0": {
+          "object": "BLD-000410_R0",
+          "triangles": 1678,
+          "vertices": 3362
+        },
+        "R1": {
+          "object": "BLD-000410_R1",
+          "triangles": 532,
+          "vertices": 1062
+        },
+        "R2": {
+          "object": "BLD-000410_R2",
+          "triangles": 242,
+          "vertices": 482
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000410_frame",
+          "triangles": 468
+        },
+        "damaged": {
+          "object": "BLD-000410_damaged",
+          "triangles": 540
+        },
+        "ruined": {
+          "object": "BLD-000410_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1678,
+          "vertices": 3362,
+          "materials": 1,
+          "min_meters": [
+            -8.435771942138672,
+            -0.0068466453813016415,
+            -6.235522270202637
+          ],
+          "max_meters": [
+            8.445236206054688,
+            5.5892415046691895,
+            6.2379231452941895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1446eae433d4062223ce98d010db6bf0e4558ebe2c54be80b52b1bda2d478805"
+        },
+        "R1": {
+          "triangles": 532,
+          "vertices": 1062,
+          "materials": 1,
+          "min_meters": [
+            -8.435771942138672,
+            -0.0068466453813016415,
+            -6.235522270202637
+          ],
+          "max_meters": [
+            8.445236206054688,
+            5.586202621459961,
+            6.2379231452941895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f633e8b10565542b15f7ef2f4475580d09008537be72ab25d3ee301b5675cd19"
+        },
+        "R2": {
+          "triangles": 242,
+          "vertices": 482,
+          "materials": 1,
+          "min_meters": [
+            -8.435771942138672,
+            -0.0068466453813016415,
+            -6.235522270202637
+          ],
+          "max_meters": [
+            8.445236206054688,
+            5.586202621459961,
+            6.2379231452941895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12c400ca05503f7860d06e2a1c6c38a0dca56fe07ef3ad8a85f941dd90068697"
+        },
+        "frame": {
+          "triangles": 468,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -8.435771942138672,
+            -0.0068466453813016415,
+            -6.235522270202637
+          ],
+          "max_meters": [
+            8.445236206054688,
+            4.184584140777588,
+            6.2379231452941895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b8994f10ec26ff8b1dda72c337926257057707d67c5af7f131347896535a31f4"
+        },
+        "damaged": {
+          "triangles": 540,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -8.435771942138672,
+            -0.0068466453813016415,
+            -6.235522270202637
+          ],
+          "max_meters": [
+            8.445236206054688,
+            5.4842047691345215,
+            6.2379231452941895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0f1e6eebe76172eccfe449a116f3b4bf69fa8429d233b500baac126fc1c55c9c"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 210,
+          "materials": 1,
+          "min_meters": [
+            -8.435771942138672,
+            -0.0068466453813016415,
+            -6.235522270202637
+          ],
+          "max_meters": [
+            8.445236206054688,
+            1.0499999523162842,
+            6.2379231452941895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4cee1cfe28bf41cbfa47e4431fd22b5a2667701d3984c5599bcf8fd898076d6e"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "Actual final MASTER and R0 render comparison reviewed; 406 and 409 redesigned into different transverse and parallel roof courts, distinct from hemp and other stores.",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual frame/damaged/ruined sheets inspected; ruins preserve role-specific wall and post footprint.",
+    "lod_visual_review": "Actual R1/R2 renders inspected; industrial R2 reduced to 242 triangles, all R2 <=250. No physical FPS measured."
+  },
+  "map_atlas": {
+    "file": "Fiber_Preparation_Houses_041_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000401": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000402": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000403": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000404": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000405": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000406": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000407": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000408": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000409": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000410": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent background"
+  }
+}
