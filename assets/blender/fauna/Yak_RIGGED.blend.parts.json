@@ -1,0 +1,38 @@
+{
+  "reconstruct_to": "Yak_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Yak_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "94915575d14466d130b985bd400dc0efab36ae81b4d198aae207a05038ecc292"
+    },
+    {
+      "path": "Yak_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "035af2667ac8c97468c919b45afdfa4c09169452fdf2a58897ba9a1f13629e55"
+    },
+    {
+      "path": "Yak_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "44195c4d372a8d112593e09ac51df656f7d7d2c69444e8a530906b8c50340ecb"
+    },
+    {
+      "path": "Yak_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "bac75b6fcfaa8c75e4212b3f2c0b2d540d291b917973428e47babb116739251b"
+    },
+    {
+      "path": "Yak_RIGGED.blend.part05",
+      "size": 3500000,
+      "sha256": "29aca4c2f9277c2e6938d118d5bf28857885dfa76e9e7363f3d03ea0df9a1d6e"
+    },
+    {
+      "path": "Yak_RIGGED.blend.part06",
+      "size": 969330,
+      "sha256": "68b4beee4f40d94d05525028ca55534bf3106ab84bbba1f14d762ec2eacedc9d"
+    }
+  ],
+  "size": 18469330,
+  "sha256": "b2cf8ee127c56a9fb79393561f08ed8f02d3d991b13871c4bde8dca6bd7ce494",
+  "note": "Lossless transport parts; join and verify before opening."
+}

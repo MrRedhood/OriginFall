@@ -1,0 +1,342 @@
+{
+  "pack": "Food Public Service 004",
+  "records": [
+    {
+      "id": "FOD-000125",
+      "name": "Refrigerated display counter",
+      "description": "outdoor-facing insulated market counter, sloping opaque blue-glass facade, closed service base and shelf divisions",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 354,
+          "vertices": 240
+        },
+        "R0": {
+          "triangles": 282,
+          "vertices": 192
+        },
+        "R1": {
+          "triangles": 222,
+          "vertices": 152
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 282,
+          "vertices": 470,
+          "surfaces": 1,
+          "mesh_sha256": "0fa971b0ff4068d9abfcd78dfa3c972535683b8545438a5fabd1308d48ac6c02",
+          "uv_and_position_sha256": "15ddbf7d3e854ba98721f1eaad6c16c619c79ef9222746aa9e2caf85e7bf9105",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.8392699956893921,
+            0.07999999821186066,
+            -0.41443198919296265
+          ],
+          "bounds_max": [
+            0.8392699956893921,
+            1.2940000295639038,
+            0.43459999561309814
+          ]
+        },
+        "R1": {
+          "triangles": 222,
+          "vertices": 370,
+          "surfaces": 1,
+          "mesh_sha256": "df1e6dc080247a7b594f14ae9543dc386c7f768a9f1f86a1dbc75a6958921cfe",
+          "uv_and_position_sha256": "0007d3cc4647b97014576b2441ac9dd63d1642ab9745d0e9b16518ee629d81ce",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.8392699956893921,
+            0.07999999821186066,
+            -0.41443198919296265
+          ],
+          "bounds_max": [
+            0.8392699956893921,
+            1.2940000295639038,
+            0.43459999561309814
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "display perishable ready-to-eat foods.",
+      "canonical_asset_spec": "era-appropriate silhouette with iron, steel, ceramic, glass, insulation, wiring; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "FOD-000132",
+      "name": "Fruit juice press",
+      "description": "portable lever-operated basket press silhouette, circular slatted barrel and collection tray",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 824,
+          "vertices": 494
+        },
+        "R0": {
+          "triangles": 540,
+          "vertices": 328
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 172
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 540,
+          "vertices": 532,
+          "surfaces": 1,
+          "mesh_sha256": "dd226837514755f512895fdd61c39f51312b62c2fd270652f2bf41c34db79a08",
+          "uv_and_position_sha256": "32d92de9d115f9e0ff06ec1cd5fbbe02780176b22dbdb0b0517874b99f3eb546",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5691947340965271,
+            0.0,
+            -0.37700000405311584
+          ],
+          "bounds_max": [
+            0.6503947377204895,
+            1.4371000528335571,
+            0.42601001262664795
+          ]
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 344,
+          "surfaces": 1,
+          "mesh_sha256": "6b5b3972de84b917c6ece9f59d66c949d95c04fb5cfe9d0765cd3b300ad4ddd9",
+          "uv_and_position_sha256": "1577080321cf65c8b956b47196161a2d483840930b61093513a520be67e6ff35",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5691947340965271,
+            0.0,
+            -0.37700000405311584
+          ],
+          "bounds_max": [
+            0.6503947377204895,
+            1.4371000528335571,
+            0.42601001262664795
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "extract juice from edible fruit.",
+      "canonical_asset_spec": "era-appropriate silhouette with clay, ceramic, copper, steel, glass; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "FOD-000136",
+      "name": "Public drinking-water fountain",
+      "description": "compact two-height public pedestal fountain with metal bowls and spout silhouettes",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 964,
+          "vertices": 512
+        },
+        "R0": {
+          "triangles": 588,
+          "vertices": 320
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 166
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 588,
+          "vertices": 478,
+          "surfaces": 1,
+          "mesh_sha256": "ac13e0b013a6a80a9c338582440be221a400aee814a11a5171d3b483fad384bd",
+          "uv_and_position_sha256": "32f9c649af281752e3191ccffdd20e16eb58a43b0723702115c957c37d9ba695",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.48586440086364746,
+            0.009999997913837433,
+            -0.23223190009593964
+          ],
+          "bounds_max": [
+            0.48716360330581665,
+            1.1592758893966675,
+            0.2161681056022644
+          ]
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 284,
+          "surfaces": 1,
+          "mesh_sha256": "ab8cc4be02ce6759a4749dff8a02831910f615fce07af94f37dac4523533080b",
+          "uv_and_position_sha256": "0b46589af8ac9da2659e7890b0715403406fde9e7186251865b09c0788f62526",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.47340649366378784,
+            0.009999997913837433,
+            -0.22960442304611206
+          ],
+          "bounds_max": [
+            0.48760372400283813,
+            1.15585458278656,
+            0.21232128143310547
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "provide potable drinking water.",
+      "canonical_asset_spec": "era-appropriate silhouette with clay, ceramic, copper, steel, glass; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        256,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "FOD-000147",
+      "name": "Solar thermal community kitchen",
+      "description": "outdoor collector on braced frame beside insulated thermal storage and communal cooking station; visual only",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "scope": "Exterior-visible functional object, representative art only. No new resource ID, ingredient/production result, gameplay or indoor building model. R2 canonical cull with simulation untouched.",
+      "lods": {
+        "MASTER": {
+          "triangles": 552,
+          "vertices": 352
+        },
+        "R0": {
+          "triangles": 336,
+          "vertices": 216
+        },
+        "R1": {
+          "triangles": 218,
+          "vertices": 142
+        },
+        "R2": {
+          "render": "CULLED",
+          "triangles": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 336,
+          "vertices": 476,
+          "surfaces": 1,
+          "mesh_sha256": "4bdd890cb049796f8d5cba23dcbfad36f1e7e64cc4a49e26d0b52deb86669de5",
+          "uv_and_position_sha256": "6f527e62ce5852daca9085674398fb1ab096795b3bcab348511dafffee3fe4e6",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.6824374198913574,
+            -0.011949094943702221,
+            -0.5978749990463257
+          ],
+          "bounds_max": [
+            1.322812557220459,
+            1.600000023841858,
+            0.6003749966621399
+          ]
+        },
+        "R1": {
+          "triangles": 218,
+          "vertices": 316,
+          "surfaces": 1,
+          "mesh_sha256": "d8383717ab3f13f6558e643c0d7a75fdd6eed138d4ccc37cd34c1210e80a8593",
+          "uv_and_position_sha256": "5bac21220d132af3febe742ba8acfded0e75192ea52072adafeb1c8bd8a7cde7",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.673437476158142,
+            -0.011949094943702221,
+            -0.5978749990463257
+          ],
+          "bounds_max": [
+            1.322812557220459,
+            1.600000023841858,
+            0.6003749966621399
+          ]
+        },
+        "R2": {
+          "triangles": 0,
+          "render": "CULLED per canonical FOD L2; no mesh or added asset; future simulation unchanged"
+        }
+      },
+      "canonical_function": "cook using stored solar thermal energy.",
+      "canonical_asset_spec": "era-appropriate silhouette with advanced composites, bioreactors, food-grade polymers; close-view food props, doors/handles, flames/steam or moving mechanisms where relevant; L1 simplified mesh and L2 no mesh with unchanged inventory simulation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, recipe inventory or gameplay; canonical function only.",
+      "icon_rect_px": [
+        384,
+        0,
+        128,
+        128
+      ]
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Exterior portable food preparation props only. One shared natural material atlas. R2 no mesh per source.",
+  "verification": {
+    "actual_godot_import": 8,
+    "unique_primary_r0_geometry": 4,
+    "zero_degenerate": true,
+    "materials": 1,
+    "images": 1,
+    "R0_budget": 900,
+    "R1_budget": 300,
+    "R2": "no mesh per canonical source",
+    "physical_android_fps": "Unmeasured; gameplay not implemented.",
+    "editable_source": "12 Blender meshes: 4 detailed masters, 8 runtime LODs, packed original 512×512 atlas verified by reopen.",
+    "visual_review": "Actual masters, Blender roundtrip R0/R1, reverse-side R0 and 32px projected views visually reviewed; transparent map/inventory atlas 4 icons. R2 culled per FOD spec.",
+    "glb_sha256": "d107343d68c7608d5f224d1bc82c6fbfba97ac0bf265adadd9c2cd55e2851c08",
+    "blend_sha256": "cd2366944cb63887fe5d9c9736a5ddd0fcf2b050c9af6debe6257676109ab60f"
+  },
+  "shared_visual_aliases": {},
+  "composite_existing_visuals": {
+    "FOD-000127": "BLD-000031 + FOD-000005/FOD-000110",
+    "FOD-000128": "BLD-000031 + FOD-000005",
+    "FOD-000131": "FOD-000094 + FOD-000113",
+    "FOD-000148": "FOD-000099 + FOD-000090",
+    "FOD-000150": "FOD-000082 + FOD-000090/FOD-000099"
+  }
+}

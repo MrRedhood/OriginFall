@@ -1,0 +1,630 @@
+{
+  "commit": "87396e86a42897af5dabe74dbe5e1993066f7fd3",
+  "tree": "23101e66cb978bd413ac520cbf43ad201fe775a5",
+  "registrySHA": "5daab5c98048db79befdc53c4921193c60e128b9",
+  "canonicalRows": 18024,
+  "metadata": {
+    "manifests": 119,
+    "counts": {
+      "BLD": {
+        "R0": {
+          "count": 690,
+          "min": 58,
+          "max": 2412,
+          "sum": 787673
+        },
+        "R1": {
+          "count": 690,
+          "min": 42,
+          "max": 788,
+          "sum": 285037
+        },
+        "R2": {
+          "count": 690,
+          "min": 20,
+          "max": 250,
+          "sum": 117049
+        }
+      },
+      "PLT": {
+        "R0": {
+          "count": 271,
+          "min": 32,
+          "max": 890,
+          "sum": 156946
+        },
+        "R1": {
+          "count": 271,
+          "min": 8,
+          "max": 300,
+          "sum": 53688
+        },
+        "R2": {
+          "count": 271,
+          "min": 2,
+          "max": 200,
+          "sum": 15887
+        }
+      },
+      "FAU": {
+        "R0": {
+          "count": 20,
+          "min": 1124,
+          "max": 1458,
+          "sum": 26073
+        },
+        "R1": {
+          "count": 20,
+          "min": 280,
+          "max": 446,
+          "sum": 6836
+        }
+      },
+      "CRP": {
+        "R0": {
+          "count": 22,
+          "min": 150,
+          "max": 878,
+          "sum": 11744
+        },
+        "R1": {
+          "count": 22,
+          "min": 49,
+          "max": 272,
+          "sum": 2519
+        },
+        "R2": {
+          "count": 22,
+          "min": 34,
+          "max": 186,
+          "sum": 1599
+        }
+      },
+      "FOD": {
+        "R0": {
+          "count": 10,
+          "min": 186,
+          "max": 788,
+          "sum": 5414
+        },
+        "R1": {
+          "count": 10,
+          "min": 76,
+          "max": 282,
+          "sum": 2174
+        },
+        "R2": {
+          "count": 10,
+          "min": 0,
+          "max": 0,
+          "sum": 0,
+          "culled": 10
+        }
+      }
+    },
+    "anomalies": [],
+    "missing": [],
+    "dup": [],
+    "missingPr": [],
+    "extra": [],
+    "missingRuntime": [],
+    "sourceMissing": [],
+    "unresolvedAlias": [],
+    "hashdups": [],
+    "faunaChecks": [
+      {
+        "id": "FAU-000005",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7373,
+        "hqPath": "assets/runtime/fauna/African_Leopard_HQ.glb",
+        "sourceParts": 2,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000003",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7630,
+        "hqPath": "assets/runtime/fauna/African_Lion_HQ.glb",
+        "sourceParts": 2,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000001",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 21,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7556,
+        "hqPath": "assets/runtime/fauna/African_Elephant_HQ.glb",
+        "sourceParts": 0,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000002",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 21,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7622,
+        "hqPath": "assets/runtime/fauna/Asian_Elephant_HQ.glb",
+        "sourceParts": 0,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000013",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 28,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6074,
+        "hqPath": "assets/runtime/fauna/Baboon_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000004",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7231,
+        "hqPath": "assets/runtime/fauna/Bengal_Tiger_HQ.glb",
+        "sourceParts": 2,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000008",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6396,
+        "hqPath": "assets/runtime/fauna/Brown_Bear_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000020",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 27,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7768,
+        "hqPath": "assets/runtime/fauna/Camel_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000017",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 25,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7072,
+        "hqPath": "assets/runtime/fauna/CapeBuffalo_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000012",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 24,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6926,
+        "hqPath": "assets/runtime/fauna/Chimpanzee_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000010",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7018,
+        "hqPath": "assets/runtime/fauna/Giant_Panda_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000014",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 26,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 5788,
+        "hqPath": "assets/runtime/fauna/Giraffe_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000011",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 24,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6742,
+        "hqPath": "assets/runtime/fauna/Gorilla_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000006",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6744,
+        "hqPath": "assets/runtime/fauna/Grey_Wolf_HQ.glb",
+        "sourceParts": 2,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000018",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 24,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7636,
+        "hqPath": "assets/runtime/fauna/Hippopotamus_HQ.glb",
+        "sourceParts": 5,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000009",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6008,
+        "hqPath": "assets/runtime/fauna/Polar_Bear_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000019",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 25,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7323,
+        "hqPath": "assets/runtime/fauna/Rhinoceros_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000007",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 23,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 6346,
+        "hqPath": "assets/runtime/fauna/Red_Fox_HQ.glb",
+        "sourceParts": 2,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000016",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 25,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7335,
+        "hqPath": "assets/runtime/fauna/Wildebeest_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      },
+      {
+        "id": "FAU-000015",
+        "clipCount": 15,
+        "motion": true,
+        "bones": 25,
+        "material": 2,
+        "images": 4,
+        "hqTriangles": 7912,
+        "hqPath": "assets/runtime/fauna/Zebra_HQ.glb",
+        "sourceParts": 4,
+        "missingOrSizeMismatchParts": []
+      }
+    ],
+    "missingHQ": [],
+    "evidenceCounts": {
+      "BLD": {
+        "packs": 69,
+        "withoutGodot": [],
+        "withoutReopen": [
+          "assets/qa/animal_byproduct_workshops_040_manifest.json",
+          "assets/qa/animal_fat_oil_works_038_manifest.json",
+          "assets/qa/animal_preservation_houses_037_manifest.json",
+          "assets/qa/animal_processing_shelters_036_manifest.json",
+          "assets/qa/animal_protein_processing_works_039_manifest.json",
+          "assets/qa/casting_foundries_023_manifest.json",
+          "assets/qa/clay_preparation_026_manifest.json",
+          "assets/qa/crop_baking_houses_034_manifest.json",
+          "assets/qa/crop_food_packaging_works_035_manifest.json",
+          "assets/qa/crop_grinding_mills_032_manifest.json",
+          "assets/qa/dyeing_houses_044_manifest.json",
+          "assets/qa/fermentation_houses_033_manifest.json",
+          "assets/qa/fiber_preparation_houses_041_manifest.json",
+          "assets/qa/forging_workshops_024_manifest.json",
+          "assets/qa/grain_cleaning_mills_031_manifest.json",
+          "assets/qa/kiln_complexes_027_manifest.json",
+          "assets/qa/masonry_brickworks_028_manifest.json",
+          "assets/qa/masonry_works_030_manifest.json",
+          "assets/qa/metal_refining_022_manifest.json",
+          "assets/qa/metal_finishing_025_manifest.json",
+          "assets/qa/spinning_workshops_042_manifest.json",
+          "assets/qa/textile_finishing_works_045_manifest.json",
+          "assets/qa/tile_workshops_029_manifest.json",
+          "assets/qa/weaving_halls_043_manifest.json",
+          "assets/qa/wood_cutting_mills_048_manifest.json",
+          "assets/qa/wood_drying_houses_047_manifest.json",
+          "assets/qa/wood_pressing_works_049_manifest.json",
+          "assets/qa/wood_sorting_yards_046_manifest.json"
+        ],
+        "atlas": [
+          "\"valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures\"",
+          "\"valid glTF2, 50 named meshes; 1 shared material, 2 atlas textures\""
+        ]
+      },
+      "PLT": {
+        "packs": 27,
+        "withoutGodot": [],
+        "withoutReopen": [],
+        "atlas": [
+          "2",
+          "3"
+        ]
+      },
+      "FAU": {
+        "packs": 20,
+        "withoutGodot": [],
+        "withoutReopen": [],
+        "atlas": [
+          "[2,4]"
+        ]
+      },
+      "CRP": {
+        "packs": 2,
+        "withoutGodot": [],
+        "withoutReopen": [],
+        "atlas": [
+          "1",
+          "2"
+        ]
+      },
+      "FOD": {
+        "packs": 1,
+        "withoutGodot": [],
+        "withoutReopen": [],
+        "atlas": [
+          "1"
+        ]
+      }
+    },
+    "currentPrimary": 1013,
+    "aliases": 199,
+    "composite": [
+      {
+        "id": "FOD-000011",
+        "components": [
+          "BLD-000008",
+          "BLD-000031"
+        ],
+        "fieldsEmpty": true
+      }
+    ],
+    "invalidComposite": [],
+    "otherNonPendingStatuses": [
+      [
+        "COMPOSITE_EXISTING_VISUALS",
+        "FOD-000011",
+        "",
+        ""
+      ]
+    ],
+    "primaryByFamily": {
+      "BLD": 690,
+      "PLT": 271,
+      "FAU": 20,
+      "CRP": 22,
+      "FOD": 10
+    },
+    "aliasByFamily": {
+      "CRP": 171,
+      "FOD": 6,
+      "PLT": 22
+    }
+  },
+  "allActualGLBs": 143,
+  "expectedGLBs": 143,
+  "reusedExactByteEvidence": 135,
+  "newOrChangedFilesRead": 8,
+  "actualMeshNodes": 6044,
+  "runtimeFailures": [],
+  "runtimeMismatch": [],
+  "iconMissing": [],
+  "iconAtlasErrors": [],
+  "textureStats": {
+    "BLD": {
+      "files": 73,
+      "imageReferences": 146,
+      "uniqueEncodedImageHashes": 21,
+      "duplicateReferences": 125,
+      "unknownTextures": [],
+      "dimensions": {
+        "512x512": 73,
+        "1024x1024": 73
+      },
+      "rawRGBA8AllRefMiB": 365,
+      "hypotheticalUniqueEncodedRGBA8MiB": 54,
+      "estimatedFullMipReferenceMiB": 486.6666666666667,
+      "encodedBytesAll": 52947409,
+      "encodedBytesUnique": 7433524,
+      "hashSizeErrors": []
+    },
+    "PLT": {
+      "files": 27,
+      "imageReferences": 71,
+      "uniqueEncodedImageHashes": 71,
+      "duplicateReferences": 0,
+      "unknownTextures": [],
+      "dimensions": {
+        "512x512": 18,
+        "2048x1024": 28,
+        "1024x512": 16,
+        "768x768": 9
+      },
+      "rawRGBA8AllRefMiB": 294.25,
+      "hypotheticalUniqueEncodedRGBA8MiB": 294.25,
+      "estimatedFullMipReferenceMiB": 392.3333333333333,
+      "encodedBytesAll": 39172607,
+      "encodedBytesUnique": 39172607,
+      "hashSizeErrors": []
+    },
+    "CRP": {
+      "files": 2,
+      "imageReferences": 3,
+      "uniqueEncodedImageHashes": 3,
+      "duplicateReferences": 0,
+      "unknownTextures": [],
+      "dimensions": {
+        "1024x1280": 2,
+        "1024x512": 1
+      },
+      "rawRGBA8AllRefMiB": 12,
+      "hypotheticalUniqueEncodedRGBA8MiB": 12,
+      "estimatedFullMipReferenceMiB": 16,
+      "encodedBytesAll": 609572,
+      "encodedBytesUnique": 609572,
+      "hashSizeErrors": []
+    },
+    "FOD": {
+      "files": 1,
+      "imageReferences": 1,
+      "uniqueEncodedImageHashes": 1,
+      "duplicateReferences": 0,
+      "unknownTextures": [],
+      "dimensions": {
+        "1024x1024": 1
+      },
+      "rawRGBA8AllRefMiB": 4,
+      "hypotheticalUniqueEncodedRGBA8MiB": 4,
+      "estimatedFullMipReferenceMiB": 5.333333333333333,
+      "encodedBytesAll": 267100,
+      "encodedBytesUnique": 267100,
+      "hashSizeErrors": []
+    },
+    "FAU_mobile": {
+      "files": 20,
+      "imageReferences": 80,
+      "uniqueEncodedImageHashes": 80,
+      "duplicateReferences": 0,
+      "unknownTextures": [],
+      "dimensions": {
+        "768x768": 40,
+        "256x256": 40
+      },
+      "rawRGBA8AllRefMiB": 100,
+      "hypotheticalUniqueEncodedRGBA8MiB": 100,
+      "estimatedFullMipReferenceMiB": 133.33333333333334,
+      "encodedBytesAll": 22106544,
+      "encodedBytesUnique": 22106544,
+      "hashSizeErrors": []
+    },
+    "FAU_HQ": {
+      "files": 20,
+      "imageReferences": 40,
+      "uniqueEncodedImageHashes": 40,
+      "duplicateReferences": 0,
+      "unknownTextures": [],
+      "dimensions": {
+        "1024x1024": 40
+      },
+      "rawRGBA8AllRefMiB": 160,
+      "hypotheticalUniqueEncodedRGBA8MiB": 160,
+      "estimatedFullMipReferenceMiB": 213.33333333333334,
+      "encodedBytesAll": 25556264,
+      "encodedBytesUnique": 25556264,
+      "hashSizeErrors": []
+    },
+    "MobileOnly": {
+      "files": 123,
+      "imageReferences": 301,
+      "uniqueEncodedImageHashes": 176,
+      "duplicateReferences": 125,
+      "unknownTextures": [],
+      "dimensions": {
+        "768x768": 49,
+        "256x256": 40,
+        "512x512": 91,
+        "1024x1024": 74,
+        "2048x1024": 28,
+        "1024x512": 17,
+        "1024x1280": 2
+      },
+      "rawRGBA8AllRefMiB": 775.25,
+      "hypotheticalUniqueEncodedRGBA8MiB": 464.25,
+      "estimatedFullMipReferenceMiB": 1033.6666666666667,
+      "encodedBytesAll": 115103232,
+      "encodedBytesUnique": 69589347,
+      "hashSizeErrors": []
+    },
+    "All": {
+      "files": 143,
+      "imageReferences": 341,
+      "uniqueEncodedImageHashes": 216,
+      "duplicateReferences": 125,
+      "unknownTextures": [],
+      "dimensions": {
+        "768x768": 49,
+        "256x256": 40,
+        "1024x1024": 114,
+        "512x512": 91,
+        "2048x1024": 28,
+        "1024x512": 17,
+        "1024x1280": 2
+      },
+      "rawRGBA8AllRefMiB": 935.25,
+      "hypotheticalUniqueEncodedRGBA8MiB": 624.25,
+      "estimatedFullMipReferenceMiB": 1247,
+      "encodedBytesAll": 140659496,
+      "encodedBytesUnique": 95145611,
+      "hashSizeErrors": []
+    },
+    "plantSprays": {
+      "references": 27,
+      "uniqueHashes": 27,
+      "dimensions": [
+        "2048x1024"
+      ]
+    }
+  },
+  "scope": "Asset-file audit: actual GLB JSON accessor counts and encoded texture SHA256, recorded Godot/degenerate evidence. No new physical FPS, GPU compression, scene draw calls, overdraw or PSS measured."
+}

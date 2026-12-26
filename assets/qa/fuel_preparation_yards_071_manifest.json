@@ -1,0 +1,1572 @@
+{
+  "pack": "Fuel Preparation Yards 071",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000701",
+      "name": "Wood Fuel Preparation Yard",
+      "geometry_signature": "Open timber sorting shelter with offset gabled service room and log piles",
+      "material": "shared fuel preparation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000701 Wood Fuel Preparation Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000701_MASTER",
+          "triangles": 1724,
+          "vertices": 3534
+        },
+        "R0": {
+          "object": "BLD-000701_R0",
+          "triangles": 1184,
+          "vertices": 2334
+        },
+        "R1": {
+          "object": "BLD-000701_R1",
+          "triangles": 450,
+          "vertices": 870
+        },
+        "R2": {
+          "object": "BLD-000701_R2",
+          "triangles": 140,
+          "vertices": 280
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000701_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000701_damaged",
+          "triangles": 446
+        },
+        "ruined": {
+          "object": "BLD-000701_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1184,
+          "vertices": 2334,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.11484289169311523,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.166589260101318,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1cb89b8237d4c235a4c94ee4685147bc8500ae5e896e6a6eb6bc885bae81150a"
+        },
+        "R1": {
+          "triangles": 450,
+          "vertices": 870,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.11484289169311523,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.174858093261719,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "625a95ac7def45e2b7f92f1413123fc1ea4985e45446a964cdd833a43e9a8d9c"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.174858093261719,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e9a350394fde49b5e8a12926c4d4926bf370b2594688b3107a4b377085ad4b3"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.0399999618530273,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7cfc2436cd0353e4d9a383da49c0925af8b5f0538123c1d1c55b60453f5ad128"
+        },
+        "damaged": {
+          "triangles": 446,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.11484289169311523,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.0654616355896,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "19800e97c28c1d4cde9cc134f6de1ef9e177783d830e6df0739d6463ca3c6671"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            0.6399999856948853,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "db1973b3429439933beadc800fa2ddec8e23bd24205a382e285ae6bed37e41f1"
+        }
+      }
+    },
+    {
+      "id": "BLD-000702",
+      "name": "Charcoal Fuel Preparation Yard",
+      "geometry_signature": "Curved roof charcoal receiving shed with dark stockpile and weather-protected bundles",
+      "material": "shared fuel preparation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000702 Charcoal Fuel Preparation Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000702_MASTER",
+          "triangles": 974,
+          "vertices": 1910
+        },
+        "R0": {
+          "object": "BLD-000702_R0",
+          "triangles": 890,
+          "vertices": 1742
+        },
+        "R1": {
+          "object": "BLD-000702_R1",
+          "triangles": 329,
+          "vertices": 645
+        },
+        "R2": {
+          "object": "BLD-000702_R2",
+          "triangles": 80,
+          "vertices": 154
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000702_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000702_damaged",
+          "triangles": 317
+        },
+        "ruined": {
+          "object": "BLD-000702_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 890,
+          "vertices": 1742,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.928999900817871,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eca4fa2ad6dacaf6e4e7794e5ee350cda023150f3de6d67a965a0f89dd8f7f4f"
+        },
+        "R1": {
+          "triangles": 329,
+          "vertices": 645,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.928999900817871,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1609249e3c809c834f5350e585656a5567eee0c023485d6ddfb0f19946210831"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 154,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.6454832553863525,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b2cb385fcea1178588245b80e60847171a7e370f7bf98a43c08a9ea64c4dbcdc"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            2.777690887451172,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e43163e38b562cdc4deacf475ae6ac4a595323089033555d424593abae8ccebd"
+        },
+        "damaged": {
+          "triangles": 317,
+          "vertices": 619,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.928999900817871,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d74fd5120fc011082c907be92082348d4aea705918eb4266591011eb6ddf4b09"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.6399999856948853,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2dbdbd58c526d9132d63e0477eb08b53aa039a01581363be5b73238c4e736a90"
+        }
+      }
+    },
+    {
+      "id": "BLD-000703",
+      "name": "Coal Fuel Preparation Yard",
+      "geometry_signature": "Long sawtooth coal shed, outdoor coal mounds and high cargo bridge",
+      "material": "shared fuel preparation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000703 Coal Fuel Preparation Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000703_MASTER",
+          "triangles": 634,
+          "vertices": 1234
+        },
+        "R0": {
+          "object": "BLD-000703_R0",
+          "triangles": 634,
+          "vertices": 1234
+        },
+        "R1": {
+          "object": "BLD-000703_R1",
+          "triangles": 376,
+          "vertices": 748
+        },
+        "R2": {
+          "object": "BLD-000703_R2",
+          "triangles": 74,
+          "vertices": 152
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000703_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-000703_damaged",
+          "triangles": 374
+        },
+        "ruined": {
+          "object": "BLD-000703_ruined",
+          "triangles": 161
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 634,
+          "vertices": 1234,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.53000020980835,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b12fc2ec184952d595fcd70c48861cf0650ba77bf2b52f4a888bc6020f44e0d"
+        },
+        "R1": {
+          "triangles": 376,
+          "vertices": 748,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.53000020980835,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "09b66f9e7b050355bbe46f439439b067159615b5db818782cc0f2baeb8dbebbc"
+        },
+        "R2": {
+          "triangles": 74,
+          "vertices": 152,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.53000020980835,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85923646e36fbf32ca8186428cdfa105cf39f0119b9fff9cfaec3e67447151cd"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.7012829780578613,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "efc64906f27e7b09ecc4c33ff8ec9da1354cc83ddee738c79ba17fe25244e36c"
+        },
+        "damaged": {
+          "triangles": 374,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.53000020980835,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1831495138d320b2668d4f61767c89cdb40a1e1cdfeaf5f0277d845c4289a8d9"
+        },
+        "ruined": {
+          "triangles": 161,
+          "vertices": 307,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            0.6399999856948853,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8c7a0055c104e31bdc0f1ada817503fb2e476d9c59d1ef80f47ca398413f6a9c"
+        }
+      }
+    },
+    {
+      "id": "BLD-000704",
+      "name": "Oil Fuel Preparation Yard",
+      "geometry_signature": "Stepped oil logistics hall and horizontal opaque cargo shells",
+      "material": "shared fuel preparation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000704 Oil Fuel Preparation Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000704_MASTER",
+          "triangles": 1006,
+          "vertices": 1930
+        },
+        "R0": {
+          "object": "BLD-000704_R0",
+          "triangles": 994,
+          "vertices": 1906
+        },
+        "R1": {
+          "object": "BLD-000704_R1",
+          "triangles": 400,
+          "vertices": 790
+        },
+        "R2": {
+          "object": "BLD-000704_R2",
+          "triangles": 108,
+          "vertices": 216
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000704_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-000704_damaged",
+          "triangles": 424
+        },
+        "ruined": {
+          "object": "BLD-000704_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 994,
+          "vertices": 1906,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.414999961853027,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b82aae20bcf894a10f25d3bc4230cb3501b8aca46a32b0078c3fa07f188ec45"
+        },
+        "R1": {
+          "triangles": 400,
+          "vertices": 790,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.414999961853027,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c09e6743f7843060ff25a90e2af6d44dc3776e654e80567ada621ed66839213"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.414999961853027,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc41d98ba5daf2a3557c9a3780c60d7e5c57c788ae34d268c9b248b2f9717c93"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            3.396723985671997,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "46cac34d7afbc6eeb7072ba675818ba1613af43812a6a756a36f1d8e7fff7626"
+        },
+        "damaged": {
+          "triangles": 424,
+          "vertices": 838,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            4.414999961853027,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d764f4d77657a79ffbbf71dfcb0304b5307d3c98c9469da4f79a9ffa4d745ddc"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.5,
+            0.6399999856948853,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "786b7c2213f8b84e4a12e678781381b0c23501708fe0addd07e2350e65001f61"
+        }
+      }
+    },
+    {
+      "id": "BLD-000705",
+      "name": "Natural Gas Fuel Preparation Yard",
+      "geometry_signature": "Tall paired natural gas logistics buildings and generic enclosed cylindrical cargo",
+      "material": "shared fuel preparation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000705 Natural Gas Fuel Preparation Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000705_MASTER",
+          "triangles": 1514,
+          "vertices": 2928
+        },
+        "R0": {
+          "object": "BLD-000705_R0",
+          "triangles": 1502,
+          "vertices": 2904
+        },
+        "R1": {
+          "object": "BLD-000705_R1",
+          "triangles": 368,
+          "vertices": 726
+        },
+        "R2": {
+          "object": "BLD-000705_R2",
+          "triangles": 150,
+          "vertices": 302
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000705_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000705_damaged",
+          "triangles": 392
+        },
+        "ruined": {
+          "object": "BLD-000705_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1502,
+          "vertices": 2904,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.205048561096191,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c5513ee8ffa3e99ea0dfa8b5810931d3c76a6816762e348b2e9b8ba4f0954537"
+        },
+        "R1": {
+          "triangles": 368,
+          "vertices": 726,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.203622341156006,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c47e0032e09a7aa5b441763d36780a48ffb345fcfc4c7aa7ec9fe78144f0e1e"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.203622341156006,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7795d5891c0ae61143d05dadd655330d42825580b41db81a7096ea5b858df21"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.828397274017334,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ad14389b053a4a108bf7336c569f80319389d1101657d4cba6ef41649c86f9a"
+        },
+        "damaged": {
+          "triangles": 392,
+          "vertices": 774,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.203622341156006,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "30b259c5c989933728c35490cfda680095c9bc99e6dc84ab43831209408ca7e4"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.6399999856948853,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a48c47274dfb8c84236269c0baa791367c3456fa05151e31c657247e8ab7291e"
+        }
+      }
+    },
+    {
+      "id": "BLD-000706",
+      "name": "Hydropower Fuel Preparation Yard",
+      "geometry_signature": "Riverside hipped hydropower equipment transport shed and open loading chamber",
+      "material": "shared fuel preparation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000706 Hydropower Fuel Preparation Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000706_MASTER",
+          "triangles": 984,
+          "vertices": 1938
+        },
+        "R0": {
+          "object": "BLD-000706_R0",
+          "triangles": 948,
+          "vertices": 1866
+        },
+        "R1": {
+          "object": "BLD-000706_R1",
+          "triangles": 398,
+          "vertices": 786
+        },
+        "R2": {
+          "object": "BLD-000706_R2",
+          "triangles": 140,
+          "vertices": 282
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000706_frame",
+          "triangles": 384
+        },
+        "damaged": {
+          "object": "BLD-000706_damaged",
+          "triangles": 405
+        },
+        "ruined": {
+          "object": "BLD-000706_ruined",
+          "triangles": 216
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 948,
+          "vertices": 1866,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            4.7538580894470215,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88e81437ed3b83dced2f3cb77234f1cde753aa037d59453574308a1325e892b2"
+        },
+        "R1": {
+          "triangles": 398,
+          "vertices": 786,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            4.753651142120361,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d58ffb4f37a52d38f297fe79b005603067bf21c5ff84a9afe8b3f4fc32afd55b"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            4.753651142120361,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "33eedcf5434819328b921ed8d39bc5043e024c13134764a5dcbfa8ca6f8ec50c"
+        },
+        "frame": {
+          "triangles": 384,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            3.440000057220459,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b1e6effdcf0835b688f9080feef9029f4fd5746c89185df94103581dea3c2999"
+        },
+        "damaged": {
+          "triangles": 405,
+          "vertices": 799,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            4.753651142120361,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "03f9ee6f3b9c9d1b85e25aee5e69c35a575f434821eb370c02d481293c03be97"
+        },
+        "ruined": {
+          "triangles": 216,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            0.6399999856948853,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18b94699524d2c47e945ee52352bbbcb84bf5d51b6daf6b55561e3c2b9554a57"
+        }
+      }
+    },
+    {
+      "id": "BLD-000707",
+      "name": "Wind Fuel Preparation Yard",
+      "geometry_signature": "Elongated vaulted wind maintenance hall and staged blade components",
+      "material": "shared fuel preparation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000707 Wind Fuel Preparation Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000707_MASTER",
+          "triangles": 846,
+          "vertices": 1670
+        },
+        "R0": {
+          "object": "BLD-000707_R0",
+          "triangles": 762,
+          "vertices": 1502
+        },
+        "R1": {
+          "object": "BLD-000707_R1",
+          "triangles": 266,
+          "vertices": 522
+        },
+        "R2": {
+          "object": "BLD-000707_R2",
+          "triangles": 94,
+          "vertices": 184
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000707_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000707_damaged",
+          "triangles": 252
+        },
+        "ruined": {
+          "object": "BLD-000707_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 762,
+          "vertices": 1502,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            13.0,
+            4.448075771331787,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb88ab7c052f4bb25c703057253604329b58193ae7b2498d369cd3d5cdfb5403"
+        },
+        "R1": {
+          "triangles": 266,
+          "vertices": 522,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            13.0,
+            4.451303005218506,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d402a5a7325d6b287e2fd8d62bfc81ec21cd1c94849807505f688a22110e386"
+        },
+        "R2": {
+          "triangles": 94,
+          "vertices": 184,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            13.0,
+            4.40277099609375,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a896f824f7ae1558ff22e8c04229239e3eda7cc49cc6a4c1bc421fd59dbfd8b4"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            13.0,
+            3.535888910293579,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "927e71948b53e409ec3c5bc75c7fdde0a5d877af5f3d14fe2514746b525c2249"
+        },
+        "damaged": {
+          "triangles": 252,
+          "vertices": 494,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            13.0,
+            4.451303005218506,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f71fc96b148d65d47cc6f19135a8da479e3f08964c59545027c54dca01529800"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            13.0,
+            0.6399999856948853,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa71509dd7dad248d1c846f6fbc3b9227f0ad446ed4fbc71ff990de905f39034"
+        }
+      }
+    },
+    {
+      "id": "BLD-000708",
+      "name": "Solar Fuel Preparation Yard",
+      "geometry_signature": "Solar butterfly-roof staging canopy with low control office and tilted module racks",
+      "material": "shared fuel preparation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000708 Solar Fuel Preparation Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000708_MASTER",
+          "triangles": 894,
+          "vertices": 1770
+        },
+        "R0": {
+          "object": "BLD-000708_R0",
+          "triangles": 894,
+          "vertices": 1770
+        },
+        "R1": {
+          "object": "BLD-000708_R1",
+          "triangles": 450,
+          "vertices": 900
+        },
+        "R2": {
+          "object": "BLD-000708_R2",
+          "triangles": 154,
+          "vertices": 308
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000708_frame",
+          "triangles": 372
+        },
+        "damaged": {
+          "object": "BLD-000708_damaged",
+          "triangles": 460
+        },
+        "ruined": {
+          "object": "BLD-000708_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 894,
+          "vertices": 1770,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            12.0,
+            3.700000047683716,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3007b3563dbe260542a892632f76150d35efb965b6a149055d70c32f8bbcab51"
+        },
+        "R1": {
+          "triangles": 450,
+          "vertices": 900,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            12.0,
+            3.700000047683716,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4e1e4adfc0f36d59fd2ec738a01b7b7c2bd64f9cf05611d0bfa256e0a3720076"
+        },
+        "R2": {
+          "triangles": 154,
+          "vertices": 308,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            12.0,
+            3.700000047683716,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d90a45d8b3a298a1cfed66190436825754e47a8655d61db4cd76be4af0407628"
+        },
+        "frame": {
+          "triangles": 372,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            12.0,
+            2.8907296657562256,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c059ef1297523ce7d7e239896b3f970f4a4816314a6bf5bb96359b0cb2565d52"
+        },
+        "damaged": {
+          "triangles": 460,
+          "vertices": 920,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            12.0,
+            3.700000047683716,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ae0f8f186c19785c880a8906742d4f6b2e5fcbb7e5c71872c57b73851f7a9acc"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            12.0,
+            0.6399999856948853,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9cb76c9b78dd5267cff1e552dedc5320cf184067a6c0678834aaf08f2fc4ccf4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000709",
+      "name": "Geothermal Fuel Preparation Yard",
+      "geometry_signature": "Geothermal steep insulated workshop and polygon annex with inert cargo segments",
+      "material": "shared fuel preparation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000709 Geothermal Fuel Preparation Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000709_MASTER",
+          "triangles": 586,
+          "vertices": 1134
+        },
+        "R0": {
+          "object": "BLD-000709_R0",
+          "triangles": 586,
+          "vertices": 1134
+        },
+        "R1": {
+          "object": "BLD-000709_R1",
+          "triangles": 362,
+          "vertices": 726
+        },
+        "R2": {
+          "object": "BLD-000709_R2",
+          "triangles": 98,
+          "vertices": 204
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000709_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000709_damaged",
+          "triangles": 356
+        },
+        "ruined": {
+          "object": "BLD-000709_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 586,
+          "vertices": 1134,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            7.23799991607666,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "35278b2159f2a372cb20a411bcae8e8765bdb1aabdf9676bdca9b4cf7bad4335"
+        },
+        "R1": {
+          "triangles": 362,
+          "vertices": 726,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            7.23799991607666,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "da1ba1439a01673bedc87c8d90e70d104334077d945db831811d172bfcab3a1b"
+        },
+        "R2": {
+          "triangles": 98,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            7.23799991607666,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84c62b3bb8b9e659e9845ee3d37a73feada6f74c6666d031a6cbc907ad1f769c"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            3.050973892211914,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6a61618b29e58c589bee3124b37ce5a47264ef48f66d145f2d0f81b01e55ec6"
+        },
+        "damaged": {
+          "triangles": 356,
+          "vertices": 712,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            7.23799991607666,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "22c61f8cd5b19c855736a02563b7fbc60190e197585ddc3555d1f727e594ce68"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            0.6399999856948853,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6390298ec390b6007f30ffa1e9dd9863fdecccdaf769bee92b1c7d6879dfa713"
+        }
+      }
+    },
+    {
+      "id": "BLD-000710",
+      "name": "Nuclear Fuel Preparation Yard",
+      "geometry_signature": "Civil nuclear energy logistics sealed stepped receiving hall, gate office and opaque generic containers",
+      "material": "shared fuel preparation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000710 Nuclear Fuel Preparation Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000710_MASTER",
+          "triangles": 1076,
+          "vertices": 2134
+        },
+        "R0": {
+          "object": "BLD-000710_R0",
+          "triangles": 1076,
+          "vertices": 2134
+        },
+        "R1": {
+          "object": "BLD-000710_R1",
+          "triangles": 488,
+          "vertices": 976
+        },
+        "R2": {
+          "object": "BLD-000710_R2",
+          "triangles": 180,
+          "vertices": 360
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000710_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000710_damaged",
+          "triangles": 524
+        },
+        "ruined": {
+          "object": "BLD-000710_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1076,
+          "vertices": 2134,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.215000152587891,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "110ab88e9e7ff297e53f0cf264a268de06d5398fc1c2900701d1b57af42a1b58"
+        },
+        "R1": {
+          "triangles": 488,
+          "vertices": 976,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.215000152587891,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1b572cc5d8a75b9735d868d43059efc773de074f0b97d59045d1e132df643287"
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.215000152587891,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8ca97b56374a8d1b4155af1e441210f9741602c3ef74fd9417e8e41216948f38"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.196723937988281,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "354300cdc39768fa94710effea228abc30f58fd2a14d6a43db12bacdccd9dba6"
+        },
+        "damaged": {
+          "triangles": 524,
+          "vertices": 1048,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.215000152587891,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73eb66780dd2414b6a2e62df1bb2cb8306392d3645348fb4c9ccccbc638810b8"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            0.6399999856948853,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "90bcb0b88de90995f79bd9f3582b347fdc44c34a3af159463530aa99697f5aba"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000701\u2013000710",
+    "design_scope": "Exterior only; energy-source-specific exterior logistics and equipment staging visual proxies are illustrative visual assets; no energy production, fuel handling process or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Fuel_Preparation_Yards_071_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000701": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000702": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000703": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000704": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000705": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000706": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000707": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000708": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000709": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000710": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

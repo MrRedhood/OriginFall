@@ -1,0 +1,1572 @@
+{
+  "pack": "Water Distribution Hubs 070",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000691",
+      "name": "River Distribution Hub",
+      "geometry_signature": "River L-shaped brick shore office and branched bankside distribution court",
+      "material": "shared water distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000691 River Distribution Hub",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000691_MASTER",
+          "triangles": 2868,
+          "vertices": 6000
+        },
+        "R0": {
+          "object": "BLD-000691_R0",
+          "triangles": 2170,
+          "vertices": 4326
+        },
+        "R1": {
+          "object": "BLD-000691_R1",
+          "triangles": 634,
+          "vertices": 1212
+        },
+        "R2": {
+          "object": "BLD-000691_R2",
+          "triangles": 140,
+          "vertices": 282
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000691_frame",
+          "triangles": 504
+        },
+        "damaged": {
+          "object": "BLD-000691_damaged",
+          "triangles": 654
+        },
+        "ruined": {
+          "object": "BLD-000691_ruined",
+          "triangles": 224
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 2170,
+          "vertices": 4326,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.478016376495361,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c048e296760add5fefe8e9714a931b4449bb31ee2be76868e2ceabe3f23d12c"
+        },
+        "R1": {
+          "triangles": 634,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.471216201782227,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7762952469fae4d2f6a0e5abb5b1616ce731669122d8e6feb8a5cd804b4428ab"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.471216201782227,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a53d5e51e1ac408101cc9e755d767298e1e07d73fe06d971f34be490d12f5bc2"
+        },
+        "frame": {
+          "triangles": 504,
+          "vertices": 978,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            3.2290306091308594,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29a9d348832d8c39b2f20f418e8b3f0a808db52e06c63fed90bb9b02c0fc108b"
+        },
+        "damaged": {
+          "triangles": 654,
+          "vertices": 1254,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            4.360320568084717,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2083527dbfdb52c2b5b9ec508e652a89230fbccbeeb07a018636e013c352ff14"
+        },
+        "ruined": {
+          "triangles": 224,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -11.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.5,
+            0.6100000143051147,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b0170208e1ad727f09afceb2235e01d195db0a59604e289eb8aeb71dfaad2f43"
+        }
+      }
+    },
+    {
+      "id": "BLD-000692",
+      "name": "Lake Distribution Hub",
+      "geometry_signature": "Polygonal lake valve pavilion with fan-shaped radial connection yard",
+      "material": "shared water distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000692 Lake Distribution Hub",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000692_MASTER",
+          "triangles": 1308,
+          "vertices": 2526
+        },
+        "R0": {
+          "object": "BLD-000692_R0",
+          "triangles": 1284,
+          "vertices": 2478
+        },
+        "R1": {
+          "object": "BLD-000692_R1",
+          "triangles": 672,
+          "vertices": 1290
+        },
+        "R2": {
+          "object": "BLD-000692_R2",
+          "triangles": 150,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000692_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-000692_damaged",
+          "triangles": 673
+        },
+        "ruined": {
+          "object": "BLD-000692_ruined",
+          "triangles": 240
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1284,
+          "vertices": 2478,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.0,
+            4.832499980926514,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4221d8ba38ce1096dc1b93406423665558aa11dfa19d5e05bd0e5909f55cec2a"
+        },
+        "R1": {
+          "triangles": 672,
+          "vertices": 1290,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.0,
+            4.832499980926514,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bae54a85c099f9c81b5616eb3e9becd92571c5a4b7c1aa504c2bb60ce8aa34c6"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.0,
+            4.832499980926514,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12a7fb5bef57463b2bee9f7eadacf4c41d1916e020c8132632a9ac388826ae06"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 630,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.0,
+            3.109999895095825,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f4bb670b5404c9cb054e04f8afeea72f8be380c8f800b70dee2880e1775764f9"
+        },
+        "damaged": {
+          "triangles": 673,
+          "vertices": 1289,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.0,
+            4.832499980926514,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3dc4799ab272e4f501c1e2a4e9d0ca195de55ee3167b5149e5e34807f0325e5"
+        },
+        "ruined": {
+          "triangles": 240,
+          "vertices": 462,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            10.0,
+            0.6100000143051147,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fd1d8706606e7dfd520ef1e8d85592fb27246db77d6ac7881a2eb683345de2c4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000693",
+      "name": "Groundwater Distribution Hub",
+      "geometry_signature": "Groundwater tall stepped tower and low service wing, orthogonal valve yard",
+      "material": "shared water distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000693 Groundwater Distribution Hub",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000693_MASTER",
+          "triangles": 1152,
+          "vertices": 2218
+        },
+        "R0": {
+          "object": "BLD-000693_R0",
+          "triangles": 1152,
+          "vertices": 2218
+        },
+        "R1": {
+          "object": "BLD-000693_R1",
+          "triangles": 556,
+          "vertices": 1084
+        },
+        "R2": {
+          "object": "BLD-000693_R2",
+          "triangles": 216,
+          "vertices": 432
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000693_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000693_damaged",
+          "triangles": 604
+        },
+        "ruined": {
+          "object": "BLD-000693_ruined",
+          "triangles": 196
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1152,
+          "vertices": 2218,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.679999828338623,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d23fe1c463a5150849478a07bbc107ecd016d99de5f0d930fe4355ee90266fc1"
+        },
+        "R1": {
+          "triangles": 556,
+          "vertices": 1084,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.679999828338623,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18dc63c2773cb325c7df6c6d6aed632bf7ca4943c1d2f587d6bfbacf410d382a"
+        },
+        "R2": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.679999828338623,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d954c904699a62ad9edfe93c24f1bdeb45a33533af0af4afe6f94d1df174c26e"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            3.6967239379882812,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bed0befadb55c121ae3b7f3371714eed75eb38df98f8ff2f3077d9a1be301395"
+        },
+        "damaged": {
+          "triangles": 604,
+          "vertices": 1180,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.824999809265137,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d02fe6b097b76b4b3584a9e9c7b65d619a6609e226786d43a43705bb00e555a"
+        },
+        "ruined": {
+          "triangles": 196,
+          "vertices": 378,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            0.6100000143051147,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac48e8233b680c5cb8fd0d614d0500f10c69665365821e5a7d6f80581c392672"
+        }
+      }
+    },
+    {
+      "id": "BLD-000694",
+      "name": "Rainwater Distribution Hub",
+      "geometry_signature": "Rainwater butterfly filling canopy and paired side rooms, outdoor dispensing stands",
+      "material": "shared water distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000694 Rainwater Distribution Hub",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000694_MASTER",
+          "triangles": 792,
+          "vertices": 1508
+        },
+        "R0": {
+          "object": "BLD-000694_R0",
+          "triangles": 792,
+          "vertices": 1508
+        },
+        "R1": {
+          "object": "BLD-000694_R1",
+          "triangles": 576,
+          "vertices": 1100
+        },
+        "R2": {
+          "object": "BLD-000694_R2",
+          "triangles": 160,
+          "vertices": 320
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000694_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-000694_damaged",
+          "triangles": 588
+        },
+        "ruined": {
+          "object": "BLD-000694_ruined",
+          "triangles": 212
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 792,
+          "vertices": 1508,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            3.5999999046325684,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cac38050f61fc8ac44b1d56acaccac63eb486186edbdf91fb785ed996301b990"
+        },
+        "R1": {
+          "triangles": 576,
+          "vertices": 1100,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            3.5999999046325684,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "14d7cdd9b3ca316722efdf958c7c2dbdd67e531d1729f03e53ab1dadf899ab29"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 320,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            3.5999999046325684,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "23b257965a151635c2f838d3e1c9f564e86620a257d99e81ff87ee067802f03e"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            2.7907297611236572,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "25d18a17e3a9ff118ed9c314172f92e63425c302e9e5bc19d5c39eab7e0882f7"
+        },
+        "damaged": {
+          "triangles": 588,
+          "vertices": 1124,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            3.5999999046325684,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b585e14b74c585f6bc009ce46e52241c57495eb65381da7fe67ebd6b2498c8b9"
+        },
+        "ruined": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            0.6100000143051147,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e59312924250a10fac7f8eb38e2a21c850646363f79b0f67f6109ed68c630e66"
+        }
+      }
+    },
+    {
+      "id": "BLD-000695",
+      "name": "Spring Distribution Hub",
+      "geometry_signature": "Spring twin stone wings and short open dispensing courtyard",
+      "material": "shared water distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000695 Spring Distribution Hub",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000695_MASTER",
+          "triangles": 2318,
+          "vertices": 4780
+        },
+        "R0": {
+          "object": "BLD-000695_R0",
+          "triangles": 1734,
+          "vertices": 3460
+        },
+        "R1": {
+          "object": "BLD-000695_R1",
+          "triangles": 560,
+          "vertices": 1078
+        },
+        "R2": {
+          "object": "BLD-000695_R2",
+          "triangles": 88,
+          "vertices": 178
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000695_frame",
+          "triangles": 372
+        },
+        "damaged": {
+          "object": "BLD-000695_damaged",
+          "triangles": 575
+        },
+        "ruined": {
+          "object": "BLD-000695_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1734,
+          "vertices": 3460,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.6032907962799072,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e53bef549ee6cb66fe74d3d5bce5c9e5af5d3b1d987d67c4702bcce381bd2e7"
+        },
+        "R1": {
+          "triangles": 560,
+          "vertices": 1078,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.600949764251709,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "91ed61794d223a951a63484a977ea81c4dc1c835f2ca80a420afece53cd0ad4f"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 178,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.600949764251709,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38953d4befe719a21edfc027910d9f62cd0b5250fc49820ccafc9cf004b6b6ab"
+        },
+        "frame": {
+          "triangles": 372,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            2.582820415496826,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cefa3a43ef6a2368863e3a149ac1af518bf692521eede112880c3827e933fecc"
+        },
+        "damaged": {
+          "triangles": 575,
+          "vertices": 1109,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.600949764251709,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3bd316eafd2087f63b7f49a585f3f60e7b8f6ded78f1167169a11a139c0e76d"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.6100000143051147,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "baa1a2bb4aa19bd297f837720ba63aa567992fc633339a49f0ad2d2cd29f701e"
+        }
+      }
+    },
+    {
+      "id": "BLD-000696",
+      "name": "Brackish Water Distribution Hub",
+      "geometry_signature": "Brackish raised perpendicular timber and stone wings above wetland manifold deck",
+      "material": "shared water distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000696 Brackish Water Distribution Hub",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000696_MASTER",
+          "triangles": 2592,
+          "vertices": 5364
+        },
+        "R0": {
+          "object": "BLD-000696_R0",
+          "triangles": 1980,
+          "vertices": 3948
+        },
+        "R1": {
+          "object": "BLD-000696_R1",
+          "triangles": 662,
+          "vertices": 1284
+        },
+        "R2": {
+          "object": "BLD-000696_R2",
+          "triangles": 200,
+          "vertices": 402
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000696_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-000696_damaged",
+          "triangles": 682
+        },
+        "ruined": {
+          "object": "BLD-000696_ruined",
+          "triangles": 240
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1980,
+          "vertices": 3948,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.316164493560791,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8e2df54ed5f69528c3315b850df08b5216303c5aa9aa696788808f966c75f171"
+        },
+        "R1": {
+          "triangles": 662,
+          "vertices": 1284,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.315693378448486,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd7872979502336db3872b179ec3203ce04e007021c7332c11e4cf46de982839"
+        },
+        "R2": {
+          "triangles": 200,
+          "vertices": 402,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.315693378448486,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "81009deb398ffd8c663e85b0dc34899f50fa66a7f26c6a6bccc536924a6de486"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 870,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            3.200000047683716,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df8190b4099161126e6eda3e37511fbf106e9f827d17da7b4d33a2a5b604b6ad"
+        },
+        "damaged": {
+          "triangles": 682,
+          "vertices": 1326,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.21688175201416,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4bc20f196c10ed02bd640e13d8eb8dd296f3baabe76d948e244cdba29424047"
+        },
+        "ruined": {
+          "triangles": 240,
+          "vertices": 462,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            0.6100000143051147,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "970a53de656cbfbff42425b54cc8ef956e9b7b95fdda8199d52529e3bde3ffd6"
+        }
+      }
+    },
+    {
+      "id": "BLD-000697",
+      "name": "Seawater Distribution Hub",
+      "geometry_signature": "Seawater wide sawtooth control block, dual distribution headers and overhead pipe crossbridge",
+      "material": "shared water distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000697 Seawater Distribution Hub",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000697_MASTER",
+          "triangles": 1390,
+          "vertices": 2664
+        },
+        "R0": {
+          "object": "BLD-000697_R0",
+          "triangles": 1390,
+          "vertices": 2664
+        },
+        "R1": {
+          "object": "BLD-000697_R1",
+          "triangles": 646,
+          "vertices": 1260
+        },
+        "R2": {
+          "object": "BLD-000697_R2",
+          "triangles": 216,
+          "vertices": 438
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000697_frame",
+          "triangles": 528
+        },
+        "damaged": {
+          "object": "BLD-000697_damaged",
+          "triangles": 656
+        },
+        "ruined": {
+          "object": "BLD-000697_ruined",
+          "triangles": 256
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1390,
+          "vertices": 2664,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            4.329999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8c17d678c8fb1c6159ff753a2effd4c0dd86d04b201218c1b1e53557c5195670"
+        },
+        "R1": {
+          "triangles": 646,
+          "vertices": 1260,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            4.329999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "435fdc6c219555420365921665f1c4a93eb367ee89bdd346428c6128954224dc"
+        },
+        "R2": {
+          "triangles": 216,
+          "vertices": 438,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            4.329999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf293d31de0edaa3d083fb775de4ff92469197922f49e4d97783b82b83b849c3"
+        },
+        "frame": {
+          "triangles": 528,
+          "vertices": 1026,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            3.5012831687927246,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7f796961ad2b303cfa2ffcb78959ed3757200f663da78d191c0bcc1b584945eb"
+        },
+        "damaged": {
+          "triangles": 656,
+          "vertices": 1280,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            4.329999923706055,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a28f4390a15eb4c4301bb3a7b6e2be301b8038c09dc764dab1b9c6c705ade49a"
+        },
+        "ruined": {
+          "triangles": 256,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            0.6100000143051147,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70a75fa30a69af8e9af8b1e4f69422e86a30aaa87ba6c2082a149ebe538df110"
+        }
+      }
+    },
+    {
+      "id": "BLD-000698",
+      "name": "Glacial Melt Distribution Hub",
+      "geometry_signature": "Glacial steep roof and angled descending wing with raised rocky valve apron",
+      "material": "shared water distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000698 Glacial Melt Distribution Hub",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000698_MASTER",
+          "triangles": 1998,
+          "vertices": 4154
+        },
+        "R0": {
+          "object": "BLD-000698_R0",
+          "triangles": 1420,
+          "vertices": 2828
+        },
+        "R1": {
+          "object": "BLD-000698_R1",
+          "triangles": 540,
+          "vertices": 1040
+        },
+        "R2": {
+          "object": "BLD-000698_R2",
+          "triangles": 142,
+          "vertices": 286
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000698_frame",
+          "triangles": 520
+        },
+        "damaged": {
+          "object": "BLD-000698_damaged",
+          "triangles": 548
+        },
+        "ruined": {
+          "object": "BLD-000698_ruined",
+          "triangles": 272
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1420,
+          "vertices": 2828,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            6.5320000648498535,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f31273fe11d8b5d0447c97a1ba252ff15a57e70e53882cb42c0efaebcd49b80d"
+        },
+        "R1": {
+          "triangles": 540,
+          "vertices": 1040,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            6.5320000648498535,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d7f48a8c41a74eaf99bc2aad6f038d92c17821b2dbfd05072d087abe6ca3f16"
+        },
+        "R2": {
+          "triangles": 142,
+          "vertices": 286,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            6.5320000648498535,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01a6a50ca81d2a7e9f746110df7609f2fb3389e32000cf297b63db892889e85a"
+        },
+        "frame": {
+          "triangles": 520,
+          "vertices": 1002,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            2.8509738445281982,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02d7ab1c7d936d6b2ac5bb45cbea3716fc45bdc1902aa1888ec6fcd695c36b39"
+        },
+        "damaged": {
+          "triangles": 548,
+          "vertices": 1058,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            6.5320000648498535,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2f2e7b501e98c357bf52d437c24a7f1ca66fe6f4330a14c48975399d4ed7dccd"
+        },
+        "ruined": {
+          "triangles": 272,
+          "vertices": 522,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            0.6100000143051147,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "24065b17c0ff4f32e1abba208da534def2fe0875a767b1a0a58b2040187bdf79"
+        }
+      }
+    },
+    {
+      "id": "BLD-000699",
+      "name": "Reclaimed Water Distribution Hub",
+      "geometry_signature": "Reclaimed paired industrial barrel-vault halls and long distribution corridor",
+      "material": "shared water distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000699 Reclaimed Water Distribution Hub",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000699_MASTER",
+          "triangles": 1958,
+          "vertices": 3780
+        },
+        "R0": {
+          "object": "BLD-000699_R0",
+          "triangles": 1778,
+          "vertices": 3420
+        },
+        "R1": {
+          "object": "BLD-000699_R1",
+          "triangles": 724,
+          "vertices": 1400
+        },
+        "R2": {
+          "object": "BLD-000699_R2",
+          "triangles": 132,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000699_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000699_damaged",
+          "triangles": 722
+        },
+        "ruined": {
+          "object": "BLD-000699_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1778,
+          "vertices": 3420,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            3.9999706745147705,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6d8b5efa4ae3948c97e2ff9f1b4d4b7f846fae577b96b1b822d1023c8e122dd"
+        },
+        "R1": {
+          "triangles": 724,
+          "vertices": 1400,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.0018205642700195,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00124653027fffccfe2467f713242db9da31c3c47db7ba9c1b93f4ceeaf155c0"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            3.9478838443756104,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3b2e7095df7c2f05daba620a6aaa12f8fd29959235d5ff45168d9b698abe271"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            2.9858267307281494,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f61c0d5813c337b4d581dd18560ca26278c1c6227845a5cfd0cdd78c4270aae"
+        },
+        "damaged": {
+          "triangles": 722,
+          "vertices": 1394,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            3.990000009536743,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc0dabd38fa8b6edb412aa2d6e9550c5acc4c7f840f1e2b14625b0e229dc38f7"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            0.6100000143051147,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8666bb582d56cff4081932d342e72c9be84df0b43de3288d03cb277c3d3cbfd"
+        }
+      }
+    },
+    {
+      "id": "BLD-000700",
+      "name": "Stormwater Distribution Hub",
+      "geometry_signature": "Stormwater offset angled control blocks overlooking three diverging channels and gate junction",
+      "material": "shared water distribution natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000700 Stormwater Distribution Hub",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000700_MASTER",
+          "triangles": 1182,
+          "vertices": 2348
+        },
+        "R0": {
+          "object": "BLD-000700_R0",
+          "triangles": 1182,
+          "vertices": 2348
+        },
+        "R1": {
+          "object": "BLD-000700_R1",
+          "triangles": 666,
+          "vertices": 1334
+        },
+        "R2": {
+          "object": "BLD-000700_R2",
+          "triangles": 128,
+          "vertices": 258
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000700_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000700_damaged",
+          "triangles": 702
+        },
+        "ruined": {
+          "object": "BLD-000700_ruined",
+          "triangles": 180
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1182,
+          "vertices": 2348,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            3.4077587127685547,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e22439af6afa0b4d974f08a9f1b9871c194bc2d4e41a8ee3b5068c328b757a21"
+        },
+        "R1": {
+          "triangles": 666,
+          "vertices": 1334,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            3.4043474197387695,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88a3b04ebfaf97f4e699b46ff8229e4cb33fd5f077f40f7d8e61575df6fd5715"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 258,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            3.190000057220459,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61861f1625f7ac542a94f557d2a95ce567a30a84ccaf024ddb4a46043259f561"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            3.030961036682129,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d5035d92969d98b9604cdb7b31adef53c947f6c3cc9708028c108d155d2f9531"
+        },
+        "damaged": {
+          "triangles": 702,
+          "vertices": 1406,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            3.4033689498901367,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1bc1ae9d99ed0322f921edeae16c7d095f3fdf680e0087ed88ceb182679805f0"
+        },
+        "ruined": {
+          "triangles": 180,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            0.6100000143051147,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fac9d6f6ba586dd83684e681f6c5bc0d2f24bbdec2d07a219a6634b60dded918"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000691\u2013000700",
+    "design_scope": "Exterior only; water-source-specific distribution exterior massing, branch junction and equipment proxies are illustrative visual assets; no treatment, fluid simulation or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Water_Distribution_Hubs_070_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000691": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000692": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000693": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000694": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000695": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000696": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000697": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000698": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000699": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000700": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

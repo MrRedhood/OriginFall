@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Dromedary_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Dromedary_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "734528a959cc16ab8c264effe6b2f4e77cc9c2379ffa71e1040b0d47eabef084"
+    },
+    {
+      "path": "Dromedary_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "ff1b7846f8a9ed5dfb2ad5d0e1d15edcdc8ce4f5fa38b4f9a7ddfe33fb1e853d"
+    },
+    {
+      "path": "Dromedary_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "7bc9e92dd466b10f358afcb4224dd21685ed29c3c049b03c4382b8f1ffb578a7"
+    },
+    {
+      "path": "Dromedary_RIGGED.blend.part04",
+      "size": 2173152,
+      "sha256": "02c0f43765b03c9c8c4099eb0dadff377e5ea04cf478a2823a160ffeb903fe2f"
+    }
+  ],
+  "size": 12673152,
+  "sha256": "681c8d95caa70e6c75d3ccd609773b236c7c5a52ca2ff431f062b33ab035f2ae",
+  "note": "Lossless transport parts; join and verify before opening."
+}

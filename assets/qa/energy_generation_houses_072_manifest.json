@@ -1,0 +1,1572 @@
+{
+  "pack": "Energy Generation Houses 072",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000711",
+      "name": "Wood Generation House",
+      "geometry_signature": "Brick wood generation gabled monitor hall with tall stack and small timber lean-to",
+      "material": "shared energy generation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000711 Wood Generation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000711_MASTER",
+          "triangles": 2286,
+          "vertices": 4906
+        },
+        "R0": {
+          "object": "BLD-000711_R0",
+          "triangles": 1598,
+          "vertices": 3262
+        },
+        "R1": {
+          "object": "BLD-000711_R1",
+          "triangles": 446,
+          "vertices": 868
+        },
+        "R2": {
+          "object": "BLD-000711_R2",
+          "triangles": 124,
+          "vertices": 246
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000711_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000711_damaged",
+          "triangles": 454
+        },
+        "ruined": {
+          "object": "BLD-000711_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1598,
+          "vertices": 3262,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.09037750959396362,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            6.5,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2327067a21c73634723846d60e69d0bee50f9c10c04696090f2ebc568e9d7ec6"
+        },
+        "R1": {
+          "triangles": 446,
+          "vertices": 868,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.09037750959396362,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            6.5,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a4819373c69ad241ec5d6843898ee18e3a9f0ed2edaed8fe8a3c6965e9774275"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            6.5,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2718cabb073b6821f247cc91e18c9c0c8de5a4699a323eefe893feb4ba37294b"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            3.832137107849121,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a3af6743ceb362cc1ed1ff50dfea5240797fcdadc5b2311147cd56f9f466f19"
+        },
+        "damaged": {
+          "triangles": 454,
+          "vertices": 886,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.09037750959396362,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            5.432136058807373,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b77b2403db765a6e598f43f73b8ba1fcd1196e9e4471976c1f08ce313b37ab7"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            1.1749999523162842,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "078179d09f2fafd1acc50baf4e6b1588e0e0e47be3933fb9f4c51eea72e95913"
+        }
+      }
+    },
+    {
+      "id": "BLD-000712",
+      "name": "Charcoal Generation House",
+      "geometry_signature": "Charcoal twin perpendicular vault/gable stone wings, paired short stacks",
+      "material": "shared energy generation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000712 Charcoal Generation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000712_MASTER",
+          "triangles": 2336,
+          "vertices": 4802
+        },
+        "R0": {
+          "object": "BLD-000712_R0",
+          "triangles": 1676,
+          "vertices": 3314
+        },
+        "R1": {
+          "object": "BLD-000712_R1",
+          "triangles": 411,
+          "vertices": 777
+        },
+        "R2": {
+          "object": "BLD-000712_R2",
+          "triangles": 145,
+          "vertices": 277
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000712_frame",
+          "triangles": 372
+        },
+        "damaged": {
+          "object": "BLD-000712_damaged",
+          "triangles": 401
+        },
+        "ruined": {
+          "object": "BLD-000712_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1676,
+          "vertices": 3314,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.5,
+            5.0,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b881e130c94a587e856b7ca3f6fd32cbee4ed802e5f210f204cdc985bc075b0e"
+        },
+        "R1": {
+          "triangles": 411,
+          "vertices": 777,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.5,
+            5.0,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6cfbd271f3968f1674bf4c50ce8448d8688869966c2a441df33cb4406992b0ee"
+        },
+        "R2": {
+          "triangles": 145,
+          "vertices": 277,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.5,
+            5.0,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2235dac55d2fdc8c510e7700f4842311d91a8e5e1ae4c10152df200a3716a6e0"
+        },
+        "frame": {
+          "triangles": 372,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.5,
+            2.988530397415161,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "03ce52e19bd48f2b54e0da53a2f9ca9e7244658a2bc7450305fa1f72e7d54121"
+        },
+        "damaged": {
+          "triangles": 401,
+          "vertices": 759,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.5,
+            4.400000095367432,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8f984402e6736abf74d25d547eac3e365a10652b92f9792b3f2883bdcdc225c6"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.5,
+            1.1749999523162842,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3b15a37e4ba508e9c37f745441a752e0abcccd7340d3188b5783b1e08714ef2"
+        }
+      }
+    },
+    {
+      "id": "BLD-000713",
+      "name": "Coal Generation House",
+      "geometry_signature": "Coal long industrial sawtooth hall and high separate monitor block flanked by two visual chimney markers",
+      "material": "shared energy generation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000713 Coal Generation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000713_MASTER",
+          "triangles": 913,
+          "vertices": 1757
+        },
+        "R0": {
+          "object": "BLD-000713_R0",
+          "triangles": 913,
+          "vertices": 1757
+        },
+        "R1": {
+          "object": "BLD-000713_R1",
+          "triangles": 665,
+          "vertices": 1301
+        },
+        "R2": {
+          "object": "BLD-000713_R2",
+          "triangles": 150,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000713_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000713_damaged",
+          "triangles": 663
+        },
+        "ruined": {
+          "object": "BLD-000713_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 913,
+          "vertices": 1757,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            9.0,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7ef59b975cbdd8a2afa0d0aecca39187f8d8a76db78806e53b24525df66c8bc"
+        },
+        "R1": {
+          "triangles": 665,
+          "vertices": 1301,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            9.0,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b30d22448b300b81770708daa567ea966f4ccc7c2457a1912667cb96e2096f58"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            9.0,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "37a94b71b5fcec72d86bf0975abd0ce98e1c1acf96e08b1236b4e14c9c1b9d1b"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.494388103485107,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fdb57a692a6bea0f9a4439f636e75d768e8c1a539f5ce3e31ed44b71450b4aab"
+        },
+        "damaged": {
+          "triangles": 663,
+          "vertices": 1297,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            8.0,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3bdeb8ee04bb6b98674bbda658ad9dd0c6069fd119191ef657f431c13355250c"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            1.1749999523162842,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4fa52fa6c51fb6b5841c8b9b7acee76edf3f2cc9e1cff4a5877ddd0b33c05902"
+        }
+      }
+    },
+    {
+      "id": "BLD-000714",
+      "name": "Oil Generation House",
+      "geometry_signature": "Oil staggered two-level house, compact side block and closed exterior tank proxies",
+      "material": "shared energy generation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000714 Oil Generation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000714_MASTER",
+          "triangles": 934,
+          "vertices": 1842
+        },
+        "R0": {
+          "object": "BLD-000714_R0",
+          "triangles": 922,
+          "vertices": 1818
+        },
+        "R1": {
+          "object": "BLD-000714_R1",
+          "triangles": 432,
+          "vertices": 866
+        },
+        "R2": {
+          "object": "BLD-000714_R2",
+          "triangles": 128,
+          "vertices": 260
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000714_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000714_damaged",
+          "triangles": 455
+        },
+        "ruined": {
+          "object": "BLD-000714_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 922,
+          "vertices": 1818,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            6.800000190734863,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f792ad7a67d73d8d430bf1682968fd54763181c82aa16fca88442623c57ddc48"
+        },
+        "R1": {
+          "triangles": 432,
+          "vertices": 866,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            6.800000190734863,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc2f6a07dd46ebbeee18ce83b15b86977e52b3a099922bf6302ebb4010086fc6"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 260,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            6.800000190734863,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f49cea6d38202ecb849a50ad115003251200232a806f89eefa47d146632856b"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.196723937988281,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "43a3c00b3ce43037d2dde33a917975a2327f00716d843b462c50fdde55d0b181"
+        },
+        "damaged": {
+          "triangles": 455,
+          "vertices": 911,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            5.215000152587891,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cdb3ada6f9de9f98370c7574447593b11f1bcf13bb485767e61f0a696660d995"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            1.1749999523162842,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b0b672483e553be7ac18a6ddd1ff98e8ba2854081009d0052516c2eb061c8caa"
+        }
+      }
+    },
+    {
+      "id": "BLD-000715",
+      "name": "Natural Gas Generation House",
+      "geometry_signature": "Gas broad monitor house with polygon side tower and small chimney markers",
+      "material": "shared energy generation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000715 Natural Gas Generation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000715_MASTER",
+          "triangles": 820,
+          "vertices": 1576
+        },
+        "R0": {
+          "object": "BLD-000715_R0",
+          "triangles": 820,
+          "vertices": 1576
+        },
+        "R1": {
+          "object": "BLD-000715_R1",
+          "triangles": 572,
+          "vertices": 1120
+        },
+        "R2": {
+          "object": "BLD-000715_R2",
+          "triangles": 144,
+          "vertices": 286
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000715_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000715_damaged",
+          "triangles": 566
+        },
+        "ruined": {
+          "object": "BLD-000715_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 820,
+          "vertices": 1576,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.800000190734863,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d29c32d3c315b65a1d36b3f968dba838d290e895d47a8ba165a8c24eb89f194"
+        },
+        "R1": {
+          "triangles": 572,
+          "vertices": 1120,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.800000190734863,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88f5203e1631e67906a63e79e8d81f67a0544d46d61e4b1d29546bf324960d68"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 286,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.800000190734863,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f0185d0c4833809c6a761d030ded5ea3b85d0fe27dbdbef77aec940536344b7e"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            3.444387912750244,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a113563da9ce5b46968e71269dc44b8375ce6663b9915a45fa302a9331473c3"
+        },
+        "damaged": {
+          "triangles": 566,
+          "vertices": 1106,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            5.300000190734863,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fbfb2959070654d46d50c7b51a28ff99841d5e4141854c85e56f5a1bd921fe17"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.5,
+            1.1749999523162842,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73328f79e8c9aa0f491886bbdb58df15818e0c9d6529f041481ea15b8ef5c909"
+        }
+      }
+    },
+    {
+      "id": "BLD-000716",
+      "name": "Hydropower Generation House",
+      "geometry_signature": "Hydropower long riverside hipped power house, angular shoreline bridge and channel proxies",
+      "material": "shared energy generation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000716 Hydropower Generation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000716_MASTER",
+          "triangles": 1478,
+          "vertices": 2918
+        },
+        "R0": {
+          "object": "BLD-000716_R0",
+          "triangles": 1454,
+          "vertices": 2870
+        },
+        "R1": {
+          "object": "BLD-000716_R1",
+          "triangles": 570,
+          "vertices": 1136
+        },
+        "R2": {
+          "object": "BLD-000716_R2",
+          "triangles": 162,
+          "vertices": 326
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000716_frame",
+          "triangles": 468
+        },
+        "damaged": {
+          "object": "BLD-000716_damaged",
+          "triangles": 577
+        },
+        "ruined": {
+          "object": "BLD-000716_ruined",
+          "triangles": 204
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1454,
+          "vertices": 2870,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.129558086395264,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d4433a68517c403a8fea65a523c41833f72a1731bd62e8f3a9a743a6f30b6c53"
+        },
+        "R1": {
+          "triangles": 570,
+          "vertices": 1136,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.126437187194824,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c583ac80400f49b5a39dea4e9488518b0c372d563dddbf9668f855059a2f20d9"
+        },
+        "R2": {
+          "triangles": 162,
+          "vertices": 326,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.123480319976807,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "091a932e384767eda1f5448afeac97a10c8ff8d7bddd42df610c75b034627592"
+        },
+        "frame": {
+          "triangles": 468,
+          "vertices": 906,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            3.637542247772217,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea7a9a73ab1c41ad95f989927a28d260b49f1cf573612ea7ecb621994001e378"
+        },
+        "damaged": {
+          "triangles": 577,
+          "vertices": 1149,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            5.123480319976807,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f680ccaa5c4dfa3776ac4444d3c880c5abdd2231f10d886e5225ee5df3140eac"
+        },
+        "ruined": {
+          "triangles": 204,
+          "vertices": 390,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            0.6499999761581421,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73d87a62064fca9a530b0c59a818c1ba779001ed5bf541004150b0861edd7416"
+        }
+      }
+    },
+    {
+      "id": "BLD-000717",
+      "name": "Wind Generation House",
+      "geometry_signature": "Wind small barrel-vault control house and fixed representative turbine silhouette",
+      "material": "shared energy generation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000717 Wind Generation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000717_MASTER",
+          "triangles": 830,
+          "vertices": 1602
+        },
+        "R0": {
+          "object": "BLD-000717_R0",
+          "triangles": 746,
+          "vertices": 1434
+        },
+        "R1": {
+          "object": "BLD-000717_R1",
+          "triangles": 330,
+          "vertices": 622
+        },
+        "R2": {
+          "object": "BLD-000717_R2",
+          "triangles": 110,
+          "vertices": 206
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000717_frame",
+          "triangles": 208
+        },
+        "damaged": {
+          "object": "BLD-000717_damaged",
+          "triangles": 304
+        },
+        "ruined": {
+          "object": "BLD-000717_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1434,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            10.671457290649414,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38a55425877aee5ade92950cdeeec564defa6950f9c66d6ccd9d1576c228158d"
+        },
+        "R1": {
+          "triangles": 330,
+          "vertices": 622,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            10.671457290649414,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de0bc3911dad276607de895e20010d3a0dc126b3f98d9072b5755f7f2509f5d4"
+        },
+        "R2": {
+          "triangles": 110,
+          "vertices": 206,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            10.671457290649414,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8452532895591280cc91809f3aae243fca049bbcaeb52c274e6296a415c8a95e"
+        },
+        "frame": {
+          "triangles": 208,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            8.0,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a6b352f75ee08e2c05167476fd0da23d8c31032860d8a55918a5c6c4ee4b6ec"
+        },
+        "damaged": {
+          "triangles": 304,
+          "vertices": 574,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            8.754412651062012,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c12841a850ac90a11ebe56d877f952acec5ec24e3e5938ad183260ff0e11340a"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.6499999761581421,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98cc2ecf420da7726d98cde8eac55d1ec908f236f3eaefb43edbc76813168749"
+        }
+      }
+    },
+    {
+      "id": "BLD-000718",
+      "name": "Solar Generation House",
+      "geometry_signature": "Solar long low panel-clad roof and ground module proxy rows",
+      "material": "shared energy generation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000718 Solar Generation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000718_MASTER",
+          "triangles": 638,
+          "vertices": 1280
+        },
+        "R0": {
+          "object": "BLD-000718_R0",
+          "triangles": 638,
+          "vertices": 1280
+        },
+        "R1": {
+          "object": "BLD-000718_R1",
+          "triangles": 466,
+          "vertices": 936
+        },
+        "R2": {
+          "object": "BLD-000718_R2",
+          "triangles": 74,
+          "vertices": 150
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000718_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000718_damaged",
+          "triangles": 474
+        },
+        "ruined": {
+          "object": "BLD-000718_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1280,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            3.450000047683716,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa1ca7b37414b85a465380a2c7d2046afa76d2d62c317c713de4e0fce60f8c27"
+        },
+        "R1": {
+          "triangles": 466,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            3.450000047683716,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ec461877d65d56c9e6d5d08fb3d7b2549848edb207768f0800619754e92b897"
+        },
+        "R2": {
+          "triangles": 74,
+          "vertices": 150,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            3.450000047683716,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f07fd356f0a8dea954abf6f2a4618ae1d9e256ba257658d08ed94bc497f1a00"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            2.7363760471343994,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecb4dd817221f0c8c5a31956a29290c753c30927e5a7f7a65a9a9ff09348b950"
+        },
+        "damaged": {
+          "triangles": 474,
+          "vertices": 952,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            3.450000047683716,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31894a7a90e0bbebeb3a625dd9422adbc83801fdbaf4ebe54bf6482a5bb01542"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            0.6499999761581421,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a29d56161c0002e44095161e7437069da17412cefdef1f083972ce4d67a5a894"
+        }
+      }
+    },
+    {
+      "id": "BLD-000719",
+      "name": "Geothermal Generation House",
+      "geometry_signature": "Geothermal steep high workshop and low side block with cooling tower-like silhouette",
+      "material": "shared energy generation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000719 Geothermal Generation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000719_MASTER",
+          "triangles": 968,
+          "vertices": 1900
+        },
+        "R0": {
+          "object": "BLD-000719_R0",
+          "triangles": 968,
+          "vertices": 1900
+        },
+        "R1": {
+          "object": "BLD-000719_R1",
+          "triangles": 422,
+          "vertices": 832
+        },
+        "R2": {
+          "object": "BLD-000719_R2",
+          "triangles": 156,
+          "vertices": 312
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000719_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-000719_damaged",
+          "triangles": 430
+        },
+        "ruined": {
+          "object": "BLD-000719_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 968,
+          "vertices": 1900,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            7.245999813079834,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b4d11fd647daddbe4a759e8a25dfa10aa26a948e1278742b91e580249fb9670b"
+        },
+        "R1": {
+          "triangles": 422,
+          "vertices": 832,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            7.245999813079834,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b694b35fa404053b412cb9c2db9a07c4e9d0673ddba23bf112b4b4cc59e43d34"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            7.245999813079834,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d68e2bbdf2cb1ac10c2c53e59f6e9025d41a94b7dc7e5bcb11232353ddd34727"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            3.1509737968444824,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8198aa5a48e708086fe009f65e73fbc6e8510a1b259db33d6ea64f644dd2901"
+        },
+        "damaged": {
+          "triangles": 430,
+          "vertices": 848,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            7.245999813079834,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a80448a298095fb9e3490a38f3cfaeb0e470d87dd077d40a71575a10ac5b936b"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            1.1749999523162842,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d868b8b5b107795d7d96a3bca7c6024e77307a7e54fd6f6c06a7d2035767ba4b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000720",
+      "name": "Nuclear Generation House",
+      "geometry_signature": "Civil nuclear opaque domed enclosure with closed service hall and external cooling-tower-like marker",
+      "material": "shared energy generation natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000720 Nuclear Generation House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000720_MASTER",
+          "triangles": 698,
+          "vertices": 1400
+        },
+        "R0": {
+          "object": "BLD-000720_R0",
+          "triangles": 698,
+          "vertices": 1400
+        },
+        "R1": {
+          "object": "BLD-000720_R1",
+          "triangles": 506,
+          "vertices": 1016
+        },
+        "R2": {
+          "object": "BLD-000720_R2",
+          "triangles": 156,
+          "vertices": 316
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000720_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-000720_damaged",
+          "triangles": 499
+        },
+        "ruined": {
+          "object": "BLD-000720_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 698,
+          "vertices": 1400,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            7.14900016784668,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85f854c720ba4fed237ff74c8f6540d3b43eabd5d9d7f90b21700dcf8b52f1fb"
+        },
+        "R1": {
+          "triangles": 506,
+          "vertices": 1016,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            7.14900016784668,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1a4c6f9208ca98f85ad8fcb57087f753752e3854123b0421451bb3040a2ace74"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 316,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            7.14900016784668,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "abfb9ff8bb9f3602f26553a9b882b8fb48d42e220a5d29b5419c7c6ed51d38ed"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            3.2943880558013916,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7833c9d1e65ae1c5ce7bfe0db647d19eea2feba5f312b6dcf6cb5532db4f9104"
+        },
+        "damaged": {
+          "triangles": 499,
+          "vertices": 1001,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            7.14900016784668,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed8e7ee3dd3de2a92a7c544322dca104891b575531e5088c83c463ebafd7ed9c"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            0.6499999761581421,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4052f1b1023fa823160afca3239d87ca95223c7c72da4ef63f455c9fdff8acec"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000711\u2013000720",
+    "design_scope": "Exterior only; energy-source-specific exterior generation house architecture and decorative visual proxies are illustrative visual assets; no energy production, fuel handling process or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Energy_Generation_Houses_072_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000711": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000712": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000713": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000714": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000715": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000716": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000717": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000718": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000719": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000720": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
