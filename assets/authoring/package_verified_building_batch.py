@@ -44,6 +44,8 @@ assert updated==10
 (out/'docs/assets/asset_checklist.csv.gz').write_bytes(gzip.compress(buf.getvalue().encode(),9,mtime=0))
 status=(previous/'docs/assets/asset_status.md').read_text();match=re.search(r'Verified primary exterior models: (\d+)\.',status);assert match and int(match[1])==start-1
 status=re.sub(r'\*\*Verified primary exterior models: \d+\.\*\*.*?Mesh/visual/import checks',f'**Verified primary exterior models: {end}.** {end*6} named runtime meshes, plus {end} transparent map icons (all {end} with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks',status,count=1)
+fauna=re.search(r'Verified wildlife primary models: (\d+)\. Combined primary asset count: \d+\.',status)
+if fauna:status=re.sub(r'Combined primary asset count: \d+\.',f'Combined primary asset count: {end+int(fauna[1])}.',status,count=1)
 status=re.sub(r'Next BLD-\d+ onward',f'Next BLD-{end+1:06} onward',status)
 section=['',f'## ✅ Created primary exterior shells (Batch {batch:03}: {manifest["pack"]})','','| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |','|---|---|---|---:|---:|---:|---|']
 for r in records:

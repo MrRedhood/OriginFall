@@ -87,6 +87,10 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 021 Blender source](assets/blender/buildings/Metallurgy_Furnace_021.blend), [Android GLB](assets/runtime/buildings/Metallurgy_Furnace_021.glb), [intact renders](assets/qa/metallurgy_furnace_021_contact.jpg), [condition sheet](assets/qa/metallurgy_furnace_021_states.jpg), [R3 map atlas](assets/runtime/map_icons/Metallurgy_Furnace_021_map.png), [QA manifest](assets/qa/metallurgy_furnace_021_manifest.json), [authoring script](assets/authoring/metallurgy_furnace_021.py), [state QA render](assets/authoring/render_metallurgy_furnace_021_states.py): BLD-000201–000210, Metallurgy Furnace 021. Use named meshes, not entire library scene; no game simulation.
 
+- [Batch 022 Blender source](assets/blender/buildings/Metal_Refining_022.blend), [Android GLB](assets/runtime/buildings/Metal_Refining_022.glb), [intact renders](assets/qa/metal_refining_022_contact.jpg), [condition sheet](assets/qa/metal_refining_022_states.jpg), [R3 map atlas](assets/runtime/map_icons/Metal_Refining_022_map.png), [QA manifest](assets/qa/metal_refining_022_manifest.json), [authoring script](assets/authoring/metal_refining_022.py), [state QA render](assets/authoring/render_metal_refining_022_states.py): BLD-000211–000220, Metal Refining 022. Use named meshes, not entire library scene; no game simulation.
+
+- [Refining intermediate/far LOD QA](assets/qa/metal_refining_022_lods.jpg) and [LOD renderer](assets/authoring/render_metal_refining_022_lods.py): actual R1/R2 views at consistent scales; inspect far-tier silhouette and preserve primary forms. Updated packaging helper preserves combined separate wildlife count.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
