@@ -1,0 +1,341 @@
+{
+  "id": "FAU-000001",
+  "primary": "Adult male African elephant",
+  "source": "docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz",
+  "source_profile_original": "FAU-00001",
+  "source_sha": "dd1c3ef63c1b6ff2e2bb660befa71eb0179308c2",
+  "master_triangles": 226848,
+  "baseline_mobile": {
+    "meshes": [
+      {
+        "name": "FAU-000001_R0",
+        "triangles": 1388,
+        "vertices": 1511,
+        "degenerate": 0,
+        "mesh_sha256": "09b41cce3bd0112d1cc68a66cd7c8b9c912e36d4098f9136a38eb9ec45fc29d1"
+      },
+      {
+        "name": "FAU-000001_R1",
+        "triangles": 398,
+        "vertices": 510,
+        "degenerate": 0,
+        "mesh_sha256": "ba5a7afebd2ce56cb75c75712423230a5a68c108c95c548eb181d1c59cc48562"
+      }
+    ],
+    "bones": 21,
+    "materials": 2,
+    "images": 4,
+    "clips": {
+      "idle": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "walk": {
+        "duration_seconds": 2.0416667461395264,
+        "moving_tracks": 20
+      },
+      "fast_walk": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 20
+      },
+      "feed": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "drink": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "alert": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "flee": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 20
+      },
+      "threat": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "defensive_swing": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "hurt": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 12
+      },
+      "standing_rest": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "social_touch": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "courtship": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "calf_guard": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "death": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 15
+      }
+    },
+    "physical_android_fps": "not measured"
+  },
+  "optional_hq": {
+    "meshes": [
+      {
+        "name": "FAU-000001_HQ",
+        "triangles": 7556,
+        "vertices": 5984,
+        "degenerate": 0,
+        "mesh_sha256": "0deee48fb0cd83829fb2ff73f249a36ef70c7dae36ea025a6463163546fc5e1d"
+      }
+    ],
+    "bones": 21,
+    "materials": 1,
+    "images": 2,
+    "clips": {
+      "idle": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 9
+      },
+      "walk": {
+        "duration_seconds": 2.0416667461395264,
+        "moving_tracks": 20
+      },
+      "fast_walk": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 20
+      },
+      "feed": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "drink": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "alert": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "flee": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 20
+      },
+      "threat": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "defensive_swing": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "hurt": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 12
+      },
+      "standing_rest": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "social_touch": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "courtship": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "calf_guard": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 10
+      },
+      "death": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 15
+      }
+    },
+    "physical_android_fps": "not measured"
+  },
+  "visual_review": "Reviewed actual MASTER, HQ, R0 and R1 rendered comparisons and actual 9 pose renders. HQ intended only optional selected close inspection; R0 near at city scale, R1 district-scale only and not a close-up model. Same source natural grey/ivory appearance; texture baked from sculpt with padding.",
+  "godot_import": {
+    "mobile": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nCLIP_MOTION idle 9 3.04166674613953\nCLIP_MOTION walk 18 2.04166674613953\nCLIP_MOTION fast_walk 18 1.375\nCLIP_MOTION feed 10 3.04166674613953\nCLIP_MOTION drink 10 3.04166674613953\nCLIP_MOTION alert 10 3.04166674613953\nCLIP_MOTION flee 18 1.375\nCLIP_MOTION threat 10 3.04166674613953\nCLIP_MOTION defensive_swing 10 3.04166674613953\nCLIP_MOTION hurt 12 3.04166674613953\nCLIP_MOTION standing_rest 10 3.04166674613953\nCLIP_MOTION social_touch 10 3.04166674613953\nCLIP_MOTION courtship 10 3.04166674613953\nCLIP_MOTION calf_guard 10 3.04166674613953\nCLIP_MOTION death 14 3.04166674613953\nFAUNA_IMPORT_OK {\"FAU-000001_R0\":1388,\"FAU-000001_R1\":398} bones 21 clips 15\n",
+    "HQ": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nCLIP_MOTION idle 9 3.04166674613953\nCLIP_MOTION walk 18 2.04166674613953\nCLIP_MOTION fast_walk 18 1.375\nCLIP_MOTION feed 10 3.04166674613953\nCLIP_MOTION drink 10 3.04166674613953\nCLIP_MOTION alert 10 3.04166674613953\nCLIP_MOTION flee 18 1.375\nCLIP_MOTION threat 10 3.04166674613953\nCLIP_MOTION defensive_swing 10 3.04166674613953\nCLIP_MOTION hurt 12 3.04166674613953\nCLIP_MOTION standing_rest 10 3.04166674613953\nCLIP_MOTION social_touch 10 3.04166674613953\nCLIP_MOTION courtship 10 3.04166674613953\nCLIP_MOTION calf_guard 10 3.04166674613953\nCLIP_MOTION death 14 3.04166674613953\nFAUNA_IMPORT_OK {\"FAU-000001_HQ\":7556} bones 21 clips 15\n"
+  },
+  "actual_rendered_pose_bounds": [
+    {
+      "clip": "idle",
+      "frame": 1,
+      "bounds": [
+        [
+          -1.8965904712677002,
+          1.8977675437927246
+        ],
+        [
+          -4.003381252288818,
+          2.4923651218414307
+        ],
+        [
+          0.005999946501106024,
+          3.5624964237213135
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 13,
+      "bounds": [
+        [
+          -1.9477415084838867,
+          1.844160556793213
+        ],
+        [
+          -4.003072261810303,
+          2.493865728378296
+        ],
+        [
+          0.0059999823570251465,
+          3.588475227355957
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 25,
+      "bounds": [
+        [
+          -1.897469401359558,
+          1.8977675437927246
+        ],
+        [
+          -4.00462007522583,
+          2.46943736076355
+        ],
+        [
+          0.005999863147735596,
+          3.5853354930877686
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 37,
+      "bounds": [
+        [
+          -1.8449764251708984,
+          1.9500523805618286
+        ],
+        [
+          -4.013277530670166,
+          2.452120542526245
+        ],
+        [
+          0.005999952554702759,
+          3.604623317718506
+        ]
+      ]
+    },
+    {
+      "clip": "feed",
+      "frame": 37,
+      "bounds": [
+        [
+          -1.897469401359558,
+          1.8977675437927246
+        ],
+        [
+          -4.001277923583984,
+          2.46943736076355
+        ],
+        [
+          0.005999946501106024,
+          3.5730154514312744
+        ]
+      ]
+    },
+    {
+      "clip": "drink",
+      "frame": 37,
+      "bounds": [
+        [
+          -1.897469401359558,
+          1.8977675437927246
+        ],
+        [
+          -3.960965871810913,
+          2.46943736076355
+        ],
+        [
+          0.005999946501106024,
+          3.661738872528076
+        ]
+      ]
+    },
+    {
+      "clip": "alert",
+      "frame": 37,
+      "bounds": [
+        [
+          -1.8884092569351196,
+          1.8901697397232056
+        ],
+        [
+          -3.9781055450439453,
+          2.46943736076355
+        ],
+        [
+          0.005999946501106024,
+          3.5624964237213135
+        ]
+      ]
+    },
+    {
+      "clip": "defensive_swing",
+      "frame": 17,
+      "bounds": [
+        [
+          -1.9411735534667969,
+          1.841364860534668
+        ],
+        [
+          -4.013045787811279,
+          2.4951894283294678
+        ],
+        [
+          0.005999946501106024,
+          3.5624964237213135
+        ]
+      ]
+    },
+    {
+      "clip": "death",
+      "frame": 73,
+      "bounds": [
+        [
+          -1.860133409500122,
+          1.7576178312301636
+        ],
+        [
+          -4.003381252288818,
+          2.4923651218414307
+        ],
+        [
+          0.006000041961669922,
+          2.029025077819824
+        ]
+      ]
+    }
+  ],
+  "map_icon": "128x128 RGBA, generated from actual R0",
+  "source_blender_reopen": "One master mesh and separate 3 runtime meshes with 15 actions.",
+  "pending": "Adult female/juvenile, seasonal/health skins, game locomotion and terrain contact calibration, collision and behavior integration; not whole species implementation. Actual physical Android fps unmeasured."
+}
