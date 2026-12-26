@@ -1,0 +1,38 @@
+{
+  "reconstruct_to": "Reindeer_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Reindeer_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "d1c9522c4a5381a53e003b47424fdf5995e0a7039baed73fe691b3a679482ca2"
+    },
+    {
+      "path": "Reindeer_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "0bb217d3b6c90679f72bdd1843ecda78d053373601816b7e879b011027ff8514"
+    },
+    {
+      "path": "Reindeer_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "d8cbf219b09a78f0292569658d33a0e452f7f4ca13fbdff39488ed314d3464cb"
+    },
+    {
+      "path": "Reindeer_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "0aebc58b0c9128001d8f566dec437b380208332b356d4ccc80a3b88fd5b5b523"
+    },
+    {
+      "path": "Reindeer_RIGGED.blend.part05",
+      "size": 3500000,
+      "sha256": "c03c43099c3dadfdcb4c60a5b9c6330aab9396b4c9492041a0f72039e12723ed"
+    },
+    {
+      "path": "Reindeer_RIGGED.blend.part06",
+      "size": 552678,
+      "sha256": "b7d7e4435de20b74aebb34902c9d51e68a4a704e32919c37085a3101965225fa"
+    }
+  ],
+  "size": 18052678,
+  "sha256": "d979478901bab0e400eb52eb3050abef7d0393ed1b0d022b2e594d85aeea264a",
+  "note": "Lossless transport parts; join and verify before opening."
+}

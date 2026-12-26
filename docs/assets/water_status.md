@@ -1,6 +1,6 @@
 # Water exterior fixture catalog
 
-138 profiles; first 69 reviewed: 20 original primary, 20 shared, 22 existing host/terrain composition candidates, 6 concealed host pending, 1 terrain pending. No duplicate count or water network/operation.
+138 profiles; first 108 reviewed: 30 original primary, 23 shared, 40 existing host/terrain composition candidates, 11 concealed host pending, 4 terrain pending. No duplicate count or water network/operation.
 # Water sources and storage exterior fixtures — WTR001
 
 Exact canonical WTR001–027 profiles reviewed against current verified building and household assets. Ten original primary visuals. Shared 001/002/003/005→BLD033, 009→BLD032, 011/020→HUT039, 014→BLD655, 017→BLD652, 019→HUT037, 021→BLD080, 026→WTR025 alternate smooth steel visual (actual R0/R1/R2 alternate provided). Host composites 004 well + HUT060 pump, 016 intake BLD651 + possible BLD065 pier; concealed/host-pending 015/018/022. BLD074 existing shaduf is different from new rotary wheel frame. WTR006 animal-powered exterior wheel and sweep arm visual contains no animal model or functional mechanics. WTR007 skeletal wind-pump rotor; motion companion provides decorative near-only wheel/rotor clips, replaces static R0; no physical output, speed, pump or hydraulic engineering claims.
@@ -17,3 +17,12 @@ New WTR036 closed flexible bladder visual (used state visibly fuller; damaged fl
 Optional decorative near-only replacement motion for tanker wheel spin, aqueduct water-mark surface rise/fall, flume opaque surface rise/fall. Tanker animation has same aggregate triangles as static near; each wet surface adds two visible triangles to the static dry R0. These visuals need future simulation event selection. No real vehicle transport, water flow, reservoir terrain, fluid simulation, structural design, power generation, maintenance or physical Android FPS claim.
 
 All art uses one shared 1024² natural material atlas, 4 MiB decoded RGBA before mipmaps/driver compression; no alpha blend or dynamic light. Editable Blender masters, static R0/R1/R2 and actual used/damaged/maintenance art. Parent sole remote writer.
+
+
+# Water lifting, irrigation and service fixtures — WTR003
+
+Canonical WTR070–108 reviewed: ten original exterior primary visuals, three shared visual aliases, eighteen mapped host candidates, five concealed profiles and three terrain-only pending. Existing BLD treatment-work basin, filter-wing and raised-bed shapes are mapped as host candidates for WTR103–107, not duplicate treatment buildings. All host integration remains pending. WTR073 uses verified HUT060; WTR082 uses WTR067; WTR096 shares sprinkler array WTR091; exact mappings in source audit.
+
+WTR070 paddled wheel exterior (distinct from WTR006 animal rotary frame), WTR071 tall bucket-loop visual, WTR072 inclined decorative helix, WTR084 paired lock-gate exterior, WTR085 vertical sluice panel, WTR091 sprinkler rail, WTR092 wheeled truss segment, WTR093 exposed valve manifold, WTR102 sensor-post enclosure, WTR108 sheltered community exterior counter and basin. No actual hydraulic mechanism, operational timing, structural design, fluid/soil simulation, sensor readings, sanitation or potable-water qualification. Small blue surfaces/dots are illustrative opaque visual state art only. Kiosk exterior remains open-sided, no interiors.
+
+Four optional decorative **near replacement** motions: paddled wheel rotation; inclined ribbon spin; one gate-panel swing; vertical sluice-panel lift. These are art poses, not actual control sequencing, functional equipment or flow. Bucket-loop art stays static; no fake chain/pressure behavior. All four replacement meshes preserve aggregate near triangle count. R0/R1/R2 and actual used, damaged, maintenance state geometry/materials. One 1024² natural atlas, ~4 MiB decoded RGBA before mipmaps/compression. No physical Android FPS claim, actual integration not authorized.

@@ -1,0 +1,1573 @@
+{
+  "pack": "Household Shelters 096",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000951",
+      "name": "Forest Household Shelter",
+      "geometry_signature": "Forest steep thatched timber cabin on mossy woodland floor",
+      "material": "shared household shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000951 Forest Household Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000951_MASTER",
+          "triangles": 292,
+          "vertices": 588
+        },
+        "R0": {
+          "object": "BLD-000951_R0",
+          "triangles": 292,
+          "vertices": 588
+        },
+        "R1": {
+          "object": "BLD-000951_R1",
+          "triangles": 168,
+          "vertices": 336
+        },
+        "R2": {
+          "object": "BLD-000951_R2",
+          "triangles": 56,
+          "vertices": 112
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000951_frame",
+          "triangles": 210
+        },
+        "damaged": {
+          "object": "BLD-000951_damaged",
+          "triangles": 164
+        },
+        "ruined": {
+          "object": "BLD-000951_ruined",
+          "triangles": 106
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 292,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            4.220983505249023,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "14dc0b996acd558d7cad4851de4f674bede2b325b07d4627e49ebb8772302f8b"
+        },
+        "R1": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            4.214052677154541,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8a9699d0bcf61b0011168eb9fb1280f3d07cceedd268a2350d36a7465da61c4e"
+        },
+        "R2": {
+          "triangles": 56,
+          "vertices": 112,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            4.230743885040283,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "799eebbc0f03bf026cd88b8ed5087097b7766e1dc9556480a7aa030a5da505ce"
+        },
+        "frame": {
+          "triangles": 210,
+          "vertices": 412,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.2312185764312744,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a372cb46d214342e95fbbd1c0cb2059318db8d0287e6e51770fa218ec1854299"
+        },
+        "damaged": {
+          "triangles": 164,
+          "vertices": 330,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            4.119994640350342,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b8dc2091f2688b0d9051be95adf24bfb997dc8a54140fa1b93ea06e0199c89e8"
+        },
+        "ruined": {
+          "triangles": 106,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            0.5899999737739563,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84fb6e97e19582d614eb81bbaba471c19ffd69403bb425d11a1841fd44967d6b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000952",
+      "name": "Desert Household Shelter",
+      "geometry_signature": "Desert low Adobe flat-roof shell with shade-colored roof, wind screen and sandy earth",
+      "material": "shared household shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000952 Desert Household Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000952_MASTER",
+          "triangles": 254,
+          "vertices": 506
+        },
+        "R0": {
+          "object": "BLD-000952_R0",
+          "triangles": 254,
+          "vertices": 506
+        },
+        "R1": {
+          "object": "BLD-000952_R1",
+          "triangles": 162,
+          "vertices": 322
+        },
+        "R2": {
+          "object": "BLD-000952_R2",
+          "triangles": 50,
+          "vertices": 100
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000952_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-000952_damaged",
+          "triangles": 174
+        },
+        "ruined": {
+          "object": "BLD-000952_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 254,
+          "vertices": 506,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.6649999618530273,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "336eb2c5f4c8d0db6fae7d7ebe181bfae7c3ade594061b20adbbc57896863fea"
+        },
+        "R1": {
+          "triangles": 162,
+          "vertices": 322,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.6649999618530273,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "824d4a4720facccdc67319cd37363eb6e65d0469b12cab9225fec69e4fa6e966"
+        },
+        "R2": {
+          "triangles": 50,
+          "vertices": 100,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.5199999809265137,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c5bbddc43425eee6753d82b5e1b8706d2908e8b055ab4d62c7405bc6c98911e"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.431218385696411,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb0016b657f170852a4b204640c6978610576081e701f63a696dfbdf5c927cb7"
+        },
+        "damaged": {
+          "triangles": 174,
+          "vertices": 346,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.6649999618530273,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f46bab7faca59c7e6f9da97408ca6dcd9c24ad2bc93b1708991bc466f2fbc27"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            0.5199999809265137,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "24febaab68d868e5a2904daccf8831b64b54a16e9044aa03c0b8086c2ee72e1d"
+        }
+      }
+    },
+    {
+      "id": "BLD-000953",
+      "name": "Mountain Household Shelter",
+      "geometry_signature": "Mountain stone footing and steep thatch gable on rocky ground",
+      "material": "shared household shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000953 Mountain Household Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000953_MASTER",
+          "triangles": 306,
+          "vertices": 596
+        },
+        "R0": {
+          "object": "BLD-000953_R0",
+          "triangles": 306,
+          "vertices": 596
+        },
+        "R1": {
+          "object": "BLD-000953_R1",
+          "triangles": 244,
+          "vertices": 472
+        },
+        "R2": {
+          "object": "BLD-000953_R2",
+          "triangles": 76,
+          "vertices": 152
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000953_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-000953_damaged",
+          "triangles": 240
+        },
+        "ruined": {
+          "object": "BLD-000953_ruined",
+          "triangles": 192
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 306,
+          "vertices": 596,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            4.6509833335876465,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d927ad2db0ec1e984072bd2e8f4683a8b02e08253e2b1f07013297f02306481e"
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 472,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            4.644052505493164,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3584a20e75eff6d3ab4c80678c85e8471d6bfbcf7938ac43cacd1d911526e4a"
+        },
+        "R2": {
+          "triangles": 76,
+          "vertices": 152,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            4.660743713378906,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd1807a2295e66bdfaf313e023c1ffb1c64f6c6da8cc046b85fe075fa97eabce"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.4612183570861816,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c305f523377915edca7ba9bcac52b8071088212e65754a6696a3c84ee818fd50"
+        },
+        "damaged": {
+          "triangles": 240,
+          "vertices": 466,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            4.549994468688965,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5cdf5b1f18a17db7ce851b1282d16d5076b34cf4df5e9010a94b01224f63344e"
+        },
+        "ruined": {
+          "triangles": 192,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.6033850312232971,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48cc9804622d3efca58a7d6a145d0382aefad7a9183aeffe1b97105406f2076d"
+        }
+      }
+    },
+    {
+      "id": "BLD-000954",
+      "name": "Riverside Household Shelter",
+      "geometry_signature": "Riverside raised timber stilt cabin, bank access deck",
+      "material": "shared household shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000954 Riverside Household Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000954_MASTER",
+          "triangles": 428,
+          "vertices": 872
+        },
+        "R0": {
+          "object": "BLD-000954_R0",
+          "triangles": 428,
+          "vertices": 872
+        },
+        "R1": {
+          "object": "BLD-000954_R1",
+          "triangles": 300,
+          "vertices": 604
+        },
+        "R2": {
+          "object": "BLD-000954_R2",
+          "triangles": 148,
+          "vertices": 296
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000954_frame",
+          "triangles": 268
+        },
+        "damaged": {
+          "object": "BLD-000954_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-000954_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 428,
+          "vertices": 872,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.0044999998062849045,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            4.080983638763428,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4810ff4382883fe0e803c82610c233e0ff414985e6b58bf040c33aec64c6255e"
+        },
+        "R1": {
+          "triangles": 300,
+          "vertices": 604,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.0044999998062849045,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            4.074052810668945,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8bcf4194cbe8d1c9e0655415dec03b91d22516f3f0c1716d36d193d9c26ac480"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 296,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            4.0907440185546875,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "745dbc61eeeb925679e1cbeae83f22bfe81fd336f481f611a2cb1f62adbef528"
+        },
+        "frame": {
+          "triangles": 268,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            2.691218376159668,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bdd440f6d17e50bf035e409d3f6d580e882c0736c3c7b0db649613ac16777892"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.0044999998062849045,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            3.979994535446167,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "821e19fa9b57539f068e7074449828576234aaff01244365f5d3de6e4ffc4fe3"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            0.5899999737739563,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a7a64037ef41c3870386b266b87608b74f88661c3981505b81081b02af32e200"
+        }
+      }
+    },
+    {
+      "id": "BLD-000955",
+      "name": "Lakeside Household Shelter",
+      "geometry_signature": "Lakeside circular reed-domed shelter on low wooden shoreline platform and boardwalk",
+      "material": "shared household shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000955 Lakeside Household Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000955_MASTER",
+          "triangles": 470,
+          "vertices": 948
+        },
+        "R0": {
+          "object": "BLD-000955_R0",
+          "triangles": 470,
+          "vertices": 948
+        },
+        "R1": {
+          "object": "BLD-000955_R1",
+          "triangles": 236,
+          "vertices": 478
+        },
+        "R2": {
+          "object": "BLD-000955_R2",
+          "triangles": 85,
+          "vertices": 177
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000955_frame",
+          "triangles": 128
+        },
+        "damaged": {
+          "object": "BLD-000955_damaged",
+          "triangles": 230
+        },
+        "ruined": {
+          "object": "BLD-000955_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 470,
+          "vertices": 948,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.004000000189989805,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            3.880000114440918,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70c53688a7070ffe16701e09528849e87935ef4f3b1b2e191f1a7427a1ef1f09"
+        },
+        "R1": {
+          "triangles": 236,
+          "vertices": 478,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.004000000189989805,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            3.880000114440918,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f67ca0cb9b693c35c11b3ffd1ccf9944cac35325fe3a31bf20a5e230021c7f3f"
+        },
+        "R2": {
+          "triangles": 85,
+          "vertices": 177,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            3.880000114440918,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f41e012e1417a9a717da1dc52ee7a3675c8e7fa521ddb8c404a1e541ccb8233"
+        },
+        "frame": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            1.9800000190734863,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7022b4d90ad821a896b315efa4b03a5f53a4108fb15467b6484b8e0876be8db6"
+        },
+        "damaged": {
+          "triangles": 230,
+          "vertices": 464,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.004000000189989805,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            3.880000114440918,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f267d6bccc9f0218e0aa9e29a3cd80624b37eed9f942d9f8067712509063ab37"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            0.5199999809265137,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d2146e37d305fe2b1ed324012e4783891aa29167e22cf87c75e5f8ddc34c66c2"
+        }
+      }
+    },
+    {
+      "id": "BLD-000956",
+      "name": "Coastal Household Shelter",
+      "geometry_signature": "Coastal low wind-shedding hipped shelter with stone foundation, reed roof, beach driftwood",
+      "material": "shared household shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000956 Coastal Household Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000956_MASTER",
+          "triangles": 274,
+          "vertices": 538
+        },
+        "R0": {
+          "object": "BLD-000956_R0",
+          "triangles": 274,
+          "vertices": 538
+        },
+        "R1": {
+          "object": "BLD-000956_R1",
+          "triangles": 174,
+          "vertices": 342
+        },
+        "R2": {
+          "object": "BLD-000956_R2",
+          "triangles": 58,
+          "vertices": 118
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000956_frame",
+          "triangles": 260
+        },
+        "damaged": {
+          "object": "BLD-000956_damaged",
+          "triangles": 181
+        },
+        "ruined": {
+          "object": "BLD-000956_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 274,
+          "vertices": 538,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            3.4414517879486084,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed54599d1f834c1a5fce14bc68132f8b88b703e6096b4c92b00fcb0df9d71005"
+        },
+        "R1": {
+          "triangles": 174,
+          "vertices": 342,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            3.4414517879486084,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63056d5f35853e6c7ee498c3b36eef64414a1b04ba6ae446f544f30cc32cabd7"
+        },
+        "R2": {
+          "triangles": 58,
+          "vertices": 118,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            3.4399304389953613,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5ec3e4359421a89cb90df88be32b9ed6c8d8e5fdfc29793ff72501681e36f297"
+        },
+        "frame": {
+          "triangles": 260,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.0212185382843018,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39d2172b6dfebc21ce9e095d9d8f0c9320b6e7961c4b2ef748c70338c79e0384"
+        },
+        "damaged": {
+          "triangles": 181,
+          "vertices": 355,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            3.4399304389953613,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "090dc6a394e9edbdb7ccf4ebd16e45b7d40b9bd986cd4af10aadac718f0b38a1"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            0.5199999809265137,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88436148bfc43e3329905db6cdc019c2428c728e89804f5db6322471711e0d39"
+        }
+      }
+    },
+    {
+      "id": "BLD-000957",
+      "name": "Plains Household Shelter",
+      "geometry_signature": "Plains high conical grass-roof circular shelter with open grassland",
+      "material": "shared household shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000957 Plains Household Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000957_MASTER",
+          "triangles": 338,
+          "vertices": 700
+        },
+        "R0": {
+          "object": "BLD-000957_R0",
+          "triangles": 338,
+          "vertices": 700
+        },
+        "R1": {
+          "object": "BLD-000957_R1",
+          "triangles": 128,
+          "vertices": 270
+        },
+        "R2": {
+          "object": "BLD-000957_R2",
+          "triangles": 53,
+          "vertices": 113
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000957_frame",
+          "triangles": 78
+        },
+        "damaged": {
+          "object": "BLD-000957_damaged",
+          "triangles": 122
+        },
+        "ruined": {
+          "object": "BLD-000957_ruined",
+          "triangles": 106
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 338,
+          "vertices": 700,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            4.190000057220459,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c1e36190f98f75866a9c3e4208bbb5afe01ac102db80a6aaf9dc5a92bb462c3c"
+        },
+        "R1": {
+          "triangles": 128,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            4.190000057220459,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "adc23a86cb0f39fd0b436aee43e12d84c6ae46ec7f1f07b1e8030573156c2ba8"
+        },
+        "R2": {
+          "triangles": 53,
+          "vertices": 113,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            4.190000057220459,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "35d0507aa22aa5a66b513dff153bba3c3d64248571af8af804ac643d9b8e806c"
+        },
+        "frame": {
+          "triangles": 78,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            1.5399999618530273,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "19ac77259812555c7dbad659ea599d9c48a160da1c33db510657af38ee5dce3e"
+        },
+        "damaged": {
+          "triangles": 122,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            4.190000057220459,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38f6dfebe2519670f44b78bc448075e4b61b8e9e7d6e2c0f440beb54d762516d"
+        },
+        "ruined": {
+          "triangles": 106,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            0.5899999737739563,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf43032d1d79f3f33f58d83f57b668f0bf2da8a02764c4707a054342a9f7813b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000958",
+      "name": "Wetland Household Shelter",
+      "geometry_signature": "Wetland taller raised reed stilt shelter and boardwalk over wet margin",
+      "material": "shared household shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000958 Wetland Household Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000958_MASTER",
+          "triangles": 432,
+          "vertices": 884
+        },
+        "R0": {
+          "object": "BLD-000958_R0",
+          "triangles": 432,
+          "vertices": 884
+        },
+        "R1": {
+          "object": "BLD-000958_R1",
+          "triangles": 304,
+          "vertices": 616
+        },
+        "R2": {
+          "object": "BLD-000958_R2",
+          "triangles": 148,
+          "vertices": 296
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000958_frame",
+          "triangles": 268
+        },
+        "damaged": {
+          "object": "BLD-000958_damaged",
+          "triangles": 300
+        },
+        "ruined": {
+          "object": "BLD-000958_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 432,
+          "vertices": 884,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            -0.006000000052154064,
+            -6.5
+          ],
+          "max_meters": [
+            7.0,
+            4.330983638763428,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4cc4703fb92d64577146ba2fb07da0259e19721a0f8e7016b67ad337cb384ca1"
+        },
+        "R1": {
+          "triangles": 304,
+          "vertices": 616,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            -0.006000000052154064,
+            -6.5
+          ],
+          "max_meters": [
+            7.0,
+            4.324052810668945,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40507318997d8d3a436007b417f4a7b68bdbba2c32a38ca9217aab5e4806c001"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 296,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.0,
+            4.3407440185546875,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "377f3de16aa717390a1ae4692145f63de6717d406d9e6889642e2717ddff4157"
+        },
+        "frame": {
+          "triangles": 268,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.0,
+            2.891218423843384,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9022f42b21e13ba3ad06bbc3bc5c6557e3ed8975f343dc86941380406b569764"
+        },
+        "damaged": {
+          "triangles": 300,
+          "vertices": 610,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            -0.006000000052154064,
+            -6.5
+          ],
+          "max_meters": [
+            7.0,
+            4.229994297027588,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "28db274d44070d65725648311185cff6e502fce6f5c49755c84453365ddcbda6"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 258,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            7.0,
+            0.5899999737739563,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01d596580d93fe66aed6bf61c751a1d9bb6654fe1efd89e42aa8ed9069317fce"
+        }
+      }
+    },
+    {
+      "id": "BLD-000959",
+      "name": "Tundra Household Shelter",
+      "geometry_signature": "Tundra low insulated hide-like dome with short stone windbreak and pale snowy earth",
+      "material": "shared household shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000959 Tundra Household Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000959_MASTER",
+          "triangles": 362,
+          "vertices": 748
+        },
+        "R0": {
+          "object": "BLD-000959_R0",
+          "triangles": 362,
+          "vertices": 748
+        },
+        "R1": {
+          "object": "BLD-000959_R1",
+          "triangles": 152,
+          "vertices": 318
+        },
+        "R2": {
+          "object": "BLD-000959_R2",
+          "triangles": 77,
+          "vertices": 161
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000959_frame",
+          "triangles": 78
+        },
+        "damaged": {
+          "object": "BLD-000959_damaged",
+          "triangles": 146
+        },
+        "ruined": {
+          "object": "BLD-000959_ruined",
+          "triangles": 138
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 362,
+          "vertices": 748,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.0399999618530273,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5e23d1fb8868e673b6e04f838a45884daf679949cc236ea42e07495c341716a"
+        },
+        "R1": {
+          "triangles": 152,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.0399999618530273,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f324669194449fcfab8f1fca9ba1c45e2396c1500746eabeba717796308e1507"
+        },
+        "R2": {
+          "triangles": 77,
+          "vertices": 161,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.0399999618530273,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "018988550398b526e850813250731208dc8e3162c9bad1a5193ade5fca509c53"
+        },
+        "frame": {
+          "triangles": 78,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.9900000095367432,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f68700802ce90360c9c06ce83849c2a2f54e948751122e920ac7177a33616d65"
+        },
+        "damaged": {
+          "triangles": 146,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.0399999618530273,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8c31b06c1531053d7ee4c03a52361c8959e88b6625dea6b041de39377604217e"
+        },
+        "ruined": {
+          "triangles": 138,
+          "vertices": 268,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.5899999737739563,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a03253459751575378df0ffd3816b978c9d864a194b849513c7f0ca90f68c45c"
+        }
+      }
+    },
+    {
+      "id": "BLD-000960",
+      "name": "Volcanic Household Shelter",
+      "geometry_signature": "Volcanic dark stone low hipped thatch shell among weathered dark volcanic rocks",
+      "material": "shared household shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000960 Volcanic Household Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000960_MASTER",
+          "triangles": 290,
+          "vertices": 556
+        },
+        "R0": {
+          "object": "BLD-000960_R0",
+          "triangles": 290,
+          "vertices": 556
+        },
+        "R1": {
+          "object": "BLD-000960_R1",
+          "triangles": 192,
+          "vertices": 370
+        },
+        "R2": {
+          "object": "BLD-000960_R2",
+          "triangles": 36,
+          "vertices": 74
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000960_frame",
+          "triangles": 266
+        },
+        "damaged": {
+          "object": "BLD-000960_damaged",
+          "triangles": 199
+        },
+        "ruined": {
+          "object": "BLD-000960_ruined",
+          "triangles": 162
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 290,
+          "vertices": 556,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.3546581268310547,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d946c0fba17775701bdcac37848a4bc376608d4b674d861407f48278399e786"
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 370,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.3463406562805176,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3563d7bfb968795c2c48965e76f0dd741bccc22615727baeb197d67c33cf7648"
+        },
+        "R2": {
+          "triangles": 36,
+          "vertices": 74,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.341322660446167,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "30400b970bbed4da190aea867c1e989323db9d059c6fc02a7fe4210f8b40ec2c"
+        },
+        "frame": {
+          "triangles": 266,
+          "vertices": 508,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.181218385696411,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06dc75c379e6f92f00c96b17ab8c57a14fdd536fb639f7a05d2a84b24e81fa2f"
+        },
+        "damaged": {
+          "triangles": 199,
+          "vertices": 383,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.341322660446167,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5c5285094b864c687c5bda57c50d24e3cf24cf9b755043d639b450e22b827442"
+        },
+        "ruined": {
+          "triangles": 162,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.6029478907585144,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "14115f7d6f56654e8468fbe8900da52e6aa76ded836b7885d57df6ad38093495"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 14 x 13 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000951\u2013000960",
+    "design_scope": "Exterior only; Stone Age\u2013Neolithic household shelter exterior architecture, biome-specific terrain and access visual proxies only; no household gameplay, equipment or interiors."
+  },
+  "map_atlas": {
+    "file": "Household_Shelters_096_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000951": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000952": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000953": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000954": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000955": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000956": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000957": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000958": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000959": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000960": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

@@ -1,0 +1,1573 @@
+{
+  "pack": "Family Residences 097",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000961",
+      "name": "Forest Family Residence",
+      "geometry_signature": "Forest long steep timber home with transverse low wing and shaded porch, mossy ground",
+      "material": "shared family residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000961 Forest Family Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000961_MASTER",
+          "triangles": 442,
+          "vertices": 890
+        },
+        "R0": {
+          "object": "BLD-000961_R0",
+          "triangles": 442,
+          "vertices": 890
+        },
+        "R1": {
+          "object": "BLD-000961_R1",
+          "triangles": 294,
+          "vertices": 590
+        },
+        "R2": {
+          "object": "BLD-000961_R2",
+          "triangles": 102,
+          "vertices": 204
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000961_frame",
+          "triangles": 426
+        },
+        "damaged": {
+          "object": "BLD-000961_damaged",
+          "triangles": 286
+        },
+        "ruined": {
+          "object": "BLD-000961_ruined",
+          "triangles": 122
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 442,
+          "vertices": 890,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            4.520983695983887,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b5b47cdca340a74a0d8e07faf7e4ab46dfe930c9939e0e331da34bb9b173a056"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 590,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            4.514052867889404,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8bce07002d507bc96ec387da59737a2efde050d888f8a58afd21812f50001f57"
+        },
+        "R2": {
+          "triangles": 102,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            4.5307440757751465,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba0e75443b8ea363c056a48f3920a5a74bfdf72eaada8c055ebee782b2417a64"
+        },
+        "frame": {
+          "triangles": 426,
+          "vertices": 832,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            2.4812185764312744,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b2105d382a2e33e5ad63ce68937f3030b54ea0ba543f7fbc385a0a98073f376"
+        },
+        "damaged": {
+          "triangles": 286,
+          "vertices": 578,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            4.419994354248047,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "11c344a2a46853807f51cfcabbdb81d1ae9af7ffe53c9410c103531dc969e672"
+        },
+        "ruined": {
+          "triangles": 122,
+          "vertices": 238,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            0.5899999737739563,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6304fa1ec341a737208a6514c76c79de3facb5e150c0b757a51faff80e02cd7"
+        }
+      }
+    },
+    {
+      "id": "BLD-000962",
+      "name": "Desert Family Residence",
+      "geometry_signature": "Desert L-shaped low adobe family home with two dry roof plateaus and shade court",
+      "material": "shared family residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000962 Desert Family Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000962_MASTER",
+          "triangles": 410,
+          "vertices": 814
+        },
+        "R0": {
+          "object": "BLD-000962_R0",
+          "triangles": 410,
+          "vertices": 814
+        },
+        "R1": {
+          "object": "BLD-000962_R1",
+          "triangles": 296,
+          "vertices": 592
+        },
+        "R2": {
+          "object": "BLD-000962_R2",
+          "triangles": 84,
+          "vertices": 168
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000962_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000962_damaged",
+          "triangles": 320
+        },
+        "ruined": {
+          "object": "BLD-000962_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 410,
+          "vertices": 814,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.815000057220459,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9787c11285e4ed9b9268818a011016cb4bbe4e51b5c27dd092c1b335b3792218"
+        },
+        "R1": {
+          "triangles": 296,
+          "vertices": 592,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.815000057220459,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "055228ab3fb693780e59c836be4e16c79fe250c98ab930f9dffbde1e5a6e00c9"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 168,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.6700000762939453,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d69e093b4dd9f74ca5d04ccd56f9962b33697c8238cf782015703583ec5d155c"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.5812184810638428,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88168173bbfc9fa49485e6514737039e544dc3f5fb5108904099f26dc397c758"
+        },
+        "damaged": {
+          "triangles": 320,
+          "vertices": 640,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            2.815000057220459,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a7a923f6a895dc3ec1659831ab97f27411c850a31024452c15a2125455cdf07c"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            0.5600000023841858,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c26561ea873a8626ada6913c2337f5db80d7ffe3bf2cb8e3ff5e403907475979"
+        }
+      }
+    },
+    {
+      "id": "BLD-000963",
+      "name": "Mountain Family Residence",
+      "geometry_signature": "Mountain stepped masonry plinth and staggered steep roofs, rough rock entry",
+      "material": "shared family residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000963 Mountain Family Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000963_MASTER",
+          "triangles": 456,
+          "vertices": 898
+        },
+        "R0": {
+          "object": "BLD-000963_R0",
+          "triangles": 456,
+          "vertices": 898
+        },
+        "R1": {
+          "object": "BLD-000963_R1",
+          "triangles": 370,
+          "vertices": 726
+        },
+        "R2": {
+          "object": "BLD-000963_R2",
+          "triangles": 122,
+          "vertices": 244
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000963_frame",
+          "triangles": 468
+        },
+        "damaged": {
+          "object": "BLD-000963_damaged",
+          "triangles": 362
+        },
+        "ruined": {
+          "object": "BLD-000963_ruined",
+          "triangles": 208
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 456,
+          "vertices": 898,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            5.020983695983887,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f46286cbdcaa7c8bfcf38cb3f6a5f51ede0513ab9e6cd1f0a03c8839ede26ad"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 726,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            5.014052867889404,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53aa70af8a84da4115c05457d5dcbdf60add8a585b63f5b4139dae2be9b44936"
+        },
+        "R2": {
+          "triangles": 122,
+          "vertices": 244,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            5.0307440757751465,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "db302ad5d580cc28f5bb1fbb09aa92a007a0d6a685ae1c1d6f3647c9e48db700"
+        },
+        "frame": {
+          "triangles": 468,
+          "vertices": 900,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            2.7312185764312744,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3354ee2b4da4a03716c7cb11f270e98db7d23130cb652e0146491e16b3e72868"
+        },
+        "damaged": {
+          "triangles": 362,
+          "vertices": 714,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            4.919994354248047,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3cfcd96d648cf19edf00a4ff9d81a4c1f5fdbcefe646daefc8d411d57e872aa8"
+        },
+        "ruined": {
+          "triangles": 208,
+          "vertices": 390,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            0.5971670150756836,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "75fcd5e75facf5be83dbe73e193ccf820a7a4ea49d969275aa4e2e3d5853ecf0"
+        }
+      }
+    },
+    {
+      "id": "BLD-000964",
+      "name": "Riverside Family Residence",
+      "geometry_signature": "Riverside longer raised timber home and lower stilt annex with wider bank access deck",
+      "material": "shared family residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000964 Riverside Family Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000964_MASTER",
+          "triangles": 676,
+          "vertices": 1368
+        },
+        "R0": {
+          "object": "BLD-000964_R0",
+          "triangles": 676,
+          "vertices": 1368
+        },
+        "R1": {
+          "object": "BLD-000964_R1",
+          "triangles": 524,
+          "vertices": 1052
+        },
+        "R2": {
+          "object": "BLD-000964_R2",
+          "triangles": 196,
+          "vertices": 392
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000964_frame",
+          "triangles": 508
+        },
+        "damaged": {
+          "object": "BLD-000964_damaged",
+          "triangles": 516
+        },
+        "ruined": {
+          "object": "BLD-000964_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 676,
+          "vertices": 1368,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.0052999998442828655,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.490983486175537,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c19192c4d82c767de5969f09e1d0f157e6d390a9045e372024ea4b6f22a4bac9"
+        },
+        "R1": {
+          "triangles": 524,
+          "vertices": 1052,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.0052999998442828655,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.484052658081055,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "773426c8a82ab9290cd5d80923d873e7ad746b9c00955156d8ce155eae49ebca"
+        },
+        "R2": {
+          "triangles": 196,
+          "vertices": 392,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.500743865966797,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "27f38650be47c7056da96c584dd9580d8a7a93ac70e45658f5c00f1c596e79a2"
+        },
+        "frame": {
+          "triangles": 508,
+          "vertices": 996,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.951218366622925,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dad71585fbbcfae8887490a816a352777d58b0f48e93a59769c4d4d434e0d6e2"
+        },
+        "damaged": {
+          "triangles": 516,
+          "vertices": 1040,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.0052999998442828655,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.3899946212768555,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2551922cff594d160204f8fdb1e3245ae00fccc4ef2e9ad6a8e2ab7093aca205"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 258,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            0.5899999737739563,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4170dd6d8166259c8db9851e54b983e4b4e2257e66ef0a808b115d805aa10fc4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000965",
+      "name": "Lakeside Family Residence",
+      "geometry_signature": "Lakeside oval reed longhouse and small hipped timber adjoining wing on platform",
+      "material": "shared family residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000965 Lakeside Family Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000965_MASTER",
+          "triangles": 462,
+          "vertices": 934
+        },
+        "R0": {
+          "object": "BLD-000965_R0",
+          "triangles": 462,
+          "vertices": 934
+        },
+        "R1": {
+          "object": "BLD-000965_R1",
+          "triangles": 300,
+          "vertices": 608
+        },
+        "R2": {
+          "object": "BLD-000965_R2",
+          "triangles": 105,
+          "vertices": 219
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000965_frame",
+          "triangles": 320
+        },
+        "damaged": {
+          "object": "BLD-000965_damaged",
+          "triangles": 301
+        },
+        "ruined": {
+          "object": "BLD-000965_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 462,
+          "vertices": 934,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.004699999932199717,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.369999885559082,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de292bcf429961e5af4cfde41e2731743bd6c316d2039f5ad4f0aa1c1adf7762"
+        },
+        "R1": {
+          "triangles": 300,
+          "vertices": 608,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.004699999932199717,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.369999885559082,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6734a5822368f40f665f94065b1a3e0291c21bc00252d1feeb8ec9986210cfaa"
+        },
+        "R2": {
+          "triangles": 105,
+          "vertices": 219,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.369999885559082,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5f6759ef336a4cc08509a83670a4649f4b5ac4bbf703cf7dca1bb1784a1b700"
+        },
+        "frame": {
+          "triangles": 320,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.319999933242798,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "afd57c88129801f44b6bc092dbc8ce35b77fb45b929463b74ea1c2c0151f87ba"
+        },
+        "damaged": {
+          "triangles": 301,
+          "vertices": 607,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.004699999932199717,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            4.369999885559082,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f8db960e05f0f6b9ddbf3953aab9651f383a8941aa8ecc581c1d802b075778a"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            0.5600000023841858,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7cf2b40a1a625ce0fd117c3177cc2ed512ea2340a8140ece8b10e93220c1c46"
+        }
+      }
+    },
+    {
+      "id": "BLD-000966",
+      "name": "Coastal Family Residence",
+      "geometry_signature": "Coastal broader low hipped wind-shedding main dwelling and transverse low shelter on pale shoreline",
+      "material": "shared family residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000966 Coastal Family Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000966_MASTER",
+          "triangles": 388,
+          "vertices": 768
+        },
+        "R0": {
+          "object": "BLD-000966_R0",
+          "triangles": 388,
+          "vertices": 768
+        },
+        "R1": {
+          "object": "BLD-000966_R1",
+          "triangles": 284,
+          "vertices": 564
+        },
+        "R2": {
+          "object": "BLD-000966_R2",
+          "triangles": 84,
+          "vertices": 172
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000966_frame",
+          "triangles": 452
+        },
+        "damaged": {
+          "object": "BLD-000966_damaged",
+          "triangles": 298
+        },
+        "ruined": {
+          "object": "BLD-000966_ruined",
+          "triangles": 192
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 388,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.9534804821014404,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d16ee83c23ea42a8009d6d8709dda227f51d310e42dabc8905c9c111ec0e3717"
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.9517738819122314,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bcb8e494a9a968df3f382a6ca0eceb2aff9df2744ac409b51a9472bf1adf5159"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 172,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.9517738819122314,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6bdbd906d1cc28cb38151ea020ab398fcdb771760c27e3437ed4f2dab48d8ef1"
+        },
+        "frame": {
+          "triangles": 452,
+          "vertices": 876,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            2.381218433380127,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60405d2e1d279b4f18797d2783168010f5604d60ee04762ee53c843600c7a572"
+        },
+        "damaged": {
+          "triangles": 298,
+          "vertices": 590,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            3.9517738819122314,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6241d336efb7a5e6b15a8bb8fc366228020708ed1cfada00d3d5e3ccb5c6a6b7"
+        },
+        "ruined": {
+          "triangles": 192,
+          "vertices": 366,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.0,
+            0.5600000023841858,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce899eb40e08e6251b496af0387c3550ae7cfc0831f31faedfef62338bd3f04d"
+        }
+      }
+    },
+    {
+      "id": "BLD-000967",
+      "name": "Plains Family Residence",
+      "geometry_signature": "Plains elongated oval grass longhouse and low round annex, open grassland",
+      "material": "shared family residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000967 Plains Family Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000967_MASTER",
+          "triangles": 470,
+          "vertices": 974
+        },
+        "R0": {
+          "object": "BLD-000967_R0",
+          "triangles": 470,
+          "vertices": 974
+        },
+        "R1": {
+          "object": "BLD-000967_R1",
+          "triangles": 336,
+          "vertices": 696
+        },
+        "R2": {
+          "object": "BLD-000967_R2",
+          "triangles": 90,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000967_frame",
+          "triangles": 138
+        },
+        "damaged": {
+          "object": "BLD-000967_damaged",
+          "triangles": 300
+        },
+        "ruined": {
+          "object": "BLD-000967_ruined",
+          "triangles": 122
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 470,
+          "vertices": 974,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            4.340000152587891,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b209142127139e55982716c35adf086b1926903980bdc103ab90be85e13a8254"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 696,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            4.340000152587891,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b0b31abb61241037e4ed4876b5796259bce21ad3ed31632153a02c46479072b6"
+        },
+        "R2": {
+          "triangles": 90,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            4.340000152587891,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f147e7dbc6eb368a552b2dc23f0e24657108cd75966a3d53668bd0973ccf226"
+        },
+        "frame": {
+          "triangles": 138,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            1.840000033378601,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb6afb88d886923fc7cc593727f91eebe3b63755639f2f3867e5f53467c1616c"
+        },
+        "damaged": {
+          "triangles": 300,
+          "vertices": 620,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            4.340000152587891,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8cf2413551c0a62ccc5d112bf81774469f148f6504747fba151bb603b8ee7f3a"
+        },
+        "ruined": {
+          "triangles": 122,
+          "vertices": 238,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -6.5
+          ],
+          "max_meters": [
+            8.0,
+            0.5899999737739563,
+            6.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d92b062528f77123046273150b09de66892b6a3174f472a3fc6338a97d7d2124"
+        }
+      }
+    },
+    {
+      "id": "BLD-000968",
+      "name": "Wetland Family Residence",
+      "geometry_signature": "Wetland high elongated reed house with secondary raised timber annex and plank access, reed border",
+      "material": "shared family residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000968 Wetland Family Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000968_MASTER",
+          "triangles": 680,
+          "vertices": 1380
+        },
+        "R0": {
+          "object": "BLD-000968_R0",
+          "triangles": 680,
+          "vertices": 1380
+        },
+        "R1": {
+          "object": "BLD-000968_R1",
+          "triangles": 528,
+          "vertices": 1064
+        },
+        "R2": {
+          "object": "BLD-000968_R2",
+          "triangles": 196,
+          "vertices": 392
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000968_frame",
+          "triangles": 508
+        },
+        "damaged": {
+          "object": "BLD-000968_damaged",
+          "triangles": 520
+        },
+        "ruined": {
+          "object": "BLD-000968_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 680,
+          "vertices": 1380,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.008200000040233135,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.7809834480285645,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f1d49613a907f2753ddb2e4f1391fa50391bcbc2eb451a194d81873cc6f777e0"
+        },
+        "R1": {
+          "triangles": 528,
+          "vertices": 1064,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.008200000040233135,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.774052619934082,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b46cf5dfa76ce485c6d9615eb44386efbdfb6f466bfcaab5ff28b51778ae0c10"
+        },
+        "R2": {
+          "triangles": 196,
+          "vertices": 392,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.790743827819824,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0457257b53ef02ca82225eaa3f38cfa72802aa1a6a6a33ce515815ff707f7ac2"
+        },
+        "frame": {
+          "triangles": 508,
+          "vertices": 996,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.2912185192108154,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9f758b46134697544cc0cecf3e597d370bd5c482d74078110199f58738a5b8c"
+        },
+        "damaged": {
+          "triangles": 520,
+          "vertices": 1052,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            -0.008200000040233135,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.679994583129883,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d95431c6c593429068e0bfc1446b94e23cf740fd281c80a1f5b4e53bfbf53718"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.5899999737739563,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "94b59f496825dd6609e3f82a16e9d9865072f18ce29351e335a620074fd74c98"
+        }
+      }
+    },
+    {
+      "id": "BLD-000969",
+      "name": "Tundra Family Residence",
+      "geometry_signature": "Tundra paired low insulated hide-colored domes, stone screen and pale snowy earth",
+      "material": "shared family residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000969 Tundra Family Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000969_MASTER",
+          "triangles": 470,
+          "vertices": 974
+        },
+        "R0": {
+          "object": "BLD-000969_R0",
+          "triangles": 470,
+          "vertices": 974
+        },
+        "R1": {
+          "object": "BLD-000969_R1",
+          "triangles": 260,
+          "vertices": 544
+        },
+        "R2": {
+          "object": "BLD-000969_R2",
+          "triangles": 114,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000969_frame",
+          "triangles": 138
+        },
+        "damaged": {
+          "object": "BLD-000969_damaged",
+          "triangles": 248
+        },
+        "ruined": {
+          "object": "BLD-000969_ruined",
+          "triangles": 154
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 470,
+          "vertices": 974,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.190000057220459,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a54a058e68eb8989097550629166b6b24d008eca2d89500588d55b23711f6f6"
+        },
+        "R1": {
+          "triangles": 260,
+          "vertices": 544,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.190000057220459,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de68593582ccd95c2d49e0fdf9d894ca433f23687ee17ef252065c3fa6a66ab1"
+        },
+        "R2": {
+          "triangles": 114,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.190000057220459,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2aec7cab0ee582516ccd5c10e2bda7005adca485086891dc6ad5164f58598d26"
+        },
+        "frame": {
+          "triangles": 138,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            1.090000033378601,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7453fcb31d8d02ba5a41b9e4e22e605da2672a3b67ddc2826092c24abd0657aa"
+        },
+        "damaged": {
+          "triangles": 248,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            3.190000057220459,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "914cd1f6e7838fee95b4446e3cc297f824f14ba64ae7aa5681e48cc58e916160"
+        },
+        "ruined": {
+          "triangles": 154,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            0.5899999737739563,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "736ee5923b9f67c5cf2d2003f694410cd16a2a366e8aa2465c1113c728c9f745"
+        }
+      }
+    },
+    {
+      "id": "BLD-000970",
+      "name": "Volcanic Family Residence",
+      "geometry_signature": "Volcanic dark stone hipped family home and transverse low gabled wing, volcanic rock court",
+      "material": "shared family residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000970 Volcanic Family Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000970_MASTER",
+          "triangles": 430,
+          "vertices": 836
+        },
+        "R0": {
+          "object": "BLD-000970_R0",
+          "triangles": 430,
+          "vertices": 836
+        },
+        "R1": {
+          "object": "BLD-000970_R1",
+          "triangles": 308,
+          "vertices": 602
+        },
+        "R2": {
+          "object": "BLD-000970_R2",
+          "triangles": 76,
+          "vertices": 154
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000970_frame",
+          "triangles": 458
+        },
+        "damaged": {
+          "object": "BLD-000970_damaged",
+          "triangles": 311
+        },
+        "ruined": {
+          "object": "BLD-000970_ruined",
+          "triangles": 178
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 430,
+          "vertices": 836,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.704523801803589,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6db2f74988df0a0515a6801fa70cb9c383f6339a66edcfa77c22bac14d67483d"
+        },
+        "R1": {
+          "triangles": 308,
+          "vertices": 602,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.7043964862823486,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fea9b836d84d310e8b2b7f3b62d9f9c0a5c16f6d8f48a0c61d685edc1cc93a41"
+        },
+        "R2": {
+          "triangles": 76,
+          "vertices": 154,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.7043964862823486,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf9ec188467f24304a38692ee78358a66d3d429c88ef6e2de9eb6c91ebc3dabe"
+        },
+        "frame": {
+          "triangles": 458,
+          "vertices": 880,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            2.3312184810638428,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68f038502bbc5540f32fc5700f88676273ce489ed9cb92981f122ca888838fe1"
+        },
+        "damaged": {
+          "triangles": 311,
+          "vertices": 609,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            3.7043964862823486,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f923d0ab9f46b8809d1b9f542c558f40bea587cafaf5fbd9c6ff4949bc115825"
+        },
+        "ruined": {
+          "triangles": 178,
+          "vertices": 334,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.5,
+            0.5988345146179199,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b2b950883629d5021c4fa988996e593f84aad71dbe71c7a2ab5e85546468e56"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 18 x 16 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000961\u2013000970",
+    "design_scope": "Exterior only; Stone Age\u2013Neolithic family residence exterior architecture, biome-specific terrain and access visual proxies only; no household gameplay, equipment or interiors."
+  },
+  "map_atlas": {
+    "file": "Family_Residences_097_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000961": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000962": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000963": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000964": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000965": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000966": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000967": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000968": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000969": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000970": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
