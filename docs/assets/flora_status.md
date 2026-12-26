@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 140.** Source profiles PLT-000001–000141 (one shared visual alias, 140 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 150.** Source profiles PLT-000001–000156 (six shared visual aliases, 150 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -268,3 +268,24 @@ Original crop forms: gnarled silver-leaved olive, tall pinnate date palm, broad 
 [Editable Blender source](../../assets/blender/flora/Plantation_Fiber_Flora_014.blend) · [Runtime GLB](../../assets/runtime/flora/Plantation_Fiber_Flora_014.glb) · [Actual master and R0 sheet](../../assets/qa/plantation_fiber_flora_014_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/plantation_fiber_flora_014_lods.jpg) · [State visuals](../../assets/qa/plantation_fiber_flora_014_states.jpg) · [32px projection](../../assets/qa/plantation_fiber_flora_014_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Plantation_Fiber_Flora_014_map.png) · [Validation manifest](../../assets/qa/plantation_fiber_flora_014_manifest.json).
 
 Original plantation and fiber crop forms. R0 224–860, R1 96–298, six-triangle masked far. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. No ecological behavior or measured physical Android FPS.
+
+## Batch 015: fiber crops and woodland timber species
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000142 | Ramie | 340 | 114 | 6 | ramie; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000143 | Kenaf | 810 | 192 | 6 | kenaf; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000144 | Abaca | 376 | 62 | 6 | abaca; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000147 | Birch | 732 | 152 | 6 | birch; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000149 | Maple | 638 | 196 | 6 | maple; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000150 | Ash | 638 | 196 | 6 | ash; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000151 | Elm | 638 | 196 | 6 | elm; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000154 | Poplar | 780 | 176 | 6 | poplar; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000155 | Pine | 638 | 196 | 6 | scots_pine; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000156 | Spruce | 886 | 292 | 6 | spruce; mature, seedling, fruitless, dead. |
+
+Shared visuals (not new primary assets): PLT-000145 Oak and PLT-000146 Acorn cup → PLT-000026 Acorn; PLT-000148 Beech → PLT-000028 Beechnut; PLT-000152 Willow → PLT-000055 Willow bark; PLT-000153 Hazel → PLT-000027 Hazelnut. Existing harvest IDs remain separate.
+
+[Editable Blender source](../../assets/blender/flora/Fiber_Woodland_Flora_015.blend) · [Runtime GLB](../../assets/runtime/flora/Fiber_Woodland_Flora_015.glb) · [Actual master and R0 sheet](../../assets/qa/fiber_woodland_flora_015_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/fiber_woodland_flora_015_lods.jpg) · [State visuals](../../assets/qa/fiber_woodland_flora_015_states.jpg) · [32px projection](../../assets/qa/fiber_woodland_flora_015_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Fiber_Woodland_Flora_015_map.png) · [Validation manifest](../../assets/qa/fiber_woodland_flora_015_manifest.json).
+
+Original fiber crop and woodland timber tree forms. R0 340–886, R1 62–292, six-triangle masked far. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. No ecological behavior or measured physical Android FPS.
