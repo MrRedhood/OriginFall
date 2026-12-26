@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Giant_Panda_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Giant_Panda_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "8b672bceff1cb062de9b92d3b266f38ba8b30564a09b47d12f2fcf5959e2cfb1"
+    },
+    {
+      "path": "Giant_Panda_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "1324ca82d7b56a7d863f947a4cec4b8c93dd3f7120976cadaf3ce58b85c7b4ea"
+    },
+    {
+      "path": "Giant_Panda_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "9575578404efeb3a0c8dc42ff3283372172739fc03b5723e188d4e559f8beafd"
+    },
+    {
+      "path": "Giant_Panda_RIGGED.blend.part04",
+      "size": 3178716,
+      "sha256": "a5ed16e8be6774acf26992e725ca646a0c5e819791685672c8e74860a1feeda0"
+    }
+  ],
+  "size": 13678716,
+  "sha256": "30b5cb415f290ed8255ea9729412d89f472ffda44a3d38c37d678982e9f5488f",
+  "note": "Lossless transport parts; join and verify before opening."
+}

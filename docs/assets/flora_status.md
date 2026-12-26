@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 160.** Source profiles PLT-000001–000169 (nine shared visual aliases, 160 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 170.** Source profiles PLT-000001–000180 (ten shared visual aliases, 170 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -310,3 +310,25 @@ Shared visuals (not new primary assets): PLT-000160 Juniper wood → PLT-000066 
 [Editable Blender source](../../assets/blender/flora/Timber_Palm_Flora_016.blend) · [Runtime GLB](../../assets/runtime/flora/Timber_Palm_Flora_016.glb) · [Actual master and R0 sheet](../../assets/qa/timber_palm_flora_016_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/timber_palm_flora_016_lods.jpg) · [State visuals](../../assets/qa/timber_palm_flora_016_states.jpg) · [32px projection](../../assets/qa/timber_palm_flora_016_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Timber_Palm_Flora_016_map.png) · [Validation manifest](../../assets/qa/timber_palm_flora_016_manifest.json).
 
 Original timber species and palm/cane silhouettes. R0 638–874, R1 152–274, six-triangle masked far. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. No ecological behavior or measured physical Android FPS.
+
+
+## Batch 017: sandalwood, wetlands and marine macroalgae
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000170 | Sandalwood | 722 | 268 | 188 | sandalwood; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000171 | Common reed | 710 | 264 | 160 | reed; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000173 | Papyrus | 760 | 192 | 84 | papyrus; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000174 | Bulrush | 500 | 192 | 176 | bulrush; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000175 | Sedge | 460 | 240 | 144 | sedge; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000176 | Water lily | 436 | 114 | 83 | water_lily; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000177 | Lotus | 436 | 114 | 83 | lotus; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000178 | Kelp | 406 | 210 | 104 | kelp; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000179 | Nori seaweed | 206 | 106 | 62 | nori; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000180 | Dulse seaweed | 466 | 202 | 98 | dulse; mature, juvenile, postharvest, dead. |
+
+Shared visual (not a new primary asset): PLT-000172 Cattail → PLT-000045 Cattail rhizome. Existing harvest IDs remain separate.
+
+[Editable Blender source](../../assets/blender/flora/Wetland_Marine_Flora_017.blend) · [Runtime GLB](../../assets/runtime/flora/Wetland_Marine_Flora_017.glb) · [Actual master and R0 sheet](../../assets/qa/wetland_marine_flora_017_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/wetland_marine_flora_017_lods.jpg) · [Growth state sheet](../../assets/qa/wetland_marine_flora_017_states.jpg) · [32px projection](../../assets/qa/wetland_marine_flora_017_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Wetland_Marine_Flora_017_map.png) · [Validation manifest](../../assets/qa/wetland_marine_flora_017_manifest.json).
+
+Original sandalwood, distinct wetland culms/tussocks, floating lily versus raised lotus pads and three different marine algae silhouettes. Actual Godot 60 meshes, unique primary geometry, zero degenerates, editable 70 source meshes, two packed textures. Far geometry (not billboard), no ecology simulation or measured physical Android FPS.

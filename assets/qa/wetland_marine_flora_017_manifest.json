@@ -1,0 +1,1785 @@
+{
+  "pack": "Wetland and Marine Flora 017",
+  "records": [
+    {
+      "id": "PLT-000170",
+      "name": "Sandalwood",
+      "resource_reference": "sandalwood_heartwood",
+      "archetype": "sandalwood",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Marine algae use holdfasts and blades with no terrestrial reproductive organs.",
+      "lods": {
+        "MASTER": {
+          "triangles": 3132,
+          "vertices": 3838
+        },
+        "R0": {
+          "triangles": 722,
+          "vertices": 797
+        },
+        "R1": {
+          "triangles": 268,
+          "vertices": 324
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 222
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 268,
+          "vertices": 324
+        },
+        "harvested": {
+          "triangles": 20,
+          "vertices": 12
+        },
+        "dead": {
+          "triangles": 52,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -3.185161590576172,
+            0.00851425714790821,
+            -2.919365167617798
+          ],
+          "bounds_max": [
+            3.2148385047912598,
+            5.94399881362915,
+            2.823396921157837
+          ],
+          "triangles": 722,
+          "vertices": 1092,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e9eef02b746c76139e713e91ed1b235c0d1f94317ae53ab546f6d96fb99d096a",
+          "uv_and_position_sha256": "36391c6a12ebb3d5a37bcd805c49e005d685979a96fdb638436571efa7bb5c1f",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -2.940246105194092,
+            0.010180206038057804,
+            -2.4167749881744385
+          ],
+          "bounds_max": [
+            3.201535940170288,
+            5.94399881362915,
+            2.5083019733428955
+          ],
+          "triangles": 268,
+          "vertices": 402,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a4baaf9b1bca34f54486a2e7755ae452a6447a40cad70dcdb04de545934d7495",
+          "uv_and_position_sha256": "dc634f215db8ae809e73ce8e26520a3529e62d14a0a9909f75479155f9d7ca1b",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -2.9783895015716553,
+            0.010180206038057804,
+            -2.4012451171875
+          ],
+          "bounds_max": [
+            3.1993086338043213,
+            5.94399881362915,
+            2.1999928951263428
+          ],
+          "triangles": 188,
+          "vertices": 288,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3833e8cbaca475a43d9bde96cd351972691743d5a7fc75bd29e13d78147e2f4f",
+          "uv_and_position_sha256": "826970b5368ed0162ab1b91023ad67b0891e233ab393e1ce12e1820bfc864915",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.8526713252067566,
+            0.013570793904364109,
+            -0.7008647322654724
+          ],
+          "bounds_max": [
+            0.9284454584121704,
+            1.7237597703933716,
+            0.7274075746536255
+          ],
+          "triangles": 268,
+          "vertices": 402,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "15ea64edd1fad133d31cb823d29eef91c78b60cf7fda87f2b6e3d7d318e63623",
+          "uv_and_position_sha256": "7c470fee0f8d2867c52ad1bb36097ec52f4ef058025a1e0deff7acaf387a8dbd",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.12006623297929764,
+            -0.015207056887447834,
+            -0.18828099966049194
+          ],
+          "bounds_max": [
+            0.19099275767803192,
+            0.914013683795929,
+            0.1589386761188507
+          ],
+          "triangles": 20,
+          "vertices": 42,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5722af5a7094f17189ea16647d5324be4b7a56ab04edb374358b9f3db096a614",
+          "uv_and_position_sha256": "d40267ba27d3cd4b5f8361db81be0a0c7e7d0208d2dcb5c6407765d27945adf1",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -1.988041639328003,
+            0.010180206038057804,
+            -1.5318876504898071
+          ],
+          "bounds_max": [
+            1.9678627252578735,
+            5.340170383453369,
+            1.4630227088928223
+          ],
+          "triangles": 52,
+          "vertices": 114,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "cf2d309aba0c341c44e37116c172b90acfe40151af32db5acec97b1da06b525a",
+          "uv_and_position_sha256": "bfa883fd5de54c00a622303e0c02ba578d0c0dfbc4e4f6ab4e7b85feaab180ef",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [
+        "sandalwood_heartwood"
+      ],
+      "placement": "appropriate woodland site"
+    },
+    {
+      "id": "PLT-000171",
+      "name": "Common reed",
+      "resource_reference": "common_reed",
+      "archetype": "reed",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Marine algae use holdfasts and blades with no terrestrial reproductive organs.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4296,
+          "vertices": 3840
+        },
+        "R0": {
+          "triangles": 710,
+          "vertices": 630
+        },
+        "R1": {
+          "triangles": 264,
+          "vertices": 264
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 96,
+          "vertices": 96
+        },
+        "harvested": {
+          "triangles": 32,
+          "vertices": 24
+        },
+        "dead": {
+          "triangles": 32,
+          "vertices": 24
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.6843082904815674,
+            0.01121106930077076,
+            -0.8261022567749023
+          ],
+          "bounds_max": [
+            0.5840693116188049,
+            2.653346300125122,
+            0.7246413826942444
+          ],
+          "triangles": 710,
+          "vertices": 1180,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b5848aaa67c74c3948d391347f824aec949c10e076e362d9eb30338a77aaed0f",
+          "uv_and_position_sha256": "ed950927e2064d4ae00cec11ce1f487720338b078168e0d40b84695cff52b228",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.5403023958206177,
+            0.011270569637417793,
+            -0.7018261551856995
+          ],
+          "bounds_max": [
+            0.5840693116188049,
+            2.6592302322387695,
+            0.7246413826942444
+          ],
+          "triangles": 264,
+          "vertices": 456,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "eda61d8d8218c2e46a9c7a2a37cd2bb5ea3a3b7570f0f3314d40b646eb6ef88f",
+          "uv_and_position_sha256": "e6607434d6e2c19e05e8b374c4c8a1894e67a8fb119c0c7272123e913c8ec68a",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.5403023958206177,
+            0.011322256177663803,
+            -0.7018261551856995
+          ],
+          "bounds_max": [
+            0.5840693116188049,
+            2.6682302951812744,
+            0.7246413826942444
+          ],
+          "triangles": 160,
+          "vertices": 304,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "03c2ed596e99d09febe4b89191d12b27254fd8f36188f94e7b5f20bbce06ba05",
+          "uv_and_position_sha256": "436cb31e9470ff8535fa7a3df3c0939987b07e00a90c23a556bd5ad6f452440b",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.1575157642364502,
+            0.011781995184719563,
+            -0.20425595343112946
+          ],
+          "bounds_max": [
+            0.16944456100463867,
+            0.7080936431884766,
+            0.21038180589675903
+          ],
+          "triangles": 96,
+          "vertices": 144,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f8b348be5f93a8a2de2381589da171817be01551352e59ff6c5635d6721b5444",
+          "uv_and_position_sha256": "0afb9adebfab97d0c3dc9d5f7527804e4e58dbaddb9cf3e6ec2182221c59f0ab",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.13844943046569824,
+            0.012000000104308128,
+            -0.265914648771286
+          ],
+          "bounds_max": [
+            0.16907472908496857,
+            0.23999999463558197,
+            0.23425406217575073
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "67e3f7bbff6b2a70c8f6ff1fb0346d51375358c94122f0753b1e2f6932d32cd1",
+          "uv_and_position_sha256": "e2c721622282ab8e60c71fcc3007283f36f2389b0e09b4c6ce21694dc34e86c0",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.20834589004516602,
+            0.01124825794249773,
+            -0.3467734754085541
+          ],
+          "bounds_max": [
+            0.21008311212062836,
+            2.412322998046875,
+            0.32289204001426697
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "6f6b7ac683a2952c735c49a6f1e6e0a5a7d77d551114aacbf7a5e035e4995816",
+          "uv_and_position_sha256": "d91138c8b0c08643eb6440ce46651ecd720c8d8621abd80ce42f4520140dd3b4",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [
+        "common_reed",
+        "common_reed_culms",
+        "common_reed_leaves"
+      ],
+      "placement": "wetland substrate, no universal placement"
+    },
+    {
+      "id": "PLT-000173",
+      "name": "Papyrus",
+      "resource_reference": "papyrus_stalk",
+      "archetype": "papyrus",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Marine algae use holdfasts and blades with no terrestrial reproductive organs.",
+      "lods": {
+        "MASTER": {
+          "triangles": 8040,
+          "vertices": 6084
+        },
+        "R0": {
+          "triangles": 760,
+          "vertices": 640
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 189
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 96
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 192,
+          "vertices": 189
+        },
+        "harvested": {
+          "triangles": 24,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 96,
+          "vertices": 72
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.7524089217185974,
+            0.0093082245439291,
+            -0.9488499760627747
+          ],
+          "bounds_max": [
+            0.7889738082885742,
+            2.759097099304199,
+            0.9135105609893799
+          ],
+          "triangles": 760,
+          "vertices": 950,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c23ee1025b6010af817f025dcb40fe7444da7fe74d262f114994a89ef13a82be",
+          "uv_and_position_sha256": "0143bd7f4601b9bb095cf5158e35977c8b6ec320906e3bdd7f57cc9ad16112f9",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.7364352941513062,
+            0.010362512432038784,
+            -0.6154589056968689
+          ],
+          "bounds_max": [
+            0.6335554122924805,
+            2.752190113067627,
+            0.8353465795516968
+          ],
+          "triangles": 192,
+          "vertices": 225,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "6addbafe52244407da9b7ad2ec9e951b507cdd8d68789684070226c517876400",
+          "uv_and_position_sha256": "d2f34bf577c5c64f10311b9b9ad238eaf06242ea59b15cb5f30431d19fa00b85",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.6631833910942078,
+            0.010362512432038784,
+            -0.4915648102760315
+          ],
+          "bounds_max": [
+            0.6335554122924805,
+            2.713346481323242,
+            0.8353465795516968
+          ],
+          "triangles": 84,
+          "vertices": 132,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "eaacd4ad3d5bb8865578d5cdaecb77ca12c65ad58f10db58db78fcbee933233c",
+          "uv_and_position_sha256": "7c04093e808634d63cbd2f1818c4fcf93a91199f7b487193ee2dd02c3bf986c6",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.21395184099674225,
+            0.011525128968060017,
+            -0.17855492234230042
+          ],
+          "bounds_max": [
+            0.18390107154846191,
+            0.8066550493240356,
+            0.2425404042005539
+          ],
+          "triangles": 192,
+          "vertices": 225,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4f2f943477ecfc6bf58171c486cd5323d17a2356f9e2ce51b5a8d159f8831fb1",
+          "uv_and_position_sha256": "49da76ebc10c46924abc8fa9cb4d34d96801d5818828250de8b69aea0ae4cb3f",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.18216770887374878,
+            0.012000000104308128,
+            -0.1412540078163147
+          ],
+          "bounds_max": [
+            0.10480856895446777,
+            0.2685000002384186,
+            0.3121982216835022
+          ],
+          "triangles": 24,
+          "vertices": 54,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f70f96b06856ab348bc026b4cc3d4a78d74cb80519be0c32b910a07816bad672",
+          "uv_and_position_sha256": "bbf70e4029cd2c33c5169f02fd4b377eb633aaacbb723bb8c31b0a717448d826",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.4055939316749573,
+            0.009826932102441788,
+            -0.29218658804893494
+          ],
+          "bounds_max": [
+            0.38927069306373596,
+            2.7180960178375244,
+            0.5936070084571838
+          ],
+          "triangles": 96,
+          "vertices": 216,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7227722a562c4a8d4cfc8c473621bb5956d4b8634efa82c80ba99994088e318e",
+          "uv_and_position_sha256": "d0b5547ca2e4ffc3991175cdd14ed5e4cdbac24876146cd7fc7537f958a4abd6",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [
+        "papyrus_stalk"
+      ],
+      "placement": "wetland substrate, no universal placement"
+    },
+    {
+      "id": "PLT-000174",
+      "name": "Bulrush",
+      "resource_reference": "bulrush_stem",
+      "archetype": "bulrush",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Marine algae use holdfasts and blades with no terrestrial reproductive organs.",
+      "lods": {
+        "MASTER": {
+          "triangles": 3048,
+          "vertices": 2112
+        },
+        "R0": {
+          "triangles": 500,
+          "vertices": 345
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 160
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 140
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 80,
+          "vertices": 88
+        },
+        "harvested": {
+          "triangles": 32,
+          "vertices": 24
+        },
+        "dead": {
+          "triangles": 32,
+          "vertices": 24
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.4241553246974945,
+            0.010259133763611317,
+            -0.579998254776001
+          ],
+          "bounds_max": [
+            0.4396156668663025,
+            1.8127620220184326,
+            0.5850124359130859
+          ],
+          "triangles": 500,
+          "vertices": 865,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "2e1f2de61b8f1f095791d4833d4f2680ec893533ba34953ae3672b06dd8d2d61",
+          "uv_and_position_sha256": "4b87ec3ffb069a413e6d8682951cbcfb6b1579769c41e7b35daeb3fd36d4a01a",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.42259448766708374,
+            0.01065623015165329,
+            -0.579998254776001
+          ],
+          "bounds_max": [
+            0.49207210540771484,
+            1.812595009803772,
+            0.5850124359130859
+          ],
+          "triangles": 192,
+          "vertices": 352,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "bac73ca9b77cf3a91020b19d296c962274a3793d76416d7f24cd729f09faacc2",
+          "uv_and_position_sha256": "e3168b97c52454294b06d1d0778c43fb23cca6c6aff3450a2e6aa4ff51d80fd7",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.42259448766708374,
+            0.01065623015165329,
+            -0.579998254776001
+          ],
+          "bounds_max": [
+            0.4396156668663025,
+            1.812595009803772,
+            0.5850124359130859
+          ],
+          "triangles": 176,
+          "vertices": 332,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "eff9c3884e2302f48f07aaf966effa880ffa403a442c5bccd9ddba99901eb538",
+          "uv_and_position_sha256": "248a2239e8eab65b313d8bc7af13fb311060950246a5dabdb8b08a744d204321",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.12335846573114395,
+            0.01159451063722372,
+            -0.1688508242368698
+          ],
+          "bounds_max": [
+            0.14318402111530304,
+            0.5342245101928711,
+            0.16965359449386597
+          ],
+          "triangles": 80,
+          "vertices": 136,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b0893015cfe8dc5d27d4a73697eb445539d164562e5b411d2d3759698a873ade",
+          "uv_and_position_sha256": "0d7aa4c2dc9c79e2d157922b217005cd1fbe393de17f800652874e63186148df",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.13264206051826477,
+            0.012000000104308128,
+            -0.272307425737381
+          ],
+          "bounds_max": [
+            0.16750343143939972,
+            0.18299999833106995,
+            0.23199808597564697
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3776d7fb3900353ef56fb566709781573c144d8f9de971f069411835dad7eded",
+          "uv_and_position_sha256": "0b8785903741b58c19b41f7012f8437703545eebbd597625f4f15df78587f706",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.21476192772388458,
+            0.010601761750876904,
+            -0.3604649305343628
+          ],
+          "bounds_max": [
+            0.21787835657596588,
+            1.8127739429473877,
+            0.33247649669647217
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e46c83c53ff74c00e42b38dc419f33c52e73bf08f20a7d8dd35ece9f14eb2404",
+          "uv_and_position_sha256": "76f27b80b8a2331fe5a344efefa8860c0cda1ada5a96feb093f2aa6b99a9ba8b",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [
+        "bulrush_stem",
+        "bulrush_stems",
+        "bulrush_rhizomes"
+      ],
+      "placement": "wetland substrate, no universal placement"
+    },
+    {
+      "id": "PLT-000175",
+      "name": "Sedge",
+      "resource_reference": "sedge_fiber",
+      "archetype": "sedge",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Marine algae use holdfasts and blades with no terrestrial reproductive organs.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2520,
+          "vertices": 1848
+        },
+        "R0": {
+          "triangles": 460,
+          "vertices": 335
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 184
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 116
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 80,
+          "vertices": 88
+        },
+        "harvested": {
+          "triangles": 32,
+          "vertices": 24
+        },
+        "dead": {
+          "triangles": 32,
+          "vertices": 24
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.4214732348918915,
+            0.011416797526180744,
+            -0.5410813093185425
+          ],
+          "bounds_max": [
+            0.47238314151763916,
+            0.9331049919128418,
+            0.554208517074585
+          ],
+          "triangles": 460,
+          "vertices": 755,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ac69a15e5ffc9058c4b513e3e071f6d804788629607fa24f0b18d877777d8519",
+          "uv_and_position_sha256": "fee4a499eaa8f9f34346fbcdc8032b6822eedc21cb06aac9a59afea640f930dd",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.40922465920448303,
+            0.011416797526180744,
+            -0.5410727262496948
+          ],
+          "bounds_max": [
+            0.4723755121231079,
+            0.9331049919128418,
+            0.554208517074585
+          ],
+          "triangles": 240,
+          "vertices": 424,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f68a1bf49778f5f4bc3d7f64659642af7f6056adbe450f7ea15c7ddb847bc7c3",
+          "uv_and_position_sha256": "bdecc01fc58b9f1ccafdee853c3d2ff43d2de196b5c689e2e596414355cdd6cf",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.40922465920448303,
+            0.011416797526180744,
+            -0.5410727262496948
+          ],
+          "bounds_max": [
+            0.43683579564094543,
+            0.9331049919128418,
+            0.554208517074585
+          ],
+          "triangles": 144,
+          "vertices": 260,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "eaf2631298d3dc1a9322ddc4755e6c51489c9ba5072d1dcd5c3b99917de122f3",
+          "uv_and_position_sha256": "7d39602152ee3081502572a2267324e713b0b57bc3d717f51e183ae65826ac36",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.1195032149553299,
+            0.011830870993435383,
+            -0.15763746201992035
+          ],
+          "bounds_max": [
+            0.13760830461978912,
+            0.2730863690376282,
+            0.16092196106910706
+          ],
+          "triangles": 80,
+          "vertices": 136,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a421d8a38b36ea487e0a3c0842dee2bf90ec8ef81eb049e5fe3e10da2eb053f2",
+          "uv_and_position_sha256": "e645620cdf43c2197448ce8efc5289c2c8095f1fe15bd7f6bfad2740bd6298aa",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.1035938560962677,
+            0.012000000104308128,
+            -0.21646764874458313
+          ],
+          "bounds_max": [
+            0.13133999705314636,
+            0.09750000387430191,
+            0.18071427941322327
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "76ac6bcb37f2f2538356514454abb071515a038a52b35676d45788bcbe6ca19b",
+          "uv_and_position_sha256": "9cf64b86ec8bdc46dd0be59600a066ab5f6e637fe4584b3ba1c07edeb5cb1e26",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.1688382476568222,
+            0.011416797526180744,
+            -0.2865534722805023
+          ],
+          "bounds_max": [
+            0.17218199372291565,
+            0.9122978448867798,
+            0.26304715871810913
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "12cb248af330739a3d6607db6246bb57a770e8d578ed7d72d5c4144363dddb9c",
+          "uv_and_position_sha256": "d759393311b299e2f8a98a499aa9387e119db24000068fee818ca49e9e3ea764",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [
+        "sedge_fiber",
+        "sedge_stems",
+        "sedge_seeds"
+      ],
+      "placement": "wetland substrate, no universal placement"
+    },
+    {
+      "id": "PLT-000176",
+      "name": "Water lily",
+      "resource_reference": "water_lily_seed",
+      "archetype": "water_lily",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Marine algae use holdfasts and blades with no terrestrial reproductive organs.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1500,
+          "vertices": 1506
+        },
+        "R0": {
+          "triangles": 436,
+          "vertices": 423
+        },
+        "R1": {
+          "triangles": 114,
+          "vertices": 118
+        },
+        "R2": {
+          "triangles": 83,
+          "vertices": 83
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 72,
+          "vertices": 72
+        },
+        "harvested": {
+          "triangles": 32,
+          "vertices": 24
+        },
+        "dead": {
+          "triangles": 72,
+          "vertices": 72
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.9109660983085632,
+            -0.005138931795954704,
+            -0.7290204763412476
+          ],
+          "bounds_max": [
+            0.6011850237846375,
+            0.17302784323692322,
+            0.9951261281967163
+          ],
+          "triangles": 436,
+          "vertices": 577,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7e2dcd4c6c6787a44784eda25b283e01e4addc1906f6c4b9f3c69ab27f3d16f2",
+          "uv_and_position_sha256": "23df89383750965bf428a3c1e736c9ce5980b88e0eb4ac0eecad54cb8b8cdce6",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.7546330690383911,
+            -0.005138931795954704,
+            -0.7212150692939758
+          ],
+          "bounds_max": [
+            0.6011850237846375,
+            0.14284399151802063,
+            1.005777359008789
+          ],
+          "triangles": 114,
+          "vertices": 202,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f75ef33a59e99446c6ba96ad50d99b40e5fa77ef849f0b33b786c734d9a3a467",
+          "uv_and_position_sha256": "647f5a38126eeb4c932ae23361bd7f57194c0e282f6430d10f9cd6236717aa53",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.7546330690383911,
+            -0.004266943782567978,
+            -0.7394841909408569
+          ],
+          "bounds_max": [
+            0.6011850237846375,
+            0.14284399151802063,
+            0.9819873571395874
+          ],
+          "triangles": 83,
+          "vertices": 155,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "62193b1893ca1eca9f72a452f2de058b14174c5c13efaff7a12aacd8f4c4d4ee",
+          "uv_and_position_sha256": "e8bd5ab66dcd9def73da0b56ce62383acedfbd7cf31f2656e04442886baf18da",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.21884357929229736,
+            0.00015971949324011803,
+            -0.20915237069129944
+          ],
+          "bounds_max": [
+            0.17434364557266235,
+            0.01249677687883377,
+            0.2916754484176636
+          ],
+          "triangles": 72,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "dc632a5c5c6a69b2aa94afcaf5b78f52ac8a3c9c4b5ab976f26204b993b1c021",
+          "uv_and_position_sha256": "f324a282e59df254ad44b0daa4db2508a55c301396e35c243132d65a87c893c2",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.37754398584365845,
+            -0.005192314274609089,
+            -0.34854260087013245
+          ],
+          "bounds_max": [
+            0.275684654712677,
+            0.027060266584157944,
+            0.7422959804534912
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e027c84797a20ae64f7288317ec01e1349cbee485e3744a319b4037faabde8a4",
+          "uv_and_position_sha256": "e40b2946066997838cd526f05846d6b3bc92931a2402a50fec6a69037d713c26",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.7546330690383911,
+            -0.005138931795954704,
+            -0.7212150692939758
+          ],
+          "bounds_max": [
+            0.6011850237846375,
+            0.04222019761800766,
+            1.005777359008789
+          ],
+          "triangles": 72,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7e8026fb55b5e16862988879488d7a2247d8c92f621d806f54b0e23dcad70812",
+          "uv_and_position_sha256": "a548aaf09baed0bcf2b3279812115003953e31d8313b7d472bd2b08f6c6ca0af",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [
+        "water_lily_seed",
+        "water_lily_rhizomes",
+        "water_lily_seeds"
+      ],
+      "placement": "water-surface pad; placement relative to water level must be resolved during game integration"
+    },
+    {
+      "id": "PLT-000177",
+      "name": "Lotus",
+      "resource_reference": "lotus_rhizome",
+      "archetype": "lotus",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Marine algae use holdfasts and blades with no terrestrial reproductive organs.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1500,
+          "vertices": 1482
+        },
+        "R0": {
+          "triangles": 436,
+          "vertices": 413
+        },
+        "R1": {
+          "triangles": 114,
+          "vertices": 114
+        },
+        "R2": {
+          "triangles": 83,
+          "vertices": 80
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 72,
+          "vertices": 68
+        },
+        "harvested": {
+          "triangles": 32,
+          "vertices": 24
+        },
+        "dead": {
+          "triangles": 72,
+          "vertices": 68
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.9801510572433472,
+            -0.008244270458817482,
+            -0.813896656036377
+          ],
+          "bounds_max": [
+            0.6699205040931702,
+            1.3609586954116821,
+            1.1044977903366089
+          ],
+          "triangles": 436,
+          "vertices": 567,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d9777b18370047b4a15edd4bf08609d550428b98d84b977e677f947e1a82d1cf",
+          "uv_and_position_sha256": "7f2021cfae30879cd335a2779b25c7448808568945143ff28214d57186f814b6",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.8434709310531616,
+            -0.009262659586966038,
+            -0.8067898750305176
+          ],
+          "bounds_max": [
+            0.6441150903701782,
+            1.3302080631256104,
+            1.0971229076385498
+          ],
+          "triangles": 114,
+          "vertices": 198,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "6a068da815dd0edd59901bc170eeb3cb421f11cd8aec2d83a5ae296f94d3f906",
+          "uv_and_position_sha256": "de45672e9ebb54fc991b0a60595bd51f5e41a7e7d05a0568bda3d4f4d32b5c8f",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.8434709310531616,
+            -0.008244270458817482,
+            -0.782056450843811
+          ],
+          "bounds_max": [
+            0.6268873810768127,
+            1.3302080631256104,
+            1.0981594324111938
+          ],
+          "triangles": 83,
+          "vertices": 152,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9c4a268ae1fa1b3017db47b4b4191f99396fd40007257fe9ce976416ff9bdd25",
+          "uv_and_position_sha256": "7c1c275d74a70d048a1e45f4bd19723ab93d19e3066fa59f1b8c381a48a817c9",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.24460658431053162,
+            0.0008281036280095577,
+            -0.2339690625667572
+          ],
+          "bounds_max": [
+            0.18679337203502655,
+            0.24991494417190552,
+            0.31816565990448
+          ],
+          "triangles": 72,
+          "vertices": 116,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "96f96b403d6a8da5c43c8b67d34dbb484deec6eb56cd0e6b0e717d7da92922ba",
+          "uv_and_position_sha256": "2c336c4097879f6bd3f9ba6f79744cc989978aa901dbe2d67b59cd9a96b33ab6",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.41928616166114807,
+            -0.01490155141800642,
+            -0.385531485080719
+          ],
+          "bounds_max": [
+            0.303250253200531,
+            0.0571528784930706,
+            0.8153866529464722
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a8bd2cf80952db46aad595ccbde560069f59ba0269082bebab46a279e0dd4a9f",
+          "uv_and_position_sha256": "df0869b8918a96c6b9a85671bf2c227adb53da585be63771f3e2b14058c9f4e6",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.8434709310531616,
+            -0.009262659586966038,
+            -0.8067898750305176
+          ],
+          "bounds_max": [
+            0.6441150903701782,
+            0.8617756366729736,
+            1.0971229076385498
+          ],
+          "triangles": 72,
+          "vertices": 116,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d5b73296855e69c79770458af8a656e75c0536cbfbb7cee19c3df70d942bd4bf",
+          "uv_and_position_sha256": "49fc6bed06f23c736831a0ea16beceaed88951746bae85dbcc37eaabb6791618",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [
+        "lotus_rhizome",
+        "lotus_seeds",
+        "lotus_rhizomes"
+      ],
+      "placement": "water-surface pad; placement relative to water level must be resolved during game integration"
+    },
+    {
+      "id": "PLT-000178",
+      "name": "Kelp",
+      "resource_reference": "kelp",
+      "archetype": "kelp",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Marine algae use holdfasts and blades with no terrestrial reproductive organs.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2490,
+          "vertices": 1947
+        },
+        "R0": {
+          "triangles": 406,
+          "vertices": 315
+        },
+        "R1": {
+          "triangles": 210,
+          "vertices": 171
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 78
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 210,
+          "vertices": 171
+        },
+        "harvested": {
+          "triangles": 58,
+          "vertices": 39
+        },
+        "dead": {
+          "triangles": 210,
+          "vertices": 171
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.6739282608032227,
+            0.014580003917217255,
+            -0.6047573685646057
+          ],
+          "bounds_max": [
+            0.6987782716751099,
+            2.6873202323913574,
+            0.6888427734375
+          ],
+          "triangles": 406,
+          "vertices": 470,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e6d36a51177a2d8bd118b390bd59da150333e502237d2863cc20d97dd708365e",
+          "uv_and_position_sha256": "ddb17797143e3d200bd522700566f076d0bf549a03b30d7f9d41d74e0ceb8776",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.5778424143791199,
+            0.014580003917217255,
+            -0.6048024892807007
+          ],
+          "bounds_max": [
+            0.6987056136131287,
+            2.687319755554199,
+            0.6887872219085693
+          ],
+          "triangles": 210,
+          "vertices": 290,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "248e74bf0b0b6982fd74b06eab95b4ef391d7286c2447266d659b76a5c07df08",
+          "uv_and_position_sha256": "cdc0403ade16339b3fab0d36f3b3bd3d76c884651f5df06aae0269747019972d",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.5721704363822937,
+            0.014580003917217255,
+            -0.4278314411640167
+          ],
+          "bounds_max": [
+            0.6988648772239685,
+            2.6873254776000977,
+            0.6888226270675659
+          ],
+          "triangles": 104,
+          "vertices": 176,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d16bbd619d6d0c1e09b9585cf5d097cfb869e0830c12de03b932ec6ef66853ab",
+          "uv_and_position_sha256": "ff9c5867b722c1cd6bf94bca47a396be48cfebd542d3d3be0025695f80d0cc48",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.16757428646087646,
+            0.004228199832141399,
+            -0.17561662197113037
+          ],
+          "bounds_max": [
+            0.2028125673532486,
+            0.7793295979499817,
+            0.19982317090034485
+          ],
+          "triangles": 210,
+          "vertices": 290,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "178d573be3bfc00e277e5a9a3c53c6dc71dce1c6244d8f14ec6017d43f5188fa",
+          "uv_and_position_sha256": "0381c5ac50f23e21ed143e3c7ea7637b472bb19e9ce43bd76e7ae652f42f0abe",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.05946274846792221,
+            0.014580003917217255,
+            -0.06990265101194382
+          ],
+          "bounds_max": [
+            0.07349999994039536,
+            0.296999990940094,
+            0.06990265101194382
+          ],
+          "triangles": 58,
+          "vertices": 122,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c17d0fc4c40bbf4b526ba4d95211e86f8572f6db2bff65c776ed00de914027b9",
+          "uv_and_position_sha256": "b9a0ada08cb1b9ce34696326c0f24efc2bda0f485c71af2d1ec1b0ca5761be41",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.5721932053565979,
+            0.014580003917217255,
+            -0.6048305034637451
+          ],
+          "bounds_max": [
+            0.6986764669418335,
+            1.1835007667541504,
+            0.6888001561164856
+          ],
+          "triangles": 210,
+          "vertices": 290,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0a0c8d558f13551fffe8512b3d2957869bd1977ad1cc77ea79b59cbef8c258cc",
+          "uv_and_position_sha256": "17111cab971f0615a8a80d7b81376f468d50ae68759edc9078e4464019ba31c4",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [
+        "kelp"
+      ],
+      "placement": "submerged marine visual, holdfast anchored to appropriate seabed"
+    },
+    {
+      "id": "PLT-000179",
+      "name": "Nori seaweed",
+      "resource_reference": "nori_seaweed",
+      "archetype": "nori",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Marine algae use holdfasts and blades with no terrestrial reproductive organs.",
+      "lods": {
+        "MASTER": {
+          "triangles": 690,
+          "vertices": 537
+        },
+        "R0": {
+          "triangles": 206,
+          "vertices": 165
+        },
+        "R1": {
+          "triangles": 106,
+          "vertices": 87
+        },
+        "R2": {
+          "triangles": 62,
+          "vertices": 51
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 106,
+          "vertices": 87
+        },
+        "harvested": {
+          "triangles": 58,
+          "vertices": 39
+        },
+        "dead": {
+          "triangles": 106,
+          "vertices": 87
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.2573828399181366,
+            0.0019439994357526302,
+            -0.2311353087425232
+          ],
+          "bounds_max": [
+            0.26701077818870544,
+            0.2711738646030426,
+            0.2630312442779541
+          ],
+          "triangles": 206,
+          "vertices": 200,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "feb1271d8c40cdd9856e4ceb1bbbfcae044bc3d533685a45fb60c468a864e12c",
+          "uv_and_position_sha256": "5688e464b0934600adc4cee3621741da7148e9baa0a6d76fb869e27686b78b26",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.2188122570514679,
+            0.0019439994357526302,
+            -0.23120109736919403
+          ],
+          "bounds_max": [
+            0.26695716381073,
+            0.2710232734680176,
+            0.26302558183670044
+          ],
+          "triangles": 106,
+          "vertices": 122,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "cecd0ee9efe088a34020af5b506a6f65a1d02cfe73e9ee71a03bf179d1293065",
+          "uv_and_position_sha256": "c38bbcaca64de7fad87b6558e39605b8c88046644bf171656f03ccd345d250da",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.21888285875320435,
+            0.0019439994357526302,
+            -0.18604248762130737
+          ],
+          "bounds_max": [
+            0.2670179307460785,
+            0.2710534930229187,
+            0.2631487548351288
+          ],
+          "triangles": 62,
+          "vertices": 86,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "921777396b8a89f0d650ac47029ca1b166cb509c32d110196c1dc2cbc0cf9c4e",
+          "uv_and_position_sha256": "c705590c04a673147e887400da4a4b6a7c0b7eff2df73499b22eee97085b9b35",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.063859723508358,
+            0.0005637600552290678,
+            -0.06730520725250244
+          ],
+          "bounds_max": [
+            0.07758737355470657,
+            0.07860759645700455,
+            0.07630181312561035
+          ],
+          "triangles": 106,
+          "vertices": 122,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f85c4e4d85d300cd2fdaf516bd871be4c666fa505b68c65da71679f24f1db20f",
+          "uv_and_position_sha256": "bd57a636c776e0a759f51d18b5ae7c16b97ab16dfaacb50e3e027789c7b2cee3",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.02293563261628151,
+            0.0019439994357526302,
+            -0.02696245163679123
+          ],
+          "bounds_max": [
+            0.028349999338388443,
+            0.03959999978542328,
+            0.02696245163679123
+          ],
+          "triangles": 58,
+          "vertices": 122,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "fe628880803a04b4806656ea2ed7c7283188227613028fa081bff606836d4d9d",
+          "uv_and_position_sha256": "be043252b617835aeb8160bd86b23483338cdbadf60e049e93352bfe7acb6706",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.2188178449869156,
+            0.0019439994357526302,
+            -0.23126406967639923
+          ],
+          "bounds_max": [
+            0.26689401268959045,
+            0.12115125358104706,
+            0.2631048560142517
+          ],
+          "triangles": 106,
+          "vertices": 122,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "27af3e2422c014bc6c17d1b46bb3868c5904d4215cb832dbc94c2d9fb3c391f4",
+          "uv_and_position_sha256": "91b04177ef3db4b8ad865382e1e4697a4e46b7356073ef973ec42d50fa313369",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [
+        "nori_seaweed"
+      ],
+      "placement": "submerged marine visual, holdfast anchored to appropriate seabed"
+    },
+    {
+      "id": "PLT-000180",
+      "name": "Dulse seaweed",
+      "resource_reference": "dulse_seaweed",
+      "archetype": "dulse",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Marine algae use holdfasts and blades with no terrestrial reproductive organs.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2370,
+          "vertices": 1877
+        },
+        "R0": {
+          "triangles": 466,
+          "vertices": 390
+        },
+        "R1": {
+          "triangles": 202,
+          "vertices": 183
+        },
+        "R2": {
+          "triangles": 98,
+          "vertices": 90
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 202,
+          "vertices": 183
+        },
+        "harvested": {
+          "triangles": 58,
+          "vertices": 39
+        },
+        "dead": {
+          "triangles": 202,
+          "vertices": 183
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3018937408924103,
+            0.002969999797642231,
+            -0.2813255786895752
+          ],
+          "bounds_max": [
+            0.31321313977241516,
+            0.5049790143966675,
+            0.308606892824173
+          ],
+          "triangles": 466,
+          "vertices": 430,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f6535d4fec3f0021e311091bad39d9dfb48b9fe5685237a97c4eaa2c58b24798",
+          "uv_and_position_sha256": "0e32fc49845d46ca462902e93b6ec9414c1259e361f7ce1f5b7a8d6a19351efa",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.28008025884628296,
+            0.002969999797642231,
+            -0.2812870740890503
+          ],
+          "bounds_max": [
+            0.3131933808326721,
+            0.5048983097076416,
+            0.3086700737476349
+          ],
+          "triangles": 202,
+          "vertices": 222,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "60f7641709940ae64723c0d689eb90ed27b3b08e2c94af8eb9a785ba2e7b1d4b",
+          "uv_and_position_sha256": "37629a1a128e788661020cc36091413cf8e278f1bd4ed8f589f61fb1351702bc",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.25657933950424194,
+            0.002969999797642231,
+            -0.25827756524086
+          ],
+          "bounds_max": [
+            0.31318405270576477,
+            0.5049893856048584,
+            0.3085439205169678
+          ],
+          "triangles": 98,
+          "vertices": 128,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "86b66c300fd86d521a68f2690a7f021ee65f073f8f1b8e8b1a43174ee881ea97",
+          "uv_and_position_sha256": "e3f2c7cf93e677069f0b71c4c49f9ba09033de970fbaf62ace7914d99c4bfc5e",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.08128887414932251,
+            0.0008612999226897955,
+            -0.08185450732707977
+          ],
+          "bounds_max": [
+            0.09104600548744202,
+            0.14653648436069489,
+            0.08962669968605042
+          ],
+          "triangles": 202,
+          "vertices": 222,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "bd43b14ff01873f6999daa3ced14b384070e95136bf2c27a4b8c8e1b44c78d83",
+          "uv_and_position_sha256": "887f180ed56237f0cf19dc1480f5c1889c1e421ee741f261be2255503b14439b",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.028032438829541206,
+            0.002969999797642231,
+            -0.03295410796999931
+          ],
+          "bounds_max": [
+            0.03465000167489052,
+            0.06050000339746475,
+            0.03295410796999931
+          ],
+          "triangles": 58,
+          "vertices": 122,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "38f962816b611f2c5c0964f14999e26317efb0f60c03d384ed93812ca42c8be8",
+          "uv_and_position_sha256": "a965b891cb8f722cf31733c6199a29659152da301bad299d97afb98613cbcb8c",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.2801821827888489,
+            0.002969999797642231,
+            -0.28128889203071594
+          ],
+          "bounds_max": [
+            0.31309595704078674,
+            0.22338572144508362,
+            0.30869007110595703
+          ],
+          "triangles": 202,
+          "vertices": 222,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "109d968690f13e5c46ae98fd6d9a924bcdb3c87925e7ed9786a895be87ef5f4c",
+          "uv_and_position_sha256": "d55bd5525b02f38046c269daaa0a0642342c28b0e7e38723545d90767e82cf37",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [
+        "dulse_seaweed"
+      ],
+      "placement": "submerged marine visual, holdfast anchored to appropriate seabed"
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Original exterior botanical architecture, two shared atlases; no gameplay or physical FPS measurement.",
+  "verification": {
+    "runtime_meshes": 60,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 2,
+    "maximum_surfaces_per_model": 2,
+    "foliage_cutoff": 0.42,
+    "far_geometry": "Original low-poly silhouette with actual stem/blade/pad geometry; masked foliage on sandalwood and reed plume only; dynamic lighting, no billboard.",
+    "actual_godot_import": 60,
+    "r0_triangle_budget": 900,
+    "r1_triangle_budget": 300,
+    "r2_triangle_budget": 200,
+    "physical_android_fps": "Unmeasured; no gameplay implementation.",
+    "source_reopen": "70 meshes (10 master, 60 runtime/state), two packed textures; verified by reopen check.",
+    "visual_review": "Actual master and exported near/middle/far, juvenile, postharvest, dead and projected 32px views reviewed.",
+    "plant_identity": "Sandalwood broadleaf crown, articulated reed panicles, papyrus terminal umbels, bulrush bare culms with lateral clusters, sedge tuft, notched floating lily pads with cream flowers, raised lotus round pads and pink flowers, broad golden kelp ribbons, flattened purple nori blades and branched red dulse. Common-name archetypes only; taxon-specific biology/yields pending. Marine macroalgae have no true flowers/seeds/terrestrial roots.",
+    "glb_sha256": "9981498dfebf696718d799d2a111df09b1a42e8ad43f6c8d1c41feea23d63f45",
+    "blend_sha256": "44fef563f8ff32747b0836a66b444aadb72a5cda34969c2de410e96a1af9f95e"
+  },
+  "map_atlas": {
+    "file": "Wetland_Marine_Flora_017_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "PLT-000170": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "PLT-000171": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "PLT-000173": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "PLT-000174": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "PLT-000175": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "PLT-000176": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "PLT-000177": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "PLT-000178": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "PLT-000179": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "PLT-000180": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "Actual R0 export round-trip renders; transparent background"
+  },
+  "shared_visual_aliases": {
+    "PLT-000172": {
+      "alias_of": "PLT-000045",
+      "reason": "Cattail leaves and seed fluff share existing cattail rhizome plant visual. Separate inventory resources; no additional primary count.",
+      "resource_references": [
+        "cattail_leaf",
+        "cattail_leaves",
+        "cattail_seed_fluff"
+      ]
+    }
+  }
+}
