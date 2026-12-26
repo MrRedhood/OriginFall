@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Wildebeest_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Wildebeest_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "636afa0ff96af89b8b5c17d3a02ffab581b82da79e5f7b25d471e1ccf8736aad"
+    },
+    {
+      "path": "Wildebeest_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "1eb3eedc95f11c667956b18fa2df258eff1db4bd9e1340d6d818e7990dabc1cd"
+    },
+    {
+      "path": "Wildebeest_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "81e8bb5e7416c0f4adf637f4ef110d29cd55b120b5a613a9e834fdcc921a18b6"
+    },
+    {
+      "path": "Wildebeest_RIGGED.blend.part04",
+      "size": 3012177,
+      "sha256": "912091fbc5e8b18178bddd0b17d40ebb2402c1b90388b6bf4e9bacd81378a16b"
+    }
+  ],
+  "size": 13512177,
+  "sha256": "1c2e6cbeb641c0bd9898879ec4bae6a09da2dc0fbbf5eaa03b5b174f72f49fed",
+  "note": "Lossless transport parts; join and verify before opening."
+}

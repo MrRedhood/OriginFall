@@ -2,11 +2,11 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 570.** 3420 named runtime meshes, plus 570 transparent map icons (all 570 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 600.** 3600 named runtime meshes, plus 600 transparent map icons (all 600 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 15. Combined primary asset count: 805.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 16. Combined primary asset count: 846.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
-**Verified flora primary models: 220.** 1320 named runtime botanical meshes and 220 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
+**Verified flora primary models: 230.** 1380 named runtime botanical meshes and 230 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -1082,6 +1082,63 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 
 [Blender source](../../assets/blender/buildings/Animal_Feed_Preparation_Houses_057.blend) · [Runtime GLB](../../assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb) · [Actual intact sheet](../../assets/qa/animal_feed_preparation_houses_057_contact.jpg) · [Condition sheet](../../assets/qa/animal_feed_preparation_houses_057_states.jpg) · [Distance LOD sheet](../../assets/qa/animal_feed_preparation_houses_057_lods.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Animal_Feed_Preparation_Houses_057_map.png) · [QA manifest](../../assets/qa/animal_feed_preparation_houses_057_manifest.json). 10 unique primary exterior assets, 60 unique geometry fingerprints and actual Godot imports. No crop storage, breeding, feed logistics or physical device FPS claim.
 
+
+
+## ✅ Created primary exterior shells (Batch 058: Animal housing facilities)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000571 | Cattle Animal Housing Facility | 1400 | 632 | 184 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000572 | Sheep Animal Housing Facility | 1408 | 474 | 110 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000573 | Goat Animal Housing Facility | 1592 | 648 | 234 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000574 | Pig Animal Housing Facility | 1056 | 454 | 86 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000575 | Chicken Animal Housing Facility | 1588 | 646 | 206 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000576 | Duck Animal Housing Facility | 1636 | 628 | 218 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000577 | Horse Animal Housing Facility | 1436 | 546 | 154 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000578 | Camel Animal Housing Facility | 1104 | 510 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000579 | Yak Animal Housing Facility | 1146 | 404 | 94 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000580 | Buffalo Animal Housing Facility | 790 | 432 | 134 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Animal_Housing_Facilities_058.blend) · [Runtime GLB](../../assets/runtime/buildings/Animal_Housing_Facilities_058.glb) · [Actual intact sheet](../../assets/qa/animal_housing_facilities_058_contact.jpg) · [Condition sheet](../../assets/qa/animal_housing_facilities_058_states.jpg) · [Distance LOD sheet](../../assets/qa/animal_housing_facilities_058_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Animal_Housing_Facilities_058_map.png) · [QA manifest](../../assets/qa/animal_housing_facilities_058_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Larger permanent species-specific housing wings, ventilated roofs and circulation pens; no livestock operation. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 059: Animal veterinary stations)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000581 | Cattle Veterinary Station | 1112 | 452 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000582 | Sheep Veterinary Station | 716 | 328 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000583 | Goat Veterinary Station | 1208 | 524 | 232 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000584 | Pig Veterinary Station | 1182 | 464 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000585 | Chicken Veterinary Station | 1022 | 378 | 194 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000586 | Duck Veterinary Station | 1156 | 418 | 176 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000587 | Horse Veterinary Station | 1400 | 484 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000588 | Camel Veterinary Station | 820 | 406 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000589 | Yak Veterinary Station | 938 | 268 | 118 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000590 | Buffalo Veterinary Station | 1338 | 472 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Animal_Veterinary_Stations_059.blend) · [Runtime GLB](../../assets/runtime/buildings/Animal_Veterinary_Stations_059.glb) · [Actual intact sheet](../../assets/qa/animal_veterinary_stations_059_contact.jpg) · [Condition sheet](../../assets/qa/animal_veterinary_stations_059_states.jpg) · [Distance LOD sheet](../../assets/qa/animal_veterinary_stations_059_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Animal_Veterinary_Stations_059_map.png) · [QA manifest](../../assets/qa/animal_veterinary_stations_059_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Compact species-specific care stations with sheltered observation bays and access lanes; no veterinary simulation. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 060: Animal product collection houses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000591 | Cattle Product Collection House | 1484 | 568 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000592 | Sheep Product Collection House | 988 | 454 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000593 | Goat Product Collection House | 1480 | 602 | 184 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000594 | Pig Product Collection House | 1608 | 420 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000595 | Chicken Product Collection House | 1236 | 450 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000596 | Duck Product Collection House | 1470 | 508 | 146 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000597 | Horse Product Collection House | 1266 | 324 | 94 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000598 | Camel Product Collection House | 990 | 564 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000599 | Yak Product Collection House | 1224 | 390 | 88 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000600 | Buffalo Product Collection House | 1692 | 638 | 146 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Animal_Product_Collection_Houses_060.blend) · [Runtime GLB](../../assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb) · [Actual intact sheet](../../assets/qa/animal_product_collection_houses_060_contact.jpg) · [Condition sheet](../../assets/qa/animal_product_collection_houses_060_states.jpg) · [Distance LOD sheet](../../assets/qa/animal_product_collection_houses_060_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Animal_Product_Collection_Houses_060_map.png) · [QA manifest](../../assets/qa/animal_product_collection_houses_060_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original product collection exterior and cans, bales, crates and egg tray staging; no production simulation. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000571 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000601 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

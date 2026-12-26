@@ -1,0 +1,1791 @@
+{
+  "pack": "Field, Forage and Vegetable Flora 023",
+  "records": [
+    {
+      "id": "PLT-000241",
+      "name": "Asparagus",
+      "resource_reference": null,
+      "archetype": "asparagus",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct field grains, forage legumes and edible vegetables; common-name taxa/cultivar parameters pending. Actual closed spear, bud, seed head or stalk forms where required; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2464,
+          "vertices": 2948
+        },
+        "R0": {
+          "triangles": 634,
+          "vertices": 684
+        },
+        "R1": {
+          "triangles": 186,
+          "vertices": 195
+        },
+        "R2": {
+          "triangles": 183,
+          "vertices": 186
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 148,
+          "vertices": 154
+        },
+        "harvested": {
+          "triangles": 60,
+          "vertices": 36
+        },
+        "dead": {
+          "triangles": 102,
+          "vertices": 63
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.5350959300994873,
+            -0.0008191019296646118,
+            -0.4838460385799408
+          ],
+          "bounds_max": [
+            0.5372739434242249,
+            1.4721441268920898,
+            0.5263123512268066
+          ],
+          "triangles": 634,
+          "vertices": 1038,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "89a599ff5eb9535b8dd4a1cd52a8c7cda85879bc74d1766ce0c587dba60b5c43",
+          "uv_and_position_sha256": "f4dae63ceccf0fd0d4d00de6c27b5f5ae75deab43196dce14c07053d77d90db5",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.4638894200325012,
+            -0.0009415815584361553,
+            -0.3690314292907715
+          ],
+          "bounds_max": [
+            0.5107218027114868,
+            1.3948243856430054,
+            0.5327378511428833
+          ],
+          "triangles": 186,
+          "vertices": 330,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f1cd210a31570f40a4f8586884541b3d95e0e0d01e64c19001898f8fceed55e9",
+          "uv_and_position_sha256": "e6740a6101f2bbd626a988cd9da01b0d13e1b56c6797d8897eb7e63f08a31821",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.4638894200325012,
+            -0.0009415815584361553,
+            -0.3690314292907715
+          ],
+          "bounds_max": [
+            0.5107218027114868,
+            1.3948243856430054,
+            0.5327378511428833
+          ],
+          "triangles": 183,
+          "vertices": 321,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0181771d94ea9a37c65f1506e65858fae72a83784c09b7db243f75e65e1be800",
+          "uv_and_position_sha256": "49cfac4fe04729e8ef8867e91e3fcea1f90ca2ec63d8473a9351619666d73e3d",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.1392541378736496,
+            0.003910161554813385,
+            -0.11211608350276947
+          ],
+          "bounds_max": [
+            0.15388955175876617,
+            0.3802306652069092,
+            0.08934351801872253
+          ],
+          "triangles": 148,
+          "vertices": 268,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0f3f12de3c7e5a89ae123f2fd0071c6e8b47779f2cf8b1c33f23c5ea97f8feec",
+          "uv_and_position_sha256": "7269909d0e120f5218e98311311af8472e730be707d22eaf199e423e0509f5e4",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.13424500823020935,
+            -0.01700575277209282,
+            -0.13036392629146576
+          ],
+          "bounds_max": [
+            0.17491719126701355,
+            0.058081820607185364,
+            0.17372989654541016
+          ],
+          "triangles": 60,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "56aafd3036b5e0d570b13f76f987dc5d065863f3d330de0a0e99ff1704364b8f",
+          "uv_and_position_sha256": "62733d1966091754074df598ef1ab40f9a6b7f50aa44c48bfa27dba48dd96839",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.19447404146194458,
+            -0.0009415815584361553,
+            -0.1788831204175949
+          ],
+          "bounds_max": [
+            0.26294636726379395,
+            1.202081561088562,
+            0.2611413300037384
+          ],
+          "triangles": 102,
+          "vertices": 198,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "365880d6f952755d00462dfa0b09ba3882fb802271a59c39215cb56f2b0aa446",
+          "uv_and_position_sha256": "e071260d38d57d257d4aa85456bde5dc2d7d4269abea2afc4da82c4b74e9b1f9",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "shoots"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Nitrogen fixation is an ecosystem service rather than a fabricated inventory resource.",
+      "placement": "species-compatible cultivated plot or grassland; representative geometry only, exact climate/substrate/seasonal growing parameters pending. No universal field spawning."
+    },
+    {
+      "id": "PLT-000242",
+      "name": "Artichoke",
+      "resource_reference": null,
+      "archetype": "artichoke",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct field grains, forage legumes and edible vegetables; common-name taxa/cultivar parameters pending. Actual closed spear, bud, seed head or stalk forms where required; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2210,
+          "vertices": 2418
+        },
+        "R0": {
+          "triangles": 414,
+          "vertices": 399
+        },
+        "R1": {
+          "triangles": 196,
+          "vertices": 187
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 124
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 120,
+          "vertices": 102
+        },
+        "harvested": {
+          "triangles": 20,
+          "vertices": 12
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 42
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.5427742004394531,
+            0.00800000037997961,
+            -0.5985875129699707
+          ],
+          "bounds_max": [
+            0.6187999844551086,
+            0.981928825378418,
+            0.4872662425041199
+          ],
+          "triangles": 414,
+          "vertices": 634,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9a83975d786e4b7acd6e634564cb556ece81029e03387926a29fad9c715ea868",
+          "uv_and_position_sha256": "5b95931881a5ff5656e5ce9a81482af012eef5931ea13c152a8d26953dcfcb37",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.5427742004394531,
+            0.00800000037997961,
+            -0.4902607202529907
+          ],
+          "bounds_max": [
+            0.6187999844551086,
+            0.981928825378418,
+            0.4810318350791931
+          ],
+          "triangles": 196,
+          "vertices": 326,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "fe0ef3d91b73c766c1fa197ae5665001435b89390877fb21fcd05c12b6d98ab6",
+          "uv_and_position_sha256": "21b039fd3a5d1191a2c2e274f0534352043da07a6ab3b461229c0103cac00db0",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.4057842195034027,
+            0.00800000037997961,
+            -0.48999011516571045
+          ],
+          "bounds_max": [
+            0.6187999844551086,
+            0.981928825378418,
+            0.4810318052768707
+          ],
+          "triangles": 128,
+          "vertices": 236,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b0dc490a934f891f706cd07b033ca8397add97ef9c70778c328eccdec1cbbba3",
+          "uv_and_position_sha256": "b21da126a4697dced6b245fbe2a003f8e2a6eac4a3dd9d9ab0f2be1e04ba52f5",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.1628507375717163,
+            0.00800000037997961,
+            -0.1472666710615158
+          ],
+          "bounds_max": [
+            0.18564000725746155,
+            0.27016499638557434,
+            0.14430953562259674
+          ],
+          "triangles": 120,
+          "vertices": 186,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f88c37bee420d0645fe35fb1e9ab99c8ab3a8271fb18ad9d09751220cf40133b",
+          "uv_and_position_sha256": "5c6ab98b04ec001371d7d8a10f7cdfe0869996f1ba71518ebd5f74204c6f294e",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.04040597006678581,
+            0.00800000037997961,
+            -0.037847209721803665
+          ],
+          "bounds_max": [
+            0.039855968207120895,
+            0.13650000095367432,
+            0.040003497153520584
+          ],
+          "triangles": 20,
+          "vertices": 36,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d48081af961b1112271177d95d1e1f8f9f97816f4bfd0dc6a665a4e10d1425f2",
+          "uv_and_position_sha256": "66b601e7d0de326fe68db640db17ec4f3b987b08aa0d459c689a97daf1b8c9ad",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.1809099167585373,
+            0.00800000037997961,
+            -0.16268646717071533
+          ],
+          "bounds_max": [
+            0.19984030723571777,
+            0.8715000152587891,
+            0.1644577980041504
+          ],
+          "triangles": 60,
+          "vertices": 126,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "784b4e229233b0147323fbb02540e64b2757c8c617071ba30108a0b07f454b57",
+          "uv_and_position_sha256": "d8c6a2a3be4edfbff911b0471b45506ce40aa96bf2c35968facf8a197a1bd5bf",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "flower buds"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Nitrogen fixation is an ecosystem service rather than a fabricated inventory resource.",
+      "placement": "species-compatible cultivated plot or grassland; representative geometry only, exact climate/substrate/seasonal growing parameters pending. No universal field spawning."
+    },
+    {
+      "id": "PLT-000243",
+      "name": "Celery",
+      "resource_reference": null,
+      "archetype": "celery",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct field grains, forage legumes and edible vegetables; common-name taxa/cultivar parameters pending. Actual closed spear, bud, seed head or stalk forms where required; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2560,
+          "vertices": 2820
+        },
+        "R0": {
+          "triangles": 592,
+          "vertices": 632
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 300
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 100
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 224,
+          "vertices": 240
+        },
+        "harvested": {
+          "triangles": 80,
+          "vertices": 48
+        },
+        "dead": {
+          "triangles": 100,
+          "vertices": 60
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.360021710395813,
+            0.000662684440612793,
+            -0.36747029423713684
+          ],
+          "bounds_max": [
+            0.37207186222076416,
+            0.6899968385696411,
+            0.37143975496292114
+          ],
+          "triangles": 592,
+          "vertices": 912,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "743c1cf3a5179ccb50f4bd56f489203552b161215fdf49d5d26316a2a01430a3",
+          "uv_and_position_sha256": "250ea9e1fc5ea71346c0666a5481ba615e0546827083952fd1fe6faa03cec852",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.34479427337646484,
+            0.0011024822015315294,
+            -0.28924667835235596
+          ],
+          "bounds_max": [
+            0.33684268593788147,
+            0.7255116105079651,
+            0.34627705812454224
+          ],
+          "triangles": 280,
+          "vertices": 420,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "05b805911515403a5bfd26475185cd0c2ee603793b2f431e746913c7d3646f66",
+          "uv_and_position_sha256": "4a6730b85108ce0aa60b5eb48b5d57000533e87fe7b35b512f2b8a5e9528757c",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.24613302946090698,
+            0.0016428250819444656,
+            -0.27064770460128784
+          ],
+          "bounds_max": [
+            0.3104742467403412,
+            0.598943293094635,
+            0.3051706552505493
+          ],
+          "triangles": 104,
+          "vertices": 184,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "61e2c8c06fa21cc6fe072dd7c4d6f03fade3a7d41b993fcf95ff2b6146ac7fc5",
+          "uv_and_position_sha256": "8f419e3e2f1a25cb81120de64ab48a2b30b8aff5584416e0a929061f093a1bdb",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.09010564535856247,
+            0.0038059931248426437,
+            -0.08689141273498535
+          ],
+          "bounds_max": [
+            0.10186240077018738,
+            0.231355220079422,
+            0.10466247797012329
+          ],
+          "triangles": 224,
+          "vertices": 336,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e5e8f26910cb2617b3768cf718ae1516617579cc9f16c5ac73ba106f7ab4208b",
+          "uv_and_position_sha256": "f6d6e9a61d756e89d90dc5268bf03e4995d7e5a1588a18d69de4d63e71346a47",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.04179640859365463,
+            0.003656460903584957,
+            -0.0451907217502594
+          ],
+          "bounds_max": [
+            0.05069909989833832,
+            0.06024226173758507,
+            0.0508047491312027
+          ],
+          "triangles": 80,
+          "vertices": 144,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "6c7e05baa9ce70b472b36811363d6d93626e35200545989cb4a4a1a9e43552b3",
+          "uv_and_position_sha256": "d1e446f0be5453fe4e9ad373a61e392f4647be01828b07f933df514f6a205ac1",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.18125754594802856,
+            0.0011040065437555313,
+            -0.10654613375663757
+          ],
+          "bounds_max": [
+            0.1845526248216629,
+            0.5995515584945679,
+            0.18466205894947052
+          ],
+          "triangles": 100,
+          "vertices": 180,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "49df9f55b519cd27028349782130095d2e4aa7a2a68463e1c80a85056e746313",
+          "uv_and_position_sha256": "8bf19d9d057f0fdc89ed6d0614f7e529df62bb94901178ba492f34516d6e9aed",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "stalks"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Nitrogen fixation is an ecosystem service rather than a fabricated inventory resource.",
+      "placement": "species-compatible cultivated plot or grassland; representative geometry only, exact climate/substrate/seasonal growing parameters pending. No universal field spawning."
+    },
+    {
+      "id": "PLT-000244",
+      "name": "Rhubarb",
+      "resource_reference": null,
+      "archetype": "rhubarb",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct field grains, forage legumes and edible vegetables; common-name taxa/cultivar parameters pending. Actual closed spear, bud, seed head or stalk forms where required; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1088,
+          "vertices": 832
+        },
+        "R0": {
+          "triangles": 320,
+          "vertices": 240
+        },
+        "R1": {
+          "triangles": 145,
+          "vertices": 110
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 80
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 87,
+          "vertices": 66
+        },
+        "harvested": {
+          "triangles": 60,
+          "vertices": 36
+        },
+        "dead": {
+          "triangles": 100,
+          "vertices": 60
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.7356781363487244,
+            -0.00739442091435194,
+            -0.7432577610015869
+          ],
+          "bounds_max": [
+            0.7621674537658691,
+            0.737639307975769,
+            0.7754945158958435
+          ],
+          "triangles": 320,
+          "vertices": 520,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "de9ff999a755644b8288ed3216178532b6f5ab6f56c19cd477ad69dbee2c6da2",
+          "uv_and_position_sha256": "4cd75738ac859d9e584ad0410ee7611e0f37b4302b9e58196103ce939b322d2a",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.7356781363487244,
+            -0.006241110153496265,
+            -0.7122382521629333
+          ],
+          "bounds_max": [
+            0.7465953826904297,
+            0.7361741662025452,
+            0.7438610196113586
+          ],
+          "triangles": 145,
+          "vertices": 230,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a42e6d88ebf6544b6c0d175fe60ec40352315440a8dd2253968ee3ae69ebdc44",
+          "uv_and_position_sha256": "32df50b03041044170725cf41f936e74e84064fca1251ca51b130a72692bd29e",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.684086799621582,
+            -0.006241110153496265,
+            -0.7092840671539307
+          ],
+          "bounds_max": [
+            0.7465953826904297,
+            0.7339245080947876,
+            0.7438610196113586
+          ],
+          "triangles": 108,
+          "vertices": 176,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "70f152c5a647f7cb8cdccb0f4bdef9c5f6e99c13d3d0afb8bd5173e13d2aef29",
+          "uv_and_position_sha256": "f4d5e46d0d76ec8bfeb59ec855b95ddfd6189ea31333568aa208c0d42d47f5b8",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.20476068556308746,
+            0.002226566895842552,
+            -0.1985875368118286
+          ],
+          "bounds_max": [
+            0.22397860884666443,
+            0.19537726044654846,
+            0.22315829992294312
+          ],
+          "triangles": 87,
+          "vertices": 138,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "270a68598d6185f2e2fb357f47d39f933e498508597805f6942c83a6059240aa",
+          "uv_and_position_sha256": "8c08c7867bd960d298d3b688d5374832d82665b490142c710f10ab5b0087b367",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.07319371402263641,
+            -0.009796020574867725,
+            -0.07007957994937897
+          ],
+          "bounds_max": [
+            0.09428644925355911,
+            0.0778292566537857,
+            0.09737604856491089
+          ],
+          "triangles": 60,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4fe84991cadf6d0338e055066902c8af115cae84f9920b169812195e61f24635",
+          "uv_and_position_sha256": "02db771f6bfd3bbc24bde65814167893435126bfa422146899cd567b42e5a91d",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.29908373951911926,
+            -0.006241110153496265,
+            -0.32383275032043457
+          ],
+          "bounds_max": [
+            0.2934201657772064,
+            0.6423594951629639,
+            0.2980026304721832
+          ],
+          "triangles": 100,
+          "vertices": 180,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "06608c68e08fe7a735159fe4810218d090042342e1c7fb2eb244c1684cb1d1d8",
+          "uv_and_position_sha256": "67922c7e07b3043426752bff7fc944ae9bf9678ada0de28ef62a777669824975",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "stalks"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Nitrogen fixation is an ecosystem service rather than a fabricated inventory resource.",
+      "placement": "species-compatible cultivated plot or grassland; representative geometry only, exact climate/substrate/seasonal growing parameters pending. No universal field spawning."
+    },
+    {
+      "id": "PLT-000245",
+      "name": "Triticale",
+      "resource_reference": null,
+      "archetype": "triticale",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct field grains, forage legumes and edible vegetables; common-name taxa/cultivar parameters pending. Actual closed spear, bud, seed head or stalk forms where required; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 8160,
+          "vertices": 8685
+        },
+        "R0": {
+          "triangles": 768,
+          "vertices": 978
+        },
+        "R1": {
+          "triangles": 248,
+          "vertices": 260
+        },
+        "R2": {
+          "triangles": 162,
+          "vertices": 165
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 66,
+          "vertices": 57
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.19704730808734894,
+            0.004266432486474514,
+            -0.17593379318714142
+          ],
+          "bounds_max": [
+            0.19996200501918793,
+            1.2101242542266846,
+            0.1992296576499939
+          ],
+          "triangles": 768,
+          "vertices": 1176,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "354da7349bc37aab1aec6dd1915d7b4c1ab46e4906ee2dfbadf8685338bbdc87",
+          "uv_and_position_sha256": "54d1a41aa9680a879badd12bd545e73324ba679780243f18a1b00aa2acf531a9",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.1473155915737152,
+            0.004311824683099985,
+            -0.1583377569913864
+          ],
+          "bounds_max": [
+            0.19996200501918793,
+            1.094672441482544,
+            0.1992296576499939
+          ],
+          "triangles": 248,
+          "vertices": 392,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ce385349c578a2ec0b0c7b4594422cc3c49611c49cf22122494bc453793e9ca7",
+          "uv_and_position_sha256": "e7dea760d276ba9183c2d7f0fd5e13f642cc2dfe15173fe66fd7884e1534a4b8",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.1473155915737152,
+            0.004311824683099985,
+            -0.13521434366703033
+          ],
+          "bounds_max": [
+            0.19996200501918793,
+            1.0184674263000488,
+            0.1992296576499939
+          ],
+          "triangles": 162,
+          "vertices": 264,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b16311cf7b844c9ee6309d67c7d5422252c2e09075d93e8857a714c94a7ba3a6",
+          "uv_and_position_sha256": "2b2e3f20c56015f49fa9959dbbd78a28fb5c3d6d151b6f5a4611ab8e31306d14",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.044194675981998444,
+            0.004787541460245848,
+            -0.04056430235505104
+          ],
+          "bounds_max": [
+            0.0599886029958725,
+            0.25159844756126404,
+            0.05976890027523041
+          ],
+          "triangles": 66,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1a82020fc4ab5a4630d57fbabb7083992ed9d415fc53bb1f0452beef4d786ef3",
+          "uv_and_position_sha256": "7aa82fafe1eaefbf15b8fa3f74627a94ee639819b5104c9d3bb1a53995c89434",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.033903803676366806,
+            0.004195070825517178,
+            -0.03383021429181099
+          ],
+          "bounds_max": [
+            0.041335321962833405,
+            0.11581362038850784,
+            0.04317586496472359
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "2c52636a8cc458cefa584c64fae402875737543e10e82ee63a58f2a9b77ea183",
+          "uv_and_position_sha256": "738ec04f51e288572a71e4abd228e2a284b5a7ba2d0f40946f15a73163f57472",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.05916992574930191,
+            0.004311824683099985,
+            -0.06375391781330109
+          ],
+          "bounds_max": [
+            0.07640720903873444,
+            0.8850106596946716,
+            0.07829765975475311
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "17ea5f9e9d4031615de6b53eb7542cfb74ecf820b856c05cbcb96f56d0e856d0",
+          "uv_and_position_sha256": "962483dc8146d38a5fbcb9529afcf616b4ac6fe0e643bbeffb1d108d8633a679",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "grain",
+        "straw"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Nitrogen fixation is an ecosystem service rather than a fabricated inventory resource.",
+      "placement": "species-compatible cultivated plot or grassland; representative geometry only, exact climate/substrate/seasonal growing parameters pending. No universal field spawning.",
+      "crop_variant_note": "Distinct triticale hybrid cereal with tapered compact ear and short awns; not an alias for previously modeled wheat/rye."
+    },
+    {
+      "id": "PLT-000246",
+      "name": "Fonio",
+      "resource_reference": null,
+      "archetype": "fonio",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct field grains, forage legumes and edible vegetables; common-name taxa/cultivar parameters pending. Actual closed spear, bud, seed head or stalk forms where required; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4080,
+          "vertices": 5895
+        },
+        "R0": {
+          "triangles": 612,
+          "vertices": 774
+        },
+        "R1": {
+          "triangles": 220,
+          "vertices": 256
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 66,
+          "vertices": 57
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.16844964027404785,
+            0.004572369158267975,
+            -0.1492026299238205
+          ],
+          "bounds_max": [
+            0.1709185540676117,
+            0.6432334780693054,
+            0.17051297426223755
+          ],
+          "triangles": 612,
+          "vertices": 1188,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "cfbe43146216b0a577082f563ebef578a18ec33417736fa313a51098b00307ec",
+          "uv_and_position_sha256": "bff974e9bcc825a917a35b7d4e576a8a94c4c56dd63f54341a670a983cd4db87",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.12669453024864197,
+            0.004572369158267975,
+            -0.1360502541065216
+          ],
+          "bounds_max": [
+            0.1709185540676117,
+            0.5938433408737183,
+            0.170701801776886
+          ],
+          "triangles": 220,
+          "vertices": 484,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "8ab3fef6023d2f97a8e4810a8962cf42bca011455547fcf3f7409c3b3cb1e727",
+          "uv_and_position_sha256": "15a995c85cbc3cf2324b0ff0a3c42a569e27dc3a5dad7293786cec7aaa8a0efa",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.12613633275032043,
+            0.004572369158267975,
+            -0.11589887738227844
+          ],
+          "bounds_max": [
+            0.1709185540676117,
+            0.5507199168205261,
+            0.17045153677463531
+          ],
+          "triangles": 126,
+          "vertices": 264,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "fd5dc7f96bcfa754a6f99c7cb239ce8083ab9e86fc38ad8499f1009aac5e67e6",
+          "uv_and_position_sha256": "98835e740a18ae296dee8c14c3ab2eaca02c76ee6ad22b2f8ac357bb9de5c1a3",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.035178571939468384,
+            0.004865120630711317,
+            -0.03228883072733879
+          ],
+          "bounds_max": [
+            0.04775039851665497,
+            0.14668801426887512,
+            0.04757552221417427
+          ],
+          "triangles": 66,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "32f146eda5ba77c7e2bdac6c47010e54778d07cd4d7b0ec65200be5ac71dc816",
+          "uv_and_position_sha256": "6211b50327495565152f90e2c0ddcd734e85b15d4c612f35261e36f8b2b19198",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.027120638638734818,
+            0.004489211831241846,
+            -0.024940457195043564
+          ],
+          "bounds_max": [
+            0.035209398716688156,
+            0.0674971267580986,
+            0.03476471081376076
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5e468529c3efb243b9e8098d378e21fa0478d5d8a5f7b8206a6c5ae7e0a4d268",
+          "uv_and_position_sha256": "ad19a32c9a65dd084e86105b6577d171d18d29521c1a7df4d22651e567d731ea",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.06247670203447342,
+            0.004572369158267975,
+            -0.06623859703540802
+          ],
+          "bounds_max": [
+            0.0831892117857933,
+            0.5157167911529541,
+            0.08258625864982605
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1fa7c715167602c23a9cc4a10908c61425a9658aba4e29fabdb3715e23ee20e9",
+          "uv_and_position_sha256": "b26105ff73280014ca517d64660f740fb265c36cfbef11c8dc6863c09d2d8758",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "grain",
+        "straw"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Nitrogen fixation is an ecosystem service rather than a fabricated inventory resource.",
+      "placement": "species-compatible cultivated plot or grassland; representative geometry only, exact climate/substrate/seasonal growing parameters pending. No universal field spawning."
+    },
+    {
+      "id": "PLT-000247",
+      "name": "Alfalfa",
+      "resource_reference": null,
+      "archetype": "alfalfa",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct field grains, forage legumes and edible vegetables; common-name taxa/cultivar parameters pending. Actual closed spear, bud, seed head or stalk forms where required; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 8064,
+          "vertices": 6314
+        },
+        "R0": {
+          "triangles": 720,
+          "vertices": 588
+        },
+        "R1": {
+          "triangles": 236,
+          "vertices": 236
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 174
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 168,
+          "vertices": 150
+        },
+        "harvested": {
+          "triangles": 48,
+          "vertices": 36
+        },
+        "dead": {
+          "triangles": 64,
+          "vertices": 48
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3215814232826233,
+            0.0024687987752258778,
+            -0.25865647196769714
+          ],
+          "bounds_max": [
+            0.32627999782562256,
+            0.7345749735832214,
+            0.32511499524116516
+          ],
+          "triangles": 720,
+          "vertices": 1164,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c9f7eecd00aae552461aa25498ea1ab6968f283ccb6344bc6fd01e7be701afcc",
+          "uv_and_position_sha256": "f173ae8da7ed0d4788251403a7e79b7b4b9924edc42f732e109ad49676231ff2",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.2437167763710022,
+            0.0024687987752258778,
+            -0.2583613097667694
+          ],
+          "bounds_max": [
+            0.32627999782562256,
+            0.726361095905304,
+            0.3250850439071655
+          ],
+          "triangles": 236,
+          "vertices": 428,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5190866c725505e66213627cd2fd1782e8626bcf5f615c9aab524ee704818117",
+          "uv_and_position_sha256": "d5878cc672e19d3cd8303c71bd88ffd87ce468c5a1def40f5283273a6578b907",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.2437167763710022,
+            0.0024687987752258778,
+            -0.23627370595932007
+          ],
+          "bounds_max": [
+            0.32627999782562256,
+            0.680880069732666,
+            0.3250850439071655
+          ],
+          "triangles": 176,
+          "vertices": 318,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "34565da1c635aeafb76a3b7807081d4fe2b8b285f399d6a02ea4a7c07815d3fe",
+          "uv_and_position_sha256": "c9e1382b9225b061b5aa503cc9ec852b6adbcfb1f3ab88c25af06e7787b24ad0",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.0731150358915329,
+            0.004871589131653309,
+            -0.07088210433721542
+          ],
+          "bounds_max": [
+            0.09788399934768677,
+            0.19814138114452362,
+            0.09752550721168518
+          ],
+          "triangles": 168,
+          "vertices": 294,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "881ff40ad6e7c20b68ce434a16e64d1b4b9eb01a119d09e4b1ee57236d7b050f",
+          "uv_and_position_sha256": "70deb1c740054ebbf39b387f893b4fb65439943ef3d48c583f906a4d80635a39",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.08767494559288025,
+            0.0024687987752258778,
+            -0.08174242824316025
+          ],
+          "bounds_max": [
+            0.11902947723865509,
+            0.34562814235687256,
+            0.11925044655799866
+          ],
+          "triangles": 48,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7f5fd0919f49788aa96e6dea78909e5ce1f2da8725a097e1ec6dc84eb698866a",
+          "uv_and_position_sha256": "546b170cbf5eb00917610844017dd90c5dd3df64d061cbe838df4476a4bbacb6",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.13478192687034607,
+            0.0024687987752258778,
+            -0.1465606540441513
+          ],
+          "bounds_max": [
+            0.18316316604614258,
+            0.6994155049324036,
+            0.18330612778663635
+          ],
+          "triangles": 64,
+          "vertices": 144,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0fcd2899cfc625d23c19c0dafe622f388916b04c4b95e862170690ab0f444ea2",
+          "uv_and_position_sha256": "2bb97285723623dc277e4ec72c19ae193760095d9a378380faa6f2508ae59f68",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "hay",
+        "nitrogen fixation"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Nitrogen fixation is an ecosystem service rather than a fabricated inventory resource.",
+      "placement": "species-compatible cultivated plot or grassland; representative geometry only, exact climate/substrate/seasonal growing parameters pending. No universal field spawning."
+    },
+    {
+      "id": "PLT-000248",
+      "name": "Clover red",
+      "resource_reference": null,
+      "archetype": "red_clover",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct field grains, forage legumes and edible vegetables; common-name taxa/cultivar parameters pending. Actual closed spear, bud, seed head or stalk forms where required; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 6846,
+          "vertices": 6286
+        },
+        "R0": {
+          "triangles": 834,
+          "vertices": 789
+        },
+        "R1": {
+          "triangles": 292,
+          "vertices": 262
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 168,
+          "vertices": 150
+        },
+        "harvested": {
+          "triangles": 48,
+          "vertices": 36
+        },
+        "dead": {
+          "triangles": 64,
+          "vertices": 48
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.24555252492427826,
+            0.003437556093558669,
+            -0.2075144350528717
+          ],
+          "bounds_max": [
+            0.24911999702453613,
+            0.466249942779541,
+            0.2482404261827469
+          ],
+          "triangles": 834,
+          "vertices": 1296,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0abeaa55b5bb78b5aa542993d8ecb08e9bb60f94fc8db160f1bef9485f6028ff",
+          "uv_and_position_sha256": "d09177e48017541f7367f807c00d47c3a27e8103d9c56c1ffc9cda3bdd8de36a",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.18622441589832306,
+            0.003437556093558669,
+            -0.1972629874944687
+          ],
+          "bounds_max": [
+            0.24911999702453613,
+            0.45743873715400696,
+            0.24820762872695923
+          ],
+          "triangles": 292,
+          "vertices": 524,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b4ddb24a3e917fe618584e896401bbae7eba7fee82d99d9727518c6a0a3b41b5",
+          "uv_and_position_sha256": "a151b514eb789569eb6dfd6e30976b8e13daeaa49a112afac1b560f9926038d1",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.18622441589832306,
+            0.003437556093558669,
+            -0.18106722831726074
+          ],
+          "bounds_max": [
+            0.24911999702453613,
+            0.4413900077342987,
+            0.24820762872695923
+          ],
+          "triangles": 180,
+          "vertices": 328,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "94739ee7785d8f6b57be6f230f4690238dbe05b05113a37423e3d7563f39fb80",
+          "uv_and_position_sha256": "c61580ab70603678d260a6ecbdb7b66924f069d259b3a138e3a90be959c52faa",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.05586732178926468,
+            0.005150080192834139,
+            -0.05432016775012016
+          ],
+          "bounds_max": [
+            0.07473599910736084,
+            0.12487693876028061,
+            0.07446228712797165
+          ],
+          "triangles": 168,
+          "vertices": 294,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "6ea68d72e38b8eed94000ee06503113be0ad3f1c8c9934eeffd90aecef6906d9",
+          "uv_and_position_sha256": "40480e8ad54560a81e59f57e4380214f584fb3a507d15fc4449d3344cd954da7",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.06644788384437561,
+            0.003437556093558669,
+            -0.06147371605038643
+          ],
+          "bounds_max": [
+            0.08933965861797333,
+            0.21663632988929749,
+            0.08798077702522278
+          ],
+          "triangles": 48,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a3d792d068e1964aa35f8c6a8e56b454cebe7983466de9ee8d5aca3c96a85ff0",
+          "uv_and_position_sha256": "ebd07c4a5a946d9b812ee185d2aae79b72f47eb7d35d8c5c655286d46c95a427",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.08199568092823029,
+            0.003437556093558669,
+            -0.08809980750083923
+          ],
+          "bounds_max": [
+            0.11064343899488449,
+            0.43694043159484863,
+            0.1091238409280777
+          ],
+          "triangles": 64,
+          "vertices": 144,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4c5c396bc8e8ed0264dd7a640e643228ca0247409b1881e19f1b8224d112ec3a",
+          "uv_and_position_sha256": "5598437c759a4b7fa94bd984c95a36cab79aa7810ee9bd73cd0030846fe07fb1",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "nectar",
+        "fodder"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Nitrogen fixation is an ecosystem service rather than a fabricated inventory resource.",
+      "placement": "species-compatible cultivated plot or grassland; representative geometry only, exact climate/substrate/seasonal growing parameters pending. No universal field spawning."
+    },
+    {
+      "id": "PLT-000249",
+      "name": "Clover white",
+      "resource_reference": null,
+      "archetype": "white_clover",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct field grains, forage legumes and edible vegetables; common-name taxa/cultivar parameters pending. Actual closed spear, bud, seed head or stalk forms where required; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 7344,
+          "vertices": 6793
+        },
+        "R0": {
+          "triangles": 776,
+          "vertices": 730
+        },
+        "R1": {
+          "triangles": 292,
+          "vertices": 262
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 168,
+          "vertices": 150
+        },
+        "harvested": {
+          "triangles": 48,
+          "vertices": 36
+        },
+        "dead": {
+          "triangles": 64,
+          "vertices": 48
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3162125051021576,
+            0.003058376256376505,
+            -0.3586534857749939
+          ],
+          "bounds_max": [
+            0.32082399725914,
+            0.2680700421333313,
+            0.36937037110328674
+          ],
+          "triangles": 776,
+          "vertices": 1262,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "cf012d1e894dca85cd7ffe4fa7bd949140911e197172a68c9717637a1e69a268",
+          "uv_and_position_sha256": "6bcd968ce1b905e9bc66fefe9a94e7986e12798ecfa9a2b2216fa23de80d4d3a",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.2573520541191101,
+            0.00347601855173707,
+            -0.31327059864997864
+          ],
+          "bounds_max": [
+            0.32082399725914,
+            0.26240289211273193,
+            0.36933305859565735
+          ],
+          "triangles": 292,
+          "vertices": 524,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d61b6db805d5a215b69810829be05f1ecddb7971eb9d0cbe779a81e1d05321b7",
+          "uv_and_position_sha256": "85daccc51bb424188f62bb1ce6d9782cca8799c48339bf2536c0f339b2b715c3",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.2573520541191101,
+            0.00347601855173707,
+            -0.2461005598306656
+          ],
+          "bounds_max": [
+            0.32082399725914,
+            0.258624792098999,
+            0.36933305859565735
+          ],
+          "triangles": 180,
+          "vertices": 328,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a44b46a301cf9704dbf24b075fce76a96a80529a626284d642cf3b1e313f9c57",
+          "uv_and_position_sha256": "ea243aba75c7a55e297089ca124237374b519210edb37c4a2df166a597678e01",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.0772056132555008,
+            0.007348758168518543,
+            -0.07383016496896744
+          ],
+          "bounds_max": [
+            0.09624719619750977,
+            0.0790736973285675,
+            0.11079990863800049
+          ],
+          "triangles": 168,
+          "vertices": 294,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0c86b1f9381d53a028450d342ddc44b46835f330009650eed84e4c52014955a1",
+          "uv_and_position_sha256": "daf6b5775b7045ee290093b4e4911a70973b3c9e06ccdc0f2023314cbba1df0f",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.13705094158649445,
+            0.00347601855173707,
+            -0.12597447633743286
+          ],
+          "bounds_max": [
+            0.1603074073791504,
+            0.026364918798208237,
+            0.2094017118215561
+          ],
+          "triangles": 48,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "41f8a2fe80d6256e07d2aa2d6a712ef07572dc9ad9fd6614793ee3db5937cf73",
+          "uv_and_position_sha256": "4989f64410efb76eec1814d6e274a15837a64a1feec308dfdc12f49124cf48da",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.14457270503044128,
+            0.00347601855173707,
+            -0.19528663158416748
+          ],
+          "bounds_max": [
+            0.1708129495382309,
+            0.24496763944625854,
+            0.21993234753608704
+          ],
+          "triangles": 64,
+          "vertices": 144,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a3c9aa1250753def091397360040082c3371496cc646a81f34d20b661d18a204",
+          "uv_and_position_sha256": "22273adef5d7d6ae71c73b18fe3422ad2585c2788128b10c437a79a423cb1737",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "nectar",
+        "fodder"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Nitrogen fixation is an ecosystem service rather than a fabricated inventory resource.",
+      "placement": "species-compatible cultivated plot or grassland; representative geometry only, exact climate/substrate/seasonal growing parameters pending. No universal field spawning."
+    },
+    {
+      "id": "PLT-000250",
+      "name": "Timothy grass",
+      "resource_reference": null,
+      "archetype": "timothy_grass",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Distinct field grains, forage legumes and edible vegetables; common-name taxa/cultivar parameters pending. Actual closed spear, bud, seed head or stalk forms where required; no underground simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 3570,
+          "vertices": 3915
+        },
+        "R0": {
+          "triangles": 492,
+          "vertices": 378
+        },
+        "R1": {
+          "triangles": 168,
+          "vertices": 124
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 93
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 66,
+          "vertices": 57
+        },
+        "harvested": {
+          "triangles": 42,
+          "vertices": 27
+        },
+        "dead": {
+          "triangles": 56,
+          "vertices": 36
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.1751631200313568,
+            0.00435819523409009,
+            -0.15642127394676208
+          ],
+          "bounds_max": [
+            0.17774400115013123,
+            0.8071749806404114,
+            0.1770930290222168
+          ],
+          "triangles": 492,
+          "vertices": 756,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5018e4b7694049cd68a623917e35eb7f5ee0caa5b241897b7ba4747f6ffab893",
+          "uv_and_position_sha256": "3ba24ab6ea4b1b10c508604dc75d8fa546e3511408d0e8e0e938700358b4fc96",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.13094718754291534,
+            0.0044345008209347725,
+            -0.1407446712255478
+          ],
+          "bounds_max": [
+            0.17774400115013123,
+            0.7542625069618225,
+            0.1770930290222168
+          ],
+          "triangles": 168,
+          "vertices": 304,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b43f5dd7e8e312c33fdedd0b762d0f216446e14e708d3e9ba7c4d64f62c97a5a",
+          "uv_and_position_sha256": "fa422efd87fc9017746dc4d6637e6adaa5851b856d21fa3f312870a0dc241a27",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.13094718754291534,
+            0.0044345008209347725,
+            -0.12019053101539612
+          ],
+          "bounds_max": [
+            0.17774400115013123,
+            0.7013499736785889,
+            0.1770930290222168
+          ],
+          "triangles": 126,
+          "vertices": 228,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "94db8007f4fbf65b66c8fe00b76e0021f991efc96487e08139269009cfae1517",
+          "uv_and_position_sha256": "126d258a996d0d72f729e63105126fbf4911f226002eec3887ca43a225111412",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.039284154772758484,
+            0.004818477667868137,
+            -0.036057159304618835
+          ],
+          "bounds_max": [
+            0.05332319810986519,
+            0.1816488355398178,
+            0.05312791094183922
+          ],
+          "triangles": 66,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5687035555b92cb0bbe8dba38ad6aac17518c403001115364b829bacf8daa2b5",
+          "uv_and_position_sha256": "35963aa6b210c13e8ddd9dfd676ffe3317308727438f41ff7588810afde11042",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.02703363448381424,
+            0.004247827455401421,
+            -0.026561498641967773
+          ],
+          "bounds_max": [
+            0.037801023572683334,
+            0.08367560058832169,
+            0.03574647381901741
+          ],
+          "triangles": 42,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "2327df554114485fd5eb370855bc4be73bc6ddadaea270ae6823fe41cf35c559",
+          "uv_and_position_sha256": "f3ac249767be5ddbff79787ce73ff72670e81f36f0229515b2f6ac6be7aa89e7",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.05004270002245903,
+            0.004416325129568577,
+            -0.055794257670640945
+          ],
+          "bounds_max": [
+            0.0690261572599411,
+            0.6388665437698364,
+            0.06685404479503632
+          ],
+          "triangles": 56,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b8ab6053267e4dad13f3e3953a7d8772cfe8cb969c4551f00d3990a235dd0705",
+          "uv_and_position_sha256": "db4c4b66cd319aac65c919129084041d946d5342753819721d3865b40e8d5c3e",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "hay"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Nitrogen fixation is an ecosystem service rather than a fabricated inventory resource.",
+      "placement": "species-compatible cultivated plot or grassland; representative geometry only, exact climate/substrate/seasonal growing parameters pending. No universal field spawning."
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Original exterior botanical architecture, two shared atlases; no gameplay or physical FPS measurement.",
+  "verification": {
+    "runtime_meshes": 60,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 2,
+    "maximum_surfaces_per_model": 2,
+    "foliage_cutoff": 0.42,
+    "far_geometry": "Original stems, spear/bud/ear/seed/floret and leaf geometry; very fine asparagus/celery foliage uses masked world-space sprays only. No camera-facing billboard.",
+    "actual_godot_import": 60,
+    "r0_triangle_budget": 900,
+    "r1_triangle_budget": 300,
+    "r2_triangle_budget": 200,
+    "physical_android_fps": "Unmeasured; no gameplay implementation.",
+    "source_reopen": "70 meshes (10 master, 60 runtime/state), two packed textures; verified by reopen check.",
+    "visual_review": "Actual master and exported near/middle/far, juvenile, postharvest, dead and projected 32px views reviewed.",
+    "plant_identity": "Asparagus spears and delicate adult fern-like cladodes; artichoke deeply lobed silvery leaves and overlapping pointed edible bud bracts; celery pale fleshy ribbed stalks and dissected leaflets; rhubarb red petioles and broad heart-shaped ruffled leaves; triticale elongated compact cereal spike with paired spikelets/awns; fonio fingerlike slender panicle; alfalfa trifoliate oval leaves and purple raceme; red clover pink ovoid heads; white clover creeping stolons and pale globular heads; timothy compact cylindrical grass seed head. Representative common-name and crop forms only, no calibrated taxa or simulation.",
+    "glb_sha256": "aacf49a9cf14e9265939dd3a6644c733483dd957ff9aa0883e4cf4b38e4f8e00",
+    "blend_sha256": "e7e49b48e2f05818f677b1212e001169a900a2d508781f69e3d0aed466ded519"
+  },
+  "map_atlas": {
+    "file": "Field_Forage_Vegetable_Flora_023_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "PLT-000241": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "PLT-000242": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "PLT-000243": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "PLT-000244": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "PLT-000245": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "PLT-000246": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "PLT-000247": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "PLT-000248": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "PLT-000249": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "PLT-000250": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "Actual R0 export round-trip renders; transparent background"
+  },
+  "shared_visual_aliases": {}
+}

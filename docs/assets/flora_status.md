@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 220.** Source profiles PLT-000001–000240 (twenty shared visual aliases, 220 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 230.** Source profiles PLT-000001–000250 (twenty shared visual aliases, 230 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -440,3 +440,24 @@ Shared visual (not a new primary): PLT231 Mint → PLT056 Peppermint leaf. Exist
 [Editable Blender source](../../assets/blender/flora/Culinary_Herb_Vegetable_Flora_022.blend) · [Runtime GLB](../../assets/runtime/flora/Culinary_Herb_Vegetable_Flora_022.glb) · [Actual master and R0 sheet](../../assets/qa/culinary_herb_vegetable_flora_022_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/culinary_herb_vegetable_flora_022_lods.jpg) · [Growth state sheet](../../assets/qa/culinary_herb_vegetable_flora_022_states.jpg) · [32px projection](../../assets/qa/culinary_herb_vegetable_flora_022_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Culinary_Herb_Vegetable_Flora_022_map.png) · [Validation manifest](../../assets/qa/culinary_herb_vegetable_flora_022_manifest.json).
 
 Original culinary herbs and distinct vegetable cultivar forms with true closed pepper fruit, flower head and axillary bud meshes. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with species-specific masked fine herb foliage and actual opaque leaf/fruit/floret meshes (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
+
+## Batch 023: field crops, forage and vegetables
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000241 | Asparagus | 634 | 186 | 183 | asparagus; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000242 | Artichoke | 414 | 196 | 128 | artichoke; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000243 | Celery | 592 | 280 | 104 | celery; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000244 | Rhubarb | 320 | 145 | 108 | rhubarb; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000245 | Triticale | 768 | 248 | 162 | triticale; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000246 | Fonio | 612 | 220 | 126 | fonio; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000247 | Alfalfa | 720 | 236 | 176 | alfalfa; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000248 | Clover red | 834 | 292 | 180 | red_clover; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000249 | Clover white | 776 | 292 | 180 | white_clover; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000250 | Timothy grass | 492 | 168 | 126 | timothy_grass; mature, juvenile, postharvest, dead. |
+
+No new shared visual aliases: PLT241–250 each a distinct above-grade botanical form. Triticale is a separately represented hybrid cereal, not a visual rename of rye or wheat. New product IDs pending source registry.
+
+[Editable Blender source](../../assets/blender/flora/Field_Forage_Vegetable_Flora_023.blend) · [Runtime GLB](../../assets/runtime/flora/Field_Forage_Vegetable_Flora_023.glb) · [Actual master and R0 sheet](../../assets/qa/field_forage_vegetable_flora_023_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/field_forage_vegetable_flora_023_lods.jpg) · [Growth state sheet](../../assets/qa/field_forage_vegetable_flora_023_states.jpg) · [32px projection](../../assets/qa/field_forage_vegetable_flora_023_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Field_Forage_Vegetable_Flora_023_map.png) · [Validation manifest](../../assets/qa/field_forage_vegetable_flora_023_manifest.json).
+
+Original field, forage and vegetable crop forms: real edible spears, artichoke bracts, celery stalks, red rhubarb petioles, cereal heads and clover florets. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with fine asparagus/celery world-space foliage masks and real opaque leaf/spear/bud/ear/floret forms (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
