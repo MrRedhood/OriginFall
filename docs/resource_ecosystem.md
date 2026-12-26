@@ -284,3 +284,10 @@ The resource ecosystem is an extension of the [master plan](../plan.md), not a r
 - `docs/ecosystems.md`: species, biomes, growth, renewal, migration and environmental interactions.
 
 The architecture must permit new resource packs and future updates without rewriting the simulation. This document establishes a target, not a claim that the catalog, schema, code, 3D assets or gameplay have been produced.
+
+## 11. Individual resource catalog — Batch 001
+
+- [Human-readable catalog](resource_catalog.md)
+- [Machine-readable CSV](originfall_resource_catalog.csv)
+
+Batch 001 is the owner's supplied planning dataset: **575 uniquely identified entries** across 31 detailed catalog categories. The Markdown rows match the CSV, with all seven required fields present and no duplicate IDs. The detailed categories are not yet mapped to the 30 broad allocation targets above. This represents 5.75% of the initial 10,000-definition minimum (about 5.07% of the 11,350 allocation), not gameplay completion. Future batches should preserve stable IDs and add source-species/deposit links, validated yields, recipe dependencies and lifecycle properties. Do not import or implement resources in Godot until the owner explicitly authorizes game development.
