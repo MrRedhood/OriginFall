@@ -1497,7 +1497,7 @@
   },
   "catalog_verification": {
     "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
-    "source_blob_sha": "a795e02402f0109983d16be931ce701018cc1dab",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
     "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
     "source_ids": "BLD-000921\u2013000930",
     "design_scope": "Exterior only; research-specialization visual-only applied research laboratory architecture and inert study/courtyard props; no operational equipment, experimental procedures or interiors."

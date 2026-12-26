@@ -20,7 +20,7 @@ for i,n in enumerate(ids):
  im=Image.open(p/f'map_{n:02}.png');assert im.mode=='RGBA' and im.getchannel('A').getextrema()[0]==0 and im.getchannel('A').getextrema()[1]>0
  x,y=i%5*128,i//5*128;atlas.paste(im,(x,y));rects[f'BLD-{n:06}']=[x,y,128,128]
 atlas.save(o/'assets/runtime/map_icons'/f'{pack}_map.png',optimize=True)
-m['catalog_verification']={'repository_commit':'ced0181a2e76b6bf4728c3f28f64658d50cdbcaa','source_blob_sha':'a795e02402f0109983d16be911ce701018cc1dab','source_path':'docs/buildings/originfall_buildings_mega_batch_006_030.md.gz','source_ids':'BLD-000901–000910','design_scope':'Exterior only; research-specialization visual-only observation station architecture and inert study/courtyard props; no operational equipment, experimental procedures or interiors.'}
+m['catalog_verification']={'repository_commit':'ced0181a2e76b6bf4728c3f28f64658d50cdbcaa','source_blob_sha':'a795e02402f0109983d16be901ce701018cc1dab','source_path':'docs/buildings/originfall_buildings_mega_batch_006_030.md.gz','source_ids':'BLD-000901–000910','design_scope':'Exterior only; research-specialization visual-only observation station architecture and inert study/courtyard props; no operational equipment, experimental procedures or interiors.'}
 m['map_atlas']={'file':pack+'_map.png','width':640,'height':256,'rects_pixels':rects,'source':'actual rendered R0 transparent exterior'}
 m['asset_validation']['state_visual_review']='Actual intact, condition and distance LOD renders reviewed.'
 m['asset_validation']['reopen']=(Path('reopen2.log').read_text().splitlines()[0])

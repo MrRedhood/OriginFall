@@ -4,7 +4,7 @@
 
 **Verified primary exterior models: 950.** 5700 named runtime meshes, plus 950 transparent map icons (all 950 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 26. Combined primary asset count: 1405.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 27. Combined primary asset count: 1416.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -1766,7 +1766,7 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Observation_Stations_091.blend) · [Runtime GLB](../../assets/runtime/buildings/Observation_Stations_091.glb) · [Actual intact sheet](../../assets/qa/observation_stations_091_contact.jpg) · [Condition sheet](../../assets/qa/observation_stations_091_states.jpg) · [Distance LOD sheet](../../assets/qa/observation_stations_091_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Observation_Stations_091_map.png) · [QA manifest](../../assets/qa/observation_stations_091_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct thatched sample shelter, stone court, raised crop lodge, empty animal-viewing pen, stone/gambrel/monitor, vault/stepped/faceted observation architecture. Exterior art only. No game simulation or physical-device FPS.
 
-**Water exterior visuals:** 10 WTR primary, 63 static mesh nodes including three steel variants (alias WTR026 shares WTR025 family), 2 optional decorative motion clips excluded from count. [Water status](water_status.md) and [crosswalk](water_visual_crosswalk.csv). No hydraulic, water-quality, structural or gameplay certification.
+**Water exterior visuals:** 20 WTR primary, 123 static mesh nodes including three steel variants (alias WTR026 shares WTR025 family), 5 optional decorative motion clips excluded from count. [Water status](water_status.md) and [crosswalk](water_visual_crosswalk.csv). No hydraulic, water-quality, structural or gameplay certification.
 
 
 

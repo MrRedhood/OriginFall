@@ -1,0 +1,43 @@
+{
+  "reconstruct_to": "Moose_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Moose_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "41e58607f779c73567544a19b94417f43277d69db37758b249b5821c0c9f86ff"
+    },
+    {
+      "path": "Moose_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "1f70dc0700f5b49097310549ace0c9a021395b257935f8cede65aa8a4c59dda5"
+    },
+    {
+      "path": "Moose_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "64a0e6b0483d16ffe1fe1542d8f9570c5122fb647ae734d824c212c6d0da315c"
+    },
+    {
+      "path": "Moose_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "69540d978688d0e344c1ad42b16c576b1e077ff41a728c3a1dbaf257a9e91b3f"
+    },
+    {
+      "path": "Moose_RIGGED.blend.part05",
+      "size": 3500000,
+      "sha256": "2769b43ecf404167ee45944d1b90dfeae365bc75f1f1a1e6f8e177bf2bced4dc"
+    },
+    {
+      "path": "Moose_RIGGED.blend.part06",
+      "size": 3500000,
+      "sha256": "8e41fd3b3df1fb9f582289007f764ea4042931d6e33e89f183676e680ce27c06"
+    },
+    {
+      "path": "Moose_RIGGED.blend.part07",
+      "size": 2161675,
+      "sha256": "b041e83107c9f9b7927d50ccaa6c63d68db3fe8f2621aae0dc7ea0e0d3385b14"
+    }
+  ],
+  "size": 23161675,
+  "sha256": "1fff3c9d53d5f92e7e76ea54b89ab5aa1e2159d8b7708406e39eb205139a6762",
+  "note": "Lossless transport parts; join and verify before opening."
+}
