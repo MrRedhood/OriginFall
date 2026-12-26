@@ -1,0 +1,1565 @@
+{
+  "pack": "Wood Biomass Plants 050",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000491",
+      "name": "Oak Biomass Conversion Plant",
+      "geometry_signature": "oak hipped conversion hall with front loading and exterior tower",
+      "material": "shared timber biomass conversion natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000491 Oak Biomass Conversion Plant",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000491_MASTER",
+          "triangles": 890,
+          "vertices": 1742
+        },
+        "R0": {
+          "object": "BLD-000491_R0",
+          "triangles": 866,
+          "vertices": 1694
+        },
+        "R1": {
+          "object": "BLD-000491_R1",
+          "triangles": 206,
+          "vertices": 406
+        },
+        "R2": {
+          "object": "BLD-000491_R2",
+          "triangles": 76,
+          "vertices": 152
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000491_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-000491_damaged",
+          "triangles": 201
+        },
+        "ruined": {
+          "object": "BLD-000491_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 866,
+          "vertices": 1694,
+          "materials": 1,
+          "min_meters": [
+            -8.498170852661133,
+            -0.012751433067023754,
+            -7.287230968475342
+          ],
+          "max_meters": [
+            8.487706184387207,
+            6.239999771118164,
+            7.299088478088379
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5c40cf520e702dcf5249bace6729a368d2a9590882491f979855b9d07bab5906"
+        },
+        "R1": {
+          "triangles": 206,
+          "vertices": 406,
+          "materials": 1,
+          "min_meters": [
+            -8.498170852661133,
+            -0.012751433067023754,
+            -7.287230968475342
+          ],
+          "max_meters": [
+            8.487706184387207,
+            6.239999771118164,
+            7.299088478088379
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92c5d62d857ead307f8b1deea1cb3317c67896a5bb187d97d5e3c5ddd656039e"
+        },
+        "R2": {
+          "triangles": 76,
+          "vertices": 152,
+          "materials": 1,
+          "min_meters": [
+            -8.498170852661133,
+            -0.012751433067023754,
+            -7.287230968475342
+          ],
+          "max_meters": [
+            8.487706184387207,
+            6.199999809265137,
+            7.299088478088379
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "905aa10569140227dfd4d229944ed96b46d463a432f39ec0e26597c5be103b43"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -8.498170852661133,
+            -0.012751433067023754,
+            -7.287230968475342
+          ],
+          "max_meters": [
+            8.487706184387207,
+            3.4316365718841553,
+            7.299088478088379
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa8bc5ec32bb513f1f78b52b19ba30628283e8f6e875a237490bcefe7417ea65"
+        },
+        "damaged": {
+          "triangles": 201,
+          "vertices": 395,
+          "materials": 1,
+          "min_meters": [
+            -8.498170852661133,
+            -0.012751433067023754,
+            -7.287230968475342
+          ],
+          "max_meters": [
+            8.487706184387207,
+            4.902561187744141,
+            7.299088478088379
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "41fd8b10fbdae45ca4321acba53c4afaa51e983580bceddea1b739a5c1362853"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -8.498170852661133,
+            -0.012751433067023754,
+            -7.287230968475342
+          ],
+          "max_meters": [
+            8.487706184387207,
+            0.7300000190734863,
+            7.299088478088379
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ea9b92c282b8eb1a77bbf073a33b595cc9b9ed7b2318fe1c55c1d7c2bb67cb9"
+        }
+      }
+    },
+    {
+      "id": "BLD-000492",
+      "name": "Pine Biomass Conversion Plant",
+      "geometry_signature": "pine paired industrial bays with twin visible vessels",
+      "material": "shared timber biomass conversion natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000492 Pine Biomass Conversion Plant",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000492_MASTER",
+          "triangles": 2100,
+          "vertices": 4348
+        },
+        "R0": {
+          "object": "BLD-000492_R0",
+          "triangles": 1550,
+          "vertices": 3118
+        },
+        "R1": {
+          "object": "BLD-000492_R1",
+          "triangles": 376,
+          "vertices": 752
+        },
+        "R2": {
+          "object": "BLD-000492_R2",
+          "triangles": 154,
+          "vertices": 312
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000492_frame",
+          "triangles": 372
+        },
+        "damaged": {
+          "object": "BLD-000492_damaged",
+          "triangles": 384
+        },
+        "ruined": {
+          "object": "BLD-000492_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1550,
+          "vertices": 3118,
+          "materials": 1,
+          "min_meters": [
+            -9.477790832519531,
+            -0.003620665054768324,
+            -6.843612194061279
+          ],
+          "max_meters": [
+            9.49650764465332,
+            6.239999771118164,
+            6.835423469543457
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f10700d2c6a64022585aeee0bb4c5b2c92694115b53413feccc9a0ed3d5dead9"
+        },
+        "R1": {
+          "triangles": 376,
+          "vertices": 752,
+          "materials": 1,
+          "min_meters": [
+            -9.477790832519531,
+            -0.003620665054768324,
+            -6.843612194061279
+          ],
+          "max_meters": [
+            9.49650764465332,
+            6.239999771118164,
+            6.835423469543457
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1fd2aaf7eb5bb0ffa614f6c13a85a35e83a9afefba27314e5a99688ff6d6a2e8"
+        },
+        "R2": {
+          "triangles": 154,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -9.477790832519531,
+            -0.003620665054768324,
+            -6.843612194061279
+          ],
+          "max_meters": [
+            9.49650764465332,
+            6.199999809265137,
+            6.835423469543457
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "447e93c61ada66bd62820e6f2995a97ac98f3943fa530d73ed3aa1114b18cff8"
+        },
+        "frame": {
+          "triangles": 372,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -9.477790832519531,
+            -0.003620665054768324,
+            -6.843612194061279
+          ],
+          "max_meters": [
+            9.49650764465332,
+            3.3209855556488037,
+            6.835423469543457
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7930c0f1abdd3d32aa6658a0b51b2f10dc5542bced72368564bd2bd6e7d0eb02"
+        },
+        "damaged": {
+          "triangles": 384,
+          "vertices": 770,
+          "materials": 1,
+          "min_meters": [
+            -9.477790832519531,
+            -0.003620665054768324,
+            -6.843612194061279
+          ],
+          "max_meters": [
+            9.49650764465332,
+            4.6288838386535645,
+            6.835423469543457
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d43041dcc8792554ff484a7de2363ccd1c661036ed140cee1bc6e28a83b1a16"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -9.477790832519531,
+            -0.003620665054768324,
+            -6.843612194061279
+          ],
+          "max_meters": [
+            9.49650764465332,
+            0.7300000190734863,
+            6.835423469543457
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e14d64b35dd875e559c414d343519794973131b0ef77cf6798394bf8c4dd5c82"
+        }
+      }
+    },
+    {
+      "id": "BLD-000493",
+      "name": "Birch Biomass Conversion Plant",
+      "geometry_signature": "birch curved and taller pale tower workshop",
+      "material": "shared timber biomass conversion natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000493 Birch Biomass Conversion Plant",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000493_MASTER",
+          "triangles": 1972,
+          "vertices": 4082
+        },
+        "R0": {
+          "object": "BLD-000493_R0",
+          "triangles": 1428,
+          "vertices": 2858
+        },
+        "R1": {
+          "object": "BLD-000493_R1",
+          "triangles": 294,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-000493_R2",
+          "triangles": 118,
+          "vertices": 234
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000493_frame",
+          "triangles": 372
+        },
+        "damaged": {
+          "object": "BLD-000493_damaged",
+          "triangles": 302
+        },
+        "ruined": {
+          "object": "BLD-000493_ruined",
+          "triangles": 180
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1428,
+          "vertices": 2858,
+          "materials": 1,
+          "min_meters": [
+            -8.5974760055542,
+            -0.017793724313378334,
+            -7.080176830291748
+          ],
+          "max_meters": [
+            8.596776008605957,
+            5.853615760803223,
+            7.08372163772583
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f63d25f402a82963ad72e7355d33aa72e0084ffdfbf13e8e8ad990fd7dd62156"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -8.5974760055542,
+            -0.017793724313378334,
+            -7.080176830291748
+          ],
+          "max_meters": [
+            8.596776008605957,
+            5.855612277984619,
+            7.08372163772583
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a630f53dc237a7506ea16639d634a7ac57add47696e9abd566c8d8503a40711"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 234,
+          "materials": 1,
+          "min_meters": [
+            -8.5974760055542,
+            -0.017793724313378334,
+            -7.080176830291748
+          ],
+          "max_meters": [
+            8.596776008605957,
+            5.855612277984619,
+            7.08372163772583
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "752a754d7a5aeb45210372e1a9a12918f6173f5050490c0f4075f2b85c8261e6"
+        },
+        "frame": {
+          "triangles": 372,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -8.5974760055542,
+            -0.017793724313378334,
+            -7.080176830291748
+          ],
+          "max_meters": [
+            8.596776008605957,
+            4.329977035522461,
+            7.08372163772583
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8aef64015e5b179b5d2ee1183bfd6fb148005c958fafc9c2ca6f1afa614e14f6"
+        },
+        "damaged": {
+          "triangles": 302,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -8.5974760055542,
+            -0.017793724313378334,
+            -7.080176830291748
+          ],
+          "max_meters": [
+            8.596776008605957,
+            5.752762317657471,
+            7.08372163772583
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9935bca9aa39d37f7afc1c3c82ade775443bf84807cf87cde7355746cda83473"
+        },
+        "ruined": {
+          "triangles": 180,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -8.5974760055542,
+            -0.017793724313378334,
+            -7.080176830291748
+          ],
+          "max_meters": [
+            8.596776008605957,
+            0.7300000190734863,
+            7.08372163772583
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "30f7c507bd901f9700c779d9b7723de8ff920bf4e2f0fbedea7ad6361970264e"
+        }
+      }
+    },
+    {
+      "id": "BLD-000494",
+      "name": "Bamboo Biomass Conversion Plant",
+      "geometry_signature": "bamboo broad light shed beside single rounded chamber",
+      "material": "shared timber biomass conversion natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000494 Bamboo Biomass Conversion Plant",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000494_MASTER",
+          "triangles": 1686,
+          "vertices": 3508
+        },
+        "R0": {
+          "object": "BLD-000494_R0",
+          "triangles": 1148,
+          "vertices": 2314
+        },
+        "R1": {
+          "object": "BLD-000494_R1",
+          "triangles": 308,
+          "vertices": 608
+        },
+        "R2": {
+          "object": "BLD-000494_R2",
+          "triangles": 148,
+          "vertices": 294
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000494_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-000494_damaged",
+          "triangles": 304
+        },
+        "ruined": {
+          "object": "BLD-000494_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1148,
+          "vertices": 2314,
+          "materials": 1,
+          "min_meters": [
+            -7.749058723449707,
+            -0.018658407032489777,
+            -6.835222244262695
+          ],
+          "max_meters": [
+            7.746776580810547,
+            4.340000152587891,
+            6.8499064445495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80d6b9908a85623176dcdc9913e1c7b367fdb5876ad43121458bb8d6f5e1d1ae"
+        },
+        "R1": {
+          "triangles": 308,
+          "vertices": 608,
+          "materials": 1,
+          "min_meters": [
+            -7.749058723449707,
+            -0.018658407032489777,
+            -6.835222244262695
+          ],
+          "max_meters": [
+            7.746776580810547,
+            4.340000152587891,
+            6.8499064445495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a76872732a2f60b10ec00a8eb15d92a029b00720ef969d699bd1f9c4eb35addb"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -7.749058723449707,
+            -0.018658407032489777,
+            -6.835222244262695
+          ],
+          "max_meters": [
+            7.746776580810547,
+            4.300000190734863,
+            6.8499064445495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97605e879eb094a465383c36ed226ea00dd8ebc929d4d4533bb14ec0afa360da"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -7.749058723449707,
+            -0.018658407032489777,
+            -6.835222244262695
+          ],
+          "max_meters": [
+            7.746776580810547,
+            2.7272331714630127,
+            6.8499064445495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c32fdd8a460a307a49ddc9ec1a0186da1b9fd0a9aceb1c43ff725e9759b8ca9"
+        },
+        "damaged": {
+          "triangles": 304,
+          "vertices": 602,
+          "materials": 1,
+          "min_meters": [
+            -7.749058723449707,
+            -0.018658407032489777,
+            -6.835222244262695
+          ],
+          "max_meters": [
+            7.746776580810547,
+            3.544691324234009,
+            6.8499064445495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff524d240701f74237056119322d4c665e4a73a763412ac086a604da05bff079"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -7.749058723449707,
+            -0.018658407032489777,
+            -6.835222244262695
+          ],
+          "max_meters": [
+            7.746776580810547,
+            0.7300000190734863,
+            6.8499064445495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8724b63624b8c893d0e1c51f55177a9371685e72c6695ac4cfa9b7fe3ad1f940"
+        }
+      }
+    },
+    {
+      "id": "BLD-000495",
+      "name": "Cedar Biomass Conversion Plant",
+      "geometry_signature": "cedar tall flat conversion block with steep adjacent depot",
+      "material": "shared timber biomass conversion natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000495 Cedar Biomass Conversion Plant",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000495_MASTER",
+          "triangles": 1206,
+          "vertices": 2356
+        },
+        "R0": {
+          "object": "BLD-000495_R0",
+          "triangles": 1182,
+          "vertices": 2308
+        },
+        "R1": {
+          "object": "BLD-000495_R1",
+          "triangles": 294,
+          "vertices": 582
+        },
+        "R2": {
+          "object": "BLD-000495_R2",
+          "triangles": 148,
+          "vertices": 296
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000495_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-000495_damaged",
+          "triangles": 301
+        },
+        "ruined": {
+          "object": "BLD-000495_ruined",
+          "triangles": 212
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1182,
+          "vertices": 2308,
+          "materials": 1,
+          "min_meters": [
+            -7.196827411651611,
+            -0.018817152827978134,
+            -7.385855674743652
+          ],
+          "max_meters": [
+            7.197742938995361,
+            6.840000152587891,
+            7.3706560134887695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff864f04fb23272b3c349c8c207c01f350533b8b4358c8fa9958ee78956c06f1"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -7.196827411651611,
+            -0.018817152827978134,
+            -7.385855674743652
+          ],
+          "max_meters": [
+            7.197742938995361,
+            6.840000152587891,
+            7.3706560134887695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8a44c4e610964ade1e3d22e9c024bb4fe8a4a8755f8abdc69ec60ef688ef70c0"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 296,
+          "materials": 1,
+          "min_meters": [
+            -7.196827411651611,
+            -0.018817152827978134,
+            -7.385855674743652
+          ],
+          "max_meters": [
+            7.197742938995361,
+            6.800000190734863,
+            7.3706560134887695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "527b4a4b435f6ec235a4e51b74359523bd61f302bce03ce06f2154baee25e5ed"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -7.196827411651611,
+            -0.018817152827978134,
+            -7.385855674743652
+          ],
+          "max_meters": [
+            7.197742938995361,
+            4.234278678894043,
+            7.3706560134887695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e3be81b1de4c9569b346291b47a5d8e7ff3f4f6ebd298f2197709578ba1b39d"
+        },
+        "damaged": {
+          "triangles": 301,
+          "vertices": 595,
+          "materials": 1,
+          "min_meters": [
+            -7.196827411651611,
+            -0.018817152827978134,
+            -7.385855674743652
+          ],
+          "max_meters": [
+            7.197742938995361,
+            4.603673458099365,
+            7.3706560134887695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d91d5c2f24dfbd08aa1cd0dd786cac0ecbf514fb8e334afd0e327c16ce480f9b"
+        },
+        "ruined": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -7.196827411651611,
+            -0.018817152827978134,
+            -7.385855674743652
+          ],
+          "max_meters": [
+            7.197742938995361,
+            0.7300000190734863,
+            7.3706560134887695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a71728e46e2367627f7950910ca3637e64a1d9be68882d7e769f30dc29a1ae35"
+        }
+      }
+    },
+    {
+      "id": "BLD-000496",
+      "name": "Teak Biomass Conversion Plant",
+      "geometry_signature": "teak masonry monitor hall and tall twin roof chimneys",
+      "material": "shared timber biomass conversion natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000496 Teak Biomass Conversion Plant",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000496_MASTER",
+          "triangles": 2500,
+          "vertices": 5248
+        },
+        "R0": {
+          "object": "BLD-000496_R0",
+          "triangles": 1856,
+          "vertices": 3736
+        },
+        "R1": {
+          "object": "BLD-000496_R1",
+          "triangles": 440,
+          "vertices": 860
+        },
+        "R2": {
+          "object": "BLD-000496_R2",
+          "triangles": 164,
+          "vertices": 318
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000496_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-000496_damaged",
+          "triangles": 448
+        },
+        "ruined": {
+          "object": "BLD-000496_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1856,
+          "vertices": 3736,
+          "materials": 1,
+          "min_meters": [
+            -10.791879653930664,
+            -0.01680878736078739,
+            -7.898519039154053
+          ],
+          "max_meters": [
+            10.781248092651367,
+            7.039999961853027,
+            7.894647598266602
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "93cec058f836f5ce252d69a95c003509dfaa955f6ac5fc27c94a68211273e8c7"
+        },
+        "R1": {
+          "triangles": 440,
+          "vertices": 860,
+          "materials": 1,
+          "min_meters": [
+            -10.791879653930664,
+            -0.01680878736078739,
+            -7.898519039154053
+          ],
+          "max_meters": [
+            10.781248092651367,
+            7.039999961853027,
+            7.894647598266602
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ec427947a57b3cf3f33763222b320ab756b209c657511b39f24e9260278c80f"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -10.791879653930664,
+            -0.01680878736078739,
+            -7.898519039154053
+          ],
+          "max_meters": [
+            10.781248092651367,
+            7.0,
+            7.894647598266602
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73c062024c0448ef92d319558879f7be9bf2e4836168fce8262c4c43d6717ff0"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -10.791879653930664,
+            -0.01680878736078739,
+            -7.898519039154053
+          ],
+          "max_meters": [
+            10.781248092651367,
+            4.227676868438721,
+            7.894647598266602
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8e1e487bb28cf03fa52c8056c53b92d892f38520fbcffb8d8b5bed93b4430461"
+        },
+        "damaged": {
+          "triangles": 448,
+          "vertices": 878,
+          "materials": 1,
+          "min_meters": [
+            -10.791879653930664,
+            -0.01680878736078739,
+            -7.898519039154053
+          ],
+          "max_meters": [
+            10.781248092651367,
+            5.532929420471191,
+            7.894647598266602
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2970564b05e861a71ae27953b8b50bda4cbb924abbca3e3f28e15a24a484909b"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -10.791879653930664,
+            -0.01680878736078739,
+            -7.898519039154053
+          ],
+          "max_meters": [
+            10.781248092651367,
+            0.7300000190734863,
+            7.894647598266602
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "030ba39f5753cef69de4a006acd570c27b1183243d844d97427e19787d0a1927"
+        }
+      }
+    },
+    {
+      "id": "BLD-000497",
+      "name": "Palm Biomass Conversion Plant",
+      "geometry_signature": "palm raised shelter plus curved processing chamber",
+      "material": "shared timber biomass conversion natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000497 Palm Biomass Conversion Plant",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000497_MASTER",
+          "triangles": 1940,
+          "vertices": 4026
+        },
+        "R0": {
+          "object": "BLD-000497_R0",
+          "triangles": 1390,
+          "vertices": 2784
+        },
+        "R1": {
+          "object": "BLD-000497_R1",
+          "triangles": 374,
+          "vertices": 736
+        },
+        "R2": {
+          "object": "BLD-000497_R2",
+          "triangles": 178,
+          "vertices": 354
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000497_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000497_damaged",
+          "triangles": 382
+        },
+        "ruined": {
+          "object": "BLD-000497_ruined",
+          "triangles": 180
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1390,
+          "vertices": 2784,
+          "materials": 1,
+          "min_meters": [
+            -8.03341293334961,
+            -0.006805772893130779,
+            -7.644961357116699
+          ],
+          "max_meters": [
+            8.04903793334961,
+            4.940000057220459,
+            7.644843578338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a695d9aa2ed2d264cbb1aa49ff61eb89f6ff26b541f27f4a70a4b4508ec6f8f"
+        },
+        "R1": {
+          "triangles": 374,
+          "vertices": 736,
+          "materials": 1,
+          "min_meters": [
+            -8.03341293334961,
+            -0.006805772893130779,
+            -7.644961357116699
+          ],
+          "max_meters": [
+            8.04903793334961,
+            4.940000057220459,
+            7.644843578338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "decf4c8ef38b3b14b58022c22469a2cae46fb683889972f1daaf3f0c8f621ec7"
+        },
+        "R2": {
+          "triangles": 178,
+          "vertices": 354,
+          "materials": 1,
+          "min_meters": [
+            -8.03341293334961,
+            -0.006805772893130779,
+            -7.644961357116699
+          ],
+          "max_meters": [
+            8.04903793334961,
+            4.90000057220459,
+            7.644843578338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "463cf6d30be02b56ef0a8ae9a93ae932f456ef91fc464e41bbf78903aefd9c54"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -8.03341293334961,
+            -0.006805772893130779,
+            -7.644961357116699
+          ],
+          "max_meters": [
+            8.04903793334961,
+            3.200000047683716,
+            7.644843578338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "37031b51889501c26efac2286f1624727f526386cf45a5445e652814c8996221"
+        },
+        "damaged": {
+          "triangles": 382,
+          "vertices": 754,
+          "materials": 1,
+          "min_meters": [
+            -8.03341293334961,
+            -0.006805772893130779,
+            -7.644961357116699
+          ],
+          "max_meters": [
+            8.04903793334961,
+            4.649816036224365,
+            7.644843578338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c4e63bc42958ab8c4cac30c49f3152941aceab61844ce248d871042d68acd81e"
+        },
+        "ruined": {
+          "triangles": 180,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -8.03341293334961,
+            -0.006805772893130779,
+            -7.644961357116699
+          ],
+          "max_meters": [
+            8.04903793334961,
+            0.7300000190734863,
+            7.644843578338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac7ea2871faefafc2fa390558ac53a564b8ed967f8056827c3dcc7478fc6fab1"
+        }
+      }
+    },
+    {
+      "id": "BLD-000498",
+      "name": "Willow Biomass Conversion Plant",
+      "geometry_signature": "willow low sheltered conversion site with broad intake",
+      "material": "shared timber biomass conversion natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000498 Willow Biomass Conversion Plant",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000498_MASTER",
+          "triangles": 984,
+          "vertices": 1930
+        },
+        "R0": {
+          "object": "BLD-000498_R0",
+          "triangles": 948,
+          "vertices": 1858
+        },
+        "R1": {
+          "object": "BLD-000498_R1",
+          "triangles": 282,
+          "vertices": 558
+        },
+        "R2": {
+          "object": "BLD-000498_R2",
+          "triangles": 126,
+          "vertices": 252
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000498_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000498_damaged",
+          "triangles": 277
+        },
+        "ruined": {
+          "object": "BLD-000498_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 948,
+          "vertices": 1858,
+          "materials": 1,
+          "min_meters": [
+            -8.146143913269043,
+            0.0009665302350185812,
+            -6.393796920776367
+          ],
+          "max_meters": [
+            8.139031410217285,
+            4.639999866485596,
+            6.394429683685303
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ac92f8029768af90c13dd8b637167df48097fde4b0a48ec392de5fe0cbb882b"
+        },
+        "R1": {
+          "triangles": 282,
+          "vertices": 558,
+          "materials": 1,
+          "min_meters": [
+            -8.146143913269043,
+            0.0009665302350185812,
+            -6.393796920776367
+          ],
+          "max_meters": [
+            8.139031410217285,
+            4.639999866485596,
+            6.394429683685303
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed9baafd5f9a4a8ece0fde644a2be578631533ff9a6d073a0842137b9830000d"
+        },
+        "R2": {
+          "triangles": 126,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -8.146143913269043,
+            0.0009665302350185812,
+            -6.393796920776367
+          ],
+          "max_meters": [
+            8.139031410217285,
+            4.600000381469727,
+            6.394429683685303
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "35c92187ea71f5106f4e3bca88f85ee4d099d553e93407f1ce95dc301b8179f2"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -8.146143913269043,
+            0.0009665302350185812,
+            -6.393796920776367
+          ],
+          "max_meters": [
+            8.139031410217285,
+            2.833948850631714,
+            6.394429683685303
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dad64546bdb6700ea3acc635631274c215a0b75b2088a4b22d670663f132d0a1"
+        },
+        "damaged": {
+          "triangles": 277,
+          "vertices": 547,
+          "materials": 1,
+          "min_meters": [
+            -8.146143913269043,
+            0.0009665302350185812,
+            -6.393796920776367
+          ],
+          "max_meters": [
+            8.139031410217285,
+            3.940000057220459,
+            6.394429683685303
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0f16f8aa6ef3faa9e73f33abaa2fad4e9a677b7140a60a4a8da015f7a01ef500"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -8.146143913269043,
+            0.0009665302350185812,
+            -6.393796920776367
+          ],
+          "max_meters": [
+            8.139031410217285,
+            0.7300000190734863,
+            6.394429683685303
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "268009b1bf205e021aa73d2e48cc9fbafea1e69845179d6885d813aef628eaaa"
+        }
+      }
+    },
+    {
+      "id": "BLD-000499",
+      "name": "Cork Biomass Conversion Plant",
+      "geometry_signature": "cork central large rounded conversion vessel and twin distinct halls",
+      "material": "shared timber biomass conversion natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000499 Cork Biomass Conversion Plant",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000499_MASTER",
+          "triangles": 1844,
+          "vertices": 3834
+        },
+        "R0": {
+          "object": "BLD-000499_R0",
+          "triangles": 1294,
+          "vertices": 2592
+        },
+        "R1": {
+          "object": "BLD-000499_R1",
+          "triangles": 278,
+          "vertices": 544
+        },
+        "R2": {
+          "object": "BLD-000499_R2",
+          "triangles": 118,
+          "vertices": 234
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000499_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-000499_damaged",
+          "triangles": 286
+        },
+        "ruined": {
+          "object": "BLD-000499_ruined",
+          "triangles": 212
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1294,
+          "vertices": 2592,
+          "materials": 1,
+          "min_meters": [
+            -8.743698120117188,
+            -0.00038805053918622434,
+            -7.732532024383545
+          ],
+          "max_meters": [
+            8.741175651550293,
+            5.440000057220459,
+            7.749171257019043
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d7d9940acb04d9f8688c70e6aee2f26cd862e32e5d7c93d4039f07ae9cacff2"
+        },
+        "R1": {
+          "triangles": 278,
+          "vertices": 544,
+          "materials": 1,
+          "min_meters": [
+            -8.743698120117188,
+            -0.00038805053918622434,
+            -7.732532024383545
+          ],
+          "max_meters": [
+            8.741175651550293,
+            5.440000057220459,
+            7.749171257019043
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "515c4626a2377f209d82057b71b501dab9fad3c634fec1fa9f3899a3bc73f6d2"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 234,
+          "materials": 1,
+          "min_meters": [
+            -8.743698120117188,
+            -0.00038805053918622434,
+            -7.732532024383545
+          ],
+          "max_meters": [
+            8.741175651550293,
+            5.40000057220459,
+            7.749171257019043
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b7ae8b4e92c50d095feefdbac67a2d1326c8ed54f1fd67a95bb419f8c112a2f"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -8.743698120117188,
+            -0.00038805053918622434,
+            -7.732532024383545
+          ],
+          "max_meters": [
+            8.741175651550293,
+            3.028634548187256,
+            7.749171257019043
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab6c42c938fb517c02e84901482db75313ae240e57ed46da85dd45dc2b8dc382"
+        },
+        "damaged": {
+          "triangles": 286,
+          "vertices": 562,
+          "materials": 1,
+          "min_meters": [
+            -8.743698120117188,
+            -0.00038805053918622434,
+            -7.732532024383545
+          ],
+          "max_meters": [
+            8.741175651550293,
+            4.478100776672363,
+            7.749171257019043
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f5cdbd0752e923695264d06dc44def65de90c4d2aedbbc058f479d287615428"
+        },
+        "ruined": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -8.743698120117188,
+            -0.00038805053918622434,
+            -7.732532024383545
+          ],
+          "max_meters": [
+            8.741175651550293,
+            0.7300000190734863,
+            7.749171257019043
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53b04248f1b3e00cedaf3ef313109f333a86213ea59870b16ec6f96c5326b068"
+        }
+      }
+    },
+    {
+      "id": "BLD-000500",
+      "name": "Recycled Wood Biomass Conversion Plant",
+      "geometry_signature": "reclaimed industrial flat-roof compound with two exterior tanks and tall tower",
+      "material": "shared timber biomass conversion natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000500 Recycled Wood Biomass Conversion Plant",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000500_MASTER",
+          "triangles": 2590,
+          "vertices": 5372
+        },
+        "R0": {
+          "object": "BLD-000500_R0",
+          "triangles": 1176,
+          "vertices": 2330
+        },
+        "R1": {
+          "object": "BLD-000500_R1",
+          "triangles": 320,
+          "vertices": 638
+        },
+        "R2": {
+          "object": "BLD-000500_R2",
+          "triangles": 232,
+          "vertices": 466
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000500_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-000500_damaged",
+          "triangles": 328
+        },
+        "ruined": {
+          "object": "BLD-000500_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1176,
+          "vertices": 2330,
+          "materials": 1,
+          "min_meters": [
+            -11.797435760498047,
+            -0.012608353048563004,
+            -8.42924976348877
+          ],
+          "max_meters": [
+            11.799398422241211,
+            7.840000152587891,
+            8.448396682739258
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53112bb26cf9e040a1acbeed0474b48ddfaa741d75bc59fa29166fedf8ae2496"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 638,
+          "materials": 1,
+          "min_meters": [
+            -11.797435760498047,
+            -0.012608353048563004,
+            -8.42924976348877
+          ],
+          "max_meters": [
+            11.799398422241211,
+            7.840000152587891,
+            8.448396682739258
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dfb1b00e15822d066eced8f4bcc59edd23fb3b9e5d90507d8d07cdd03235bbef"
+        },
+        "R2": {
+          "triangles": 232,
+          "vertices": 466,
+          "materials": 1,
+          "min_meters": [
+            -11.797435760498047,
+            -0.012608353048563004,
+            -8.42924976348877
+          ],
+          "max_meters": [
+            11.799398422241211,
+            7.800000190734863,
+            8.448396682739258
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0a796f0f3faf0de5458a68a2b30d022436d29bb3221d1d04dca9f45ab3c1db9"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -11.797435760498047,
+            -0.012608353048563004,
+            -8.42924976348877
+          ],
+          "max_meters": [
+            11.799398422241211,
+            4.029568195343018,
+            8.448396682739258
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c868aa0c8e46cfebfcaacd8f0a1005c4a01ae1059309763134114e880658eb8b"
+        },
+        "damaged": {
+          "triangles": 328,
+          "vertices": 656,
+          "materials": 1,
+          "min_meters": [
+            -11.797435760498047,
+            -0.012608353048563004,
+            -8.42924976348877
+          ],
+          "max_meters": [
+            11.799398422241211,
+            5.232944011688232,
+            8.448396682739258
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e084aa8c23ef07fbc67071e7c82feda8e55c6692ffeafc2f17bf66f8715c2112"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -11.797435760498047,
+            -0.012608353048563004,
+            -8.42924976348877
+          ],
+          "max_meters": [
+            11.799398422241211,
+            0.7300000190734863,
+            8.448396682739258
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39bfc836214f67801f561833e0511107552bcbc3762f5d8e9c0a399e49bdd672"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "map_atlas": {
+    "file": "Wood_Biomass_Plants_050_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000491": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000492": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000493": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000494": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000495": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000496": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000497": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000498": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000499": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000500": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
