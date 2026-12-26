@@ -2,7 +2,7 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 70.** 380 named runtime meshes, plus 30 transparent map icons (first 40 with R0/R1/R2, frame/damaged; later packs also include distinct ruined and R3 icon). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 100.** 560 named runtime meshes, plus 60 transparent map icons (first 40 with R0/R1/R2, frame/damaged; later packs also include distinct ruined and R3 icon). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -139,6 +139,60 @@
 
 [Blender pack](../../assets/blender/buildings/Early_Fishing_007.blend) · [Android GLB pack](../../assets/runtime/buildings/Early_Fishing_007.glb) · [actual intact contact sheet](../../assets/qa/early_fishing_007_contact.jpg) · [actual condition sheet](../../assets/qa/early_fishing_007_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Early_Fishing_007_map.png) · [validation manifest and icon rectangles](../../assets/qa/early_fishing_007_manifest.json) · [Blender source](../../assets/authoring/early_fishing_007.py) · [state QA render](../../assets/authoring/render_early_fishing_007_states.py). 10 real primary assets, 410–1268 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
 
+
+## ✅ Created primary exterior shells (Batch 008: Early Water 008)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000071 | Hand-Dug Irrigation Ditch | 58 | 42 | 30 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000072 | Stone-Lined Irrigation Canal | 634 | 426 | 222 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000073 | Small Earthen Reservoir | 446 | 278 | 66 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000074 | Primitive Water-Lifting Station | 560 | 272 | 248 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000075 | Grain Grinding Hut | 970 | 352 | 224 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000076 | Hand-Press Oil Workshop | 1132 | 616 | 412 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000077 | Fermentation House | 1035 | 580 | 294 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000078 | Community Bread Oven | 1007 | 270 | 182 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000079 | Root Crop Storage Cellar | 662 | 134 | 102 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000080 | Water Distribution Cistern | 648 | 164 | 160 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+
+[Blender pack](../../assets/blender/buildings/Early_Water_008.blend) · [Android GLB pack](../../assets/runtime/buildings/Early_Water_008.glb) · [actual intact contact sheet](../../assets/qa/early_water_008_contact.jpg) · [actual condition sheet](../../assets/qa/early_water_008_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Early_Water_008_map.png) · [validation manifest and icon rectangles](../../assets/qa/early_water_008_manifest.json) · [Blender source](../../assets/authoring/early_water_008.py) · [state QA render](../../assets/authoring/render_early_water_008_states.py). 10 real primary assets, 58–1132 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
+
+
+## ✅ Created primary exterior shells (Batch 009: Animal Processing 009)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000081 | Primitive Butcher’s Shelter | 364 | 348 | 312 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000082 | Butcher’s Workshop | 1238 | 600 | 404 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000083 | Slaughter Yard | 746 | 502 | 430 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000084 | Slaughterhouse | 2094 | 686 | 242 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000085 | Smoke-Curing Hut | 694 | 178 | 106 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000086 | Meat Drying Racks | 240 | 224 | 176 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000087 | Fat-Rendering Hut | 810 | 314 | 278 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000088 | Bone Workshop | 1008 | 580 | 392 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000089 | Horn Workshop | 1126 | 582 | 322 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000090 | Glue-Making Workshop | 1175 | 560 | 364 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+
+[Blender pack](../../assets/blender/buildings/Animal_Processing_009.blend) · [Android GLB pack](../../assets/runtime/buildings/Animal_Processing_009.glb) · [actual intact contact sheet](../../assets/qa/animal_processing_009_contact.jpg) · [actual condition sheet](../../assets/qa/animal_processing_009_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Animal_Processing_009_map.png) · [validation manifest and icon rectangles](../../assets/qa/animal_processing_009_manifest.json) · [Blender source](../../assets/authoring/animal_processing_009.py) · [state QA render](../../assets/authoring/render_animal_processing_009_states.py). 10 real primary assets, 240–2094 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
+
+
+## ✅ Created primary exterior shells (Batch 010: Hide Textiles 010)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000091 | Hide Scraping Shelter | 243 | 232 | 157 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000092 | Hide Curing Shed | 1147 | 544 | 321 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000093 | Primitive Tannery | 978 | 414 | 266 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000094 | Vegetable Tannery | 1646 | 670 | 526 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000095 | Leatherworking Workshop | 1121 | 666 | 375 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000096 | Fur-Processing Hut | 437 | 192 | 103 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000097 | Wool Washing Station | 750 | 302 | 262 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000098 | Wool Carding Workshop | 1126 | 574 | 354 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000099 | Spinning Hut | 518 | 246 | 116 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+| ✅ | BLD-000100 | Felt-Making Workshop | 748 | 244 | 196 | Finished exterior, R0/R1/R2, frame/damaged/ruined and transparent R3 icon asset-level checked. Gameplay integration/colliders and real Android FPS remain pending. |
+
+[Blender pack](../../assets/blender/buildings/Hide_Textiles_010.blend) · [Android GLB pack](../../assets/runtime/buildings/Hide_Textiles_010.glb) · [actual intact contact sheet](../../assets/qa/hide_textiles_010_contact.jpg) · [actual condition sheet](../../assets/qa/hide_textiles_010_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Hide_Textiles_010_map.png) · [validation manifest and icon rectangles](../../assets/qa/hide_textiles_010_manifest.json) · [Blender source](../../assets/authoring/hide_textiles_010.py) · [state QA render](../../assets/authoring/render_hide_textiles_010_states.py). 10 real primary assets, 243–1646 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
+
 ## Verification and next step
 
-All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000071 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000101 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

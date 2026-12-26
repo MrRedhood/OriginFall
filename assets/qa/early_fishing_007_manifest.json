@@ -7,7 +7,7 @@
       "name": "Riverbank Fishing Shelter",
       "geometry_signature": "sloped reed riverbank shelter with baskets",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000061 Riverbank Fishing Shelter",
       "lods": {
         "MASTER": {
@@ -155,7 +155,7 @@
       "name": "Net-Drying Frame",
       "geometry_signature": "open-air suspended net-drying frame",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000062 Net-Drying Frame",
       "lods": {
         "MASTER": {
@@ -303,7 +303,7 @@
       "name": "Fish Smoking Hut",
       "geometry_signature": "clay smoking hut and exterior fish sorting tray",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000063 Fish Smoking Hut",
       "lods": {
         "MASTER": {
@@ -451,7 +451,7 @@
       "name": "Fish Drying Platform",
       "geometry_signature": "raised drying tables with mats and processed fish props",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000064 Fish Drying Platform",
       "lods": {
         "MASTER": {
@@ -599,7 +599,7 @@
       "name": "Small Fishing Jetty",
       "geometry_signature": "12 m timber dock with mooring head",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000065 Small Fishing Jetty",
       "lods": {
         "MASTER": {
@@ -747,7 +747,7 @@
       "name": "Reed Fishing Weir",
       "geometry_signature": "curved reed/post shallow channel visual barrier",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000066 Reed Fishing Weir",
       "lods": {
         "MASTER": {
@@ -895,7 +895,7 @@
       "name": "Canoe Landing",
       "geometry_signature": "bank-to-water stone and timber ramp",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000067 Canoe Landing",
       "lods": {
         "MASTER": {
@@ -1043,7 +1043,7 @@
       "name": "Shellfish Gathering Station",
       "geometry_signature": "open shellfish sorting shade with exterior baskets",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000068 Shellfish Gathering Station",
       "lods": {
         "MASTER": {
@@ -1191,7 +1191,7 @@
       "name": "Earthen Fish Pond",
       "geometry_signature": "large clay-lined earthen pond with shallow water surface",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000069 Earthen Fish Pond",
       "lods": {
         "MASTER": {
@@ -1339,7 +1339,7 @@
       "name": "Fishing Gear Workshop",
       "geometry_signature": "mud/reed fishing gear workshop and exterior net rack",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000070 Fishing Gear Workshop",
       "lods": {
         "MASTER": {

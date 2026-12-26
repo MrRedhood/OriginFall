@@ -545,7 +545,7 @@ root=bpy.context.scene.collection;collection=bpy.data.collections.new('OriginFal
 records=[];export_objs=[]
 for n,name in enumerate(names,61):
  aid=f'BLD-{n:06}';col=bpy.data.collections.new(aid+' '+name);collection.children.link(col)
- rec={'id':aid,'name':name,'geometry_signature':roles[n-61],'material':'shared early housing natural atlas, albedo and normal','source':'docs/buildings/originfall_buildings_batch_001.md','source_collection':col.name,'lods':{},'states':{}}
+ rec={'id':aid,'name':name,'geometry_signature':roles[n-61],'material':'shared early housing natural atlas, albedo and normal','source':'docs/buildings/originfall_buildings_batch_002.md','source_collection':col.name,'lods':{},'states':{}}
  loc=((n-61)%5*27,(n-61)//5*27,0)
  for lod in ['MASTER','R0','R1','R2']:
   o=create(n,lod).mesh(aid+'_'+lod,col,loc if lod=='MASTER' else (0,0,0));o['asset_id']=aid;o['role']=roles[n-61];o['lod']=lod

@@ -7,7 +7,7 @@
       "name": "Communal Field Shelter",
       "geometry_signature": "open-sided worker shade and field canopy",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000041 Communal Field Shelter",
       "lods": {
         "MASTER": {
@@ -155,7 +155,7 @@
       "name": "Seed Sorting Hut",
       "geometry_signature": "dry reed sorting structure with exterior ledge and seed jars",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000042 Seed Sorting Hut",
       "lods": {
         "MASTER": {
@@ -303,7 +303,7 @@
       "name": "Raised Seed Store",
       "geometry_signature": "compact raised round seed bin and conical roof",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000043 Raised Seed Store",
       "lods": {
         "MASTER": {
@@ -451,7 +451,7 @@
       "name": "Hand-Tool Shed",
       "geometry_signature": "single-sloping shuttered equipment shed",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000044 Hand-Tool Shed",
       "lods": {
         "MASTER": {
@@ -599,7 +599,7 @@
       "name": "Threshing Floor",
       "geometry_signature": "sunny compacted grain threshing ring with external sheaves",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000045 Threshing Floor",
       "lods": {
         "MASTER": {
@@ -747,7 +747,7 @@
       "name": "Small Farmhouse",
       "geometry_signature": "daub farm house with asymmetric exterior porch",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000046 Small Farmhouse",
       "lods": {
         "MASTER": {
@@ -895,7 +895,7 @@
       "name": "Field Boundary Fence",
       "geometry_signature": "20 m woven boundary fence",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000047 Field Boundary Fence",
       "lods": {
         "MASTER": {
@@ -1043,7 +1043,7 @@
       "name": "Terrace Retaining Wall",
       "geometry_signature": "10 m stacked fieldstone terrace retaining bank",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000048 Terrace Retaining Wall",
       "lods": {
         "MASTER": {
@@ -1191,7 +1191,7 @@
       "name": "Orchard Care Shelter",
       "geometry_signature": "orchard shade and baskets/trellis",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000049 Orchard Care Shelter",
       "lods": {
         "MASTER": {
@@ -1339,7 +1339,7 @@
       "name": "Primitive Nursery Bed",
       "geometry_signature": "raised topsoil beds, actual rows and reed shelter",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000050 Primitive Nursery Bed",
       "lods": {
         "MASTER": {

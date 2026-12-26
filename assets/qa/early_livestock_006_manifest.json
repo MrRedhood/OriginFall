@@ -7,7 +7,7 @@
       "name": "Woven Animal Pen",
       "geometry_signature": "rounded woven pen and low gate",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000051 Woven Animal Pen",
       "lods": {
         "MASTER": {
@@ -155,7 +155,7 @@
       "name": "Goat Shelter",
       "geometry_signature": "raised dry sloping goat shelter",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000052 Goat Shelter",
       "lods": {
         "MASTER": {
@@ -303,7 +303,7 @@
       "name": "Sheep Fold",
       "geometry_signature": "large oval sheep fold with rear shelter",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000053 Sheep Fold",
       "lods": {
         "MASTER": {
@@ -451,7 +451,7 @@
       "name": "Cattle Byre",
       "geometry_signature": "broad cattle byre with service openings and trough",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000054 Cattle Byre",
       "lods": {
         "MASTER": {
@@ -599,7 +599,7 @@
       "name": "Pig Enclosure",
       "geometry_signature": "low timber/stone pig yard and corner shade",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000055 Pig Enclosure",
       "lods": {
         "MASTER": {
@@ -747,7 +747,7 @@
       "name": "Poultry Coop",
       "geometry_signature": "raised poultry coop with ramp and enclosure",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000056 Poultry Coop",
       "lods": {
         "MASTER": {
@@ -895,7 +895,7 @@
       "name": "Fodder Drying Rack",
       "geometry_signature": "sunny open fodder drying rack and bundled straw",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000057 Fodder Drying Rack",
       "lods": {
         "MASTER": {
@@ -1043,7 +1043,7 @@
       "name": "Hay Barn",
       "geometry_signature": "tall timber hay barn with bale staging",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000058 Hay Barn",
       "lods": {
         "MASTER": {
@@ -1191,7 +1191,7 @@
       "name": "Animal Watering Trough",
       "geometry_signature": "hollow stone watering trough",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000059 Animal Watering Trough",
       "lods": {
         "MASTER": {
@@ -1339,7 +1339,7 @@
       "name": "Primitive Milking Shed",
       "geometry_signature": "compact open milking shelter with service awning and clay jars",
       "material": "shared early housing natural atlas, albedo and normal",
-      "source": "docs/buildings/originfall_buildings_batch_001.md",
+      "source": "docs/buildings/originfall_buildings_batch_002.md",
       "source_collection": "BLD-000060 Primitive Milking Shed",
       "lods": {
         "MASTER": {
