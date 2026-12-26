@@ -1,0 +1,1565 @@
+{
+  "pack": "Animal Fat and Oil Works 038",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000371",
+      "name": "Cattle Fat and Oil Works",
+      "geometry_signature": "large monitor roof with twin sealed tank field and front loading dock",
+      "material": "shared animal fat and oil works facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000371 Cattle Fat and Oil Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000371_MASTER",
+          "triangles": 2156,
+          "vertices": 4400
+        },
+        "R0": {
+          "object": "BLD-000371_R0",
+          "triangles": 1580,
+          "vertices": 3080
+        },
+        "R1": {
+          "object": "BLD-000371_R1",
+          "triangles": 464,
+          "vertices": 894
+        },
+        "R2": {
+          "object": "BLD-000371_R2",
+          "triangles": 174,
+          "vertices": 338
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000371_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000371_damaged",
+          "triangles": 460
+        },
+        "ruined": {
+          "object": "BLD-000371_ruined",
+          "triangles": 100
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1580,
+          "vertices": 3080,
+          "materials": 1,
+          "min_meters": [
+            -7.749085903167725,
+            -0.018654484301805496,
+            -5.977816581726074
+          ],
+          "max_meters": [
+            7.748257160186768,
+            5.230000019073486,
+            5.998660087585449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "187eea49fe2c681d63b4f4b7bd682c1f9175e8472f38e2c4e075bcb42e4b3d14"
+        },
+        "R1": {
+          "triangles": 464,
+          "vertices": 894,
+          "materials": 1,
+          "min_meters": [
+            -7.749085903167725,
+            -0.018654484301805496,
+            -5.977816581726074
+          ],
+          "max_meters": [
+            7.748257160186768,
+            5.2353901863098145,
+            5.998660087585449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf339492d38b0be71e86ffcfc0efa8587caeb2e5424b207e6647d4a7ab947a46"
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 338,
+          "materials": 1,
+          "min_meters": [
+            -7.749085903167725,
+            -0.018654484301805496,
+            -5.977816581726074
+          ],
+          "max_meters": [
+            7.748257160186768,
+            5.2353901863098145,
+            5.998660087585449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "626aa9adacfcc44f9c9f1f2b43873aa1ccbf9548c518440968860995e5f0ede9"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -7.749085903167725,
+            -0.018654484301805496,
+            -5.977816581726074
+          ],
+          "max_meters": [
+            7.748257160186768,
+            3.8312504291534424,
+            5.998660087585449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cfb2d7548830b1fc69dd1d1fafb683124f5c1ecc989c638fb89294b202adee2b"
+        },
+        "damaged": {
+          "triangles": 460,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -7.749085903167725,
+            -0.018654484301805496,
+            -5.977816581726074
+          ],
+          "max_meters": [
+            7.748257160186768,
+            5.129849433898926,
+            5.998660087585449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "863d14cb47a0b22b1c8ba9272f30784c41fc9873924057759527ea42ce88f925"
+        },
+        "ruined": {
+          "triangles": 100,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -7.749085903167725,
+            -0.018654484301805496,
+            -5.977816581726074
+          ],
+          "max_meters": [
+            7.748257160186768,
+            0.8500000238418579,
+            5.998660087585449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "72dbdd4791989ebd8f6d5233839ab57598cc35c067652b8e59996005d65cd106"
+        }
+      }
+    },
+    {
+      "id": "BLD-000372",
+      "name": "Sheep Fat and Oil Works",
+      "geometry_signature": "upland terraced stone hall with lower covered vessels",
+      "material": "shared animal fat and oil works facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000372 Sheep Fat and Oil Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000372_MASTER",
+          "triangles": 2526,
+          "vertices": 5230
+        },
+        "R0": {
+          "object": "BLD-000372_R0",
+          "triangles": 1480,
+          "vertices": 2908
+        },
+        "R1": {
+          "object": "BLD-000372_R1",
+          "triangles": 486,
+          "vertices": 934
+        },
+        "R2": {
+          "object": "BLD-000372_R2",
+          "triangles": 234,
+          "vertices": 458
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000372_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-000372_damaged",
+          "triangles": 466
+        },
+        "ruined": {
+          "object": "BLD-000372_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1480,
+          "vertices": 2908,
+          "materials": 1,
+          "min_meters": [
+            -6.29506254196167,
+            -0.01848793961107731,
+            -4.896915435791016
+          ],
+          "max_meters": [
+            6.294788837432861,
+            5.0957465171813965,
+            4.894535541534424
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bcd3d03b38399b8a4422dc7257590d88f3cd05659565ec18d03aa22f8fda6642"
+        },
+        "R1": {
+          "triangles": 486,
+          "vertices": 934,
+          "materials": 1,
+          "min_meters": [
+            -6.29506254196167,
+            -0.01848793961107731,
+            -4.896915435791016
+          ],
+          "max_meters": [
+            6.294788837432861,
+            5.091087341308594,
+            4.894535541534424
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2f241844ae780d37f926a61f485284ca4a477a6f01dcd53018edf81aad1a533"
+        },
+        "R2": {
+          "triangles": 234,
+          "vertices": 458,
+          "materials": 1,
+          "min_meters": [
+            -6.29506254196167,
+            -0.01848793961107731,
+            -4.896915435791016
+          ],
+          "max_meters": [
+            6.294788837432861,
+            5.091087341308594,
+            4.894535541534424
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "62a81a2895b105ed3e9621c83969096e1d54a821cadcbed1417263f36e2c865a"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -6.29506254196167,
+            -0.01848793961107731,
+            -4.896915435791016
+          ],
+          "max_meters": [
+            6.294788837432861,
+            3.6018269062042236,
+            4.894535541534424
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d7edd54ec63d89f79201a8a825fd7d0b6d572f0d3023f2ee8f1ec8f64978545"
+        },
+        "damaged": {
+          "triangles": 466,
+          "vertices": 898,
+          "materials": 1,
+          "min_meters": [
+            -6.29506254196167,
+            -0.01848793961107731,
+            -4.896915435791016
+          ],
+          "max_meters": [
+            6.294788837432861,
+            4.985532760620117,
+            4.894535541534424
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "44ec73e5bd852024ae86ffc1e335642d9dbc09d30ff6493e31917cc0f0cd038a"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -6.29506254196167,
+            -0.01848793961107731,
+            -4.896915435791016
+          ],
+          "max_meters": [
+            6.294788837432861,
+            0.8500000238418579,
+            4.894535541534424
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7bf185e466531dd10b32541775a5dde15c11a46c6db965c3b09ef97296408b6b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000373",
+      "name": "Goat Fat and Oil Works",
+      "geometry_signature": "paired circular masonry vessel-store halls and transverse loading canopy",
+      "material": "shared animal fat and oil works facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000373 Goat Fat and Oil Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000373_MASTER",
+          "triangles": 634,
+          "vertices": 1216
+        },
+        "R0": {
+          "object": "BLD-000373_R0",
+          "triangles": 622,
+          "vertices": 1192
+        },
+        "R1": {
+          "object": "BLD-000373_R1",
+          "triangles": 544,
+          "vertices": 1044
+        },
+        "R2": {
+          "object": "BLD-000373_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000373_frame",
+          "triangles": 180
+        },
+        "damaged": {
+          "object": "BLD-000373_damaged",
+          "triangles": 540
+        },
+        "ruined": {
+          "object": "BLD-000373_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 622,
+          "vertices": 1192,
+          "materials": 1,
+          "min_meters": [
+            -6.04512357711792,
+            -0.011058156378567219,
+            -5.196846008300781
+          ],
+          "max_meters": [
+            6.0449090003967285,
+            3.8399999141693115,
+            5.191133499145508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6ce74b5c59e00fe8bc9579d9d2299148f76e44d13dfde107e7093f2cacee027f"
+        },
+        "R1": {
+          "triangles": 544,
+          "vertices": 1044,
+          "materials": 1,
+          "min_meters": [
+            -6.04512357711792,
+            -0.011058156378567219,
+            -5.196846008300781
+          ],
+          "max_meters": [
+            6.0449090003967285,
+            3.8399999141693115,
+            5.191133499145508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d5e0229f2e52f037df3f8b63f291fea2a2dacace8de332f202e5e5e35ac142e"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -6.04512357711792,
+            -0.011058156378567219,
+            -5.196846008300781
+          ],
+          "max_meters": [
+            6.0449090003967285,
+            3.8399999141693115,
+            5.191133499145508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e2aabc563d04939b7464afe64000d56a760a6ab4abac87e4a3adbeec9b96cf93"
+        },
+        "frame": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -6.04512357711792,
+            -0.011058156378567219,
+            -5.196846008300781
+          ],
+          "max_meters": [
+            6.0449090003967285,
+            2.440000057220459,
+            5.191133499145508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2af8b5af34cc1c5e65829d67fc2c6069c8e6987771cfa21a643fe6eb24d4d4a2"
+        },
+        "damaged": {
+          "triangles": 540,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -6.04512357711792,
+            -0.011058156378567219,
+            -5.196846008300781
+          ],
+          "max_meters": [
+            6.0449090003967285,
+            3.8399999141693115,
+            5.191133499145508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ea0d4d24c1bbb3916866bc950d35842841f76bb00fa7ff81bca352f1649c720"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -6.04512357711792,
+            -0.011058156378567219,
+            -5.196846008300781
+          ],
+          "max_meters": [
+            6.0449090003967285,
+            0.8500000238418579,
+            5.191133499145508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c44363c9a93f81d54011c20b4daf17732a6abffdb7304628a1e1765e6ee3731c"
+        }
+      }
+    },
+    {
+      "id": "BLD-000374",
+      "name": "Pig Fat and Oil Works",
+      "geometry_signature": "tall brick tower and wide curved transverse hall with tank court",
+      "material": "shared animal fat and oil works facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000374 Pig Fat and Oil Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000374_MASTER",
+          "triangles": 1778,
+          "vertices": 3352
+        },
+        "R0": {
+          "object": "BLD-000374_R0",
+          "triangles": 1778,
+          "vertices": 3352
+        },
+        "R1": {
+          "object": "BLD-000374_R1",
+          "triangles": 504,
+          "vertices": 956
+        },
+        "R2": {
+          "object": "BLD-000374_R2",
+          "triangles": 226,
+          "vertices": 440
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000374_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000374_damaged",
+          "triangles": 528
+        },
+        "ruined": {
+          "object": "BLD-000374_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1778,
+          "vertices": 3352,
+          "materials": 1,
+          "min_meters": [
+            -7.697498798370361,
+            -0.018648484721779823,
+            -6.243990421295166
+          ],
+          "max_meters": [
+            7.694854259490967,
+            5.579999923706055,
+            6.241187572479248
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e1f232f68479e4fe4cfbdc9d45560bd7097cefba043d12ab22949cda4779db2"
+        },
+        "R1": {
+          "triangles": 504,
+          "vertices": 956,
+          "materials": 1,
+          "min_meters": [
+            -7.697498798370361,
+            -0.018648484721779823,
+            -6.243990421295166
+          ],
+          "max_meters": [
+            7.694854259490967,
+            5.579999923706055,
+            6.241187572479248
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b492637c2a190a16e9cdef621544517d073e81cde40f76217763fd6f5ed8c61"
+        },
+        "R2": {
+          "triangles": 226,
+          "vertices": 440,
+          "materials": 1,
+          "min_meters": [
+            -7.697498798370361,
+            -0.018648484721779823,
+            -6.243990421295166
+          ],
+          "max_meters": [
+            7.694854259490967,
+            5.5,
+            6.241187572479248
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c00c3983a22fedd624a119e1dbb7a0d1f6d9eaca1c408be14c1d6c90e2471fc6"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -7.697498798370361,
+            -0.018648484721779823,
+            -6.243990421295166
+          ],
+          "max_meters": [
+            7.694854259490967,
+            4.8775105476379395,
+            6.241187572479248
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9528b7e47749768173cb3bc69d37682c2c3836c9ebc37088293fc12f54266ea6"
+        },
+        "damaged": {
+          "triangles": 528,
+          "vertices": 1004,
+          "materials": 1,
+          "min_meters": [
+            -7.697498798370361,
+            -0.018648484721779823,
+            -6.243990421295166
+          ],
+          "max_meters": [
+            7.694854259490967,
+            5.256994247436523,
+            6.241187572479248
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53834dcbdd07f8b1ff16553782b8e5609a3886be774bd0e7d4fbf1e7418c39e8"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -7.697498798370361,
+            -0.018648484721779823,
+            -6.243990421295166
+          ],
+          "max_meters": [
+            7.694854259490967,
+            0.8500000238418579,
+            6.241187572479248
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63b5f2927a1ada74cf0c50404304af08951db838720539b82801a7d59d4a6397"
+        }
+      }
+    },
+    {
+      "id": "BLD-000375",
+      "name": "Deer Fat and Oil Works",
+      "geometry_signature": "forest hipped wood hall and separate covered stave vessel",
+      "material": "shared animal fat and oil works facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000375 Deer Fat and Oil Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000375_MASTER",
+          "triangles": 1056,
+          "vertices": 1966
+        },
+        "R0": {
+          "object": "BLD-000375_R0",
+          "triangles": 1020,
+          "vertices": 1894
+        },
+        "R1": {
+          "object": "BLD-000375_R1",
+          "triangles": 482,
+          "vertices": 898
+        },
+        "R2": {
+          "object": "BLD-000375_R2",
+          "triangles": 192,
+          "vertices": 372
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000375_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-000375_damaged",
+          "triangles": 477
+        },
+        "ruined": {
+          "object": "BLD-000375_ruined",
+          "triangles": 84
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1020,
+          "vertices": 1894,
+          "materials": 1,
+          "min_meters": [
+            -5.246667385101318,
+            -0.007605713326483965,
+            -5.295209884643555
+          ],
+          "max_meters": [
+            5.243464469909668,
+            3.9236457347869873,
+            5.299554347991943
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc9378cc06388f0638a789e79d9c019fa7aad3d8467f2f1ca58988701b66c909"
+        },
+        "R1": {
+          "triangles": 482,
+          "vertices": 898,
+          "materials": 1,
+          "min_meters": [
+            -5.246667385101318,
+            -0.007605713326483965,
+            -5.295209884643555
+          ],
+          "max_meters": [
+            5.243464469909668,
+            3.9231462478637695,
+            5.299554347991943
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71ff0be9cb8799929361ebc1ecc58a4dbb8b6d30b37518154ec7b4f652006522"
+        },
+        "R2": {
+          "triangles": 192,
+          "vertices": 372,
+          "materials": 1,
+          "min_meters": [
+            -5.246667385101318,
+            -0.007605713326483965,
+            -5.295209884643555
+          ],
+          "max_meters": [
+            5.243464469909668,
+            3.9231462478637695,
+            5.299554347991943
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5b0b600ff0996fb4832ec9b853f972a8641c6099046803fae0b12537e64a2940"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -5.246667385101318,
+            -0.007605713326483965,
+            -5.295209884643555
+          ],
+          "max_meters": [
+            5.243464469909668,
+            2.7222635746002197,
+            5.299554347991943
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac7fd4876b536a4629de9d544fc68f12c0edae8951f5f39d9d17eb76e31147c7"
+        },
+        "damaged": {
+          "triangles": 477,
+          "vertices": 887,
+          "materials": 1,
+          "min_meters": [
+            -5.246667385101318,
+            -0.007605713326483965,
+            -5.295209884643555
+          ],
+          "max_meters": [
+            5.243464469909668,
+            3.9231462478637695,
+            5.299554347991943
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab13e0304a7eccb1ba09620f46f891f43364b5dbedb22825f3d3394119348011"
+        },
+        "ruined": {
+          "triangles": 84,
+          "vertices": 162,
+          "materials": 1,
+          "min_meters": [
+            -5.246667385101318,
+            -0.007605713326483965,
+            -5.295209884643555
+          ],
+          "max_meters": [
+            5.243464469909668,
+            0.8500000238418579,
+            5.299554347991943
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1098b68f38778f14b4238ef5f09b04a91648f9582a8775f8733c0731d6c92b7b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000376",
+      "name": "Poultry Fat and Oil Works",
+      "geometry_signature": "three narrow sawtooth bays with full-width loading apron",
+      "material": "shared animal fat and oil works facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000376 Poultry Fat and Oil Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000376_MASTER",
+          "triangles": 1590,
+          "vertices": 3102
+        },
+        "R0": {
+          "object": "BLD-000376_R0",
+          "triangles": 1554,
+          "vertices": 3030
+        },
+        "R1": {
+          "object": "BLD-000376_R1",
+          "triangles": 512,
+          "vertices": 990
+        },
+        "R2": {
+          "object": "BLD-000376_R2",
+          "triangles": 136,
+          "vertices": 270
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000376_frame",
+          "triangles": 516
+        },
+        "damaged": {
+          "object": "BLD-000376_damaged",
+          "triangles": 548
+        },
+        "ruined": {
+          "object": "BLD-000376_ruined",
+          "triangles": 100
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1554,
+          "vertices": 3030,
+          "materials": 1,
+          "min_meters": [
+            -7.440349578857422,
+            -0.008860859088599682,
+            -5.136662483215332
+          ],
+          "max_meters": [
+            7.432887554168701,
+            3.938190221786499,
+            5.132067680358887
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6cdb95c2174a3a0220a08396643b1a28794d902c31727c5bfd3ae3bb7d817e71"
+        },
+        "R1": {
+          "triangles": 512,
+          "vertices": 990,
+          "materials": 1,
+          "min_meters": [
+            -7.440349578857422,
+            -0.008860859088599682,
+            -5.136662483215332
+          ],
+          "max_meters": [
+            7.432887554168701,
+            3.9408156871795654,
+            5.132067680358887
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc1bb415dbd698eea3907fccad0b86d3bc20c861ca5c34a14849202f4a8cd3a4"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -7.440349578857422,
+            -0.008860859088599682,
+            -5.136662483215332
+          ],
+          "max_meters": [
+            7.432887554168701,
+            3.9243626594543457,
+            5.132067680358887
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "41f83e418b1e4b8e1b45de1d821b8ccf79280daeddccb284c043f7aad916bdc8"
+        },
+        "frame": {
+          "triangles": 516,
+          "vertices": 996,
+          "materials": 1,
+          "min_meters": [
+            -7.440349578857422,
+            -0.008860859088599682,
+            -5.136662483215332
+          ],
+          "max_meters": [
+            7.432887554168701,
+            3.132175922393799,
+            5.132067680358887
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "186172bf9e035962d0646f4702c6d9bac683caa6f4b7c67590501bf2f5d4578a"
+        },
+        "damaged": {
+          "triangles": 548,
+          "vertices": 1062,
+          "materials": 1,
+          "min_meters": [
+            -7.440349578857422,
+            -0.008860859088599682,
+            -5.136662483215332
+          ],
+          "max_meters": [
+            7.432887554168701,
+            3.9466307163238525,
+            5.132067680358887
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a6d1767443e45b89aaaa77a005ddc2b4a3445838e29f50d5e483493b8f208048"
+        },
+        "ruined": {
+          "triangles": 100,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -7.440349578857422,
+            -0.008860859088599682,
+            -5.136662483215332
+          ],
+          "max_meters": [
+            7.432887554168701,
+            0.8500000238418579,
+            5.132067680358887
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "33db2c5f9dae797169b731d06d5976ce69a3df883bd91d4a9f3f25a88cf8ab78"
+        }
+      }
+    },
+    {
+      "id": "BLD-000377",
+      "name": "Fish Fat and Oil Works",
+      "geometry_signature": "waterside raised enclosed works with platform tank pair and pier",
+      "material": "shared animal fat and oil works facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000377 Fish Fat and Oil Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000377_MASTER",
+          "triangles": 1998,
+          "vertices": 4164
+        },
+        "R0": {
+          "object": "BLD-000377_R0",
+          "triangles": 1384,
+          "vertices": 2730
+        },
+        "R1": {
+          "object": "BLD-000377_R1",
+          "triangles": 398,
+          "vertices": 780
+        },
+        "R2": {
+          "object": "BLD-000377_R2",
+          "triangles": 250,
+          "vertices": 496
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000377_frame",
+          "triangles": 168
+        },
+        "damaged": {
+          "object": "BLD-000377_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-000377_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1384,
+          "vertices": 2730,
+          "materials": 1,
+          "min_meters": [
+            -7.736763954162598,
+            0.0,
+            -6.4930901527404785
+          ],
+          "max_meters": [
+            7.747932434082031,
+            4.945524215698242,
+            6.493585586547852
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26a6438001ceed2c2ca03988ca7e140377c82c248b5b6ed3114823018fe62d94"
+        },
+        "R1": {
+          "triangles": 398,
+          "vertices": 780,
+          "materials": 1,
+          "min_meters": [
+            -7.736763954162598,
+            0.0,
+            -6.4930901527404785
+          ],
+          "max_meters": [
+            7.747932434082031,
+            4.945629119873047,
+            6.493585586547852
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac1edb228777d212000605f5e3dc1be409e5ed3079f57b6f1a79c1383c831784"
+        },
+        "R2": {
+          "triangles": 250,
+          "vertices": 496,
+          "materials": 1,
+          "min_meters": [
+            -7.736763954162598,
+            0.0,
+            -6.4930901527404785
+          ],
+          "max_meters": [
+            7.747932434082031,
+            4.945629119873047,
+            6.493585586547852
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9df0cb3272350129f047908009af3824600e36111a649fe3f54106427d272968"
+        },
+        "frame": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -7.736763954162598,
+            0.0,
+            -6.4930901527404785
+          ],
+          "max_meters": [
+            7.747932434082031,
+            3.5999999046325684,
+            6.493585586547852
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7aacfff08ba137ae9ecea7c1374e2cc8924fe8d92550f81d96ca301c68b856a6"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 774,
+          "materials": 1,
+          "min_meters": [
+            -7.736763954162598,
+            0.0,
+            -6.4930901527404785
+          ],
+          "max_meters": [
+            7.747932434082031,
+            4.8484368324279785,
+            6.493585586547852
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5cd97740ebb308ef08c9d4d1b3b6114afdc00173e81cba03a9d5a3ca782c98b2"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -7.736763954162598,
+            0.0022644910495728254,
+            -6.4930901527404785
+          ],
+          "max_meters": [
+            7.747932434082031,
+            0.8500000238418579,
+            6.493585586547852
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2922fd2048a03be75b55805fc67a11a4cbd6dc5c3c2e7eef5cfeb22c72b0551d"
+        }
+      }
+    },
+    {
+      "id": "BLD-000378",
+      "name": "Shellfish Fat and Oil Works",
+      "geometry_signature": "flat coastal masonry L compound with square sealed vessel court",
+      "material": "shared animal fat and oil works facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000378 Shellfish Fat and Oil Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000378_MASTER",
+          "triangles": 2140,
+          "vertices": 3988
+        },
+        "R0": {
+          "object": "BLD-000378_R0",
+          "triangles": 2140,
+          "vertices": 3988
+        },
+        "R1": {
+          "object": "BLD-000378_R1",
+          "triangles": 528,
+          "vertices": 1024
+        },
+        "R2": {
+          "object": "BLD-000378_R2",
+          "triangles": 292,
+          "vertices": 576
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000378_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000378_damaged",
+          "triangles": 552
+        },
+        "ruined": {
+          "object": "BLD-000378_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 2140,
+          "vertices": 3988,
+          "materials": 1,
+          "min_meters": [
+            -6.891990661621094,
+            -0.01921083591878414,
+            -5.7477803230285645
+          ],
+          "max_meters": [
+            6.893826484680176,
+            3.3572957515716553,
+            5.748910903930664
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cbbc7f710f495f9e53eb02fbbd8846d3b9724f69cd6c81b24dcea2294a09236e"
+        },
+        "R1": {
+          "triangles": 528,
+          "vertices": 1024,
+          "materials": 1,
+          "min_meters": [
+            -6.891990661621094,
+            -0.01921083591878414,
+            -5.7477803230285645
+          ],
+          "max_meters": [
+            6.893826484680176,
+            3.3566908836364746,
+            5.748910903930664
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1938e00c1d4fe0354cb0f4f4bd8372cda9d80d3e34e711568296b693caf8356c"
+        },
+        "R2": {
+          "triangles": 292,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -6.891990661621094,
+            -0.01921083591878414,
+            -5.7477803230285645
+          ],
+          "max_meters": [
+            6.893826484680176,
+            3.3566908836364746,
+            5.748910903930664
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e26109006985f655f0752c41eee19683c8ba08880e5ce6d7c08b6ce19d49859c"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -6.891990661621094,
+            -0.01921083591878414,
+            -5.7477803230285645
+          ],
+          "max_meters": [
+            6.893826484680176,
+            2.9720511436462402,
+            5.748910903930664
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f890605e82d7c33f9e6157cb3650f598fd2eeee3941565b63234c7d0f56d49f7"
+        },
+        "damaged": {
+          "triangles": 552,
+          "vertices": 1072,
+          "materials": 1,
+          "min_meters": [
+            -6.891990661621094,
+            -0.01921083591878414,
+            -5.7477803230285645
+          ],
+          "max_meters": [
+            6.893826484680176,
+            3.3566908836364746,
+            5.748910903930664
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9ce53cbdb3a079538e60e31157fc455951213af57a7277d69d8fdd9a6101eec5"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -6.891990661621094,
+            -0.01921083591878414,
+            -5.7477803230285645
+          ],
+          "max_meters": [
+            6.893826484680176,
+            0.8500000238418579,
+            5.748910903930664
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a944b6524400bf200d3c30c684581e9bb291047929a625edf98937a3b759f824"
+        }
+      }
+    },
+    {
+      "id": "BLD-000379",
+      "name": "Rabbit Fat and Oil Works",
+      "geometry_signature": "compact monitor hall and single vessel shelter receiving porch",
+      "material": "shared animal fat and oil works facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000379 Rabbit Fat and Oil Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000379_MASTER",
+          "triangles": 2356,
+          "vertices": 4858
+        },
+        "R0": {
+          "object": "BLD-000379_R0",
+          "triangles": 1352,
+          "vertices": 2662
+        },
+        "R1": {
+          "object": "BLD-000379_R1",
+          "triangles": 508,
+          "vertices": 964
+        },
+        "R2": {
+          "object": "BLD-000379_R2",
+          "triangles": 224,
+          "vertices": 434
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000379_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-000379_damaged",
+          "triangles": 488
+        },
+        "ruined": {
+          "object": "BLD-000379_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1352,
+          "vertices": 2662,
+          "materials": 1,
+          "min_meters": [
+            -5.194047451019287,
+            -0.01959119364619255,
+            -4.393102169036865
+          ],
+          "max_meters": [
+            5.19926643371582,
+            4.424420356750488,
+            4.388355255126953
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6fa5ddb0cdf965a91ae95910f8d7b5cd350f61db05cf5d2ed3865a228bbafede"
+        },
+        "R1": {
+          "triangles": 508,
+          "vertices": 964,
+          "materials": 1,
+          "min_meters": [
+            -5.194047451019287,
+            -0.01959119364619255,
+            -4.393102169036865
+          ],
+          "max_meters": [
+            5.19926643371582,
+            4.422548294067383,
+            4.388355255126953
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a16ce86c8b9d229d778ba811e2062458f3775a155b916b05486e19ee89060d4f"
+        },
+        "R2": {
+          "triangles": 224,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -5.194047451019287,
+            -0.01959119364619255,
+            -4.393102169036865
+          ],
+          "max_meters": [
+            5.19926643371582,
+            4.422548294067383,
+            4.388355255126953
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "878b28b2927663743740a63fc90971a38af5ae2dde560e06e354f92423ab907b"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -5.194047451019287,
+            -0.01959119364619255,
+            -4.393102169036865
+          ],
+          "max_meters": [
+            5.19926643371582,
+            3.0281317234039307,
+            4.388355255126953
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e99010196a013e1094f202c5acacce5ad676bb285a093b16e4569df657955f4d"
+        },
+        "damaged": {
+          "triangles": 488,
+          "vertices": 928,
+          "materials": 1,
+          "min_meters": [
+            -5.194047451019287,
+            -0.01959119364619255,
+            -4.393102169036865
+          ],
+          "max_meters": [
+            5.19926643371582,
+            4.331196308135986,
+            4.388355255126953
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3c2892bb11f9e9974f8417f4d4346cb66105a66597d86d5e3a8d08bb0432df6c"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -5.194047451019287,
+            -0.01959119364619255,
+            -4.393102169036865
+          ],
+          "max_meters": [
+            5.19926643371582,
+            0.8500000238418579,
+            4.388355255126953
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "69fcb060558caebd3949972c2905bf9b7384566d200a644c27b4e4dc324c6a21"
+        }
+      }
+    },
+    {
+      "id": "BLD-000380",
+      "name": "Camel Fat and Oil Works",
+      "geometry_signature": "dryland central adobe mass and twin shaded tank arcades",
+      "material": "shared animal fat and oil works facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000380 Camel Fat and Oil Works",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000380_MASTER",
+          "triangles": 1656,
+          "vertices": 3014
+        },
+        "R0": {
+          "object": "BLD-000380_R0",
+          "triangles": 1632,
+          "vertices": 2966
+        },
+        "R1": {
+          "object": "BLD-000380_R1",
+          "triangles": 660,
+          "vertices": 1268
+        },
+        "R2": {
+          "object": "BLD-000380_R2",
+          "triangles": 364,
+          "vertices": 716
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000380_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000380_damaged",
+          "triangles": 672
+        },
+        "ruined": {
+          "object": "BLD-000380_ruined",
+          "triangles": 84
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1632,
+          "vertices": 2966,
+          "materials": 1,
+          "min_meters": [
+            -7.878726959228516,
+            -0.004912894684821367,
+            -6.148611068725586
+          ],
+          "max_meters": [
+            7.883720397949219,
+            4.205354690551758,
+            6.146918296813965
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0dc608ab05ead4ca456c25b4ce740a01a5cae5b95157fd478cb5bf99defaa5bc"
+        },
+        "R1": {
+          "triangles": 660,
+          "vertices": 1268,
+          "materials": 1,
+          "min_meters": [
+            -7.878726959228516,
+            -0.004912894684821367,
+            -6.148611068725586
+          ],
+          "max_meters": [
+            7.883720397949219,
+            4.205270290374756,
+            6.146918296813965
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a91494d0668ee94773419aa5c8a04c7b6566348d5c1d0003db7476b4f51a201"
+        },
+        "R2": {
+          "triangles": 364,
+          "vertices": 716,
+          "materials": 1,
+          "min_meters": [
+            -7.878726959228516,
+            -0.004912894684821367,
+            -6.148611068725586
+          ],
+          "max_meters": [
+            7.883720397949219,
+            4.205270290374756,
+            6.146918296813965
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "78f84f6a5ec5f00cf396652c8ad5130da6e1497bc9ec7c14f6724bbe618db6e3"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 780,
+          "materials": 1,
+          "min_meters": [
+            -7.878726959228516,
+            -0.004912894684821367,
+            -6.148611068725586
+          ],
+          "max_meters": [
+            7.883720397949219,
+            3.8271679878234863,
+            6.146918296813965
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "45cdc60c58b2a6fdf5f415b0d631a8362996090f764d57fcea17f973294e7343"
+        },
+        "damaged": {
+          "triangles": 672,
+          "vertices": 1292,
+          "materials": 1,
+          "min_meters": [
+            -7.878726959228516,
+            -0.004912894684821367,
+            -6.148611068725586
+          ],
+          "max_meters": [
+            7.883720397949219,
+            4.205270290374756,
+            6.146918296813965
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "060a019c6832709e2997a2a5d1ea84e4419ad42dbfacf515fe5bfdf4d5037c0f"
+        },
+        "ruined": {
+          "triangles": 84,
+          "vertices": 162,
+          "materials": 1,
+          "min_meters": [
+            -7.878726959228516,
+            -0.004912894684821367,
+            -6.148611068725586
+          ],
+          "max_meters": [
+            7.883720397949219,
+            0.8500000238418579,
+            6.146918296813965
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a23cabd4a7a1239fb0efca2ed40aa4db54da2ddbfc4c377bb98c0ee96e94b3d2"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "Actual 10 master/R0 renders reviewed. Distinct external sealed vessel courts, circular storage forms, covered containers, raised waterside works, tower, stepped shed and shaded adobe arcade. No processing machinery or interior.",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual 30 frame/damage/ruin renders checked; simplified state proxies.",
+    "lod_visual_review": "All 20 R1/R2 renders reviewed. Removed tank hoops and reduced cylinder sectors at R1/R2 after first pass; R1 398\u2013660, R2 136\u2013364. Multi-vessel compounds 378/380 exceed ordinary single-building R2 target and require city HLOD/aggregation budget before device acceptance."
+  },
+  "map_atlas": {
+    "file": "Animal_Fat_Oil_Works_038_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000371": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000372": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000373": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000374": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000375": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000376": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000377": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000378": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000379": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000380": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent background"
+  }
+}
