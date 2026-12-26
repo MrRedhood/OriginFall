@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Gorilla_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Gorilla_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "310596b51a71b98770501221ec99736fdf90dc0b3d0d07aa6e13d8844c86fc17"
+    },
+    {
+      "path": "Gorilla_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "5ffc9a5aba2b8b12488bdc2dcf023925cfff61c5b6720f2f4acfa15147117b64"
+    },
+    {
+      "path": "Gorilla_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "46a8db35761bb0efac9c1bfb131fedf83566f3e98ccb2d3655b4df3c8f809c04"
+    },
+    {
+      "path": "Gorilla_RIGGED.blend.part04",
+      "size": 1922796,
+      "sha256": "a1d422df024c07a720e7ed308aa235c5759358da5d62613c9346a1930e476559"
+    }
+  ],
+  "size": 12422796,
+  "sha256": "9f5c3b004a2cf1122d0c226d1dccb7d70a950b3ae4991e7c36480f1ac8fd5dfc",
+  "note": "Lossless transport parts; join and verify before opening."
+}

@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 500.** 3000 named runtime meshes, plus 500 transparent map icons (all 500 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 510.** 3060 named runtime meshes, plus 510 transparent map icons (all 510 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 10. Combined primary asset count: 680.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 11. Combined primary asset count: 691.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 170.** 1020 named runtime botanical meshes and 170 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -951,6 +951,24 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 
 [Blender source](../../assets/blender/buildings/Wood_Biomass_Plants_050.blend) · [Runtime GLB](../../assets/runtime/buildings/Wood_Biomass_Plants_050.glb) · [Actual intact sheet](../../assets/qa/wood_biomass_plants_050_contact.jpg) · [Condition sheet](../../assets/qa/wood_biomass_plants_050_states.jpg) · [Distance LOD sheet](../../assets/qa/wood_biomass_plants_050_lods.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Wood_Biomass_Plants_050_map.png) · [QA manifest](../../assets/qa/wood_biomass_plants_050_manifest.json). 10 unique primary assets, 60 geometry fingerprints and actual Godot imports. No process engineering or game simulation, no physical device FPS claim.
 
+
+## ✅ Created primary exterior shells (Batch 051: Crop seed selection houses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000501 | Wheat Seed Selection House | 1176 | 458 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000502 | Rice Seed Selection House | 1098 | 432 | 196 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000503 | Maize Seed Selection House | 1164 | 434 | 92 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000504 | Barley Seed Selection House | 1126 | 364 | 58 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000505 | Millet Seed Selection House | 1062 | 460 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000506 | Potato Seed Selection House | 1386 | 472 | 102 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000507 | Legume Seed Selection House | 1286 | 438 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000508 | Cotton Seed Selection House | 1400 | 516 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000509 | Flax Seed Selection House | 1144 | 430 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000510 | Vegetable Seed Selection House | 1486 | 510 | 158 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Seed_Selection_Houses_051.blend) · [Runtime GLB](../../assets/runtime/buildings/Seed_Selection_Houses_051.glb) · [Actual intact sheet](../../assets/qa/seed_selection_houses_051_contact.jpg) · [Condition sheet](../../assets/qa/seed_selection_houses_051_states.jpg) · [Distance LOD sheet](../../assets/qa/seed_selection_houses_051_lods.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Seed_Selection_Houses_051_map.png) · [QA manifest](../../assets/qa/seed_selection_houses_051_manifest.json). 10 unique primary assets, 60 geometry fingerprints and actual Godot imports. No crop stock, breeding or game simulation, no physical device FPS claim.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000501 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000511 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

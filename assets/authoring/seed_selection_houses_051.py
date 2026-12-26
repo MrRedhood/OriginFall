@@ -1,0 +1,904 @@
+"""OriginFall: ten authored timber pressing works exterior archetypes; Blender 4.3.2.
+Offline source and optimized exterior meshes. No game-side implementation.
+Run: blender -b --factory-startup --python build_wood_pressing.py -- OUTPUT_DIR
+"""
+import bpy, math, random, json, sys, os, hashlib
+import numpy as np
+from mathutils import Vector
+from pathlib import Path
+TAU=math.tau; PI=math.pi
+OUT=Path(sys.argv[sys.argv.index('--')+1]).resolve();OUT.mkdir(parents=True,exist_ok=True)
+bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+for c in list(bpy.data.collections):
+ if c.name!='Collection' and c.users==0:bpy.data.collections.remove(c)
+scene=bpy.context.scene;scene.unit_settings.system='METRIC'
+# One shared, custom natural-material atlas; identical color identity on every LOD.
+tiles=['bark','cutwood','thatch','copper','reed','water','stone','mud','iron','tin','cord','moss','soil','bronze','coal','gold']
+colors=[(91,59,37),(146,101,60),(141,110,57),(182,178,153),(121,136,66),(77,119,111),(115,112,106),(129,94,61),(136,76,50),(100,104,113),(126,102,64),(66,82,43),(91,71,49),(132,69,42),(42,43,45),(126,85,45)]
+N=256;S=N*4
+def value_noise(seed,scale):
+ rng=np.random.default_rng(seed); a=rng.random((scale+1,scale+1))
+ y=np.linspace(0,scale-1e-6,N); x=y; iy=y.astype(int); f=y-iy;f=f*f*(3-2*f)
+ return (a[iy[:,None],iy[None,:]]*(1-f[:,None])*(1-f[None,:])+a[iy[:,None]+1,iy[None,:]]*f[:,None]*(1-f[None,:])+a[iy[:,None],iy[None,:]+1]*(1-f[:,None])*f[None,:]+a[iy[:,None]+1,iy[None,:]+1]*f[:,None]*f[None,:])
+def make_atlas():
+ rgb=np.zeros((S,S,4),dtype=np.float32); normal=np.zeros_like(rgb)
+ yy,xx=np.mgrid[0:N,0:N]/N
+ for idx,name in enumerate(tiles):
+  rng=np.random.default_rng(513+idx); n=value_noise(100+idx,7); n2=value_noise(220+idx,28); fine=rng.random((N,N))
+  h=(n-.5)*.44+(n2-.5)*.20+(fine-.5)*.08
+  if name in ('bark','cutwood','thatch','reed','cord'):
+   # fibrous, irregular streaks; no copied textures
+   frequency={'bark':20,'cutwood':24,'thatch':58,'reed':32,'straw':66,'cord':34,'weathered':33}[name]
+   h+=.20*np.sin(TAU*(xx*frequency+n*.8+n2*.6))
+   h+=.075*np.sin(TAU*(xx*frequency*2.7+yy*.33+n2))
+   if name=='bark':h-=.12*(np.sin(TAU*(xx*9+n))>.78)
+  if name=='moss':
+   h+=.09*np.sin(TAU*(yy*6+abs(xx-.5)*4))
+   h+=.12*np.exp(-((xx-.5)/.015)**2)
+  if name in ('granite','mud','soil','moss','limestone','sandstone','bronze','coal','gold'):
+   h+=.09*np.sin(TAU*(xx*4+yy*3+n2))
+   if name=='mud':h-=.17*(np.abs(np.sin(TAU*(xx*5+yy*4+n)))<.07)
+  if name in ('iron','tile'):
+   # material-specific courses, nonuniform mortar/weathering; visible on low-detail wall planes.
+   rows=8 if name=='iron' else 10
+   yp=yy*rows;xp=xx*(5 if name=='iron' else 7)+(np.floor(yp)%2)*.5
+   seam=(np.minimum(yp%1,1-yp%1)<.045)|(np.minimum(xp%1,1-xp%1)<.033)
+   h-=seam*.25
+   h+=.055*np.sin(np.floor(xp)*2.4+np.floor(yp)*3.19)
+  if name=='bronze':h+=.06*np.exp(-abs(np.sin(TAU*(xx*3+yy*2+n*.46)))*13)
+  if name=='stone':h+=.10*(fine-.5)
+  if name=='tin':h+=.095*np.sin(TAU*(yy*15+n*.27))
+  if name=='copper':
+   # Birch bark: pale with horizontal dark irregular lenticels.
+   h+=.12*np.sin(TAU*(yy*7+n2*.35));h-=.40*((np.sin(TAU*(yy*9+n*.32))>.90)&(n2>.49))
+  if name=='gold':h+=.18*np.sin(TAU*(xx*13+yy*9+n*1.3))
+  if name=='sand':h*=.42
+  if name=='obsidian':h*=.30
+  if name=='plaster':h*=.65
+  if name=='hide':
+   h+=.1*np.sin(TAU*(yy*3+n))
+  tint=np.asarray(colors[idx],dtype=np.float32)/255
+  # use sRGB-like colors converted to linear for Blender image storage.
+  base=np.clip(tint[None,None,:]*(1+h[:,:,None]*.65)+h[:,:,None]*.045,0,1)
+  dy,dx=np.gradient(h);norm=np.stack([-dx*4,-dy*4,np.ones_like(h)],axis=-1)
+  norm/=np.linalg.norm(norm,axis=-1,keepdims=True)
+  r,c=divmod(idx,4);sl=(slice(r*N,(r+1)*N),slice(c*N,(c+1)*N))
+  rgb[sl][:,:,:3]=base;rgb[sl][:,:,3]=1
+  normal[sl][:,:,:3]=norm*.5+.5;normal[sl][:,:,3]=1
+ for data,name,format in [(rgb,'seed_selection_houses_albedo','JPEG'),(normal,'seed_selection_houses_normal','PNG')]:
+  if name.endswith('normal'):
+   # Shared mobile normal atlas: 512 square, preserve tile boundaries.
+   data=data.reshape(S//2,2,S//2,2,4).mean(axis=(1,3))
+  dim=data.shape[0]
+  im=bpy.data.images.new(name,width=dim,height=dim,alpha=False)
+  if name.endswith('normal'):im.colorspace_settings.name='Non-Color'
+  im.pixels.foreach_set(data.reshape(-1))
+  im.filepath_raw=str(OUT/(name+('.jpg' if format=='JPEG' else '.png')));im.file_format=format
+  im.save();im.pack()
+  if name.endswith('albedo'):albedo=im
+  else:normmap=im
+ mat=bpy.data.materials.new('OriginFall Metalwork exterior atlas');mat.use_nodes=True
+ nt=mat.node_tree;bs=nt.nodes.get('Principled BSDF')
+ bs.inputs['Roughness'].default_value=.87
+ tex=nt.nodes.new('ShaderNodeTexImage');tex.image=albedo;tex.interpolation='Linear'
+ nt.links.new(tex.outputs['Color'],bs.inputs['Base Color'])
+ normal_tex=nt.nodes.new('ShaderNodeTexImage');normal_tex.image=normmap
+ nm=nt.nodes.new('ShaderNodeNormalMap');nm.inputs['Strength'].default_value=.52
+ nt.links.new(normal_tex.outputs['Color'],nm.inputs['Color']);nt.links.new(nm.outputs['Normal'],bs.inputs['Normal'])
+ return mat
+MAT=make_atlas()
+class Mesh:
+ def __init__(self,seed):self.r=random.Random(seed);self.v=[];self.f=[];self.uv=[]
+ def poly(self,points,tile,uv=None):
+  # Remove coincident apex corners and zero-area polygons before export.
+  points=[Vector(p) for p in points]
+  keep=[]
+  for i,p in enumerate(points):
+   if all((p-points[j]).length>1e-5 for j in keep):keep.append(i)
+  if len(keep)<3:return
+  if uv is not None:uv=[uv[i] for i in keep]
+  points=[points[i] for i in keep]
+  if sum(((points[i]-points[0]).cross(points[i+1]-points[0])).length for i in range(1,len(points)-1))<1e-7:return
+  start=len(self.v);self.v.extend([tuple(p) for p in points]);self.f.append(tuple(range(start,start+len(points))))
+  tile={'straw':'thatch','dark':'coal','brick':'iron','tile':'iron','weathered':'cutwood','salt':'gold','sand':'bronze','flint':'tin','obsidian':'coal','slate':'tin'}.get(tile,tile);idx=tiles.index(tile);row,col=divmod(idx,4)
+  if uv is None:
+   uv=[(.07,.07),(.93,.07),(.93,.93),(.07,.93)] if len(points)==4 else [(0.5+.43*math.cos(TAU*i/len(points)),0.5+.43*math.sin(TAU*i/len(points))) for i in range(len(points))]
+  self.uv.append([((col+.015+.97*u)/4,(row+.015+.97*v)/4) for u,v in uv])
+ def rod(self,a,b,r,tile='bark',sides=6,taper=.82,segments=1,bend=.04):
+  a,b=Vector(a),Vector(b);d=b-a
+  if d.length<1e-6:return
+  axis=d.normalized();u=axis.cross(Vector((0,0,1)))
+  if u.length<.1:u=axis.cross(Vector((0,1,0)))
+  u.normalize();v=axis.cross(u).normalized();rings=[]
+  phase=self.r.random()*TAU
+  for j in range(segments+1):
+   f=j/segments;center=a+d*f+u*(math.sin(PI*f)*bend)
+   rr=r*(1+(taper-1)*f)
+   rings.append([center+(u*math.cos(phase+TAU*i/sides)+v*math.sin(phase+TAU*i/sides))*rr*(1+self.r.uniform(-.11,.11)) for i in range(sides)])
+  for j in range(segments):
+   for i in range(sides):
+    k=(i+1)%sides;self.poly([rings[j][i],rings[j][k],rings[j+1][k],rings[j+1][i]],tile,[(.05,j/segments),(.95,j/segments),(.95,(j+1)/segments),(.05,(j+1)/segments)])
+  self.poly(list(reversed(rings[0])),'cutwood' if tile=='bark' else tile)
+  self.poly(rings[-1],'cutwood' if tile=='bark' else tile)
+ def box(self,c,s,tile='cutwood',yaw=0,jitter=.0):
+  cx,cy,cz=c;lx,ly,lz=[x/2 for x in s];co,si=math.cos(yaw),math.sin(yaw)
+  vs=[]
+  for x,y,z in [(-lx,-ly,-lz),(lx,-ly,-lz),(lx,ly,-lz),(-lx,ly,-lz),(-lx,-ly,lz),(lx,-ly,lz),(lx,ly,lz),(-lx,ly,lz)]:
+   vs.append((cx+x*co-y*si+self.r.uniform(-jitter,jitter),cy+x*si+y*co+self.r.uniform(-jitter,jitter),cz+z+self.r.uniform(-jitter,jitter)))
+  for k in [(3,2,1,0),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,6,7)]:self.poly([vs[i] for i in k],tile)
+ def rock(self,c,s,tile='stone',sides=6):
+  cx,cy,cz=c;lx,ly,lz=s
+  ring=[]
+  for j in range(2):
+   z=cz+lz*(.08 if j==0 else .65)
+   ring.append([(cx+lx*math.cos(i*TAU/sides+j*.19)*self.r.uniform(.7,1.1),cy+ly*math.sin(i*TAU/sides+j*.19)*self.r.uniform(.7,1.1),z+self.r.uniform(0,lz*.18)) for i in range(sides)])
+  for i in range(sides):
+   k=(i+1)%sides;self.poly([ring[0][i],ring[0][k],ring[1][k],ring[1][i]],tile)
+  self.poly(ring[1],tile);self.poly(list(reversed(ring[0])),tile)
+ def leaf(self,a,b,w,tile='moss'):
+  a,b=Vector(a),Vector(b);d=b-a;u=d.cross(Vector((0,0,1)))
+  if u.length<.001:u=Vector((1,0,0))
+  u.normalize();m=(a+b)*.5+Vector((0,0,w*.16))
+  self.poly([a,m-u*w,b,m+u*w],tile)
+ def strip(self,p0,p1,p2,p3,tile='thatch',sub=3,fringe=.04):
+  a,b,c,d=map(Vector,(p0,p1,p2,p3))
+  for i in range(sub):
+   t=i/sub;tt=(i+1)/sub
+   A=a.lerp(b,t);B=a.lerp(b,tt);C=d.lerp(c,tt);D=d.lerp(c,t)
+   zz=self.r.uniform(-fringe,fringe);A.z+=zz;B.z+=zz;C.z+=self.r.uniform(-fringe,fringe);D.z+=self.r.uniform(-fringe,fringe)
+   self.poly([A,B,C,D],tile)
+ def lash(self,p,r=.06,axis=(0,0,1),turns=2):
+  p=Vector(p);axis=Vector(axis).normalized();u=axis.cross(Vector((0,0,1)))
+  if u.length<.1:u=axis.cross(Vector((0,1,0)))
+  u.normalize();v=axis.cross(u).normalized()
+  for j in range(turns):
+   pts=[p+axis*(j*.025)+r*(u*math.cos(i*TAU/6)+v*math.sin(i*TAU/6)) for i in range(7)]
+   for a,b in zip(pts,pts[1:]):self.rod(a,b,.012,'cord',3,1,1,0)
+ def mesh(self,name,col,loc=(0,0,0)):
+  m=bpy.data.meshes.new(name);m.from_pydata(self.v,[],self.f);m.update();m.validate(verbose=False)
+  uv=m.uv_layers.new(name='AtlasUV')
+  for face,coords in zip(m.polygons,self.uv):
+   for loop,xy in zip(face.loop_indices,coords):uv.data[loop].uv=xy
+  o=bpy.data.objects.new(name,m);col.objects.link(o);o.location=loc;m.materials.append(MAT)
+  # weld overlapping vertices only within constructor? UV seams preserved because loops retain UV.
+  return o
+def roof_gable(m,w,l,h,rh,detail,damage=False,tile='thatch'):
+ # each roof side, overlapping shingles/reed bands, uneven eave and ridge
+ for side in [-1,1]:
+  for row in range(detail):
+   f=row/detail;g=(row+1.14)/detail
+   y0=side*(l/2)*(1-f);y1=side*(l/2)*(1-min(g,1))
+   z0=h+rh*f;z1=h+rh*min(g,1)
+   if damage and side==1 and row>=detail//2:
+    x0=-w*.5;x1=w*.05
+   else:x0=-w/2;x1=w/2
+   m.strip((x0,y0,z0),(x1,y0,z0),(x1,y1,z1),(x0,y1,z1),tile,max(2,detail+1),.035)
+ # sparse visible rough thatch ends at lower eaves, not individual grass for the district.
+ if detail>=5:
+  for side in [-1,1]:
+   for i in range(int(w*(18 if detail>=10 else 6))):
+    x=m.r.uniform(-w/2,w/2);yy=side*l/2;zz=h+m.r.uniform(-.04,.035)
+    m.poly([(x,yy,zz),(x+.018,yy,zz+.012),(x+.012,yy+side*m.r.uniform(.04,.17),zz-m.r.uniform(.04,.11))],'straw')
+ # rounded irregular ridge cover
+ if not damage:m.rod((-w/2,0,h+rh+.055),(w/2,0,h+rh+.055),.08,tile,5,1,1,.025)
+def cone_roof(m,r,z,h,detail,damage=False,tile='thatch',dome=False):
+ n=max(9,detail*5);bands=max(2,detail)
+ for j in range(bands):
+  f=j/bands;g=min(1,(j+1.08)/bands)
+  for i in range(n):
+   if damage and i>=n//8 and i<n//3 and j>=bands//3:continue
+   a=i*TAU/n;b=(i+1)*TAU/n
+   def P(angle,t):
+    q=(math.cos(t*PI*.5) if dome else 1-t);zz=z+h*(math.sin(t*PI*.5) if dome else t)
+    return (r*q*math.cos(angle),r*q*math.sin(angle),zz+m.r.uniform(-.025,.025))
+   m.poly([P(a,f),P(b,f),P(b,g),P(a,g)],tile)
+ if detail>=5:
+  for k in range(int(TAU*r*(15 if detail>=10 else 5))):
+   a=m.r.uniform(0,TAU);p=(r*math.cos(a),r*math.sin(a),z)
+   m.poly([p,((r+.025)*math.cos(a+.012),(r+.025)*math.sin(a+.012),z+.02),((r+.15)*math.cos(a),(r+.15)*math.sin(a),z-m.r.uniform(.05,.12))],'straw')
+def circle_wall(m,r,z,h,n,tile,door=True):
+ for i in range(n):
+  a=i*TAU/n;b=(i+1)*TAU/n
+  if door and math.sin((a+b)/2)<-.88 and abs(math.cos((a+b)/2))<.4:continue
+  m.poly([(r*math.cos(a),r*math.sin(a),z),(r*math.cos(b),r*math.sin(b),z),(r*math.cos(b),r*math.sin(b),z+h),(r*math.cos(a),r*math.sin(a),z+h)],tile)
+def rect_wall(m,w,l,z,h,tile,doorwidth=.85):
+ for y in [-l/2,l/2]:
+  if y<0:
+   for a,b in [(-w/2,-doorwidth/2),(doorwidth/2,w/2)]:
+    m.poly([(a,y,z),(b,y,z),(b,y,z+h),(a,y,z+h)],tile)
+   if h>1.6:m.poly([(-doorwidth/2,y,z+1.5),(doorwidth/2,y,z+1.5),(doorwidth/2,y,z+h),(-doorwidth/2,y,z+h)],tile)
+  else:m.poly([(-w/2,y,z),(w/2,y,z),(w/2,y,z+h),(-w/2,y,z+h)],tile)
+ for x in [-w/2,w/2]:m.poly([(x,-l/2,z),(x,l/2,z),(x,l/2,z+h),(x,-l/2,z+h)],tile)
+# Exterior-only housing helpers.
+def facade(m,w,l,z,h,tile,doors=True,window_count=2,frame=False,detail=5,offset=(0,0),half_damage=False):
+ x0,y0=offset
+ for side in [-1,1]:
+  y=y0+side*l/2;breaks=[(-w/2,w/2)]
+  # Make actual apertures instead of solid painted windows.
+  if side==-1 and doors:openings=[(-.55,.55,0,min(h*.82,2.05))]
+  else:openings=[]
+  if window_count:
+   for j in range(window_count):
+    x=-w/2+w*(j+1)/(window_count+1)
+    if side==-1 and abs(x)<.95 and doors:continue
+    openings.append((x-.34,x+.34,h*.42,h*.72))
+  openings.sort();xprev=-w/2
+  def panel(a,b,zlo,zhi):
+   if b-a>.01 and zhi-zlo>.01:
+    m.poly([(x0+a,y,z+zlo),(x0+b,y,z+zlo),(x0+b,y,z+zhi),(x0+a,y,z+zhi)],tile)
+  for a,b,lo,hi in openings:
+   if a<xprev:continue
+   panel(xprev,a,0,h);panel(a,b,0,lo);panel(a,b,hi,h);xprev=b
+   if detail>=3:
+    for xx in (a,b):m.rod((x0+xx,y+side*.015,z+lo),(x0+xx,y+side*.015,z+hi),.045,'cutwood',4,.96,1,0)
+    m.rod((x0+a,y+side*.015,z+hi),(x0+b,y+side*.015,z+hi),.055,'cutwood',4,.96,1,0)
+    if lo>.1:m.box((x0+(a+b)/2,y+side*.08,z+lo), (b-a+.18,.17,.12),'cutwood')
+   if lo>.1:
+    # dark inset, exterior-only; no inside modeled.
+    m.poly([(x0+a,y-side*.09,z+lo),(x0+b,y-side*.09,z+lo),(x0+b,y-side*.09,z+hi),(x0+a,y-side*.09,z+hi)],'dark')
+  panel(xprev,w/2,0,h)
+ for side in [-1,1]:
+  x=x0+side*w/2
+  if half_damage and side>0:hh=h*.52
+  else:hh=h
+  if window_count>0:
+   a=-.32;b=.32;lo=hh*.42;hi=hh*.74
+   def P(ya,yb,za,zb):m.poly([(x,y0+ya,z+za),(x,y0+yb,z+za),(x,y0+yb,z+zb),(x,y0+ya,z+zb)],tile)
+   P(-l/2,a,0,hh);P(b,l/2,0,hh);P(a,b,0,lo);P(a,b,hi,hh)
+   m.poly([(x-side*.08,y0+a,z+lo),(x-side*.08,y0+b,z+lo),(x-side*.08,y0+b,z+hi),(x-side*.08,y0+a,z+hi)],'dark')
+   if detail>=3:m.box((x+side*.055,y0,z+lo),(.17,b-a+.16,.10),'cutwood')
+  else:m.poly([(x,y0-l/2,z),(x,y0+l/2,z),(x,y0+l/2,z+hh),(x,y0-l/2,z+hh)],tile)
+def foundation(m,w,l,h=.27,detail=5,tile='stone',z=0):
+ m.box((0,0,z+h/2),(w+.16,l+.16,h),tile,jitter=.02)
+ if detail>=5:
+  # uneven weathered basal fieldstones, only around exterior perimeter.
+  for i in range(int(w/.6)+1):
+   x=-w/2+i*w/max(1,int(w/.6))
+   for y in [-l/2,l/2]:m.rock((x,y,z),(.30,.19,h*.9),tile,5)
+  for i in range(1,int(l/.65)):
+   y=-l/2+i*l/int(l/.65)
+   for x in [-w/2,w/2]:m.rock((x,y,z),(.18,.32,h*.9),tile,5)
+def posts(m,w,l,z,h,detail,bays=4,diagonal=False):
+ for y in [-l/2,l/2]:
+  for i in range(bays+1):
+   x=-w/2+w*i/bays;m.rod((x,y,z),(x,y,z+h),.095,'bark',6 if detail>5 else 4,.90,1,.03)
+  for zz in [z+.13,z+h-.12]:m.rod((-w/2,y,zz),(w/2,y,zz),.085,'bark',5,.94,1,.018)
+  if diagonal and detail>=3:
+   for x,s in [(-w/2,1),(w/2,-1)]:m.rod((x,y,z+.15),(x+s*w/bays,y,z+h-.15),.055,'bark',4,.96,1,.018)
+ for x in [-w/2,w/2]:
+  m.rod((x,-l/2,z+h),(x,l/2,z+h),.09,'bark',5,.94,1,.01)
+def gable_ends(m,w,l,z,hh,tile='mud'):
+ for x in [-w/2,w/2]:m.poly([(x,-l/2,z),(x,l/2,z),(x,0,z+hh)],tile)
+def masonry_overlay(m,w,l,z,h,detail,tile='stone'):
+ # Detail only at close source master and selectively corners on R0; wall shell remains watertight.
+ if detail>=10:
+  for y in [-l/2,l/2]:
+   for j in range(int(h/.37)):
+    for i in range(int(w/.53)):
+     x=-w/2+(i+.5+(j%2)*.4)*w/int(w/.53)
+     if abs(x)<.8 and y<0 and j<4:continue
+     if x>w/2-.17:continue
+     # Randomly show protruding fieldstone/brick units, preserve window openings.
+     if m.r.random()<.52 or ((j>=2 and j<=4) and abs(x)>1.2):continue
+     m.rock((x,y,z+j*.37),(.23,.07,.28),tile,5)
+ elif detail>=5:
+  for x in [-w/2,w/2]:
+   for y in [-l/2,l/2]:
+    for j in range(3):m.box((x,y,z+.24+j*h/4),(.34,.31,.25),tile,jitter=.012)
+def flat_roof(m,w,l,z,tile='mud',detail=5,parapet=True,offset=(0,0)):
+ ox,oy=offset
+ m.box((ox,oy,z),(w+.16,l+.16,.17),tile,jitter=.015)
+ if parapet:
+  for y in [-l/2,l/2]:m.box((ox,oy+y,z+.25),(w+.12,.20,.4),tile,jitter=.018)
+  for x in [-w/2,w/2]:m.box((ox+x,oy,z+.25),(.20,l,.4),tile,jitter=.018)
+ if detail>=3:
+  for i in range(max(3,detail)):m.rod((ox-w/2+i*w/(max(3,detail)-1),oy-l/2-.06,z-.06),(ox-w/2+i*w/(max(3,detail)-1),oy-l/2-.21,z-.055),.055,'cutwood',5,1,1,0)
+def vessel(m,c,r,h,tile='mud',sides=10,shape='jar',lid=True):
+ x,y,z=c
+ if shape=='jar':prof=[(.65,0),(.90,.12),(1,.43),(.82,.72),(.48,.90),(.52,1)]
+ elif shape=='basket':prof=[(.68,0),(.86,.12),(.95,.62),(1,.95),(1,1)]
+ else:prof=[(.80,0),(.95,.15),(1,.50),(.95,.85),(.80,1)]
+ rings=[[(x+r*k*math.cos(i*TAU/sides),y+r*k*math.sin(i*TAU/sides),z+h*zz) for i in range(sides)] for k,zz in prof]
+ for q in range(len(rings)-1):
+  for i in range(sides):
+   n=(i+1)%sides;m.poly([rings[q][i],rings[q][n],rings[q+1][n],rings[q+1][i]],tile)
+ m.poly(list(reversed(rings[0])),tile)
+ if lid:
+  m.poly(rings[-1],'cutwood' if shape=='barrel' else 'reed' if shape=='basket' else tile)
+  m.rod((x-r*.15,y,z+h+.01),(x+r*.15,y,z+h+.015),.025,'cord' if shape=='basket' else 'cutwood',4,1,1,0)
+ if shape=='barrel':
+  for q in [1,len(rings)-2]:
+   for i in range(sides):
+    m.rod(rings[q][i],rings[q][(i+1)%sides],.018,'cord',3,1,1,0)
+def circular_lid(m,rr,z,detail,tile='cutwood'):
+ # Solid sealed round surface made of wooden planks and cross-rail.
+ n=max(8,detail*3);pts=[(rr*math.cos(i*TAU/n),rr*math.sin(i*TAU/n),z) for i in range(n)]
+ m.poly(pts,tile)
+ for i in range(n):m.poly([pts[i],pts[(i+1)%n],(pts[(i+1)%n][0],pts[(i+1)%n][1],z-.10),(pts[i][0],pts[i][1],z-.10)],tile)
+ for x in [-rr*.35,rr*.35]:m.rod((x,-rr*.75,z+.02),(x,rr*.75,z+.02),.055,'bark',5,1,1,0)
+ if detail>=3:m.rod((-.16,0,z+.08),(.16,0,z+.08),.04,'cord',5,1,1,0)
+def crate(m,c,size,detail):
+ m.box(c,size,'cutwood',jitter=.012)
+ x,y,z=c;w,l,h=size
+ if detail>=3:
+  for xx in [x-w*.45,x+w*.45]:
+   for yy in [y-l*.5-.008,y+l*.5+.008]:m.box((xx,yy,z),(.07,.035,h),'weathered')
+  for yy in [y-l*.5-.014,y+l*.5+.014]:m.rod((x-w*.46,yy,z-h*.43),(x+w*.46,yy,z+h*.43),.023,'weathered',4,1,1,0)
+def annulus(m,r,inner,z,n,tile="stone"):
+ for i in range(n):
+  a=TAU*i/n;b=TAU*(i+1)/n
+  m.poly([(inner*math.cos(a),inner*math.sin(a),z),(r*math.cos(a),r*math.sin(a),z),(r*math.cos(b),r*math.sin(b),z),(inner*math.cos(b),inner*math.sin(b),z)],tile)
+def field_fence(m,length,y,z,detail,damage=False,woven=True):
+ count=max(4,int(length/(1.1 if detail>=5 else 1.6 if detail>=3 else 2.1))+1)
+ for i in range(count):
+  if damage and count//3<=i<count//2:continue
+  x=-length/2+i*length/(count-1)
+  m.rod((x,y,z),(x,y,z+1.10+m.r.uniform(-.10,.1)),.065,'bark',5,.86,1,.018)
+ for h in [.32,.72]:
+  if damage:
+   m.rod((-length/2,y,z+h),(-length/6,y,z+h),.036,'bark',4);m.rod((.5,y,z+h),(length/2,y,z+h),.036,'bark',4)
+  else:m.rod((-length/2,y,z+h),(length/2,y,z+h),.036,'bark',4)
+ if woven:
+  for i in range(max(2,int(length*(3 if detail>=10 else 2 if detail>=5 else 1)))):
+   x=-length/2+i*length/max(2,int(length*(3 if detail>=10 else 2 if detail>=5 else 1)))
+   if damage and -length*.18<x<length*.10:continue
+   m.rod((x,y+.025,z+.13),(x+.13,y+.04,z+.94),.021,'reed',3,.83,1,.02)
+def fence_path(m,pts,h,detail,frame=False,damage=False,reeds=True,lowwall=False):
+ for k,(a,b) in enumerate(zip(pts,pts[1:]+pts[:1])):
+  a,b=Vector(a),Vector(b);length=(b-a).length;count=max(2,int(length/(.95 if detail>=5 else 1.45 if detail>=3 else 2.0)))
+  for j in range(count):
+   if damage and k==1 and 1<=j<count-1:continue
+   p=a.lerp(b,j/count);m.rod(p,p+Vector((0,0,h+m.r.uniform(-.07,.10))),.073,'bark',5 if detail>=5 else 4,.89,1,.012)
+  if frame:continue
+  for hh in [.23,h*.77]:
+   if damage and k==1:continue
+   m.rod(a+Vector((0,0,hh)),b+Vector((0,0,hh)),.041,'bark',4)
+  if reeds:
+   for j in range(count):
+    if damage and k==1 and 1<=j<count-1:continue
+    p=a.lerp(b,j/count);q=a.lerp(b,(j+1)/count)
+    m.poly([p+Vector((0,0,.14)),q+Vector((0,0,.14)),q+Vector((0,0,h*.85)),p+Vector((0,0,h*.85))],'reed')
+    if detail>=5:
+     m.rod(p+Vector((0,0,.20)),q+Vector((0,0,h*.76)),.024,'bark',3)
+  if lowwall:
+   for j in range(count):
+    p=a.lerp(b,(j+.5)/count);m.rock(tuple(p),(.30,.30,.27),'stone',5)
+def trough(m,w,l,h,detail,x=0,y=0,water=True):
+ # Carved hollow exterior vessel (no building interior).
+ a=w/2;b=l/2;wall=.14
+ m.box((x,y,.10),(w,l,.20),'stone',jitter=.015)
+ for side in [-1,1]:
+  m.box((x,y+side*(b-wall/2),h/2),(w,wall,h),'stone',jitter=.018)
+  m.box((x+side*(a-wall/2),y,h/2),(wall,l-2*wall,h),'stone',jitter=.018)
+ if water:m.poly([(x-a+wall,y-b+wall,h*.74),(x+a-wall,y-b+wall,h*.74),(x+a-wall,y+b-wall,h*.74),(x-a+wall,y+b-wall,h*.74)],'water')
+def hay_bale(m,c,w,l,h,detail):
+ m.box(c,(w,l,h),'straw',jitter=.024)
+ for x in [c[0]-w*.26,c[0]+w*.26]:
+  for y in [c[1]-l/2-.012,c[1]+l/2+.012]:m.rod((x,y,c[2]-h/2),(x,y,c[2]+h/2),.018,'cord',3,1,1,0)
+# Distinct era-aware exterior architectural interpretations of the catalog's shared
+# refining works visual family, not actual process design. No internal equipment.
+def move(m,local,x,y,z=0):
+ for face,uv in zip(local.f,local.uv):
+  q=[local.v[i] for i in face];b=len(m.v);m.v.extend([(a+x,c+y,h+z) for a,c,h in q]);m.f.append(tuple(range(b,b+len(q))));m.uv.append(uv)
+def hall(m,x,y,w,l,h,shape,tile,roof,d,frame,damage,windows=3):
+ q=Mesh(int((x+11)*1049+(y+13)*881+w*487+l*337+h*29))
+ if frame or d>=5:posts(q,w,l,.24,h,min(d,3),max(2,min(5,int(w/2))),shape=='gable')
+ if not frame:
+  if d==1:
+   q.box((0,0,.24+h/2),(w,l,h),tile)
+  else:facade(q,w,l,.24,h,tile,True,windows if d>=5 else min(windows,2),detail=min(d,3),half_damage=damage)
+  if damage:q.box((w*.38,-l*.38,.40),(.35,.7,.32),'stone',yaw=.15)
+  if shape=='gable':
+   roof_gable(q,w+.4,l+.4,h+.24,l*.26,d,damage,roof);gable_ends(q,w,l,h+.24,l*.26,tile)
+  elif shape=='monitor':
+   flat_roof(q,w+.35,l+.35,h+.24,roof,min(d,3),False)
+   q.box((0,.15,h+.60),(w*.74,l*.37,.75),tile)
+   roof_gable(q,w*.80,l*.44,h+1.0,.6,d,damage,roof)
+   for i in range(max(2,int(w/1.8))):
+    xx=-w*.32+w*.64*(i+.5)/max(2,int(w/1.8))
+    if d>=2:q.box((xx,-l*.19,h+.57),(.42,.1,.30),'dark')
+  elif shape=='shed':
+   q.poly([(-w/2,l/2,h+.24),(w/2,l/2,h+.24),(w/2,l/2,h+1.12),(-w/2,l/2,h+1.12)],tile)
+   for xx in (-w/2,w/2):q.poly([(xx,-l/2,h+.24),(xx,l/2,h+.24),(xx,l/2,h+1.12)],tile)
+   q.strip((-w*.53,-l*.53,h+.24),(w*(.23 if damage else .53),-l*.53,h+.24),(w*.53,l*.53,h+1.13),(-w*.53,l*.53,h+1.13),roof,max(1,d),.018)
+  elif shape=='barrel':
+   N=10 if d>=5 else 5 if d>=2 else 3
+   for i in range(N):
+    a=PI*i/N;b=PI*(i+1)/N
+    q.strip((-w/2,l*.52*math.cos(a),h+.24+l*.18*math.sin(a)),(w*(.27 if damage and i==2 else .52),l*.52*math.cos(a),h+.24+l*.18*math.sin(a)),(w*.52,l*.52*math.cos(b),h+.24+l*.18*math.sin(b)),(-w*.52,l*.52*math.cos(b),h+.24+l*.18*math.sin(b)),roof,max(1,min(4,d)),.012)
+   for xx in [-w/2,w/2]:
+    q.poly([(xx,l*.5*math.cos(i*PI/N),h+.24+l*.18*math.sin(i*PI/N)) for i in range(N+1)],tile)
+  else:flat_roof(q,(w+.35)*(.72 if damage else 1),l+.35,h+.24,roof,min(d,3),True,offset=(-w*.12 if damage else 0,0))
+ move(m,q,x,y)
+def gate(m,x,y,w,h,tile='cutwood'):
+ if getattr(m,'tier',5)==1:
+  m.poly([(x-w/2,y-.08,.24),(x+w/2,y-.08,.24),(x+w/2,y-.08,h+.24),(x-w/2,y-.08,h+.24)],tile);return
+ m.box((x,y,h/2+.24),(w,.12,h),tile)
+ m.box((x-w*.5,y-.07,h/2+.24),(.13,.15,h+.10),'iron')
+ m.box((x+w*.5,y-.07,h/2+.24),(.13,.15,h+.10),'iron')
+def storeyard(m,x,y,w,l,d,tile):
+ m.box((x,y,.20),(w,l,.17),'stone')
+ for i in range(4 if d>=3 else 1 if d==1 else 2):
+  m.box((x-w*.25+i*w*.17,y,.39),(.36,.72,.24),tile,yaw=.04*i)
+def stack(m,x,y,h,r,d,tile='iron',damage=False):
+ h*=.62 if damage else 1
+ m.rod((x,y,.26),(x,y,h),r,tile,12 if d>=5 else 8,.68,1,0)
+ if d>=2:m.rod((x,y,h-.18),(x,y,h+.04),r*.76,tile,10 if d>=3 else 6,1,1,0)
+def wall(m,pts,h,d,tile='stone'):
+ for a,b in zip(pts,pts[1:]):
+  x,y=a;u,v=b
+  m.box(((x+u)/2,(y+v)/2,h/2+.25),(math.hypot(u-x,v-y),.23,h),tile,math.atan2(v-y,u-x))
+def entry(m,x,y,w,d):
+ m.box((x,y,.15),(w,.9,.15),'stone')
+ if d>=3:
+  for i in range(1,3):m.box((x,y-.24*i,.08-.025*i),(w,.29,.1),'stone')
+# A separate casting visual family: sheltered exterior loading/handling yards
+# and high clear-span doors form the silhouettes. No working process geometry.
+def canopy(m,x,y,w,l,h,d,frame,damage=False,tile='tin',gable=False):
+ for xx in (-w*.45,w*.45):
+  for yy in (-l*.45,l*.45):
+   m.box((x+xx,y+yy,.24+h/2),(.13,.13,h),'bark' if tile in ('tile','thatch') else 'tin')
+ if d>=2:
+  for yy in (-l*.45,l*.45):m.box((x,y+yy,h+.15),(w*.94,.15,.18),'bark' if tile in ('tile','thatch') else 'tin')
+ if not frame:
+  q=Mesh(int(w*1800+l*100+h*17))
+  if gable:roof_gable(q,w,l,h+.24,l*.22,d,damage,tile)
+  else:q.strip((-w*.51,-l*.51,h+.24),(w*(.12 if damage else .51),-l*.51,h+.24),(w*.51,l*.51,h+.60),(-w*.51,l*.51,h+.60),tile,max(1,d),.014)
+  move(m,q,x,y)
+def lane(m,x,y,w,l,d):
+ m.box((x,y,.245),(w,l,.11),'stone')
+ if d>=3:
+  for xx in (-w*.44,w*.44):m.box((x+xx,y,.32),(.10,l,.10),'tin')
+def archfacade(m,x,y,w,h,d,tile='iron'):
+ # Stylized bricked outer lintel, visible entry, not a structural blueprint.
+ if d>=2:
+  for i in range(7 if d>=3 else 4):
+   a=PI*i/(7 if d>=3 else 4);b=PI*(i+1)/(7 if d>=3 else 4)
+   r=w*.51;R=r+.22
+   m.poly([(x+r*math.cos(a),y,h+r*.44*math.sin(a)),(x+R*math.cos(a),y,h+R*.44*math.sin(a)),(x+R*math.cos(b),y,h+R*.44*math.sin(b)),(x+r*math.cos(b),y,h+r*.44*math.sin(b))],tile)
+# Architectural exterior art for civil craft workshops, distinct by period,
+# scale and public/loading access. No weapon or process-specific design.
+def pilaster(m,x,y,h,d,t='iron'):
+ if d>=3:
+  m.box((x,y,h/2+.22),(.19,.23,h),t)
+  m.box((x,y,h+.16),(.29,.30,.13),t)
+def slim_windows(m,x,y,w,h,d):
+ if d>=2:
+  m.poly([(x-w/2,y,h-.32),(x+w/2,y,h-.32),(x+w/2,y,h+.14),(x-w/2,y,h+.14)],'dark')
+ if d>=5:
+  for i in range(3):m.box((x-w/2+w*i/2,y-.008,h-.08),(.055,.07,.50),'cutwood')
+def stepped_entry(m,x,y,w,z,d):
+ m.box((x,y,z/2),(w,.65,z),'stone')
+ if d>=3:m.box((x,y-.35,z*.24),(w,.37,z*.48),'stone')
+# Ten finishing works exterior art: workshop halls, courtyards, receiving bays
+# and shelter profiles. No internal process/chemical machinery or hazardous procedures.
+def hipped(m,x,y,w,l,h,rise,tile,d,damage=False):
+ # Architectural roof silhouette, not construction blueprint.
+ roof=Mesh(int(w*347+l*613+h*299));a=w/2;b=l/2;ridge=w*.28
+ for side in [-1,1]:
+  y0=side*b
+  if not(damage and side==1):roof.strip((-a,y0,h),(a,y0,h),(ridge,0,h+rise),(-ridge,0,h+rise),tile,max(1,d),.015)
+ for side in [-1,1]:
+  if not(damage and side==1):roof.poly([(side*a,-b,h),(side*a,b,h),(side*ridge,0,h+rise)],tile)
+ move(m,roof,x,y)
+def hip_hall(m,x,y,w,l,h,tile,roof,d,frame,damage,windows=2):
+ q=Mesh(int(w*723+l*517+h*391))
+ if frame or d>=5:posts(q,w,l,.24,h,min(d,3),max(2,min(4,int(w/2))))
+ if not frame:
+  if d==1:q.box((0,0,.24+h/2),(w,l,h),tile)
+  else:facade(q,w,l,.24,h,tile,True,windows,detail=min(d,3),half_damage=damage)
+  hipped(q,0,0,w+.36,l+.36,h+.24,l*.25,roof,d,damage)
+ move(m,q,x,y)
+def table_yard(m,x,y,w,l,d,tile):
+ # External staging slab, a few static covered parcels, no process equipment.
+ m.box((x,y,.18),(w,l,.14),'stone')
+ for k in range(3 if d>=3 else 1):
+  xx=x-w*.24+k*w*.24;m.box((xx,y,.31),(.34,.55,.20),tile)
+def facade_strip(m,x,y,w,h,d,tile='iron'):
+ if d>=2:m.box((x,y,h),(w,.18,.13),tile)
+# Exterior mill archetypes, protective grain reception and distinct handling structures.
+# Original artwork only; no equipment engineering or recipe implementation.
+def grain_sacks(m,x,y,w,l,d,jute='cord'):
+ if d==1:m.box((x,y,.36),(w,l,.28),jute);return
+ k=4 if d>=5 else 2;N=8 if d>=5 else 5
+ for j in range(k):
+  xx=x+(j-(k-1)/2)*w/k;rx=w/k*.44;ry=l*.40
+  rings=[]
+  for z,scale in [(.19,.80),(.35,1.0),(.50,.66)]:
+   rings.append([(xx+rx*scale*math.cos(a*TAU/N),y+ry*scale*math.sin(a*TAU/N),z) for a in range(N)])
+  m.poly(list(reversed(rings[0])),jute)
+  for n in range(2):
+   for a in range(N):
+    b=(a+1)%N;m.poly([rings[n][a],rings[n][b],rings[n+1][b],rings[n+1][a]],jute)
+  m.poly(rings[-1],jute)
+  if d>=5:m.box((xx,y+.32*ry,.54),(.08,.11,.08),'cutwood')
+def bin_round(m,x,y,r,h,d,frame,damage,tile='cutwood',roof='thatch'):
+ # Cylindrical weather-protected grain-store exterior.
+ if frame:
+  for a in range(4):m.rod((x+r*.8*math.cos(a*PI/2),y+r*.8*math.sin(a*PI/2),.23),(x+r*.8*math.cos(a*PI/2),y+r*.8*math.sin(a*PI/2),h*.62),.08,'bark',4,1,1,0)
+  return
+ N=10 if d>=5 else 8 if d>=2 else 6
+ for k in range(N):
+  a=TAU*k/N;b=TAU*(k+1)/N
+  m.poly([(x+r*math.cos(a),y+r*math.sin(a),.35),(x+r*math.cos(b),y+r*math.sin(b),.35),(x+r*math.cos(b),y+r*math.sin(b),h),(x+r*math.cos(a),y+r*math.sin(a),h)],tile)
+  if not(damage and k in (1,2)):
+   m.poly([(x+r*1.08*math.cos(a),y+r*1.08*math.sin(a),h),(x+r*1.08*math.cos(b),y+r*1.08*math.sin(b),h),(x,y,h+r*.62)],roof)
+ if d>=2:
+  for a in range(4):m.rod((x+r*.67*math.cos(a*PI/2),y+r*.67*math.sin(a*PI/2),.15),(x+r*.67*math.cos(a*PI/2),y+r*.67*math.sin(a*PI/2),.35),.08,'bark',4,1,1,0)
+def sorted_tray(m,x,y,w,l,d,tile='reed',z=.45):
+ # Exterior shallow crop display/drying bay, closed tray and rim silhouette.
+ m.box((x,y,z),(w,l,.12),tile)
+ if d>=2:
+  for yy in [-l*.47,l*.47]:m.box((x,y+yy,z+.10),(w,.08,.17),'cutwood')
+  for xx in [-w*.47,w*.47]:m.box((x+xx,y,z+.10),(.08,l,.17),'cutwood')
+  for xx in [-w*.42,w*.42]:
+   for yy in [-l*.39,l*.39]:m.box((x+xx,y+yy,z*.52),(.12,.12,z*.75),'bark')
+def raised(m,x,y,w,l,h,d,frame,damage,tile='cutwood',roof='thatch'):
+ # Raised wet-field reception under timber shade.
+ floor=.71
+ for xx in [-w*.43,w*.43]:
+  for yy in [-l*.43,l*.43]:m.box((x+xx,y+yy,floor*.5),(.18,.18,floor),'bark')
+ if not frame:
+  q=Mesh(7021);hall(q,0,0,w,l,h,'gable',tile,roof,d,False,damage,2);move(m,q,x,y,floor-.24)
+  m.box((x,y,floor-.07),(w*1.05,l*1.07,.14),'cutwood')
+  if d>=2:
+   for j in range(3):m.box((x,y-l*.54-j*.28,floor*(3-j)/4),(.95,.30,floor*(3-j)/4),'cutwood')
+ else:canopy(m,x,y,w,l,h+floor,d,True,damage,'thatch',True)
+def tower_mill(m,x,y,w,l,h,d,frame,damage,t='stone',roof='tin'):
+ hall(m,x,y,w,l,h,'gable',t,roof,d,frame,damage,2)
+ if not frame and d>=2:
+  m.box((x,y-l*.5-.11,h*.68),(.55,.12,.8),'cutwood');entry(m,x,y-l*.5,w*.52,d)
+# Exterior-only crop storage/food house visuals; sealed props are decorative art.
+# No fermentation methods, operation recipes, or interior.
+def sealed(m,x,y,r,h,d,kind='jar',tile='mud'):
+ if d==1:m.rod((x,y,.24),(x,y,.24+h),r,tile,5,.82,1,0);return
+ n=8 if d>=5 else 6;profile=[(.72,0),(1,.24),(1,.69),(.58,1)] if kind=='jar' else [(.86,0),(1,.22),(1,.78),(.87,1)]
+ rings=[[(x+r*k*math.cos(a*TAU/n),y+r*k*math.sin(a*TAU/n),.24+z*h) for a in range(n)] for k,z in profile]
+ for j in range(3):
+  for a in range(n):
+   b=(a+1)%n;m.poly([rings[j][a],rings[j][b],rings[j+1][b],rings[j+1][a]],tile)
+ m.poly(list(reversed(rings[0])),tile);m.poly(rings[-1],'cutwood')
+ if d>=5:
+  m.box((x,y,.28+h),(.10,.23,.07),'cutwood')
+  if kind=='barrel':
+   for frac in (.22,.78):
+    for a in range(n):
+     b=(a+1)%n;z=.24+h*frac;rr=r*1.02;m.poly([(x+rr*math.cos(a*TAU/n),y+rr*math.sin(a*TAU/n),z-.03),(x+rr*math.cos(b*TAU/n),y+rr*math.sin(b*TAU/n),z-.03),(x+rr*math.cos(b*TAU/n),y+rr*math.sin(b*TAU/n),z+.03),(x+rr*math.cos(a*TAU/n),y+rr*math.sin(a*TAU/n),z+.03)],'cord')
+def cellar_front(m,x,y,w,l,h,d,frame,damage,tile='stone'):
+ # Low earth-covered exterior store and recessed face (no interior).
+ if frame:
+  wall(m,[(x-w/2,y-l/2),(x-w/2,y+l/2),(x+w/2,y+l/2)],.78,d,tile);return
+ n=10 if d>=5 else 6 if d>=2 else 4
+ for i in range(n):
+  a=i*PI/n;b=(i+1)*PI/n
+  if damage and i==2:continue
+  m.poly([(x+w*.5*math.cos(a),y-l/2,.24+h*math.sin(a)),(x+w*.5*math.cos(a),y+l/2,.24+h*math.sin(a)),(x+w*.5*math.cos(b),y+l/2,.24+h*math.sin(b)),(x+w*.5*math.cos(b),y-l/2,.24+h*math.sin(b))],'moss')
+ for yy in [y-l/2,y+l/2]:m.poly([(x+w*.5*math.cos(i*PI/n),yy,.24+h*math.sin(i*PI/n)) for i in range(n+1)],tile)
+ gate(m,x,y-l/2-.06,w*.28,h*.64,'cutwood')
+def jar_row(m,x,y,w,d,t='mud',kind='jar',h=.82):
+ for i in range(3 if d>=5 else 2 if d>=2 else 1):sealed(m,x+(i-(1 if d>=5 else .5 if d>=2 else 0))*w*.34,y,.33 if kind=='jar' else .39,h,d,kind,t)
+# Fiber preparation exterior family: weather-protected fiber stacks and racks.
+# No interiors, tools/working equipment or process instructions.
+def fiber_bundle(m,x,y,z,w,l,d,t='reed'):
+ if d==1:m.box((x,y,z),(w,l,.26),t);return
+ for i in range(4 if d>=5 else 2):
+  xx=x+(i-(1.5 if d>=5 else .5))*w/(4 if d>=5 else 2)
+  m.box((xx,y,z),(w/(4 if d>=5 else 2)*.91,l,.15),t)
+ for yy in [-l*.30,l*.30]:m.box((x,y+yy,z),(w*.99,.075,.19),'cord')
+def rack(m,x,y,w,d,t='reed'):
+ if d==1:m.box((x,y,.62),(w,.45,.5),t);return
+ for xx in [x-w*.46,x+w*.46]:m.box((xx,y,.72),(.12,.12,.96),'bark')
+ m.box((x,y,1.16),(w,.10,.10),'bark')
+ for k in range(6 if d>=5 else 3):
+  xx=x-w*.40+w*.8*(k+.5)/(6 if d>=5 else 3)
+  m.box((xx,y,.78),(w*.10,.10,.62),t)
+def bale(m,x,y,d,t='reed'):
+ m.box((x,y,.47),(.76,.60,.43),t)
+ if d>=2:
+  for xx in [-.22,.22]:m.box((x+xx,y,.48),(.06,.64,.46),'cord')
+def pad(m,x,y,w,l,d,t='stone'):
+ m.box((x,y,.24),(w,l,.17),t)
+ if d>=2:m.box((x,y-l*.48,.34),(w,.09,.035),'coal')
+def shutters(m,x,y,w,h,d):
+ m.box((x,y,.25+h*.5),(w,.09,h),'cutwood')
+ if d>=2:
+  for k in range(3):m.box((x,y-.06,.4+k*h*.25),(w,.07,.045),'iron')
+def hanging_hanks(m,x,y,w,d):
+ # Exterior finished-yarn drying display, not detailed interior spinning equipment.
+ if d==1:
+  m.box((x,y,1.25),(w,.18,.58),'reed');return
+ for xx in [x-w*.46,x+w*.46]:m.box((xx,y,.88),(.12,.12,1.3),'bark')
+ m.box((x,y,1.55),(w,.13,.13),'cutwood')
+ for j in range(7 if d>=5 else 3):
+  xx=x-w*.40+w*.80*(j+.5)/(7 if d>=5 else 3)
+  # Two loops of draped hanks, one compact silhouette.
+  m.box((xx,y,1.24),(.20,.13,.55),'reed' if j%3 else 'cord')
+  if d>=5:m.box((xx,y,.97),(.12,.15,.06),'cord')
+def cloth_display(m,x,y,w,d):
+ # Exterior flat finished-cloth rolls or hanging textiles; indoor production abstract.
+ if d==1:m.box((x,y,.53),(w,.22,.40),'reed');return
+ for xx in [x-w*.46,x+w*.46]:m.box((xx,y,.83),(.13,.13,1.3),'bark')
+ m.box((x,y,1.48),(w,.12,.10),'cutwood')
+ for j in range(5 if d>=5 else 3):
+  xx=x-w*.42+w*.84*(j+.5)/(5 if d>=5 else 3);ww=w*(.145 if d>=5 else .235)
+  m.box((xx,y,1.10),(ww,.060,.68),'reed' if j%3 else 'cord')
+  if d>=5:m.box((xx,y-.04,1.35),(ww,.027,.08),'thatch')
+def arch_hall(m,x,y,w,l,h,r,d,frame,damage,tile='stone',roof='tin'):
+ # Broad shallow barrel-vault exterior roof, different from standard gables.
+ q=Mesh(int(w*761+l*389));postw=w*.40
+ if frame:
+  posts(q,w,l,.24,h,min(d,3),max(2,int(w/3)));move(m,q,x,y);return
+ if d==1:q.box((0,0,.24+h/2),(w,l,h),tile)
+ else:facade(q,w,l,.24,h,tile,True,4,detail=min(d,3),half_damage=damage)
+ seg=14 if d>=5 else 8 if d>=2 else 5
+ for j in range(seg):
+  a=PI*j/seg;b=PI*(j+1)/seg
+  if damage and j>=seg//2 and j<seg-1:continue
+  x0=w*.52*math.cos(a);x1=w*.52*math.cos(b);z0=.24+h+r*math.sin(a);z1=.24+h+r*math.sin(b)
+  q.strip((x0,-l*.53,z0),(x0,l*.53,z0),(x1,l*.53,z1),(x1,-l*.53,z1),roof,max(1,d//2),.012)
+ for yy in [-l/2,l/2]:q.poly([(w*.5*math.cos(PI*k/seg),yy,.24+h+r*math.sin(PI*k/seg)) for k in range(seg+1)],tile)
+ move(m,q,x,y)
+def gambrel_hall(m,x,y,w,l,h,d,frame,damage):
+ # Broken-pitch roof silhouette, broad usable work loft without modeled interior.
+ q=Mesh(6101)
+ if frame:posts(q,w,l,.24,h,min(d,3),3)
+ else:
+  if d==1:q.box((0,0,.24+h/2),(w,l,h),'mud')
+  else:facade(q,w,l,.24,h,'mud',True,3,detail=min(d,3),half_damage=damage)
+  for sign in [-1,1]:
+   for k,(f,g,zz,ZZ) in enumerate([(1,.57,0,.70),(.57,0,.70,1.10)]):
+    if damage and sign==1 and k==1:continue
+    q.strip((-w*.53,sign*l*.53*f,h+.24+zz),(w*.53,sign*l*.53*f,h+.24+zz),(w*.53,sign*l*.53*g,h+.24+ZZ),(-w*.53,sign*l*.53*g,h+.24+ZZ),'thatch',max(1,d//2),.02)
+  for xx in [-w/2,w/2]:q.poly([(xx,-l*.50,h+.24),(xx,-l*.30,h+.94),(xx,0,h+1.34),(xx,l*.30,h+.94),(xx,l*.50,h+.24)],'cutwood')
+ move(m,q,x,y)
+def dye_vat(m,x,y,r,h,d,tile='cutwood',color='copper'):
+ # Decorative stationary exterior vessel silhouette and opaque liquid surface.
+ # Not an operational process or plumbing blueprint.
+ sides=12 if d>=5 else 8 if d>=2 else 5
+ z=.20;ring=[(x+r*math.cos(k*TAU/sides),y+r*math.sin(k*TAU/sides),z+h) for k in range(sides)]
+ base=[(x+r*.88*math.cos(k*TAU/sides),y+r*.88*math.sin(k*TAU/sides),z) for k in range(sides)]
+ inner=[(x+r*.83*math.cos(k*TAU/sides),y+r*.83*math.sin(k*TAU/sides),z+h-.08) for k in range(sides)]
+ for k in range(sides):
+  j=(k+1)%sides;m.poly([base[k],base[j],ring[j],ring[k]],tile)
+  if d>=2:m.poly([ring[k],ring[j],inner[j],inner[k]],'cutwood' if tile=='cutwood' else tile)
+ m.poly(inner if d>=2 else ring,color)
+def dye_rail(m,x,y,w,d):
+ if d==1:m.box((x,y,.87),(w,.12,.43),'reed');return
+ for xx in [x-w*.47,x+w*.47]:m.box((xx,y,.9),(.12,.12,1.46),'bark')
+ m.box((x,y,1.57),(w,.12,.11),'cutwood')
+ count=6 if d>=5 else 3
+ for j in range(count):
+  xx=x-w*.44+w*.88*(j+.5)/count;ww=w*.78/count
+  m.box((xx,y,1.14),(ww,.08,.76),['copper','reed','iron','bronze','cord','moss'][j%6])
+def roll_stack(m,x,y,d,t='reed'):
+ # Finished cloth rolls staged outside the store, no interior machinery.
+ sides=8 if d>=5 else 5 if d>=2 else 4
+ n=3 if d>=5 else 2 if d>=2 else 1
+ for j in range(n):
+  xx=x+(j-(n-1)/2)*.43
+  m.rod((xx,y-.40,.48),(xx,y+.40,.48),.19,t,sides,1,1,0)
+  if d>=5:m.rod((xx,y-.41,.48),(xx,y-.35,.48),.07,'cord',5,1,1,0)
+def log_rod(m,x,y,z,length,r,d,t='bark',axis=0):
+ # Original visual log geometry with bark side and exposed cutwood caps; no
+ # working forestry machinery or real cutting procedures.
+ sides=10 if d>=5 else 6 if d>=2 else 4
+ u=Vector((math.cos(axis),math.sin(axis),0));v=Vector((-math.sin(axis),math.cos(axis),0));Z=Vector((0,0,1))
+ c=Vector((x,y,z));rings=[]
+ for end in [-1,1]:
+  p=c+u*(length*.5*end)
+  rings.append([p+(v*math.cos(k*TAU/sides)+Z*math.sin(k*TAU/sides))*r*(1+.04*math.sin(k*2.1)) for k in range(sides)])
+ for k in range(sides):
+  j=(k+1)%sides;m.poly([rings[0][k],rings[0][j],rings[1][j],rings[1][k]],t)
+ for ring in rings:m.poly(ring,'cutwood')
+def logs(m,x,y,length,r,d,t='bark',axis=0,full=True):
+ # Representative stack shape and different length assortments.
+ n=4 if d>=5 else 3 if d>=2 else 2
+ side=Vector((-math.sin(axis),math.cos(axis),0))
+ for j in range(n):
+  p=Vector((x,y,.20+r))+side*(j-(n-1)/2)*r*2.04
+  log_rod(m,p.x,p.y,p.z,length*(.86+.09*(j%3)),r,d,t,axis)
+ if full:
+  for j in range(max(1,n-1) if d>=2 else 1):
+   p=Vector((x,y,.20+2.73*r))+side*(j-(n-2)/2)*r*2.04
+   log_rod(m,p.x,p.y,p.z,length*.91,r,d,t,axis)
+def board_stack(m,x,y,w,l,d,t='cutwood'):
+ if d==1:m.box((x,y,.52),(w,l,.64),t);return
+ for j in range(5 if d>=5 else 3):
+  z=.31+j*.12
+  m.box((x,y,z),(w*(.96+.04*(j%2)),l,.095),t)
+  if d>=5:
+   for xx in [-w*.39,w*.39]:m.box((x+xx,y,z+.06),(.07,l,.04),'bark')
+def vents(m,x,y,z,w,h,d,side=False,material='dark'):
+ # Exterior slatted louvers only; no interior or functional equipment engineering.
+ if side:
+  m.box((x,y,z),(.095,w,h),material)
+  if d>=2:
+   for j in range(4 if d>=5 else 2):m.box((x+.065,y,z-h*.38+j*h*.76/(3 if d>=5 else 1)),(.065,w,.075),'cutwood')
+ else:
+  m.box((x,y,z),(w,.085,h),material)
+  if d>=2:
+   for j in range(4 if d>=5 else 2):m.box((x,y-.07,z-h*.38+j*h*.76/(3 if d>=5 else 1)),(w,.065,.075),'cutwood')
+def storage_rack(m,x,y,w,l,d,t='cutwood',h=.95):
+ # Static stacks separated by spacer bands and end restraints, exterior silhouette.
+ m.box((x,y,.25),(w,l,.20),'stone')
+ if d==1:m.box((x,y,h*.56+.27),(w*.91,l*.90,h*.90),t)
+ else:
+  layers=5 if d>=5 else 2
+  for j in range(layers):m.box((x,y,.34+h*(j+.25)/layers),(w*.94,l*.91,h*.54/layers),t)
+  if d>=5:
+   for xx in [x-w*.37,x+w*.37]:
+    m.box((xx,y,h*.52+.29),(.09,l+.05,h+.08),'bark')
+def mill_wheel(m,x,y,z,r,d,frame,damage,tile='cutwood'):
+ # Wheel lies in Y/Z plane with two visible rims, radial spokes and axle stub.
+ n=16 if d>=5 else 10 if d>=2 else 7
+ width=.38 if d>=2 else .20
+ if frame:
+  m.box((x,y,z),(.50,.24,.24),'bark');return
+ for k in range(n):
+  a=k*TAU/n;b=(k+1)*TAU/n
+  if damage and k in (1,2):continue
+  for xx in [x-width*.5,x+width*.5] if d>=2 else [x]:
+   m.poly([(xx,y+r*math.cos(a),z+r*math.sin(a)),(xx,y+r*math.cos(b),z+r*math.sin(b)),(xx,y+r*.83*math.cos(b),z+r*.83*math.sin(b)),(xx,y+r*.83*math.cos(a),z+r*.83*math.sin(a))],tile)
+  if d>=5 and k%2==0 or d==2 and k%3==0:
+   m.rod((x,y,z),(x,y+r*.86*math.cos(a),z+r*.86*math.sin(a)),.075,tile,4,.90,1,0)
+  elif d==1 and k%2==0:
+   m.poly([(x,y-.09,z),(x,y+r*.88*math.cos(a),z+r*.88*math.sin(a)),(x,y+.09,z)],tile)
+  if d>=5:m.box((x,y+r*.92*math.cos(a),z+r*.92*math.sin(a)),(width,.18,.16),tile)
+ m.rod((x-.32,y,z),(x+.35,y,z),.16,'bark',6 if d>=2 else 4,.90,1,0)
+def feed_lane(m,x,y,w,l,d,t='bark',axis=0):
+ # Visual covered receiving track, external timber handling silhouette. No
+ # functioning cutting apparatus or process/engineering simulation.
+ m.box((x,y,.21),(w,l,.15),'stone')
+ angle=axis;u=Vector((math.cos(angle),math.sin(angle),0));v=Vector((-math.sin(angle),math.cos(angle),0));c=Vector((x,y,.38))
+ for sig in [-1,1]:
+  p=c+v*min(w,l)*.28
+  m.box(tuple(p),(max(w,l),.14,.15),'weathered',yaw=angle)
+ if d>=5:
+  for j in range(4):
+   p=c+u*max(w,l)*(-.33+j*.22);m.box((p.x,p.y,.29),(.15,min(w,l)*.7,.15),'cutwood',yaw=angle)
+def roof_housing(m,x,y,z,w,l,d,damage=False):
+ h=.62 if damage else .93
+ m.box((x,y,z+h*.5),(w,l,h),'tin')
+ m.box((x,y,z+h+.05),(w+.22,l+.18,.12),'iron')
+ if d>=2:
+  for xx in [-w*.24,w*.24]:m.box((x+xx,y-l*.51,z+h*.64),(.17,.065,.35),'dark')
+def panel_load(m,x,y,w,l,d,t='cutwood'):
+ # Flat stacked pressed-product appearance; no process or equipment engineering.
+ if d>=2:m.box((x,y,.24),(w+.20,l+.20,.19),'stone')
+ if d==1:m.box((x,y,.48),(w,l,.45),t)
+ else:
+  for j in range(7 if d>=5 else 3):
+   h=.075 if d>=5 else .15
+   m.box((x,y,.33+j*h*1.08),(w*(.97+(.025 if j%2 else 0)),l,h),t)
+  if d>=5:
+   for xx in [x-w*.4,x+w*.4]:m.box((xx,y,.63),(.075,l+.04,.56),'bark')
+def pier_facade(m,x,y,w,z,d,t='stone'):
+ # Static buttress/door rhythm gives a visually heavy workshop frontage.
+ for k in range(4 if d>=2 else 2):
+  xx=x+w*(k/(3 if d>=2 else 1)-.5);m.box((xx,y,z*.5+.24),(.22,.27,z),t)
+def tank(m,x,y,r,h,d,tile='iron',frame=False,damage=False):
+ z=.13
+ if frame:return
+ sides=12 if d>=5 else (8 if d>=2 else 6)
+ q=Mesh(1271);circle_wall(q,r,z,h,sides,tile,False)
+ for i in range(sides):
+  a=i*math.tau/sides;b=(i+1)*math.tau/sides;q.poly([(r*math.cos(a),r*math.sin(a),z+h),(r*math.cos(b),r*math.sin(b),z+h),(0,0,z+h+r*.35)],'tin')
+ move(m,q,x,y)
+ if d>=2:m.box((x,y,z+.10),(r*2.12,r*2.12,.20),'stone')
+ if d>=5:
+  for i in range(4):
+   ang=i*math.pi/2;xx=x+r*math.cos(ang);yy=y+r*math.sin(ang);m.rod((xx,yy,z+.16),(xx,yy,z+h-.1),.045,'iron',4)
+def biomass_yard(m,x,y,w,l,d,tile='bark'):
+ if d<=1:return
+ m.box((x,y,.17),(w,l,.12),'soil')
+ for i in range(3 if d>=5 else 1):m.rock((x+(i-1)*w*.23 if d>=5 else x,y,.42),(w*.30 if d>=5 else w*.65,l*.35,.43),tile,6 if d>=2 else 4)
+def seed_plot(m,x,y,w,l,d,kind='gold',wet=False,rows=3):
+ # Small exterior trial beds are architectural context, not live crop stocks.
+ m.box((x,y,.19),(w,l,.13),'water' if wet else 'soil')
+ if d>=2:
+  for i in range(rows if d>=5 else 2):
+   xp=x+(i-(rows-1)/2)*w/rows if d>=5 else x+(-.23 if i==0 else .23)*w
+   m.box((xp,y,.31),(w/(rows*1.55),l*.79,.19),kind)
+ if d>=5:
+  for i in range(4):
+   m.rod((x-w*.42+i*w*.28,y-l*.43,.24),(x-w*.42+i*w*.28,y-l*.43,.72),.045,'cutwood',4)
+def create(n,lod,state='finished'):
+ d={'MASTER':11,'R0':5,'R1':2,'R2':1}[lod];m=Mesh(n*7139+809);m.tier=d;frame=state=='frame';damage=state=='damaged'
+ dims=[(13.8,11.4),(15.2,13.8),(15.6,13.3),(12.1,11.9),(14.3,12.1),(13.8,11.8),(15.5,13.6),(14.8,12.4),(15.4,12.4),(16.8,14.2)]
+ w,l=dims[n-501];foundation(m,w,l,.13,min(d,2),'soil')
+ fp={501:[(0,2.3,8.4,4.8,'stone')],502:[(-2.7,2.0,5.2,5.5,'cutwood')],503:[(-3,2.7,6,5.2,'mud'),(3.8,3.0,3.9,3.6,'stone')],504:[(0,2.0,7.2,5,'stone')],505:[(-2.8,1.8,5.5,4.4,'mud')],506:[(-2.4,2.1,6.1,5.4,'stone'),(3.2,2.0,3.8,4.2,'stone')],507:[(0,2.8,9.2,4,'cutwood'),(-3.7,.15,3,4.9,'cutwood')],508:[(0,2.7,10.1,4.6,'mud')],509:[(-2.8,2.3,5.1,6.2,'cutwood'),(3.0,3.0,5.0,4.1,'stone')],510:[(-3.3,2.6,6.0,5.5,'stone'),(3.5,2.5,6.1,5.2,'cutwood')]}
+ if state=='ruined':
+  for x,y,W,L,mat in fp[n]:
+   wall(m,[(x-W/2,y-L/2),(x-W/2,y+L/2),(x+W/2,y+L/2)],.38,1,mat);m.box((x+W/2,y-L/2,.27),(.24,.20,.29),'bark')
+  for i in range(n%5+4):m.rock((-w*.24+i*.27,-l*.29,.15),(.25,.22,.15),'stone',5)
+  return m
+ if n==501:
+  hip_hall(m,0,2.3,8.4,4.8,2.4,'stone','tile',d,frame,damage,2);canopy(m,-2.3,-.4,3.6,2.2,1.95,d,frame,damage,'thatch')
+  if not frame:
+   seed_plot(m,2.6,-2.4,4.5,2.8,d,'gold');sorted_tray(m,-2.3,-.5,2.6,1.4,d,'gold');grain_sacks(m,-3,-3,3.4,1.3,d)
+ elif n==502:
+  raised(m,-2.7,2.0,5.2,5.5,2.2,d,frame,damage,'reed','thatch')
+  if not frame:
+   seed_plot(m,3.3,1.7,4.5,5.0,d,'moss',True,4);seed_plot(m,-2.8,-3.4,4.8,2.0,d,'moss',True);trough(m,2.0,.7,.35,d,x=.2,y=-2.2,water=True)
+ elif n==503:
+  hall(m,-3,2.7,6,5.2,2.7,'gable','mud','tile',d,frame,damage,2);bin_round(m,3.8,3.0,1.8,2.45,d,frame,damage,'cutwood','thatch')
+  if not frame:
+   seed_plot(m,3.2,-1.3,4.7,4.1,d,'moss');sorted_tray(m,-3,-2.3,4.6,1.8,d,'gold')
+ elif n==504:
+  hall(m,0,2,7.2,5,2.25,'barrel','stone','thatch',d,frame,damage,2)
+  if not frame:
+   seed_plot(m,-2.6,-2.1,3.9,2.6,d,'gold');seed_plot(m,2.1,-2.1,3.6,2.6,d,'gold')
+   if d>=2:jar_row(m,0,-.7,3.8,d,'mud')
+ elif n==505:
+  hall(m,-2.8,1.8,5.5,4.4,2.4,'shed','mud','thatch',d,frame,damage,2);canopy(m,2.9,2.0,4.8,3.9,2.0,d,frame,damage,'thatch',True)
+  if not frame:
+   seed_plot(m,-2.8,-2.1,4.6,2.7,d,'gold');sorted_tray(m,3.0,1.9,3.0,2.2,d,'gold');seed_plot(m,3.1,-2.2,4.9,2.6,d,'gold')
+ elif n==506:
+  hall(m,-2.4,2.1,6.1,5.4,2.5,'gable','stone','tile',d,frame,damage,2);cellar_front(m,3.2,2.0,3.8,4.2,1.85,d,frame,damage,'stone')
+  if not frame:
+   seed_plot(m,-2.5,-2.2,4.8,2.7,d,'moss');sorted_tray(m,3.2,-2.2,3.7,2.5,d,'mud');grain_sacks(m,-.7,-3.8,1.6,1.0,d)
+ elif n==507:
+  hall(m,0,2.8,9.2,4,2.15,'gable','cutwood','thatch',d,frame,damage,3);canopy(m,-3.7,.15,3,4.9,2,d,frame,damage,'thatch')
+  if not frame:
+   seed_plot(m,1.8,-1.5,5.5,3.5,d,'moss');sorted_tray(m,-3.7,-1.0,2.2,1.6,d,'moss')
+ elif n==508:
+  hall(m,0,2.7,10.1,4.6,2.6,'monitor','mud','tin',d,frame,damage,3)
+  if not frame:
+   seed_plot(m,-3.7,-2.1,4,3.1,d,'moss');sorted_tray(m,2.6,-2.2,4.2,2.2,d,'cord');rack(m,4.6,-.3,2.2,d,'cord')
+ elif n==509:
+  hall(m,-2.8,2.3,5.1,6.2,2.5,'shed','cutwood','thatch',d,frame,damage,2);hip_hall(m,3.0,3.0,5.0,4.1,2.15,'stone','tile',d,frame,damage,1)
+  if not frame:
+   seed_plot(m,3.1,-1.7,4.7,3.8,d,'moss');sorted_tray(m,-2.7,-2.4,3.9,1.8,d,'reed');rack(m,-4.0,-.4,1.8,d,'reed')
+ elif n==510:
+  hall(m,-3.3,2.6,6.0,5.5,2.45,'gable','stone','tile',d,frame,damage,2);canopy(m,3.5,2.5,6.1,5.2,2.2,d,frame,damage,'tin',True)
+  if not frame:
+   seed_plot(m,-3.3,-2.3,5.0,3.5,d,'moss',False,4);seed_plot(m,3.4,-2.3,5.8,3.5,d,'moss',False,4);sorted_tray(m,3.4,2.3,4.7,2.0,d,'cutwood')
+ # Bounded low fence sections with open access, varying plot orientation and footprint.
+ if d>=2 and not frame:
+  fence_path(m,[(-w*.44,-l*.39,.15),(-w*.44,-l*.13,.15)],.7,min(d,3),False,damage,reeds=True)
+ return m
+names=[f'{x} Seed Selection House' for x in ['Wheat','Rice','Maize','Barley','Millet','Potato','Legume','Cotton','Flax','Vegetable']]
+roles=['wheat hipped masonry sort shelter and dry exterior trial bed','rice raised humid-region timber shelter and shallow wet seed plots','maize tall gabled house plus round elevated seed store','barley curved thatched stone hall and divided dry plots','millet asymmetric low shed and open threshing canopy','potato stone storage cellar and raised selection bed','legume L-shaped communal timber shelter with green trial plot','cotton broad monitor-roof house with fiber trays and covered rack','flax staggered narrow timber shed and hipped store with fiber sorting','mixed vegetable two-bay shaded selection house and divided garden beds']
+root=bpy.context.scene.collection;collection=bpy.data.collections.new('OriginFall Seed Selection Houses exterior source');root.children.link(collection)
+records=[];export_objs=[]
+for n,name in enumerate(names,501):
+ aid=f'BLD-{n:06}';col=bpy.data.collections.new(aid+' '+name);collection.children.link(col)
+ rec={'id':aid,'name':name,'geometry_signature':roles[n-501],'material':'shared agricultural seed selection natural bark and facade atlas, albedo and normal','source':'docs/buildings/originfall_buildings_mega_batch_006_030.md.gz','source_collection':col.name,'lods':{},'states':{}}
+ loc=((n-501)%5*27,(n-501)//5*27,0)
+ for lod in ['MASTER','R0','R1','R2']:
+  o=create(n,lod).mesh(aid+'_'+lod,col,loc if lod=='MASTER' else (0,0,0));o['asset_id']=aid;o['role']=roles[n-501];o['lod']=lod
+  o.data.calc_loop_triangles();rec['lods'][lod]={'object':o.name,'triangles':len(o.data.loop_triangles),'vertices':len(o.data.vertices)}
+  if lod!='MASTER':export_objs.append(o);o.hide_set(True);o.hide_render=True
+ for state in ['frame','damaged','ruined']:
+  o=create(n,'R1',state).mesh(aid+'_'+state,col);o['asset_id']=aid;o['state']=state;o.data.calc_loop_triangles()
+  rec['states'][state]={'object':o.name,'triangles':len(o.data.loop_triangles)};o.hide_set(True);o.hide_render=True;export_objs.append(o)
+ records.append(rec)
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'Seed_Selection_Houses_051.blend'),compress=True)
+for o in bpy.context.selected_objects:o.select_set(False)
+for o in export_objs:o.hide_set(False);o.hide_render=False;o.select_set(True)
+bpy.context.view_layer.objects.active=export_objs[0]
+bpy.ops.export_scene.gltf(filepath=str(OUT/'Seed_Selection_Houses_051.glb'),export_format='GLB',use_selection=True,export_apply=False,export_texcoords=True,export_normals=True,export_materials='EXPORT',export_yup=True,export_cameras=False)
+for o in export_objs:o.select_set(False);o.hide_set(True);o.hide_render=True
+world=scene.world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.43,.55,.70,1);world.node_tree.nodes['Background'].inputs[1].default_value=.65
+ground_mat=bpy.data.materials.new('Preview ground');ground_mat.diffuse_color=(.18,.21,.18,1)
+bpy.ops.mesh.primitive_plane_add(size=510);ground=bpy.context.object;ground.data.materials.append(ground_mat)
+def aim(obj,pt):obj.rotation_euler=(Vector(pt)-obj.location).to_track_quat('-Z','Y').to_euler()
+bpy.ops.object.light_add(type='AREA');key=bpy.context.object;key.data.energy=2900;key.data.shape='DISK';key.data.size=10
+bpy.ops.object.light_add(type='AREA');fill=bpy.context.object;fill.data.energy=1200;fill.data.size=7
+bpy.ops.object.camera_add();cam=bpy.context.object;scene.camera=cam;cam.data.type='ORTHO'
+scene.render.engine='CYCLES';scene.cycles.samples=20;scene.cycles.use_denoising=False;scene.render.resolution_x=450;scene.render.resolution_y=450;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.view_settings.view_transform='AgX'
+masters=[bpy.data.objects[f'BLD-{n:06}_MASTER'] for n in range(501,511)]
+for n,o in enumerate(masters,501):
+ for q in masters:q.hide_render=q!=o
+ height=o.dimensions.z;span=max(o.dimensions.x,o.dimensions.y);pt=o.location+Vector((0,0,height*.40))
+ ground.location=(o.location.x,o.location.y,-.14);key.location=o.location+Vector((4,-9,13));aim(key,pt)
+ fill.location=o.location+Vector((-8,8,9));aim(fill,pt);cam.data.ortho_scale=max(9,span*1.48)
+ cam.location=o.location+Vector((12,-16,11.0))*max(1,span/8);aim(cam,pt);scene.render.filepath=str(OUT/f'preview_{n:02}.png');bpy.ops.render.render(write_still=True)
+ o.hide_render=True;low=bpy.data.objects[f'BLD-{n:06}_R0'];low.location=o.location;low.hide_render=False
+ scene.render.filepath=str(OUT/f'R0_{n:02}.png');bpy.ops.render.render(write_still=True);# Render a compact actual exterior map icon without ground or interior.
+ ground.hide_render=True;scene.render.film_transparent=True;scene.render.resolution_x=128;scene.render.resolution_y=128
+ scene.render.filepath=str(OUT/f'map_{n:02}.png');scene.cycles.samples=8;bpy.ops.render.render(write_still=True)
+ scene.render.film_transparent=False;ground.hide_render=False;scene.render.resolution_x=450;scene.render.resolution_y=450;scene.cycles.samples=20
+ low.hide_render=True;low.location=(0,0,0)
+(OUT/'manifest.json').write_text(json.dumps({'pack':'Seed Selection Houses 051','blender':bpy.app.version_string,'records':records,'note':'Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.'},indent=2))
+print('DONE',[(r['id'],r['lods']['R0']['triangles'],r['lods']['R1']['triangles'],r['lods']['R2']['triangles']) for r in records])
