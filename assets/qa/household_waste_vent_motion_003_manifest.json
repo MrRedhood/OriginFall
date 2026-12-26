@@ -1,0 +1,43 @@
+{
+  "actual_godot_playback": {
+    "Compost_Lid_Visual": {
+      "length_seconds": 2.04166674613953,
+      "playback_changes_transform": true,
+      "target": "HUT-000108_moving_lid",
+      "tracks": 3
+    },
+    "Refuse_Lid_Visual": {
+      "length_seconds": 2.04166674613953,
+      "playback_changes_transform": true,
+      "target": "HUT-000101_moving_lid",
+      "tracks": 3
+    },
+    "Window_Fan_Visual": {
+      "length_seconds": 2.04166674613953,
+      "playback_changes_transform": true,
+      "target": "HUT-000130_moving_rotor",
+      "tracks": 3
+    }
+  },
+  "actual_godot_triangles": {
+    "HUT-000101_animated_base": 280,
+    "HUT-000101_moving_lid": 140,
+    "HUT-000108_animated_base": 216,
+    "HUT-000108_moving_lid": 24,
+    "HUT-000130_animated_base": 184,
+    "HUT-000130_moving_rotor": 10
+  },
+  "mesh_triangles": {
+    "HUT-000101_animated_base": 280,
+    "HUT-000101_moving_lid": 140,
+    "HUT-000108_animated_base": 216,
+    "HUT-000108_moving_lid": 24,
+    "HUT-000130_animated_base": 184,
+    "HUT-000130_moving_rotor": 10
+  },
+  "zero_degenerate": true,
+  "primary_count_added": 0,
+  "scope": "Optional replacement R0 exterior art for three already-counted primaries, no gameplay, flow, or resource simulation; avoid simultaneous duplicate static/animated variants. Actual service operation, waste contents, air, power and safety logic deferred.",
+  "glb_sha256": "896147ae8c9dfca1161a3def7ea2889148049db657a433eecd10c0a86a02763e",
+  "blend_sha256": "e761e277a5cff2371b6a52a0d51a5d85b61ee07688967cffb7228f0403c7c853"
+}

@@ -1,0 +1,1656 @@
+{
+  "pack": "Household Waste Vent and Power 003",
+  "records": [
+    {
+      "id": "HUT-000089",
+      "name": "Household greywater filter",
+      "description": "low closed exterior filtration service cabinet with access caps and symbolic pipe stubs",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "scope": "Exterior-visible household fixture/service object, representative art only. No resource ID assignment, service connection, water flow, health or sanitation implementation. Clean LOD and visible used/damaged/maintenance state artwork; operation-linked animations not implemented.",
+      "lods": {
+        "MASTER": {
+          "triangles": 348,
+          "vertices": 194
+        },
+        "R0": {
+          "triangles": 236,
+          "vertices": 138
+        },
+        "R1": {
+          "triangles": 168,
+          "vertices": 104
+        },
+        "R2": {
+          "triangles": 158,
+          "vertices": 99
+        }
+      },
+      "states": {
+        "used": {
+          "triangles": 168,
+          "vertices": 104
+        },
+        "damaged": {
+          "triangles": 148,
+          "vertices": 92
+        },
+        "maintenance": {
+          "triangles": 180,
+          "vertices": 112
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 236,
+          "vertices": 285,
+          "surfaces": 1,
+          "mesh_sha256": "d0ad539fbea807df89e31be1e4d036fb679f9ba17c299a6a268fa8e0e1166dc1",
+          "uv_and_position_sha256": "4a5d29bfb4cd0161233af6b31d35bc26284ef4d5d4439e9a2750edd3c7680132",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6805384159088135,
+            0.0,
+            -0.3616200089454651
+          ],
+          "bounds_max": [
+            0.690276026725769,
+            0.8411999940872192,
+            0.3944520056247711
+          ]
+        },
+        "R1": {
+          "triangles": 168,
+          "vertices": 227,
+          "surfaces": 1,
+          "mesh_sha256": "76393e5d5f7b9b55302f9e64292ee7e3f3ef86b7cfece8f3441b121acd2b8966",
+          "uv_and_position_sha256": "7cff37e6f2c15ece89eadb82b3128355c8ad6ae1e399e01ba391d5eefe2ebd17",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6728086471557617,
+            0.0,
+            -0.3616200089454651
+          ],
+          "bounds_max": [
+            0.690276026725769,
+            0.8411999940872192,
+            0.3944520056247711
+          ]
+        },
+        "R2": {
+          "triangles": 158,
+          "vertices": 218,
+          "surfaces": 1,
+          "mesh_sha256": "d807dd47e510b073b29cc78470d2f36384d6d67f65e2e6df20069aa7832ec623",
+          "uv_and_position_sha256": "5da76ac29460d101d5e2af4c676001b47fd62c5d03fa5be91b876b710c030869",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6777939796447754,
+            0.0,
+            -0.3616200089454651
+          ],
+          "bounds_max": [
+            0.690276026725769,
+            0.8411999940872192,
+            0.3944520056247711
+          ]
+        },
+        "used": {
+          "triangles": 168,
+          "vertices": 227,
+          "surfaces": 1,
+          "mesh_sha256": "76393e5d5f7b9b55302f9e64292ee7e3f3ef86b7cfece8f3441b121acd2b8966",
+          "uv_and_position_sha256": "65127f0c3f558b7a91504966ceee683752b5faeb48d0a8337e3ee708a92381b7",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6728086471557617,
+            0.0,
+            -0.3616200089454651
+          ],
+          "bounds_max": [
+            0.690276026725769,
+            0.8411999940872192,
+            0.3944520056247711
+          ]
+        },
+        "damaged": {
+          "triangles": 148,
+          "vertices": 204,
+          "surfaces": 1,
+          "mesh_sha256": "5c93562f783dbc9cd6b4e0807c5110a6c5c9d98f736b82c046b8e0e1ace13011",
+          "uv_and_position_sha256": "a5f74c401cf772cdaee9e8a23868e2e7e277c408857437b808f6da386dabbab7",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5827739834785461,
+            0.0,
+            -0.3616200089454651
+          ],
+          "bounds_max": [
+            0.690276026725769,
+            0.8411999940872192,
+            0.3944520056247711
+          ]
+        },
+        "maintenance": {
+          "triangles": 180,
+          "vertices": 247,
+          "surfaces": 1,
+          "mesh_sha256": "baed1ca5a8638b70773170adde01fb1669eba62930493ba72bc4e1bba1d92bfb",
+          "uv_and_position_sha256": "24068c8419d55a24da9355a377a850e4ba6dcf73fb806652a31674df7e4d5911",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6728086471557617,
+            0.0,
+            -0.3616200089454651
+          ],
+          "bounds_max": [
+            0.690276026725769,
+            0.8411999940872192,
+            0.3944520056247711
+          ]
+        }
+      },
+      "canonical_function": "Performs its named household service through a physical use cycle; resources are drawn from connected inventories and outputs enter a valid sink.",
+      "canonical_visual_spec": "Original household greywater filter silhouette with physically readable inlet/outlet, operator access, materials and wear; proportions and detailing follow the unlocked era. Provide clean, used, damaged and maintenance states, plus appropriate valve/door/rotor/flow animation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, actual service connection, health, sanitation or game operation.",
+      "icon_rect_px": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "HUT-000095",
+      "name": "Sewer odor control vent",
+      "description": "standing exterior capped sewer ventilation post on small surface collar",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "scope": "Exterior-visible household fixture/service object, representative art only. No resource ID assignment, service connection, water flow, health or sanitation implementation. Clean LOD and visible used/damaged/maintenance state artwork; operation-linked animations not implemented.",
+      "lods": {
+        "MASTER": {
+          "triangles": 500,
+          "vertices": 280
+        },
+        "R0": {
+          "triangles": 324,
+          "vertices": 184
+        },
+        "R1": {
+          "triangles": 196,
+          "vertices": 112
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 82
+        }
+      },
+      "states": {
+        "used": {
+          "triangles": 196,
+          "vertices": 112
+        },
+        "damaged": {
+          "triangles": 120,
+          "vertices": 72
+        },
+        "maintenance": {
+          "triangles": 208,
+          "vertices": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 324,
+          "vertices": 340,
+          "surfaces": 1,
+          "mesh_sha256": "179dcb63e7f538d2ad65f5056485c9854b11b5e03ce372d6bf65ef7e0887f4e5",
+          "uv_and_position_sha256": "7aed0a64465285711b4749402e7a22a7a8de818d3ea9e9ec44292ba3a5f73b68",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1599999964237213,
+            0.0,
+            -0.1599999964237213
+          ],
+          "bounds_max": [
+            0.1599999964237213,
+            1.5225000381469727,
+            0.1599999964237213
+          ]
+        },
+        "R1": {
+          "triangles": 196,
+          "vertices": 204,
+          "surfaces": 1,
+          "mesh_sha256": "7642c33e8279659e577fbfee775cd59f889fc190f6217cace75db9fd46cb57f8",
+          "uv_and_position_sha256": "7d8f5f7993de00f2de486afd855d93a9be4173b72a0a75f49476bc996c9a5c2d",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1599999964237213,
+            0.0,
+            -0.1599999964237213
+          ],
+          "bounds_max": [
+            0.1599999964237213,
+            1.5225000381469727,
+            0.1599999964237213
+          ]
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 154,
+          "surfaces": 1,
+          "mesh_sha256": "6d45a9a4e230a6cdce2515224443c31bbed9491eec50c87e3a3fcf450567046b",
+          "uv_and_position_sha256": "667c63648cce049ac253d3eea7e06e8cf53671bf9a63272f5ff489f0b4f3b1e4",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1599999964237213,
+            0.0,
+            -0.1599999964237213
+          ],
+          "bounds_max": [
+            0.1599999964237213,
+            1.5225000381469727,
+            0.1599999964237213
+          ]
+        },
+        "used": {
+          "triangles": 196,
+          "vertices": 204,
+          "surfaces": 1,
+          "mesh_sha256": "7642c33e8279659e577fbfee775cd59f889fc190f6217cace75db9fd46cb57f8",
+          "uv_and_position_sha256": "8c22d6fa5e9f7e19eb86f551afe602469044bd4586dd20cba7be4a2d3d45426f",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1599999964237213,
+            0.0,
+            -0.1599999964237213
+          ],
+          "bounds_max": [
+            0.1599999964237213,
+            1.5225000381469727,
+            0.1599999964237213
+          ]
+        },
+        "damaged": {
+          "triangles": 120,
+          "vertices": 140,
+          "surfaces": 1,
+          "mesh_sha256": "3dc550113a76a2f34e224fc195cd2ece953b4b21082eab0ab7d35fa9a0cde8be",
+          "uv_and_position_sha256": "30a9c88bf61d82efc5b8ed125633185599cf0125c7fa5bd06d672003c3eec574",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1599999964237213,
+            0.0,
+            -0.1599999964237213
+          ],
+          "bounds_max": [
+            0.1599999964237213,
+            1.3799999952316284,
+            0.1599999964237213
+          ]
+        },
+        "maintenance": {
+          "triangles": 208,
+          "vertices": 224,
+          "surfaces": 1,
+          "mesh_sha256": "2f256501afbac23675a99769a2e3acf70f0f2bebf7b3aefb0b9700321c252554",
+          "uv_and_position_sha256": "7e19c522aef0384fc50538febd4727afc791b3834641507926a30f0527a44926",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1599999964237213,
+            0.0,
+            -0.1599999964237213
+          ],
+          "bounds_max": [
+            0.2549999952316284,
+            1.5225000381469727,
+            0.1599999964237213
+          ]
+        }
+      },
+      "canonical_function": "Conveys, holds or treats wastewater with finite hydraulic capacity; blockages, leakage and overflow affect local health and water quality.",
+      "canonical_visual_spec": "Original sewer odor control vent silhouette with physically readable inlet/outlet, operator access, materials and wear; proportions and detailing follow the unlocked era. Provide clean, used, damaged and maintenance states, plus appropriate valve/door/rotor/flow animation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, actual service connection, health, sanitation or game operation.",
+      "icon_rect_px": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "HUT-000101",
+      "name": "Covered refuse barrel",
+      "description": "closed reinforced lidded refuse barrel with handle and foot base, no displayed contents",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "scope": "Exterior-visible household fixture/service object, representative art only. No resource ID assignment, service connection, water flow, health or sanitation implementation. Clean LOD and visible used/damaged/maintenance state artwork; operation-linked animations not implemented.",
+      "lods": {
+        "MASTER": {
+          "triangles": 708,
+          "vertices": 396
+        },
+        "R0": {
+          "triangles": 420,
+          "vertices": 240
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 164
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 104
+        }
+      },
+      "states": {
+        "used": {
+          "triangles": 284,
+          "vertices": 164
+        },
+        "damaged": {
+          "triangles": 284,
+          "vertices": 164
+        },
+        "maintenance": {
+          "triangles": 296,
+          "vertices": 172
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 420,
+          "vertices": 364,
+          "surfaces": 1,
+          "mesh_sha256": "efdb8c725cd56f1781310fe630b4072f14a8e36435314b381403ac665d8f6946",
+          "uv_and_position_sha256": "5357883eaf52212392fc87584b958421344484941ab1b79ba6a708b80c1e634d",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.33773353695869446,
+            0.006000000052154064,
+            -0.3212634027004242
+          ],
+          "bounds_max": [
+            0.33773353695869446,
+            0.8902369141578674,
+            0.3279116749763489
+          ]
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 259,
+          "surfaces": 1,
+          "mesh_sha256": "093d69b44b704ae5523693ba1fa34aa1f34a389cf8cccf6261d64a3e6a8235b7",
+          "uv_and_position_sha256": "98c21b369ebea31f2f9a21e5d1e893ae8fc43db9b9a71a1806f419c5ab96a553",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.32650840282440186,
+            0.006000000052154064,
+            -0.32497677206993103
+          ],
+          "bounds_max": [
+            0.3318415880203247,
+            0.8891773819923401,
+            0.3333732485771179
+          ]
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 181,
+          "surfaces": 1,
+          "mesh_sha256": "21615e570b021e6b46435995b177b45c9c152fef44c9217670c15ae6a82fa49c",
+          "uv_and_position_sha256": "d9c1b5b50b2cab5e20a798bf3193934b518da6ca855ce6901510d29e14c4447e",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.32650840282440186,
+            0.006000000052154064,
+            -0.32497677206993103
+          ],
+          "bounds_max": [
+            0.3318415880203247,
+            0.8891773819923401,
+            0.3333732485771179
+          ]
+        },
+        "used": {
+          "triangles": 284,
+          "vertices": 259,
+          "surfaces": 1,
+          "mesh_sha256": "093d69b44b704ae5523693ba1fa34aa1f34a389cf8cccf6261d64a3e6a8235b7",
+          "uv_and_position_sha256": "6308b0eca55f0e941278217aa23bcf87fdbb1f3ae971ba56ea5b744c801048b1",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.32650840282440186,
+            0.006000000052154064,
+            -0.32497677206993103
+          ],
+          "bounds_max": [
+            0.3318415880203247,
+            0.8891773819923401,
+            0.3333732485771179
+          ]
+        },
+        "damaged": {
+          "triangles": 284,
+          "vertices": 259,
+          "surfaces": 1,
+          "mesh_sha256": "b1bbb6f36ae9fd1c97c852d1fde751746d01eac8b5c13e34b83fb4a37bb2e913",
+          "uv_and_position_sha256": "ab072328655ef6fb36720c28c3dab2509ba37541af4000d04d1e5bff48dabd8d",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.3252499997615814,
+            0.006000000052154064,
+            -0.32028728723526
+          ],
+          "bounds_max": [
+            0.33717474341392517,
+            0.8891773819923401,
+            0.3417696952819824
+          ]
+        },
+        "maintenance": {
+          "triangles": 296,
+          "vertices": 279,
+          "surfaces": 1,
+          "mesh_sha256": "55e028817f8621f864d5c3f0065a7982e0350353b4be7812d42a8187bbff9d1d",
+          "uv_and_position_sha256": "1273a5257a5a4ba80b93a725b17b2f3f35f4931290a4c21d1c5ce36e7f48e33e",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.32650840282440186,
+            0.006000000052154064,
+            -0.32497677206993103
+          ],
+          "bounds_max": [
+            0.3318415880203247,
+            0.8891773819923401,
+            0.3333732485771179
+          ]
+        }
+      },
+      "canonical_function": "Stores a finite volume of compatible material; inlet, outlet, contamination, overflow and cleaning states are simulated.",
+      "canonical_visual_spec": "Original covered refuse barrel silhouette with physically readable inlet/outlet, operator access, materials and wear; proportions and detailing follow the unlocked era. Provide clean, used, damaged and maintenance states, plus appropriate valve/door/rotor/flow animation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, actual service connection, health, sanitation or game operation.",
+      "icon_rect_px": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "optional_animation_variant": {
+        "runtime_file": "assets/runtime/households/Household_Waste_Vent_Motion_003.glb",
+        "root_node": "HUT-000101_motion_root",
+        "actual_godot_animation": "Refuse_Lid_Visual",
+        "note": "R0 replacement art; do not count or load static duplicate. No gameplay or water/laundry process."
+      }
+    },
+    {
+      "id": "HUT-000106",
+      "name": "Recycling sorting bench",
+      "description": "outdoor segmented workbench with empty separated collection trays and labeled-neutral divisions",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "scope": "Exterior-visible household fixture/service object, representative art only. No resource ID assignment, service connection, water flow, health or sanitation implementation. Clean LOD and visible used/damaged/maintenance state artwork; operation-linked animations not implemented.",
+      "lods": {
+        "MASTER": {
+          "triangles": 312,
+          "vertices": 208
+        },
+        "R0": {
+          "triangles": 312,
+          "vertices": 208
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 184
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 112
+        }
+      },
+      "states": {
+        "used": {
+          "triangles": 276,
+          "vertices": 184
+        },
+        "damaged": {
+          "triangles": 228,
+          "vertices": 152
+        },
+        "maintenance": {
+          "triangles": 288,
+          "vertices": 192
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 312,
+          "vertices": 520,
+          "surfaces": 1,
+          "mesh_sha256": "f86f7210e5bce316a7fe380d4235de8d017ed0c8cde04638a103f85d480b707e",
+          "uv_and_position_sha256": "d6fe4dad48d760daf897ce0540a1525760fde32dcfac90f7d6d62046d1be08ad",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7825999855995178,
+            0.0019882735796272755,
+            -0.5187000036239624
+          ],
+          "bounds_max": [
+            0.7825999855995178,
+            1.0720000267028809,
+            0.5187000036239624
+          ]
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 460,
+          "surfaces": 1,
+          "mesh_sha256": "2c2b6f1dfca2828f03f56d1c8b29e9efb9242257a39e3ac19f3e07401cf862be",
+          "uv_and_position_sha256": "ee93c5a5ae291bc78b57859ebb5d584bf025a44c01aeddcffb174d1c76dcc9c5",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7825999855995178,
+            0.0019882735796272755,
+            -0.5187000036239624
+          ],
+          "bounds_max": [
+            0.7825999855995178,
+            1.0720000267028809,
+            0.5187000036239624
+          ]
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 244,
+          "surfaces": 1,
+          "mesh_sha256": "7c4452509f169968047551899bd05c36ccf24bb3dd1086624a8315d2fca29637",
+          "uv_and_position_sha256": "067b6dd1c246427d930f9cccb90596874383d679688d18184c0b8f3b2b8c4887",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7825999855995178,
+            0.0019882735796272755,
+            -0.5187000036239624
+          ],
+          "bounds_max": [
+            0.7825999855995178,
+            1.0720000267028809,
+            0.5187000036239624
+          ]
+        },
+        "used": {
+          "triangles": 276,
+          "vertices": 460,
+          "surfaces": 1,
+          "mesh_sha256": "2c2b6f1dfca2828f03f56d1c8b29e9efb9242257a39e3ac19f3e07401cf862be",
+          "uv_and_position_sha256": "994293aa11b3be2af4a4bc38d4c32efcd0c40b1f298ecb30fbe3f92510f23189",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7825999855995178,
+            0.0019882735796272755,
+            -0.5187000036239624
+          ],
+          "bounds_max": [
+            0.7825999855995178,
+            1.0720000267028809,
+            0.5187000036239624
+          ]
+        },
+        "damaged": {
+          "triangles": 228,
+          "vertices": 380,
+          "surfaces": 1,
+          "mesh_sha256": "84328c0798f9c5e065ebca923aa22abd1e41da372ff5bf1c4827ad6d73d1fa55",
+          "uv_and_position_sha256": "68144083f8d8950cd424104af42294b5ce41aa3079e65be1cbee12bdcd8f9231",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7825999855995178,
+            0.0019882735796272755,
+            -0.5187000036239624
+          ],
+          "bounds_max": [
+            0.7825999855995178,
+            1.0720000267028809,
+            0.5187000036239624
+          ]
+        },
+        "maintenance": {
+          "triangles": 288,
+          "vertices": 480,
+          "surfaces": 1,
+          "mesh_sha256": "c3165d9b9cd3a884747ff35466c2536ca13cd7004fb73c9e7cdc252498983516",
+          "uv_and_position_sha256": "50fc59fd60079f1420ef16f1fb1b4d8e23ad14019424da5fb9bcbf6b403ef098",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7825999855995178,
+            0.0019882735796272755,
+            -0.5187000036239624
+          ],
+          "bounds_max": [
+            0.7825999855995178,
+            1.0720000267028809,
+            0.5187000036239624
+          ]
+        }
+      },
+      "canonical_function": "Collects and sorts material by type; labor, time, contamination and process losses determine recovered inventory.",
+      "canonical_visual_spec": "Original recycling sorting bench silhouette with physically readable inlet/outlet, operator access, materials and wear; proportions and detailing follow the unlocked era. Provide clean, used, damaged and maintenance states, plus appropriate valve/door/rotor/flow animation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, actual service connection, health, sanitation or game operation.",
+      "icon_rect_px": [
+        384,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "HUT-000108",
+      "name": "Organic waste compost bin",
+      "description": "rectangular closed timber compost enclosure, slats, exterior lid and latch",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "scope": "Exterior-visible household fixture/service object, representative art only. No resource ID assignment, service connection, water flow, health or sanitation implementation. Clean LOD and visible used/damaged/maintenance state artwork; operation-linked animations not implemented.",
+      "lods": {
+        "MASTER": {
+          "triangles": 336,
+          "vertices": 224
+        },
+        "R0": {
+          "triangles": 240,
+          "vertices": 160
+        },
+        "R1": {
+          "triangles": 168,
+          "vertices": 112
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 96
+        }
+      },
+      "states": {
+        "used": {
+          "triangles": 168,
+          "vertices": 112
+        },
+        "damaged": {
+          "triangles": 156,
+          "vertices": 104
+        },
+        "maintenance": {
+          "triangles": 180,
+          "vertices": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 240,
+          "vertices": 400,
+          "surfaces": 1,
+          "mesh_sha256": "417f2d828b1c0d8bd78ddcc659eee564f592196453f3c549f4861f91a6d294a4",
+          "uv_and_position_sha256": "dc75e0cb2d96ddf3c4fd3a2dd7240900621b1dd496d1356d8d2cbe667a44698a",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5287700295448303,
+            0.0,
+            -0.44493499398231506
+          ],
+          "bounds_max": [
+            0.5287700295448303,
+            0.9584999680519104,
+            0.48333001136779785
+          ]
+        },
+        "R1": {
+          "triangles": 168,
+          "vertices": 280,
+          "surfaces": 1,
+          "mesh_sha256": "926855eaa7f7056e47035f307aff72e31db1c541f20fbe9efe94cc25553eb8ae",
+          "uv_and_position_sha256": "d9187ba8727854f2fea99bd765d82147b672e1f53aa31fa27d9a607f7ae05671",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5287700295448303,
+            0.0,
+            -0.44493499398231506
+          ],
+          "bounds_max": [
+            0.5287700295448303,
+            0.9584999680519104,
+            0.48333001136779785
+          ]
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 240,
+          "surfaces": 1,
+          "mesh_sha256": "c3549852dd5b4dfdaf1c2c2896cd2711e74972d791f6d10af6026def1894035a",
+          "uv_and_position_sha256": "fc58051c78f629dacd2ac973fd4818928add85ff428dd06b96bc553e01f9e6b3",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5287700295448303,
+            0.0,
+            -0.44493499398231506
+          ],
+          "bounds_max": [
+            0.5287700295448303,
+            0.9584999680519104,
+            0.48333001136779785
+          ]
+        },
+        "used": {
+          "triangles": 168,
+          "vertices": 280,
+          "surfaces": 1,
+          "mesh_sha256": "926855eaa7f7056e47035f307aff72e31db1c541f20fbe9efe94cc25553eb8ae",
+          "uv_and_position_sha256": "fbdc5664b97b83356e8e078c1ea7ecf1148731691e4524d5904d9ea7b17af907",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5287700295448303,
+            0.0,
+            -0.44493499398231506
+          ],
+          "bounds_max": [
+            0.5287700295448303,
+            0.9584999680519104,
+            0.48333001136779785
+          ]
+        },
+        "damaged": {
+          "triangles": 156,
+          "vertices": 260,
+          "surfaces": 1,
+          "mesh_sha256": "964c940e69d049765bac3a59de986bea44e997a6c8c19d5fff10cc462ebf280f",
+          "uv_and_position_sha256": "03253268f2c122d8b3e00e817d3cfc4b9bb4d10c6f43256ef00e6cfd0981f328",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5287700295448303,
+            0.0,
+            -0.44493499398231506
+          ],
+          "bounds_max": [
+            0.5287700295448303,
+            0.9584999680519104,
+            0.48333001136779785
+          ]
+        },
+        "maintenance": {
+          "triangles": 180,
+          "vertices": 300,
+          "surfaces": 1,
+          "mesh_sha256": "06a25d758d36e60ee5a6f17611b1c0156bf71ee9c1e5bb2b8b5333f7b40e883a",
+          "uv_and_position_sha256": "4f2ca97ea11e30048aea082634a9a405ce3ff2f637803d6b61c1f731283de1a5",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5287700295448303,
+            0.0,
+            -0.44493499398231506
+          ],
+          "bounds_max": [
+            0.6362400054931641,
+            0.9584999680519104,
+            0.48333001136779785
+          ]
+        }
+      },
+      "canonical_function": "Collects and sorts material by type; labor, time, contamination and process losses determine recovered inventory.",
+      "canonical_visual_spec": "Original organic waste compost bin silhouette with physically readable inlet/outlet, operator access, materials and wear; proportions and detailing follow the unlocked era. Provide clean, used, damaged and maintenance states, plus appropriate valve/door/rotor/flow animation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, actual service connection, health, sanitation or game operation.",
+      "icon_rect_px": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "optional_animation_variant": {
+        "runtime_file": "assets/runtime/households/Household_Waste_Vent_Motion_003.glb",
+        "root_node": "HUT-000108_motion_root",
+        "actual_godot_animation": "Compost_Lid_Visual",
+        "note": "R0 replacement art; do not count or load static duplicate. No gameplay or water/laundry process."
+      }
+    },
+    {
+      "id": "HUT-000119",
+      "name": "Open hearth ventilation hood",
+      "description": "freestanding tapered exterior canopy hood and flue on visible supports, no hearth duplicate",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "scope": "Exterior-visible household fixture/service object, representative art only. No resource ID assignment, service connection, water flow, health or sanitation implementation. Clean LOD and visible used/damaged/maintenance state artwork; operation-linked animations not implemented.",
+      "lods": {
+        "MASTER": {
+          "triangles": 208,
+          "vertices": 128
+        },
+        "R0": {
+          "triangles": 176,
+          "vertices": 112
+        },
+        "R1": {
+          "triangles": 156,
+          "vertices": 102
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 96
+        }
+      },
+      "states": {
+        "used": {
+          "triangles": 156,
+          "vertices": 102
+        },
+        "damaged": {
+          "triangles": 134,
+          "vertices": 90
+        },
+        "maintenance": {
+          "triangles": 168,
+          "vertices": 110
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 176,
+          "vertices": 253,
+          "surfaces": 1,
+          "mesh_sha256": "4ffdf84286ab52660941badfeded7adac8db8a148a250f961fb4905939427de0",
+          "uv_and_position_sha256": "315d637b4bd85a4282c35ca4789b7f58430306a48634413546c575a472dbb834",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7017399668693542,
+            0.006000000052154064,
+            -0.6090319752693176
+          ],
+          "bounds_max": [
+            0.7017399668693542,
+            2.4867498874664307,
+            0.6090319752693176
+          ]
+        },
+        "R1": {
+          "triangles": 156,
+          "vertices": 235,
+          "surfaces": 1,
+          "mesh_sha256": "307ac0fea68f53885baa51c08b5da4e8adab355568ee417ee95b58e480b0ad7a",
+          "uv_and_position_sha256": "491ac5809d68c5ec5f1e68132a17f9b75bd793ed2b04e57e21d52a92b7996328",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7017399668693542,
+            0.006000000052154064,
+            -0.6090319752693176
+          ],
+          "bounds_max": [
+            0.7017399668693542,
+            2.4867498874664307,
+            0.6090319752693176
+          ]
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 225,
+          "surfaces": 1,
+          "mesh_sha256": "7aa32a7560a3305069c76123f80849ba0d35f249043beee9c12581def392beaa",
+          "uv_and_position_sha256": "cabfb328e3d3da7f045c5870e25c165b3505ada6c56f751f708125a9270205d1",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7017399668693542,
+            0.006000000052154064,
+            -0.6090319752693176
+          ],
+          "bounds_max": [
+            0.7017399668693542,
+            2.4867498874664307,
+            0.6090319752693176
+          ]
+        },
+        "used": {
+          "triangles": 156,
+          "vertices": 235,
+          "surfaces": 1,
+          "mesh_sha256": "307ac0fea68f53885baa51c08b5da4e8adab355568ee417ee95b58e480b0ad7a",
+          "uv_and_position_sha256": "88685603505f9ec26d7e0adc408c4cda41f31e985b4e591d8dcbeca78bc85791",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7017399668693542,
+            0.006000000052154064,
+            -0.6090319752693176
+          ],
+          "bounds_max": [
+            0.7017399668693542,
+            2.4867498874664307,
+            0.6090319752693176
+          ]
+        },
+        "damaged": {
+          "triangles": 134,
+          "vertices": 205,
+          "surfaces": 1,
+          "mesh_sha256": "af76c14444e9e109e88fa3b68a0f86fb284d536f6c140494ac6a021452329d3a",
+          "uv_and_position_sha256": "a2848d3bc6daeb8edbc1ad28cbdb21b6b085aff7d42c62f9e25949cdc05b5344",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7017399668693542,
+            0.006000000052154064,
+            -0.6090319752693176
+          ],
+          "bounds_max": [
+            0.7017399668693542,
+            2.42549991607666,
+            0.6090319752693176
+          ]
+        },
+        "maintenance": {
+          "triangles": 168,
+          "vertices": 255,
+          "surfaces": 1,
+          "mesh_sha256": "bb809fb43f3ea610fda1cbce2ca3d11709c74549326e682081c7bcc333f0c888",
+          "uv_and_position_sha256": "cdb861babec8cc91acd52169146248452d4ca694298c71f831269cc3db574114",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7017399668693542,
+            0.006000000052154064,
+            -0.6090319752693176
+          ],
+          "bounds_max": [
+            0.7017399668693542,
+            2.4867498874664307,
+            0.6090319752693176
+          ]
+        }
+      },
+      "canonical_function": "Moves or conditions air; throughput, pressure, energy, filters and outdoor conditions affect indoor quality.",
+      "canonical_visual_spec": "Original open hearth ventilation hood silhouette with physically readable inlet/outlet, operator access, materials and wear; proportions and detailing follow the unlocked era. Provide clean, used, damaged and maintenance states, plus appropriate valve/door/rotor/flow animation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, actual service connection, health, sanitation or game operation.",
+      "icon_rect_px": [
+        0,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "HUT-000120",
+      "name": "Roof smoke vent",
+      "description": "roof attachment exterior curb and low louvered monitor vent with weather cap",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "scope": "Exterior-visible household fixture/service object, representative art only. No resource ID assignment, service connection, water flow, health or sanitation implementation. Clean LOD and visible used/damaged/maintenance state artwork; operation-linked animations not implemented.",
+      "lods": {
+        "MASTER": {
+          "triangles": 318,
+          "vertices": 214
+        },
+        "R0": {
+          "triangles": 222,
+          "vertices": 150
+        },
+        "R1": {
+          "triangles": 78,
+          "vertices": 54
+        },
+        "R2": {
+          "triangles": 54,
+          "vertices": 38
+        }
+      },
+      "states": {
+        "used": {
+          "triangles": 78,
+          "vertices": 54
+        },
+        "damaged": {
+          "triangles": 88,
+          "vertices": 62
+        },
+        "maintenance": {
+          "triangles": 90,
+          "vertices": 62
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 222,
+          "vertices": 374,
+          "surfaces": 1,
+          "mesh_sha256": "0bbaca89aca55803f653ab41e5e3ffe5e0d68cb24d8ef4a058cef2f9d69d46b3",
+          "uv_and_position_sha256": "7900e4db065e97452f3bf3ac6e2fed3609a8472d371bf56ae161d97553853d9d",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.4172160029411316,
+            0.0,
+            -0.33263999223709106
+          ],
+          "bounds_max": [
+            0.4172160029411316,
+            0.6700000166893005,
+            0.33263999223709106
+          ]
+        },
+        "R1": {
+          "triangles": 78,
+          "vertices": 134,
+          "surfaces": 1,
+          "mesh_sha256": "6c5ea0b85b17df8f0a37b4d25f9db9506331f850986924d97373cb6e20942af2",
+          "uv_and_position_sha256": "bb8804d14b3826fd38d1a25c8e6f6c0cbc18a98a76e6567f859c4de3e16d0094",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.4172160029411316,
+            0.0,
+            -0.33263999223709106
+          ],
+          "bounds_max": [
+            0.4172160029411316,
+            0.6700000166893005,
+            0.33263999223709106
+          ]
+        },
+        "R2": {
+          "triangles": 54,
+          "vertices": 94,
+          "surfaces": 1,
+          "mesh_sha256": "ec8998e374c1979cb113694e459d48840e2df018240e3fb72e574e5d739ca132",
+          "uv_and_position_sha256": "8399ddacc834ed098ccd4b6dc6a1fc0291fb388385fd779fc39124368d4bda98",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.4172160029411316,
+            0.0,
+            -0.33263999223709106
+          ],
+          "bounds_max": [
+            0.4172160029411316,
+            0.6700000166893005,
+            0.33263999223709106
+          ]
+        },
+        "used": {
+          "triangles": 78,
+          "vertices": 134,
+          "surfaces": 1,
+          "mesh_sha256": "6d2b83b2faaff44d067a5f9b14e5cead82b47dae12ee35190c4b96873ae62771",
+          "uv_and_position_sha256": "3c81e84ed7d4a7dade0153b750847ac8d57954f35365b776990a9256ab2d17df",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.4172160029411316,
+            0.0,
+            -0.33263999223709106
+          ],
+          "bounds_max": [
+            0.4172160029411316,
+            0.6700000166893005,
+            0.33263999223709106
+          ]
+        },
+        "damaged": {
+          "triangles": 88,
+          "vertices": 148,
+          "surfaces": 1,
+          "mesh_sha256": "465a080a166c94aab05ebc81b0b05f71889a9fa89e1937c495a18fd1d46ba29e",
+          "uv_and_position_sha256": "2c330a0eb22938036b8ec4a2a9985725bb08e52291dfe9e0a009f284eea97bff",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.4172160029411316,
+            0.0,
+            -0.33263999223709106
+          ],
+          "bounds_max": [
+            0.4172160029411316,
+            0.6700000166893005,
+            0.33263999223709106
+          ]
+        },
+        "maintenance": {
+          "triangles": 90,
+          "vertices": 154,
+          "surfaces": 1,
+          "mesh_sha256": "7ff2bbe9d51c6d0ce34f6a207a1d42b740734cfa7b2d7fb7fcdfa5841ba8d6bd",
+          "uv_and_position_sha256": "12d6536e58dad3bb8ce7bfa0e5507b9b5ce1231d219a8522d4597d8bbb9a20b2",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.4172160029411316,
+            0.0,
+            -0.33263999223709106
+          ],
+          "bounds_max": [
+            0.45498400926589966,
+            0.6700000166893005,
+            0.33263999223709106
+          ]
+        }
+      },
+      "canonical_function": "Moves or conditions air; throughput, pressure, energy, filters and outdoor conditions affect indoor quality.",
+      "canonical_visual_spec": "Original roof smoke vent silhouette with physically readable inlet/outlet, operator access, materials and wear; proportions and detailing follow the unlocked era. Provide clean, used, damaged and maintenance states, plus appropriate valve/door/rotor/flow animation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, actual service connection, health, sanitation or game operation.",
+      "icon_rect_px": [
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "HUT-000130",
+      "name": "Room air conditioner",
+      "description": "exterior wall-mount window air conditioner sleeve with protective grille and support brackets",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "scope": "Exterior-visible household fixture/service object, representative art only. No resource ID assignment, service connection, water flow, health or sanitation implementation. Clean LOD and visible used/damaged/maintenance state artwork; operation-linked animations not implemented.",
+      "lods": {
+        "MASTER": {
+          "triangles": 254,
+          "vertices": 172
+        },
+        "R0": {
+          "triangles": 194,
+          "vertices": 136
+        },
+        "R1": {
+          "triangles": 152,
+          "vertices": 108
+        },
+        "R2": {
+          "triangles": 130,
+          "vertices": 92
+        }
+      },
+      "states": {
+        "used": {
+          "triangles": 152,
+          "vertices": 108
+        },
+        "damaged": {
+          "triangles": 144,
+          "vertices": 92
+        },
+        "maintenance": {
+          "triangles": 164,
+          "vertices": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 194,
+          "vertices": 298,
+          "surfaces": 1,
+          "mesh_sha256": "70edc008dbd1c207fb8b111c3f1277c477e4f120bc2725aebbd568880623526e",
+          "uv_and_position_sha256": "4c448cc4b6869a5e5cfa0dae0879521e9ea88ae8a345b65a499abfb7c351e9e2",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.414000004529953,
+            -0.08294035494327545,
+            -0.28519999980926514
+          ],
+          "bounds_max": [
+            0.414000004529953,
+            0.5608000159263611,
+            0.3536999821662903
+          ]
+        },
+        "R1": {
+          "triangles": 152,
+          "vertices": 238,
+          "surfaces": 1,
+          "mesh_sha256": "fab4c7394edd562229fbd05998a15a3a8b0bdd7377e60f21c31b5e4632e00500",
+          "uv_and_position_sha256": "7f9b421394f1da30523b9ef3145dc95119205186e468d22c7f5ec149e1a6ab85",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.414000004529953,
+            -0.08294035494327545,
+            -0.28519999980926514
+          ],
+          "bounds_max": [
+            0.414000004529953,
+            0.5608000159263611,
+            0.3536999821662903
+          ]
+        },
+        "R2": {
+          "triangles": 130,
+          "vertices": 206,
+          "surfaces": 1,
+          "mesh_sha256": "8284ad04bd45b174a919133db123ec5fafc9c521e9fe47d588322c576d195da5",
+          "uv_and_position_sha256": "c70ac2e0055abec3894ef3cc4394bcb0b215a5c42a3cd569574c2e7b698f3afc",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.414000004529953,
+            -0.08294035494327545,
+            -0.28519999980926514
+          ],
+          "bounds_max": [
+            0.414000004529953,
+            0.5608000159263611,
+            0.3536999821662903
+          ]
+        },
+        "used": {
+          "triangles": 152,
+          "vertices": 238,
+          "surfaces": 1,
+          "mesh_sha256": "fab4c7394edd562229fbd05998a15a3a8b0bdd7377e60f21c31b5e4632e00500",
+          "uv_and_position_sha256": "c52e02de6acdaa5cb92b17ed3ef8065f161ddcb326d468438b04a6f99667eff4",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.414000004529953,
+            -0.08294035494327545,
+            -0.28519999980926514
+          ],
+          "bounds_max": [
+            0.414000004529953,
+            0.5608000159263611,
+            0.3536999821662903
+          ]
+        },
+        "damaged": {
+          "triangles": 144,
+          "vertices": 222,
+          "surfaces": 1,
+          "mesh_sha256": "6fea80d6ca862b2ee64d2afa04e80e5bf128bb55bd6a370b4075a2a0ef4e5747",
+          "uv_and_position_sha256": "07094fe4d7296083d517292c8b1b2791a26eda39a1be02db78e8a045e6da2ba2",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.414000004529953,
+            -0.08294035494327545,
+            -0.28519999980926514
+          ],
+          "bounds_max": [
+            0.414000004529953,
+            0.5608000159263611,
+            0.3536999821662903
+          ]
+        },
+        "maintenance": {
+          "triangles": 164,
+          "vertices": 258,
+          "surfaces": 1,
+          "mesh_sha256": "7a05622b7e85f5f173cb0ecb1e5d0fb595ff0fc9e3af8424ffc66ef204c9a6a0",
+          "uv_and_position_sha256": "a52606c851b9ac1c065beb53b0d89d4effe4df0bbee37c37336bf5b7d4804e23",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.414000004529953,
+            -0.08294035494327545,
+            -0.28519999980926514
+          ],
+          "bounds_max": [
+            0.42103999853134155,
+            0.5608000159263611,
+            0.3536999821662903
+          ]
+        }
+      },
+      "canonical_function": "Moves or conditions air; throughput, pressure, energy, filters and outdoor conditions affect indoor quality.",
+      "canonical_visual_spec": "Original room air conditioner silhouette with physically readable inlet/outlet, operator access, materials and wear; proportions and detailing follow the unlocked era. Provide clean, used, damaged and maintenance states, plus appropriate valve/door/rotor/flow animation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, actual service connection, health, sanitation or game operation.",
+      "icon_rect_px": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "optional_animation_variant": {
+        "runtime_file": "assets/runtime/households/Household_Waste_Vent_Motion_003.glb",
+        "root_node": "HUT-000130_motion_root",
+        "actual_godot_animation": "Window_Fan_Visual",
+        "note": "R0 replacement art; do not count or load static duplicate. No gameplay or water/laundry process."
+      }
+    },
+    {
+      "id": "HUT-000141",
+      "name": "Backup home battery cabinet",
+      "description": "closed compact exterior wall/pad-mounted battery cabinet with opaque indicator and connection cover",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "scope": "Exterior-visible household fixture/service object, representative art only. No resource ID assignment, service connection, water flow, health or sanitation implementation. Clean LOD and visible used/damaged/maintenance state artwork; operation-linked animations not implemented.",
+      "lods": {
+        "MASTER": {
+          "triangles": 240,
+          "vertices": 160
+        },
+        "R0": {
+          "triangles": 168,
+          "vertices": 112
+        },
+        "R1": {
+          "triangles": 120,
+          "vertices": 80
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 48
+        }
+      },
+      "states": {
+        "used": {
+          "triangles": 120,
+          "vertices": 80
+        },
+        "damaged": {
+          "triangles": 132,
+          "vertices": 88
+        },
+        "maintenance": {
+          "triangles": 132,
+          "vertices": 88
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 168,
+          "vertices": 280,
+          "surfaces": 1,
+          "mesh_sha256": "e42c1a3ee91c9a9dd3b2409e7975718d26284b6ed0e7b8db4f478cbcd7fce738",
+          "uv_and_position_sha256": "522cc3efbdb5b9fda765d4a574553d057828898aef4af3377717d4660a754f6f",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.3130820095539093,
+            0.0,
+            -0.22572000324726105
+          ],
+          "bounds_max": [
+            0.3130820095539093,
+            1.2017500400543213,
+            0.3109999895095825
+          ]
+        },
+        "R1": {
+          "triangles": 120,
+          "vertices": 200,
+          "surfaces": 1,
+          "mesh_sha256": "84ffd3a7362f461857264ae6f0fa6f66a96975850e77701a862dec85d7c7c87d",
+          "uv_and_position_sha256": "8286cec4c1684f6726b706dfbfe60cb977e1cdbf288aeadc571c23e06c9f25b5",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.3130820095539093,
+            0.0,
+            -0.22572000324726105
+          ],
+          "bounds_max": [
+            0.3130820095539093,
+            1.2017500400543213,
+            0.3109999895095825
+          ]
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 120,
+          "surfaces": 1,
+          "mesh_sha256": "de2ef1c5e91308ef633552efaea059bf719973d818e8a51455ec877bc798efbe",
+          "uv_and_position_sha256": "b490401ffef758622723169aecd2cfbd901423dc5c5138689783f1101054c1bf",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.3130820095539093,
+            0.0,
+            -0.22572000324726105
+          ],
+          "bounds_max": [
+            0.3130820095539093,
+            1.2017500400543213,
+            0.3109999895095825
+          ]
+        },
+        "used": {
+          "triangles": 120,
+          "vertices": 200,
+          "surfaces": 1,
+          "mesh_sha256": "84ffd3a7362f461857264ae6f0fa6f66a96975850e77701a862dec85d7c7c87d",
+          "uv_and_position_sha256": "daf1346f825b233c906d1d276b9c4eb68a4f0e169063681cdb8ec8cf0c3534fa",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.3130820095539093,
+            0.0,
+            -0.22572000324726105
+          ],
+          "bounds_max": [
+            0.3130820095539093,
+            1.2017500400543213,
+            0.3109999895095825
+          ]
+        },
+        "damaged": {
+          "triangles": 132,
+          "vertices": 220,
+          "surfaces": 1,
+          "mesh_sha256": "8d4935c1e29f794288cec37521720affd4e8b3799ed95066ebb0e8c722e6cf4d",
+          "uv_and_position_sha256": "87aac5ba904c695cfe8e27dad8efce5f106c6101d92190e699b58ec57cb8486a",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.3130820095539093,
+            0.0,
+            -0.22572000324726105
+          ],
+          "bounds_max": [
+            0.3130820095539093,
+            1.2017500400543213,
+            0.3109999895095825
+          ]
+        },
+        "maintenance": {
+          "triangles": 132,
+          "vertices": 220,
+          "surfaces": 1,
+          "mesh_sha256": "d5a870c105b18413683d46482e93b48ad69e04ed2cd84e8c8b7b4faa4f143113",
+          "uv_and_position_sha256": "44ede4e77f89708167589db5987863b69b7f2195970e479800704644f692a4b5",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.3130820095539093,
+            0.0,
+            -0.22572000324726105
+          ],
+          "bounds_max": [
+            0.3893040120601654,
+            1.2017500400543213,
+            0.3109999895095825
+          ]
+        }
+      },
+      "canonical_function": "Stores measured electrical energy; charge/discharge efficiency, reserve, cycle wear and maximum output constrain service.",
+      "canonical_visual_spec": "Original backup home battery cabinet silhouette with physically readable inlet/outlet, operator access, materials and wear; proportions and detailing follow the unlocked era. Provide clean, used, damaged and maintenance states, plus appropriate valve/door/rotor/flow animation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, actual service connection, health, sanitation or game operation.",
+      "icon_rect_px": [
+        384,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": "HUT-000142",
+      "name": "Home emergency generator enclosure",
+      "description": "closed skid-mounted exterior generator housing, service panel and vent grille",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "scope": "Exterior-visible household fixture/service object, representative art only. No resource ID assignment, service connection, water flow, health or sanitation implementation. Clean LOD and visible used/damaged/maintenance state artwork; operation-linked animations not implemented.",
+      "lods": {
+        "MASTER": {
+          "triangles": 214,
+          "vertices": 144
+        },
+        "R0": {
+          "triangles": 166,
+          "vertices": 112
+        },
+        "R1": {
+          "triangles": 130,
+          "vertices": 88
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 72
+        }
+      },
+      "states": {
+        "used": {
+          "triangles": 130,
+          "vertices": 88
+        },
+        "damaged": {
+          "triangles": 142,
+          "vertices": 96
+        },
+        "maintenance": {
+          "triangles": 142,
+          "vertices": 96
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 166,
+          "vertices": 278,
+          "surfaces": 1,
+          "mesh_sha256": "533d4b7a682c936557bc9c359a64c2533a18492fae98afa9b71ca19ed3fdc6de",
+          "uv_and_position_sha256": "165d5a84b6f1207f2c7e8a9a9803dbd62aea50a518095eaa05b0a50cc40d13f4",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5828549861907959,
+            0.0,
+            -0.3903999924659729
+          ],
+          "bounds_max": [
+            0.5898039937019348,
+            0.9100000262260437,
+            0.4466319978237152
+          ]
+        },
+        "R1": {
+          "triangles": 130,
+          "vertices": 218,
+          "surfaces": 1,
+          "mesh_sha256": "4c5325a01afc33bb809bb1186b6cb62b0d0d49d0e4a67a40bc590b683ccd7025",
+          "uv_and_position_sha256": "38cab1ccaa95f3e030a9069e8e0f6d821b71a4d96163f74613389d2fc7ec2d9c",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5828549861907959,
+            0.0,
+            -0.3903999924659729
+          ],
+          "bounds_max": [
+            0.5898039937019348,
+            0.9100000262260437,
+            0.4466319978237152
+          ]
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 178,
+          "surfaces": 1,
+          "mesh_sha256": "683be8406eb8f2883d0526fc68bfcb0f58e70471796c595b5a5d87c340340070",
+          "uv_and_position_sha256": "c7c34a568912beca338dfe666d3c75bc3ba2c604d96464f28f714a2c83286d71",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5828549861907959,
+            0.0,
+            -0.3903999924659729
+          ],
+          "bounds_max": [
+            0.5898039937019348,
+            0.9100000262260437,
+            0.4466319978237152
+          ]
+        },
+        "used": {
+          "triangles": 130,
+          "vertices": 218,
+          "surfaces": 1,
+          "mesh_sha256": "4c5325a01afc33bb809bb1186b6cb62b0d0d49d0e4a67a40bc590b683ccd7025",
+          "uv_and_position_sha256": "d5f1ceeca0eec802bb832351b66a7133816618c7eb22e1083d895c8d41c9313b",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5828549861907959,
+            0.0,
+            -0.3903999924659729
+          ],
+          "bounds_max": [
+            0.5898039937019348,
+            0.9100000262260437,
+            0.4466319978237152
+          ]
+        },
+        "damaged": {
+          "triangles": 142,
+          "vertices": 238,
+          "surfaces": 1,
+          "mesh_sha256": "7dbfd3209e93b6861e5363087874ab0015281227e10f381fe3ea5186ac74d38b",
+          "uv_and_position_sha256": "8d76df5485857571787f580b6459c655d5b4e4c5a8304c7ce6d343e7d2e82652",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5828549861907959,
+            0.0,
+            -0.3903999924659729
+          ],
+          "bounds_max": [
+            0.5898039937019348,
+            0.9100000262260437,
+            0.4466319978237152
+          ]
+        },
+        "maintenance": {
+          "triangles": 142,
+          "vertices": 238,
+          "surfaces": 1,
+          "mesh_sha256": "578e921f4e8aa198b83c3107285f49a4b84e936b2c2603ca3b803d73ba3a6be0",
+          "uv_and_position_sha256": "443a274895033da19765c00b25ff353836d07e1514e28549396c949e06520ce4",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5828549861907959,
+            0.0,
+            -0.3903999924659729
+          ],
+          "bounds_max": [
+            0.6589980125427246,
+            0.9100000262260437,
+            0.4466319978237152
+          ]
+        }
+      },
+      "canonical_function": "Converts stocked fuel into electricity; exhaust and waste heat require safe ventilation; fuel inventory falls during operation.",
+      "canonical_visual_spec": "Original home emergency generator enclosure silhouette with physically readable inlet/outlet, operator access, materials and wear; proportions and detailing follow the unlocked era. Provide clean, used, damaged and maintenance states, plus appropriate valve/door/rotor/flow animation.",
+      "resource_reference": null,
+      "resource_note": "No new resource ID, actual service connection, health, sanitation or game operation.",
+      "icon_rect_px": [
+        512,
+        128,
+        128,
+        128
+      ]
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Exterior household hygiene props only. One shared natural material atlas. R0/R1/R2 plus visual state meshes; operation animation and gameplay not implemented.",
+  "verification": {
+    "actual_godot_import": 60,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 1,
+    "images": 1,
+    "R0_budget": 900,
+    "R1_budget": 300,
+    "R2_budget": 200,
+    "state_mesh_budget": 300,
+    "physical_android_fps": "Unmeasured; gameplay not implemented.",
+    "editable_source": "70 Blender source meshes: 10 detailed masters, 60 runtime LOD/state variants, one packed original atlas reopened.",
+    "visual_review": "Actual master, Blender roundtrip R0/R1/R2, used/damaged/maintenance, reverse angles and 32px projection reviewed.",
+    "animations": "Separate optional art companion contains three actually verified Godot playable transform clips. Other valve/door/flow/linkage work deferred until operation events; no gameplay.",
+    "glb_sha256": "d51c26bc0eccce3e11b77b00e0f9011dcf83eeb9be1cb2ec2fe2ab7a0e133912",
+    "blend_sha256": "452644f414eb6d903bab3fabb4eff39fa56c11e14c0fca4213d45bc4714489bc"
+  },
+  "shared_visual_aliases": {
+    "HUT-000096": "HUT-000086",
+    "HUT-000097": "HUT-000083",
+    "HUT-000099": "FOD-000015",
+    "HUT-000100": "FOD-000010",
+    "HUT-000110": "FOD-000010"
+  },
+  "composite_existing_visuals": {
+    "HUT-000102": "HUT-000101",
+    "HUT-000107": "HUT-000106 + HUT-000101",
+    "HUT-000111": "HUT-000106 + HUT-000101",
+    "HUT-000121": "BLD-000331/BLD-000333",
+    "HUT-000131": "HUT-000076"
+  }
+}

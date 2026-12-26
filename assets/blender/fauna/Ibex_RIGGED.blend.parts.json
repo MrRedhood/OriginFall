@@ -1,0 +1,33 @@
+{
+  "reconstruct_to": "Ibex_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Ibex_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "cb9f484cb05d27bf0dc9f35be5105e5f5a5c11b9924106d0e65d759870f61ea9"
+    },
+    {
+      "path": "Ibex_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "e5fbe13c9649eaa0a2ee858afd322f0be3ce7547dd22571b66488adfcb9f0706"
+    },
+    {
+      "path": "Ibex_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "7672e401975986ea0616135bdc20c2961ddb00434e115b039e05ee155552ea12"
+    },
+    {
+      "path": "Ibex_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "d1635d9ebc6c295ac03749d346ccb47a6b8b343b2f3cdfe40876850e061e4938"
+    },
+    {
+      "path": "Ibex_RIGGED.blend.part05",
+      "size": 748060,
+      "sha256": "d4399e5656f570884abd10cdcc28646e6fee24a57b6acd3bd98fa5817d31ecc5"
+    }
+  ],
+  "size": 14748060,
+  "sha256": "cfd7c753ac71a5e3dabd4db1054d11749d939fcf370cfece67682d41ffc9432f",
+  "note": "Lossless transport parts; join and verify before opening."
+}

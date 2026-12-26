@@ -1,0 +1,1573 @@
+{
+  "pack": "Dispatch Centers 080",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000791",
+      "name": "Footpath Dispatch Center",
+      "geometry_signature": "Woodland gabled dispatch lodge with sheltered bench and wayfinding board",
+      "material": "shared dispatch natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000791 Footpath Dispatch Center",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000791_MASTER",
+          "triangles": 1594,
+          "vertices": 3446
+        },
+        "R0": {
+          "object": "BLD-000791_R0",
+          "triangles": 994,
+          "vertices": 2066
+        },
+        "R1": {
+          "object": "BLD-000791_R1",
+          "triangles": 310,
+          "vertices": 620
+        },
+        "R2": {
+          "object": "BLD-000791_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000791_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-000791_damaged",
+          "triangles": 306
+        },
+        "ruined": {
+          "object": "BLD-000791_ruined",
+          "triangles": 112
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 994,
+          "vertices": 2066,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            4.170499801635742,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "20cce0e972a715c158098f6b5fda58b3a1e278b736629ca2c1c37452fcb12f71"
+        },
+        "R1": {
+          "triangles": 310,
+          "vertices": 620,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            4.170316696166992,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68b8f23af146b4a02cb528eab790f31af34ef56b332c78c82a0fd72bc2fd4ed9"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            4.170316696166992,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b7b6eaddd83f2c8b541b24ce0bf24654d803f4a61d2ed9bea3b4f9a7d9822e3a"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            2.930999755859375,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4faa321a0b8fdf7c2fe958bbdf912bba6b0fa0bd120d256865c57b1bea2b070b"
+        },
+        "damaged": {
+          "triangles": 306,
+          "vertices": 614,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            4.063190460205078,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3cfc2e09b578910ea72c48a9d139d128f10b7240d5b3dd77dde3bce37218fd2e"
+        },
+        "ruined": {
+          "triangles": 112,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -7.0
+          ],
+          "max_meters": [
+            8.0,
+            0.6700000166893005,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "beb28ee33ecbbbac413ac74d989498b0a9421a074a4df65d4576bfb6e9aeedaa"
+        }
+      }
+    },
+    {
+      "id": "BLD-000792",
+      "name": "Pack Animal Dispatch Center",
+      "geometry_signature": "Pack animal octagonal stone office and open covered waiting and tether court",
+      "material": "shared dispatch natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000792 Pack Animal Dispatch Center",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000792_MASTER",
+          "triangles": 1250,
+          "vertices": 2740
+        },
+        "R0": {
+          "object": "BLD-000792_R0",
+          "triangles": 686,
+          "vertices": 1456
+        },
+        "R1": {
+          "object": "BLD-000792_R1",
+          "triangles": 440,
+          "vertices": 886
+        },
+        "R2": {
+          "object": "BLD-000792_R2",
+          "triangles": 170,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000792_frame",
+          "triangles": 144
+        },
+        "damaged": {
+          "object": "BLD-000792_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-000792_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 686,
+          "vertices": 1456,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.5295000076293945,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d8bd8867b35d813f290f5352d82f5556d40b1561b14c498b74ba04669874ffa"
+        },
+        "R1": {
+          "triangles": 440,
+          "vertices": 886,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.5295000076293945,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "472bbe4207935e6aca231b83291536660cd196cfe05d972b2337366fe9dd0cb1"
+        },
+        "R2": {
+          "triangles": 170,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.5295000076293945,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6fd4f65a39f5f3306cf7e427011d65e7a819a3db62e3f573866d7b16b8fed1fd"
+        },
+        "frame": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            2.859999895095825,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b5700d140a1fc97d2f4692a1122ec6bbb5f7d27ce0c779478e0e33aba6640bc"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 794,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.5295000076293945,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f8867d4f7fe932eec024412e061008188c8786bb2ea4026afac96d4baffada09"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            0.6700000166893005,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "03e374725f9e3b91e82bc766fe4b927e40f10ee3ef3ea1468fb53b9ea872f2e1"
+        }
+      }
+    },
+    {
+      "id": "BLD-000793",
+      "name": "Cart Dispatch Center",
+      "geometry_signature": "Cart hipped stone office and transverse covered waiting area along cart lane",
+      "material": "shared dispatch natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000793 Cart Dispatch Center",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000793_MASTER",
+          "triangles": 1634,
+          "vertices": 3508
+        },
+        "R0": {
+          "object": "BLD-000793_R0",
+          "triangles": 1034,
+          "vertices": 2140
+        },
+        "R1": {
+          "object": "BLD-000793_R1",
+          "triangles": 326,
+          "vertices": 652
+        },
+        "R2": {
+          "object": "BLD-000793_R2",
+          "triangles": 178,
+          "vertices": 356
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000793_frame",
+          "triangles": 316
+        },
+        "damaged": {
+          "object": "BLD-000793_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-000793_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1034,
+          "vertices": 2140,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.602543354034424,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8709ed44c258a961e41ef56379451ac3a29ebabb36af45c8e3f8341e0db65a62"
+        },
+        "R1": {
+          "triangles": 326,
+          "vertices": 652,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.600822925567627,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "809ace22bbf41bcd2737ee08c19a75e08ce235e7d8d8bd5ac074c5d47a023f77"
+        },
+        "R2": {
+          "triangles": 178,
+          "vertices": 356,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.59273099899292,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea66234749146f35ddcc2e220091893325b437bc56eef6a1ab25bdfebb266b3f"
+        },
+        "frame": {
+          "triangles": 316,
+          "vertices": 620,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            3.337491989135742,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b7712c4408490e4d889af9ded8a3c6f1e4b34c986f65df4f9a99a0d544592fdd"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 611,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            4.59273099899292,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c03df294a7d0a35ec26f9a03b9912a57e9cfbf02250b4d2c64a9daf71ce7b9c"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            12.0,
+            0.6700000166893005,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1870a0d80350fc600c0ecdb0e75ca1b3d99140ee00baa87d5c56128a71c0decc"
+        }
+      }
+    },
+    {
+      "id": "BLD-000794",
+      "name": "River Barge Dispatch Center",
+      "geometry_signature": "River barge raised timber pier dispatch office and long covered waiting platform",
+      "material": "shared dispatch natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000794 River Barge Dispatch Center",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000794_MASTER",
+          "triangles": 2060,
+          "vertices": 4454
+        },
+        "R0": {
+          "object": "BLD-000794_R0",
+          "triangles": 1402,
+          "vertices": 2900
+        },
+        "R1": {
+          "object": "BLD-000794_R1",
+          "triangles": 562,
+          "vertices": 1118
+        },
+        "R2": {
+          "object": "BLD-000794_R2",
+          "triangles": 208,
+          "vertices": 416
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000794_frame",
+          "triangles": 372
+        },
+        "damaged": {
+          "object": "BLD-000794_damaged",
+          "triangles": 558
+        },
+        "ruined": {
+          "object": "BLD-000794_ruined",
+          "triangles": 220
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1402,
+          "vertices": 2900,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            -0.005499999970197678,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.724857807159424,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60adbcb6397d6a839e377fed6c5a773b1846133cf71108112ecfa0b24a505e99"
+        },
+        "R1": {
+          "triangles": 562,
+          "vertices": 1118,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            -0.005499999970197678,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.725816249847412,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "336ccef41ee844a789b7352093bd7fa04621ac3f3afa562102c33697548c6217"
+        },
+        "R2": {
+          "triangles": 208,
+          "vertices": 416,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.725816249847412,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68fabc5949d57c7f7584312d35b8f5236cd44fc4499775c9472db9211c8047ab"
+        },
+        "frame": {
+          "triangles": 372,
+          "vertices": 738,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            -0.005499999970197678,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            3.5,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6099909f80e72f4532ae9e48daf94b6067736a9a2e7c9518b7dd63922224d89"
+        },
+        "damaged": {
+          "triangles": 558,
+          "vertices": 1112,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            -0.005499999970197678,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.612488269805908,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed530d88492df8b917fa2aa979891d04e224c2b9be003442591463709fc68d1a"
+        },
+        "ruined": {
+          "triangles": 220,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            0.6700000166893005,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8e6712f763cd63c46e12c80f06fd4b59bb7f2baf914fbb475a3177d54b4ad304"
+        }
+      }
+    },
+    {
+      "id": "BLD-000795",
+      "name": "Sailing Ship Dispatch Center",
+      "geometry_signature": "Sailing ship upper glazed administrative tower and vaulted harbor reception wing",
+      "material": "shared dispatch natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000795 Sailing Ship Dispatch Center",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000795_MASTER",
+          "triangles": 1276,
+          "vertices": 2520
+        },
+        "R0": {
+          "object": "BLD-000795_R0",
+          "triangles": 1192,
+          "vertices": 2352
+        },
+        "R1": {
+          "object": "BLD-000795_R1",
+          "triangles": 544,
+          "vertices": 1072
+        },
+        "R2": {
+          "object": "BLD-000795_R2",
+          "triangles": 130,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000795_frame",
+          "triangles": 564
+        },
+        "damaged": {
+          "object": "BLD-000795_damaged",
+          "triangles": 548
+        },
+        "ruined": {
+          "object": "BLD-000795_ruined",
+          "triangles": 172
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1192,
+          "vertices": 2352,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            -0.005799999926239252,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.960000038146973,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60b4f3fea5f7b5ff933425482879a0abc76cc2f1cf8bf3762f2182afb58c75d5"
+        },
+        "R1": {
+          "triangles": 544,
+          "vertices": 1072,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            -0.005799999926239252,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.960000038146973,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5998b4e3efd248b73f124c9e26d9c6c2937eb7af5c021d4bd28e8715cd029e55"
+        },
+        "R2": {
+          "triangles": 130,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.960000038146973,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "012b82192a98a111dc495453da392139d0e58ef8bb27e908510a2f9a5ada8831"
+        },
+        "frame": {
+          "triangles": 564,
+          "vertices": 1098,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            -0.005799999926239252,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.123475551605225,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8ea5e82f7e1d9cf5237b4222df5003549b9f320c975ee32cd84556e2e172073"
+        },
+        "damaged": {
+          "triangles": 548,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            -0.005799999926239252,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            5.960000038146973,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a246c5a30a3f4c8d6f92b40e3e70ed0e25f3ee121d4f50961d5f59570a79ee50"
+        },
+        "ruined": {
+          "triangles": 172,
+          "vertices": 330,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.5,
+            0.6700000166893005,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "376dec4095c5581fc884bdaf4c63ef131c2f67fc7c9f4a59fadaf7fd26e8b0ea"
+        }
+      }
+    },
+    {
+      "id": "BLD-000796",
+      "name": "Rail Dispatch Center",
+      "geometry_signature": "Rail long monitor roof station and separate high office, track/platform",
+      "material": "shared dispatch natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000796 Rail Dispatch Center",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000796_MASTER",
+          "triangles": 2412,
+          "vertices": 5270
+        },
+        "R0": {
+          "object": "BLD-000796_R0",
+          "triangles": 1692,
+          "vertices": 3518
+        },
+        "R1": {
+          "object": "BLD-000796_R1",
+          "triangles": 582,
+          "vertices": 1162
+        },
+        "R2": {
+          "object": "BLD-000796_R2",
+          "triangles": 178,
+          "vertices": 354
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000796_frame",
+          "triangles": 540
+        },
+        "damaged": {
+          "object": "BLD-000796_damaged",
+          "triangles": 588
+        },
+        "ruined": {
+          "object": "BLD-000796_ruined",
+          "triangles": 146
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1692,
+          "vertices": 3518,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.5,
+            5.460000038146973,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce8a8b013a27ae8ebaec4463db6e08837f70759487503c83690faf3ec9ad4a34"
+        },
+        "R1": {
+          "triangles": 582,
+          "vertices": 1162,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.5,
+            5.460000038146973,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6ae647b6c0a093213964ac311904eade88283207c132eb9a97994724b700afa"
+        },
+        "R2": {
+          "triangles": 178,
+          "vertices": 354,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.5,
+            5.460000038146973,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e13aac0066f1e4702a552739ee9d5430a1ec8474f8241c0d0ecb7db177b6614"
+        },
+        "frame": {
+          "triangles": 540,
+          "vertices": 1056,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.5,
+            4.623475551605225,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f8e5acafdf17da141fdaa404ad62ad0b6c496523e474070c507f18339770ad18"
+        },
+        "damaged": {
+          "triangles": 588,
+          "vertices": 1176,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.5,
+            5.460000038146973,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b79b4101f4612db4bfabe6c76ccf46066aea00b22bcbe67f8b0264b37aa169a6"
+        },
+        "ruined": {
+          "triangles": 146,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.5,
+            0.6700000166893005,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d2890fa67b1b219b1c7220414030cc404ef70aa4418fcc58a9480e385e952d8"
+        }
+      }
+    },
+    {
+      "id": "BLD-000797",
+      "name": "Road Truck Dispatch Center",
+      "geometry_signature": "Road truck terraced dispatch office and detached open entrance canopy",
+      "material": "shared dispatch natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000797 Road Truck Dispatch Center",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000797_MASTER",
+          "triangles": 368,
+          "vertices": 736
+        },
+        "R0": {
+          "object": "BLD-000797_R0",
+          "triangles": 356,
+          "vertices": 712
+        },
+        "R1": {
+          "object": "BLD-000797_R1",
+          "triangles": 298,
+          "vertices": 596
+        },
+        "R2": {
+          "object": "BLD-000797_R2",
+          "triangles": 150,
+          "vertices": 300
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000797_frame",
+          "triangles": 292
+        },
+        "damaged": {
+          "object": "BLD-000797_damaged",
+          "triangles": 308
+        },
+        "ruined": {
+          "object": "BLD-000797_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 356,
+          "vertices": 712,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.5,
+            5.039999961853027,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eebb6f30d5147530c61c69ec7dbdc490d2436a8cdf1ec2f1c63af231f76ac006"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 596,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.5,
+            5.039999961853027,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e4847f9f17f716d007deb8db7ea1a8e5309b50664842797d61cc1702513f17b"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 300,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.5,
+            5.039999961853027,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b8b24c5181a54c3932bbf2ee5b9c381efa40d196c85591ec9450a960d4f5226"
+        },
+        "frame": {
+          "triangles": 292,
+          "vertices": 572,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.5,
+            4.123475551605225,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4521147bedfb5fcc599adfd528764f305be0bb78d6a390d219c31a4fc4b9692b"
+        },
+        "damaged": {
+          "triangles": 308,
+          "vertices": 616,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.5,
+            5.039999961853027,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "867d851ee9d5d3e9cab23394842557279a9a4f591665c9ac9693f0943115b3ca"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            15.5,
+            0.6700000166893005,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3c454dff227822cfdecb1f53799fc95285c33ca02d7d2b1c4cc67efe0a32e0e6"
+        }
+      }
+    },
+    {
+      "id": "BLD-000798",
+      "name": "Air Cargo Dispatch Center",
+      "geometry_signature": "Air cargo tall glazed administrative office and curved-roof reception hall with apron",
+      "material": "shared dispatch natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000798 Air Cargo Dispatch Center",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000798_MASTER",
+          "triangles": 1024,
+          "vertices": 2026
+        },
+        "R0": {
+          "object": "BLD-000798_R0",
+          "triangles": 940,
+          "vertices": 1858
+        },
+        "R1": {
+          "object": "BLD-000798_R1",
+          "triangles": 392,
+          "vertices": 774
+        },
+        "R2": {
+          "object": "BLD-000798_R2",
+          "triangles": 120,
+          "vertices": 236
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000798_frame",
+          "triangles": 436
+        },
+        "damaged": {
+          "object": "BLD-000798_damaged",
+          "triangles": 396
+        },
+        "ruined": {
+          "object": "BLD-000798_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 940,
+          "vertices": 1858,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.460000038146973,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "05688c94914372b68279c329785c36b7925a6c078bf907f9bc0d2c622b077a87"
+        },
+        "R1": {
+          "triangles": 392,
+          "vertices": 774,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.460000038146973,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b22d6f6e2a6865c666d5755cdcd47de6a2e2d3884d191419e6bfbd2472d54a0e"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 236,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.460000038146973,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5d61339157909b14b3b8423530ffc99ab0c4bb72f1da69b081f579a434431c0"
+        },
+        "frame": {
+          "triangles": 436,
+          "vertices": 848,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.623475551605225,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f4b371f407f4f864390724cd19e320c86040332a0936d4e2a1540a7b29158bf4"
+        },
+        "damaged": {
+          "triangles": 396,
+          "vertices": 782,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.460000038146973,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b55146cf3c617f3692829227aef6a49af2fffd224d05b39c9998fa9c5d72f01"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            0.6700000166893005,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "304cdec6f30c8c43dd089c39f1530679c000ee7c6728a1693d167d101cf173b2"
+        }
+      }
+    },
+    {
+      "id": "BLD-000799",
+      "name": "Pipeline Dispatch Center",
+      "geometry_signature": "Pipeline opaque sloping dispatch pavilion with flat terraced administrative wing",
+      "material": "shared dispatch natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000799 Pipeline Dispatch Center",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000799_MASTER",
+          "triangles": 452,
+          "vertices": 906
+        },
+        "R0": {
+          "object": "BLD-000799_R0",
+          "triangles": 452,
+          "vertices": 906
+        },
+        "R1": {
+          "object": "BLD-000799_R1",
+          "triangles": 368,
+          "vertices": 738
+        },
+        "R2": {
+          "object": "BLD-000799_R2",
+          "triangles": 118,
+          "vertices": 238
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000799_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-000799_damaged",
+          "triangles": 390
+        },
+        "ruined": {
+          "object": "BLD-000799_ruined",
+          "triangles": 112
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 452,
+          "vertices": 906,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.539999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a249c58a28157d99085ac64f3c3a3b356c5bd86f41d9d57ad0a6840b63948461"
+        },
+        "R1": {
+          "triangles": 368,
+          "vertices": 738,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.539999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d89ecb24d3ff0ed3430f876458223f14dbb23e5e64621fa83d955086b09beaa5"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 238,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.539999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "587a304483fb2aa70eda05f58c30cf60c79976d13c562cea70da1c8d1a82cc96"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            3.7316112518310547,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cae55a5106842c74a02fd58e2776ccf15a6990b34e2178b038b13759d9a1d312"
+        },
+        "damaged": {
+          "triangles": 390,
+          "vertices": 782,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            4.539999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1b48bcc3a667877aa78c64c1dc4a45fa2769e8ed9ae8cb6e3e849a44861be10b"
+        },
+        "ruined": {
+          "triangles": 112,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.0,
+            0.6700000166893005,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d0b24398135f50e6f132d608761282c4e41bfde3faa7a14b52c58d1e58e9f00d"
+        }
+      }
+    },
+    {
+      "id": "BLD-000800",
+      "name": "Orbital Cargo Dispatch Center",
+      "geometry_signature": "Orbital cargo speculative faceted terrestrial reception hall and broad glazed tower",
+      "material": "shared dispatch natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000800 Orbital Cargo Dispatch Center",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000800_MASTER",
+          "triangles": 416,
+          "vertices": 832
+        },
+        "R0": {
+          "object": "BLD-000800_R0",
+          "triangles": 416,
+          "vertices": 832
+        },
+        "R1": {
+          "object": "BLD-000800_R1",
+          "triangles": 316,
+          "vertices": 632
+        },
+        "R2": {
+          "object": "BLD-000800_R2",
+          "triangles": 114,
+          "vertices": 228
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000800_frame",
+          "triangles": 412
+        },
+        "damaged": {
+          "object": "BLD-000800_damaged",
+          "triangles": 326
+        },
+        "ruined": {
+          "object": "BLD-000800_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 416,
+          "vertices": 832,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.159999847412109,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60ebc7484cd4f0784967ad79b4ec95ef767d11f82d195215053f05f82599d92c"
+        },
+        "R1": {
+          "triangles": 316,
+          "vertices": 632,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.159999847412109,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01b5e7bfa268f0c0b34cff307878d0ee8b1fc9f095bd8d4ab66b9fafe3ee2912"
+        },
+        "R2": {
+          "triangles": 114,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.159999847412109,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d52cebc20f7f52296bbd8c9f8d8842e31e4bd5952e3a6119685f66613055a09b"
+        },
+        "frame": {
+          "triangles": 412,
+          "vertices": 800,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.323475360870361,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b9f980863a394eed2a4b859b38e762e4510c2f1a431bcea427d355b732843c0c"
+        },
+        "damaged": {
+          "triangles": 326,
+          "vertices": 652,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.159999847412109,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c4652e20e9b2e062a9976520580593143eae42f46630602b904734a1ded9d5c4"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            0.6700000166893005,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01fc786ef95e75c59dd5f8fb1f4746568c2b835285809cc23b63648a5af21280"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 33 x 25 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000791\u2013000800",
+    "design_scope": "Exterior only; transport-mode-specific dispatch architecture, inert reception/wayfinding and access visual proxies are illustrative visual assets; no functional transport, machinery, cargo handling or terrain integration."
+  },
+  "map_atlas": {
+    "file": "Dispatch_Centers_080_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000791": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000792": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000793": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000794": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000795": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000796": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000797": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000798": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000799": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000800": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

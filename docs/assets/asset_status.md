@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 770.** 4620 named runtime meshes, plus 770 transparent map icons (all 770 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 800.** 4800 named runtime meshes, plus 800 transparent map icons (all 800 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 23. Combined primary asset count: 1140.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 24. Combined primary asset count: 1181.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -1458,7 +1458,7 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Energy_Distribution_Substations_075.blend) · [Runtime GLB](../../assets/runtime/buildings/Energy_Distribution_Substations_075.glb) · [Actual intact sheet](../../assets/qa/energy_distribution_substations_075_contact.jpg) · [Condition sheet](../../assets/qa/energy_distribution_substations_075_states.jpg) · [Distance LOD sheet](../../assets/qa/energy_distribution_substations_075_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Energy_Distribution_Substations_075_map.png) · [QA manifest](../../assets/qa/energy_distribution_substations_075_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct small gable, charcoal polygon yard, coal stepped portal, oil arch, gas monitor, hydro waterfront, wind mast, solar canopy, geothermal stepped wings and civil grid protected U courtyard; decorative opaque electrical exterior only, no operating engineering. No game simulation or physical-device FPS.
 
-**Household utilities:** 20 new original HUT primaries, 120 static runtime/state meshes and 20 icons; five optional animated replacements (ten mesh nodes, five actual clips) excluded from unique count. [Household status](household_status.md), [crosswalk](household_visual_crosswalk.csv); no interior models, service simulation or actual physical FPS.
+**Household utilities:** 30 new original HUT primaries, 180 static runtime/state meshes and 30 icons; eight optional animated replacements (16 mesh nodes, eight actual clips) excluded from unique count. [Household status](household_status.md), [crosswalk](household_visual_crosswalk.csv); all 142 HUT source profiles reviewed; no interior models, service simulation or actual physical FPS.
 
 
 
@@ -1498,6 +1498,63 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Transport_Transfer_Terminals_077.blend) · [Runtime GLB](../../assets/runtime/buildings/Transport_Transfer_Terminals_077.glb) · [Actual intact sheet](../../assets/qa/transport_transfer_terminals_077_contact.jpg) · [Condition sheet](../../assets/qa/transport_transfer_terminals_077_states.jpg) · [Distance LOD sheet](../../assets/qa/transport_transfer_terminals_077_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Transport_Transfer_Terminals_077_map.png) · [QA manifest](../../assets/qa/transport_transfer_terminals_077_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Crossroads shelter, pack U court, cart canopy, twin barge docks, paired stone sail piers, rail island, truck U cross dock, air cargo perpendicular halls, pipeline service block and faceted orbital ground terminal. Static visual only. No game simulation or physical-device FPS.
 
+
+
+## ✅ Created primary exterior shells (Batch 078: Transport maintenance workshops)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000771 | Footpath Maintenance Workshop | 792 | 286 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000772 | Pack Animal Maintenance Workshop | 1582 | 672 | 232 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000773 | Cart Maintenance Workshop | 960 | 554 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000774 | River Barge Maintenance Workshop | 1408 | 578 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000775 | Sailing Ship Maintenance Workshop | 1974 | 622 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000776 | Rail Maintenance Workshop | 2120 | 552 | 146 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000777 | Road Truck Maintenance Workshop | 1068 | 516 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000778 | Air Cargo Maintenance Workshop | 1432 | 384 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000779 | Pipeline Maintenance Workshop | 724 | 490 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000780 | Orbital Cargo Maintenance Workshop | 432 | 244 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Transport_Maintenance_Workshops_078.blend) · [Runtime GLB](../../assets/runtime/buildings/Transport_Maintenance_Workshops_078.glb) · [Actual intact sheet](../../assets/qa/transport_maintenance_workshops_078_contact.jpg) · [Condition sheet](../../assets/qa/transport_maintenance_workshops_078_states.jpg) · [Distance LOD sheet](../../assets/qa/transport_maintenance_workshops_078_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Transport_Maintenance_Workshops_078_map.png) · [QA manifest](../../assets/qa/transport_maintenance_workshops_078_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Hipped tool hut, raised stable, broken-pitch cart shed, shore barge landing, sail vault, rail angled garages, truck closed repair hall, air offset vaults, pipeline inert cargo and orbital faceted ground workshop, static art only. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 079: Freight storage hubs)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000781 | Footpath Freight Storage Hub | 940 | 272 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000782 | Pack Animal Freight Storage Hub | 2090 | 472 | 184 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000783 | Cart Freight Storage Hub | 2286 | 328 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000784 | River Barge Freight Storage Hub | 1466 | 378 | 78 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000785 | Sailing Ship Freight Storage Hub | 2102 | 520 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000786 | Rail Freight Storage Hub | 1038 | 462 | 102 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000787 | Road Truck Freight Storage Hub | 822 | 368 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000788 | Air Cargo Freight Storage Hub | 1558 | 350 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000789 | Pipeline Freight Storage Hub | 654 | 378 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000790 | Orbital Cargo Freight Storage Hub | 328 | 228 | 98 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Freight_Storage_Hubs_079.blend) · [Runtime GLB](../../assets/runtime/buildings/Freight_Storage_Hubs_079.glb) · [Actual intact sheet](../../assets/qa/freight_storage_hubs_079_contact.jpg) · [Condition sheet](../../assets/qa/freight_storage_hubs_079_states.jpg) · [Distance LOD sheet](../../assets/qa/freight_storage_hubs_079_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Freight_Storage_Hubs_079_map.png) · [QA manifest](../../assets/qa/freight_storage_hubs_079_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct round footpath store, raised pack loft, cart L-plan, hipped river quay, gambrel sailing warehouse, sawtooth rail hall, stepped road hub, vaulted air cargo, opaque pipeline cargo and faceted orbital ground depot. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 080: Dispatch center exteriors)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000791 | Footpath Dispatch Center | 994 | 310 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000792 | Pack Animal Dispatch Center | 686 | 440 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000793 | Cart Dispatch Center | 1034 | 326 | 178 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000794 | River Barge Dispatch Center | 1402 | 562 | 208 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000795 | Sailing Ship Dispatch Center | 1192 | 544 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000796 | Rail Dispatch Center | 1692 | 582 | 178 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000797 | Road Truck Dispatch Center | 356 | 298 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000798 | Air Cargo Dispatch Center | 940 | 392 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000799 | Pipeline Dispatch Center | 452 | 368 | 118 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000800 | Orbital Cargo Dispatch Center | 416 | 316 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Dispatch_Centers_080.blend) · [Runtime GLB](../../assets/runtime/buildings/Dispatch_Centers_080.glb) · [Actual intact sheet](../../assets/qa/dispatch_centers_080_contact.jpg) · [Condition sheet](../../assets/qa/dispatch_centers_080_states.jpg) · [Distance LOD sheet](../../assets/qa/dispatch_centers_080_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Dispatch_Centers_080_map.png) · [QA manifest](../../assets/qa/dispatch_centers_080_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Gabled woodland lodge, octagonal pack dispatch, hipped cart reception, river barge office, harbor tower, monitor rail station, terraced road office/canopy, high air cargo office, opaque pipeline office, faceted orbital ground-side office. Static art. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000771 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000801 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
