@@ -2,7 +2,7 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 130.** 780 named runtime meshes, plus 130 transparent map icons (all 130 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 140.** 840 named runtime meshes, plus 140 transparent map icons (all 140 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -257,6 +257,24 @@
 
 [Blender pack](../../assets/blender/buildings/Forest_Gathering_013.blend) · [Android GLB pack](../../assets/runtime/buildings/Forest_Gathering_013.glb) · [actual intact contact sheet](../../assets/qa/forest_gathering_013_contact.jpg) · [actual condition sheet](../../assets/qa/forest_gathering_013_states.jpg) · [R3 map icon atlas](../../assets/runtime/map_icons/Forest_Gathering_013_map.png) · [validation manifest and icon rectangles](../../assets/qa/forest_gathering_013_manifest.json) · [Blender source](../../assets/authoring/forest_gathering_013.py) · [state QA render](../../assets/authoring/render_forest_gathering_013_states.py). 10 real primary assets, 226–2112 R0 triangles, actual 60 named mesh Godot import and per-mesh triangle matches, 60 unique hashes, zero degenerate geometry. One shared atlas material and two texture images. Distinct exterior forms/state shapes; no gameplay or measured Android FPS.
 
+
+## ✅ Created primary exterior shells (Batch 014: Timber Sawmills 014)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000131 | Log Sorting Yard | 840 | 364 | 228 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000132 | Timber Drying Shelter | 1808 | 664 | 324 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000133 | Primitive Wood Splitting Yard | 606 | 292 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000134 | Hand-Sawing Workshop | 1516 | 480 | 312 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000135 | Pit-Sawing Station | 210 | 194 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000136 | Water-Powered Sawmill | 2384 | 1268 | 712 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000137 | Wind-Powered Sawmill | 984 | 504 | 246 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000138 | Steam-Powered Sawmill | 2078 | 806 | 374 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000139 | Electric Sawmill | 1888 | 704 | 212 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000140 | Industrial Timber Processing Complex | 1036 | 788 | 272 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Timber_Sawmills_014.blend) · [Runtime GLB](../../assets/runtime/buildings/Timber_Sawmills_014.glb) · [Actual intact contact sheet](../../assets/qa/timber_sawmills_014_contact.jpg) · [Actual condition sheet](../../assets/qa/timber_sawmills_014_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Timber_Sawmills_014_map.png) · [QA manifest](../../assets/qa/timber_sawmills_014_manifest.json) · [Authoring script](../../assets/authoring/timber_sawmills_014.py) · [State QA render](../../assets/authoring/render_timber_sawmills_014_states.py). 10 primary assets; R0 210–2384 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
+
 ## Verification and next step
 
-All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000131 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000141 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
