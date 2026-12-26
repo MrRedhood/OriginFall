@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 20.** Source profiles PLT-000001–000020 from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 30.** Source profiles PLT-000001–000030 from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -40,3 +40,22 @@
 
 Distinct forms include low prostrate lingonberry, upright cloudberry herb, thick-trunk baobab, broad marula, fine-leaved tamarind and fuller mango tree. Original painted branch/leaf/fruit textures, detailed editable masters, R0 294–804 triangles, R1 72–282, far 6-triangle actual baked masked unlit views, geometry/UV preserved from verified near and state assets. Runtime GLB bytes identical to actual Godot-tested and rendered candidate after revised cloudberry master; source reopened 80 meshes and three packed atlas textures. Actual 60 named Godot meshes, no degenerates, ten unique primary geometries. No physical Android FPS or gameplay claim.
 
+
+## Batch 003: Tropical fruits and nut trees
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000021 | Breadfruit | 680 | 226 | 6 | tree_breadfruit; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000022 | Jackfruit | 616 | 272 | 6 | tree_jackfruit; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000023 | Guava | 804 | 282 | 6 | tree_multi; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000024 | Passion fruit | 722 | 248 | 6 | vine; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000025 | Prickly pear fruit | 256 | 224 | 6 | cactus; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000026 | Acorn | 524 | 184 | 6 | tree_oak; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000027 | Hazelnut | 686 | 210 | 6 | bush_vase; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000028 | Beechnut | 520 | 176 | 6 | tree_beech; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000029 | Chestnut | 524 | 184 | 6 | tree_chestnut; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000030 | Walnut | 488 | 226 | 6 | tree_walnut; mature, seedling, fruitless, dead. |
+
+[Editable Blender source](../../assets/blender/flora/Wild_Fruits_Flora_003.blend) · [Runtime GLB](../../assets/runtime/flora/Wild_Fruits_Flora_003.glb) · [Actual master and R0 sheet](../../assets/qa/wild_fruits_flora_003_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/wild_fruits_flora_003_lods.jpg) · [State visuals](../../assets/qa/wild_fruits_flora_003_states.jpg) · [32px projection](../../assets/qa/wild_fruits_flora_003_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Wild_Fruits_Flora_003_map.png) · [Validation manifest](../../assets/qa/wild_fruits_flora_003_manifest.json).
+
+Original distinct branching architecture, bark and foliage/fruit textures; prickly pear real closed opaque pad forms, passionfruit climbing on a representative host branch. Oak/acorn and beech/beechnut refer to one species archetype each rather than duplicating tree entity for timber. R0 256–804, R1 176–282, R2 6 triangles, verified actual Godot 60 meshes, unique primary geometry and zero degenerates. 80 source meshes reopened and three packed textures. No physical Android FPS or game logic. Growth/harvest ecology remains pending; near source textures and geometry preserved after far color calibration.
