@@ -203,6 +203,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 043 Blender source](assets/blender/buildings/Weaving_Halls_043.blend), [Android GLB](assets/runtime/buildings/Weaving_Halls_043.glb), [intact renders](assets/qa/weaving_halls_043_contact.jpg), [condition sheet](assets/qa/weaving_halls_043_states.jpg), [R3 map atlas](assets/runtime/map_icons/Weaving_Halls_043_map.png), [QA manifest](assets/qa/weaving_halls_043_manifest.json), [authoring script](assets/authoring/weaving_halls_043.py), [state QA render](assets/authoring/render_weaving_halls_043_states.py): BLD-000421–000430, Weaving Halls 043. Use named meshes, not entire library scene; no game simulation.
 
+- [Batch 044 Blender source](assets/blender/buildings/Dyeing_Houses_044.blend), [Android GLB](assets/runtime/buildings/Dyeing_Houses_044.glb), [intact renders](assets/qa/dyeing_houses_044_contact.jpg), [condition sheet](assets/qa/dyeing_houses_044_states.jpg), [R3 map atlas](assets/runtime/map_icons/Dyeing_Houses_044_map.png), [QA manifest](assets/qa/dyeing_houses_044_manifest.json), [authoring script](assets/authoring/dyeing_houses_044.py), [state QA render](assets/authoring/render_dyeing_houses_044_states.py): BLD-000431–000440, Dyeing Houses 044. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
@@ -399,3 +401,5 @@ Spinning workshops 042: actual LOD sheet `assets/qa/spinning_workshops_042_lods.
 - FAU-000006 Grey wolf: [editable lossless Blender source index](assets/blender/fauna/Grey_Wolf_RIGGED.blend.parts.json), [mobile GLB](assets/runtime/fauna/Grey_Wolf_mobile.glb), [optional HQ](assets/runtime/fauna/Grey_Wolf_HQ.glb), [source/LOD comparison](assets/qa/grey_wolf_contact.jpg), [actual roundtrip](assets/qa/grey_wolf_glb_roundtrip.jpg), [pose sheet](assets/qa/grey_wolf_poses.jpg), [map](assets/runtime/map_icons/Grey_Wolf_map.png), [validation](assets/qa/grey_wolf_manifest.json). Losslessly reconstruct source before opening with assets/authoring/fauna/wolf/join_blender_source.py; authoring, rig, baking, rendering and validators in same folder. Adult only. Use exact named tier, not simultaneous overlapping tiers. Other variants and gameplay pending.
 
 Weaving halls 043: actual LOD sheet `assets/qa/weaving_halls_043_lods.jpg`, render script `assets/authoring/render_weaving_halls_043_lods.py`. Exterior finished-cloth display, inner machinery abstract.
+
+Dyeing houses 044: actual LOD sheet `assets/qa/dyeing_houses_044_lods.jpg`, render script `assets/authoring/render_dyeing_houses_044_lods.py`. Vats, water surfaces and colored textiles are static exterior visual references only; no process methods or game operations.

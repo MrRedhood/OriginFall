@@ -1,0 +1,1565 @@
+{
+  "pack": "Dyeing Houses 044",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000431",
+      "name": "Flax Dyeing House",
+      "geometry_signature": "masonry flax hall and separate sheltered round vat court",
+      "material": "shared dyeing house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000431 Flax Dyeing House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000431_MASTER",
+          "triangles": 2276,
+          "vertices": 4872
+        },
+        "R0": {
+          "object": "BLD-000431_R0",
+          "triangles": 1226,
+          "vertices": 2538
+        },
+        "R1": {
+          "object": "BLD-000431_R1",
+          "triangles": 374,
+          "vertices": 738
+        },
+        "R2": {
+          "object": "BLD-000431_R2",
+          "triangles": 160,
+          "vertices": 316
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000431_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000431_damaged",
+          "triangles": 354
+        },
+        "ruined": {
+          "object": "BLD-000431_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1226,
+          "vertices": 2538,
+          "materials": 1,
+          "min_meters": [
+            -6.293910503387451,
+            -0.012741400860249996,
+            -5.1888532638549805
+          ],
+          "max_meters": [
+            6.270916938781738,
+            3.990093231201172,
+            5.189963340759277
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d0bf50d4638eabddbefa5436af4228561e5445151259fa201754d9f8a4a1ecdd"
+        },
+        "R1": {
+          "triangles": 374,
+          "vertices": 738,
+          "materials": 1,
+          "min_meters": [
+            -6.293910503387451,
+            -0.012741400860249996,
+            -5.1888532638549805
+          ],
+          "max_meters": [
+            6.270916938781738,
+            3.9955801963806152,
+            5.189963340759277
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b44eba99c86e9e9f032ea7e0469223d4138b0aa09dfd1b245e7c4f5addad8c8"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 316,
+          "materials": 1,
+          "min_meters": [
+            -6.293910503387451,
+            -0.012741400860249996,
+            -5.1888532638549805
+          ],
+          "max_meters": [
+            6.270916938781738,
+            3.9955801963806152,
+            5.189963340759277
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f72684f167995f64cc57c5e417236d0795b4bcaba562b15a80baed51464bdff2"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -6.293910503387451,
+            -0.012741400860249996,
+            -5.1888532638549805
+          ],
+          "max_meters": [
+            6.270916938781738,
+            2.8826427459716797,
+            5.189963340759277
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "529dcb75d0c13e60a67b09bb806c238ae8d3271564478bf4b7cfa5c81cb73255"
+        },
+        "damaged": {
+          "triangles": 354,
+          "vertices": 702,
+          "materials": 1,
+          "min_meters": [
+            -6.293910503387451,
+            -0.012741400860249996,
+            -5.1888532638549805
+          ],
+          "max_meters": [
+            6.270916938781738,
+            3.8862321376800537,
+            5.189963340759277
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70e6414d7f72be0e12bdf565980015b52be32bd7a6ba8638285a5040246f706b"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -6.293910503387451,
+            -0.012741400860249996,
+            -5.1888532638549805
+          ],
+          "max_meters": [
+            6.270916938781738,
+            0.800000011920929,
+            5.189963340759277
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e607d58694954e4e3d7da4f951305610d4d845d38e13952452c02c0ccacd5cd"
+        }
+      }
+    },
+    {
+      "id": "BLD-000432",
+      "name": "Hemp Dyeing House",
+      "geometry_signature": "low hemp hall transverse shelter and rectangular water court",
+      "material": "shared dyeing house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000432 Hemp Dyeing House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000432_MASTER",
+          "triangles": 2092,
+          "vertices": 4552
+        },
+        "R0": {
+          "object": "BLD-000432_R0",
+          "triangles": 1412,
+          "vertices": 2932
+        },
+        "R1": {
+          "object": "BLD-000432_R1",
+          "triangles": 362,
+          "vertices": 720
+        },
+        "R2": {
+          "object": "BLD-000432_R2",
+          "triangles": 187,
+          "vertices": 373
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000432_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-000432_damaged",
+          "triangles": 358
+        },
+        "ruined": {
+          "object": "BLD-000432_ruined",
+          "triangles": 164
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1412,
+          "vertices": 2932,
+          "materials": 1,
+          "min_meters": [
+            -6.647509574890137,
+            -0.017875660210847855,
+            -5.944709300994873
+          ],
+          "max_meters": [
+            6.644311428070068,
+            3.924682855606079,
+            5.949945449829102
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b1ae65e8e5b4596b34c916d106ec5f66cbe6987efd8a226856b375452f767671"
+        },
+        "R1": {
+          "triangles": 362,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -6.647509574890137,
+            -0.017875660210847855,
+            -5.944709300994873
+          ],
+          "max_meters": [
+            6.644311428070068,
+            3.929900646209717,
+            5.949945449829102
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4398e476d3d676eeeabf13097a993531be0fb535723ffff9fdcdb01402a13570"
+        },
+        "R2": {
+          "triangles": 187,
+          "vertices": 373,
+          "materials": 1,
+          "min_meters": [
+            -6.647509574890137,
+            -0.015390263870358467,
+            -5.944709300994873
+          ],
+          "max_meters": [
+            6.644311428070068,
+            3.929900646209717,
+            5.949945449829102
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d32364b6fa0ecbf572f5ab0b7873be129fec38767d5b9cd607be35301bd3f6b"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -6.647509574890137,
+            -0.015390263870358467,
+            -5.944709300994873
+          ],
+          "max_meters": [
+            6.644311428070068,
+            2.872250556945801,
+            5.949945449829102
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "976918bb06734430bb8ccb06bc8fd4b1a746861a3368893e8cba788fba07e631"
+        },
+        "damaged": {
+          "triangles": 358,
+          "vertices": 714,
+          "materials": 1,
+          "min_meters": [
+            -6.647509574890137,
+            -0.017875660210847855,
+            -5.944709300994873
+          ],
+          "max_meters": [
+            6.644311428070068,
+            3.828026294708252,
+            5.949945449829102
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af5b9e7dac5357b40a7aa7d9bc7407c30ab6ae33bd0279e94db08a177efb90dc"
+        },
+        "ruined": {
+          "triangles": 164,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -6.647509574890137,
+            -0.015390263870358467,
+            -5.944709300994873
+          ],
+          "max_meters": [
+            6.644311428070068,
+            0.800000011920929,
+            5.949945449829102
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b01e9942872d5545a6c0b0ce60d53ebe8b73b9787f42835642a164e8aea53128"
+        }
+      }
+    },
+    {
+      "id": "BLD-000433",
+      "name": "Cotton Dyeing House",
+      "geometry_signature": "brick industrial cotton monitor and hipped utility annex",
+      "material": "shared dyeing house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000433 Cotton Dyeing House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000433_MASTER",
+          "triangles": 2396,
+          "vertices": 5016
+        },
+        "R0": {
+          "object": "BLD-000433_R0",
+          "triangles": 1764,
+          "vertices": 3552
+        },
+        "R1": {
+          "object": "BLD-000433_R1",
+          "triangles": 398,
+          "vertices": 776
+        },
+        "R2": {
+          "object": "BLD-000433_R2",
+          "triangles": 128,
+          "vertices": 254
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000433_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000433_damaged",
+          "triangles": 389
+        },
+        "ruined": {
+          "object": "BLD-000433_ruined",
+          "triangles": 156
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1764,
+          "vertices": 3552,
+          "materials": 1,
+          "min_meters": [
+            -8.799358367919922,
+            -0.011144560761749744,
+            -6.3902974128723145
+          ],
+          "max_meters": [
+            8.795771598815918,
+            5.389581680297852,
+            6.387214660644531
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b98f48b8ba845c5cf8eeaed698a683693c9246c13adab35ccfd005f4d9d7a177"
+        },
+        "R1": {
+          "triangles": 398,
+          "vertices": 776,
+          "materials": 1,
+          "min_meters": [
+            -8.799358367919922,
+            -0.011144560761749744,
+            -6.3902974128723145
+          ],
+          "max_meters": [
+            8.795771598815918,
+            5.390157699584961,
+            6.387214660644531
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ee5b1c145bec323929e4bfabc3e1a59224c88ce7d501165d2099097f5cccb3a"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 254,
+          "materials": 1,
+          "min_meters": [
+            -8.799358367919922,
+            -0.011144560761749744,
+            -6.3902974128723145
+          ],
+          "max_meters": [
+            8.795771598815918,
+            5.390157699584961,
+            6.387214660644531
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4e73c234ed1bbb5776698f778a729e65a1d2cfa4b554c83271ef10d3f913aa68"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -8.799358367919922,
+            -0.011144560761749744,
+            -6.3902974128723145
+          ],
+          "max_meters": [
+            8.795771598815918,
+            3.987574338912964,
+            6.387214660644531
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ddb3afd678accf4ab83585e9868e86a50502f5a0746c2cd4a867c3d4327439e6"
+        },
+        "damaged": {
+          "triangles": 389,
+          "vertices": 759,
+          "materials": 1,
+          "min_meters": [
+            -8.799358367919922,
+            -0.011144560761749744,
+            -6.3902974128723145
+          ],
+          "max_meters": [
+            8.795771598815918,
+            5.280021667480469,
+            6.387214660644531
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6fc283ee12eea4e71cd05c46006c08e52750f1d83a9f3bd69e08f616cfb2db85"
+        },
+        "ruined": {
+          "triangles": 156,
+          "vertices": 300,
+          "materials": 1,
+          "min_meters": [
+            -8.799358367919922,
+            -0.011144560761749744,
+            -6.3902974128723145
+          ],
+          "max_meters": [
+            8.795771598815918,
+            1.0,
+            6.387214660644531
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8ce45c1d33a35a3e0278aa7faa5c30edbaffb885973e82153303d5d07824a9b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000434",
+      "name": "Wool Dyeing House",
+      "geometry_signature": "circular stone wool lodge and adjacent drying canopy",
+      "material": "shared dyeing house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000434 Wool Dyeing House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000434_MASTER",
+          "triangles": 1076,
+          "vertices": 2290
+        },
+        "R0": {
+          "object": "BLD-000434_R0",
+          "triangles": 570,
+          "vertices": 1180
+        },
+        "R1": {
+          "object": "BLD-000434_R1",
+          "triangles": 344,
+          "vertices": 686
+        },
+        "R2": {
+          "object": "BLD-000434_R2",
+          "triangles": 140,
+          "vertices": 282
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000434_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-000434_damaged",
+          "triangles": 326
+        },
+        "ruined": {
+          "object": "BLD-000434_ruined",
+          "triangles": 232
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 570,
+          "vertices": 1180,
+          "materials": 1,
+          "min_meters": [
+            -6.490566253662109,
+            -0.007140223868191242,
+            -5.7416462898254395
+          ],
+          "max_meters": [
+            6.480711460113525,
+            4.1570000648498535,
+            5.742315769195557
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eee9929f0cb18e7280cca47681d2e52da0cf996ffa77f59bbdf5400599eb6801"
+        },
+        "R1": {
+          "triangles": 344,
+          "vertices": 686,
+          "materials": 1,
+          "min_meters": [
+            -6.490566253662109,
+            -0.007140223868191242,
+            -5.7416462898254395
+          ],
+          "max_meters": [
+            6.480711460113525,
+            4.1570000648498535,
+            5.742315769195557
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64c63ed07ed1ee1f8b7d98bdbbcd3530e5de476005fa40fe73f1cb761a1b9d41"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -6.490566253662109,
+            -0.007140223868191242,
+            -5.7416462898254395
+          ],
+          "max_meters": [
+            6.480711460113525,
+            4.1570000648498535,
+            5.742315769195557
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f34d0fd5a75016f9cb8e5424268fac707991d6e0831e659f7a8a2bdd7e4696e"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -6.490566253662109,
+            -0.007140223868191242,
+            -5.7416462898254395
+          ],
+          "max_meters": [
+            6.480711460113525,
+            2.640000104904175,
+            5.742315769195557
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3a91b264f56318c923593fb255c0776ba6c14f7467ee9835e9e334a13665b8d"
+        },
+        "damaged": {
+          "triangles": 326,
+          "vertices": 650,
+          "materials": 1,
+          "min_meters": [
+            -6.490566253662109,
+            -0.007140223868191242,
+            -5.7416462898254395
+          ],
+          "max_meters": [
+            6.480711460113525,
+            4.1570000648498535,
+            5.742315769195557
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb19c096d8ac4c004b23db69d7bafe1ac59417e58b250143ca4546e9a9a6e99f"
+        },
+        "ruined": {
+          "triangles": 232,
+          "vertices": 450,
+          "materials": 1,
+          "min_meters": [
+            -6.490566253662109,
+            -0.007140223868191242,
+            -5.7416462898254395
+          ],
+          "max_meters": [
+            6.480711460113525,
+            0.9100000262260437,
+            5.742315769195557
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f0dc3958f6ac04a95b0dfbb245411cefa551a8471d858828a6da2113219682b8"
+        }
+      }
+    },
+    {
+      "id": "BLD-000435",
+      "name": "Silk Dyeing House",
+      "geometry_signature": "symmetrical silk pavilions and central screened court",
+      "material": "shared dyeing house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000435 Silk Dyeing House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000435_MASTER",
+          "triangles": 1162,
+          "vertices": 2296
+        },
+        "R0": {
+          "object": "BLD-000435_R0",
+          "triangles": 1102,
+          "vertices": 2176
+        },
+        "R1": {
+          "object": "BLD-000435_R1",
+          "triangles": 368,
+          "vertices": 736
+        },
+        "R2": {
+          "object": "BLD-000435_R2",
+          "triangles": 185,
+          "vertices": 373
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000435_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-000435_damaged",
+          "triangles": 358
+        },
+        "ruined": {
+          "object": "BLD-000435_ruined",
+          "triangles": 156
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1102,
+          "vertices": 2176,
+          "materials": 1,
+          "min_meters": [
+            -7.39005184173584,
+            -0.01762571930885315,
+            -6.3325581550598145
+          ],
+          "max_meters": [
+            7.3864850997924805,
+            4.154054164886475,
+            6.340063095092773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b948fe5542f345cfd31bea8ad5b463ffd5fbf9bbda5616eca25e476b68310ce"
+        },
+        "R1": {
+          "triangles": 368,
+          "vertices": 736,
+          "materials": 1,
+          "min_meters": [
+            -7.39005184173584,
+            -0.01762571930885315,
+            -6.3325581550598145
+          ],
+          "max_meters": [
+            7.3864850997924805,
+            4.154054164886475,
+            6.340063095092773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f66484e3a2837a0053bcf8ea2fd632cc1d0076f98613d04bd276cee3c06433e6"
+        },
+        "R2": {
+          "triangles": 185,
+          "vertices": 373,
+          "materials": 1,
+          "min_meters": [
+            -7.39005184173584,
+            -0.01762571930885315,
+            -6.3325581550598145
+          ],
+          "max_meters": [
+            7.3864850997924805,
+            4.152390003204346,
+            6.340063095092773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38f66952dee2166f15f50d839c8794602b45fdc36ba4a9fc59961a6d3f7a6418"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -7.39005184173584,
+            -0.003621881129220128,
+            -6.3325581550598145
+          ],
+          "max_meters": [
+            7.3864850997924805,
+            3.131598711013794,
+            6.340063095092773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c208a4a4a4d07e1a52f97cfad3b12f130d7c6dc3603ffb9b8020f9c4cf611b1b"
+        },
+        "damaged": {
+          "triangles": 358,
+          "vertices": 714,
+          "materials": 1,
+          "min_meters": [
+            -7.39005184173584,
+            -0.01762571930885315,
+            -6.3325581550598145
+          ],
+          "max_meters": [
+            7.3864850997924805,
+            4.152390003204346,
+            6.340063095092773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ebd06b7c73127967eac35473e60bbc817ef65421cb96163a15a5e70303f865f"
+        },
+        "ruined": {
+          "triangles": 156,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -7.39005184173584,
+            -0.003621881129220128,
+            -6.3325581550598145
+          ],
+          "max_meters": [
+            7.3864850997924805,
+            0.800000011920929,
+            6.340063095092773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8f5f42fe6f39861e37796584a6df128e5444371adad94d902526b12445d4b9b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000436",
+      "name": "Jute Dyeing House",
+      "geometry_signature": "jute brick mill and utility tower with row of exterior vats",
+      "material": "shared dyeing house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000436 Jute Dyeing House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000436_MASTER",
+          "triangles": 3022,
+          "vertices": 6428
+        },
+        "R0": {
+          "object": "BLD-000436_R0",
+          "triangles": 1906,
+          "vertices": 3896
+        },
+        "R1": {
+          "object": "BLD-000436_R1",
+          "triangles": 486,
+          "vertices": 952
+        },
+        "R2": {
+          "object": "BLD-000436_R2",
+          "triangles": 139,
+          "vertices": 275
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000436_frame",
+          "triangles": 372
+        },
+        "damaged": {
+          "object": "BLD-000436_damaged",
+          "triangles": 478
+        },
+        "ruined": {
+          "object": "BLD-000436_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1906,
+          "vertices": 3896,
+          "materials": 1,
+          "min_meters": [
+            -8.492204666137695,
+            -0.019999999552965164,
+            -6.145442962646484
+          ],
+          "max_meters": [
+            8.495537757873535,
+            5.266720294952393,
+            6.148653030395508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0f15b9788a40391ff4c70bf7393b883a604136249dbf5f5f78b47c03303072ef"
+        },
+        "R1": {
+          "triangles": 486,
+          "vertices": 952,
+          "materials": 1,
+          "min_meters": [
+            -8.492204666137695,
+            -0.00605058204382658,
+            -6.145442962646484
+          ],
+          "max_meters": [
+            8.495537757873535,
+            5.265936374664307,
+            6.148653030395508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c5fc4cc7aa0f1037990afcb97cbcc2b40fe6cb768c4332ab9f54d714dff23786"
+        },
+        "R2": {
+          "triangles": 139,
+          "vertices": 275,
+          "materials": 1,
+          "min_meters": [
+            -8.492204666137695,
+            -0.00605058204382658,
+            -6.145442962646484
+          ],
+          "max_meters": [
+            8.495537757873535,
+            5.265936374664307,
+            6.148653030395508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "91b18b00241acd506c364e43b3bc91f616a292430d619d8aa7eda50d3bb9f7a9"
+        },
+        "frame": {
+          "triangles": 372,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -8.492204666137695,
+            -0.00605058204382658,
+            -6.145442962646484
+          ],
+          "max_meters": [
+            8.495537757873535,
+            4.1789937019348145,
+            6.148653030395508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "78fa40be1543eaa29af0a374567d4fb8965251035edd060b10a1fe1198df7825"
+        },
+        "damaged": {
+          "triangles": 478,
+          "vertices": 940,
+          "materials": 1,
+          "min_meters": [
+            -8.492204666137695,
+            -0.00605058204382658,
+            -6.145442962646484
+          ],
+          "max_meters": [
+            8.495537757873535,
+            5.162550449371338,
+            6.148653030395508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "944695245d6d756ba18641dd5eafe899c5d4620e493ce1b9d42c3404e2779aa3"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -8.492204666137695,
+            -0.00605058204382658,
+            -6.145442962646484
+          ],
+          "max_meters": [
+            8.495537757873535,
+            0.9100000262260437,
+            6.148653030395508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "82c972315945cef21c15a9d3aad390bfe8af79541edf9b5d9478dd7e8410a170"
+        }
+      }
+    },
+    {
+      "id": "BLD-000437",
+      "name": "Ramie Dyeing House",
+      "geometry_signature": "raised ramie hall and ground-water covered terrace",
+      "material": "shared dyeing house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000437 Ramie Dyeing House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000437_MASTER",
+          "triangles": 2354,
+          "vertices": 5056
+        },
+        "R0": {
+          "object": "BLD-000437_R0",
+          "triangles": 1296,
+          "vertices": 2698
+        },
+        "R1": {
+          "object": "BLD-000437_R1",
+          "triangles": 456,
+          "vertices": 910
+        },
+        "R2": {
+          "object": "BLD-000437_R2",
+          "triangles": 246,
+          "vertices": 490
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000437_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-000437_damaged",
+          "triangles": 436
+        },
+        "ruined": {
+          "object": "BLD-000437_ruined",
+          "triangles": 188
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1296,
+          "vertices": 2698,
+          "materials": 1,
+          "min_meters": [
+            -7.040129661560059,
+            -0.017527131363749504,
+            -5.899605751037598
+          ],
+          "max_meters": [
+            7.034358501434326,
+            4.577356338500977,
+            5.8950300216674805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b7802c8571018404d92be79572479151e656d0882f8dd0ebd9ee7fdcb1244777"
+        },
+        "R1": {
+          "triangles": 456,
+          "vertices": 910,
+          "materials": 1,
+          "min_meters": [
+            -7.040129661560059,
+            -0.017527131363749504,
+            -5.899605751037598
+          ],
+          "max_meters": [
+            7.034358501434326,
+            4.577323913574219,
+            5.8950300216674805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d53ea3fdee83abb81bb8df1684af96eeff8c7985ac76565639721abe9ff615f"
+        },
+        "R2": {
+          "triangles": 246,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -7.040129661560059,
+            -0.01795877516269684,
+            -5.899605751037598
+          ],
+          "max_meters": [
+            7.034358501434326,
+            4.577323913574219,
+            5.8950300216674805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ac9a65bacf1ee7396f6e6b4ef5f3765b56fe4af7bdaac1a0099570b5204d776"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -7.040129661560059,
+            -0.00961167924106121,
+            -5.899605751037598
+          ],
+          "max_meters": [
+            7.034358501434326,
+            3.549999952316284,
+            5.8950300216674805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7623631fdd5c41784412a3ac028bf88c1c41d34e4ef4f9551a77c832eada4504"
+        },
+        "damaged": {
+          "triangles": 436,
+          "vertices": 874,
+          "materials": 1,
+          "min_meters": [
+            -7.040129661560059,
+            -0.017527131363749504,
+            -5.899605751037598
+          ],
+          "max_meters": [
+            7.034358501434326,
+            4.485878944396973,
+            5.8950300216674805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a32355ebac0c19454adbaa0fa941fd0b69afaa7a19aaa646d0ef5cacaf402167"
+        },
+        "ruined": {
+          "triangles": 188,
+          "vertices": 366,
+          "materials": 1,
+          "min_meters": [
+            -7.040129661560059,
+            -0.00961167924106121,
+            -5.899605751037598
+          ],
+          "max_meters": [
+            7.034358501434326,
+            0.7400000095367432,
+            5.8950300216674805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3dfa10779e4eb786387b1f3619ab2aff507dc9ce24f57a17ce73c43b72320e55"
+        }
+      }
+    },
+    {
+      "id": "BLD-000438",
+      "name": "Nettle Dyeing House",
+      "geometry_signature": "square hipped woodland nettle room and curved open forward court",
+      "material": "shared dyeing house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000438 Nettle Dyeing House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000438_MASTER",
+          "triangles": 710,
+          "vertices": 1394
+        },
+        "R0": {
+          "object": "BLD-000438_R0",
+          "triangles": 686,
+          "vertices": 1346
+        },
+        "R1": {
+          "object": "BLD-000438_R1",
+          "triangles": 274,
+          "vertices": 542
+        },
+        "R2": {
+          "object": "BLD-000438_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000438_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-000438_damaged",
+          "triangles": 269
+        },
+        "ruined": {
+          "object": "BLD-000438_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 686,
+          "vertices": 1346,
+          "materials": 1,
+          "min_meters": [
+            -4.9945173263549805,
+            -0.01850597746670246,
+            -4.599447727203369
+          ],
+          "max_meters": [
+            4.998315334320068,
+            3.5295169353485107,
+            4.596912384033203
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ac41a1d0b9d696195caecf0bd623f98cc2b6632214fa04333c51ff3749000d0"
+        },
+        "R1": {
+          "triangles": 274,
+          "vertices": 542,
+          "materials": 1,
+          "min_meters": [
+            -4.9945173263549805,
+            -0.01850597746670246,
+            -4.599447727203369
+          ],
+          "max_meters": [
+            4.998315334320068,
+            3.5286855697631836,
+            4.596912384033203
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d286f7f5e771efd935c9c617ca6a7a051b6448794e1c4fcc8ef838262fa865ae"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -4.9945173263549805,
+            -0.01850597746670246,
+            -4.599447727203369
+          ],
+          "max_meters": [
+            4.998315334320068,
+            3.527728319168091,
+            4.596912384033203
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "95561cf143cbe4381783fc21a7d35046a9ad8f5c44af5eda7646fa2f692ac626"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -4.9945173263549805,
+            -0.01850597746670246,
+            -4.599447727203369
+          ],
+          "max_meters": [
+            4.998315334320068,
+            2.6279358863830566,
+            4.596912384033203
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8b0cfc0a7e81205c20b44068843b13ced00365a494fcd58954389d5bc7ec900"
+        },
+        "damaged": {
+          "triangles": 269,
+          "vertices": 531,
+          "materials": 1,
+          "min_meters": [
+            -4.9945173263549805,
+            -0.01850597746670246,
+            -4.599447727203369
+          ],
+          "max_meters": [
+            4.998315334320068,
+            3.527728319168091,
+            4.596912384033203
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff27634e01a189cc4be32d54d333ed347bf9e7ed3cc418d3e476557464c0e303"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 324,
+          "materials": 1,
+          "min_meters": [
+            -4.9945173263549805,
+            -0.01850597746670246,
+            -4.599447727203369
+          ],
+          "max_meters": [
+            4.998315334320068,
+            0.75,
+            4.596912384033203
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6cecd5cba81d886f680ad24a20c1aee647d516266cf6c2b689675f4fea6be59d"
+        }
+      }
+    },
+    {
+      "id": "BLD-000439",
+      "name": "Bamboo Fiber Dyeing House",
+      "geometry_signature": "wide open bamboo pavilion and front water basin with side stockroom",
+      "material": "shared dyeing house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000439 Bamboo Fiber Dyeing House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000439_MASTER",
+          "triangles": 782,
+          "vertices": 1544
+        },
+        "R0": {
+          "object": "BLD-000439_R0",
+          "triangles": 746,
+          "vertices": 1472
+        },
+        "R1": {
+          "object": "BLD-000439_R1",
+          "triangles": 416,
+          "vertices": 824
+        },
+        "R2": {
+          "object": "BLD-000439_R2",
+          "triangles": 158,
+          "vertices": 320
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000439_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-000439_damaged",
+          "triangles": 423
+        },
+        "ruined": {
+          "object": "BLD-000439_ruined",
+          "triangles": 196
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1472,
+          "materials": 1,
+          "min_meters": [
+            -7.683035850524902,
+            -0.016147423535585403,
+            -6.399957180023193
+          ],
+          "max_meters": [
+            7.683137893676758,
+            4.2137064933776855,
+            6.381715297698975
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ec4eb586e37aabd258f7a22427a4b4e446650e0182ef342852f3036f5f5d1303"
+        },
+        "R1": {
+          "triangles": 416,
+          "vertices": 824,
+          "materials": 1,
+          "min_meters": [
+            -7.683035850524902,
+            -0.016147423535585403,
+            -6.399957180023193
+          ],
+          "max_meters": [
+            7.683137893676758,
+            4.2137064933776855,
+            6.381715297698975
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "86223531c0a5dcab4f16e974a858c3c4feecd61a3eaeb09a87ae14ac20c3f695"
+        },
+        "R2": {
+          "triangles": 158,
+          "vertices": 320,
+          "materials": 1,
+          "min_meters": [
+            -7.683035850524902,
+            -0.016147423535585403,
+            -6.399957180023193
+          ],
+          "max_meters": [
+            7.683137893676758,
+            4.2137064933776855,
+            6.381715297698975
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "90690893f8d968451e6fc5eeb4d9ee13a89b222cd5ea0438da206ed0948fb9c1"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -7.683035850524902,
+            -0.006617755629122257,
+            -6.399957180023193
+          ],
+          "max_meters": [
+            7.683137893676758,
+            3.1757395267486572,
+            6.381715297698975
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01b0f6700dacce489a64eda239307652dd1cff6389cd1dc9511cd48beb3c8082"
+        },
+        "damaged": {
+          "triangles": 423,
+          "vertices": 837,
+          "materials": 1,
+          "min_meters": [
+            -7.683035850524902,
+            -0.016147423535585403,
+            -6.399957180023193
+          ],
+          "max_meters": [
+            7.683137893676758,
+            4.2137064933776855,
+            6.381715297698975
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e2f417bbe8ba33d8bed1d2dba9cecf3bf2c1d708ba855067bd3cc901daa90954"
+        },
+        "ruined": {
+          "triangles": 196,
+          "vertices": 378,
+          "materials": 1,
+          "min_meters": [
+            -7.683035850524902,
+            -0.006617755629122257,
+            -6.399957180023193
+          ],
+          "max_meters": [
+            7.683137893676758,
+            0.7400000095367432,
+            6.381715297698975
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c457c896d88efc82b5daa0f73b7190efdab23d3d91aa65fe5603779890ecd3e4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000440",
+      "name": "Synthetic Fiber Dyeing House",
+      "geometry_signature": "industrial synthetic barrel roof hall plus utility block and closed treatment vessels",
+      "material": "shared dyeing house facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000440 Synthetic Fiber Dyeing House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000440_MASTER",
+          "triangles": 1510,
+          "vertices": 2928
+        },
+        "R0": {
+          "object": "BLD-000440_R0",
+          "triangles": 1426,
+          "vertices": 2760
+        },
+        "R1": {
+          "object": "BLD-000440_R1",
+          "triangles": 442,
+          "vertices": 850
+        },
+        "R2": {
+          "object": "BLD-000440_R2",
+          "triangles": 174,
+          "vertices": 338
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000440_frame",
+          "triangles": 372
+        },
+        "damaged": {
+          "object": "BLD-000440_damaged",
+          "triangles": 448
+        },
+        "ruined": {
+          "object": "BLD-000440_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1426,
+          "vertices": 2760,
+          "materials": 1,
+          "min_meters": [
+            -10.486674308776855,
+            -0.004446237813681364,
+            -7.348440170288086
+          ],
+          "max_meters": [
+            10.493369102478027,
+            5.799954414367676,
+            7.343780994415283
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6508066b9eacfacb782dc438811f37ff92cf6d00979a5bd357ef80d034025ebf"
+        },
+        "R1": {
+          "triangles": 442,
+          "vertices": 850,
+          "materials": 1,
+          "min_meters": [
+            -10.486674308776855,
+            -0.004446237813681364,
+            -7.348440170288086
+          ],
+          "max_meters": [
+            10.493369102478027,
+            5.793334007263184,
+            7.343780994415283
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "985039e57799b418fd80b8e818853a2be151598725ed529bfbfe19cbe92c1ef0"
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 338,
+          "materials": 1,
+          "min_meters": [
+            -10.486674308776855,
+            -0.004446237813681364,
+            -7.348440170288086
+          ],
+          "max_meters": [
+            10.493369102478027,
+            5.722900390625,
+            7.343780994415283
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "91126dc8f24ec9c3578bdb02187219a4229fec3c3ba05938cf400a583cdebbc6"
+        },
+        "frame": {
+          "triangles": 372,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -10.486674308776855,
+            -0.004446237813681364,
+            -7.348440170288086
+          ],
+          "max_meters": [
+            10.493369102478027,
+            4.375489234924316,
+            7.343780994415283
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d300e90c4509a226efabd74be42aec3f7e767cd357408819becac553d1449ee"
+        },
+        "damaged": {
+          "triangles": 448,
+          "vertices": 862,
+          "materials": 1,
+          "min_meters": [
+            -10.486674308776855,
+            -0.004446237813681364,
+            -7.348440170288086
+          ],
+          "max_meters": [
+            10.493369102478027,
+            5.793334007263184,
+            7.343780994415283
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a64fdd799dbfa38089c79cfaaf07eca21f2c580b91cea5fc2cdc9316c3ea5253"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 210,
+          "materials": 1,
+          "min_meters": [
+            -10.486674308776855,
+            -0.004446237813681364,
+            -7.348440170288086
+          ],
+          "max_meters": [
+            10.493369102478027,
+            1.0099999904632568,
+            7.343780994415283
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "24b05892ecb05d35ac2ffd077e6f53e8d0ea3d39eafbe7cb83978c6e31058402"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "Actual original master and R0 comparison inspected; distinct exterior dye-vat courts, protected pavilions, open tropical water terrace and industrial utility structures, not color-only repeats.",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual frame, damaged, footprint-specific ruined sheets inspected.",
+    "lod_visual_review": "Actual R1 and R2 sheet inspected; ramie 256\u2192246 and bamboo pavilion 278\u2192158 far triangles while retaining silhouettes. All ordinary budgets met."
+  },
+  "map_atlas": {
+    "file": "Dyeing_Houses_044_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000431": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000432": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000433": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000434": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000435": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000436": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000437": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000438": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000439": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000440": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent background"
+  }
+}
