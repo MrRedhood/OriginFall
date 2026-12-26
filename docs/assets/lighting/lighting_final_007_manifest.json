@@ -1,0 +1,324 @@
+{
+  "pack": "Lighting Final 007",
+  "records": [
+    {
+      "id": "LGT-000118",
+      "name": "Floating harbor channel marker",
+      "description": "floating sealed buoy exterior with caged color beacon",
+      "nodes": {
+        "MASTER": {
+          "triangles": 704,
+          "emissive_faces": 36
+        },
+        "R0_lit": {
+          "triangles": 704,
+          "emissive_faces": 36
+        },
+        "R1_lit": {
+          "triangles": 248,
+          "emissive_faces": 12
+        },
+        "R0_off": {
+          "triangles": 704,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 248,
+          "emissive_faces": 0
+        },
+        "R2_lit": {
+          "triangles": 4,
+          "emissive_faces": 2
+        },
+        "R0_red": {
+          "triangles": 704,
+          "emissive_faces": 36
+        },
+        "R1_red": {
+          "triangles": 248,
+          "emissive_faces": 12
+        },
+        "R2_red": {
+          "triangles": 4,
+          "emissive_faces": 2
+        },
+        "R0_green": {
+          "triangles": 704,
+          "emissive_faces": 36
+        },
+        "R1_green": {
+          "triangles": 248,
+          "emissive_faces": 12
+        },
+        "R2_green": {
+          "triangles": 4,
+          "emissive_faces": 2
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 704,
+          "vertices": 587,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "6b88ca3f6eeef697e8d8bcf77b519352eda2fa5a1fd47470a01dc2ed3473cd05",
+          "uv_pos_sha256": "ba96316f76869f3f018c6243f939a5578f83a3a2f0629bd074fd1153ea58f8b4",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 248,
+          "vertices": 267,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "12093862d6ec26affa339c8bfc1d01b3f4f6738c68ad5673597b3ef43a0216e4",
+          "uv_pos_sha256": "0b8839f56c232c64ee0795726a568c995c469181cfc00c8035ef41172329bcae",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 704,
+          "vertices": 587,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "629582712009dfbc3244359cb9349581eaa6e602e4e998ebcfb61a112b15c10f",
+          "uv_pos_sha256": "d60c2571b4015fc60de258ee18b3b5ec11227828973f0a5f13b1d0d25fa2f9e0",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 248,
+          "vertices": 267,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "cd5b3e4c71882c132cd4643729ef4d14e2fbd835a76156aa009f21d67c7ca234",
+          "uv_pos_sha256": "74dfd93f63d9f7cbf7b0277a9dd93479462c709bd161fab2dc9bdf1afb74c16c",
+          "degenerate": 0
+        },
+        "R2_lit": {
+          "triangles": 4,
+          "vertices": 8,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "27a609f378bd470b4d82996d4899314f7b0f902ac9503d626c392361788f4a98",
+          "uv_pos_sha256": "d13683f59e5868a3f113fd2f7645bdd1fd4dcdf7dccd1cada15ad166c460b6b1",
+          "degenerate": 0
+        },
+        "R0_red": {
+          "triangles": 704,
+          "vertices": 587,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "6b88ca3f6eeef697e8d8bcf77b519352eda2fa5a1fd47470a01dc2ed3473cd05",
+          "uv_pos_sha256": "8bd5dc7c849ee9b0a7a88ec7dbcff0d70299145f50d1031f3d144f58db883d39",
+          "degenerate": 0
+        },
+        "R1_red": {
+          "triangles": 248,
+          "vertices": 267,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "12093862d6ec26affa339c8bfc1d01b3f4f6738c68ad5673597b3ef43a0216e4",
+          "uv_pos_sha256": "7b024f3b9bfd4d4807f52fa87c4c9ea8ae3610cfcfe12481168c76b033b3408d",
+          "degenerate": 0
+        },
+        "R2_red": {
+          "triangles": 4,
+          "vertices": 8,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "27a609f378bd470b4d82996d4899314f7b0f902ac9503d626c392361788f4a98",
+          "uv_pos_sha256": "d982ca27577c2af163b5a3b984c2dc00f4f2eb68cf587d05b5c309bc39575187",
+          "degenerate": 0
+        },
+        "R0_green": {
+          "triangles": 704,
+          "vertices": 587,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "6b88ca3f6eeef697e8d8bcf77b519352eda2fa5a1fd47470a01dc2ed3473cd05",
+          "uv_pos_sha256": "e6b5ff5ec4bec2eaed89b9bf75f0e20e9ec858a5272ad033ba654b38ddd2f50c",
+          "degenerate": 0
+        },
+        "R1_green": {
+          "triangles": 248,
+          "vertices": 267,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "12093862d6ec26affa339c8bfc1d01b3f4f6738c68ad5673597b3ef43a0216e4",
+          "uv_pos_sha256": "3bb5ea30284c3f86b8e51d6f45ee0d2ecb181fd85517c85b7c569cc028af8235",
+          "degenerate": 0
+        },
+        "R2_green": {
+          "triangles": 4,
+          "vertices": 8,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "27a609f378bd470b4d82996d4899314f7b0f902ac9503d626c392361788f4a98",
+          "uv_pos_sha256": "9fa554487448e175a4afc749e8fb8100b7d4d8f0a3dec2137648abf87bc618a9",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "LGT-000120",
+      "name": "Offworld rover path beacon",
+      "description": "short faceted dust-sealed exterior trail marker",
+      "nodes": {
+        "MASTER": {
+          "triangles": 360,
+          "emissive_faces": 36
+        },
+        "R0_lit": {
+          "triangles": 360,
+          "emissive_faces": 36
+        },
+        "R1_lit": {
+          "triangles": 272,
+          "emissive_faces": 24
+        },
+        "R0_off": {
+          "triangles": 360,
+          "emissive_faces": 0
+        },
+        "R1_off": {
+          "triangles": 272,
+          "emissive_faces": 0
+        },
+        "R2_lit": {
+          "triangles": 4,
+          "emissive_faces": 2
+        }
+      },
+      "game_ready": {
+        "R0_lit": {
+          "triangles": 360,
+          "vertices": 329,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "6523af4a5d1741d6b5f8075aea8f129e53fd093a91484fbd70a4809adcb5deec",
+          "uv_pos_sha256": "6bd35cbc12f7ca9722220320351e6bd7eba989da9fbb9f9d28f165d56fb8778e",
+          "degenerate": 0
+        },
+        "R1_lit": {
+          "triangles": 272,
+          "vertices": 277,
+          "surfaces": 2,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "53725adbb5c86c2cf515df79cbb79e303d6fd16fca0dfd7de8d4ef6e28dc7a6d",
+          "uv_pos_sha256": "29f416556d667036f7047dc9326316383d496918e0f83752be89fe2d941f2c5d",
+          "degenerate": 0
+        },
+        "R0_off": {
+          "triangles": 360,
+          "vertices": 329,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "3d827360d6f96190357da83354b361a454a8ad5809c9068f0a626b04a9fffbc1",
+          "uv_pos_sha256": "9ceafa4d574649ea143e1da3304127fe1b677eaa73f8378f35ba6bce50eebd09",
+          "degenerate": 0
+        },
+        "R1_off": {
+          "triangles": 272,
+          "vertices": 277,
+          "surfaces": 1,
+          "emissive_surfaces": 0,
+          "mesh_sha256": "e61bab2f22c140d740795422db7a949381c07f0bbcdf0cb45b0c7878f62e9de5",
+          "uv_pos_sha256": "e422a198f403d4b5d969102ed7e2286b89ee4ad06162b7d77702746ac32a4004",
+          "degenerate": 0
+        },
+        "R2_lit": {
+          "triangles": 4,
+          "vertices": 8,
+          "surfaces": 1,
+          "emissive_surfaces": 1,
+          "mesh_sha256": "2d13eb7bc4458316b66e0855b2dd4a845e778531b0d155ce693449e4f8c7dc11",
+          "uv_pos_sha256": "fa5a8cef382eac2b2aa8c921f2bb157897a84e5dcafec5c65d3b6d34efcd1c88",
+          "degenerate": 0
+        }
+      }
+    }
+  ],
+  "blender": "4.3.2",
+  "scope": "Exterior decorative visual emission only; no light objects, gameplay, fuel simulation, or terrain illumination. R2 cull for small props and all unlit.",
+  "verification": {
+    "actual_godot_import": 16,
+    "unique_primary_r0_geometry": 2,
+    "zero_degenerate": true,
+    "materials": 2,
+    "images": 2,
+    "punctual_lights": 0,
+    "R0_budget": 900,
+    "R1_budget": 300,
+    "R2_budget": 200,
+    "physical_android_fps": "Unmeasured; gameplay not implemented.",
+    "night_render_pixel_checks": {
+      "LGT-000118": {
+        "off_max_rgb": 1,
+        "lit_max_rgb": 210
+      },
+      "LGT-000120": {
+        "off_max_rgb": 1,
+        "lit_max_rgb": 201
+      }
+    },
+    "images_decoded_rgba_bytes": 4456448,
+    "variant_rgb_max": {
+      "LGT-000118": {
+        "R0_lit_day": [
+          222,
+          173,
+          131
+        ],
+        "R0_lit_night": [
+          210,
+          149,
+          91
+        ],
+        "R0_red_night": [
+          216,
+          65,
+          41
+        ],
+        "R0_green_night": [
+          92,
+          181,
+          87
+        ],
+        "R0_off_night": [
+          1,
+          1,
+          1
+        ],
+        "R1_red_night": [
+          216,
+          66,
+          41
+        ],
+        "R1_green_night": [
+          92,
+          182,
+          88
+        ],
+        "R2_red_night": [
+          231,
+          86,
+          65
+        ],
+        "R2_green_night": [
+          110,
+          193,
+          99
+        ]
+      }
+    }
+  },
+  "canonical_blob": "42ea3f80d8a7cb271089b1d5f820331747e98e61",
+  "canonical_source": "docs/infrastructure/lighting/originfall_lighting_night_illumination_master_plan_001_LGT_000001_000120.md.gz",
+  "motion": {
+    "clips": [],
+    "gameplay": false,
+    "note": "No motion clip: buoy bobbing and pulsing marker are future host/shader behavior, not fabricated."
+  },
+  "sha256": {
+    "assets/blender/lighting/Lighting_Final_007.blend": "85980245010ea4a5e78944c7a1939e32d4950160cf50a4893fe8c7acf172f3da",
+    "assets/runtime/lighting/Lighting_Final_007.glb": "d2a1f67370e375380029640c6a9dd17fcc81215f12e0bffe4f04b727c4bd488e"
+  }
+}

@@ -1,6 +1,6 @@
 # Lighting exterior visual catalog
 
-120 source profiles, first 79 reviewed: 50 original primaries, nine shared and 20 host/composition/UI candidates; 41 pending review. No punctual lights; actual visual emission only.
+120 source profiles, all 120 reviewed: 62 original primaries, 16 shared, 30 host composition candidates and 12 pending host/hidden/shader cases. No punctual lights; actual visual emission only.
 ## Lighting 001 — primitive exterior night fixtures
 
 | Status | ID | Visual | R0 lit | R1 lit | R2 lit |
@@ -81,3 +81,27 @@ One shared visual alias and one concealed host-pending profile are not unique pr
 | ✅ | LGT-000079 | Factory warning beacon — compact closed amber dome, optional red visual variant | 232 | 152 | 4 |
 
 Two shared visual aliases, seven host compositions and two host-shader pending profiles are not unique primaries. Lit/off states share one opaque and one emission atlas; no real lights, runtime fuel, terrain illumination, or physical Android FPS verification.
+## Lighting 006 — portable, vehicle and future exterior fixtures
+
+| Status | ID | Visual | R0 lit | R1 lit | R2 lit |
+|---|---|---|---:|---:|---:|
+| ✅ | LGT-000085 | Bicycle front lamp — small exterior lens barrel and handlebar attachment, red alternative | 142 | 106 | cull |
+| ✅ | LGT-000094 | Submarine external worklamp — closed recessed circular housing with hull mounting plate | 242 | 142 | cull |
+| ✅ | LGT-000097 | Handheld electric flashlight — long textured handheld shell and front lens | 300 | 164 | cull |
+| ✅ | LGT-000098 | Rechargeable work lantern — portable cylindrical diffused housing and carry handle | 340 | 204 | cull |
+| ✅ | LGT-000099 | Rescue searchlight — closed exterior dish and U-shaped movable support | 314 | 198 | cull |
+| ✅ | LGT-000100 | Underwater dive lamp — short robust sealed-looking lens housing with external hand grip | 182 | 122 | cull |
+| ✅ | LGT-000102 | Solar-storage road beacon — low recessed solar-style road marker and side light strips | 66 | 66 | 4 |
+| ✅ | LGT-000108 | Holographic-style wayfinding projector — closed plaza plinth and stylized flat emissive graphic | 159 | 111 | cull |
+| ✅ | LGT-000111 | Mars settlement dust-resistant lamp — sealed exterior double hood mast and amber/white states | 248 | 188 | 4 |
+| ✅ | LGT-000113 | Self-repairing smart lamp concept — segmented futuristic exterior post and panel array | 410 | 298 | 4 |
+
+Six shared visual aliases, nine existing host compositions and nine host-pending profiles are not unique primaries. Lit/off states share one opaque and one emission atlas; no real lights, runtime fuel, terrain illumination, or physical Android FPS verification.
+## Lighting 007 — final exterior floating and planetary trail fixtures
+
+| Status | ID | Visual | R0 lit | R1 lit | R2 lit |
+|---|---|---|---:|---:|---:|
+| ✅ | LGT-000118 | Floating harbor channel marker — floating sealed buoy exterior with caged color beacon | 704 | 248 | 4 |
+| ✅ | LGT-000120 | Offworld rover path beacon — short faceted dust-sealed exterior trail marker | 360 | 272 | 4 |
+
+One shared existing Glowfern visual and four host compositions are not unique primaries. Lit/off states share one opaque and one emission atlas; no real lights, runtime fuel, terrain illumination, or physical Android FPS verification.

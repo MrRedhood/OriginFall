@@ -1,0 +1,33 @@
+{
+  "reconstruct_to": "Lynx_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Lynx_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "2b2be008ca6bfa3e6da3978be050c13c465bf3dfb8100e98e7ebef99d05aa670"
+    },
+    {
+      "path": "Lynx_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "220c9d1626a2107075665b1089f4c8eb69a18ca9e16f34b6d75e6573370b70f7"
+    },
+    {
+      "path": "Lynx_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "ebd87dd79e933e9391f9bc80d66de5a6795462dd1e5f6d57fdb97703968cd062"
+    },
+    {
+      "path": "Lynx_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "d43d4317c7f23734d99c73ce42448bc3382dfca35f88f9a1c2bba544cf0379e2"
+    },
+    {
+      "path": "Lynx_RIGGED.blend.part05",
+      "size": 3101140,
+      "sha256": "75d4a81b6eb7247fb6426b7c669da6bf751efbf3a4c660e9dbc8334e032c2859"
+    }
+  ],
+  "size": 17101140,
+  "sha256": "322b3e195f4f6896dec406924ac47bbc35266e6adc2bd2232e963992b4c49f8e",
+  "note": "Lossless transport parts; join and verify before opening."
+}

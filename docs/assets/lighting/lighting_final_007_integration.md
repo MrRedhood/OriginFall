@@ -1,0 +1,7 @@
+# Final lighting profiles — LGT007
+
+Canonical LGT114–120 reviewed: two new exterior primary visuals, one existing verified Glowfern asset PLT286 shared with living marker, four host compositions. LGT115 compose existing stylized directional indicator LGT108 on host, no laser or landing logic. LGT116 linear strip LGT057, LGT117 paired red markers LGT046, and LGT119 existing ground marker LGT062 with solar surface LGT102 as host composition; specific color/material/placement remains pending. No new species or gameplay resources.
+
+LGT118 is a floating buoy-shaped exterior with closed buoy shell and protective cage; amber, red, green discrete visual alternatives do not represent actual navigation, water physics, safety or certification. LGT120 is a faceted closed trail marker with static cool emission; no actual sealing, pulsing or guidance mechanism. Near/mid lit/off and far proxy, all far off culled. No animated buoy bobbing or pulse clip; these need host/shader integration later. One opaque 1024² and 256² color emission atlas, 4.25 MiB decoded RGBA before mipmap/driver compression. No actual light objects, dynamic terrain lighting, operational systems or physical Android FPS verification.
+
+Combined LGT001–007 planning review covers all 120 profiles; 62 new original primary visual assets, 16 shared visual aliases, 30 existing host compositions, and 12 concealed/host-material pending. Count original art only, not runtime variants or proposed integrations.

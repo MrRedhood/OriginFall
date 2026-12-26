@@ -1,0 +1,1573 @@
+{
+  "pack": "Knowledge Archives 090",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000891",
+      "name": "Literacy Knowledge Archive",
+      "geometry_signature": "Literacy broad civic library hipped roof, portico and stepped entrance",
+      "material": "shared knowledge archive natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000891 Literacy Knowledge Archive",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000891_MASTER",
+          "triangles": 408,
+          "vertices": 818
+        },
+        "R0": {
+          "object": "BLD-000891_R0",
+          "triangles": 408,
+          "vertices": 818
+        },
+        "R1": {
+          "object": "BLD-000891_R1",
+          "triangles": 310,
+          "vertices": 622
+        },
+        "R2": {
+          "object": "BLD-000891_R2",
+          "triangles": 118,
+          "vertices": 238
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000891_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-000891_damaged",
+          "triangles": 289
+        },
+        "ruined": {
+          "object": "BLD-000891_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 408,
+          "vertices": 818,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            6.038025856018066,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "55fd021942fd446d730e9a11d5247e3aca7cff08f4cde590b2b432e3701b6d15"
+        },
+        "R1": {
+          "triangles": 310,
+          "vertices": 622,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            6.032813549041748,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "76e2823a08867795269507e9d5a186fb7320cc1d8d2afb06ee4903cea76730f8"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 238,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            6.030050754547119,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f3bbf4a025650663427770066b4eda0d07c74988971827339a811a6bbbe8faac"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            4.733336448669434,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eafe186048eff605f3c19473a5ea11b7cd8a905f0aaa833e3923468221e31bcd"
+        },
+        "damaged": {
+          "triangles": 289,
+          "vertices": 581,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            6.030050754547119,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0345ba93d10558f7d9c3eda76d3b2dc47c314510d54eaad35b6fc8ef6c92900e"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -12.0,
+            0.0,
+            -10.0
+          ],
+          "max_meters": [
+            12.0,
+            0.800000011920929,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d70f93b44aff86a2f4abe38a8fe8d1df32720653d731090489eb3710c8d78592"
+        }
+      }
+    },
+    {
+      "id": "BLD-000892",
+      "name": "Numeracy Knowledge Archive",
+      "geometry_signature": "Numeracy prominent rotunda and gabled records wing, geometric court",
+      "material": "shared knowledge archive natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000892 Numeracy Knowledge Archive",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000892_MASTER",
+          "triangles": 516,
+          "vertices": 1042
+        },
+        "R0": {
+          "object": "BLD-000892_R0",
+          "triangles": 516,
+          "vertices": 1042
+        },
+        "R1": {
+          "object": "BLD-000892_R1",
+          "triangles": 338,
+          "vertices": 686
+        },
+        "R2": {
+          "object": "BLD-000892_R2",
+          "triangles": 116,
+          "vertices": 240
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000892_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-000892_damaged",
+          "triangles": 316
+        },
+        "ruined": {
+          "object": "BLD-000892_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 516,
+          "vertices": 1042,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            6.83650016784668,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b502fbba688cde1da1457316965d2dacf68973390a5d37eac40a920f7b8011f0"
+        },
+        "R1": {
+          "triangles": 338,
+          "vertices": 686,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            6.83650016784668,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aec556dcafdaa3660f56e18e2cc5339d9c0a7ed459713012c6d60d613e471c7e"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            6.83650016784668,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ad80c02ccbe5ef225becee13cfbba855ad9c232286444c9d576c3f1c373318b7"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.159999847412109,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a0be5fe0e1290a2d5f635019a02e02d65eb2e46be6f45705010e322d05cf79c"
+        },
+        "damaged": {
+          "triangles": 316,
+          "vertices": 642,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            6.83650016784668,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0944433b2729ff0827fd8d93cccea70e90608daab67cdaf79c6d4967b7cb5e82"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            0.800000011920929,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26a65b3eefa0722ef58cb8f5c00e18850bd677ac0f5f5e7e94bafa192ecedf1b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000893",
+      "name": "Agronomy Knowledge Archive",
+      "geometry_signature": "Agronomy hipped central archive with two perpendicular record wings, planted court",
+      "material": "shared knowledge archive natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000893 Agronomy Knowledge Archive",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000893_MASTER",
+          "triangles": 1108,
+          "vertices": 2208
+        },
+        "R0": {
+          "object": "BLD-000893_R0",
+          "triangles": 1108,
+          "vertices": 2208
+        },
+        "R1": {
+          "object": "BLD-000893_R1",
+          "triangles": 436,
+          "vertices": 874
+        },
+        "R2": {
+          "object": "BLD-000893_R2",
+          "triangles": 146,
+          "vertices": 294
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000893_frame",
+          "triangles": 600
+        },
+        "damaged": {
+          "object": "BLD-000893_damaged",
+          "triangles": 411
+        },
+        "ruined": {
+          "object": "BLD-000893_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1108,
+          "vertices": 2208,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.886277675628662,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b2f9e466b4c508e2b76c1e3eff70f2129ba3ccb67f21b99767b121a03a41b5fb"
+        },
+        "R1": {
+          "triangles": 436,
+          "vertices": 874,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.886277675628662,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "963473962a0807f5b74bc1e35a31ca8f0e357474d91a2f95021c2cf735f22171"
+        },
+        "R2": {
+          "triangles": 146,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.878154277801514,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3843f58da3833c2d8f6bb83be9f22d3d9d0d542f95baf2d05a1933e46e39f124"
+        },
+        "frame": {
+          "triangles": 600,
+          "vertices": 1164,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.733336448669434,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "abd0a2a29d1fbf9a8e772ecc833b292cd37b9e4dd815298c02482886f19ee3c5"
+        },
+        "damaged": {
+          "triangles": 411,
+          "vertices": 827,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.878154277801514,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56cefd790986d5e4ca784d842612bc9951b865e1f1d821f79e4966118e2e3e33"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.800000011920929,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea02b4fe1b1d3db8303102e148c986eb1bbacf95b50200604c2e62614c54d8ea"
+        }
+      }
+    },
+    {
+      "id": "BLD-000894",
+      "name": "Carpentry Knowledge Archive",
+      "geometry_signature": "Carpentry tall gambrel records hall and compact hip-roof archive wing",
+      "material": "shared knowledge archive natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000894 Carpentry Knowledge Archive",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000894_MASTER",
+          "triangles": 762,
+          "vertices": 1524
+        },
+        "R0": {
+          "object": "BLD-000894_R0",
+          "triangles": 738,
+          "vertices": 1476
+        },
+        "R1": {
+          "object": "BLD-000894_R1",
+          "triangles": 332,
+          "vertices": 664
+        },
+        "R2": {
+          "object": "BLD-000894_R2",
+          "triangles": 144,
+          "vertices": 288
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000894_frame",
+          "triangles": 480
+        },
+        "damaged": {
+          "object": "BLD-000894_damaged",
+          "triangles": 321
+        },
+        "ruined": {
+          "object": "BLD-000894_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 738,
+          "vertices": 1476,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.129876613616943,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef15378788dd439ad18a914a68369c04e184121b935c79f78fcedd2307ecf49c"
+        },
+        "R1": {
+          "triangles": 332,
+          "vertices": 664,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.129876613616943,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "681ddb03dfab8dd3172d6fd3f4f3e0d5b8e54ec9c355a1eec27a012689796710"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.129876613616943,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc6588595b0d88bbedbdf9b80b606c9df59acab22699d2796a33447fed139553"
+        },
+        "frame": {
+          "triangles": 480,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.075503826141357,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "50ffbbbf236d38be76b5041db777fa3a3fba6e1d99d4d9608608b68e13a1fabb"
+        },
+        "damaged": {
+          "triangles": 321,
+          "vertices": 643,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.129876613616943,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e7fbb41daadb6f7c65f9b53a90f575d610a7ca1e752c81203c7720dbcca3a0c"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.800000011920929,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d71bc2b51e2728af840808e34f59642133ab4ef77374ccc70c404926908686d7"
+        }
+      }
+    },
+    {
+      "id": "BLD-000895",
+      "name": "Masonry Knowledge Archive",
+      "geometry_signature": "Masonry heavy tall vaulted archive and transverse low vault, civic colonnade",
+      "material": "shared knowledge archive natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000895 Masonry Knowledge Archive",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000895_MASTER",
+          "triangles": 506,
+          "vertices": 1000
+        },
+        "R0": {
+          "object": "BLD-000895_R0",
+          "triangles": 506,
+          "vertices": 1000
+        },
+        "R1": {
+          "object": "BLD-000895_R1",
+          "triangles": 400,
+          "vertices": 794
+        },
+        "R2": {
+          "object": "BLD-000895_R2",
+          "triangles": 148,
+          "vertices": 296
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000895_frame",
+          "triangles": 480
+        },
+        "damaged": {
+          "object": "BLD-000895_damaged",
+          "triangles": 404
+        },
+        "ruined": {
+          "object": "BLD-000895_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 506,
+          "vertices": 1000,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.932000160217285,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "683d306ce6122b4a4ecefbe41a2e37ca63329c53eddc6df6b5229737a67af179"
+        },
+        "R1": {
+          "triangles": 400,
+          "vertices": 794,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.868764877319336,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2b97a9fce12a0812a4b813eae3cbc422b1f54db528c4573970af50c1c8ac28d"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 296,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.758904933929443,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e902deb3bb9e73f4c8306a28e342fa26b74041bc51235919629de13c98f62a2c"
+        },
+        "frame": {
+          "triangles": 480,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.733336448669434,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7f84ee2640bf206c4382ccff418bc6b87ce9cc54d61fa23c8b7ec81a6ed93f2"
+        },
+        "damaged": {
+          "triangles": 404,
+          "vertices": 804,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.868764877319336,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "332dc78f445aaedf061ea6e22c0de98474f4f30f969bf54689118f60688c9dc4"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            0.800000011920929,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0a9d782be6f94f028dd07f6434f8f842a297b78b27063a982964796a368231f9"
+        }
+      }
+    },
+    {
+      "id": "BLD-000896",
+      "name": "Metallurgy Knowledge Archive",
+      "geometry_signature": "Metallurgy stepped closed archive structure and flat records annex, no production equipment",
+      "material": "shared knowledge archive natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000896 Metallurgy Knowledge Archive",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000896_MASTER",
+          "triangles": 406,
+          "vertices": 812
+        },
+        "R0": {
+          "object": "BLD-000896_R0",
+          "triangles": 406,
+          "vertices": 812
+        },
+        "R1": {
+          "object": "BLD-000896_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-000896_R2",
+          "triangles": 160,
+          "vertices": 320
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000896_frame",
+          "triangles": 480
+        },
+        "damaged": {
+          "object": "BLD-000896_damaged",
+          "triangles": 360
+        },
+        "ruined": {
+          "object": "BLD-000896_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 406,
+          "vertices": 812,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            6.204999923706055,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9ee5f0da07c6716b075939d36ea19f625a565b337ffbb68675e9ca3cbc7200bd"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            6.204999923706055,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8f2d947bd0065cd8a679995f5049d5750f292023aa6b6a526f01ece89df178bd"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 320,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            6.204999923706055,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a508055191baf090686963722c6d0ace1d9385a50752d5ac1799111eab0e7429"
+        },
+        "frame": {
+          "triangles": 480,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            4.9333367347717285,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3bdc788da3afe26c126dba290fe26efbcbf2674422008228e5448707e633bc0"
+        },
+        "damaged": {
+          "triangles": 360,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            6.204999923706055,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7c7458108eccd03800a8fc8fb2bfcdb49f89f09e77eabf9caa57a3cbb328f9fb"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            0.800000011920929,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "594b9773368040b579feed2913410d1151e7b3715574790776a9a0f5c6eb3537"
+        }
+      }
+    },
+    {
+      "id": "BLD-000897",
+      "name": "Navigation Knowledge Archive",
+      "geometry_signature": "Navigation raised narrow archive tower and long hipped civic pavilion, terrace",
+      "material": "shared knowledge archive natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000897 Navigation Knowledge Archive",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000897_MASTER",
+          "triangles": 494,
+          "vertices": 990
+        },
+        "R0": {
+          "object": "BLD-000897_R0",
+          "triangles": 494,
+          "vertices": 990
+        },
+        "R1": {
+          "object": "BLD-000897_R1",
+          "triangles": 396,
+          "vertices": 794
+        },
+        "R2": {
+          "object": "BLD-000897_R2",
+          "triangles": 170,
+          "vertices": 342
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000897_frame",
+          "triangles": 492
+        },
+        "damaged": {
+          "object": "BLD-000897_damaged",
+          "triangles": 397
+        },
+        "ruined": {
+          "object": "BLD-000897_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 494,
+          "vertices": 990,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            7.360000133514404,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "250e8e420175e08ffc8793dabe3815ee7d85cf8619090c785108c35546f3489f"
+        },
+        "R1": {
+          "triangles": 396,
+          "vertices": 794,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            7.360000133514404,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6733aaae538cf60002fc9221acd33ed7cc950b5127abb09803bc06cdbdb25723"
+        },
+        "R2": {
+          "triangles": 170,
+          "vertices": 342,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            7.360000133514404,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "322e7aebd4c2f75a26bff3f2b975311fbd62694bb639d6b8d326c1b44af374b8"
+        },
+        "frame": {
+          "triangles": 492,
+          "vertices": 960,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            6.523475170135498,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f608705613c9a5f81964245da53c40f31ba217b237d87243942bf0ff3d39ad1"
+        },
+        "damaged": {
+          "triangles": 397,
+          "vertices": 797,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            7.360000133514404,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ffe34ffcbd6d4f54b8fc50ba97247e4a7063235ad163e4daebe3dce463be8639"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            0.800000011920929,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4eb89a37d4f8e8abbdc123466e34f59306c67f698863e78bde2b3744e4a9020f"
+        }
+      }
+    },
+    {
+      "id": "BLD-000898",
+      "name": "Medicine Knowledge Archive",
+      "geometry_signature": "Medicine paired pale hipped/gabled records wings and little polygonal reception, planted court",
+      "material": "shared knowledge archive natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000898 Medicine Knowledge Archive",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000898_MASTER",
+          "triangles": 562,
+          "vertices": 1122
+        },
+        "R0": {
+          "object": "BLD-000898_R0",
+          "triangles": 562,
+          "vertices": 1122
+        },
+        "R1": {
+          "object": "BLD-000898_R1",
+          "triangles": 418,
+          "vertices": 844
+        },
+        "R2": {
+          "object": "BLD-000898_R2",
+          "triangles": 140,
+          "vertices": 288
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000898_frame",
+          "triangles": 444
+        },
+        "damaged": {
+          "object": "BLD-000898_damaged",
+          "triangles": 391
+        },
+        "ruined": {
+          "object": "BLD-000898_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 562,
+          "vertices": 1122,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            6.084895610809326,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb1a166b672124687aa4f58b6c7a2de6b9a1a2e957ce6d1f372e9e844439aa62"
+        },
+        "R1": {
+          "triangles": 418,
+          "vertices": 844,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            6.082576274871826,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84bda533df964bc0286bdadbc547a6aa976176130d7b4785e925c9f2c5a99c10"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            6.079386234283447,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21670b0f861cdbe3c92bc1248192a61db61ef01091cc0b4599e8c54eff970f6b"
+        },
+        "frame": {
+          "triangles": 444,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            4.733336448669434,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "659d9310abb79a3a2375e9707ac5c2fc9cd775f98ae35f7124b5d74ee8a9b5eb"
+        },
+        "damaged": {
+          "triangles": 391,
+          "vertices": 789,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            6.079386234283447,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ddd89d69d80fcf1c91df47c625ff3c2de41d4dde71293031a8a415c07ef7aaa"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            0.800000011920929,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c52dbaa3e04fae3402b1a0e0c10100b5ca4fc947cfeeff81f664363921f89a4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000899",
+      "name": "Engineering Knowledge Archive",
+      "geometry_signature": "Engineering monitor roof record block and tall stepped archive wing, covered civic forecourt",
+      "material": "shared knowledge archive natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000899 Engineering Knowledge Archive",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000899_MASTER",
+          "triangles": 528,
+          "vertices": 1056
+        },
+        "R0": {
+          "object": "BLD-000899_R0",
+          "triangles": 528,
+          "vertices": 1056
+        },
+        "R1": {
+          "object": "BLD-000899_R1",
+          "triangles": 450,
+          "vertices": 900
+        },
+        "R2": {
+          "object": "BLD-000899_R2",
+          "triangles": 192,
+          "vertices": 384
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000899_frame",
+          "triangles": 480
+        },
+        "damaged": {
+          "object": "BLD-000899_damaged",
+          "triangles": 462
+        },
+        "ruined": {
+          "object": "BLD-000899_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 528,
+          "vertices": 1056,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.804999828338623,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b17b4d047ed5e3bb3ab539d164154f973e0cde32660f9afc5050a9c1cf263d4"
+        },
+        "R1": {
+          "triangles": 450,
+          "vertices": 900,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.804999828338623,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6121f3f88bfc0a8e4e6e6cfebc622f425c290678cb833a3204561e821e5cc13"
+        },
+        "R2": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.804999828338623,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "817894645608c561ccb6628c239b9b87433e0dfc5199f44941439a9febf34996"
+        },
+        "frame": {
+          "triangles": 480,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.533336639404297,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "116a63b9b5e36721dd532302468ca393e069d629dedcd7849833d67283073b35"
+        },
+        "damaged": {
+          "triangles": 462,
+          "vertices": 924,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.804999828338623,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df863ba0a9d3a6984a4b77f0af97dbf87cd8f3046d4957be9fe0026251b48c9b"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            0.800000011920929,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7427bc1a0310c24cb28ca29863a965bac04031fef4955087f16f0b6cee01b821"
+        }
+      }
+    },
+    {
+      "id": "BLD-000900",
+      "name": "Computing Knowledge Archive",
+      "geometry_signature": "Computing modern faceted archive with flat opaque wing and sheltered civic terrace",
+      "material": "shared knowledge archive natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000900 Computing Knowledge Archive",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000900_MASTER",
+          "triangles": 466,
+          "vertices": 932
+        },
+        "R0": {
+          "object": "BLD-000900_R0",
+          "triangles": 466,
+          "vertices": 932
+        },
+        "R1": {
+          "object": "BLD-000900_R1",
+          "triangles": 340,
+          "vertices": 680
+        },
+        "R2": {
+          "object": "BLD-000900_R2",
+          "triangles": 146,
+          "vertices": 292
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000900_frame",
+          "triangles": 492
+        },
+        "damaged": {
+          "object": "BLD-000900_damaged",
+          "triangles": 340
+        },
+        "ruined": {
+          "object": "BLD-000900_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 466,
+          "vertices": 932,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.019999980926514,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c589f1b62413432f8d42639c024236b5243a0b1bdadb5275b8eca5b008229d8"
+        },
+        "R1": {
+          "triangles": 340,
+          "vertices": 680,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.019999980926514,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd29caa17b6fd460a100e79d1c9d3ee5d3742f82eb82fbf8c69597935183f473"
+        },
+        "R2": {
+          "triangles": 146,
+          "vertices": 292,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.019999980926514,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f28808d0ad857c07a06d07dc364c49c4986f35d39b1fd78374139a61e3dac1cd"
+        },
+        "frame": {
+          "triangles": 492,
+          "vertices": 960,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.116257667541504,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f57b97d02e8fbadd3dbe805c02efaaecf5dee0c9938b4cbcda83023965f8dea"
+        },
+        "damaged": {
+          "triangles": 340,
+          "vertices": 680,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            6.019999980926514,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7fa30c053b36c3455442e5eb7665d69c7b41c0b195a417a9cbcc6153343a4854"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            0.800000011920929,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b14ba7e85a64d2e28430e9dd24b1cdc263ae8d346e385a85585b8ca318f0f8b"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 33 x 25 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000891\u2013000900",
+    "design_scope": "Exterior only; education-specialization knowledge archive architecture, exterior seating, planted courts and art-only study/craft props; no functional equipment, instruction or interiors."
+  },
+  "map_atlas": {
+    "file": "Knowledge_Archives_090_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000891": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000892": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000893": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000894": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000895": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000896": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000897": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000898": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000899": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000900": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

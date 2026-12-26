@@ -1,0 +1,1573 @@
+{
+  "pack": "Learning Halls 088",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000871",
+      "name": "Literacy Learning Hall",
+      "geometry_signature": "Literacy large hipped public learning hall and prominent timber entrance portico, reading court",
+      "material": "shared learning hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000871 Literacy Learning Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000871_MASTER",
+          "triangles": 966,
+          "vertices": 1922
+        },
+        "R0": {
+          "object": "BLD-000871_R0",
+          "triangles": 942,
+          "vertices": 1874
+        },
+        "R1": {
+          "object": "BLD-000871_R1",
+          "triangles": 384,
+          "vertices": 770
+        },
+        "R2": {
+          "object": "BLD-000871_R2",
+          "triangles": 128,
+          "vertices": 258
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000871_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-000871_damaged",
+          "triangles": 315
+        },
+        "ruined": {
+          "object": "BLD-000871_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 942,
+          "vertices": 1874,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.25488805770874,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0acc85b5fa2a423710cba25273b17b1a0b4d155990f43b46737297a099739cbe"
+        },
+        "R1": {
+          "triangles": 384,
+          "vertices": 770,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.254326820373535,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c7cb1370bf4de9a273247cf8f4a90d06b975f218f170a72e4c72ac2ba18e810"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 258,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.254326820373535,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8a1bd04a16e0384eac35ef51668862eb967da32532fd2c70820371284b9bf345"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            3.8233532905578613,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5206bb84f741651ee555a5783e3a6519f91136b8d36ced4684ce0aaa5e049a0b"
+        },
+        "damaged": {
+          "triangles": 315,
+          "vertices": 633,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            5.254326820373535,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7c3a28ad85e8eadc3f456cafc14b6c7f0fe5910dd9a7f19ca2293932c9157276"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            13.0,
+            0.7699999809265137,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4e5edc26d2e20da5ff00c5fd650037848891205e01b7ac0c5a22a7158341ec18"
+        }
+      }
+    },
+    {
+      "id": "BLD-000872",
+      "name": "Numeracy Learning Hall",
+      "geometry_signature": "Numeracy octagonal lecture rotunda and enclosed gabled wing with portico",
+      "material": "shared learning hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000872 Numeracy Learning Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000872_MASTER",
+          "triangles": 774,
+          "vertices": 1558
+        },
+        "R0": {
+          "object": "BLD-000872_R0",
+          "triangles": 774,
+          "vertices": 1558
+        },
+        "R1": {
+          "object": "BLD-000872_R1",
+          "triangles": 516,
+          "vertices": 1042
+        },
+        "R2": {
+          "object": "BLD-000872_R2",
+          "triangles": 192,
+          "vertices": 392
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000872_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-000872_damaged",
+          "triangles": 454
+        },
+        "ruined": {
+          "object": "BLD-000872_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 774,
+          "vertices": 1558,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            6.818999767303467,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ae7d01d9e6e21483be5fa4719a8b045bd311c1449fad5f8d4c17b66fa66d6b67"
+        },
+        "R1": {
+          "triangles": 516,
+          "vertices": 1042,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            6.818999767303467,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "66433c1357e756aee014e22518266914c42ae828c90b424e68ed51346d12f1db"
+        },
+        "R2": {
+          "triangles": 192,
+          "vertices": 392,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            6.818999767303467,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a7236e9bb1f2f8a6f73513b5c253224b00e500b8d8c110fcbb36f3b1cdde675"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.010000228881836,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ef5ba160adb14dda988036a6db14fe50ba86076dc245c011126bfdf28db9fce"
+        },
+        "damaged": {
+          "triangles": 454,
+          "vertices": 920,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            6.818999767303467,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b81c8de1af99df14531d726f678cf13aeed2063eff0f1366b12c0e4109bf218"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.7699999809265137,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "62371b78422fee14bb3c09702949ef3063725ad9dd8b598017aec2128e5f55ef"
+        }
+      }
+    },
+    {
+      "id": "BLD-000873",
+      "name": "Agronomy Learning Hall",
+      "geometry_signature": "Agronomy taller hipped institutional hall and two lowered perpendicular wings landscaped courtyard",
+      "material": "shared learning hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000873 Agronomy Learning Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000873_MASTER",
+          "triangles": 1190,
+          "vertices": 2372
+        },
+        "R0": {
+          "object": "BLD-000873_R0",
+          "triangles": 1190,
+          "vertices": 2372
+        },
+        "R1": {
+          "object": "BLD-000873_R1",
+          "triangles": 462,
+          "vertices": 926
+        },
+        "R2": {
+          "object": "BLD-000873_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000873_frame",
+          "triangles": 600
+        },
+        "damaged": {
+          "object": "BLD-000873_damaged",
+          "triangles": 437
+        },
+        "ruined": {
+          "object": "BLD-000873_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1190,
+          "vertices": 2372,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            6.130977153778076,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "55b0d7af2c902f6f77a056dee40c4d0ef1fc15fad10eb95d9f4351fa44474082"
+        },
+        "R1": {
+          "triangles": 462,
+          "vertices": 926,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            6.1288299560546875,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "edd76f15458501f1caf02814e822199fc4ff53b8c754293102abad5a185f54fe"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            6.1288299560546875,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d95cd06b0c09fc27487cba9d2692afe552a8d15bdfe54f716dde22070219f44d"
+        },
+        "frame": {
+          "triangles": 600,
+          "vertices": 1164,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.929562568664551,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "323c3db723e205fe054fd4516511be56db6904ce801323eceeffc0abe1e01002"
+        },
+        "damaged": {
+          "triangles": 437,
+          "vertices": 879,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            6.1288299560546875,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce168d694cdb332249badfe52745daeb69b312e927d0bbbd3f8423ac16041957"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            0.7699999809265137,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a7f4106714b093d3e9b05ff734c9cc84428f50e0d79fd7a21bd9c06706fff08"
+        }
+      }
+    },
+    {
+      "id": "BLD-000874",
+      "name": "Carpentry Learning Hall",
+      "geometry_signature": "Carpentry broad timber monitor roof hall, side hipped block and entrance portico",
+      "material": "shared learning hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000874 Carpentry Learning Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000874_MASTER",
+          "triangles": 2656,
+          "vertices": 5788
+        },
+        "R0": {
+          "object": "BLD-000874_R0",
+          "triangles": 1918,
+          "vertices": 3982
+        },
+        "R1": {
+          "object": "BLD-000874_R1",
+          "triangles": 608,
+          "vertices": 1216
+        },
+        "R2": {
+          "object": "BLD-000874_R2",
+          "triangles": 180,
+          "vertices": 360
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000874_frame",
+          "triangles": 528
+        },
+        "damaged": {
+          "object": "BLD-000874_damaged",
+          "triangles": 595
+        },
+        "ruined": {
+          "object": "BLD-000874_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1918,
+          "vertices": 3982,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.638825416564941,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2245153dd278f9b033df48a27c33045ed87fdd5e5a464026948e5d915f110cc0"
+        },
+        "R1": {
+          "triangles": 608,
+          "vertices": 1216,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.616232395172119,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4e51708d5e581375dc98dbf38738522a84d4e4fe70cc30694026350adc16ef16"
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.616232395172119,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f536a5c104939f1a49f2c712d3e4bc64e457c842f72db085f4a780fa63be16e"
+        },
+        "frame": {
+          "triangles": 528,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            4.237075328826904,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "289c4074d3b4f982efdacfe524e5b06c2018f090b9e61bf110132d68832ef158"
+        },
+        "damaged": {
+          "triangles": 595,
+          "vertices": 1193,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            5.5325117111206055,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f86d11e6c85f0785923854ae6b4890c49babf5dc255b99c2bf95f978100e6e03"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            0.7699999809265137,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ad1b1f6fc949681b9d205c736bd0e11f655d199da129a946361630fa9030f358"
+        }
+      }
+    },
+    {
+      "id": "BLD-000875",
+      "name": "Masonry Learning Hall",
+      "geometry_signature": "Masonry tall vaulted auditorium and transverse stone annex, columned entry",
+      "material": "shared learning hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000875 Masonry Learning Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000875_MASTER",
+          "triangles": 1320,
+          "vertices": 2618
+        },
+        "R0": {
+          "object": "BLD-000875_R0",
+          "triangles": 1236,
+          "vertices": 2450
+        },
+        "R1": {
+          "object": "BLD-000875_R1",
+          "triangles": 386,
+          "vertices": 762
+        },
+        "R2": {
+          "object": "BLD-000875_R2",
+          "triangles": 166,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000875_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-000875_damaged",
+          "triangles": 360
+        },
+        "ruined": {
+          "object": "BLD-000875_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1236,
+          "vertices": 2450,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            5.851507186889648,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "603c6a6255d0f8dc29089d501fbae1725f0f6fe19cbdffe4ed682ae4e7282491"
+        },
+        "R1": {
+          "triangles": 386,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            5.849213123321533,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d1f8a235cb7abe476fdb23b935fc0ffc6764f0b676b067ab0217280ad31c8f9"
+        },
+        "R2": {
+          "triangles": 166,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            5.777448654174805,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b923085a80f7ae2c70fd1347bf6c311f6e4574c11cc200525dca2e60c26262b9"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            4.430251598358154,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7df9f5de8caacbf2cd29a2822df6b2079358563e7a6104d674c8d9518027054c"
+        },
+        "damaged": {
+          "triangles": 360,
+          "vertices": 714,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            5.842427730560303,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63f5c42334f1c03124a32e89dd5dc037d8a3c28033aec65737896f387f18942e"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.0,
+            0.7699999809265137,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc736c9a0bc0d00a7946d1f26cd18c1ee78531e5770b780f18e8e6806fc21c06"
+        }
+      }
+    },
+    {
+      "id": "BLD-000876",
+      "name": "Metallurgy Learning Hall",
+      "geometry_signature": "Metallurgy daylight sawtooth auditorium and high flat teaching facade, no machinery",
+      "material": "shared learning hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000876 Metallurgy Learning Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000876_MASTER",
+          "triangles": 716,
+          "vertices": 1438
+        },
+        "R0": {
+          "object": "BLD-000876_R0",
+          "triangles": 716,
+          "vertices": 1438
+        },
+        "R1": {
+          "object": "BLD-000876_R1",
+          "triangles": 638,
+          "vertices": 1282
+        },
+        "R2": {
+          "object": "BLD-000876_R2",
+          "triangles": 160,
+          "vertices": 326
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000876_frame",
+          "triangles": 504
+        },
+        "damaged": {
+          "object": "BLD-000876_damaged",
+          "triangles": 612
+        },
+        "ruined": {
+          "object": "BLD-000876_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 716,
+          "vertices": 1438,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.329999923706055,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5ee53e6c8a6167faac71e7a78813b8f13ea229bf2d0a0e063685c6fcb1963282"
+        },
+        "R1": {
+          "triangles": 638,
+          "vertices": 1282,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.329999923706055,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5a31a7d8bb5ef83fee1bf091fe355c7ae5f166fbfb8e4e0b08b382fcfabda11"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 326,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.329999923706055,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d5c9ba23de82842aae37a9d5036f958a666bdcd93b9bf76e58fea3d45d1cb80"
+        },
+        "frame": {
+          "triangles": 504,
+          "vertices": 984,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            4.979562282562256,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48e6de765207d869fa133a5a54714ced9c3e41dd138f315c9412eff5d7fb2783"
+        },
+        "damaged": {
+          "triangles": 612,
+          "vertices": 1230,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            5.329999923706055,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29b31d0f2cc59546df416da283ec7c7ba2a9de8594e0e677a5ad5af824869a62"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            0.7699999809265137,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a5f2e368370f1c72c341a8563bc51a2cb5b003fdd6e89ac1aca266d83ca0e59"
+        }
+      }
+    },
+    {
+      "id": "BLD-000877",
+      "name": "Navigation Learning Hall",
+      "geometry_signature": "Navigation high observation pavilion and two-level hipped academic block with academic terrace",
+      "material": "shared learning hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000877 Navigation Learning Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000877_MASTER",
+          "triangles": 846,
+          "vertices": 1694
+        },
+        "R0": {
+          "object": "BLD-000877_R0",
+          "triangles": 846,
+          "vertices": 1694
+        },
+        "R1": {
+          "object": "BLD-000877_R1",
+          "triangles": 584,
+          "vertices": 1170
+        },
+        "R2": {
+          "object": "BLD-000877_R2",
+          "triangles": 186,
+          "vertices": 374
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000877_frame",
+          "triangles": 492
+        },
+        "damaged": {
+          "object": "BLD-000877_damaged",
+          "triangles": 549
+        },
+        "ruined": {
+          "object": "BLD-000877_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 846,
+          "vertices": 1694,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            7.260000228881836,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "325edb3fff70150d36a45c9b0c727d2fa739b1d8664e1a68400307094cd91ccf"
+        },
+        "R1": {
+          "triangles": 584,
+          "vertices": 1170,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            7.260000228881836,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ca2d074e6364bb1fbde7078205370fa73891bfd728a738a43d7051d5476db306"
+        },
+        "R2": {
+          "triangles": 186,
+          "vertices": 374,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            7.260000228881836,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b4af430aa2fda011982b7b7dfc82a056139ced7e9feb934d46a4114fd2eafc1"
+        },
+        "frame": {
+          "triangles": 492,
+          "vertices": 960,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            6.42347526550293,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12478f2daf78ec131f22b444f8f5319e19a90c867790ea10e729a6f61c98f241"
+        },
+        "damaged": {
+          "triangles": 549,
+          "vertices": 1101,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            7.260000228881836,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f7665bf28cc03cf8681ee18588a7c3d2128b7d8c15145585ec7dee070d00e2b"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -15.5,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            15.5,
+            0.7699999809265137,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef5a8e3b2e05d301523d7810584d0e3b560b62227f28efbb27d5e348f1a3430a"
+        }
+      }
+    },
+    {
+      "id": "BLD-000878",
+      "name": "Medicine Learning Hall",
+      "geometry_signature": "Medicine hipped lecture wing and polygonal seminar block, sheltered garden court",
+      "material": "shared learning hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000878 Medicine Learning Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000878_MASTER",
+          "triangles": 794,
+          "vertices": 1588
+        },
+        "R0": {
+          "object": "BLD-000878_R0",
+          "triangles": 794,
+          "vertices": 1588
+        },
+        "R1": {
+          "object": "BLD-000878_R1",
+          "triangles": 536,
+          "vertices": 1082
+        },
+        "R2": {
+          "object": "BLD-000878_R2",
+          "triangles": 166,
+          "vertices": 340
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000878_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-000878_damaged",
+          "triangles": 473
+        },
+        "ruined": {
+          "object": "BLD-000878_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 794,
+          "vertices": 1588,
+          "materials": 1,
+          "min_meters": [
+            -16.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.0,
+            6.427546977996826,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab90ba9a4362805a33282c1f289bcd64f183d35fbedceb817768d661e5c76a77"
+        },
+        "R1": {
+          "triangles": 536,
+          "vertices": 1082,
+          "materials": 1,
+          "min_meters": [
+            -16.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.0,
+            6.427546977996826,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f652397db4041a5e121884beab4280177f10d697ae285bd637978744285fd8c"
+        },
+        "R2": {
+          "triangles": 166,
+          "vertices": 340,
+          "materials": 1,
+          "min_meters": [
+            -16.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.0,
+            6.427546977996826,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4eaa2035caf67522d377164aa7882e6ab44852bbcc8e3b4fd683fb3093e3e8cf"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -16.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.0,
+            5.029562473297119,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "62640bdab892a15761d6671834fab5cce5ab3674508ca8c580db061e2af68792"
+        },
+        "damaged": {
+          "triangles": 473,
+          "vertices": 955,
+          "materials": 1,
+          "min_meters": [
+            -16.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.0,
+            6.427546977996826,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9a6a102865650769c4ecb0671d30de27619434b658eb3d70f86adc3dfb98eccc"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -16.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.0,
+            0.7699999809265137,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc4fd340cf055dc4b8a631b2c164474a08a915886122f456c789786fbf60afcc"
+        }
+      }
+    },
+    {
+      "id": "BLD-000879",
+      "name": "Engineering Learning Hall",
+      "geometry_signature": "Engineering stepped roof learning hall and tall glazed administration wing, broad entry",
+      "material": "shared learning hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000879 Engineering Learning Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000879_MASTER",
+          "triangles": 702,
+          "vertices": 1404
+        },
+        "R0": {
+          "object": "BLD-000879_R0",
+          "triangles": 702,
+          "vertices": 1404
+        },
+        "R1": {
+          "object": "BLD-000879_R1",
+          "triangles": 624,
+          "vertices": 1248
+        },
+        "R2": {
+          "object": "BLD-000879_R2",
+          "triangles": 174,
+          "vertices": 348
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000879_frame",
+          "triangles": 504
+        },
+        "damaged": {
+          "object": "BLD-000879_damaged",
+          "triangles": 600
+        },
+        "ruined": {
+          "object": "BLD-000879_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 702,
+          "vertices": 1404,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.519999980926514,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb21339a88048f77e37cf8c0a60eabc0eecc5611c0c615c128a19af047a6d0a1"
+        },
+        "R1": {
+          "triangles": 624,
+          "vertices": 1248,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.519999980926514,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2cf569cc95cf2b06d8ad661b8f5fb16f04549244336ec493a7db19e0a5177ca9"
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.519999980926514,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f041c190d86b1fc9e59690ce3b6a1e68c453284c4fbe904227d8048707e5bc9d"
+        },
+        "frame": {
+          "triangles": 504,
+          "vertices": 984,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.429562568664551,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b84a34fb255d43c526836a669bb380b65ab9aa354939575424fe672dfa7c5580"
+        },
+        "damaged": {
+          "triangles": 600,
+          "vertices": 1200,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.519999980926514,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e61f32d7761ed8455f822c44e68c01f2922fb21e7b12c2434d9df6ad78a58cb"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            0.7699999809265137,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6c8ecf4994c693ba30ae871709d1c50a8b74fe132d7e342efad542669baa745"
+        }
+      }
+    },
+    {
+      "id": "BLD-000880",
+      "name": "Computing Learning Hall",
+      "geometry_signature": "Computing faceted modern auditorium and angular annex, covered academic arrival",
+      "material": "shared learning hall natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000880 Computing Learning Hall",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000880_MASTER",
+          "triangles": 398,
+          "vertices": 792
+        },
+        "R0": {
+          "object": "BLD-000880_R0",
+          "triangles": 398,
+          "vertices": 792
+        },
+        "R1": {
+          "object": "BLD-000880_R1",
+          "triangles": 392,
+          "vertices": 780
+        },
+        "R2": {
+          "object": "BLD-000880_R2",
+          "triangles": 168,
+          "vertices": 332
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000880_frame",
+          "triangles": 492
+        },
+        "damaged": {
+          "object": "BLD-000880_damaged",
+          "triangles": 342
+        },
+        "ruined": {
+          "object": "BLD-000880_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 398,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.96999979019165,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "83d6f402cecb97d8d59eb9687cabbe690f1656b9d54236e7368d5ffd5280a1cd"
+        },
+        "R1": {
+          "triangles": 392,
+          "vertices": 780,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.96999979019165,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a65110ed0b3394235379f434642c8e76e6a1b17335fdf778558fc4f0daa795fe"
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 332,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.96999979019165,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6e57568c5a7b9fdf80df26fe2958eec762c5c6511535ac2ddf415f4c8b4ea15"
+        },
+        "frame": {
+          "triangles": 492,
+          "vertices": 960,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.066257476806641,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e46c12ab720a143723eea89b45977513f2ffd864924030c0a8909a5df8661d6"
+        },
+        "damaged": {
+          "triangles": 342,
+          "vertices": 680,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            5.96999979019165,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "190da7290e3280994dcc9222d92ce752f0d254c90aa94fdab8ba9df8a2bffa2f"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -16.5,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            16.5,
+            0.7699999809265137,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42124d15b762be384054ac1edebe6d1073731640eae589d945c083e2779d5424"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 33 x 25 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000871\u2013000880",
+    "design_scope": "Exterior only; education-specialization learning hall architecture, exterior seating, planted courts and art-only study/craft props; no functional equipment, instruction or interiors."
+  },
+  "map_atlas": {
+    "file": "Learning_Halls_088_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000871": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000872": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000873": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000874": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000875": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000876": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000877": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000878": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000879": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000880": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
