@@ -471,8 +471,10 @@
         },
         "R2": {
           "object": "BLD-000204_R2",
-          "triangles": 358,
-          "vertices": 698
+          "triangles": 240,
+          "vertices": 698,
+          "runtime_triangles": 240,
+          "optimization_from": 358
         }
       },
       "states": {
@@ -525,8 +527,8 @@
           "mesh_sha256": "16e16eddbf59aa722ab228b669fa7943ab22676889535b4cd3cf2deef80f29b1"
         },
         "R2": {
-          "triangles": 358,
-          "vertices": 698,
+          "triangles": 240,
+          "vertices": 634,
           "materials": 1,
           "min_meters": [
             -5.0,
@@ -534,12 +536,12 @@
             -3.700000047683716
           ],
           "max_meters": [
-            5.0,
+            5.000010967254639,
             6.909999847412109,
             3.700000047683716
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "682121fe83be5e3c10d1dc5add324f2f2bd80379c3e902d06ec32b23f40bd644"
+          "mesh_sha256": "d06532cd69d9dca57e9a1c96828b65efc800d5fa807a3431a342326f3278e532"
         },
         "frame": {
           "triangles": 228,
@@ -619,8 +621,10 @@
         },
         "R2": {
           "object": "BLD-000205_R2",
-          "triangles": 418,
-          "vertices": 816
+          "triangles": 240,
+          "vertices": 816,
+          "runtime_triangles": 240,
+          "optimization_from": 418
         }
       },
       "states": {
@@ -673,8 +677,8 @@
           "mesh_sha256": "da77f54838c304984725a7c276db5c63b096c67bbafdeea28b685c3cf985c468"
         },
         "R2": {
-          "triangles": 418,
-          "vertices": 816,
+          "triangles": 240,
+          "vertices": 600,
           "materials": 1,
           "min_meters": [
             -7.408160209655762,
@@ -687,7 +691,7 @@
             5.449999809265137
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "57e75f23ae123b6de111edda8ab467d7917b9ab626ae98864422bc0cc2e44956"
+          "mesh_sha256": "78438cd86613755fa104a3b78a792a485b871160c2ee2a18ecf8f2835f11df8a"
         },
         "frame": {
           "triangles": 228,
@@ -767,8 +771,10 @@
         },
         "R2": {
           "object": "BLD-000206_R2",
-          "triangles": 382,
-          "vertices": 748
+          "triangles": 240,
+          "vertices": 748,
+          "runtime_triangles": 240,
+          "optimization_from": 382
         }
       },
       "states": {
@@ -821,8 +827,8 @@
           "mesh_sha256": "e2b77447de3d7b95c2e61d28493301088e1422e7ab96b246b7f89f0c136da0eb"
         },
         "R2": {
-          "triangles": 382,
-          "vertices": 748,
+          "triangles": 240,
+          "vertices": 638,
           "materials": 1,
           "min_meters": [
             -4.711291313171387,
@@ -835,7 +841,7 @@
             3.5075390338897705
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "a3aa0ce138ee50efb1bed35b5fb287ee6d5ac338330c1098a6738b159f6293a2"
+          "mesh_sha256": "791a524b0097e75f476430d1cfc5a6a089f11c29ed971c0d6b27cab5761b4c47"
         },
         "frame": {
           "triangles": 204,
@@ -1063,8 +1069,10 @@
         },
         "R2": {
           "object": "BLD-000208_R2",
-          "triangles": 310,
-          "vertices": 602
+          "triangles": 240,
+          "vertices": 602,
+          "runtime_triangles": 240,
+          "optimization_from": 310
         }
       },
       "states": {
@@ -1117,21 +1125,21 @@
           "mesh_sha256": "dc4921a9ca391b21d4cd6b9c4cb5f62b8da5ccc17ffbdfbc899dc9ab2e6ff191"
         },
         "R2": {
-          "triangles": 310,
-          "vertices": 602,
+          "triangles": 240,
+          "vertices": 640,
           "materials": 1,
           "min_meters": [
-            -3.950000047683716,
+            -3.9500133991241455,
             0.010952548123896122,
             -3.049999952316284
           ],
           "max_meters": [
             3.950000047683716,
-            4.105892658233643,
+            4.102834701538086,
             3.049999952316284
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "6a9a20cfb0e342db2445de0fa2c188d0c796aa43e1cd56afdf129a7daa77ec72"
+          "mesh_sha256": "0db2570ba2662050d3a81039ae8b1197db4d36859ae871709816a4de380c2a3c"
         },
         "frame": {
           "triangles": 252,
@@ -1211,8 +1219,10 @@
         },
         "R2": {
           "object": "BLD-000209_R2",
-          "triangles": 384,
-          "vertices": 756
+          "triangles": 240,
+          "vertices": 756,
+          "runtime_triangles": 240,
+          "optimization_from": 384
         }
       },
       "states": {
@@ -1265,8 +1275,8 @@
           "mesh_sha256": "fabc61aef3ef6c616de3e019f0744cd70ce3c9daa604e6b815c171dd92fb0037"
         },
         "R2": {
-          "triangles": 384,
-          "vertices": 756,
+          "triangles": 240,
+          "vertices": 636,
           "materials": 1,
           "min_meters": [
             -4.30544900894165,
@@ -1275,11 +1285,11 @@
           ],
           "max_meters": [
             4.306825637817383,
-            3.978853702545166,
+            3.968749761581421,
             3.8440001010894775
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "00f793ce44bca075e8da776ffa16bcd36d9b3660f46070af2f59e085dcfbbe57"
+          "mesh_sha256": "23034588f79da0ccf08c6e9521c9a2067f862507f14f6bd87b0a31d7046dd715"
         },
         "frame": {
           "triangles": 204,
@@ -1354,13 +1364,17 @@
         },
         "R1": {
           "object": "BLD-000210_R1",
-          "triangles": 1048,
-          "vertices": 2060
+          "triangles": 768,
+          "vertices": 2060,
+          "runtime_triangles": 768,
+          "optimization_from": 1048
         },
         "R2": {
           "object": "BLD-000210_R2",
-          "triangles": 460,
-          "vertices": 900
+          "triangles": 239,
+          "vertices": 900,
+          "runtime_triangles": 236,
+          "optimization_from": 460
         }
       },
       "states": {
@@ -1396,8 +1410,8 @@
           "mesh_sha256": "668298f95043a9ba285bd96f8e888b4700e274133d879d8369b76354199cdbc9"
         },
         "R1": {
-          "triangles": 1048,
-          "vertices": 2060,
+          "triangles": 768,
+          "vertices": 1892,
           "materials": 1,
           "min_meters": [
             -8.384849548339844,
@@ -1410,24 +1424,24 @@
             6.26800012588501
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "8efdea9060469b1e3796fd81f09f96a893681bd770e50df037ddb32737b0fa62"
+          "mesh_sha256": "8971ee16b4101e031ed6171e81c8b5c6371d564c9e1ae5c90101373e81318a72"
         },
         "R2": {
-          "triangles": 460,
-          "vertices": 900,
+          "triangles": 236,
+          "vertices": 584,
           "materials": 1,
           "min_meters": [
-            -8.393463134765625,
+            -8.391050338745117,
             -0.010673564858734608,
-            -6.1406450271606445
+            -6.135061740875244
           ],
           "max_meters": [
-            8.378493309020996,
+            8.377850532531738,
             6.570000171661377,
             6.1376633644104
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "e4b227cf92b7271a289fdcf75bab692691b1df16e1835164f0d92f1541812d59"
+          "mesh_sha256": "05d4e5ff20e7e192e549b5d4931f56c493e8fead6e2092d65437adce89c9bfcc"
         },
         "frame": {
           "triangles": 252,
@@ -1491,7 +1505,16 @@
     "degenerate_triangles": 0,
     "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
     "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
-    "state_visual_review": "Actual frame/damaged/ruined contact sheet reviewed with source master and Android R0; static exterior silhouettes only, no functional process or interior machinery."
+    "state_visual_review": "Actual frame/damaged/ruined contact sheet reviewed with source master and Android R0; static exterior silhouettes only, no functional process or interior machinery.",
+    "distance_lod_optimization": {
+      "optimized_meshes": 7,
+      "untouched_meshes_verified_exact": 53,
+      "actual_godot_import": "exact triangle matching for all meshes",
+      "original_source_master_preserved": true,
+      "visual_proof": "Before vs actual round-trip GLB, 2 orthographic views per changed mesh. Per-mesh details in distance_lod_validation.",
+      "android_fps": "not measured",
+      "proof_file": "distance_lod_021_comparison.jpg"
+    }
   },
   "map_atlas": {
     "file": "Metallurgy_Furnace_021_map.png",
@@ -1560,5 +1583,196 @@
       ]
     },
     "source": "actual rendered R0 transparent background"
-  }
+  },
+  "distance_lod_validation": [
+    {
+      "asset_id": "BLD-000210",
+      "source": "BLD-000210_R1",
+      "optimized": "BLD-000210_R1_OPT",
+      "source_triangles": 1048,
+      "triangles": 768,
+      "target": 800,
+      "glb_triangles": 768,
+      "godot_triangles": 768,
+      "degenerate": 0,
+      "mesh_sha256": "8971ee16b4101e031ed6171e81c8b5c6371d564c9e1ae5c90101373e81318a72",
+      "material_count": 1,
+      "vertex_count": 1892,
+      "views": [
+        {
+          "silhouette_iou": 1.0,
+          "mean_rgb_error": 0.00058
+        },
+        {
+          "silhouette_iou": 1.0,
+          "mean_rgb_error": 0.00136
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000204",
+      "source": "BLD-000204_R2",
+      "optimized": "BLD-000204_R2_OPT",
+      "source_triangles": 358,
+      "triangles": 240,
+      "target": 250,
+      "glb_triangles": 240,
+      "godot_triangles": 240,
+      "degenerate": 0,
+      "mesh_sha256": "d06532cd69d9dca57e9a1c96828b65efc800d5fa807a3431a342326f3278e532",
+      "material_count": 1,
+      "vertex_count": 634,
+      "views": [
+        {
+          "silhouette_iou": 0.99828,
+          "mean_rgb_error": 0.00355
+        },
+        {
+          "silhouette_iou": 0.9982,
+          "mean_rgb_error": 0.00361
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000205",
+      "source": "BLD-000205_R2",
+      "optimized": "BLD-000205_R2_OPT",
+      "source_triangles": 418,
+      "triangles": 240,
+      "target": 250,
+      "glb_triangles": 240,
+      "godot_triangles": 240,
+      "degenerate": 0,
+      "mesh_sha256": "78438cd86613755fa104a3b78a792a485b871160c2ee2a18ecf8f2835f11df8a",
+      "material_count": 1,
+      "vertex_count": 600,
+      "views": [
+        {
+          "silhouette_iou": 0.99958,
+          "mean_rgb_error": 0.00611
+        },
+        {
+          "silhouette_iou": 0.99827,
+          "mean_rgb_error": 0.00606
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000206",
+      "source": "BLD-000206_R2",
+      "optimized": "BLD-000206_R2_OPT",
+      "source_triangles": 382,
+      "triangles": 240,
+      "target": 250,
+      "glb_triangles": 240,
+      "godot_triangles": 240,
+      "degenerate": 0,
+      "mesh_sha256": "791a524b0097e75f476430d1cfc5a6a089f11c29ed971c0d6b27cab5761b4c47",
+      "material_count": 1,
+      "vertex_count": 638,
+      "views": [
+        {
+          "silhouette_iou": 0.99462,
+          "mean_rgb_error": 0.01635
+        },
+        {
+          "silhouette_iou": 0.99262,
+          "mean_rgb_error": 0.01522
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000208",
+      "source": "BLD-000208_R2",
+      "optimized": "BLD-000208_R2_OPT",
+      "source_triangles": 310,
+      "triangles": 240,
+      "target": 250,
+      "glb_triangles": 240,
+      "godot_triangles": 240,
+      "degenerate": 0,
+      "mesh_sha256": "0db2570ba2662050d3a81039ae8b1197db4d36859ae871709816a4de380c2a3c",
+      "material_count": 1,
+      "vertex_count": 640,
+      "views": [
+        {
+          "silhouette_iou": 0.9989,
+          "mean_rgb_error": 0.00373
+        },
+        {
+          "silhouette_iou": 0.99868,
+          "mean_rgb_error": 0.0035
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000209",
+      "source": "BLD-000209_R2",
+      "optimized": "BLD-000209_R2_OPT",
+      "source_triangles": 384,
+      "triangles": 240,
+      "target": 250,
+      "glb_triangles": 240,
+      "godot_triangles": 240,
+      "degenerate": 0,
+      "mesh_sha256": "23034588f79da0ccf08c6e9521c9a2067f862507f14f6bd87b0a31d7046dd715",
+      "material_count": 1,
+      "vertex_count": 636,
+      "views": [
+        {
+          "silhouette_iou": 0.98493,
+          "mean_rgb_error": 0.01787
+        },
+        {
+          "silhouette_iou": 0.99217,
+          "mean_rgb_error": 0.01805
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000210",
+      "source": "BLD-000210_R2",
+      "optimized": "BLD-000210_R2_OPT",
+      "source_triangles": 460,
+      "triangles": 239,
+      "target": 250,
+      "glb_triangles": 236,
+      "godot_triangles": 236,
+      "degenerate": 0,
+      "mesh_sha256": "05d4e5ff20e7e192e549b5d4931f56c493e8fead6e2092d65437adce89c9bfcc",
+      "material_count": 1,
+      "vertex_count": 584,
+      "views": [
+        {
+          "silhouette_iou": 0.99027,
+          "mean_rgb_error": 0.02506
+        },
+        {
+          "silhouette_iou": 0.99376,
+          "mean_rgb_error": 0.02191
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 3,
+      "pass": true
+    }
+  ]
 }

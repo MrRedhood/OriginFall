@@ -265,15 +265,15 @@
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
 | ✅ | BLD-000131 | Log Sorting Yard | 840 | 364 | 228 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000132 | Timber Drying Shelter | 1808 | 664 | 324 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000132 | Timber Drying Shelter | 1808 | 664 | 238 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000133 | Primitive Wood Splitting Yard | 606 | 292 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000134 | Hand-Sawing Workshop | 1516 | 480 | 312 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000134 | Hand-Sawing Workshop | 1516 | 480 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000135 | Pit-Sawing Station | 210 | 194 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000136 | Water-Powered Sawmill | 2384 | 1268 | 712 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000136 | Water-Powered Sawmill | 2384 | 768 | 221 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000137 | Wind-Powered Sawmill | 984 | 504 | 246 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000138 | Steam-Powered Sawmill | 2078 | 806 | 374 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000138 | Steam-Powered Sawmill | 2078 | 768 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000139 | Electric Sawmill | 1888 | 704 | 212 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000140 | Industrial Timber Processing Complex | 1036 | 788 | 272 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000140 | Industrial Timber Processing Complex | 1036 | 788 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
 [Blender source](../../assets/blender/buildings/Timber_Sawmills_014.blend) · [Runtime GLB](../../assets/runtime/buildings/Timber_Sawmills_014.glb) · [Actual intact contact sheet](../../assets/qa/timber_sawmills_014_contact.jpg) · [Actual condition sheet](../../assets/qa/timber_sawmills_014_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Timber_Sawmills_014_map.png) · [QA manifest](../../assets/qa/timber_sawmills_014_manifest.json) · [Authoring script](../../assets/authoring/timber_sawmills_014.py) · [State QA render](../../assets/authoring/render_timber_sawmills_014_states.py). 10 primary assets; R0 210–2384 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
@@ -286,11 +286,11 @@
 | ✅ | BLD-000142 | Earthen Charcoal Mound | 444 | 242 | 98 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000143 | Clay Charcoal Kiln | 1000 | 278 | 142 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000144 | Brick Charcoal Kiln | 1082 | 280 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000145 | Industrial Charcoal Retort | 1664 | 736 | 372 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000145 | Industrial Charcoal Retort | 1664 | 736 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000146 | Firewood Cutting Yard | 712 | 324 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000147 | Woodchip Production Workshop | 1654 | 694 | 370 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000148 | Wood Pellet Factory | 728 | 616 | 252 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000149 | Wood Ash Collection and Processing Yard | 1258 | 500 | 268 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000147 | Woodchip Production Workshop | 1654 | 694 | 238 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000148 | Wood Pellet Factory | 728 | 616 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000149 | Wood Ash Collection and Processing Yard | 1258 | 500 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000150 | Wood Tar and Pitch Production Kiln | 1314 | 466 | 238 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
 [Blender source](../../assets/blender/buildings/Fuel_Biomass_015.blend) · [Runtime GLB](../../assets/runtime/buildings/Fuel_Biomass_015.glb) · [Actual intact contact sheet](../../assets/qa/fuel_biomass_015_contact.jpg) · [Actual condition sheet](../../assets/qa/fuel_biomass_015_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Fuel_Biomass_015_map.png) · [QA manifest](../../assets/qa/fuel_biomass_015_manifest.json) · [Authoring script](../../assets/authoring/fuel_biomass_015.py) · [State QA render](../../assets/authoring/render_fuel_biomass_015_states.py). 10 primary assets; R0 302–1664 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
@@ -300,16 +300,16 @@
 
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000151 | Primitive Woodworking Shelter | 1054 | 392 | 312 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000152 | Carpenter's Workshop | 1570 | 728 | 372 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000153 | Wooden Tool Workshop | 1156 | 628 | 376 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000154 | Furniture Workshop | 1648 | 770 | 370 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000155 | Wooden Container Workshop | 1512 | 868 | 388 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000156 | Cart and Wagon Workshop | 1516 | 1276 | 980 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000157 | Wooden Boatbuilding Yard | 1726 | 478 | 282 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000158 | Timber Frame Construction Workshop | 1312 | 360 | 300 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000159 | Plywood and Veneer Factory | 844 | 788 | 404 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000160 | Engineered Timber Manufacturing Plant | 568 | 536 | 260 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000151 | Primitive Woodworking Shelter | 1054 | 392 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000152 | Carpenter's Workshop | 1570 | 728 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000153 | Wooden Tool Workshop | 1156 | 628 | 239 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000154 | Furniture Workshop | 1648 | 770 | 238 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000155 | Wooden Container Workshop | 1512 | 768 | 237 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000156 | Cart and Wagon Workshop | 1516 | 766 | 209 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000157 | Wooden Boatbuilding Yard | 1726 | 478 | 238 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000158 | Timber Frame Construction Workshop | 1312 | 360 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000159 | Plywood and Veneer Factory | 844 | 788 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000160 | Engineered Timber Manufacturing Plant | 568 | 536 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
 [Blender source](../../assets/blender/buildings/Woodcraft_Manufacturing_016.blend) · [Runtime GLB](../../assets/runtime/buildings/Woodcraft_Manufacturing_016.glb) · [Actual intact contact sheet](../../assets/qa/woodcraft_manufacturing_016_contact.jpg) · [Actual condition sheet](../../assets/qa/woodcraft_manufacturing_016_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Woodcraft_Manufacturing_016_map.png) · [QA manifest](../../assets/qa/woodcraft_manufacturing_016_manifest.json) · [Authoring script](../../assets/authoring/woodcraft_manufacturing_016.py) · [State QA render](../../assets/authoring/render_woodcraft_manufacturing_016_states.py). 10 primary assets; R0 568–1726 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
@@ -319,12 +319,12 @@
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
 | ✅ | BLD-000161 | Surface Stone Gathering Camp | 592 | 378 | 230 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000162 | River Pebble Collection Station | 1038 | 472 | 272 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000162 | River Pebble Collection Station | 1038 | 472 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000163 | Flint Nodule Gathering Shelter | 498 | 260 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000164 | Obsidian Collection Camp | 1136 | 524 | 364 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000165 | Coastal Cobble Sorting Yard | 1152 | 480 | 336 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000164 | Obsidian Collection Camp | 1136 | 524 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000165 | Coastal Cobble Sorting Yard | 1152 | 480 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000166 | Desert Surface Mineral Camp | 532 | 392 | 224 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000167 | Mountain Scree Collection Shelter | 1092 | 428 | 276 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000167 | Mountain Scree Collection Shelter | 1092 | 428 | 238 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000168 | Clay Hand-Digging Pit | 353 | 335 | 173 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000169 | River Sand Gathering Yard | 1078 | 320 | 248 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000170 | Salt Flat Harvesting Station | 1056 | 358 | 250 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
@@ -336,16 +336,16 @@
 
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000171 | Primitive Bedrock Quarry | 618 | 434 | 274 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000171 | Primitive Bedrock Quarry | 618 | 434 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000172 | Limestone Quarry | 362 | 310 | 218 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000173 | Sandstone Quarry | 374 | 322 | 218 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000174 | Granite Quarry | 766 | 498 | 314 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000174 | Granite Quarry | 766 | 498 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000175 | Marble Quarry | 304 | 256 | 184 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000176 | Slate Quarry | 374 | 322 | 218 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000177 | Basalt Quarry | 778 | 522 | 238 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000178 | Gypsum Extraction Pit | 318 | 216 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000179 | Chalk Quarry | 430 | 330 | 234 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000180 | Industrial Aggregate Quarry | 884 | 604 | 380 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000180 | Industrial Aggregate Quarry | 884 | 604 | 239 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
 [Blender source](../../assets/blender/buildings/Quarry_Exteriors_018.blend) · [Runtime GLB](../../assets/runtime/buildings/Quarry_Exteriors_018.glb) · [Actual intact contact sheet](../../assets/qa/quarry_exteriors_018_contact.jpg) · [Actual condition sheet](../../assets/qa/quarry_exteriors_018_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Quarry_Exteriors_018_map.png) · [QA manifest](../../assets/qa/quarry_exteriors_018_manifest.json) · [Authoring script](../../assets/authoring/quarry_exteriors_018.py) · [State QA render](../../assets/authoring/render_quarry_exteriors_018_states.py). 10 primary assets; R0 304–884 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
@@ -354,13 +354,13 @@
 
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000181 | Alluvial Gold Panning Camp | 1078 | 420 | 272 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000181 | Alluvial Gold Panning Camp | 1078 | 420 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000182 | Shallow Copper Ore Pit | 404 | 264 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000183 | Tin Ore Streamworks | 1126 | 338 | 270 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000183 | Tin Ore Streamworks | 1126 | 338 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000184 | Iron Ore Surface Mine | 478 | 310 | 198 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000185 | Coal Drift Mine | 466 | 326 | 230 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000186 | Primitive Shaft Mine | 1246 | 422 | 322 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000187 | Deep Underground Ore Mine | 576 | 440 | 280 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000186 | Primitive Shaft Mine | 1246 | 422 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000187 | Deep Underground Ore Mine | 576 | 440 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000188 | Open-Pit Metal Mine | 426 | 258 | 134 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000189 | Gemstone Prospecting Station | 513 | 425 | 219 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000190 | Sulfur Collection Station | 480 | 364 | 219 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
@@ -372,16 +372,16 @@
 
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000191 | Ore Sorting Shelter | 1034 | 426 | 278 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000191 | Ore Sorting Shelter | 1034 | 426 | 238 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000192 | Ore Crushing Yard | 572 | 340 | 204 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000193 | Ore Washing Station | 1186 | 394 | 342 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000194 | Gravity Mineral Separation Mill | 1688 | 824 | 428 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000195 | Stonecutting Workshop | 1324 | 476 | 348 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000196 | Stone Polishing Workshop | 1242 | 574 | 338 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000197 | Gravel Screening Yard | 1792 | 768 | 668 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000198 | Clay Refining and Settling Yard | 1174 | 370 | 366 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000199 | Mineral Assay Laboratory | 1520 | 848 | 428 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000200 | Mineral Concentrate Storage Depot | 2132 | 948 | 608 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000193 | Ore Washing Station | 1186 | 394 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000194 | Gravity Mineral Separation Mill | 1688 | 768 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000195 | Stonecutting Workshop | 1324 | 476 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000196 | Stone Polishing Workshop | 1242 | 574 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000197 | Gravel Screening Yard | 1792 | 768 | 228 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000198 | Clay Refining and Settling Yard | 1174 | 370 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000199 | Mineral Assay Laboratory | 1520 | 768 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000200 | Mineral Concentrate Storage Depot | 2132 | 768 | 223 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
 [Blender source](../../assets/blender/buildings/Mineral_Workshops_020.blend) · [Runtime GLB](../../assets/runtime/buildings/Mineral_Workshops_020.glb) · [Actual intact contact sheet](../../assets/qa/mineral_workshops_020_contact.jpg) · [Actual condition sheet](../../assets/qa/mineral_workshops_020_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Mineral_Workshops_020_map.png) · [QA manifest](../../assets/qa/mineral_workshops_020_manifest.json) · [Authoring script](../../assets/authoring/mineral_workshops_020.py) · [State QA render](../../assets/authoring/render_mineral_workshops_020_states.py). 10 primary assets; R0 572–2132 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
@@ -393,13 +393,13 @@
 | ✅ | BLD-000201 | Copper Smelting Furnace | 724 | 190 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000202 | Tin Smelting Furnace | 810 | 294 | 218 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000203 | Bronze Smelting Furnace | 1086 | 292 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000204 | Iron Smelting Furnace | 1690 | 680 | 358 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000205 | Steel Smelting Furnace | 778 | 742 | 418 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000206 | Lead Smelting Furnace | 1498 | 712 | 382 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000204 | Iron Smelting Furnace | 1690 | 680 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000205 | Steel Smelting Furnace | 778 | 742 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000206 | Lead Smelting Furnace | 1498 | 712 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000207 | Zinc Smelting Furnace | 1082 | 242 | 190 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000208 | Silver Smelting Furnace | 1360 | 536 | 310 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000209 | Gold Smelting Furnace | 1336 | 600 | 384 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000210 | Aluminum Smelting Furnace | 1116 | 1048 | 460 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000208 | Silver Smelting Furnace | 1360 | 536 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000209 | Gold Smelting Furnace | 1336 | 600 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000210 | Aluminum Smelting Furnace | 1116 | 768 | 236 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
 [Blender source](../../assets/blender/buildings/Metallurgy_Furnace_021.blend) · [Runtime GLB](../../assets/runtime/buildings/Metallurgy_Furnace_021.glb) · [Actual intact contact sheet](../../assets/qa/metallurgy_furnace_021_contact.jpg) · [Actual condition sheet](../../assets/qa/metallurgy_furnace_021_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Metallurgy_Furnace_021_map.png) · [QA manifest](../../assets/qa/metallurgy_furnace_021_manifest.json) · [Authoring script](../../assets/authoring/metallurgy_furnace_021.py) · [State QA render](../../assets/authoring/render_metallurgy_furnace_021_states.py). 10 primary assets; R0 724–1690 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
@@ -446,6 +446,10 @@ Batch 023 includes [actual intermediate/far LOD comparisons](../../assets/qa/cas
 ### Cross-pack mesh budget audit (230 buildings)
 
 [Machine-readable audited counts and priority queue](building_mesh_budget_audit_230.json). The 230 R0, 230 R1 and 230 R2 records independently have unique recorded geometry hashes, zero recorded degenerate triangles, and all R0 meshes have <=2500 triangles. 22 earlier R1 meshes are above the provisional 800-triangle target and 122 earlier R2 meshes above the 250-triangle target. These are usable checked primary exteriors with lower-LOD budget work outstanding, not proof of finished dense-scene optimization. Refine those earlier representations without changing primary source designs; visually verify after simplification and do not inflate primary counts. Physical 3 GB Android FPS and thermal profiling remain outstanding.
+
+### Distance optimization progress — original batch 014–021 revisions
+
+[Verified revised LOD registry](distance_lod_progress_230.json): 53 earlier distance meshes now meet target (R1/R2 remaining above target: 14/77). The 8 original Blender source packs and GLBs were revised in place, keeping original masters, unaffected runtime mesh hashes, atlas bytes, original IDs and primary counts. Actual Godot import and before/after round-trip renders at two angles confirmed. No additional primary asset count or physical device FPS claim.
 
 ## Verification and next step
 

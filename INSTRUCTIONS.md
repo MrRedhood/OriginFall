@@ -95,6 +95,24 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Casting Foundries intermediate/far LOD QA](assets/qa/casting_foundries_023_lods.jpg), [LOD QA renderer](assets/authoring/render_casting_foundries_023_lods.py) and [230-building mesh budget audit](docs/assets/building_mesh_budget_audit_230.json): revisit listed earlier R1/R2 above budget, preserve originals and verify actual lower-tier silhouette and material; do not count optimization revisions as new primary assets.
 
+- [Distance LOD comparison batch 014](assets/qa/distance_lod_014_comparison.jpg): actual original versus round-trip GLB at two angles; updated original source/GLB and manifest retain the same primary IDs and texture atlas.
+
+- [Distance LOD comparison batch 015](assets/qa/distance_lod_015_comparison.jpg): actual original versus round-trip GLB at two angles; updated original source/GLB and manifest retain the same primary IDs and texture atlas.
+
+- [Distance LOD comparison batch 016](assets/qa/distance_lod_016_comparison.jpg): actual original versus round-trip GLB at two angles; updated original source/GLB and manifest retain the same primary IDs and texture atlas.
+
+- [Distance LOD comparison batch 017](assets/qa/distance_lod_017_comparison.jpg): actual original versus round-trip GLB at two angles; updated original source/GLB and manifest retain the same primary IDs and texture atlas.
+
+- [Distance LOD comparison batch 018](assets/qa/distance_lod_018_comparison.jpg): actual original versus round-trip GLB at two angles; updated original source/GLB and manifest retain the same primary IDs and texture atlas.
+
+- [Distance LOD comparison batch 019](assets/qa/distance_lod_019_comparison.jpg): actual original versus round-trip GLB at two angles; updated original source/GLB and manifest retain the same primary IDs and texture atlas.
+
+- [Distance LOD comparison batch 020](assets/qa/distance_lod_020_comparison.jpg): actual original versus round-trip GLB at two angles; updated original source/GLB and manifest retain the same primary IDs and texture atlas.
+
+- [Distance LOD comparison batch 021](assets/qa/distance_lod_021_comparison.jpg): actual original versus round-trip GLB at two angles; updated original source/GLB and manifest retain the same primary IDs and texture atlas.
+
+- [Distance LOD optimization registry](docs/assets/distance_lod_progress_230.json) and [derivation](assets/authoring/lod_optimization/optimize_lod.py), [actual round-trip renderer](assets/authoring/lod_optimization/render_exported.py), [candidate validation](assets/authoring/lod_optimization/qa_optimized_lod.py), [source integration](assets/authoring/lod_optimization/merge_optimized_lods.py), [preserved-mesh validation](assets/authoring/lod_optimization/validate_merged.py): reproducible tier-only revisions; retain original source IDs and atlas, do not count as new assets.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation

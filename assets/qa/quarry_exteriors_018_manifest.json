@@ -27,8 +27,10 @@
         },
         "R2": {
           "object": "BLD-000171_R2",
-          "triangles": 274,
-          "vertices": 528
+          "triangles": 240,
+          "vertices": 528,
+          "runtime_triangles": 240,
+          "optimization_from": 274
         }
       },
       "states": {
@@ -81,8 +83,8 @@
           "mesh_sha256": "2a8bdeaaa7a6b65fe68bf0b14af5caac85921f940e58839ab4027d3e0c94d4b0"
         },
         "R2": {
-          "triangles": 274,
-          "vertices": 528,
+          "triangles": 240,
+          "vertices": 676,
           "materials": 1,
           "min_meters": [
             -4.51200008392334,
@@ -95,7 +97,7 @@
             3.177000045776367
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "d9e96220e464bf398da290de7737fc0e65a4b99d680c5f58481c2c0d0bffe197"
+          "mesh_sha256": "2a25ec4c81cc5a8ba13868bda1a55a45c8f8a4eb199aebd78e61c6c9964c15c1"
         },
         "frame": {
           "triangles": 300,
@@ -471,8 +473,10 @@
         },
         "R2": {
           "object": "BLD-000174_R2",
-          "triangles": 314,
-          "vertices": 606
+          "triangles": 240,
+          "vertices": 606,
+          "runtime_triangles": 240,
+          "optimization_from": 314
         }
       },
       "states": {
@@ -525,8 +529,8 @@
           "mesh_sha256": "c34b10f77900e2c7c72288d7eeb92b94bca369c2361079ac9e3089380f217801"
         },
         "R2": {
-          "triangles": 314,
-          "vertices": 606,
+          "triangles": 240,
+          "vertices": 695,
           "materials": 1,
           "min_meters": [
             -6.34499979019165,
@@ -539,7 +543,7 @@
             4.321000099182129
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "915f361205156e86e7b0c0c347d54dd289856bf65a05a5027fbf2cfd5d7cd8d7"
+          "mesh_sha256": "4c69ca005196f71a6bbf387ce0667b41ee923c3bbbeea4de0c80814556411852"
         },
         "frame": {
           "triangles": 380,
@@ -1359,8 +1363,10 @@
         },
         "R2": {
           "object": "BLD-000180_R2",
-          "triangles": 380,
-          "vertices": 740
+          "triangles": 239,
+          "vertices": 740,
+          "runtime_triangles": 239,
+          "optimization_from": 380
         }
       },
       "states": {
@@ -1413,12 +1419,12 @@
           "mesh_sha256": "25d7c6f5fe13487e4f0b9dce8cfc1265587d4c3d5d18bf3b75b6061626e1ee19"
         },
         "R2": {
-          "triangles": 380,
-          "vertices": 740,
+          "triangles": 239,
+          "vertices": 660,
           "materials": 1,
           "min_meters": [
             -9.305999755859375,
-            0.0,
+            0.019999999552965164,
             -6.203999996185303
           ],
           "max_meters": [
@@ -1427,7 +1433,7 @@
             6.130000114440918
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "77823ec41bf7cec072ac416fb648acccea5c60fa36afc1f6a24dcb94d3efda40"
+          "mesh_sha256": "7c1161ab97da339cdb583072ab95594cc649b9cc83e4661cedcdaff1d2396c53"
         },
         "frame": {
           "triangles": 224,
@@ -1491,7 +1497,16 @@
     "degenerate_triangles": 0,
     "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
     "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
-    "state_visual_review": "Reviewed actual Blender MASTER/R0 and condition renders; mineral-specific natural colors and differing rock profiles, side surface closure and gypsum pit bottom visible. Physical Android FPS not measured."
+    "state_visual_review": "Reviewed actual Blender MASTER/R0 and condition renders; mineral-specific natural colors and differing rock profiles, side surface closure and gypsum pit bottom visible. Physical Android FPS not measured.",
+    "distance_lod_optimization": {
+      "optimized_meshes": 3,
+      "untouched_meshes_verified_exact": 57,
+      "actual_godot_import": "exact triangle matching for all meshes",
+      "original_source_master_preserved": true,
+      "visual_proof": "Before vs actual round-trip GLB, 2 orthographic views per changed mesh. Per-mesh details in distance_lod_validation.",
+      "android_fps": "not measured",
+      "proof_file": "distance_lod_018_comparison.jpg"
+    }
   },
   "map_atlas": {
     "file": "Quarry_Exteriors_018_map.png",
@@ -1561,5 +1576,88 @@
     },
     "source": "actual rendered R0 transparent background"
   },
-  "runtime_integration_note": "Quarry exterior terrain modules must blend into actual generated geological stock and terrain; gypsum pit requires terrain depression. No extraction simulation, underground interiors, or FPS claim."
+  "runtime_integration_note": "Quarry exterior terrain modules must blend into actual generated geological stock and terrain; gypsum pit requires terrain depression. No extraction simulation, underground interiors, or FPS claim.",
+  "distance_lod_validation": [
+    {
+      "asset_id": "BLD-000171",
+      "source": "BLD-000171_R2",
+      "optimized": "BLD-000171_R2_OPT",
+      "source_triangles": 274,
+      "triangles": 240,
+      "target": 250,
+      "glb_triangles": 240,
+      "godot_triangles": 240,
+      "degenerate": 0,
+      "mesh_sha256": "2a25ec4c81cc5a8ba13868bda1a55a45c8f8a4eb199aebd78e61c6c9964c15c1",
+      "material_count": 1,
+      "vertex_count": 676,
+      "views": [
+        {
+          "silhouette_iou": 1.0,
+          "mean_rgb_error": 0.00659
+        },
+        {
+          "silhouette_iou": 0.99755,
+          "mean_rgb_error": 0.01264
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000174",
+      "source": "BLD-000174_R2",
+      "optimized": "BLD-000174_R2_OPT",
+      "source_triangles": 314,
+      "triangles": 240,
+      "target": 250,
+      "glb_triangles": 240,
+      "godot_triangles": 240,
+      "degenerate": 0,
+      "mesh_sha256": "4c69ca005196f71a6bbf387ce0667b41ee923c3bbbeea4de0c80814556411852",
+      "material_count": 1,
+      "vertex_count": 695,
+      "views": [
+        {
+          "silhouette_iou": 0.99681,
+          "mean_rgb_error": 0.01222
+        },
+        {
+          "silhouette_iou": 0.98739,
+          "mean_rgb_error": 0.01797
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000180",
+      "source": "BLD-000180_R2",
+      "optimized": "BLD-000180_R2_OPT",
+      "source_triangles": 380,
+      "triangles": 239,
+      "target": 250,
+      "glb_triangles": 239,
+      "godot_triangles": 239,
+      "degenerate": 0,
+      "mesh_sha256": "7c1161ab97da339cdb583072ab95594cc649b9cc83e4661cedcdaff1d2396c53",
+      "material_count": 1,
+      "vertex_count": 660,
+      "views": [
+        {
+          "silhouette_iou": 0.98614,
+          "mean_rgb_error": 0.02244
+        },
+        {
+          "silhouette_iou": 0.98687,
+          "mean_rgb_error": 0.02606
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    }
+  ]
 }
