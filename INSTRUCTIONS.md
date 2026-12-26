@@ -165,6 +165,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 - [Story, lore and living history source 001](docs/narrative/originfall_story_lore_living_history_master_plan_001.md): Historical narrative options and event scaffolding; old 30-founder and variable ending text is superseded by latest five founders and campaign decisions. Preserve source, consult canon precedence.
 - [10 trillion km² world architecture revision 002](docs/world/originfall_10_trillion_km2_world_architecture_revision_002.md): Fictional conceptual minimum area, deterministic chunk generation and sparse persistence; supersedes earlier smaller scale, not a measured Android performance claim.
 
+- Flora batch 002 PLT-000011–000020: [Blender](assets/blender/flora/Wild_Fruits_Flora_002.blend), [GLB](assets/runtime/flora/Wild_Fruits_Flora_002.glb), [actual master and R0](assets/qa/wild_fruits_flora_002_contact.jpg), [R1/R2](assets/qa/wild_fruits_flora_002_lods.jpg), [growth states](assets/qa/wild_fruits_flora_002_states.jpg), [32px projection](assets/qa/wild_fruits_flora_002_projected_small.jpg), [map atlas](assets/runtime/map_icons/Wild_Fruits_Flora_002_map.png), [manifest](assets/qa/wild_fruits_flora_002_manifest.json). Same atlas and baked-view workflow with species-specific architecture and palettes; independent reproducible scripts under assets/authoring/flora/batch002. No gameplay or extra primary variants.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation

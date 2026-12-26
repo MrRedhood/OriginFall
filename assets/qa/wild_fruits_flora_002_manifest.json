@@ -1,0 +1,1924 @@
+{
+  "pack": "Wild Fruits Flora 002",
+  "records": [
+    {
+      "id": "PLT-000011",
+      "name": "Rose hip",
+      "resource_reference": "rose_hip",
+      "archetype": "cane_arch",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics; mature fruiting primary only. Seedling, fruitless and dead variants visual, not simulated.",
+      "lods": {
+        "MASTER": {
+          "triangles": 15134,
+          "vertices": 22078
+        },
+        "R0": {
+          "triangles": 686,
+          "vertices": 1120
+        },
+        "R1": {
+          "triangles": 210,
+          "vertices": 378
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "mode": "Three masked orthogonal baked-view planes",
+          "source_view_metadata": {
+            "id": "PLT-000011",
+            "center": [
+              0.0348210334777832,
+              -0.021015644073486328,
+              1.080542802810669
+            ],
+            "span": 4.802984504699706,
+            "height": 2.1794327897951007,
+            "bounds_min": [
+              -2.0156962871551514,
+              -2.0912675857543945,
+              -0.009173552505671978
+            ],
+            "bounds_max": [
+              2.0853383541107178,
+              2.049236297607422,
+              2.1702592372894287
+            ],
+            "views": [
+              {
+                "view": 0,
+                "source_bounds_px": [
+                  13,
+                  37,
+                  114,
+                  93
+                ],
+                "atlas_rect_px": [
+                  3,
+                  3,
+                  122,
+                  68
+                ]
+              },
+              {
+                "view": 1,
+                "source_bounds_px": [
+                  14,
+                  37,
+                  115,
+                  94
+                ],
+                "atlas_rect_px": [
+                  131,
+                  3,
+                  122,
+                  69
+                ]
+              },
+              {
+                "view": 2,
+                "source_bounds_px": [
+                  14,
+                  13,
+                  113,
+                  114
+                ],
+                "atlas_rect_px": [
+                  259,
+                  3,
+                  120,
+                  122
+                ]
+              }
+            ],
+            "far_foliage_color_calibration": {
+              "reference": "Actual R0 vs first unlit far round-trip render, median foliage RGB; restrained sRGB gain; not empirical reflectance.",
+              "gain": [
+                0.7715842540389538,
+                0.8442091546249009,
+                1.0571546210522478
+              ]
+            }
+          }
+        },
+        "R2_geometric_reference": {
+          "triangles": 134,
+          "vertices": 258
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 46,
+          "vertices": 78
+        },
+        "harvested": {
+          "triangles": 210,
+          "vertices": 378
+        },
+        "dead": {
+          "triangles": 154,
+          "vertices": 322
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 686,
+          "vertices": 1120,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "113c75100cb689cee3dc4a9860397ba5dd90ffe6200927a8e34b17d835158935",
+          "uv_and_position_sha256": "cc4aa762f04b8054c1fb6638766f601a4b71d540f7009aaa51c96dfc71e099b6",
+          "degenerate": 0
+        },
+        "R1": {
+          "triangles": 210,
+          "vertices": 378,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ae2dc7e43f48e6809f155e8ee51ffa12414653af762cb6a0137f5a939052fc40",
+          "uv_and_position_sha256": "a718936d476bd1db5d7a25bd4b16e78592123113f8b880b16656c481278803be",
+          "degenerate": 0
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 1,
+          "mesh_sha256": "cc51200e035174ff3f555865df7110406ff3343a3b2ff493c8758c7916cb9482",
+          "uv_and_position_sha256": "5668498b5dfb2287117cc61dae4ac5b471672380f44b57630cf2a5d3b2884263",
+          "degenerate": 0
+        },
+        "seedling": {
+          "triangles": 46,
+          "vertices": 78,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "256391320755f2d1856f196f41082743a9eb005589f3e2bd1ecf6e2270b77840",
+          "uv_and_position_sha256": "44678fb4c84c84a76d9fb2d8bc50a3a9c33c74835181cad40b10690ba517b31f",
+          "degenerate": 0
+        },
+        "harvested": {
+          "triangles": 210,
+          "vertices": 378,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ae2dc7e43f48e6809f155e8ee51ffa12414653af762cb6a0137f5a939052fc40",
+          "uv_and_position_sha256": "be780182537debeb31f80d2932b3ac681f9879470ca7674156afda48aa2c9201",
+          "degenerate": 0
+        },
+        "dead": {
+          "triangles": 154,
+          "vertices": 322,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "76dbdb3e8744efe052801a0bfccca894526c23725fa55ef03be9c924c18202fc",
+          "uv_and_position_sha256": "053b2cb96b405ed0217c17d350093a0bbda49bd129d844f53670c16cc77fa54e",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "PLT-000012",
+      "name": "Bilberry",
+      "resource_reference": "bilberry",
+      "archetype": "bush_round",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics; mature fruiting primary only. Seedling, fruitless and dead variants visual, not simulated.",
+      "lods": {
+        "MASTER": {
+          "triangles": 17296,
+          "vertices": 25232
+        },
+        "R0": {
+          "triangles": 784,
+          "vertices": 1280
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 432
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "mode": "Three masked orthogonal baked-view planes",
+          "source_view_metadata": {
+            "id": "PLT-000012",
+            "center": [
+              -0.0003663301467895508,
+              -2.4110078811645508e-05,
+              0.43709802627563477
+            ],
+            "span": 1.9825772356987,
+            "height": 0.8951752483844757,
+            "bounds_min": [
+              -0.8530586361885071,
+              -0.8545832633972168,
+              -0.010489612817764282
+            ],
+            "bounds_max": [
+              0.852325975894928,
+              0.8545350432395935,
+              0.8846856355667114
+            ],
+            "views": [
+              {
+                "view": 0,
+                "source_bounds_px": [
+                  15,
+                  39,
+                  113,
+                  93
+                ],
+                "atlas_rect_px": [
+                  387,
+                  3,
+                  122,
+                  67
+                ]
+              },
+              {
+                "view": 1,
+                "source_bounds_px": [
+                  15,
+                  39,
+                  113,
+                  93
+                ],
+                "atlas_rect_px": [
+                  515,
+                  3,
+                  122,
+                  67
+                ]
+              },
+              {
+                "view": 2,
+                "source_bounds_px": [
+                  16,
+                  15,
+                  113,
+                  113
+                ],
+                "atlas_rect_px": [
+                  643,
+                  3,
+                  121,
+                  122
+                ]
+              }
+            ],
+            "far_foliage_color_calibration": {
+              "reference": "Actual R0 vs first unlit far round-trip render, median foliage RGB; restrained sRGB gain; not empirical reflectance.",
+              "gain": [
+                0.743102163167028,
+                0.7943200792617132,
+                0.9622606002309622
+              ]
+            }
+          }
+        },
+        "R2_geometric_reference": {
+          "triangles": 148,
+          "vertices": 288
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 46,
+          "vertices": 78
+        },
+        "harvested": {
+          "triangles": 240,
+          "vertices": 432
+        },
+        "dead": {
+          "triangles": 176,
+          "vertices": 368
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 784,
+          "vertices": 1280,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "dcfb58f8d4e1a25aeef6a8f373613095164a518e32f1b8c7d85144ecd0388be5",
+          "uv_and_position_sha256": "27b62f6d4542bc42dc077ea8ab0edb858e2813512bdfd7cca6247a0c83595c04",
+          "degenerate": 0
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 432,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b8bd8cc9b2189dffd693aca22c87c63bdca9e891161db130efc8d7f0a0258ebf",
+          "uv_and_position_sha256": "bc9dc36fa43d0958067db2516b1a07a9eebabba4501283c7504d775398ac4bb1",
+          "degenerate": 0
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 1,
+          "mesh_sha256": "762bda85f60715c254f559d564002ca9fc52f96051a2a8a7e1ce3ec1cfc4c571",
+          "uv_and_position_sha256": "0cb2153676f55967894ce73f38c8029ab4dbb4fe82a80da2b1ceb7a8818892cd",
+          "degenerate": 0
+        },
+        "seedling": {
+          "triangles": 46,
+          "vertices": 78,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "48e26301a80c771cd25bf23c690e37d16250490e75b34b7c9f5d10b3ddc07b12",
+          "uv_and_position_sha256": "1faeab35e0c88661095088aa05e481872a63466ba948147288d0cfab7a43defc",
+          "degenerate": 0
+        },
+        "harvested": {
+          "triangles": 240,
+          "vertices": 432,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b8bd8cc9b2189dffd693aca22c87c63bdca9e891161db130efc8d7f0a0258ebf",
+          "uv_and_position_sha256": "f7bb9814336daa79be4f89f06b8c91b7ea6fd31bc099277fc86bda4fdd1c420c",
+          "degenerate": 0
+        },
+        "dead": {
+          "triangles": 176,
+          "vertices": 368,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e220dfb50b45ab8efe3b050b90d9da02b85f57731ade88fad33afc04ac08036d",
+          "uv_and_position_sha256": "3e41510265cafe02e9e2f800761eb8b96992e542e2648aa69b4723f2ed2b652b",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "PLT-000013",
+      "name": "Lingonberry",
+      "resource_reference": "lingonberry",
+      "archetype": "bush_prostrate",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics; mature fruiting primary only. Seedling, fruitless and dead variants visual, not simulated.",
+      "lods": {
+        "MASTER": {
+          "triangles": 12972,
+          "vertices": 18924
+        },
+        "R0": {
+          "triangles": 588,
+          "vertices": 960
+        },
+        "R1": {
+          "triangles": 180,
+          "vertices": 324
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "mode": "Three masked orthogonal baked-view planes",
+          "source_view_metadata": {
+            "id": "PLT-000013",
+            "center": [
+              0.0007944703102111816,
+              -0.001728445291519165,
+              0.13706402480602264
+            ],
+            "span": 1.6587092256546019,
+            "height": 0.5514957010746002,
+            "bounds_min": [
+              -0.7141664028167725,
+              -0.7060920596122742,
+              -0.13868382573127747
+            ],
+            "bounds_max": [
+              0.7157553434371948,
+              0.7026351690292358,
+              0.41281187534332275
+            ],
+            "views": [
+              {
+                "view": 0,
+                "source_bounds_px": [
+                  14,
+                  45,
+                  114,
+                  78
+                ],
+                "atlas_rect_px": [
+                  771,
+                  3,
+                  122,
+                  40
+                ]
+              },
+              {
+                "view": 1,
+                "source_bounds_px": [
+                  14,
+                  45,
+                  115,
+                  78
+                ],
+                "atlas_rect_px": [
+                  899,
+                  3,
+                  122,
+                  40
+                ]
+              },
+              {
+                "view": 2,
+                "source_bounds_px": [
+                  14,
+                  13,
+                  114,
+                  114
+                ],
+                "atlas_rect_px": [
+                  3,
+                  131,
+                  121,
+                  122
+                ]
+              }
+            ],
+            "far_foliage_color_calibration": {
+              "reference": "Actual R0 vs first unlit far round-trip render, median foliage RGB; restrained sRGB gain; not empirical reflectance.",
+              "gain": [
+                0.7795017259843312,
+                0.822084883673563,
+                1.0402726061609162
+              ]
+            }
+          }
+        },
+        "R2_geometric_reference": {
+          "triangles": 114,
+          "vertices": 220
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 46,
+          "vertices": 78
+        },
+        "harvested": {
+          "triangles": 180,
+          "vertices": 324
+        },
+        "dead": {
+          "triangles": 132,
+          "vertices": 276
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 588,
+          "vertices": 960,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "544b28fa1c75b9fe36e9c88e8eeaf6e7729e3f8b9d55f824acbc566460552568",
+          "uv_and_position_sha256": "a71547254dbcc3a3c4c09c7d6db0dbc9e20c936bc598ec50763d936d9723be48",
+          "degenerate": 0
+        },
+        "R1": {
+          "triangles": 180,
+          "vertices": 324,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e6c191d5436a666010fefb9d3281e866d2493cb11ecd1613c06e93a132125f1d",
+          "uv_and_position_sha256": "7391187ca7c4533233f4c7b89abf193ed1b104781410cb44eaa020d153bb3ad6",
+          "degenerate": 0
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 1,
+          "mesh_sha256": "382bcb95b2ce3bcc59c9a2fadbb8a7b480ddafe6bc5a57334f8f9572a968b121",
+          "uv_and_position_sha256": "0579dbaff81d9b750ce3a7bf61375eb61b0e65f89d7c003615944c8d3ae5508e",
+          "degenerate": 0
+        },
+        "seedling": {
+          "triangles": 46,
+          "vertices": 78,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "67794e1a7ce99515a769d80146a58f5ab5de8719467d23a46f3dcbeb2776dda4",
+          "uv_and_position_sha256": "dbed7b999df3bd93e818d809d74b0a791b018f27bddd90af6082f02f2cbed84b",
+          "degenerate": 0
+        },
+        "harvested": {
+          "triangles": 180,
+          "vertices": 324,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e6c191d5436a666010fefb9d3281e866d2493cb11ecd1613c06e93a132125f1d",
+          "uv_and_position_sha256": "15ef197ea73a22f234a48b09d1e3383793ce7be13c17835e4310d671c80f83cf",
+          "degenerate": 0
+        },
+        "dead": {
+          "triangles": 132,
+          "vertices": 276,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1602dbb48bdce29848a8d7b80b81f4672e2efd75b064a8cacccd1d4d4f31d62b",
+          "uv_and_position_sha256": "cd88b4a6ba0244aab7582b335932dd34c38a9ffce0309864351c02fcf95c2ee1",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "PLT-000014",
+      "name": "Cloudberry",
+      "resource_reference": "cloudberry",
+      "archetype": "herb_cloudberry",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics; mature fruiting primary only. Seedling, fruitless and dead variants visual, not simulated.",
+      "lods": {
+        "MASTER": {
+          "triangles": 498,
+          "vertices": 894
+        },
+        "R0": {
+          "triangles": 294,
+          "vertices": 480
+        },
+        "R1": {
+          "triangles": 72,
+          "vertices": 120
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "mode": "Three masked orthogonal baked-view planes",
+          "source_view_metadata": {
+            "id": "PLT-000014",
+            "center": [
+              0.015965312719345093,
+              -0.021277442574501038,
+              0.15553008019924164
+            ],
+            "span": 0.6652389550209045,
+            "height": 0.31259598169708624,
+            "bounds_min": [
+              -0.27077561616897583,
+              -0.3055115342140198,
+              -0.0007679048576392233
+            ],
+            "bounds_max": [
+              0.302706241607666,
+              0.2629566490650177,
+              0.311828076839447
+            ],
+            "views": [
+              {
+                "view": 0,
+                "source_bounds_px": [
+                  17,
+                  35,
+                  111,
+                  94
+                ],
+                "atlas_rect_px": [
+                  131,
+                  131,
+                  122,
+                  77
+                ]
+              },
+              {
+                "view": 1,
+                "source_bounds_px": [
+                  18,
+                  35,
+                  110,
+                  95
+                ],
+                "atlas_rect_px": [
+                  259,
+                  131,
+                  122,
+                  80
+                ]
+              },
+              {
+                "view": 2,
+                "source_bounds_px": [
+                  17,
+                  17,
+                  112,
+                  111
+                ],
+                "atlas_rect_px": [
+                  387,
+                  131,
+                  122,
+                  121
+                ]
+              }
+            ],
+            "far_foliage_color_calibration": {
+              "reference": "Actual R0 vs first unlit far round-trip render, median foliage RGB; restrained sRGB gain; not empirical reflectance.",
+              "gain": [
+                0.7998141962821184,
+                0.8357529141671747,
+                1.1465313506452401
+              ]
+            }
+          }
+        },
+        "R2_geometric_reference": {
+          "triangles": 42,
+          "vertices": 72
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 40,
+          "vertices": 64
+        },
+        "harvested": {
+          "triangles": 72,
+          "vertices": 120
+        },
+        "dead": {
+          "triangles": 48,
+          "vertices": 96
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 294,
+          "vertices": 480,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1702f5350eebf1c7b8188a9d6beee880bcaa414ad7158d56334c48a16d365e2a",
+          "uv_and_position_sha256": "27cd3f6d9bcef8bf9e43aca3a3009f9af66f0fe0a78a376355758c8d38125def",
+          "degenerate": 0
+        },
+        "R1": {
+          "triangles": 72,
+          "vertices": 120,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "670d4ddec490fb3279c0d32e81543b8f48c246d0225139ca4faf73da3453c203",
+          "uv_and_position_sha256": "8597b183767feeb27c626b11cf65b935542a6fa2af318bcb0c8b70340cd9d590",
+          "degenerate": 0
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 1,
+          "mesh_sha256": "e412aba0127c851fb66dded03460841c7b90f607a9f9df9712d58f33afeba39b",
+          "uv_and_position_sha256": "d434505ccb18e3003a5b220ca79d00241e8a1cb2753f73ca6141d85c11796a62",
+          "degenerate": 0
+        },
+        "seedling": {
+          "triangles": 40,
+          "vertices": 64,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f4191bdb5348b9bed8d7bbd71cbd65fab8b6eb8a7c6faf80ed68a957b795fc84",
+          "uv_and_position_sha256": "3426efce27ed3f0ce7f3f83f72494c2e2dbef4816206dd53971bc362af8bb51c",
+          "degenerate": 0
+        },
+        "harvested": {
+          "triangles": 72,
+          "vertices": 120,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "670d4ddec490fb3279c0d32e81543b8f48c246d0225139ca4faf73da3453c203",
+          "uv_and_position_sha256": "bc0916ea481c20fbb44bec4f72a5238783042660f350f9d54f2b910ce4eb628e",
+          "degenerate": 0
+        },
+        "dead": {
+          "triangles": 48,
+          "vertices": 96,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ce797ec07e10bfc39d8e51ce587931a209d5bc74032b47816fb07ec26eef618e",
+          "uv_and_position_sha256": "fc56346ec47c303c6331a720c4439d19c12bec934658572c4674a544c682e403",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "PLT-000015",
+      "name": "Mulberry",
+      "resource_reference": "mulberry",
+      "archetype": "tree_wide",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics; mature fruiting primary only. Seedling, fruitless and dead variants visual, not simulated.",
+      "lods": {
+        "MASTER": {
+          "triangles": 22562,
+          "vertices": 32244
+        },
+        "R0": {
+          "triangles": 706,
+          "vertices": 1184
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 346
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "mode": "Three masked orthogonal baked-view planes",
+          "source_view_metadata": {
+            "id": "PLT-000015",
+            "center": [
+              -0.2979297637939453,
+              -0.01747608184814453,
+              4.181637287139893
+            ],
+            "span": 13.676193084716797,
+            "height": 8.380639425478876,
+            "bounds_min": [
+              -6.192840576171875,
+              -5.681025981903076,
+              -0.00868260022252798
+            ],
+            "bounds_max": [
+              5.596981048583984,
+              5.646073818206787,
+              8.371956825256348
+            ],
+            "views": [
+              {
+                "view": 0,
+                "source_bounds_px": [
+                  12,
+                  26,
+                  115,
+                  104
+                ],
+                "atlas_rect_px": [
+                  515,
+                  131,
+                  122,
+                  92
+                ]
+              },
+              {
+                "view": 1,
+                "source_bounds_px": [
+                  14,
+                  25,
+                  113,
+                  104
+                ],
+                "atlas_rect_px": [
+                  643,
+                  131,
+                  122,
+                  97
+                ]
+              },
+              {
+                "view": 2,
+                "source_bounds_px": [
+                  12,
+                  15,
+                  115,
+                  114
+                ],
+                "atlas_rect_px": [
+                  771,
+                  131,
+                  122,
+                  117
+                ]
+              }
+            ],
+            "far_foliage_color_calibration": {
+              "reference": "Actual R0 vs first unlit far round-trip render, median foliage RGB; restrained sRGB gain; not empirical reflectance.",
+              "gain": [
+                0.7223633666329734,
+                0.7652855797503654,
+                0.9580370663418553
+              ]
+            }
+          }
+        },
+        "R2_geometric_reference": {
+          "triangles": 98,
+          "vertices": 178
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 40,
+          "vertices": 64
+        },
+        "harvested": {
+          "triangles": 200,
+          "vertices": 346
+        },
+        "dead": {
+          "triangles": 140,
+          "vertices": 282
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 706,
+          "vertices": 1184,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "cf287f0e07a8d93d3612891b06f5aeb4e4cce20f7b5a6e6dbd847ed4353526bf",
+          "uv_and_position_sha256": "37f3cddcd64028f994ba658eab56f5dd2ba342a57f3a8fe8a7d938663ada23ae",
+          "degenerate": 0
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 346,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c8b3c365be2c3d8db6487d3bf81794b670c25d9f8c50b016e2417565531890c4",
+          "uv_and_position_sha256": "dde4ae98815a682f77d8b51297ca1bd917a8d77ca8ad26cc41e59cadc0f0dde8",
+          "degenerate": 0
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 1,
+          "mesh_sha256": "da0645ed1ee782a793556a8f4923e03a254b40083dfd72627f5839ec49482210",
+          "uv_and_position_sha256": "41972b2f33e5e09d0d6bd8b72cf47146bad0718172d2fcf3eb912ed4a043b6a9",
+          "degenerate": 0
+        },
+        "seedling": {
+          "triangles": 40,
+          "vertices": 64,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "ffedfe4415cb1bea541fb642f2f9b6d68cba558f07914e7b9de2793e5bd41c2c",
+          "uv_and_position_sha256": "93b26f456cebd34f3ef40b1e15fffb71f247637c8861f0544a95d47ee3b38f81",
+          "degenerate": 0
+        },
+        "harvested": {
+          "triangles": 200,
+          "vertices": 346,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c8b3c365be2c3d8db6487d3bf81794b670c25d9f8c50b016e2417565531890c4",
+          "uv_and_position_sha256": "d479ab3018d05e5b1a2cd5d8a1ad7d215257da91748a87e6345d4bbaf7439c03",
+          "degenerate": 0
+        },
+        "dead": {
+          "triangles": 140,
+          "vertices": 282,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4c34d418f6632377cc8c48305a06f73039461f3557bc52dd1e0b9a74019d2309",
+          "uv_and_position_sha256": "903a0ae47f9cfb85e0e57fbf202fdcb852cf08b02e3aebc7cdb0634c55b11c74",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "PLT-000016",
+      "name": "Wild fig",
+      "resource_reference": "wild_fig",
+      "archetype": "tree_multi",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics; mature fruiting primary only. Seedling, fruitless and dead variants visual, not simulated.",
+      "lods": {
+        "MASTER": {
+          "triangles": 35646,
+          "vertices": 50958
+        },
+        "R0": {
+          "triangles": 804,
+          "vertices": 1368
+        },
+        "R1": {
+          "triangles": 282,
+          "vertices": 510
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "mode": "Three masked orthogonal baked-view planes",
+          "source_view_metadata": {
+            "id": "PLT-000016",
+            "center": [
+              -0.003477811813354492,
+              -0.048139333724975586,
+              3.500253438949585
+            ],
+            "span": 12.631072330474852,
+            "height": 7.011175433173776,
+            "bounds_min": [
+              -5.447905540466309,
+              -5.346590042114258,
+              -0.005334177985787392
+            ],
+            "bounds_max": [
+              5.4409499168396,
+              5.250311374664307,
+              7.005841255187988
+            ],
+            "views": [
+              {
+                "view": 0,
+                "source_bounds_px": [
+                  13,
+                  28,
+                  116,
+                  100
+                ],
+                "atlas_rect_px": [
+                  899,
+                  131,
+                  122,
+                  85
+                ]
+              },
+              {
+                "view": 1,
+                "source_bounds_px": [
+                  14,
+                  28,
+                  114,
+                  100
+                ],
+                "atlas_rect_px": [
+                  3,
+                  259,
+                  122,
+                  88
+                ]
+              },
+              {
+                "view": 2,
+                "source_bounds_px": [
+                  13,
+                  15,
+                  116,
+                  113
+                ],
+                "atlas_rect_px": [
+                  131,
+                  259,
+                  122,
+                  116
+                ]
+              }
+            ],
+            "far_foliage_color_calibration": {
+              "reference": "Actual R0 vs first unlit far round-trip render, median foliage RGB; restrained sRGB gain; not empirical reflectance.",
+              "gain": [
+                0.7044997864045821,
+                0.7795017259843312,
+                0.9591791730232032
+              ]
+            }
+          }
+        },
+        "R2_geometric_reference": {
+          "triangles": 180,
+          "vertices": 334
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 34,
+          "vertices": 56
+        },
+        "harvested": {
+          "triangles": 282,
+          "vertices": 510
+        },
+        "dead": {
+          "triangles": 240,
+          "vertices": 486
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 804,
+          "vertices": 1368,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b986cf02d15ac179ae9c08d1016f75b56c8ef7b9960d1d50797f424345274edb",
+          "uv_and_position_sha256": "e0aa0e5d56cdc1e98eea7b31ab046ab3d0e344c7d618c48fb20a11ba00755161",
+          "degenerate": 0
+        },
+        "R1": {
+          "triangles": 282,
+          "vertices": 510,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3f33ae9eabb3507c378185d63ea7522020b03e3238ca37657a98a757a6a96004",
+          "uv_and_position_sha256": "78cb770472206dbcc13c66ae8515118900886015dbaba2dcd9778decc0c6015a",
+          "degenerate": 0
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 1,
+          "mesh_sha256": "577838d9d2f2a2731964228647a9b87ce65e531c2d0a9979542a041e7a09ec2b",
+          "uv_and_position_sha256": "414ddb702a05cf5b0a2cd012f4ea64be4afb3466844311c8702a153440cbbb49",
+          "degenerate": 0
+        },
+        "seedling": {
+          "triangles": 34,
+          "vertices": 56,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f8ac2c0d2b8d42c7d8e731a47bb706e80f001418eb0d16ca4709454a990ef6d7",
+          "uv_and_position_sha256": "07fb452df4b3968fe6fcf092a32a7e9489deea4dfcc9d376b609026850927af8",
+          "degenerate": 0
+        },
+        "harvested": {
+          "triangles": 282,
+          "vertices": 510,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3f33ae9eabb3507c378185d63ea7522020b03e3238ca37657a98a757a6a96004",
+          "uv_and_position_sha256": "cdd5ae3eecbac3c9a72341eb8f91019568cb400abb3c44667b1abbaee869a2c7",
+          "degenerate": 0
+        },
+        "dead": {
+          "triangles": 240,
+          "vertices": 486,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "678b98ef2092f63a268cbbe3ace52ccb27a470bbcc47ea7f34a54afdb20a61b8",
+          "uv_and_position_sha256": "4eeb4d21f3ab39db0ffd49c1454e6d12363e7011e3e762582773d3cafe710a8d",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "PLT-000017",
+      "name": "Baobab fruit",
+      "resource_reference": "baobab_fruit",
+      "archetype": "tree_baobab",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics; mature fruiting primary only. Seedling, fruitless and dead variants visual, not simulated.",
+      "lods": {
+        "MASTER": {
+          "triangles": 13196,
+          "vertices": 18916
+        },
+        "R0": {
+          "triangles": 494,
+          "vertices": 848
+        },
+        "R1": {
+          "triangles": 134,
+          "vertices": 238
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "mode": "Three masked orthogonal baked-view planes",
+          "source_view_metadata": {
+            "id": "PLT-000017",
+            "center": [
+              0.2600078582763672,
+              0.010559797286987305,
+              6.713489055633545
+            ],
+            "span": 16.52816858291626,
+            "height": 13.482075620442629,
+            "bounds_min": [
+              -6.390721321105957,
+              -7.113650798797607,
+              -0.027548719197511673
+            ],
+            "bounds_max": [
+              6.910737037658691,
+              7.134770393371582,
+              13.454526901245117
+            ],
+            "views": [
+              {
+                "view": 0,
+                "source_bounds_px": [
+                  16,
+                  12,
+                  111,
+                  117
+                ],
+                "atlas_rect_px": [
+                  259,
+                  259,
+                  110,
+                  122
+                ]
+              },
+              {
+                "view": 1,
+                "source_bounds_px": [
+                  13,
+                  12,
+                  114,
+                  117
+                ],
+                "atlas_rect_px": [
+                  387,
+                  259,
+                  117,
+                  122
+                ]
+              },
+              {
+                "view": 2,
+                "source_bounds_px": [
+                  16,
+                  14,
+                  110,
+                  115
+                ],
+                "atlas_rect_px": [
+                  515,
+                  259,
+                  114,
+                  122
+                ]
+              }
+            ],
+            "far_foliage_color_calibration": {
+              "reference": "Actual R0 vs first unlit far round-trip render, median foliage RGB; restrained sRGB gain; not empirical reflectance.",
+              "gain": [
+                0.7564040443590389,
+                0.8264006259061162,
+                1.0
+              ]
+            }
+          }
+        },
+        "R2_geometric_reference": {
+          "triangles": 84,
+          "vertices": 158
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 40,
+          "vertices": 64
+        },
+        "harvested": {
+          "triangles": 134,
+          "vertices": 238
+        },
+        "dead": {
+          "triangles": 106,
+          "vertices": 214
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 494,
+          "vertices": 848,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4f64c0b152e5b71d1e24d610327a50b54b0c8f2e0401a5a2d55f23b827a051e2",
+          "uv_and_position_sha256": "2c90bb07f641b260d3346a34e62150294045db46c1de1abd9c7d41ffc4d7f3af",
+          "degenerate": 0
+        },
+        "R1": {
+          "triangles": 134,
+          "vertices": 238,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a1964fd17c1d9a820461eb867f28399f1f7421670fce9c3616a16befe2988afb",
+          "uv_and_position_sha256": "027046ace0898de96e574862e0eaa8403a6edfa9ab485e6030e75f508303ac1b",
+          "degenerate": 0
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 1,
+          "mesh_sha256": "bd311bf3f661bf575bde1a9cc4e74c0d1a317b3abdfa40a1d5a99d0fe7d77a9d",
+          "uv_and_position_sha256": "f27fb26964fcac1e3eda17376730d0e4f0da9eac4cb5ab31ba64d2ceb883283f",
+          "degenerate": 0
+        },
+        "seedling": {
+          "triangles": 40,
+          "vertices": 64,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "039dafa030ada3c507d78f89b10c9a4ff900b3a31c05445a892476483a3f1557",
+          "uv_and_position_sha256": "6a76c8d43abafaf8aa35dad06cd06d53a88415b6899044f4ee6e11e33e1131b1",
+          "degenerate": 0
+        },
+        "harvested": {
+          "triangles": 134,
+          "vertices": 238,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a1964fd17c1d9a820461eb867f28399f1f7421670fce9c3616a16befe2988afb",
+          "uv_and_position_sha256": "3a34f4beb3e1fb541b3b2ec6a6f9e0f4e5931bf3227479084a0d8313cefa9da8",
+          "degenerate": 0
+        },
+        "dead": {
+          "triangles": 106,
+          "vertices": 214,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "2caa7e17457d78294a57ba14c10dd2481a10f98938cf10de291143160044a7d3",
+          "uv_and_position_sha256": "4b1594743bca9f118189472809cff641909d3af3cf782301527e1591649103dc",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "PLT-000018",
+      "name": "Marula fruit",
+      "resource_reference": "marula_fruit",
+      "archetype": "tree_savanna",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics; mature fruiting primary only. Seedling, fruitless and dead variants visual, not simulated.",
+      "lods": {
+        "MASTER": {
+          "triangles": 22562,
+          "vertices": 32244
+        },
+        "R0": {
+          "triangles": 706,
+          "vertices": 1184
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 346
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "mode": "Three masked orthogonal baked-view planes",
+          "source_view_metadata": {
+            "id": "PLT-000018",
+            "center": [
+              0.22809505462646484,
+              0.03890705108642578,
+              5.02155876159668
+            ],
+            "span": 19.357360610961912,
+            "height": 10.055253818165511,
+            "bounds_min": [
+              -8.115594863891602,
+              -8.258625984191895,
+              -0.006068065296858549
+            ],
+            "bounds_max": [
+              8.571784973144531,
+              8.336440086364746,
+              10.049185752868652
+            ],
+            "views": [
+              {
+                "view": 0,
+                "source_bounds_px": [
+                  13,
+                  32,
+                  115,
+                  98
+                ],
+                "atlas_rect_px": [
+                  643,
+                  259,
+                  122,
+                  79
+                ]
+              },
+              {
+                "view": 1,
+                "source_bounds_px": [
+                  14,
+                  32,
+                  115,
+                  98
+                ],
+                "atlas_rect_px": [
+                  771,
+                  259,
+                  122,
+                  80
+                ]
+              },
+              {
+                "view": 2,
+                "source_bounds_px": [
+                  13,
+                  13,
+                  115,
+                  114
+                ],
+                "atlas_rect_px": [
+                  899,
+                  259,
+                  122,
+                  121
+                ]
+              }
+            ],
+            "far_foliage_color_calibration": {
+              "reference": "Actual R0 vs first unlit far round-trip render, median foliage RGB; restrained sRGB gain; not empirical reflectance.",
+              "gain": [
+                0.691178364167403,
+                0.7627995393474122,
+                0.9240210864723069
+              ]
+            }
+          }
+        },
+        "R2_geometric_reference": {
+          "triangles": 98,
+          "vertices": 178
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 40,
+          "vertices": 64
+        },
+        "harvested": {
+          "triangles": 200,
+          "vertices": 346
+        },
+        "dead": {
+          "triangles": 140,
+          "vertices": 282
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 706,
+          "vertices": 1184,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d097da8717386d170343afe8742c2392cdf8f74b2e85015eea29ca82fd238b73",
+          "uv_and_position_sha256": "8eb66668a65eee723d8dd31733852363594f9a5345be6e7d4676de8a413e1b70",
+          "degenerate": 0
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 346,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a51528f8ef3ba4240843dcf6cd9cd18a96d4fe08834b523780833d2cffe53ab1",
+          "uv_and_position_sha256": "7b19c14cfe516cb1dfc17b7fb56941d21d5333ae6674a850f849608e68a1eecd",
+          "degenerate": 0
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 1,
+          "mesh_sha256": "7ebb331c83604cad6a88491c9e8e608b198f2279fb3330df8b94d8ec2f893b9f",
+          "uv_and_position_sha256": "1fd3122798dcac9c2bd3f3b96311bba048f70e5766dd81314d7196c25f77954e",
+          "degenerate": 0
+        },
+        "seedling": {
+          "triangles": 40,
+          "vertices": 64,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "16e5c68e222c9a645645377498d6148703d00c76f1f0313df9e807d6e0161957",
+          "uv_and_position_sha256": "7b52b82f418a05e326673766a0348dda9d5422a61caea55f1d8f3459081fae41",
+          "degenerate": 0
+        },
+        "harvested": {
+          "triangles": 200,
+          "vertices": 346,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a51528f8ef3ba4240843dcf6cd9cd18a96d4fe08834b523780833d2cffe53ab1",
+          "uv_and_position_sha256": "c937006ecab564c55e9b27be3b533b4602519aba0faa11e1d83fbee42e7a9a49",
+          "degenerate": 0
+        },
+        "dead": {
+          "triangles": 140,
+          "vertices": 282,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7f49870270ebb34bb69f2ee84d1294c3cd6fc44860b45fdd967416c3e49f3b8d",
+          "uv_and_position_sha256": "344fe04746c70e9fec95059023b55b9e9ed347d3fe90f0cc37f509463292cd78",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "PLT-000019",
+      "name": "Tamarind pod",
+      "resource_reference": "tamarind_pod",
+      "archetype": "tree_tamarind",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics; mature fruiting primary only. Seedling, fruitless and dead variants visual, not simulated.",
+      "lods": {
+        "MASTER": {
+          "triangles": 29682,
+          "vertices": 42416
+        },
+        "R0": {
+          "triangles": 680,
+          "vertices": 1160
+        },
+        "R1": {
+          "triangles": 226,
+          "vertices": 402
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "mode": "Three masked orthogonal baked-view planes",
+          "source_view_metadata": {
+            "id": "PLT-000019",
+            "center": [
+              -0.25666356086730957,
+              0.08587002754211426,
+              5.150973320007324
+            ],
+            "span": 17.205892467498778,
+            "height": 10.317067871335894,
+            "bounds_min": [
+              -7.672996520996094,
+              -6.801845073699951,
+              -0.007560501340776682
+            ],
+            "bounds_max": [
+              7.159669399261475,
+              6.97358512878418,
+              10.309507369995117
+            ],
+            "views": [
+              {
+                "view": 0,
+                "source_bounds_px": [
+                  12,
+                  26,
+                  115,
+                  103
+                ],
+                "atlas_rect_px": [
+                  3,
+                  387,
+                  122,
+                  91
+                ]
+              },
+              {
+                "view": 1,
+                "source_bounds_px": [
+                  17,
+                  26,
+                  111,
+                  103
+                ],
+                "atlas_rect_px": [
+                  131,
+                  387,
+                  122,
+                  100
+                ]
+              },
+              {
+                "view": 2,
+                "source_bounds_px": [
+                  13,
+                  18,
+                  115,
+                  111
+                ],
+                "atlas_rect_px": [
+                  259,
+                  387,
+                  122,
+                  111
+                ]
+              }
+            ],
+            "far_foliage_color_calibration": {
+              "reference": "Actual R0 vs first unlit far round-trip render, median foliage RGB; restrained sRGB gain; not empirical reflectance.",
+              "gain": [
+                0.7709334636723655,
+                0.8404219342793933,
+                1.141905126450337
+              ]
+            }
+          }
+        },
+        "R2_geometric_reference": {
+          "triangles": 126,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 34,
+          "vertices": 56
+        },
+        "harvested": {
+          "triangles": 226,
+          "vertices": 402
+        },
+        "dead": {
+          "triangles": 180,
+          "vertices": 362
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 680,
+          "vertices": 1160,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "cb5b92bffd255d1573a6e6ea4a65e90e771627f9faa7cbb43af43503d7a0d4dc",
+          "uv_and_position_sha256": "2e684403218dbdfb0a99729ed02c6e3e27994cd6d9c5a28346cb53aae484fcb4",
+          "degenerate": 0
+        },
+        "R1": {
+          "triangles": 226,
+          "vertices": 402,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c7ea0cbbbde40bb87e46c1fdccf27db648e8d0d86e848043c5865d73b919c532",
+          "uv_and_position_sha256": "cd24340a22da81ab449c319b69f71abd59fde195555799e9fbfb2249bc4f4079",
+          "degenerate": 0
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 1,
+          "mesh_sha256": "4c60ba7c533b0e3981f40bc4dd29a5acd127573be399f82f89e60f4c5cd50b8d",
+          "uv_and_position_sha256": "0fc7cefa4357ac17826f296d966ebfb019c279a84690ebabcb6ce9559360ce01",
+          "degenerate": 0
+        },
+        "seedling": {
+          "triangles": 34,
+          "vertices": 56,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "20e82342d87a794fd636012ec61573b63170261410f3987d0c4d90e2cbdf51bd",
+          "uv_and_position_sha256": "960ba2cc5e9a6869d2d3bcdb41bee6f657e22a86eefdfb48eb6ad837c607c132",
+          "degenerate": 0
+        },
+        "harvested": {
+          "triangles": 226,
+          "vertices": 402,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "c7ea0cbbbde40bb87e46c1fdccf27db648e8d0d86e848043c5865d73b919c532",
+          "uv_and_position_sha256": "065f879fbc033b1c11940412321c366b4f33e51cc628fc9bbe410761b361b262",
+          "degenerate": 0
+        },
+        "dead": {
+          "triangles": 180,
+          "vertices": 362,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4b99e94aa50c4c94c8f6898355ff28c5a8fc1876077a7001d4cdef477945c110",
+          "uv_and_position_sha256": "f86d6b57ec991fd6ca500ce3c37779ead91b70f3881f09bc3513dde3b79ac627",
+          "degenerate": 0
+        }
+      }
+    },
+    {
+      "id": "PLT-000020",
+      "name": "Wild mango",
+      "resource_reference": "wild_mango",
+      "archetype": "tree_mango",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics; mature fruiting primary only. Seedling, fruitless and dead variants visual, not simulated.",
+      "lods": {
+        "MASTER": {
+          "triangles": 29682,
+          "vertices": 42416
+        },
+        "R0": {
+          "triangles": 680,
+          "vertices": 1160
+        },
+        "R1": {
+          "triangles": 226,
+          "vertices": 402
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "mode": "Three masked orthogonal baked-view planes",
+          "source_view_metadata": {
+            "id": "PLT-000020",
+            "center": [
+              0.03410220146179199,
+              0.08395576477050781,
+              5.598274230957031
+            ],
+            "span": 16.87906167984009,
+            "height": 11.210029604844749,
+            "bounds_min": [
+              -7.2413554191589355,
+              -7.140707969665527,
+              -0.006740572862327099
+            ],
+            "bounds_max": [
+              7.3095598220825195,
+              7.308619499206543,
+              11.203289031982422
+            ],
+            "views": [
+              {
+                "view": 0,
+                "source_bounds_px": [
+                  12,
+                  22,
+                  116,
+                  107
+                ],
+                "atlas_rect_px": [
+                  387,
+                  387,
+                  122,
+                  100
+                ]
+              },
+              {
+                "view": 1,
+                "source_bounds_px": [
+                  12,
+                  22,
+                  115,
+                  107
+                ],
+                "atlas_rect_px": [
+                  515,
+                  387,
+                  122,
+                  101
+                ]
+              },
+              {
+                "view": 2,
+                "source_bounds_px": [
+                  12,
+                  13,
+                  116,
+                  116
+                ],
+                "atlas_rect_px": [
+                  643,
+                  387,
+                  122,
+                  121
+                ]
+              }
+            ],
+            "far_foliage_color_calibration": {
+              "reference": "Actual R0 vs first unlit far round-trip render, median foliage RGB; restrained sRGB gain; not empirical reflectance.",
+              "gain": [
+                0.7377879464668811,
+                0.7892772279846749,
+                1.049594491341563
+              ]
+            }
+          }
+        },
+        "R2_geometric_reference": {
+          "triangles": 126,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 34,
+          "vertices": 56
+        },
+        "harvested": {
+          "triangles": 226,
+          "vertices": 402
+        },
+        "dead": {
+          "triangles": 180,
+          "vertices": 362
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 680,
+          "vertices": 1160,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1d8fffab7513a01de5a3e3b09d7a1ce5191c21061e223e726c53b862d2ab5e4d",
+          "uv_and_position_sha256": "63390d74e307e1e27718c9d48600b7f2e165163019405cce0c4d8de494db712f",
+          "degenerate": 0
+        },
+        "R1": {
+          "triangles": 226,
+          "vertices": 402,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "25162401f4bb5d30ad89acd9ac4d2bd1a0ac30470dc23d102eaa17c909c10d15",
+          "uv_and_position_sha256": "f21c601da02e1cc88ce3baa0007a31c9f3e9d42135723126b3599dc19272cf80",
+          "degenerate": 0
+        },
+        "R2": {
+          "triangles": 6,
+          "vertices": 12,
+          "surfaces": 1,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 1,
+          "mesh_sha256": "89b00cc392058f5233efbd3332d7d3661dfb67bc5c068282fafda3a7bfec1848",
+          "uv_and_position_sha256": "56cda22221560b09c88ffa0d04838c9ae1475f56397a407f7008cade75617b63",
+          "degenerate": 0
+        },
+        "seedling": {
+          "triangles": 34,
+          "vertices": 56,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e1ef8d859a9fc0c783c671903f0ce957333d223c99c20ca9158df338a8c025de",
+          "uv_and_position_sha256": "90be56f0bbac9e8fbc0bbbc0069b4d9c54178f79c7ff8141f02ac34b36cf951c",
+          "degenerate": 0
+        },
+        "harvested": {
+          "triangles": 226,
+          "vertices": 402,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "25162401f4bb5d30ad89acd9ac4d2bd1a0ac30470dc23d102eaa17c909c10d15",
+          "uv_and_position_sha256": "c2306d781f9a540248e98be4705b870e93306b4fc3baf273d51383741e1a948a",
+          "degenerate": 0
+        },
+        "dead": {
+          "triangles": 180,
+          "vertices": 362,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5345fcfcf0cbbb0f7fa349ef0f748d60e655741ad1116b17fc1dfe7666955095",
+          "uv_and_position_sha256": "f2213f01c4806bee297d9526d741b868aeb5dc0721003aacd3047bca83f7e5a3",
+          "degenerate": 0
+        }
+      }
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Original exterior botanical architecture, two shared atlases; no gameplay or physical FPS measurement.",
+  "verification": {
+    "runtime_meshes": 60,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 3,
+    "maximum_surfaces_per_model": 2,
+    "foliage_cutoff": 0.42,
+    "far_baked_view_planes": "actual three neutral ortho captures; 6 triangles, masked and unshaded, use at tiny projected size only",
+    "actual_godot_import": 60,
+    "r0_triangle_budget": 900,
+    "r1_triangle_budget": 300,
+    "r2_triangle_budget": 200,
+    "physical_android_fps": "Unmeasured; no gameplay implementation.",
+    "near_and_states_preserved_exact_mesh_and_uv": 50,
+    "source_reopen": "80 meshes including 10 detailed master models and 10 non-exported geometric far references; 3 packed atlases",
+    "visual": "Actual source master and actual round-trip GLB R0, R1, R2 and growth state contact sheets; 32px projected comparison. Far impostor only when tiny; threshold tuned in actual game.",
+    "source_plant_variants": "Mature fruiting, distinct seedling, fruitless and dead visuals; flower/stressed/seasonal variants remain pending.",
+    "master_refinement": "Cloudberry master corrected to connected petioles and terminal fruit. Runtime GLB bytes identical to previously tested final3; final4 source reopened 80 meshes, 10 masters, 10 far geometry references, 3 packed atlases."
+  },
+  "map_atlas": {
+    "file": "Wild_Fruits_Flora_002_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "PLT-000011": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "PLT-000012": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "PLT-000013": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "PLT-000014": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "PLT-000015": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "PLT-000016": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "PLT-000017": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "PLT-000018": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "PLT-000019": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "PLT-000020": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "Actual round-trip R0 GLB transparent captures"
+  }
+}
