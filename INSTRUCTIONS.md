@@ -91,6 +91,10 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Refining intermediate/far LOD QA](assets/qa/metal_refining_022_lods.jpg) and [LOD renderer](assets/authoring/render_metal_refining_022_lods.py): actual R1/R2 views at consistent scales; inspect far-tier silhouette and preserve primary forms. Updated packaging helper preserves combined separate wildlife count.
 
+- [Batch 023 Blender source](assets/blender/buildings/Casting_Foundries_023.blend), [Android GLB](assets/runtime/buildings/Casting_Foundries_023.glb), [intact renders](assets/qa/casting_foundries_023_contact.jpg), [condition sheet](assets/qa/casting_foundries_023_states.jpg), [R3 map atlas](assets/runtime/map_icons/Casting_Foundries_023_map.png), [QA manifest](assets/qa/casting_foundries_023_manifest.json), [authoring script](assets/authoring/casting_foundries_023.py), [state QA render](assets/authoring/render_casting_foundries_023_states.py): BLD-000221–000230, Casting Foundries 023. Use named meshes, not entire library scene; no game simulation.
+
+- [Casting Foundries intermediate/far LOD QA](assets/qa/casting_foundries_023_lods.jpg), [LOD QA renderer](assets/authoring/render_casting_foundries_023_lods.py) and [230-building mesh budget audit](docs/assets/building_mesh_budget_audit_230.json): revisit listed earlier R1/R2 above budget, preserve originals and verify actual lower-tier silhouette and material; do not count optimization revisions as new primary assets.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation

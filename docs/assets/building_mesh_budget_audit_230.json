@@ -1,0 +1,712 @@
+{
+  "audit_source_main": "10a3682b11c2cc51af67ddd66e1321361151507a",
+  "plus_candidate_batch": "023",
+  "source_manifests": [
+    {
+      "path": "assets/qa/primitive_shelters_001_manifest.json",
+      "sha": "a3f710c63116eab39fabfb3e22d4bc443a0b49e5"
+    },
+    {
+      "path": "assets/qa/early_housing_002_manifest.json",
+      "sha": "d4055ad754611166bce1a7c8c03d6c5d1396bca3"
+    },
+    {
+      "path": "assets/qa/storage_preservation_003_manifest.json",
+      "sha": "d9a087ddc355dadfa60f48a71bf44881b181a4fd"
+    },
+    {
+      "path": "assets/qa/settlement_infrastructure_004_manifest.json",
+      "sha": "6b31c18bc765b816c1eff844b5c9c0254eedd486"
+    },
+    {
+      "path": "assets/qa/early_agriculture_005_manifest.json",
+      "sha": "a4e80b61397092a3d0103dd190b7ae6fb60a27cb"
+    },
+    {
+      "path": "assets/qa/early_livestock_006_manifest.json",
+      "sha": "f079ad0892528e7b6bd53616bb5c39dab199bbed"
+    },
+    {
+      "path": "assets/qa/early_fishing_007_manifest.json",
+      "sha": "766c78c8cc9dbb85239976e4576481b18471ee7f"
+    },
+    {
+      "path": "assets/qa/early_water_008_manifest.json",
+      "sha": "df8c88b6e382ec99d1fa771e6fc11bdaaaca9409"
+    },
+    {
+      "path": "assets/qa/animal_processing_009_manifest.json",
+      "sha": "f42eb9dcbfd6e1c0932f84cc1f15fe80d4255cdc"
+    },
+    {
+      "path": "assets/qa/hide_textiles_010_manifest.json",
+      "sha": "8f9d15caaaf5d1e2631013248745ce2d2e3f63cf"
+    },
+    {
+      "path": "assets/qa/dairy_food_011_manifest.json",
+      "sha": "d11baef497d1978e4bd7d3db01113a35ed8e5f1e"
+    },
+    {
+      "path": "assets/qa/plant_processing_012_manifest.json",
+      "sha": "596010e8f1290908840c39a05d6f6e18514d1667"
+    },
+    {
+      "path": "assets/qa/forest_gathering_013_manifest.json",
+      "sha": "c01993f1e3548c63c3c18b810ec7640c749445bc"
+    },
+    {
+      "path": "assets/qa/timber_sawmills_014_manifest.json",
+      "sha": "8f61d0f46cf993ccb5a7385ee8952f0a59bbc5ea"
+    },
+    {
+      "path": "assets/qa/fuel_biomass_015_manifest.json",
+      "sha": "2a93d140981c2f228243175d15ad3eb9b52ac088"
+    },
+    {
+      "path": "assets/qa/woodcraft_manufacturing_016_manifest.json",
+      "sha": "d78df796022a97276c4f0c7426003dff66f5a5d8"
+    },
+    {
+      "path": "assets/qa/geological_gathering_017_manifest.json",
+      "sha": "428d28321f6260cb06b43cae637a3dc46c2f966e"
+    },
+    {
+      "path": "assets/qa/quarry_exteriors_018_manifest.json",
+      "sha": "7a3365ef6b3aa60b9603e28d5e365da68da8a93d"
+    },
+    {
+      "path": "assets/qa/mining_exteriors_019_manifest.json",
+      "sha": "35ef5d2eeeb21fa131fcbbb13ca52df8d3d6c4c7"
+    },
+    {
+      "path": "assets/qa/mineral_workshops_020_manifest.json",
+      "sha": "083a6eb005f3943170878e42b8a30a70bb53859f"
+    },
+    {
+      "path": "assets/qa/metallurgy_furnace_021_manifest.json",
+      "sha": "7929f4ff848b8d2d210e246b93fd3ffedb8eb964"
+    },
+    {
+      "path": "assets/qa/metal_refining_022_manifest.json",
+      "sha": "83bc857029a77230b94ab3cf6fe32c9b87630acb"
+    },
+    {
+      "path": "assets/qa/casting_foundries_023_manifest.json",
+      "note": "this candidate"
+    }
+  ],
+  "scope": "All 230 building source manifest R0/R1/R2 records; not a dense scene, runtime device measurement, or independent binary repeat import.",
+  "tiers": {
+    "R0": {
+      "count": 230,
+      "range": [
+        58,
+        2412
+      ],
+      "unique": 230,
+      "degenerates": 0,
+      "target": 2500,
+      "above": []
+    },
+    "R1": {
+      "count": 230,
+      "range": [
+        42,
+        1620
+      ],
+      "unique": 230,
+      "degenerates": 0,
+      "target": 800,
+      "above": [
+        {
+          "id": "BLD-000004",
+          "triangles": 964
+        },
+        {
+          "id": "BLD-000011",
+          "triangles": 918
+        },
+        {
+          "id": "BLD-000014",
+          "triangles": 1202
+        },
+        {
+          "id": "BLD-000015",
+          "triangles": 964
+        },
+        {
+          "id": "BLD-000017",
+          "triangles": 1102
+        },
+        {
+          "id": "BLD-000024",
+          "triangles": 874
+        },
+        {
+          "id": "BLD-000028",
+          "triangles": 1126
+        },
+        {
+          "id": "BLD-000030",
+          "triangles": 1062
+        },
+        {
+          "id": "BLD-000033",
+          "triangles": 960
+        },
+        {
+          "id": "BLD-000036",
+          "triangles": 860
+        },
+        {
+          "id": "BLD-000046",
+          "triangles": 1050
+        },
+        {
+          "id": "BLD-000057",
+          "triangles": 1620
+        },
+        {
+          "id": "BLD-000105",
+          "triangles": 808
+        },
+        {
+          "id": "BLD-000106",
+          "triangles": 1010
+        },
+        {
+          "id": "BLD-000136",
+          "triangles": 1268
+        },
+        {
+          "id": "BLD-000138",
+          "triangles": 806
+        },
+        {
+          "id": "BLD-000155",
+          "triangles": 868
+        },
+        {
+          "id": "BLD-000156",
+          "triangles": 1276
+        },
+        {
+          "id": "BLD-000194",
+          "triangles": 824
+        },
+        {
+          "id": "BLD-000199",
+          "triangles": 848
+        },
+        {
+          "id": "BLD-000200",
+          "triangles": 948
+        },
+        {
+          "id": "BLD-000210",
+          "triangles": 1048
+        }
+      ]
+    },
+    "R2": {
+      "count": 230,
+      "range": [
+        20,
+        1092
+      ],
+      "unique": 230,
+      "degenerates": 0,
+      "target": 250,
+      "above": [
+        {
+          "id": "BLD-000002",
+          "triangles": 316
+        },
+        {
+          "id": "BLD-000005",
+          "triangles": 368
+        },
+        {
+          "id": "BLD-000006",
+          "triangles": 361
+        },
+        {
+          "id": "BLD-000011",
+          "triangles": 530
+        },
+        {
+          "id": "BLD-000014",
+          "triangles": 586
+        },
+        {
+          "id": "BLD-000015",
+          "triangles": 364
+        },
+        {
+          "id": "BLD-000017",
+          "triangles": 690
+        },
+        {
+          "id": "BLD-000021",
+          "triangles": 574
+        },
+        {
+          "id": "BLD-000023",
+          "triangles": 316
+        },
+        {
+          "id": "BLD-000024",
+          "triangles": 750
+        },
+        {
+          "id": "BLD-000028",
+          "triangles": 386
+        },
+        {
+          "id": "BLD-000030",
+          "triangles": 326
+        },
+        {
+          "id": "BLD-000031",
+          "triangles": 340
+        },
+        {
+          "id": "BLD-000033",
+          "triangles": 750
+        },
+        {
+          "id": "BLD-000034",
+          "triangles": 268
+        },
+        {
+          "id": "BLD-000035",
+          "triangles": 288
+        },
+        {
+          "id": "BLD-000036",
+          "triangles": 684
+        },
+        {
+          "id": "BLD-000037",
+          "triangles": 584
+        },
+        {
+          "id": "BLD-000039",
+          "triangles": 364
+        },
+        {
+          "id": "BLD-000040",
+          "triangles": 404
+        },
+        {
+          "id": "BLD-000042",
+          "triangles": 438
+        },
+        {
+          "id": "BLD-000043",
+          "triangles": 304
+        },
+        {
+          "id": "BLD-000045",
+          "triangles": 260
+        },
+        {
+          "id": "BLD-000046",
+          "triangles": 658
+        },
+        {
+          "id": "BLD-000047",
+          "triangles": 344
+        },
+        {
+          "id": "BLD-000048",
+          "triangles": 332
+        },
+        {
+          "id": "BLD-000049",
+          "triangles": 288
+        },
+        {
+          "id": "BLD-000051",
+          "triangles": 572
+        },
+        {
+          "id": "BLD-000053",
+          "triangles": 518
+        },
+        {
+          "id": "BLD-000054",
+          "triangles": 352
+        },
+        {
+          "id": "BLD-000055",
+          "triangles": 464
+        },
+        {
+          "id": "BLD-000056",
+          "triangles": 368
+        },
+        {
+          "id": "BLD-000057",
+          "triangles": 1092
+        },
+        {
+          "id": "BLD-000058",
+          "triangles": 446
+        },
+        {
+          "id": "BLD-000060",
+          "triangles": 414
+        },
+        {
+          "id": "BLD-000061",
+          "triangles": 324
+        },
+        {
+          "id": "BLD-000062",
+          "triangles": 352
+        },
+        {
+          "id": "BLD-000064",
+          "triangles": 492
+        },
+        {
+          "id": "BLD-000065",
+          "triangles": 452
+        },
+        {
+          "id": "BLD-000066",
+          "triangles": 268
+        },
+        {
+          "id": "BLD-000067",
+          "triangles": 356
+        },
+        {
+          "id": "BLD-000068",
+          "triangles": 520
+        },
+        {
+          "id": "BLD-000069",
+          "triangles": 280
+        },
+        {
+          "id": "BLD-000070",
+          "triangles": 448
+        },
+        {
+          "id": "BLD-000076",
+          "triangles": 412
+        },
+        {
+          "id": "BLD-000077",
+          "triangles": 294
+        },
+        {
+          "id": "BLD-000081",
+          "triangles": 312
+        },
+        {
+          "id": "BLD-000082",
+          "triangles": 404
+        },
+        {
+          "id": "BLD-000083",
+          "triangles": 430
+        },
+        {
+          "id": "BLD-000087",
+          "triangles": 278
+        },
+        {
+          "id": "BLD-000088",
+          "triangles": 392
+        },
+        {
+          "id": "BLD-000089",
+          "triangles": 322
+        },
+        {
+          "id": "BLD-000090",
+          "triangles": 364
+        },
+        {
+          "id": "BLD-000092",
+          "triangles": 321
+        },
+        {
+          "id": "BLD-000093",
+          "triangles": 266
+        },
+        {
+          "id": "BLD-000094",
+          "triangles": 526
+        },
+        {
+          "id": "BLD-000095",
+          "triangles": 375
+        },
+        {
+          "id": "BLD-000097",
+          "triangles": 262
+        },
+        {
+          "id": "BLD-000098",
+          "triangles": 354
+        },
+        {
+          "id": "BLD-000101",
+          "triangles": 338
+        },
+        {
+          "id": "BLD-000102",
+          "triangles": 346
+        },
+        {
+          "id": "BLD-000104",
+          "triangles": 410
+        },
+        {
+          "id": "BLD-000105",
+          "triangles": 264
+        },
+        {
+          "id": "BLD-000106",
+          "triangles": 414
+        },
+        {
+          "id": "BLD-000108",
+          "triangles": 328
+        },
+        {
+          "id": "BLD-000109",
+          "triangles": 291
+        },
+        {
+          "id": "BLD-000110",
+          "triangles": 368
+        },
+        {
+          "id": "BLD-000113",
+          "triangles": 428
+        },
+        {
+          "id": "BLD-000114",
+          "triangles": 326
+        },
+        {
+          "id": "BLD-000116",
+          "triangles": 320
+        },
+        {
+          "id": "BLD-000120",
+          "triangles": 352
+        },
+        {
+          "id": "BLD-000122",
+          "triangles": 374
+        },
+        {
+          "id": "BLD-000123",
+          "triangles": 360
+        },
+        {
+          "id": "BLD-000124",
+          "triangles": 254
+        },
+        {
+          "id": "BLD-000127",
+          "triangles": 281
+        },
+        {
+          "id": "BLD-000128",
+          "triangles": 256
+        },
+        {
+          "id": "BLD-000130",
+          "triangles": 352
+        },
+        {
+          "id": "BLD-000132",
+          "triangles": 324
+        },
+        {
+          "id": "BLD-000134",
+          "triangles": 312
+        },
+        {
+          "id": "BLD-000136",
+          "triangles": 712
+        },
+        {
+          "id": "BLD-000138",
+          "triangles": 374
+        },
+        {
+          "id": "BLD-000140",
+          "triangles": 272
+        },
+        {
+          "id": "BLD-000145",
+          "triangles": 372
+        },
+        {
+          "id": "BLD-000147",
+          "triangles": 370
+        },
+        {
+          "id": "BLD-000148",
+          "triangles": 252
+        },
+        {
+          "id": "BLD-000149",
+          "triangles": 268
+        },
+        {
+          "id": "BLD-000151",
+          "triangles": 312
+        },
+        {
+          "id": "BLD-000152",
+          "triangles": 372
+        },
+        {
+          "id": "BLD-000153",
+          "triangles": 376
+        },
+        {
+          "id": "BLD-000154",
+          "triangles": 370
+        },
+        {
+          "id": "BLD-000155",
+          "triangles": 388
+        },
+        {
+          "id": "BLD-000156",
+          "triangles": 980
+        },
+        {
+          "id": "BLD-000157",
+          "triangles": 282
+        },
+        {
+          "id": "BLD-000158",
+          "triangles": 300
+        },
+        {
+          "id": "BLD-000159",
+          "triangles": 404
+        },
+        {
+          "id": "BLD-000160",
+          "triangles": 260
+        },
+        {
+          "id": "BLD-000162",
+          "triangles": 272
+        },
+        {
+          "id": "BLD-000164",
+          "triangles": 364
+        },
+        {
+          "id": "BLD-000165",
+          "triangles": 336
+        },
+        {
+          "id": "BLD-000167",
+          "triangles": 276
+        },
+        {
+          "id": "BLD-000171",
+          "triangles": 274
+        },
+        {
+          "id": "BLD-000174",
+          "triangles": 314
+        },
+        {
+          "id": "BLD-000180",
+          "triangles": 380
+        },
+        {
+          "id": "BLD-000181",
+          "triangles": 272
+        },
+        {
+          "id": "BLD-000183",
+          "triangles": 270
+        },
+        {
+          "id": "BLD-000186",
+          "triangles": 322
+        },
+        {
+          "id": "BLD-000187",
+          "triangles": 280
+        },
+        {
+          "id": "BLD-000191",
+          "triangles": 278
+        },
+        {
+          "id": "BLD-000193",
+          "triangles": 342
+        },
+        {
+          "id": "BLD-000194",
+          "triangles": 428
+        },
+        {
+          "id": "BLD-000195",
+          "triangles": 348
+        },
+        {
+          "id": "BLD-000196",
+          "triangles": 338
+        },
+        {
+          "id": "BLD-000197",
+          "triangles": 668
+        },
+        {
+          "id": "BLD-000198",
+          "triangles": 366
+        },
+        {
+          "id": "BLD-000199",
+          "triangles": 428
+        },
+        {
+          "id": "BLD-000200",
+          "triangles": 608
+        },
+        {
+          "id": "BLD-000204",
+          "triangles": 358
+        },
+        {
+          "id": "BLD-000205",
+          "triangles": 418
+        },
+        {
+          "id": "BLD-000206",
+          "triangles": 382
+        },
+        {
+          "id": "BLD-000208",
+          "triangles": 310
+        },
+        {
+          "id": "BLD-000209",
+          "triangles": 384
+        },
+        {
+          "id": "BLD-000210",
+          "triangles": 460
+        }
+      ]
+    }
+  }
+}

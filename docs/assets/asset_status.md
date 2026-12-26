@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 220.** 1320 named runtime meshes, plus 220 transparent map icons (all 220 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 230.** 1380 named runtime meshes, plus 230 transparent map icons (all 230 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 2. Combined primary asset count: 222.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 2. Combined primary asset count: 232.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -423,6 +423,30 @@
 
 Batch 022 also includes [actual R1/R2 contact sheet](../../assets/qa/metal_refining_022_lods.jpg) and [reproducible LOD QA renderer](../../assets/authoring/render_metal_refining_022_lods.py). R1 216–392 triangles; R2 108–206. Rejecting first attempt with duplicated LOD geometry reduced cost while maintaining silhouette.
 
+
+## ✅ Created primary exterior shells (Batch 023: Casting Foundries 023)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000221 | Copper Casting Foundry | 1104 | 286 | 184 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000222 | Tin Casting Foundry | 702 | 228 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000223 | Bronze Casting Foundry | 1126 | 368 | 242 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000224 | Iron Casting Foundry | 1140 | 294 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000225 | Steel Casting Foundry | 1642 | 512 | 212 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000226 | Lead Casting Foundry | 866 | 220 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000227 | Zinc Casting Foundry | 1590 | 410 | 198 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000228 | Silver Casting Foundry | 1008 | 274 | 184 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000229 | Gold Casting Foundry | 780 | 252 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000230 | Aluminum Casting Foundry | 1886 | 472 | 158 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Casting_Foundries_023.blend) · [Runtime GLB](../../assets/runtime/buildings/Casting_Foundries_023.glb) · [Actual intact contact sheet](../../assets/qa/casting_foundries_023_contact.jpg) · [Actual condition sheet](../../assets/qa/casting_foundries_023_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Casting_Foundries_023_map.png) · [QA manifest](../../assets/qa/casting_foundries_023_manifest.json) · [Authoring script](../../assets/authoring/casting_foundries_023.py) · [State QA render](../../assets/authoring/render_casting_foundries_023_states.py). 10 primary assets; R0 702–1886 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
+
+Batch 023 includes [actual intermediate/far LOD comparisons](../../assets/qa/casting_foundries_023_lods.jpg) and [LOD QA renderer](../../assets/authoring/render_casting_foundries_023_lods.py). R1 220–512 and R2 144–242 triangles.
+
+### Cross-pack mesh budget audit (230 buildings)
+
+[Machine-readable audited counts and priority queue](building_mesh_budget_audit_230.json). The 230 R0, 230 R1 and 230 R2 records independently have unique recorded geometry hashes, zero recorded degenerate triangles, and all R0 meshes have <=2500 triangles. 22 earlier R1 meshes are above the provisional 800-triangle target and 122 earlier R2 meshes above the 250-triangle target. These are usable checked primary exteriors with lower-LOD budget work outstanding, not proof of finished dense-scene optimization. Refine those earlier representations without changing primary source designs; visually verify after simplification and do not inflate primary counts. Physical 3 GB Android FPS and thermal profiling remain outstanding.
+
 ## Verification and next step
 
-All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000221 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000231 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
