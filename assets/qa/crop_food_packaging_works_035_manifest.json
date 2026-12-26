@@ -619,8 +619,8 @@
         },
         "R2": {
           "object": "BLD-000345_R2",
-          "triangles": 302,
-          "vertices": 600
+          "triangles": 246,
+          "vertices": 488
         }
       },
       "states": {
@@ -673,8 +673,8 @@
           "mesh_sha256": "9ec90f7dc2483242bdf32a45bc52691d4a22943c81bb8d2004712854262393c9"
         },
         "R2": {
-          "triangles": 302,
-          "vertices": 600,
+          "triangles": 246,
+          "vertices": 488,
           "materials": 1,
           "min_meters": [
             -6.731874465942383,
@@ -687,7 +687,7 @@
             5.844164848327637
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "61a1f3cb012bed10b74d674dfa94e0f363a31d88c9de64aa9b75e90b8c343546"
+          "mesh_sha256": "914c2cd36a390521aec2368ae85fd7c98313ce440eeb1243a64cfca429017036"
         },
         "frame": {
           "triangles": 276,
@@ -915,8 +915,8 @@
         },
         "R2": {
           "object": "BLD-000347_R2",
-          "triangles": 266,
-          "vertices": 532
+          "triangles": 250,
+          "vertices": 500
         }
       },
       "states": {
@@ -969,8 +969,8 @@
           "mesh_sha256": "12f9e495236ad40372f11fdce78ff1dfa62cddd660b16ba32b936f1111f86fba"
         },
         "R2": {
-          "triangles": 266,
-          "vertices": 532,
+          "triangles": 250,
+          "vertices": 500,
           "materials": 1,
           "min_meters": [
             -5.998720169067383,
@@ -983,7 +983,7 @@
             5.342368125915527
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "5202fb545fa33e5edf05ba1cf5122f77b5ff18f707cf9e82a423f7c17a1edfe7"
+          "mesh_sha256": "93fa8974fc11aa09a97aff1d9f58ebdab3a317b951223d781f3c69c669c13395"
         },
         "frame": {
           "triangles": 456,
@@ -1063,8 +1063,8 @@
         },
         "R2": {
           "object": "BLD-000348_R2",
-          "triangles": 276,
-          "vertices": 548
+          "triangles": 246,
+          "vertices": 488
         }
       },
       "states": {
@@ -1117,8 +1117,8 @@
           "mesh_sha256": "e0c589aa0f60adeedb994de4f37029aeb256828f352b0012d5e3f39689d2af33"
         },
         "R2": {
-          "triangles": 276,
-          "vertices": 548,
+          "triangles": 246,
+          "vertices": 488,
           "materials": 1,
           "min_meters": [
             -7.1459221839904785,
@@ -1131,7 +1131,7 @@
             6.846057415008545
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "8b8f5201c6559bd09a0f1a5398317ac956a183687849aac0f5d2a46d91660963"
+          "mesh_sha256": "6669b648e2a3782ad78774138967a494018505b8cc92d446a787832cc7ea0ed2"
         },
         "frame": {
           "triangles": 444,
@@ -1491,7 +1491,23 @@
     "degenerate_triangles": 0,
     "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
     "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
-    "state_visual_review": "Actual state and intact renders generated. Must review before publication."
+    "state_visual_review": "Actual state and intact renders generated. Must review before publication.",
+    "distance_lod_budget_repair_20261226": {
+      "base_commit": "2f72b225598171e22c424a787772ba19c23e059f",
+      "original_blobs": {
+        "Crop_Food_Packaging_Works_035.glb": "7b8983f5b7d297c78a01a9c2cbc148874c61355e",
+        "Crop_Food_Packaging_Works_035.blend": "c745ddc4997457296c0a087ff01f4a81a7aeacba",
+        "crop_food_packaging_works_035_manifest.json": "6bdb7bdbef201f0922f2eac5d220eabda774a67d"
+      },
+      "repaired_count": 3,
+      "untouched_glb_mesh_streams_exact": 57,
+      "untouched_blender_mesh_fingerprints_exact": 67,
+      "packed_blender_images_and_glb_atlas_exact": true,
+      "actual_godot_import": "Godot 4.8 GL Compatibility; all named mesh triangle counts exact",
+      "visual_proof": "distance_lod_repair_035_20261226_comparison.jpg",
+      "android_fps": "not measured",
+      "prior_validation_history_preserved": true
+    }
   },
   "map_atlas": {
     "file": "Crop_Food_Packaging_Works_035_map.png",
@@ -1563,5 +1579,88 @@
   },
   "visual_review": "Actual ten master/R0 renders compared with previous food-production packs. Distinct double-store, U-court, central raised depot, stepped three-volume and adobe compound silhouettes; external loading docks, parcel stacks and protective receiving porches differentiate packaging from baking/fermentation. Shared architectural modules are intentional, not independent copies.",
   "state_visual_review": "All 30 actual frame/damaged/ruined renders reviewed; generic construction and ruin proxies, not fully source-specific stages.",
-  "lod_visual_review": "Actual R1/R2 renders reviewed; massing, docks and roof profiles preserved with lower mesh complexity."
+  "lod_visual_review": "Actual R1/R2 renders reviewed; massing, docks and roof profiles preserved with lower mesh complexity.",
+  "distance_lod_validation": [
+    {
+      "asset_id": "BLD-000345",
+      "source": "BLD-000345_R2",
+      "optimized": "BLD-000345_R2",
+      "source_triangles": 302,
+      "triangles": 246,
+      "target": 250,
+      "glb_triangles": 246,
+      "godot_triangles": 246,
+      "degenerate": 0,
+      "mesh_sha256": "914c2cd36a390521aec2368ae85fd7c98313ce440eeb1243a64cfca429017036",
+      "material_count": 1,
+      "vertex_count": 488,
+      "views": [
+        {
+          "silhouette_iou": 0.9994,
+          "mean_rgb_error": 0.00067
+        },
+        {
+          "silhouette_iou": 0.99938,
+          "mean_rgb_error": 0.00092
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000347",
+      "source": "BLD-000347_R2",
+      "optimized": "BLD-000347_R2",
+      "source_triangles": 266,
+      "triangles": 250,
+      "target": 250,
+      "glb_triangles": 250,
+      "godot_triangles": 250,
+      "degenerate": 0,
+      "mesh_sha256": "93fa8974fc11aa09a97aff1d9f58ebdab3a317b951223d781f3c69c669c13395",
+      "material_count": 1,
+      "vertex_count": 500,
+      "views": [
+        {
+          "silhouette_iou": 1.0,
+          "mean_rgb_error": 0.00072
+        },
+        {
+          "silhouette_iou": 0.99973,
+          "mean_rgb_error": 0.00033
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000348",
+      "source": "BLD-000348_R2",
+      "optimized": "BLD-000348_R2",
+      "source_triangles": 276,
+      "triangles": 246,
+      "target": 250,
+      "glb_triangles": 246,
+      "godot_triangles": 246,
+      "degenerate": 0,
+      "mesh_sha256": "6669b648e2a3782ad78774138967a494018505b8cc92d446a787832cc7ea0ed2",
+      "material_count": 1,
+      "vertex_count": 488,
+      "views": [
+        {
+          "silhouette_iou": 1.0,
+          "mean_rgb_error": 0.00107
+        },
+        {
+          "silhouette_iou": 1.0,
+          "mean_rgb_error": 0.00027
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    }
+  ]
 }

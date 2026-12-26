@@ -1359,8 +1359,8 @@
         },
         "R2": {
           "object": "BLD-000390_R2",
-          "triangles": 268,
-          "vertices": 536
+          "triangles": 244,
+          "vertices": 488
         }
       },
       "states": {
@@ -1413,8 +1413,8 @@
           "mesh_sha256": "99557bcd275ecf2b241d889e4b5e5c067d9f5d1cdbf3b52e5be63965942be695"
         },
         "R2": {
-          "triangles": 268,
-          "vertices": 536,
+          "triangles": 244,
+          "vertices": 488,
           "materials": 1,
           "min_meters": [
             -8.745129585266113,
@@ -1423,11 +1423,11 @@
           ],
           "max_meters": [
             8.745492935180664,
-            4.704773902893066,
+            4.704770088195801,
             6.337111949920654
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "e3f487e4d513f72426780f89ab25b5a0362bae8906e83245fcaa3a042e166363"
+          "mesh_sha256": "9cc92595196d8d4081a41e4a002aa03a32f7c808cc6d5991a205d6d695be0be0"
         },
         "frame": {
           "triangles": 684,
@@ -1492,7 +1492,23 @@
     "visual_review": "Actual ten master/R0 contact renders inspected. Distinct closed handling facility layouts: broad barrel hall with taller entry, upland terrace, interlocking gable, detached rear skylight block, woodland T, three roof wings, raised twin waterside halls, U courtyard, compact annex and desert flanking shades. No actual processing or interiors.",
     "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
     "state_visual_review": "Actual 30 frame/damaged/ruined renders inspected; simplified state proxies.",
-    "lod_visual_review": "Actual R1/R2 contact renders inspected. 384 R0 first revision exceeded budget, reduced to 2202; 387 R2 424 to 150 and 390 R2 388 to 268 by simplified pier and shade silhouettes; 390 multi-wing city HLOD pending."
+    "lod_visual_review": "Actual R1/R2 contact renders inspected. 384 R0 first revision exceeded budget, reduced to 2202; 387 R2 424 to 150 and 390 R2 388 to 268 by simplified pier and shade silhouettes; 390 multi-wing city HLOD pending.",
+    "distance_lod_budget_repair_20261226": {
+      "base_commit": "2f72b225598171e22c424a787772ba19c23e059f",
+      "original_blobs": {
+        "Animal_Protein_Processing_Works_039.glb": "1c278d98ea78964ad9de1ec21b15553911beff4c",
+        "Animal_Protein_Processing_Works_039.blend": "fe744fa38cf0f20fd866c1f0f235af8a634a4675",
+        "animal_protein_processing_works_039_manifest.json": "74b03831ead3401fbb76cdae989508c68f4e7222"
+      },
+      "repaired_count": 1,
+      "untouched_glb_mesh_streams_exact": 59,
+      "untouched_blender_mesh_fingerprints_exact": 69,
+      "packed_blender_images_and_glb_atlas_exact": true,
+      "actual_godot_import": "Godot 4.8 GL Compatibility; all named mesh triangle counts exact",
+      "visual_proof": "distance_lod_repair_039_20261226_comparison.jpg",
+      "android_fps": "not measured",
+      "prior_validation_history_preserved": true
+    }
   },
   "map_atlas": {
     "file": "Animal_Protein_Processing_Works_039_map.png",
@@ -1561,5 +1577,34 @@
       ]
     },
     "source": "actual rendered R0 transparent background"
-  }
+  },
+  "distance_lod_validation": [
+    {
+      "asset_id": "BLD-000390",
+      "source": "BLD-000390_R2",
+      "optimized": "BLD-000390_R2",
+      "source_triangles": 268,
+      "triangles": 244,
+      "target": 250,
+      "glb_triangles": 244,
+      "godot_triangles": 244,
+      "degenerate": 0,
+      "mesh_sha256": "9cc92595196d8d4081a41e4a002aa03a32f7c808cc6d5991a205d6d695be0be0",
+      "material_count": 1,
+      "vertex_count": 488,
+      "views": [
+        {
+          "silhouette_iou": 0.9984,
+          "mean_rgb_error": 0.00169
+        },
+        {
+          "silhouette_iou": 0.99885,
+          "mean_rgb_error": 0.00305
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    }
+  ]
 }

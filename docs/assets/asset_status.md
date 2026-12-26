@@ -4,11 +4,11 @@
 
 **Verified primary exterior models: 650.** 3900 named runtime meshes, plus 650 transparent map icons (all 650 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 18. Combined primary asset count: 939.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 19. Combined primary asset count: 950.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
-**Crop visual crosswalk:** 171 of 193 source crop profiles share verified botanical visuals; 22 distinct candidates pending. [Crop status and crosswalk](crop_status.md). Shared crop visuals do not increment primary counts; preserve crop/product/harvest records.
+**Crop visual crosswalk:** 171 of 193 source crop profiles share verified botanical visuals; ten new distinct CRP primary models verified, 12 pending. [Crop status and crosswalk](crop_status.md). Shared crop visuals do not increment primary counts; preserve crop/product/harvest records. **Verified distinct crop primary models: 10**, with 90 runtime/state meshes and ten icons.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -80,7 +80,7 @@
 |---|---|---|---:|---:|---:|---|
 | ✅ | BLD-000031 | Communal Fire Hearth | 606 | 516 | 240 | Static hearth and coal exterior; actual fuel/glow, embers and smoke state later tied to simulation. |
 | ✅ | BLD-000032 | Rainwater Catchment Pit | 440 | 280 | 184 | Basin, partial cover and representative water surface; actual water-level/contamination state integration pending. |
-| ✅ | BLD-000033 | Hand-Dug Well | 1092 | 769 | 750 | Masonry ring, post frame, rope and bucket; lifting animation and groundwater simulation pending. |
+| ✅ | BLD-000033 | Hand-Dug Well | 1092 | 769 | 244 | Masonry ring, post frame, rope and bucket; lifting animation and groundwater simulation pending. |
 | ✅ | BLD-000034 | Village Latrine | 720 | 344 | 240 | Private exterior shelter only; latrine stock/closure state abstract, specific closure variant pending. |
 | ✅ | BLD-000035 | Palisade Segment | 576 | 448 | 240 | Modular visual stockade; abstract defense state and placement, detailed breach states pending. |
 | ✅ | BLD-000036 | Timber Watchtower | 978 | 768 | 248 | Timber platform/access ladder; signal/fire state and activity animation pending. |
@@ -481,7 +481,7 @@ Batch 024 also includes [actual intermediate/far LOD comparisons](../../assets/q
 
 ### Well intermediate tier refinement
 
-BLD-000033 R1 is now 769 triangles with actual 2-angle pass, original R2 stays 750 until its silhouette-preserving far proxy passes. [Actual well R1 comparison](../../assets/qa/distance_lod_004_well_mid_comparison.jpg). 143/144 prior over-budget distance variants corrected. No new primary count for this refinement; only the far well remains above the provisional cap in the 230-building audit.
+BLD-000033 R1 is now 769 triangles with actual 2-angle pass, original R2 was retained at 750 in this historical revision until a later silhouette-preserving far proxy passed. [Actual well R1 comparison](../../assets/qa/distance_lod_004_well_mid_comparison.jpg). 143/144 prior over-budget distance variants corrected. No new primary count for this refinement; only the far well remained above the provisional cap at this historical 230-building audit; see the current controlled repair below.
 
 
 ## ✅ Created primary exterior shells (Batch 025: Metal Finishing 025)
@@ -674,10 +674,10 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 | ✅ | BLD-000342 | Barley Food Packaging Works | 1746 | 354 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000343 | Rye Food Packaging Works | 1736 | 416 | 208 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000344 | Oat Food Packaging Works | 1778 | 332 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000345 | Rice Food Packaging Works | 1594 | 506 | 302 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000345 | Rice Food Packaging Works | 1594 | 506 | 246 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000346 | Maize Food Packaging Works | 1800 | 382 | 158 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000347 | Millet Food Packaging Works | 1306 | 388 | 266 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000348 | Sorghum Food Packaging Works | 1856 | 556 | 276 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000347 | Millet Food Packaging Works | 1306 | 388 | 250 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000348 | Sorghum Food Packaging Works | 1856 | 556 | 246 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000349 | Buckwheat Food Packaging Works | 1314 | 398 | 234 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000350 | Cassava Food Packaging Works | 1826 | 518 | 242 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
@@ -688,16 +688,16 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000351 | Cattle Processing Shelter | 1042 | 476 | 270 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000351 | Cattle Processing Shelter | 1042 | 476 | 246 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000352 | Sheep Processing Shelter | 474 | 384 | 242 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000353 | Goat Processing Shelter | 1216 | 470 | 254 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000353 | Goat Processing Shelter | 1216 | 470 | 246 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000354 | Pig Processing Shelter | 1608 | 430 | 222 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000355 | Deer Processing Shelter | 788 | 410 | 248 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000356 | Poultry Processing Shelter | 1244 | 368 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000357 | Fish Processing Shelter | 1144 | 644 | 306 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000358 | Shellfish Processing Shelter | 1236 | 516 | 360 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000357 | Fish Processing Shelter | 1144 | 644 | 250 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000358 | Shellfish Processing Shelter | 1236 | 516 | 226 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000359 | Rabbit Processing Shelter | 744 | 318 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000360 | Camel Processing Shelter | 906 | 412 | 262 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000360 | Camel Processing Shelter | 906 | 412 | 250 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
 [Blender source](../../assets/blender/buildings/Animal_Processing_Shelters_036.blend) · [Runtime GLB](../../assets/runtime/buildings/Animal_Processing_Shelters_036.glb) · [Actual intact contact sheet](../../assets/qa/animal_processing_shelters_036_contact.jpg) · [Actual condition sheet](../../assets/qa/animal_processing_shelters_036_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Animal_Processing_Shelters_036_map.png) · [QA manifest](../../assets/qa/animal_processing_shelters_036_manifest.json) · [Authoring script](../../assets/authoring/animal_processing_shelters_036.py) · [State QA render](../../assets/authoring/render_animal_processing_shelters_036_states.py). 10 primary assets; R0 474–1608 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
@@ -715,7 +715,7 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 | ✅ | BLD-000367 | Fish Preservation House | 1564 | 494 | 236 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000368 | Shellfish Preservation House | 1134 | 282 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000369 | Rabbit Preservation House | 718 | 258 | 94 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000370 | Camel Preservation House | 2088 | 628 | 348 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000370 | Camel Preservation House | 2088 | 628 | 246 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
 [Blender source](../../assets/blender/buildings/Animal_Preservation_Houses_037.blend) · [Runtime GLB](../../assets/runtime/buildings/Animal_Preservation_Houses_037.glb) · [Actual intact contact sheet](../../assets/qa/animal_preservation_houses_037_contact.jpg) · [Actual condition sheet](../../assets/qa/animal_preservation_houses_037_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Animal_Preservation_Houses_037_map.png) · [QA manifest](../../assets/qa/animal_preservation_houses_037_manifest.json) · [Authoring script](../../assets/authoring/animal_preservation_houses_037.py) · [State QA render](../../assets/authoring/render_animal_preservation_houses_037_states.py). 10 primary assets; R0 718–2088 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
@@ -731,9 +731,9 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 | ✅ | BLD-000375 | Deer Fat and Oil Works | 1020 | 482 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000376 | Poultry Fat and Oil Works | 1554 | 512 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000377 | Fish Fat and Oil Works | 1384 | 398 | 250 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000378 | Shellfish Fat and Oil Works | 2140 | 528 | 292 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000378 | Shellfish Fat and Oil Works | 2140 | 528 | 246 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000379 | Rabbit Fat and Oil Works | 1352 | 508 | 224 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000380 | Camel Fat and Oil Works | 1632 | 660 | 364 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000380 | Camel Fat and Oil Works | 1632 | 660 | 248 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
 [Blender source](../../assets/blender/buildings/Animal_Fat_Oil_Works_038.blend) · [Runtime GLB](../../assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb) · [Actual intact contact sheet](../../assets/qa/animal_fat_oil_works_038_contact.jpg) · [Actual condition sheet](../../assets/qa/animal_fat_oil_works_038_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Animal_Fat_Oil_Works_038_map.png) · [QA manifest](../../assets/qa/animal_fat_oil_works_038_manifest.json) · [Authoring script](../../assets/authoring/animal_fat_oil_works_038.py) · [State QA render](../../assets/authoring/render_animal_fat_oil_works_038_states.py). 10 primary assets; R0 622–2140 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
@@ -751,7 +751,7 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 | ✅ | BLD-000387 | Fish Protein Processing Works | 1886 | 656 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000388 | Shellfish Protein Processing Works | 1960 | 440 | 180 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000389 | Rabbit Protein Processing Works | 1064 | 332 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000390 | Camel Protein Processing Works | 1808 | 608 | 268 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000390 | Camel Protein Processing Works | 1808 | 608 | 244 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
 [Blender source](../../assets/blender/buildings/Animal_Protein_Processing_Works_039.blend) · [Runtime GLB](../../assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb) · [Actual intact contact sheet](../../assets/qa/animal_protein_processing_works_039_contact.jpg) · [Actual condition sheet](../../assets/qa/animal_protein_processing_works_039_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Animal_Protein_Processing_Works_039_map.png) · [QA manifest](../../assets/qa/animal_protein_processing_works_039_manifest.json) · [Authoring script](../../assets/authoring/animal_protein_processing_works_039.py) · [State QA render](../../assets/authoring/render_animal_protein_processing_works_039_states.py). 10 primary assets; R0 1052–2202 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
@@ -760,8 +760,8 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 
 | Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
 |---|---|---|---:|---:|---:|---|
-| ✅ | BLD-000391 | Cattle Byproduct Workshop | 1420 | 556 | 288 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000392 | Sheep Byproduct Workshop | 1468 | 562 | 266 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000391 | Cattle Byproduct Workshop | 1420 | 556 | 248 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000392 | Sheep Byproduct Workshop | 1468 | 562 | 250 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000393 | Goat Byproduct Workshop | 802 | 316 | 134 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000394 | Pig Byproduct Workshop | 1518 | 484 | 242 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000395 | Deer Byproduct Workshop | 1084 | 326 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
@@ -769,7 +769,7 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 | ✅ | BLD-000397 | Fish Byproduct Workshop | 866 | 344 | 158 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000398 | Shellfish Byproduct Workshop | 1164 | 564 | 244 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 | ✅ | BLD-000399 | Rabbit Byproduct Workshop | 562 | 316 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
-| ✅ | BLD-000400 | Camel Byproduct Workshop | 1696 | 528 | 288 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000400 | Camel Byproduct Workshop | 1696 | 528 | 250 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
 [Blender source](../../assets/blender/buildings/Animal_Byproduct_Workshops_040.blend) · [Runtime GLB](../../assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb) · [Actual intact contact sheet](../../assets/qa/animal_byproduct_workshops_040_contact.jpg) · [Actual condition sheet](../../assets/qa/animal_byproduct_workshops_040_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Animal_Byproduct_Workshops_040_map.png) · [QA manifest](../../assets/qa/animal_byproduct_workshops_040_manifest.json) · [Authoring script](../../assets/authoring/animal_byproduct_workshops_040.py) · [State QA render](../../assets/authoring/render_animal_byproduct_workshops_040_states.py). 10 primary assets; R0 562–1696 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
@@ -1235,6 +1235,32 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 | ✅ | BLD-000650 | Freshwater Algae Cold Storage Station | 588 | 336 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
 
 [Blender source](../../assets/blender/buildings/Aquatic_Cold_Storage_Stations_065.blend) · [Runtime GLB](../../assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb) · [Actual intact sheet](../../assets/qa/aquatic_cold_storage_stations_065_contact.jpg) · [Condition sheet](../../assets/qa/aquatic_cold_storage_stations_065_states.jpg) · [Distance LOD sheet](../../assets/qa/aquatic_cold_storage_stations_065_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Aquatic_Cold_Storage_Stations_065_map.png) · [QA manifest](../../assets/qa/aquatic_cold_storage_stations_065_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Diverse massing: earth vault, octagonal chamber, industrial sawtooth roof, raised polygon pod, twin cylinders/breezeway, U-courtyard, perpendicular vault/gable wings, barrel and green roof stepped suite; no refrigeration, terrain or storage operation. No game simulation or physical-device FPS.
+
+
+## ✅ Controlled cumulative far-LOD refinements (16 existing assets)
+
+Independent whole-catalog actual runtime audit identified 16 published R2 meshes above 250 triangles. Seven source packs were corrected without changing primary asset count. Actual 410 Godot 4.8 GL Compatibility mesh imports matched exact triangles; 394 unrelated mesh streams, original source master and other mesh fingerprints, materials and atlas bytes preserved; all 16 revised R2 unique and non-degenerate. Two-angle original-vs-new silhouette IoU ≥0.91427, mean RGB error ≤0.02833. Well retained its stone-ring gaps, posts, beam, rope, bucket and hollow bore; stone simplification is only a far-tier proxy. Physical FPS not measured.
+
+| ID | Previous R2 | Revised R2 | Actual comparison |
+|---|---:|---:|---|
+| BLD-000033 | 750 | 244 | [Pack 004 two-angle review](../../assets/qa/distance_lod_repair_004_20261226_comparison.jpg) |
+| BLD-000345 | 302 | 246 | [Pack 035 two-angle review](../../assets/qa/distance_lod_repair_035_20261226_comparison.jpg) |
+| BLD-000347 | 266 | 250 | [Pack 035 two-angle review](../../assets/qa/distance_lod_repair_035_20261226_comparison.jpg) |
+| BLD-000348 | 276 | 246 | [Pack 035 two-angle review](../../assets/qa/distance_lod_repair_035_20261226_comparison.jpg) |
+| BLD-000351 | 270 | 246 | [Pack 036 two-angle review](../../assets/qa/distance_lod_repair_036_20261226_comparison.jpg) |
+| BLD-000353 | 254 | 246 | [Pack 036 two-angle review](../../assets/qa/distance_lod_repair_036_20261226_comparison.jpg) |
+| BLD-000357 | 306 | 250 | [Pack 036 two-angle review](../../assets/qa/distance_lod_repair_036_20261226_comparison.jpg) |
+| BLD-000358 | 360 | 226 | [Pack 036 two-angle review](../../assets/qa/distance_lod_repair_036_20261226_comparison.jpg) |
+| BLD-000360 | 262 | 250 | [Pack 036 two-angle review](../../assets/qa/distance_lod_repair_036_20261226_comparison.jpg) |
+| BLD-000370 | 348 | 246 | [Pack 037 two-angle review](../../assets/qa/distance_lod_repair_037_20261226_comparison.jpg) |
+| BLD-000378 | 292 | 246 | [Pack 038 two-angle review](../../assets/qa/distance_lod_repair_038_20261226_comparison.jpg) |
+| BLD-000380 | 364 | 248 | [Pack 038 two-angle review](../../assets/qa/distance_lod_repair_038_20261226_comparison.jpg) |
+| BLD-000390 | 268 | 244 | [Pack 039 two-angle review](../../assets/qa/distance_lod_repair_039_20261226_comparison.jpg) |
+| BLD-000391 | 288 | 248 | [Pack 040 two-angle review](../../assets/qa/distance_lod_repair_040_20261226_comparison.jpg) |
+| BLD-000392 | 266 | 250 | [Pack 040 two-angle review](../../assets/qa/distance_lod_repair_040_20261226_comparison.jpg) |
+| BLD-000400 | 288 | 250 | [Pack 040 two-angle review](../../assets/qa/distance_lod_repair_040_20261226_comparison.jpg) |
+
+[Exact original/replacement SHA1 and audit](distance_lod_repair_20261226.md). Authoring and verification scripts in assets/authoring/lod_optimization/r2_repair_20261226.
 
 ## Verification and next step
 

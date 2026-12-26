@@ -1,0 +1,2567 @@
+{
+  "pack": "Crop Field and Orchard 001",
+  "records": [
+    {
+      "id": "CRP-000149",
+      "name": "Spelt",
+      "resource_reference": null,
+      "archetype": "spelt",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "5ce6a5efd6f919767334951fd34a3380197a7be4",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Distinct standing crop archetype with separate seedling, vegetative, flowering, stressed, harvested, dead exterior states; species/common-name cultivar art is illustrative, source resource IDs pending. Not simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1332,
+          "vertices": 1314
+        },
+        "R0": {
+          "triangles": 300,
+          "vertices": 297
+        },
+        "R1": {
+          "triangles": 88,
+          "vertices": 88
+        },
+        "R2": {
+          "triangles": 42,
+          "vertices": 40
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 44,
+          "vertices": 38
+        },
+        "vegetative": {
+          "triangles": 44,
+          "vertices": 38
+        },
+        "flowering": {
+          "triangles": 88,
+          "vertices": 88
+        },
+        "stressed": {
+          "triangles": 88,
+          "vertices": 88
+        },
+        "harvested": {
+          "triangles": 28,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 28,
+          "vertices": 18
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.11561396718025208,
+            0.0036650632973760366,
+            -0.14352846145629883
+          ],
+          "bounds_max": [
+            0.15344999730587006,
+            1.2163200378417969,
+            0.1528880000114441
+          ],
+          "triangles": 300,
+          "vertices": 492,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "1067bdad440322aa310a4f84683cc0cab5a89ab39d906bbe693bdc1b3719eb04",
+          "uv_and_position_sha256": "8c5b16df3be2f50e78dc96a157791a3eef6cb56929604905245817759995d5b2",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.11304935812950134,
+            0.0037079721223562956,
+            -0.1037629246711731
+          ],
+          "bounds_max": [
+            0.15344999730587006,
+            1.0662399530410767,
+            0.0896487906575203
+          ],
+          "triangles": 88,
+          "vertices": 172,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "157481d394576c1096d92d46f93cb2d9eb48b6b9a532ddec2fe1133f34b2ab02",
+          "uv_and_position_sha256": "f7cd52e5e3e424c823e991f02078c1c3463e1d77cf98aea289196c86fa153497",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.04181364178657532,
+            0.0038266018964350224,
+            -0.08330786973237991
+          ],
+          "bounds_max": [
+            0.15344999730587006,
+            0.9497599601745605,
+            0.015399999916553497
+          ],
+          "triangles": 42,
+          "vertices": 82,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "aa7a32c4c600772e0daba1daafd6c0a00e649ea9ab7db93aab38c6e8831aaab2",
+          "uv_and_position_sha256": "f562114474938c2be6068e5534a9fc83a37e18e2840323b5820b386c72df1852",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.04521974176168442,
+            0.0038824959192425013,
+            -0.04150516912341118
+          ],
+          "bounds_max": [
+            0.06137999892234802,
+            0.21060360968112946,
+            0.03585951775312424
+          ],
+          "triangles": 44,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "acfb05fc6ab1fe082ff7027c08fca858edd069728e27d4ea0bbaf873bc8bcdba",
+          "uv_and_position_sha256": "5d81518bc8a6fa4f5d5a4c0e3676dcd790feb63ef00b84e0cd61d62fe9fe1453",
+          "degenerate": 0
+        },
+        "vegetative": {
+          "bounds_min": [
+            -0.08817850053310394,
+            0.0038402429781854153,
+            -0.08093507587909698
+          ],
+          "bounds_max": [
+            0.11969099938869476,
+            0.572816014289856,
+            0.06992606073617935
+          ],
+          "triangles": 44,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "659ba06c84168466c2456e08bea3e6ca96f9df5f7c0efa230bb26ddd8f4bbba3",
+          "uv_and_position_sha256": "ad0db93d7c02e921d10378c2fd79d5dffddb01e5f8f0878fc74317fd8161924c",
+          "degenerate": 0
+        },
+        "flowering": {
+          "bounds_min": [
+            -0.10400541126728058,
+            0.0037312163040041924,
+            -0.0954618901014328
+          ],
+          "bounds_max": [
+            0.14117400348186493,
+            0.9382911920547485,
+            0.0824768915772438
+          ],
+          "triangles": 88,
+          "vertices": 172,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "3478355e206f75924232dbf0f0f240c191272852bacb363a6802c505f7aff0dd",
+          "uv_and_position_sha256": "1726225cf6fd94fa7ccf7ff7b832f026dd0f65a692df9aeabcbb7f0b6df8377d",
+          "degenerate": 0
+        },
+        "stressed": {
+          "bounds_min": [
+            -0.11304935812950134,
+            0.0037079721223562956,
+            -0.1037629246711731
+          ],
+          "bounds_max": [
+            0.15344999730587006,
+            1.0662399530410767,
+            0.0896487906575203
+          ],
+          "triangles": 88,
+          "vertices": 172,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "5aebc6e5af72ad8517bda118544d98d91c3b3ac3f7533329ad6de0e3b2ada026",
+          "uv_and_position_sha256": "258c02d61e318fb63145bc6c99c3b073eb05a316412f7424cb47c52da3dd57ee",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.021415404975414276,
+            0.0037745796144008636,
+            -0.019497046247124672
+          ],
+          "bounds_max": [
+            0.027351314201951027,
+            0.0953364372253418,
+            0.003819927806034684
+          ],
+          "triangles": 28,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "cf2cfcc12e8e70b4d571b33f06ced58b27006cea900c59a5cf54731070e8ac68",
+          "uv_and_position_sha256": "89f0df53945da009c7e30e192b3b0598abc5770851668baccecb9cf3f39434cb",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.05707301199436188,
+            0.00379557185806334,
+            -0.05222548544406891
+          ],
+          "bounds_max": [
+            0.07575104385614395,
+            0.8423587679862976,
+            0.003819927806034684
+          ],
+          "triangles": 28,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "2901192eae4ed27525f096c150b421e1c9149d1ace8cc1c62c492ec66f2b0841",
+          "uv_and_position_sha256": "d767eaa4ad744b23f92ecb2adf610ad454db771aceaf270abde028aed2eb1305",
+          "degenerate": 0
+        }
+      },
+      "canonical_products_and_uses": "spelt grain, straw",
+      "canonical_previous_resource_ids": "new crop resource definitions required.",
+      "source_resource_status": "Pending canonical assignment; visual does not create resource IDs.",
+      "map_icon_rect_px": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "visual_decision": "Spelt wheat elongated lax hulled ear, distinguish from bread wheat; provisional representative cultivar."
+    },
+    {
+      "id": "CRP-000150",
+      "name": "Pearl millet",
+      "resource_reference": null,
+      "archetype": "pearl_millet",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "5ce6a5efd6f919767334951fd34a3380197a7be4",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Distinct standing crop archetype with separate seedling, vegetative, flowering, stressed, harvested, dead exterior states; species/common-name cultivar art is illustrative, source resource IDs pending. Not simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1644,
+          "vertices": 1716
+        },
+        "R0": {
+          "triangles": 354,
+          "vertices": 318
+        },
+        "R1": {
+          "triangles": 100,
+          "vertices": 70
+        },
+        "R2": {
+          "triangles": 50,
+          "vertices": 35
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 44,
+          "vertices": 38
+        },
+        "vegetative": {
+          "triangles": 44,
+          "vertices": 38
+        },
+        "flowering": {
+          "triangles": 100,
+          "vertices": 70
+        },
+        "stressed": {
+          "triangles": 100,
+          "vertices": 70
+        },
+        "harvested": {
+          "triangles": 28,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 28,
+          "vertices": 18
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.2659167945384979,
+            0.0027562067843973637,
+            -0.3147116005420685
+          ],
+          "bounds_max": [
+            0.34209999442100525,
+            1.7647199630737305,
+            0.34084707498550415
+          ],
+          "triangles": 354,
+          "vertices": 600,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "aa6b756f988fc67763ff55e2fe58258f7cf495e6c7c426fb9681a13fc68c88f2",
+          "uv_and_position_sha256": "ab6473d68c1253c91be2b6afdfd0457297b9bff097f7deee5b2b28d38e8c6777",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.25203120708465576,
+            0.0027449149638414383,
+            -0.2313280999660492
+          ],
+          "bounds_max": [
+            0.34209999442100525,
+            1.5858399868011475,
+            0.21436865627765656
+          ],
+          "triangles": 100,
+          "vertices": 184,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "6aaafefedce298ba709bfb10168f42048e6faac08024c5ea336509a765527959",
+          "uv_and_position_sha256": "d913bf3cb68f47ec3b9b1679eab148ea10636e71993468b67c63b70ad5047d19",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.10955975949764252,
+            0.0028209416195750237,
+            -0.19041799008846283
+          ],
+          "bounds_max": [
+            0.34209999442100525,
+            1.4069600105285645,
+            0.06483245640993118
+          ],
+          "triangles": 50,
+          "vertices": 92,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "809fce2727b22272f6122e7132aba5680c4b3e77ec2b6693ce51936c3d1a08a3",
+          "uv_and_position_sha256": "07754f06615a1211c90b7a36f5dbcfafd421d71e588d2487edaf4d3e549c7c2b",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.10081247985363007,
+            0.0034479047171771526,
+            -0.0925312414765358
+          ],
+          "bounds_max": [
+            0.13684000074863434,
+            0.32348671555519104,
+            0.08574746549129486
+          ],
+          "triangles": 44,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "a48c78d1fa397aeea888a3852ed2b481b0bb1d284c6f22e7d4cb2c1072413e33",
+          "uv_and_position_sha256": "ec9f38d74d9c6e15c062b6e7f8115184684c454cc11fd42c098550704261543d",
+          "degenerate": 0
+        },
+        "vegetative": {
+          "bounds_min": [
+            -0.1965843290090561,
+            0.002959593664854765,
+            -0.180435910820961
+          ],
+          "bounds_max": [
+            0.266838014125824,
+            0.8797913789749146,
+            0.16720756888389587
+          ],
+          "triangles": 44,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "2c6f9ec71b43030151bd1882a9f22ff7d20ea1e46af977e37106ee517f25ca66",
+          "uv_and_position_sha256": "b4faaf2c4c1dbf71d2c9ffa6259d57a094aaa7897a2ab9753c40d494ab52c69e",
+          "degenerate": 0
+        },
+        "flowering": {
+          "bounds_min": [
+            -0.2318686842918396,
+            0.0028452840633690357,
+            -0.2128218561410904
+          ],
+          "bounds_max": [
+            0.31473201513290405,
+            1.3955392837524414,
+            0.19721919298171997
+          ],
+          "triangles": 100,
+          "vertices": 184,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "8ff973b6e010115e44f1a00dea4a4fb0db1c73bc7c1e21e016363898eab661be",
+          "uv_and_position_sha256": "3b68d828bb0e0a0df2334de09683c3d1e50bad55b875582cdd903462397ca03d",
+          "degenerate": 0
+        },
+        "stressed": {
+          "bounds_min": [
+            -0.25203120708465576,
+            0.0027449149638414383,
+            -0.2313280999660492
+          ],
+          "bounds_max": [
+            0.34209999442100525,
+            1.5858399868011475,
+            0.21436865627765656
+          ],
+          "triangles": 100,
+          "vertices": 184,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "5754358f179f6877fc79f0a8d39ac1cbcc5d4a7fcd00c9ba6002d5508fc26939",
+          "uv_and_position_sha256": "261e8fff5965cd530b77d074dfe84c59d15a16eaf6414fd6eaa5925521d2b3c4",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.045754335820674896,
+            0.002550035947933793,
+            -0.039920829236507416
+          ],
+          "bounds_max": [
+            0.05772991105914116,
+            0.146786630153656,
+            0.009440375491976738
+          ],
+          "triangles": 28,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "0f4dcdfbf27db3b99a7b876b2e36ec8d6bcdd4ada2de7dc39bd84f0516e6e8c6",
+          "uv_and_position_sha256": "76a621f5efe4b5ec96db45b4ada3d951f4ddfa0d19fa284406b63087d9cbde3f",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.11528488993644714,
+            0.0026666412595659494,
+            -0.1048676073551178
+          ],
+          "bounds_max": [
+            0.1545269936323166,
+            1.2937633991241455,
+            0.009440375491976738
+          ],
+          "triangles": 28,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "1916b9bbc02d7025183e54b18bf07d4d340fb4d307b8f47742899599e73ee2dc",
+          "uv_and_position_sha256": "7c65bc9e23d6a2ec0cb3f2248181a7f635d41c49034763b71456f8a01de4e167",
+          "degenerate": 0
+        }
+      },
+      "canonical_products_and_uses": "pearl millet grain, stalks",
+      "canonical_previous_resource_ids": "new crop resource definitions required.",
+      "source_resource_status": "Pending canonical assignment; visual does not create resource IDs.",
+      "map_icon_rect_px": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "visual_decision": "Pearl millet cylindrical thick bristled heads; canonical row incorrectly describes a fruit tree; botanical cereal identity controls visuals only."
+    },
+    {
+      "id": "CRP-000151",
+      "name": "Finger millet",
+      "resource_reference": null,
+      "archetype": "finger_millet",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "5ce6a5efd6f919767334951fd34a3380197a7be4",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Distinct standing crop archetype with separate seedling, vegetative, flowering, stressed, harvested, dead exterior states; species/common-name cultivar art is illustrative, source resource IDs pending. Not simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2052,
+          "vertices": 1422
+        },
+        "R0": {
+          "triangles": 468,
+          "vertices": 324
+        },
+        "R1": {
+          "triangles": 156,
+          "vertices": 110
+        },
+        "R2": {
+          "triangles": 64,
+          "vertices": 46
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 44,
+          "vertices": 38
+        },
+        "vegetative": {
+          "triangles": 44,
+          "vertices": 38
+        },
+        "flowering": {
+          "triangles": 156,
+          "vertices": 110
+        },
+        "stressed": {
+          "triangles": 156,
+          "vertices": 110
+        },
+        "harvested": {
+          "triangles": 28,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 28,
+          "vertices": 18
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.233743354678154,
+            0.003526711603626609,
+            -0.23256351053714752
+          ],
+          "bounds_max": [
+            0.2861986458301544,
+            0.9684340953826904,
+            0.2847220003604889
+          ],
+          "triangles": 468,
+          "vertices": 756,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "6227982caf6c105a7018014cf80afc372f5b5f89662b69595390311e0d063d7a",
+          "uv_and_position_sha256": "bee56696f0f6d137682b6b11a2215414ef87b468b3d2bddaeb8aa8a89da5b7e3",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.21227049827575684,
+            0.003551742760464549,
+            -0.2039833515882492
+          ],
+          "bounds_max": [
+            0.28566211462020874,
+            0.8696223497390747,
+            0.16695377230644226
+          ],
+          "triangles": 156,
+          "vertices": 320,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "eda4c48612c4b0bb96c88bbb6e9291d9db539b69ef88052dc06f3cbb455ea915",
+          "uv_and_position_sha256": "751a3d4cd166222f05ffb5ce34a82820e6e1778aaf84420812bbebe4927cf5f0",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.06652170419692993,
+            0.003551742760464549,
+            -0.14573965966701508
+          ],
+          "bounds_max": [
+            0.28566211462020874,
+            0.7706856727600098,
+            0.1452365666627884
+          ],
+          "triangles": 64,
+          "vertices": 130,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "e5a05ee9f40418fc77c8c8f13b601b1a4ad9fb05931f6c8c405c0ea127c3f7fb",
+          "uv_and_position_sha256": "5d28a968ad8c89ce9992310b22a13f63be14b351ede4bf67356eb94be43ab94e",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.07194049656391144,
+            0.0038200856652110815,
+            -0.06603094935417175
+          ],
+          "bounds_max": [
+            0.09764999896287918,
+            0.1786729395389557,
+            0.057049233466386795
+          ],
+          "triangles": 44,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "fcc8a3a70c5c09ef87b9ceed79276efa843dc44333ef737b285317fb236d2be1",
+          "uv_and_position_sha256": "5ebc54728d6414950cde6397f1b2d7cb136b0c99b266e2d48b1508d57fd2f54e",
+          "degenerate": 0
+        },
+        "vegetative": {
+          "bounds_min": [
+            -0.1402839720249176,
+            0.003650413593277335,
+            -0.12876035273075104
+          ],
+          "bounds_max": [
+            0.19041749835014343,
+            0.4859335720539093,
+            0.1112460121512413
+          ],
+          "triangles": 44,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "110b16071388b82de51f7a17dd78a209dbc442fe390b72a1deb17206334ed559",
+          "uv_and_position_sha256": "d4a529e8678e09e4d9c1245f986eacb2a8fff8bdfdff6d9f5c8c79c05d28ad6d",
+          "degenerate": 0
+        },
+        "flowering": {
+          "bounds_min": [
+            -0.19526170194149017,
+            0.003587627550587058,
+            -0.18761946260929108
+          ],
+          "bounds_max": [
+            0.26275634765625,
+            0.765449047088623,
+            0.1535375565290451
+          ],
+          "triangles": 156,
+          "vertices": 320,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "576606d55660ba74c92c5a5e32cbf59babdbe7059774dd2364db02b889b322f8",
+          "uv_and_position_sha256": "903c5246dceb7affdbf25d40bbd8f976aece0b14c9ce6a45fc19bdf052c36dfe",
+          "degenerate": 0
+        },
+        "stressed": {
+          "bounds_min": [
+            -0.21227049827575684,
+            0.003551742760464549,
+            -0.2039833515882492
+          ],
+          "bounds_max": [
+            0.28566211462020874,
+            0.8696223497390747,
+            0.16695377230644226
+          ],
+          "triangles": 156,
+          "vertices": 320,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "7ff763910061191920db8b076b2ee7c333080725dfaa1b8595c90ed729fd9b1a",
+          "uv_and_position_sha256": "1be94d3718fd544a94e5ce94dfc5574300687ab88db3cc23bd08e70614d353f7",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.03218758851289749,
+            0.003570986445993185,
+            -0.029966361820697784
+          ],
+          "bounds_max": [
+            0.04327048733830452,
+            0.08095120638608932,
+            0.0039822994731366634
+          ],
+          "triangles": 28,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "e1888936fe743c45155c6a3130b76ae47567f80d8893a8a37cd34bc3bf73506c",
+          "uv_and_position_sha256": "d7adcf2a23052ad23db99e6da7cf4ef10691db625b67294d561b3a1fb3e75a1b",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.08891509473323822,
+            0.003551742760464549,
+            -0.08203528821468353
+          ],
+          "bounds_max": [
+            0.12026940286159515,
+            0.7145814299583435,
+            0.0039822994731366634
+          ],
+          "triangles": 28,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "3cf7ebb19403e9ec7b5635867bbbd2d79960ae00fcd3f786673c1fd5b2c7772a",
+          "uv_and_position_sha256": "352a3a746ef381e0fce74919cae5656eea44d0b79e3c032ab27a9bd7eef4adb0",
+          "degenerate": 0
+        }
+      },
+      "canonical_products_and_uses": "finger millet grain, fodder",
+      "canonical_previous_resource_ids": "new crop resource definitions required.",
+      "source_resource_status": "Pending canonical assignment; visual does not create resource IDs.",
+      "map_icon_rect_px": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "visual_decision": "Finger millet radial digitated seed spikes."
+    },
+    {
+      "id": "CRP-000152",
+      "name": "Black gram",
+      "resource_reference": null,
+      "archetype": "black_gram",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "5ce6a5efd6f919767334951fd34a3380197a7be4",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Distinct standing crop archetype with separate seedling, vegetative, flowering, stressed, harvested, dead exterior states; species/common-name cultivar art is illustrative, source resource IDs pending. Not simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2526,
+          "vertices": 1893
+        },
+        "R0": {
+          "triangles": 618,
+          "vertices": 477
+        },
+        "R1": {
+          "triangles": 52,
+          "vertices": 44
+        },
+        "R2": {
+          "triangles": 52,
+          "vertices": 44
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 38,
+          "vertices": 35
+        },
+        "vegetative": {
+          "triangles": 38,
+          "vertices": 35
+        },
+        "flowering": {
+          "triangles": 74,
+          "vertices": 74
+        },
+        "stressed": {
+          "triangles": 38,
+          "vertices": 35
+        },
+        "harvested": {
+          "triangles": 14,
+          "vertices": 9
+        },
+        "dead": {
+          "triangles": 14,
+          "vertices": 9
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.23465101420879364,
+            0.0022499572951346636,
+            -0.2237638235092163
+          ],
+          "bounds_max": [
+            0.25110161304473877,
+            0.48269960284233093,
+            0.24891865253448486
+          ],
+          "triangles": 618,
+          "vertices": 864,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "00a9e80d3fac27c339a42a70b95c803d06f789de00ceee0e4c83bf67a1926d8b",
+          "uv_and_position_sha256": "0dde814d66e4e8f74b83ccc586dfc456668704a62f6ef675ec437e724ba470f4",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.11482435464859009,
+            0.003583993297070265,
+            -0.19467954337596893
+          ],
+          "bounds_max": [
+            0.25110161304473877,
+            0.40336281061172485,
+            0.09983255714178085
+          ],
+          "triangles": 52,
+          "vertices": 86,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "f2d70140e4c536c153e3f02f7016b1b1f9f435701167e0fcd0c9d2c04ca279eb",
+          "uv_and_position_sha256": "5b60c8548080ce67b301222c0bc4034136c99c4113fb60a233b4060f0270198c",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.11482435464859009,
+            0.003583993297070265,
+            -0.19467954337596893
+          ],
+          "bounds_max": [
+            0.25110161304473877,
+            0.40336281061172485,
+            0.09983255714178085
+          ],
+          "triangles": 52,
+          "vertices": 86,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "f2d70140e4c536c153e3f02f7016b1b1f9f435701167e0fcd0c9d2c04ca279eb",
+          "uv_and_position_sha256": "5b60c8548080ce67b301222c0bc4034136c99c4113fb60a233b4060f0270198c",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.04592973738908768,
+            0.004449975676834583,
+            -0.07787182182073593
+          ],
+          "bounds_max": [
+            0.10044064372777939,
+            0.10092402249574661,
+            0.03993302211165428
+          ],
+          "triangles": 38,
+          "vertices": 56,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "5224e0951d632f3e7f6b7ec613d6e9d63164db8967983a14efb3a11978e8b0fd",
+          "uv_and_position_sha256": "1b142495b65b031394559e3364dd28d788f3f01ea4377f6250f5ab2cca23f802",
+          "degenerate": 0
+        },
+        "vegetative": {
+          "bounds_min": [
+            -0.08956299722194672,
+            0.0039037889800965786,
+            -0.15185004472732544
+          ],
+          "bounds_max": [
+            0.19585925340652466,
+            0.274341881275177,
+            0.07786939293146133
+          ],
+          "triangles": 38,
+          "vertices": 56,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "50d58699dfd792a5e590fef401a2d2970d7ba29b3a673f00626cb2ab5a22d846",
+          "uv_and_position_sha256": "649ced70cdc515e972352cb76a9aceb08fd195824419e64628f1075fb720010a",
+          "degenerate": 0
+        },
+        "flowering": {
+          "bounds_min": [
+            -0.10563840717077255,
+            0.0037001988384872675,
+            -0.17910519242286682
+          ],
+          "bounds_max": [
+            0.2310134768486023,
+            0.3737642765045166,
+            0.09184595197439194
+          ],
+          "triangles": 74,
+          "vertices": 95,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "9d693e3d5371fbc6eb06acc60fee7335cf690942e8af1acaadfb18f227bd0a71",
+          "uv_and_position_sha256": "523304c0a538ee3b08c8a9da4494330baccb0057a5f9c5e40554357991a3728a",
+          "degenerate": 0
+        },
+        "stressed": {
+          "bounds_min": [
+            -0.11482435464859009,
+            0.003583993297070265,
+            -0.19467954337596893
+          ],
+          "bounds_max": [
+            0.25110161304473877,
+            0.40336281061172485,
+            0.09983255714178085
+          ],
+          "triangles": 38,
+          "vertices": 56,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "c951b92cb60a6ca81f01560f330f0320798e22c5a5912b264ebce5ef5fda1e3d",
+          "uv_and_position_sha256": "49e0e4254f86c499a591ec75aec588033610481ab2f567030e83a747ff910310",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            0.01797165349125862,
+            0.003581933444365859,
+            -0.008220590651035309
+          ],
+          "bounds_max": [
+            0.041927896440029144,
+            0.05106355994939804,
+            0.008109306916594505
+          ],
+          "triangles": 14,
+          "vertices": 30,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "08cd35ec63c6e18725991eccb562d7bd7008a1e1ba97fac6b4bd966655d314dc",
+          "uv_and_position_sha256": "87afba1b60d85ec55b518be2025aac462891521753fa5ef4d463dadc4de203e8",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            0.01908615231513977,
+            0.003583993297070265,
+            -0.03948042914271355
+          ],
+          "bounds_max": [
+            0.09085153788328171,
+            0.40336281061172485,
+            0.004934901837259531
+          ],
+          "triangles": 14,
+          "vertices": 30,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "69dd74860552a5ed99560162115918b9e9625914b7e5265d48028ddbb21b8da3",
+          "uv_and_position_sha256": "0b15028d3b519f29c6a4cb103456c6eb15b477ba79a1422dca91fd52b24cdfb2",
+          "degenerate": 0
+        }
+      },
+      "canonical_products_and_uses": "black gram beans, fodder",
+      "canonical_previous_resource_ids": "new crop resource definitions required.",
+      "source_resource_status": "Pending canonical assignment; visual does not create resource IDs.",
+      "map_icon_rect_px": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "visual_decision": "Black gram trifoliate leaves and dark elongated pods."
+    },
+    {
+      "id": "CRP-000153",
+      "name": "Lupin",
+      "resource_reference": null,
+      "archetype": "lupin",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "5ce6a5efd6f919767334951fd34a3380197a7be4",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Distinct standing crop archetype with separate seedling, vegetative, flowering, stressed, harvested, dead exterior states; species/common-name cultivar art is illustrative, source resource IDs pending. Not simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 5960,
+          "vertices": 4860
+        },
+        "R0": {
+          "triangles": 846,
+          "vertices": 711
+        },
+        "R1": {
+          "triangles": 168,
+          "vertices": 156
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 65
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 34,
+          "vertices": 30
+        },
+        "vegetative": {
+          "triangles": 68,
+          "vertices": 60
+        },
+        "flowering": {
+          "triangles": 140,
+          "vertices": 138
+        },
+        "stressed": {
+          "triangles": 140,
+          "vertices": 138
+        },
+        "harvested": {
+          "triangles": 28,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 28,
+          "vertices": 18
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.24778759479522705,
+            0.0014781223144382238,
+            -0.22042281925678253
+          ],
+          "bounds_max": [
+            0.2898392379283905,
+            0.9456000328063965,
+            0.28727614879608154
+          ],
+          "triangles": 846,
+          "vertices": 1098,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "f735919c2901be19832fcb842e995b05991fc855fa79f49135d7c1fa91091cf8",
+          "uv_and_position_sha256": "af5c1f87b6ca9ce50c380f19b425f0f01a6a8d8effbe7f2ebd88c007d11c1b0e",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.2470000833272934,
+            0.00039010215550661087,
+            -0.22023701667785645
+          ],
+          "bounds_max": [
+            0.2898392379283905,
+            0.9292666912078857,
+            0.13438864052295685
+          ],
+          "triangles": 168,
+          "vertices": 240,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "7217aea7795f3ad23e9be52dcb4cfc0add6bd451f56626b4cbc6b18d3f7217fc",
+          "uv_and_position_sha256": "4ee99698a2e5252c6041cc4520ed197d012b86f924ccb410e607213bc34a94cc",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            0.00039651989936828613,
+            0.00039010215550661087,
+            -0.1699494570493698
+          ],
+          "bounds_max": [
+            0.2898392379283905,
+            0.7659333348274231,
+            0.13438864052295685
+          ],
+          "triangles": 72,
+          "vertices": 107,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "893d3e5d3bcaa9b5bf222b14c6411d318397014cdda29ff72007aee77e221d53",
+          "uv_and_position_sha256": "a29420850ba6edbf993c783b62627708e45d22bdd03853fc8101bfaed51ad41c",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            0.00015861541032791138,
+            0.0032087527215480804,
+            -0.06797978281974792
+          ],
+          "bounds_max": [
+            0.11593570560216904,
+            0.1863124817609787,
+            0.05375545471906662
+          ],
+          "triangles": 34,
+          "vertices": 51,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "5f194d12863ec204c199a147326425ceb187f008117b09e9aa9459034e137fac",
+          "uv_and_position_sha256": "16a0fb5bdb8def164ef5793db4b75d0e69ad2a6d2a209faf1404f56e91e89815",
+          "degenerate": 0
+        },
+        "vegetative": {
+          "bounds_min": [
+            -0.19266006350517273,
+            0.0014287487138062716,
+            -0.1717848777770996
+          ],
+          "bounds_max": [
+            0.22607460618019104,
+            0.6067501306533813,
+            0.10482313483953476
+          ],
+          "triangles": 68,
+          "vertices": 102,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "7cd95eba69de084626cef951c81ae1e12ba12e2e001b0920dc1fb81854d44c30",
+          "uv_and_position_sha256": "d25fd7e71745ce235b1934af32383ebd5cd553aaaa5123213288a7a1b7a55088",
+          "degenerate": 0
+        },
+        "flowering": {
+          "bounds_min": [
+            -0.22724008560180664,
+            0.0007675089873373508,
+            -0.2026180624961853
+          ],
+          "bounds_max": [
+            0.26665210723876953,
+            0.8179466724395752,
+            0.12363754212856293
+          ],
+          "triangles": 140,
+          "vertices": 180,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "e1b5fdeaeb2bace954f0a27363043c585988108124291ccdda926dd35917cca8",
+          "uv_and_position_sha256": "b71f2addab34c23962b725948be9363acddc44e51419eddc3faf194545a6b785",
+          "degenerate": 0
+        },
+        "stressed": {
+          "bounds_min": [
+            -0.2470000833272934,
+            0.00039010215550661087,
+            -0.22023701667785645
+          ],
+          "bounds_max": [
+            0.2898392379283905,
+            0.9292666912078857,
+            0.13438864052295685
+          ],
+          "triangles": 140,
+          "vertices": 180,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "7a1bec83086e6273b1662f1f67de7d0979314d1252d101382994ce3fb2352224",
+          "uv_and_position_sha256": "a3a999bd86cdcbaa92a9f36ad0a8b88d0844b193a1014a2b618c4cecfb286692",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.04025629162788391,
+            0.0017026164568960667,
+            -0.03962100297212601
+          ],
+          "bounds_max": [
+            0.05227470397949219,
+            0.09385381639003754,
+            0.01497684046626091
+          ],
+          "triangles": 28,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "8b2183d510d069f56c71e2261494fe72bdd4e5dc2ca2b3e1cbd16709898dd028",
+          "uv_and_position_sha256": "69b5c4b35c529c30c5e1a0de78888563c9431c9c9845a06f4f9ff0a0e75a6a2d",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.13394787907600403,
+            0.00039010215550661087,
+            -0.09076295793056488
+          ],
+          "bounds_max": [
+            0.14391203224658966,
+            0.8922575116157532,
+            0.01664811186492443
+          ],
+          "triangles": 28,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "8aaee9ac9556f9ea60a20f58d2ba7ba2524a244f5c1b3d7f939b73de2ecf2c48",
+          "uv_and_position_sha256": "abc70d7e395b71a5a6784926b5006625e5b6ab63438aa923258fb74cda67c082",
+          "degenerate": 0
+        }
+      },
+      "canonical_products_and_uses": "lupin seeds, fodder",
+      "canonical_previous_resource_ids": "new crop resource definitions required.",
+      "source_resource_status": "Pending canonical assignment; visual does not create resource IDs.",
+      "map_icon_rect_px": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "visual_decision": "Lupin palmate leaves and tall flowering racemes."
+    },
+    {
+      "id": "CRP-000154",
+      "name": "Adzuki bean",
+      "resource_reference": null,
+      "archetype": "adzuki",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "5ce6a5efd6f919767334951fd34a3380197a7be4",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Distinct standing crop archetype with separate seedling, vegetative, flowering, stressed, harvested, dead exterior states; species/common-name cultivar art is illustrative, source resource IDs pending. Not simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 3368,
+          "vertices": 2524
+        },
+        "R0": {
+          "triangles": 618,
+          "vertices": 477
+        },
+        "R1": {
+          "triangles": 104,
+          "vertices": 88
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 88
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 38,
+          "vertices": 35
+        },
+        "vegetative": {
+          "triangles": 76,
+          "vertices": 70
+        },
+        "flowering": {
+          "triangles": 148,
+          "vertices": 148
+        },
+        "stressed": {
+          "triangles": 76,
+          "vertices": 70
+        },
+        "harvested": {
+          "triangles": 28,
+          "vertices": 18
+        },
+        "dead": {
+          "triangles": 28,
+          "vertices": 18
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.27667418122291565,
+            0.0008505843579769135,
+            -0.2933288514614105
+          ],
+          "bounds_max": [
+            0.3002205491065979,
+            0.6438424587249756,
+            0.29770439863204956
+          ],
+          "triangles": 618,
+          "vertices": 864,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "949223f0bf518ecbcd784ff769a29224f41cd7d9c8e1f9b93e3d772bb22945fa",
+          "uv_and_position_sha256": "d7fd6c28ad00933f81c1062ae15088c840e68b7236965a28dd61facb256575b6",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.27663564682006836,
+            0.0014146300964057446,
+            -0.2458941638469696
+          ],
+          "bounds_max": [
+            0.3002205491065979,
+            0.6438537240028381,
+            0.13328632712364197
+          ],
+          "triangles": 104,
+          "vertices": 172,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "3ac62aeaf36979b7506381a613eb04c50e3c801494e51f6416a5e076d9408902",
+          "uv_and_position_sha256": "f1e9ba9bb364123c548c32fb3c45ecc42b2983601de4ec0df4d398567fe6b140",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.27663564682006836,
+            0.0014146300964057446,
+            -0.2458941638469696
+          ],
+          "bounds_max": [
+            0.3002205491065979,
+            0.6438537240028381,
+            0.13328632712364197
+          ],
+          "triangles": 104,
+          "vertices": 172,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "3ac62aeaf36979b7506381a613eb04c50e3c801494e51f6416a5e076d9408902",
+          "uv_and_position_sha256": "f1e9ba9bb364123c548c32fb3c45ecc42b2983601de4ec0df4d398567fe6b140",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.0257485993206501,
+            0.003659244626760483,
+            -0.087033212184906
+          ],
+          "bounds_max": [
+            0.12008822709321976,
+            0.1366637796163559,
+            0.044631022959947586
+          ],
+          "triangles": 38,
+          "vertices": 56,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "96226a2ec57fa0cc61ea0fb2bbacd8d129b69c2412875c81ad93f5a7e06843d5",
+          "uv_and_position_sha256": "6cda74ab327dc87ae3a0607ddc76dca0488759527a7936d6eec2960228b22268",
+          "degenerate": 0
+        },
+        "vegetative": {
+          "bounds_min": [
+            -0.21577580273151398,
+            0.002246140968054533,
+            -0.19179745018482208
+          ],
+          "bounds_max": [
+            0.2341720312833786,
+            0.43787360191345215,
+            0.10396332293748856
+          ],
+          "triangles": 76,
+          "vertices": 112,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "8b9cd8b60ac879d8c2921bdb279881654afd730e1eeabed87c2b46afca383716",
+          "uv_and_position_sha256": "2c539f17f9aa3bbc69ea212905eb0999df32548aea8f94586c6585355904195f",
+          "degenerate": 0
+        },
+        "flowering": {
+          "bounds_min": [
+            -0.2545047998428345,
+            0.0017165960744023323,
+            -0.22622263431549072
+          ],
+          "bounds_max": [
+            0.276202917098999,
+            0.5895419120788574,
+            0.12262341380119324
+          ],
+          "triangles": 148,
+          "vertices": 190,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "9c68cab019da815f3e2fbe7770b436519fec998610fb89a49c270e4e31c272fc",
+          "uv_and_position_sha256": "fcc23445671c1ee8be1278bf041f65b72b86e64615c5458ba7b9478990ee3f2a",
+          "degenerate": 0
+        },
+        "stressed": {
+          "bounds_min": [
+            -0.27663564682006836,
+            0.0014146300964057446,
+            -0.2458941638469696
+          ],
+          "bounds_max": [
+            0.3002205491065979,
+            0.6438760757446289,
+            0.13328632712364197
+          ],
+          "triangles": 76,
+          "vertices": 112,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "e5dac81ea8c66704f74f08b0315dba5793c348e612758f2faaa33510a23a5eb5",
+          "uv_and_position_sha256": "84f43a834b05ead3ed8cda360322244b609d9226769502d865dea7b64d375475",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.0364789217710495,
+            0.002356685698032379,
+            -0.033512309193611145
+          ],
+          "bounds_max": [
+            0.047928329557180405,
+            0.062489237636327744,
+            0.011279743164777756
+          ],
+          "triangles": 28,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "d98890640e6e7752fae550918e6f3472e761dcb7d91853f980364d048639ae41",
+          "uv_and_position_sha256": "1d7cbc36bdcd49fdbb2a52a8ff4ced3cabb5acb74c1b96b27688d6b2029df7ee",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.13374096155166626,
+            0.0014146300964057446,
+            -0.10034345090389252
+          ],
+          "bounds_max": [
+            0.14620138704776764,
+            0.6438760757446289,
+            0.010660136118531227
+          ],
+          "triangles": 28,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "667b3f57c3b8cc62ce52450c104f446e4f1c81d8afa3a7d1bcaf135936709708",
+          "uv_and_position_sha256": "d8774b45ce1d4537aac479930fa055eb26cf34f9eb7147458c9c2e0b43147d7e",
+          "degenerate": 0
+        }
+      },
+      "canonical_products_and_uses": "adzuki beans, fodder",
+      "canonical_previous_resource_ids": "new crop resource definitions required.",
+      "source_resource_status": "Pending canonical assignment; visual does not create resource IDs.",
+      "map_icon_rect_px": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "visual_decision": "Adzuki bean trifoliate foliage with narrow pendulous mature pods."
+    },
+    {
+      "id": "CRP-000156",
+      "name": "Winged bean",
+      "resource_reference": null,
+      "archetype": "winged_bean",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "5ce6a5efd6f919767334951fd34a3380197a7be4",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Distinct standing crop archetype with separate seedling, vegetative, flowering, stressed, harvested, dead exterior states; species/common-name cultivar art is illustrative, source resource IDs pending. Not simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1780,
+          "vertices": 1346
+        },
+        "R0": {
+          "triangles": 604,
+          "vertices": 496
+        },
+        "R1": {
+          "triangles": 60,
+          "vertices": 51
+        },
+        "R2": {
+          "triangles": 60,
+          "vertices": 51
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 38,
+          "vertices": 35
+        },
+        "vegetative": {
+          "triangles": 38,
+          "vertices": 35
+        },
+        "flowering": {
+          "triangles": 74,
+          "vertices": 74
+        },
+        "stressed": {
+          "triangles": 38,
+          "vertices": 35
+        },
+        "harvested": {
+          "triangles": 14,
+          "vertices": 9
+        },
+        "dead": {
+          "triangles": 14,
+          "vertices": 9
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.3246293067932129,
+            0.0018074188847094774,
+            -0.268562376499176
+          ],
+          "bounds_max": [
+            0.31203126907348633,
+            1.6750246286392212,
+            0.21701155602931976
+          ],
+          "triangles": 604,
+          "vertices": 778,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "e67b8d212362700f82cfb4b456ac319d213c6af5cdffc2357ac8769f498925fd",
+          "uv_and_position_sha256": "1bea433c28e5a5992dd9d37efbedab1d0aee489863cef8c47da9619b92391340",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.16331341862678528,
+            0.002094531897455454,
+            -0.24621236324310303
+          ],
+          "bounds_max": [
+            0.31203126907348633,
+            1.3991211652755737,
+            0.12625882029533386
+          ],
+          "triangles": 60,
+          "vertices": 97,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "bd843dd0848709857011f1a95c61ed866935fc51c8ec5bce715041ed9b45a116",
+          "uv_and_position_sha256": "bda6d85f0c23d84dd5ed9ceba270d695a72aa9767fad253334d0d448657d651c",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.16331341862678528,
+            0.002094531897455454,
+            -0.24621236324310303
+          ],
+          "bounds_max": [
+            0.31203126907348633,
+            1.3991211652755737,
+            0.12625882029533386
+          ],
+          "triangles": 60,
+          "vertices": 97,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "bd843dd0848709857011f1a95c61ed866935fc51c8ec5bce715041ed9b45a116",
+          "uv_and_position_sha256": "bda6d85f0c23d84dd5ed9ceba270d695a72aa9767fad253334d0d448657d651c",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.06532536447048187,
+            0.0038567413575947285,
+            -0.09848494827747345
+          ],
+          "bounds_max": [
+            0.12481250613927841,
+            0.3498544991016388,
+            0.050503525882959366
+          ],
+          "triangles": 38,
+          "vertices": 56,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "16e3997d470c3cb077dcbb16ace435242c812abfef9d5f01a0ab11b10773cf72",
+          "uv_and_position_sha256": "cb5a30d3526b5031e33f0509a7b5e88a797d878e87d331833761f8b1cecc8dbc",
+          "degenerate": 0
+        },
+        "vegetative": {
+          "bounds_min": [
+            -0.1273844838142395,
+            0.002778189955279231,
+            -0.1920456439256668
+          ],
+          "bounds_max": [
+            0.24338439106941223,
+            0.9514065980911255,
+            0.09848187863826752
+          ],
+          "triangles": 38,
+          "vertices": 56,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "7370fece7be04c93b3bf174a7f921288ce0653bf0311b19bb0daa4ad2a273f0b",
+          "uv_and_position_sha256": "ac98792a2fc72c6b435d9fac2bc506831ddd696e21b8f088072adb30e269b612",
+          "degenerate": 0
+        },
+        "flowering": {
+          "bounds_min": [
+            -0.15024834871292114,
+            0.0023270270321518183,
+            -0.22651538252830505
+          ],
+          "bounds_max": [
+            0.28706878423690796,
+            1.289312481880188,
+            0.11615812033414841
+          ],
+          "triangles": 74,
+          "vertices": 95,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "33d0161903c8a151b6aea926f2c71008180ec8e26050875565bf70ee5ce8c77b",
+          "uv_and_position_sha256": "ed6de0de0ec0aa66593b674c3f8077bb819259540cfa119774deea76c22aea31",
+          "degenerate": 0
+        },
+        "stressed": {
+          "bounds_min": [
+            -0.16331341862678528,
+            0.002094531897455454,
+            -0.24621236324310303
+          ],
+          "bounds_max": [
+            0.31203126907348633,
+            1.3991211652755737,
+            0.12625882029533386
+          ],
+          "triangles": 38,
+          "vertices": 56,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "951ed08762c44847cd674570ff0d33dde18abb8b576d87c30d73a9292b6115f9",
+          "uv_and_position_sha256": "fcaf4903cf11b7fd076690b8364f52322d56c82ff5143884d2e8d2fd95b28edb",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            0.005511198192834854,
+            0.0019648713059723377,
+            -0.017483845353126526
+          ],
+          "bounds_max": [
+            0.06436306983232498,
+            0.1754830926656723,
+            0.03474438190460205
+          ],
+          "triangles": 14,
+          "vertices": 30,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "57af07617201b39a26fbc5b40a630c836983285e4b687a26c29721a74faf1ab8",
+          "uv_and_position_sha256": "5625a6585696a530966fc2695b2cf7b212b9790f774f78af7cb45c680458f8a4",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.00024006515741348267,
+            0.002094531897455454,
+            -0.060403674840927124
+          ],
+          "bounds_max": [
+            0.10712211579084396,
+            1.3991211652755737,
+            0.03007405251264572
+          ],
+          "triangles": 14,
+          "vertices": 30,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "bf8261a7b2bba3ecad6b7fd2054e209482b4b64584d9ee2e0d630ee0eb72ad36",
+          "uv_and_position_sha256": "f0ebbe1af513e67526125cca56487d6b500d5bee2156dd962106cc6963e6e1a7",
+          "degenerate": 0
+        }
+      },
+      "canonical_products_and_uses": "winged bean pods, leaves",
+      "canonical_previous_resource_ids": "new crop resource definitions required.",
+      "source_resource_status": "Pending canonical assignment; visual does not create resource IDs.",
+      "map_icon_rect_px": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "visual_decision": "Winged bean climbing vine and unmistakably four-winged pods."
+    },
+    {
+      "id": "CRP-000164",
+      "name": "Zucchini",
+      "resource_reference": null,
+      "archetype": "zucchini",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "5ce6a5efd6f919767334951fd34a3380197a7be4",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Distinct standing crop archetype with separate seedling, vegetative, flowering, stressed, harvested, dead exterior states; species/common-name cultivar art is illustrative, source resource IDs pending. Not simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 824,
+          "vertices": 576
+        },
+        "R0": {
+          "triangles": 328,
+          "vertices": 238
+        },
+        "R1": {
+          "triangles": 84,
+          "vertices": 64
+        },
+        "R2": {
+          "triangles": 64,
+          "vertices": 49
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 36,
+          "vertices": 33
+        },
+        "vegetative": {
+          "triangles": 48,
+          "vertices": 44
+        },
+        "flowering": {
+          "triangles": 68,
+          "vertices": 65
+        },
+        "stressed": {
+          "triangles": 48,
+          "vertices": 44
+        },
+        "harvested": {
+          "triangles": 48,
+          "vertices": 44
+        },
+        "dead": {
+          "triangles": 32,
+          "vertices": 24
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.6179338693618774,
+            -0.013991117477416992,
+            -0.6065778136253357
+          ],
+          "bounds_max": [
+            0.6270173788070679,
+            0.5558871626853943,
+            0.6247637271881104
+          ],
+          "triangles": 328,
+          "vertices": 462,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "0744fb765108d209c5f2983cf66ed071020a5b8afcedbf20507a58a6e48d2c35",
+          "uv_and_position_sha256": "5e2a7da9532a630d1ebb4538b29d4d141b5513d6d5dbabb36bf2b54652993dac",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.4696581959724426,
+            -0.015435010194778442,
+            -0.4964832067489624
+          ],
+          "bounds_max": [
+            0.6269999742507935,
+            0.5204509496688843,
+            0.6247036457061768
+          ],
+          "triangles": 84,
+          "vertices": 162,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "7525f8fdf1abdb8a5398c880719d4f1b225e2ec585dfb5243da4d86ad8b092c6",
+          "uv_and_position_sha256": "896f5f005be8c050a611b74f6ffb1e0804a70addf16b510fe04094f9de5f2429",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.4696581959724426,
+            0.0027397526428103447,
+            -0.4521437883377075
+          ],
+          "bounds_max": [
+            0.6269999742507935,
+            0.45845091342926025,
+            0.6247036457061768
+          ],
+          "triangles": 64,
+          "vertices": 121,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "cac4fcbae53084f99aee37ece5af52b1f5c11cb22d4425ce63e972eaeffcbd9d",
+          "uv_and_position_sha256": "eae63cd5a037271da54dd43522a5d04e63dcd90e9701075ddacfa38acb7faa72",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.18786326050758362,
+            0.008336145430803299,
+            -0.18085749447345734
+          ],
+          "bounds_max": [
+            0.2508000135421753,
+            0.11926160752773285,
+            0.24988147616386414
+          ],
+          "triangles": 36,
+          "vertices": 69,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "2c5cb12ba4b6ea4f403ae7d966449a2a9fc1be81d44d745d2c4564d67578c827",
+          "uv_and_position_sha256": "2ba5472634d18a9c735fdbb109ab36552d87b9d780bb9b7de08b25e40de3c8af",
+          "degenerate": 0
+        },
+        "vegetative": {
+          "bounds_min": [
+            -0.36633336544036865,
+            0.0045225974172353745,
+            -0.3872568905353546
+          ],
+          "bounds_max": [
+            0.4890599846839905,
+            0.3569971024990082,
+            0.48726886510849
+          ],
+          "triangles": 48,
+          "vertices": 92,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "6488be109a9f4d23115460be9d6a0e43021460365c44dcaba614a83b70b80935",
+          "uv_and_position_sha256": "a475bf1e88d243a07f8547b7c57e64fee98a745242709359e7a46e5019f46b08",
+          "degenerate": 0
+        },
+        "flowering": {
+          "bounds_min": [
+            -0.4320855140686035,
+            0.00337149016559124,
+            -0.4567645192146301
+          ],
+          "bounds_max": [
+            0.5768400430679321,
+            0.45923176407814026,
+            0.5747274160385132
+          ],
+          "triangles": 68,
+          "vertices": 113,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "35a70debc9f4b85c926a8923adf4ba944734b2964382495bce55083efaea6278",
+          "uv_and_position_sha256": "6f52abed45b9aae8d9b2a3d492ca4548250448ebc2739bcb7b9f5c80ea26aed5",
+          "degenerate": 0
+        },
+        "stressed": {
+          "bounds_min": [
+            -0.4696581959724426,
+            0.0027397526428103447,
+            -0.4964832067489624
+          ],
+          "bounds_max": [
+            0.6269999742507935,
+            0.5204509496688843,
+            0.6247036457061768
+          ],
+          "triangles": 48,
+          "vertices": 92,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "85f075a8a2bd378d12e01ae3f5581734a2f192ea6c0d1cf83ba3c0646961726a",
+          "uv_and_position_sha256": "1338551a851d6e7cb4808823980e116800f2d9a86512a94534ec6e033a4885c7",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.4696581959724426,
+            0.0027397526428103447,
+            -0.4964832067489624
+          ],
+          "bounds_max": [
+            0.6269999742507935,
+            0.5204509496688843,
+            0.6247036457061768
+          ],
+          "triangles": 48,
+          "vertices": 92,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "85f075a8a2bd378d12e01ae3f5581734a2f192ea6c0d1cf83ba3c0646961726a",
+          "uv_and_position_sha256": "8c6c78a6bd5a49bcbc6d72689296ee2a02edd5a4620e43895288cf0684043e05",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.1125883087515831,
+            -0.0012752898037433624,
+            -0.12120980024337769
+          ],
+          "bounds_max": [
+            0.14827530086040497,
+            0.05960177630186081,
+            0.147550567984581
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "0e4a72de4ae934fb5b9395585133a82ee65ecf7023af11f8c7ea43d465ef5598",
+          "uv_and_position_sha256": "4b3c36470e47a7fe2057fec5908b905e4c10e04ac1265094cd3c066f728d5aee",
+          "degenerate": 0
+        }
+      },
+      "canonical_products_and_uses": "zucchini fruit",
+      "canonical_previous_resource_ids": "new crop resource definitions required.",
+      "source_resource_status": "Pending canonical assignment; visual does not create resource IDs.",
+      "map_icon_rect_px": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "visual_decision": "Zucchini bush-type squash with elongated near-ground fruit; generic prior squash fruit differs."
+    },
+    {
+      "id": "CRP-000169",
+      "name": "Strawberry cultivated",
+      "resource_reference": null,
+      "archetype": "cultivated_strawberry",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "5ce6a5efd6f919767334951fd34a3380197a7be4",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Distinct standing crop archetype with separate seedling, vegetative, flowering, stressed, harvested, dead exterior states; species/common-name cultivar art is illustrative, source resource IDs pending. Not simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 1448,
+          "vertices": 1122
+        },
+        "R0": {
+          "triangles": 568,
+          "vertices": 456
+        },
+        "R1": {
+          "triangles": 100,
+          "vertices": 88
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 69
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 60,
+          "vertices": 57
+        },
+        "vegetative": {
+          "triangles": 80,
+          "vertices": 76
+        },
+        "flowering": {
+          "triangles": 100,
+          "vertices": 97
+        },
+        "stressed": {
+          "triangles": 80,
+          "vertices": 76
+        },
+        "harvested": {
+          "triangles": 80,
+          "vertices": 76
+        },
+        "dead": {
+          "triangles": 32,
+          "vertices": 24
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.300115704536438,
+            0.007598156575113535,
+            -0.2946218252182007
+          ],
+          "bounds_max": [
+            0.3044999837875366,
+            0.3115382492542267,
+            0.3034113049507141
+          ],
+          "triangles": 568,
+          "vertices": 624,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "00cee65db184cf760f970514f443a323d049c2217cdd6a5180d4e54c2be52cd0",
+          "uv_and_position_sha256": "25a9040c11fc751eb772989a3df3dbd294bb458015dff03121c2ee8dd26f2598",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.2518993318080902,
+            0.008089381270110607,
+            -0.2586313486099243
+          ],
+          "bounds_max": [
+            0.3044999837875366,
+            0.300054132938385,
+            0.30338481068611145
+          ],
+          "triangles": 100,
+          "vertices": 160,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "b7c8669bcb107798f5d2dc1b8af24c3b1e7efe61d1cf7d0d24984e761e36bb00",
+          "uv_and_position_sha256": "a262f524cf2b44aeabf44966188b6443cfe5c8535b9ff55a55977535a300c8dd",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -0.2518993318080902,
+            0.008089381270110607,
+            -0.2433222085237503
+          ],
+          "bounds_max": [
+            0.3044999837875366,
+            0.2660541236400604,
+            0.30338481068611145
+          ],
+          "triangles": 80,
+          "vertices": 129,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "f648b5d730b5e548947dabb8e9450ca3572d5d32207be712ad6a0048c2ee0df4",
+          "uv_and_position_sha256": "1352fd8f94e392e184e062982b2d916474f9d3ad11540093f0b6c462dc6fefda",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.10075972974300385,
+            0.010888325981795788,
+            -0.09732888638973236
+          ],
+          "bounds_max": [
+            0.1218000054359436,
+            0.06852273643016815,
+            0.12135392427444458
+          ],
+          "triangles": 60,
+          "vertices": 93,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "cd532662727736a196300c1991412c8f51f8faa304b14a65dac493e3ee1a6138",
+          "uv_and_position_sha256": "ff55a90c3da487e50517bc1e1452b65a9f19a6dc2233c69117dd6b08658e1b37",
+          "degenerate": 0
+        },
+        "vegetative": {
+          "bounds_min": [
+            -0.19648146629333496,
+            0.00898441206663847,
+            -0.20173244178295135
+          ],
+          "bounds_max": [
+            0.23750999569892883,
+            0.2053731381893158,
+            0.23664015531539917
+          ],
+          "triangles": 80,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "d016c2443ca87ef1b7c8671408cc69d87110d292e1482040a4281dd64e4fd6e0",
+          "uv_and_position_sha256": "8d0b6e8c9e6935acd6b9ebf46a58ba60373b45bf17732175511df8d73c231411",
+          "degenerate": 0
+        },
+        "flowering": {
+          "bounds_min": [
+            -0.23174737393856049,
+            0.008406346663832664,
+            -0.23794081807136536
+          ],
+          "bounds_max": [
+            0.2801399827003479,
+            0.26458173990249634,
+            0.2791140079498291
+          ],
+          "triangles": 100,
+          "vertices": 145,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "67100dcaab15ee10fc9f25d7209883bd5fdf90aea5aa3c4c830616db43c33ab0",
+          "uv_and_position_sha256": "c564dbfabd669d7608b8fb6afdcc3a9152fc7f5f377549e85b8cc45dfe234815",
+          "degenerate": 0
+        },
+        "stressed": {
+          "bounds_min": [
+            -0.2518993318080902,
+            0.008089381270110607,
+            -0.2586313486099243
+          ],
+          "bounds_max": [
+            0.3044999837875366,
+            0.300054132938385,
+            0.30338481068611145
+          ],
+          "triangles": 80,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "7cb1648b178676a3fcb41a47f9d969572a8c6db6b37525105c09a3b4f4fc34ee",
+          "uv_and_position_sha256": "465c3ad350fe88759f6f256693707e6455eaa18dbdc41646eb8a2882e878da22",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.2518993318080902,
+            0.008089381270110607,
+            -0.2586313486099243
+          ],
+          "bounds_max": [
+            0.3044999837875366,
+            0.300054132938385,
+            0.30338481068611145
+          ],
+          "triangles": 80,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "7cb1648b178676a3fcb41a47f9d969572a8c6db6b37525105c09a3b4f4fc34ee",
+          "uv_and_position_sha256": "07667c92e8d66f281fbc3aed6be1aa758e50ddd4fca2e1339037f0c9d8f665c8",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.059244073927402496,
+            0.004754607565701008,
+            -0.0634678304195404
+          ],
+          "bounds_max": [
+            0.07834556698799133,
+            0.03120349906384945,
+            0.07792003452777863
+          ],
+          "triangles": 32,
+          "vertices": 72,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "ad510f7800463dcb0503db711d6e185a47f70953cd7cc797cf248f7d5be907a5",
+          "uv_and_position_sha256": "67cc170764e2bff80ac83d5fc2dc94eb6e5f81a4593f2e48625f885fd0768d25",
+          "degenerate": 0
+        }
+      },
+      "canonical_products_and_uses": "strawberries, runners",
+      "canonical_previous_resource_ids": "new crop resource definitions required.",
+      "source_resource_status": "Pending canonical assignment; visual does not create resource IDs.",
+      "map_icon_rect_px": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "visual_decision": "Cultivated strawberry robust leaf crown and larger red accessory fruit; separate visible orchard cultivar archetype from wild strawberry."
+    },
+    {
+      "id": "CRP-000173",
+      "name": "Kiwi fruit",
+      "resource_reference": null,
+      "archetype": "kiwi",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "5ce6a5efd6f919767334951fd34a3380197a7be4",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Distinct standing crop archetype with separate seedling, vegetative, flowering, stressed, harvested, dead exterior states; species/common-name cultivar art is illustrative, source resource IDs pending. Not simulation.",
+      "lods": {
+        "MASTER": {
+          "triangles": 2660,
+          "vertices": 1890
+        },
+        "R0": {
+          "triangles": 456,
+          "vertices": 342
+        },
+        "R1": {
+          "triangles": 132,
+          "vertices": 96
+        },
+        "R2": {
+          "triangles": 66,
+          "vertices": 48
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 52,
+          "vertices": 48
+        },
+        "vegetative": {
+          "triangles": 52,
+          "vertices": 48
+        },
+        "flowering": {
+          "triangles": 132,
+          "vertices": 132
+        },
+        "stressed": {
+          "triangles": 52,
+          "vertices": 48
+        },
+        "harvested": {
+          "triangles": 52,
+          "vertices": 48
+        },
+        "dead": {
+          "triangles": 28,
+          "vertices": 18
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -0.6680868268013,
+            0.0009718108922243118,
+            -0.5093741416931152
+          ],
+          "bounds_max": [
+            0.6329951286315918,
+            2.1580445766448975,
+            0.6179417967796326
+          ],
+          "triangles": 456,
+          "vertices": 624,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "baebdcaab03c95623776bbd4506c687d9c1962c1309a160a1d10c33a24cf9079",
+          "uv_and_position_sha256": "80582ff8f05306db60473968305af1cb4a1e841190f23ae2cd4ed52042702ff4",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -0.550487756729126,
+            0.001863611862063408,
+            -0.5281383991241455
+          ],
+          "bounds_max": [
+            0.628527045249939,
+            2.157663345336914,
+            0.38376402854919434
+          ],
+          "triangles": 132,
+          "vertices": 234,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "1626e056470859f02dfa78349f13f53f4c168ac372795ae206048dad868041f5",
+          "uv_and_position_sha256": "cd583fe2011ac02f6a63e66ba6b3ebccc184165a83aaab6bfbaf3cf033363b6c",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            0.03735139220952988,
+            0.0024930769577622414,
+            -0.4475807547569275
+          ],
+          "bounds_max": [
+            0.628527045249939,
+            2.157663345336914,
+            0.38376402854919434
+          ],
+          "triangles": 66,
+          "vertices": 117,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "fad269d707d41abd3019a568a9385d9f9b474f729d67be67c327e725e426a18f",
+          "uv_and_position_sha256": "830bac1c965b0cc0c349f20564027f366980ce1865facc9ed6b39a24ccaaa949",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -0.22019508481025696,
+            0.006006838288158178,
+            -0.21125537157058716
+          ],
+          "bounds_max": [
+            0.2514107823371887,
+            0.5400562882423401,
+            0.1535056084394455
+          ],
+          "triangles": 52,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "c64d63b7c048a91ac9e6702b8b4cf70d645a536372620f0abfa87269d15fe968",
+          "uv_and_position_sha256": "5f8f0e4012dd5c31f2f3c51abe60e387ea1943d57272ee1cd2e496c492cf3676",
+          "degenerate": 0
+        },
+        "vegetative": {
+          "bounds_min": [
+            -0.4293804168701172,
+            0.00309005007147789,
+            -0.41194796562194824
+          ],
+          "bounds_max": [
+            0.4902510643005371,
+            1.4675648212432861,
+            0.29933592677116394
+          ],
+          "triangles": 52,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "bb03018c21e248b75231392c423abb58da417d7010a320f3d226cb1472a98cc2",
+          "uv_and_position_sha256": "1875a53fc1ee1eec6fd60228f9a8c77ffc2231dfe95e743f98057d742469593c",
+          "degenerate": 0
+        },
+        "flowering": {
+          "bounds_min": [
+            -0.5064487457275391,
+            0.0023020589724183083,
+            -0.485887348651886
+          ],
+          "bounds_max": [
+            0.5782448649406433,
+            1.898878812789917,
+            0.3530628979206085
+          ],
+          "triangles": 132,
+          "vertices": 174,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "158cd51557ba515a459af36666d3e4a8821e6a8d177c53298d38eddbf764b472",
+          "uv_and_position_sha256": "665a869ec42b4878a4798ea817ec7a6957538024d0078d73505f1da399831c73",
+          "degenerate": 0
+        },
+        "stressed": {
+          "bounds_min": [
+            -0.550487756729126,
+            0.001863611862063408,
+            -0.5281383991241455
+          ],
+          "bounds_max": [
+            0.628527045249939,
+            2.157663345336914,
+            0.38376402854919434
+          ],
+          "triangles": 52,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "51563d29bd5ae6ca011b0065e21f1b779f451907a257fbe6f07482d01008924c",
+          "uv_and_position_sha256": "22b617333d94310e3db64f27e4f32113c9c9cd06f05d0aa771ed64ad95235c61",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.550487756729126,
+            0.001863611862063408,
+            -0.5281383991241455
+          ],
+          "bounds_max": [
+            0.628527045249939,
+            2.157663345336914,
+            0.38376402854919434
+          ],
+          "triangles": 52,
+          "vertices": 90,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "51563d29bd5ae6ca011b0065e21f1b779f451907a257fbe6f07482d01008924c",
+          "uv_and_position_sha256": "9108d709e5cc2ea9d4fd58fb24569acd45504b01a6c895d0fb85895111d32cc1",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -0.42470303177833557,
+            0.001863611862063408,
+            -0.22337821125984192
+          ],
+          "bounds_max": [
+            0.3924331068992615,
+            2.157663345336914,
+            0.025332460179924965
+          ],
+          "triangles": 28,
+          "vertices": 60,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "emission_material_surfaces": 0,
+          "mesh_sha256": "cdfceb7173d01b462fa7d15ca072bb3a47ca08668c7c1009d36344b10c191e5c",
+          "uv_and_position_sha256": "fba8e489ed9e8658a66b83a5209129ac8fc386bfa0fd51eeb89a7fe8dcc21aca",
+          "degenerate": 0
+        }
+      },
+      "canonical_products_and_uses": "kiwi fruits",
+      "canonical_previous_resource_ids": "new crop resource definitions required.",
+      "source_resource_status": "Pending canonical assignment; visual does not create resource IDs.",
+      "map_icon_rect_px": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "visual_decision": "Kiwi climbing woody vine with broad leaves and hanging fuzzy brown fruit."
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Original exterior botanical architecture, one shared opaque atlas; no gameplay or physical FPS measurement.",
+  "verification": {
+    "runtime_meshes": 90,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 1,
+    "images": 1,
+    "maximum_surfaces_per_model": 1,
+    "far_geometry": "Original botanical leaf, head, pod, fruit and stem geometry, all opaque; no camera-facing billboards.",
+    "actual_godot_import": 90,
+    "r0_triangle_budget": 900,
+    "r1_triangle_budget": 300,
+    "r2_triangle_budget": 200,
+    "physical_android_fps": "Unmeasured; no gameplay implementation.",
+    "editable_source": "100 meshes (10 masters, 90 runtime/state); one packed opaque atlas verified by actual reopen.",
+    "visual_review": "Actual master and exported R0/R1/R2, seedling, vegetative, flowering, stressed, harvested, dead; 32px projected views reviewed.",
+    "crop_identity": "Distinct elongated spelt ear; cylindrical pearl millet; digitated finger millet; dark short black gram pods; palmate lupin with violet racemes; long adzuki pods; four-winged bean pod; dark elongated zucchini; cultivated strawberry dense crown and larger fruit; woody climbing kiwi vine with brown oval fruit. Representative common-name forms, not calibrated yield or species statistics. Pearl millet row has erroneous woody-tree text; art follows cereal identity without editing source.",
+    "glb_sha256": "5f501a2500372815a73fe21edb0c5c3d3cf44be03bc9e5451dc39c6f4a2a4060",
+    "blend_sha256": "391b5a64a87a06db51bd53b4d2f0d2d597f0b40d15953a80f62ecb2787159ac3"
+  },
+  "shared_visual_aliases": {}
+}

@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Rhinoceros_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Rhinoceros_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "4cdc659bc677e1cecd2f9488cc544b82c9fca06d724d393a2445281c3a2be744"
+    },
+    {
+      "path": "Rhinoceros_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "8bd2b7ae840a484346e55f613fe00291a8bbf227eb212d0de740236c736a5f1a"
+    },
+    {
+      "path": "Rhinoceros_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "1102eebb573c5e9733ad7387111af2720d5ccb7b53f7ac9590924b7c702742ea"
+    },
+    {
+      "path": "Rhinoceros_RIGGED.blend.part04",
+      "size": 3032501,
+      "sha256": "e951e6cef447cc8dea26926363d140dc497d27482f9c9c51c2e72b1e4d199005"
+    }
+  ],
+  "size": 13532501,
+  "sha256": "0a45878593aa83b282b4347424ab5a52d279fa9ce913b54351228b8acd7f91ac",
+  "note": "Lossless transport parts; join and verify before opening."
+}

@@ -285,8 +285,8 @@
         },
         "R2": {
           "object": "BLD-000033_R2",
-          "triangles": 750,
-          "vertices": 1448
+          "triangles": 244,
+          "vertices": 608
         }
       },
       "states": {
@@ -335,21 +335,21 @@
           "mesh_sha256": "00c1e86859989ec8be99c0204fdcf2ab11e47a30a131dcaedf4298aa9e9b2991"
         },
         "R2": {
-          "triangles": 750,
-          "vertices": 1448,
+          "triangles": 244,
+          "vertices": 608,
           "materials": 1,
           "min_meters": [
             -1.2200000286102295,
-            0.01796717755496502,
-            -1.149999976158142
+            -0.016440000385046005,
+            -1.1544606685638428
           ],
           "max_meters": [
-            1.2200000286102295,
+            1.2376635074615479,
             2.211651086807251,
-            1.149999976158142
+            1.198897361755371
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "bcbf65a509b9c7626d875c1c188404404b8fb296b61f8772a7badced02b928a6"
+          "mesh_sha256": "ca37ed997da892223b49bd1e9bec1e6bb898b4ae1e2838e71c5ad4e622b3a769"
         },
         "frame": {
           "triangles": 340,
@@ -1310,6 +1310,23 @@
       "original_source_master_preserved_and_packed_atlas_fingerprint": "exact",
       "proof_file": "distance_lod_004_comparison.jpg and distance_lod_004_well_mid_comparison.jpg",
       "remaining": "BLD-000033 far R2 remains 750; rejected lower-tier art because silhouette fidelity failed"
+    },
+    "distance_lod_budget_repair_20261226": {
+      "base_commit": "2f72b225598171e22c424a787772ba19c23e059f",
+      "original_blobs": {
+        "Settlement_Infrastructure_004.glb": "c210d86aa54538fdaa309be7e85a04fbb5495a41",
+        "Settlement_Infrastructure_004.blend": "33df8de05e784b68a34beb7bbee83d3058365123",
+        "settlement_infrastructure_004_manifest.json": "03040275de2d71d0521548b30552c52a8a4e6c0f"
+      },
+      "repaired_count": 1,
+      "untouched_glb_mesh_streams_exact": 49,
+      "untouched_blender_mesh_fingerprints_exact": 59,
+      "packed_blender_images_and_glb_atlas_exact": true,
+      "actual_godot_import": "Godot 4.8 GL Compatibility; all named mesh triangle counts exact",
+      "visual_proof": "distance_lod_repair_004_20261226_comparison.jpg",
+      "android_fps": "not measured",
+      "prior_validation_history_preserved": true,
+      "resolved_previous_remaining_note": "BLD-000033 R2 now 244 triangles; prior historical rejection recorded unchanged."
     }
   },
   "distance_lod_validation": [
@@ -1554,6 +1571,33 @@
       ],
       "rendered_after": "Blender round-trip imported actual GLB",
       "exporter_omitted_triangles": 19,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000033",
+      "source": "BLD-000033_R2",
+      "optimized": "BLD-000033_R2",
+      "source_triangles": 750,
+      "triangles": 244,
+      "target": 250,
+      "glb_triangles": 244,
+      "godot_triangles": 244,
+      "degenerate": 0,
+      "mesh_sha256": "ca37ed997da892223b49bd1e9bec1e6bb898b4ae1e2838e71c5ad4e622b3a769",
+      "material_count": 1,
+      "vertex_count": 608,
+      "views": [
+        {
+          "silhouette_iou": 0.91917,
+          "mean_rgb_error": 0.02584
+        },
+        {
+          "silhouette_iou": 0.91427,
+          "mean_rgb_error": 0.02833
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
       "pass": true
     }
   ]

@@ -1359,8 +1359,8 @@
         },
         "R2": {
           "object": "BLD-000370_R2",
-          "triangles": 348,
-          "vertices": 694
+          "triangles": 246,
+          "vertices": 490
         }
       },
       "states": {
@@ -1413,8 +1413,8 @@
           "mesh_sha256": "99ec9709c85f578021c1bb6494e3414d7ad1f40fc5403064aca726b6822865b6"
         },
         "R2": {
-          "triangles": 348,
-          "vertices": 694,
+          "triangles": 246,
+          "vertices": 490,
           "materials": 1,
           "min_meters": [
             -7.345592021942139,
@@ -1427,7 +1427,7 @@
             6.0993852615356445
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "f81dd7849bffe8d8c9e9518ef166b16ee6ed9ad348e05078731bbc77d99f8c40"
+          "mesh_sha256": "19111e1c0467afed6e2383be22d0ce9cc1f497f2c47c2ee0892d5433ed6b0503"
         },
         "frame": {
           "triangles": 684,
@@ -1492,7 +1492,23 @@
     "visual_review": "Actual ten master/R0 contact renders inspected. Revised cattle paired barrel-vault store, pig tower and low L store, camel U-court distinguish these from prior modules. Enclosed preservation exteriors, louvres, service porches and regional roof/material choices; no interior or process equipment.",
     "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
     "state_visual_review": "All 30 actual frame/damaged/ruined renders inspected; simplified state proxies.",
-    "lod_visual_review": "All 20 actual R1/R2 renders inspected; primary roof and massing preserved, small details removed."
+    "lod_visual_review": "All 20 actual R1/R2 renders inspected; primary roof and massing preserved, small details removed.",
+    "distance_lod_budget_repair_20261226": {
+      "base_commit": "2f72b225598171e22c424a787772ba19c23e059f",
+      "original_blobs": {
+        "Animal_Preservation_Houses_037.glb": "404b2c62d345323ed233cc3953328d6f781f127d",
+        "Animal_Preservation_Houses_037.blend": "61f49dce89b010765213e5788e9fd552f167460b",
+        "animal_preservation_houses_037_manifest.json": "19edd33751ce4c57fbf98fbc6ea5858f2a0d90c5"
+      },
+      "repaired_count": 1,
+      "untouched_glb_mesh_streams_exact": 59,
+      "untouched_blender_mesh_fingerprints_exact": 69,
+      "packed_blender_images_and_glb_atlas_exact": true,
+      "actual_godot_import": "Godot 4.8 GL Compatibility; all named mesh triangle counts exact",
+      "visual_proof": "distance_lod_repair_037_20261226_comparison.jpg",
+      "android_fps": "not measured",
+      "prior_validation_history_preserved": true
+    }
   },
   "map_atlas": {
     "file": "Animal_Preservation_Houses_037_map.png",
@@ -1561,5 +1577,34 @@
       ]
     },
     "source": "actual rendered R0 transparent background"
-  }
+  },
+  "distance_lod_validation": [
+    {
+      "asset_id": "BLD-000370",
+      "source": "BLD-000370_R2",
+      "optimized": "BLD-000370_R2",
+      "source_triangles": 348,
+      "triangles": 246,
+      "target": 250,
+      "glb_triangles": 246,
+      "godot_triangles": 246,
+      "degenerate": 0,
+      "mesh_sha256": "19111e1c0467afed6e2383be22d0ce9cc1f497f2c47c2ee0892d5433ed6b0503",
+      "material_count": 1,
+      "vertex_count": 490,
+      "views": [
+        {
+          "silhouette_iou": 0.99756,
+          "mean_rgb_error": 0.00624
+        },
+        {
+          "silhouette_iou": 0.99621,
+          "mean_rgb_error": 0.00341
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    }
+  ]
 }

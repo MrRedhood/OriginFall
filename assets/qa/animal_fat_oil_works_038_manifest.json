@@ -1063,8 +1063,8 @@
         },
         "R2": {
           "object": "BLD-000378_R2",
-          "triangles": 292,
-          "vertices": 576
+          "triangles": 246,
+          "vertices": 484
         }
       },
       "states": {
@@ -1117,8 +1117,8 @@
           "mesh_sha256": "1938e00c1d4fe0354cb0f4f4bd8372cda9d80d3e34e711568296b693caf8356c"
         },
         "R2": {
-          "triangles": 292,
-          "vertices": 576,
+          "triangles": 246,
+          "vertices": 484,
           "materials": 1,
           "min_meters": [
             -6.891990661621094,
@@ -1127,11 +1127,11 @@
           ],
           "max_meters": [
             6.893826484680176,
-            3.3566908836364746,
+            3.356689929962158,
             5.748910903930664
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "e26109006985f655f0752c41eee19683c8ba08880e5ce6d7c08b6ce19d49859c"
+          "mesh_sha256": "55bdcf7854e08d38b831cebd034075142c15abde377be2e76cf19e33976d9e4c"
         },
         "frame": {
           "triangles": 420,
@@ -1359,8 +1359,8 @@
         },
         "R2": {
           "object": "BLD-000380_R2",
-          "triangles": 364,
-          "vertices": 716
+          "triangles": 248,
+          "vertices": 484
         }
       },
       "states": {
@@ -1413,8 +1413,8 @@
           "mesh_sha256": "5a91494d0668ee94773419aa5c8a04c7b6566348d5c1d0003db7476b4f51a201"
         },
         "R2": {
-          "triangles": 364,
-          "vertices": 716,
+          "triangles": 248,
+          "vertices": 484,
           "materials": 1,
           "min_meters": [
             -7.878726959228516,
@@ -1423,11 +1423,11 @@
           ],
           "max_meters": [
             7.883720397949219,
-            4.205270290374756,
+            4.205269813537598,
             6.146918296813965
           ],
           "degenerate_triangles": 0,
-          "mesh_sha256": "78f84f6a5ec5f00cf396652c8ad5130da6e1497bc9ec7c14f6724bbe618db6e3"
+          "mesh_sha256": "593b40110d5d0270ef6f2f7ee69fa8fed60d40090d2eee335ecfccd78609466d"
         },
         "frame": {
           "triangles": 396,
@@ -1492,7 +1492,23 @@
     "visual_review": "Actual 10 master/R0 renders reviewed. Distinct external sealed vessel courts, circular storage forms, covered containers, raised waterside works, tower, stepped shed and shaded adobe arcade. No processing machinery or interior.",
     "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
     "state_visual_review": "Actual 30 frame/damage/ruin renders checked; simplified state proxies.",
-    "lod_visual_review": "All 20 R1/R2 renders reviewed. Removed tank hoops and reduced cylinder sectors at R1/R2 after first pass; R1 398\u2013660, R2 136\u2013364. Multi-vessel compounds 378/380 exceed ordinary single-building R2 target and require city HLOD/aggregation budget before device acceptance."
+    "lod_visual_review": "All 20 R1/R2 renders reviewed. Removed tank hoops and reduced cylinder sectors at R1/R2 after first pass; R1 398–660, R2 136–364. Multi-vessel compounds 378/380 exceed ordinary single-building R2 target and require city HLOD/aggregation budget before device acceptance.",
+    "distance_lod_budget_repair_20261226": {
+      "base_commit": "2f72b225598171e22c424a787772ba19c23e059f",
+      "original_blobs": {
+        "Animal_Fat_Oil_Works_038.glb": "8425794a9b86ba620d11aad02d918b9e320bbc33",
+        "Animal_Fat_Oil_Works_038.blend": "771a11f69ee92d1e34ad427261f79a89cc84ad82",
+        "animal_fat_oil_works_038_manifest.json": "40bc9966794bb8ff2412d5dc1d33c4af0b66dff0"
+      },
+      "repaired_count": 2,
+      "untouched_glb_mesh_streams_exact": 58,
+      "untouched_blender_mesh_fingerprints_exact": 68,
+      "packed_blender_images_and_glb_atlas_exact": true,
+      "actual_godot_import": "Godot 4.8 GL Compatibility; all named mesh triangle counts exact",
+      "visual_proof": "distance_lod_repair_038_20261226_comparison.jpg",
+      "android_fps": "not measured",
+      "prior_validation_history_preserved": true
+    }
   },
   "map_atlas": {
     "file": "Animal_Fat_Oil_Works_038_map.png",
@@ -1561,5 +1577,61 @@
       ]
     },
     "source": "actual rendered R0 transparent background"
-  }
+  },
+  "distance_lod_validation": [
+    {
+      "asset_id": "BLD-000378",
+      "source": "BLD-000378_R2",
+      "optimized": "BLD-000378_R2",
+      "source_triangles": 292,
+      "triangles": 246,
+      "target": 250,
+      "glb_triangles": 246,
+      "godot_triangles": 246,
+      "degenerate": 0,
+      "mesh_sha256": "55bdcf7854e08d38b831cebd034075142c15abde377be2e76cf19e33976d9e4c",
+      "material_count": 1,
+      "vertex_count": 484,
+      "views": [
+        {
+          "silhouette_iou": 0.99806,
+          "mean_rgb_error": 0.00476
+        },
+        {
+          "silhouette_iou": 0.99658,
+          "mean_rgb_error": 0.00353
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    },
+    {
+      "asset_id": "BLD-000380",
+      "source": "BLD-000380_R2",
+      "optimized": "BLD-000380_R2",
+      "source_triangles": 364,
+      "triangles": 248,
+      "target": 250,
+      "glb_triangles": 248,
+      "godot_triangles": 248,
+      "degenerate": 0,
+      "mesh_sha256": "593b40110d5d0270ef6f2f7ee69fa8fed60d40090d2eee335ecfccd78609466d",
+      "material_count": 1,
+      "vertex_count": 484,
+      "views": [
+        {
+          "silhouette_iou": 0.99537,
+          "mean_rgb_error": 0.0058
+        },
+        {
+          "silhouette_iou": 0.9977,
+          "mean_rgb_error": 0.00598
+        }
+      ],
+      "rendered_after": "Blender round-trip imported actual GLB",
+      "exporter_omitted_triangles": 0,
+      "pass": true
+    }
+  ]
 }
