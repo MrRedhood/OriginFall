@@ -199,6 +199,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 041 Blender source](assets/blender/buildings/Fiber_Preparation_Houses_041.blend), [Android GLB](assets/runtime/buildings/Fiber_Preparation_Houses_041.glb), [intact renders](assets/qa/fiber_preparation_houses_041_contact.jpg), [condition sheet](assets/qa/fiber_preparation_houses_041_states.jpg), [R3 map atlas](assets/runtime/map_icons/Fiber_Preparation_Houses_041_map.png), [QA manifest](assets/qa/fiber_preparation_houses_041_manifest.json), [authoring script](assets/authoring/fiber_preparation_houses_041.py), [state QA render](assets/authoring/render_fiber_preparation_houses_041_states.py): BLD-000401–000410, Fiber Preparation Houses 041. Use named meshes, not entire library scene; no game simulation.
 
+- [Batch 042 Blender source](assets/blender/buildings/Spinning_Workshops_042.blend), [Android GLB](assets/runtime/buildings/Spinning_Workshops_042.glb), [intact renders](assets/qa/spinning_workshops_042_contact.jpg), [condition sheet](assets/qa/spinning_workshops_042_states.jpg), [R3 map atlas](assets/runtime/map_icons/Spinning_Workshops_042_map.png), [QA manifest](assets/qa/spinning_workshops_042_manifest.json), [authoring script](assets/authoring/spinning_workshops_042.py), [state QA render](assets/authoring/render_spinning_workshops_042_states.py): BLD-000411–000420, Spinning Workshops 042. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
@@ -387,3 +389,5 @@ Animal byproduct workshops 040: actual LOD review `assets/qa/animal_byproduct_wo
 - FAU-000005 African leopard: [editable lossless Blender source index](assets/blender/fauna/African_Leopard_RIGGED.blend.parts.json), [mobile GLB](assets/runtime/fauna/African_Leopard_mobile.glb), [optional HQ](assets/runtime/fauna/African_Leopard_HQ.glb), [source/LOD comparison](assets/qa/african_leopard_contact.jpg), [actual roundtrip](assets/qa/african_leopard_glb_roundtrip.jpg), [pose sheet](assets/qa/african_leopard_poses.jpg), [map](assets/runtime/map_icons/African_Leopard_map.png), [validation](assets/qa/african_leopard_manifest.json). Losslessly reconstruct source before opening with assets/authoring/fauna/leopard/join_blender_source.py; authoring, rig, baking, rendering and validators in same folder. Adult only. Use exact named tier, not simultaneous overlapping tiers. Other variants and gameplay pending.
 
 Fiber preparation houses 041: actual LOD sheet `assets/qa/fiber_preparation_houses_041_lods.jpg` and render script `assets/authoring/render_fiber_preparation_houses_041_lods.py`. Final distinct footprints for ruin states.
+
+Spinning workshops 042: actual LOD sheet `assets/qa/spinning_workshops_042_lods.jpg`, render script `assets/authoring/render_spinning_workshops_042_lods.py`. Exterior yarn staging only, do not instantiate interior equipment.

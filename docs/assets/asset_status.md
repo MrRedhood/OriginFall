@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 410.** 2460 named runtime meshes, plus 410 transparent map icons (all 410 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 420.** 2520 named runtime meshes, plus 420 transparent map icons (all 420 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 5. Combined primary asset count: 515.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 5. Combined primary asset count: 525.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 100.** 600 named runtime botanical meshes and 100 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -789,6 +789,24 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 
 [Blender source](../../assets/blender/buildings/Fiber_Preparation_Houses_041.blend) · [Runtime GLB](../../assets/runtime/buildings/Fiber_Preparation_Houses_041.glb) · [Actual intact contact sheet](../../assets/qa/fiber_preparation_houses_041_contact.jpg) · [Actual condition sheet](../../assets/qa/fiber_preparation_houses_041_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Fiber_Preparation_Houses_041_map.png) · [QA manifest](../../assets/qa/fiber_preparation_houses_041_manifest.json) · [Authoring script](../../assets/authoring/fiber_preparation_houses_041.py) · [State QA render](../../assets/authoring/render_fiber_preparation_houses_041_states.py). 10 primary assets; R0 376–1678 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
+
+## ✅ Created primary exterior shells (Batch 042: Spinning Workshops 042)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000411 | Flax Spinning Workshop | 970 | 272 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000412 | Hemp Spinning Workshop | 1826 | 506 | 230 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000413 | Cotton Spinning Workshop | 2008 | 408 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000414 | Wool Spinning Workshop | 1284 | 286 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000415 | Silk Spinning Workshop | 1018 | 292 | 122 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000416 | Jute Spinning Workshop | 1696 | 298 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000417 | Ramie Spinning Workshop | 1778 | 560 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000418 | Nettle Spinning Workshop | 644 | 224 | 72 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000419 | Bamboo Fiber Spinning Workshop | 1096 | 286 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000420 | Synthetic Fiber Spinning Workshop | 2214 | 574 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Spinning_Workshops_042.blend) · [Runtime GLB](../../assets/runtime/buildings/Spinning_Workshops_042.glb) · [Actual intact contact sheet](../../assets/qa/spinning_workshops_042_contact.jpg) · [Actual condition sheet](../../assets/qa/spinning_workshops_042_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Spinning_Workshops_042_map.png) · [QA manifest](../../assets/qa/spinning_workshops_042_manifest.json) · [Authoring script](../../assets/authoring/spinning_workshops_042.py) · [State QA render](../../assets/authoring/render_spinning_workshops_042_states.py). 10 primary assets; R0 644–2214 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000411 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000421 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
