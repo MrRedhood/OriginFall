@@ -69,6 +69,10 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - Asset production recovery: [batch packaging helper](assets/authoring/package_verified_building_batch.py) prepares checklist and QA contacts only after real GLB validation; inspect every contact before publishing. [Godot import test](assets/authoring/check_building_import.gd) accepts one res://GLB path after -- and checks 60 named single-material meshes. BLD-000135 site needs terrain cut, BLD-000136 and BLD-000137 have static wheel/sail shells; future separate operating motion, terrain/water and gameplay integration remain pending. Save each verified batch immediately to GitHub; recover author scripts and checklist from current main after any cloud reset.
 
+- [Batch 015 Blender source](assets/blender/buildings/Fuel_Biomass_015.blend), [Android GLB](assets/runtime/buildings/Fuel_Biomass_015.glb), [intact renders](assets/qa/fuel_biomass_015_contact.jpg), [condition sheet](assets/qa/fuel_biomass_015_states.jpg), [R3 map atlas](assets/runtime/map_icons/Fuel_Biomass_015_map.png), [QA manifest](assets/qa/fuel_biomass_015_manifest.json), [authoring script](assets/authoring/fuel_biomass_015.py), [state QA render](assets/authoring/render_fuel_biomass_015_states.py): BLD-000141–000150, Fuel and Biomass 015. Use named meshes, not entire library scene; no game simulation.
+
+- [Batch 016 Blender source](assets/blender/buildings/Woodcraft_Manufacturing_016.blend), [Android GLB](assets/runtime/buildings/Woodcraft_Manufacturing_016.glb), [intact renders](assets/qa/woodcraft_manufacturing_016_contact.jpg), [condition sheet](assets/qa/woodcraft_manufacturing_016_states.jpg), [R3 map atlas](assets/runtime/map_icons/Woodcraft_Manufacturing_016_map.png), [QA manifest](assets/qa/woodcraft_manufacturing_016_manifest.json), [authoring script](assets/authoring/woodcraft_manufacturing_016.py), [state QA render](assets/authoring/render_woodcraft_manufacturing_016_states.py): BLD-000151–000160, Woodcraft and Manufacturing 016. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation

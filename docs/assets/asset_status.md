@@ -2,7 +2,7 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 140.** 840 named runtime meshes, plus 140 transparent map icons (all 140 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 160.** 960 named runtime meshes, plus 160 transparent map icons (all 160 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -275,6 +275,42 @@
 
 [Blender source](../../assets/blender/buildings/Timber_Sawmills_014.blend) · [Runtime GLB](../../assets/runtime/buildings/Timber_Sawmills_014.glb) · [Actual intact contact sheet](../../assets/qa/timber_sawmills_014_contact.jpg) · [Actual condition sheet](../../assets/qa/timber_sawmills_014_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Timber_Sawmills_014_map.png) · [QA manifest](../../assets/qa/timber_sawmills_014_manifest.json) · [Authoring script](../../assets/authoring/timber_sawmills_014.py) · [State QA render](../../assets/authoring/render_timber_sawmills_014_states.py). 10 primary assets; R0 210–2384 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
+
+## ✅ Created primary exterior shells (Batch 015: Fuel and Biomass 015)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000141 | Primitive Charcoal Pit | 302 | 188 | 131 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000142 | Earthen Charcoal Mound | 444 | 242 | 98 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000143 | Clay Charcoal Kiln | 1000 | 278 | 142 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000144 | Brick Charcoal Kiln | 1082 | 280 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000145 | Industrial Charcoal Retort | 1664 | 736 | 372 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000146 | Firewood Cutting Yard | 712 | 324 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000147 | Woodchip Production Workshop | 1654 | 694 | 370 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000148 | Wood Pellet Factory | 728 | 616 | 252 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000149 | Wood Ash Collection and Processing Yard | 1258 | 500 | 268 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000150 | Wood Tar and Pitch Production Kiln | 1314 | 466 | 238 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Fuel_Biomass_015.blend) · [Runtime GLB](../../assets/runtime/buildings/Fuel_Biomass_015.glb) · [Actual intact contact sheet](../../assets/qa/fuel_biomass_015_contact.jpg) · [Actual condition sheet](../../assets/qa/fuel_biomass_015_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Fuel_Biomass_015_map.png) · [QA manifest](../../assets/qa/fuel_biomass_015_manifest.json) · [Authoring script](../../assets/authoring/fuel_biomass_015.py) · [State QA render](../../assets/authoring/render_fuel_biomass_015_states.py). 10 primary assets; R0 302–1664 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
+
+
+## ✅ Created primary exterior shells (Batch 016: Woodcraft and Manufacturing 016)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000151 | Primitive Woodworking Shelter | 1054 | 392 | 312 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000152 | Carpenter's Workshop | 1570 | 728 | 372 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000153 | Wooden Tool Workshop | 1156 | 628 | 376 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000154 | Furniture Workshop | 1648 | 770 | 370 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000155 | Wooden Container Workshop | 1512 | 868 | 388 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000156 | Cart and Wagon Workshop | 1516 | 1276 | 980 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000157 | Wooden Boatbuilding Yard | 1726 | 478 | 282 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000158 | Timber Frame Construction Workshop | 1312 | 360 | 300 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000159 | Plywood and Veneer Factory | 844 | 788 | 404 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000160 | Engineered Timber Manufacturing Plant | 568 | 536 | 260 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Woodcraft_Manufacturing_016.blend) · [Runtime GLB](../../assets/runtime/buildings/Woodcraft_Manufacturing_016.glb) · [Actual intact contact sheet](../../assets/qa/woodcraft_manufacturing_016_contact.jpg) · [Actual condition sheet](../../assets/qa/woodcraft_manufacturing_016_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Woodcraft_Manufacturing_016_map.png) · [QA manifest](../../assets/qa/woodcraft_manufacturing_016_manifest.json) · [Authoring script](../../assets/authoring/woodcraft_manufacturing_016.py) · [State QA render](../../assets/authoring/render_woodcraft_manufacturing_016_states.py). 10 primary assets; R0 568–1726 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
+
 ## Verification and next step
 
-All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000141 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000161 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
