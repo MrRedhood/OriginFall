@@ -1,0 +1,38 @@
+{
+  "reconstruct_to": "WildBoar_RIGGED.blend",
+  "parts": [
+    {
+      "path": "WildBoar_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "a9f8b16284d517dd8265e2a51bf831b9778ce278c6b8ad5907743ebbe4be67e5"
+    },
+    {
+      "path": "WildBoar_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "3ce541e9b6f4d302dd257c32382960fb0a90d2bd049557d7de49e985a081223e"
+    },
+    {
+      "path": "WildBoar_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "bb65eb739a87b225a7b43f629ca83bb0cab428f1dab1bf837ca9deca9305704f"
+    },
+    {
+      "path": "WildBoar_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "acc62fa169d937383b6a345524388bf5de3b800574175b78693b9c24ab141978"
+    },
+    {
+      "path": "WildBoar_RIGGED.blend.part05",
+      "size": 3500000,
+      "sha256": "51696ae7aec65412c90724e9be32b2d30d7f81b772539aa46d8f3d7bd9c1cbc4"
+    },
+    {
+      "path": "WildBoar_RIGGED.blend.part06",
+      "size": 2349475,
+      "sha256": "1b70c3e1ce8753a7e1073db42e3c3e970ab51582c5b955f8615ab60e95a8b94c"
+    }
+  ],
+  "size": 19849475,
+  "sha256": "fb4d700821b2cf2703953ba50fb012ce1892cc9950292e6292c4c32d2e9bbaa2",
+  "note": "Lossless transport parts; join and verify before opening."
+}

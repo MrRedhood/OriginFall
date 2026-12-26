@@ -1,0 +1,116 @@
+{
+  "source_packs": [
+    "BLD093",
+    "BLD095"
+  ],
+  "engine": "Godot 4.8 GL Compatibility actual desktop headless imported scene resources",
+  "blender_render": "actual Cycles deterministic 128x128 4 samples 60 R0/R1/R2 pairs",
+  "render_pairs": 60,
+  "exact_pixel_pairs": 60,
+  "max_abs_rgb": 0,
+  "variants": [
+    {
+      "variant": "baseline",
+      "mesh_nodes": 120,
+      "unique_texture_instances": 4,
+      "unique_material_instances": 2,
+      "triangles_equal": 120,
+      "exact_array_equal": 120,
+      "matching_material_and_arrays": 120,
+      "ctex": {
+        "count": 4,
+        "bytes": 3370464,
+        "sha256": [
+          "2ae987023d59b7d32f4224cb0117d81947ee764053a1d9654a4da1a0955e7b00",
+          "9957abf50aad97dacc72298ac76ed1743f858a7b31d41338ee37ab260c5fac06"
+        ]
+      },
+      "scn": {
+        "count": 2,
+        "bytes": 1126146,
+        "sha256": [
+          "69910646b87c51b1ec9690290c9eb6c87c5bdcd40e2aa948df1e7dca8e3a1d11",
+          "e208d393faadaa42d5be694306f705b8e168d3ce13d05ddbc5f78d6f73f0c020"
+        ]
+      }
+    },
+    {
+      "variant": "shared",
+      "mesh_nodes": 120,
+      "unique_texture_instances": 2,
+      "unique_material_instances": 2,
+      "triangles_equal": 120,
+      "exact_array_equal": 120,
+      "matching_material_and_arrays": 120,
+      "ctex": {
+        "count": 2,
+        "bytes": 1685232,
+        "sha256": [
+          "2ae987023d59b7d32f4224cb0117d81947ee764053a1d9654a4da1a0955e7b00",
+          "9957abf50aad97dacc72298ac76ed1743f858a7b31d41338ee37ab260c5fac06"
+        ]
+      },
+      "scn": {
+        "count": 2,
+        "bytes": 1125770,
+        "sha256": [
+          "6315e53f436583734f5c550fde9489d7710352a1ec03ab4ca4f76bed71f0449c",
+          "fd887a3eb70ffd1d7d56234e4649a8da50a3392d401a8b8ef2503f5520b23d8d"
+        ]
+      }
+    },
+    {
+      "variant": "shared_authored",
+      "mesh_nodes": 120,
+      "unique_texture_instances": 2,
+      "unique_material_instances": 2,
+      "triangles_equal": 120,
+      "exact_array_equal": 1,
+      "matching_material_and_arrays": 1,
+      "ctex": {
+        "count": 2,
+        "bytes": 1685232,
+        "sha256": [
+          "2ae987023d59b7d32f4224cb0117d81947ee764053a1d9654a4da1a0955e7b00",
+          "9957abf50aad97dacc72298ac76ed1743f858a7b31d41338ee37ab260c5fac06"
+        ]
+      },
+      "scn": {
+        "count": 2,
+        "bytes": 673864,
+        "sha256": [
+          "0f42642e1ad5ae01f403edb73e1fdcd79c086cc000a6698ac30690e9f040c00e",
+          "acf6cc478ac63b02442e2c458d0971af7597ae72917a709bbdfba935afa3ca38"
+        ]
+      }
+    },
+    {
+      "variant": "shared_material",
+      "mesh_nodes": 120,
+      "unique_texture_instances": 2,
+      "unique_material_instances": 1,
+      "triangles_equal": 120,
+      "exact_array_equal": 120,
+      "matching_material_and_arrays": 120,
+      "ctex": {
+        "count": 2,
+        "bytes": 1685232,
+        "sha256": [
+          "2ae987023d59b7d32f4224cb0117d81947ee764053a1d9654a4da1a0955e7b00",
+          "9957abf50aad97dacc72298ac76ed1743f858a7b31d41338ee37ab260c5fac06"
+        ]
+      },
+      "scn": {
+        "count": 2,
+        "bytes": 1125117,
+        "sha256": [
+          "66368717d6348f026ce8bfdba34cfa542e6492e8ae8fcf681ecd6b875b7d0f88",
+          "c4b1695afec49a635971cbfebf0dd08db4fe9aaad9ebc0f3567ee120b41d323c"
+        ]
+      }
+    }
+  ],
+  "physical_android_measured": false,
+  "authored_only_accepted": false,
+  "reason": "Authored-only import changed 119 of 120 surface array digests although same triangle counts. Not made default. Shared atlas plus shared material preserves 120 array digests and exact imported texture file checksums; optional group pipeline, no duplicated source models."
+}

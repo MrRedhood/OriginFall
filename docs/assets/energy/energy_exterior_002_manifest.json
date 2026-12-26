@@ -1,0 +1,1235 @@
+{
+  "pack": "Energy Exterior 002",
+  "records": [
+    {
+      "id": "ENG-000070",
+      "name": "Roadside gasoline filling station",
+      "description": "brand-free forecourt canopy and closed decorative service plinths",
+      "nodes": {
+        "MASTER": {
+          "triangles": 216,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 216,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 192,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 192,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 192,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 180,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 204,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 216,
+          "vertices": 360,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "c3f7747c2ffd99d80e594bd8b820efeeb9a658d561d92241b35444312b5ff55d",
+          "uv_pos_sha256": "0f1b6a1487d73ddb2b82fa7f7825017114df7a00b18dca82d025198f480a3cfd",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.899999976158142,
+            0.0,
+            -1.2899999618530273
+          ],
+          "bounds_max": [
+            1.899999976158142,
+            2.619999885559082,
+            1.2899999618530273
+          ]
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 320,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "48e4eb3cd430476d27d86c820c8cf994de276998386bb30fde541f3b27a16577",
+          "uv_pos_sha256": "22cc4b3e4d77216c12184cc14c06ff4ac2079aab31c1d2ff6a45739d6d7d328e",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.899999976158142,
+            0.0,
+            -1.2899999618530273
+          ],
+          "bounds_max": [
+            1.899999976158142,
+            2.619999885559082,
+            1.2899999618530273
+          ]
+        },
+        "R2": {
+          "triangles": 192,
+          "vertices": 320,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "48e4eb3cd430476d27d86c820c8cf994de276998386bb30fde541f3b27a16577",
+          "uv_pos_sha256": "22cc4b3e4d77216c12184cc14c06ff4ac2079aab31c1d2ff6a45739d6d7d328e",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.899999976158142,
+            0.0,
+            -1.2899999618530273
+          ],
+          "bounds_max": [
+            1.899999976158142,
+            2.619999885559082,
+            1.2899999618530273
+          ]
+        },
+        "used": {
+          "triangles": 192,
+          "vertices": 320,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "48e4eb3cd430476d27d86c820c8cf994de276998386bb30fde541f3b27a16577",
+          "uv_pos_sha256": "f8aa1608a184489f1c124da33743fa14b7ca713bed4105788f7efceb87e75cde",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.899999976158142,
+            0.0,
+            -1.2899999618530273
+          ],
+          "bounds_max": [
+            1.899999976158142,
+            2.619999885559082,
+            1.2899999618530273
+          ]
+        },
+        "damaged": {
+          "triangles": 180,
+          "vertices": 300,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "4773f4f1e16d6ce25e13115718a15253a1ad3ef80d3ff06cbcc1ccfa188db583",
+          "uv_pos_sha256": "35aaf81f39dd5fdabb8238c30874c0902d69fc10e66ce3962fe19147d35bd9b9",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.899999976158142,
+            0.0,
+            -1.2599999904632568
+          ],
+          "bounds_max": [
+            1.899999976158142,
+            2.619999885559082,
+            1.2899999618530273
+          ]
+        },
+        "maintenance": {
+          "triangles": 204,
+          "vertices": 340,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "30d06f0b2c0f5a34eb069dd59722477c99646ee14d215ddaec232502d808ca57",
+          "uv_pos_sha256": "a07d0923e312df5f0b6fa912f738e35a90a8015c3ba720567ded1a9d3b9e74f3",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.899999976158142,
+            0.0,
+            -1.2899999618530273
+          ],
+          "bounds_max": [
+            1.899999976158142,
+            2.619999885559082,
+            1.2899999618530273
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000076",
+      "name": "Roadside EV slow charger",
+      "description": "rounded freestanding public pedestal with dark display and hanging decorative cable",
+      "nodes": {
+        "MASTER": {
+          "triangles": 96,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 96,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 68,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 68,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 68,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 48,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 80,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 96,
+          "vertices": 133,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f2f01035a6a0696bc39ca229226542f25a9216c289869f3d907c2a364202e9bf",
+          "uv_pos_sha256": "27e88cedf18631a85f8a99c48ddeb79a674d1b9ad011a9f401809786987d9939",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.2199999988079071,
+            0.0,
+            -0.1850000023841858
+          ],
+          "bounds_max": [
+            0.293610543012619,
+            1.1675000190734863,
+            0.1850000023841858
+          ]
+        },
+        "R1": {
+          "triangles": 68,
+          "vertices": 116,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "1524df559692e75510e06971719caa3291043cb81d1d74f884f7c90e0e4b75be",
+          "uv_pos_sha256": "b9919b59d58d516ce56e8cc70888ecd6163aa6decba0ed1fa60dacecdca6833c",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.2199999988079071,
+            0.0,
+            -0.1850000023841858
+          ],
+          "bounds_max": [
+            0.2800000011920929,
+            1.1675000190734863,
+            0.1850000023841858
+          ]
+        },
+        "R2": {
+          "triangles": 68,
+          "vertices": 116,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "1524df559692e75510e06971719caa3291043cb81d1d74f884f7c90e0e4b75be",
+          "uv_pos_sha256": "b9919b59d58d516ce56e8cc70888ecd6163aa6decba0ed1fa60dacecdca6833c",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.2199999988079071,
+            0.0,
+            -0.1850000023841858
+          ],
+          "bounds_max": [
+            0.2800000011920929,
+            1.1675000190734863,
+            0.1850000023841858
+          ]
+        },
+        "used": {
+          "triangles": 68,
+          "vertices": 116,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "1524df559692e75510e06971719caa3291043cb81d1d74f884f7c90e0e4b75be",
+          "uv_pos_sha256": "a6e5bf32922f20f8a1d5e44a702b01595ae09e1c5430a58224efab1024232d0b",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.2199999988079071,
+            0.0,
+            -0.1850000023841858
+          ],
+          "bounds_max": [
+            0.2800000011920929,
+            1.1675000190734863,
+            0.1850000023841858
+          ]
+        },
+        "damaged": {
+          "triangles": 48,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "36e7237ffce982c541b50707bff0109dbbadc541f4ae07c101e6be24895458c5",
+          "uv_pos_sha256": "25f888dd03486c9ed1de2e330d45d5652ef3b04e8c471a4c5c53a52877cf9042",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.2199999988079071,
+            0.0,
+            -0.1850000023841858
+          ],
+          "bounds_max": [
+            0.2199999988079071,
+            1.1050000190734863,
+            0.1850000023841858
+          ]
+        },
+        "maintenance": {
+          "triangles": 80,
+          "vertices": 136,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "96215819f508bdaadc7de036d7621a834539a94dc65a638128db4d4ad7dc3a99",
+          "uv_pos_sha256": "6cd934248a3472e0b045a740f0429e4ebe8c2f4ebab4e0690dfd450e630fdfc8",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.2199999988079071,
+            0.0,
+            -0.1850000023841858
+          ],
+          "bounds_max": [
+            0.32999998331069946,
+            1.1675000190734863,
+            0.21000000834465027
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000078",
+      "name": "Home EV charging point",
+      "description": "compact enclosed rounded wall-mounted charger with decorative cable loop",
+      "nodes": {
+        "MASTER": {
+          "triangles": 108,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 108,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 74,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 74,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 74,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 64,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 86,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 108,
+          "vertices": 146,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "447540c8d89480ee7174734283b09bbdecf6b9a5ef11edfca4867521803721a5",
+          "uv_pos_sha256": "cbf0a005127e572615af04a960a2a724687e89ccbab7b7c49fbbdf175f6d2d3d",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.22499999403953552,
+            0.047966983169317245,
+            -0.06000000238418579
+          ],
+          "bounds_max": [
+            0.28101927042007446,
+            0.8100000023841858,
+            0.29100000858306885
+          ]
+        },
+        "R1": {
+          "triangles": 74,
+          "vertices": 128,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8efd76b1f3b9d9ea3cae8ed59d2b8b0474afd9fc7a90e50a0a4dc67ba2d1311a",
+          "uv_pos_sha256": "8eb86a9d26802822029b83d907fa20c19f19a05cb3f85ec0e0c3e6990d11bad0",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.22499999403953552,
+            0.05999999865889549,
+            -0.06000000238418579
+          ],
+          "bounds_max": [
+            0.27000001072883606,
+            0.8100000023841858,
+            0.29100000858306885
+          ]
+        },
+        "R2": {
+          "triangles": 74,
+          "vertices": 128,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8efd76b1f3b9d9ea3cae8ed59d2b8b0474afd9fc7a90e50a0a4dc67ba2d1311a",
+          "uv_pos_sha256": "8eb86a9d26802822029b83d907fa20c19f19a05cb3f85ec0e0c3e6990d11bad0",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.22499999403953552,
+            0.05999999865889549,
+            -0.06000000238418579
+          ],
+          "bounds_max": [
+            0.27000001072883606,
+            0.8100000023841858,
+            0.29100000858306885
+          ]
+        },
+        "used": {
+          "triangles": 74,
+          "vertices": 128,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "ddd44e10b4aca3c3638b06044bd1dbc9c424a5fcf03d62ffc98041c5b43ee85a",
+          "uv_pos_sha256": "f2fa9b0f1aef5a296100e887cc893b6718d57969501405b839e6df776191ff7f",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.22499999403953552,
+            0.05999999865889549,
+            -0.06000000238418579
+          ],
+          "bounds_max": [
+            0.27000001072883606,
+            0.8100000023841858,
+            0.29100000858306885
+          ]
+        },
+        "damaged": {
+          "triangles": 64,
+          "vertices": 108,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "a308636d33906fdabd9394e5971a0710bd6460bccc435a4141beade528fea909",
+          "uv_pos_sha256": "71bfa4181b4353aea8d92985be7bc2ec9232529ace0ea7696c23760547c75e23",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.22499999403953552,
+            0.17000001668930054,
+            -0.06000000238418579
+          ],
+          "bounds_max": [
+            0.22499999403953552,
+            0.8100000023841858,
+            0.29100000858306885
+          ]
+        },
+        "maintenance": {
+          "triangles": 86,
+          "vertices": 148,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "852d04747a727dc121840eba8eae8b42651b71a95bce76ddc3f609d441a24800",
+          "uv_pos_sha256": "54cb893743a250458fc2a8c8edffda6edee1d1df5e71e7bff23b14a5c2dad1bc",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.3100000023841858,
+            0.05999999865889549,
+            -0.06000000238418579
+          ],
+          "bounds_max": [
+            0.27000001072883606,
+            0.8100000023841858,
+            0.29100000858306885
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000079",
+      "name": "Electric bus depot chargers",
+      "description": "commercial overhead rectangular arch with closed hanging service head",
+      "nodes": {
+        "MASTER": {
+          "triangles": 96,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 96,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 84,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 84,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 84,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 72,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 96,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 96,
+          "vertices": 160,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "47e41991a97cb2fb91713a9876ae958fb0d7876a592a0ed092999a7954cb5756",
+          "uv_pos_sha256": "47c43282da956535bb7d0689ff7c8d81b8305512a52fa4b3f4e1c171a491e158",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.125,
+            0.0,
+            -0.5249999761581421
+          ],
+          "bounds_max": [
+            1.125,
+            2.570000171661377,
+            0.5249999761581421
+          ]
+        },
+        "R1": {
+          "triangles": 84,
+          "vertices": 140,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8fccce9f02244771e362ef0344360526a5ae30f735c7dcaf67f5941d985426c2",
+          "uv_pos_sha256": "208a8945507027543146f36dab93e5e195b13a0252e892f335e5f1b85f2d63fd",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.125,
+            0.0,
+            -0.5249999761581421
+          ],
+          "bounds_max": [
+            1.125,
+            2.570000171661377,
+            0.5249999761581421
+          ]
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 140,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8fccce9f02244771e362ef0344360526a5ae30f735c7dcaf67f5941d985426c2",
+          "uv_pos_sha256": "208a8945507027543146f36dab93e5e195b13a0252e892f335e5f1b85f2d63fd",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.125,
+            0.0,
+            -0.5249999761581421
+          ],
+          "bounds_max": [
+            1.125,
+            2.570000171661377,
+            0.5249999761581421
+          ]
+        },
+        "used": {
+          "triangles": 84,
+          "vertices": 140,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8fccce9f02244771e362ef0344360526a5ae30f735c7dcaf67f5941d985426c2",
+          "uv_pos_sha256": "41a8d73ad1a4adad07c1525bcc85df5fc6854ec49a15cb642519e4c74f38d494",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.125,
+            0.0,
+            -0.5249999761581421
+          ],
+          "bounds_max": [
+            1.125,
+            2.570000171661377,
+            0.5249999761581421
+          ]
+        },
+        "damaged": {
+          "triangles": 72,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f8b1b6d6d2d0a29f833d36f966bd2999cbe19d3b344c689539fdb9bf8090934f",
+          "uv_pos_sha256": "8f3b4217858864b4918ab6904a0accdcf40029d96e0c206b5c5faf859074130f",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.125,
+            0.0,
+            -0.5249999761581421
+          ],
+          "bounds_max": [
+            1.125,
+            2.570000171661377,
+            0.5249999761581421
+          ]
+        },
+        "maintenance": {
+          "triangles": 96,
+          "vertices": 160,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8d6057c8f5f7ed6d8643533443a890342885dd26ab9de8ed902d234dc1676270",
+          "uv_pos_sha256": "feec75e2986a3e01207d839b5b8a5bc4139355f807671cb79590394a9ffb945b",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.125,
+            0.0,
+            -0.5249999761581421
+          ],
+          "bounds_max": [
+            1.125,
+            2.570000171661377,
+            0.5249999761581421
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000081",
+      "name": "Battery swap station",
+      "description": "wide closed exchange kiosk with staggered exterior access panels",
+      "nodes": {
+        "MASTER": {
+          "triangles": 192,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 192,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 156,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 156,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 156,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 132,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 168,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 192,
+          "vertices": 320,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "b843ea2b7db64044d89fb7ec281a447b9ca01a2658b9c4a7466f90eb418ed4c2",
+          "uv_pos_sha256": "cde0119dd73f5ddb3eb510db0e749c3fb26f07b32dc4a1c5d5bfea4b910abf78",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.399999976158142,
+            0.0,
+            -0.5249999761581421
+          ],
+          "bounds_max": [
+            1.399999976158142,
+            1.8199999332427979,
+            0.5289999842643738
+          ]
+        },
+        "R1": {
+          "triangles": 156,
+          "vertices": 260,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "2557c451310704fff69bfe4202744b376db37196c45a4cff8f11df6329cb2199",
+          "uv_pos_sha256": "38d01cce6fd79662ec126282b267dc793813a497c6aa816f813f1714d2c843be",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.399999976158142,
+            0.0,
+            -0.5249999761581421
+          ],
+          "bounds_max": [
+            1.399999976158142,
+            1.8199999332427979,
+            0.5289999842643738
+          ]
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 260,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "2557c451310704fff69bfe4202744b376db37196c45a4cff8f11df6329cb2199",
+          "uv_pos_sha256": "38d01cce6fd79662ec126282b267dc793813a497c6aa816f813f1714d2c843be",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.399999976158142,
+            0.0,
+            -0.5249999761581421
+          ],
+          "bounds_max": [
+            1.399999976158142,
+            1.8199999332427979,
+            0.5289999842643738
+          ]
+        },
+        "used": {
+          "triangles": 156,
+          "vertices": 260,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "2557c451310704fff69bfe4202744b376db37196c45a4cff8f11df6329cb2199",
+          "uv_pos_sha256": "afa7730d545593ef30572f67393fe3664f41edc49be4e39b4dd320167f69b798",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.399999976158142,
+            0.0,
+            -0.5249999761581421
+          ],
+          "bounds_max": [
+            1.399999976158142,
+            1.8199999332427979,
+            0.5289999842643738
+          ]
+        },
+        "damaged": {
+          "triangles": 132,
+          "vertices": 220,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "9ab0a906532e3f8d9b524a7c084ead8132907649ec91caac9c81b81856a40dbd",
+          "uv_pos_sha256": "e29251c465df4a85d20dad77abbce1258b47719385aedd45b17ae438a6b5d868",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.399999976158142,
+            0.0,
+            -0.5249999761581421
+          ],
+          "bounds_max": [
+            1.399999976158142,
+            1.8199999332427979,
+            0.5289999842643738
+          ]
+        },
+        "maintenance": {
+          "triangles": 168,
+          "vertices": 280,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "7dfb96d8958c4fb284a1f8bb8820d90380cce6e0f86e7ebb7efd89bafb96a4a8",
+          "uv_pos_sha256": "1db599111bc1d5690ac1ffb678b72fdc4ee8cc4b15e17a94d6616c2f701f8694",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.399999976158142,
+            0.0,
+            -0.5249999761581421
+          ],
+          "bounds_max": [
+            1.399999976158142,
+            1.8199999332427979,
+            0.7250000238418579
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000091",
+      "name": "Portable field charging trailer",
+      "description": "closed painted utility trailer silhouette with wheels and raised exterior panel",
+      "nodes": {
+        "MASTER": {
+          "triangles": 246,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 246,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 186,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 170,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 186,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 172,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 198,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 246,
+          "vertices": 344,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "640fd5c08f8cd28c2ee0b4f1db8e15cb758c3fd7cb11e0c76ea6e2754866e191",
+          "uv_pos_sha256": "424f5a5bdedd9a1ad0f9f4d4811a08553e5eafc660b0267b205c9795e0e4edef",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.090000033378601,
+            0.020079582929611206,
+            -0.7300000190734863
+          ],
+          "bounds_max": [
+            1.4635132551193237,
+            1.7600001096725464,
+            0.7300000190734863
+          ]
+        },
+        "R1": {
+          "triangles": 186,
+          "vertices": 280,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8038163961ad09b2fec99246c22636cf440372933e9708dde5834863041eefc3",
+          "uv_pos_sha256": "544d84172975a945f8f15a62d9ee785e8cd9f23b6ab3592a7e593e392689b31d",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.090000033378601,
+            0.020849943161010742,
+            -0.7300000190734863
+          ],
+          "bounds_max": [
+            1.4635132551193237,
+            1.7599999904632568,
+            0.7300000190734863
+          ]
+        },
+        "R2": {
+          "triangles": 170,
+          "vertices": 264,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "0347d17cc4b2078c627b70042854aa03f1755f435f9b2a48fe4f97914ae99b76",
+          "uv_pos_sha256": "afe989ddf19e2a6f28b353194ce51bd62fce67be4a709163ee70db7b899c21ad",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.090000033378601,
+            0.04620577394962311,
+            -0.7300000190734863
+          ],
+          "bounds_max": [
+            1.4635132551193237,
+            1.7599999904632568,
+            0.7300000190734863
+          ]
+        },
+        "used": {
+          "triangles": 186,
+          "vertices": 280,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8038163961ad09b2fec99246c22636cf440372933e9708dde5834863041eefc3",
+          "uv_pos_sha256": "d4512d2fae39caa44449522454f617348d15c752fd90c15c39917fc1c2ace0a8",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.090000033378601,
+            0.020849943161010742,
+            -0.7300000190734863
+          ],
+          "bounds_max": [
+            1.4635132551193237,
+            1.7599999904632568,
+            0.7300000190734863
+          ]
+        },
+        "damaged": {
+          "triangles": 172,
+          "vertices": 252,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "1880eb0be92e4826a0d09aa96c37027accd29c425cd8bc8c48c027b6806760a9",
+          "uv_pos_sha256": "331dfb03e8c05d89bc72122db098bde882d89d5ae175b623666cac17776ab3b8",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.090000033378601,
+            0.020849943161010742,
+            -0.7300000190734863
+          ],
+          "bounds_max": [
+            1.4635132551193237,
+            1.6075000762939453,
+            0.7300000190734863
+          ]
+        },
+        "maintenance": {
+          "triangles": 198,
+          "vertices": 300,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "1244a72166ba59cf4781bac46bc201c4d9d6cb7c8402cea66b0f98a56169804b",
+          "uv_pos_sha256": "002f84773c96877f9fe5d3c2b2560341bdbf3a9602f9e8e7c2adbe2add207fd5",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.090000033378601,
+            0.020849943161010742,
+            -0.7300000190734863
+          ],
+          "bounds_max": [
+            1.4635132551193237,
+            1.7599999904632568,
+            0.7800000309944153
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000093",
+      "name": "Solar microgrid charging canopy",
+      "description": "sloping photovoltaic shade roof on angled support and inert service kiosk",
+      "nodes": {
+        "MASTER": {
+          "triangles": 198,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 198,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 186,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 186,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 186,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 160,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 210,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 198,
+          "vertices": 348,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "ec11874d55b219c803adc83be903ad4961548bc2cc8d1922f4ea17ae595b9e9b",
+          "uv_pos_sha256": "aad44b5b2965002e37841325c56534861af61aceba322edb26408aac41a018f8",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.7999999523162842,
+            0.0,
+            -1.1399999856948853
+          ],
+          "bounds_max": [
+            1.7999999523162842,
+            2.4700002670288086,
+            1.1399999856948853
+          ]
+        },
+        "R1": {
+          "triangles": 186,
+          "vertices": 324,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "0d58752fca7edc7d0a964abce4622179800a472e808d2438ab062a6eea07bd4f",
+          "uv_pos_sha256": "57b571714460fdef36c9684d85b5a349aab6f18fb22e83fea3ac7d934c79b157",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.7999999523162842,
+            0.0,
+            -1.1399999856948853
+          ],
+          "bounds_max": [
+            1.7999999523162842,
+            2.4700002670288086,
+            1.1399999856948853
+          ]
+        },
+        "R2": {
+          "triangles": 186,
+          "vertices": 324,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "0d58752fca7edc7d0a964abce4622179800a472e808d2438ab062a6eea07bd4f",
+          "uv_pos_sha256": "57b571714460fdef36c9684d85b5a349aab6f18fb22e83fea3ac7d934c79b157",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.7999999523162842,
+            0.0,
+            -1.1399999856948853
+          ],
+          "bounds_max": [
+            1.7999999523162842,
+            2.4700002670288086,
+            1.1399999856948853
+          ]
+        },
+        "used": {
+          "triangles": 186,
+          "vertices": 324,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "435534819d9036798a200a194acf2e4d235c313d537c8634ec25031e9f68df4d",
+          "uv_pos_sha256": "274fa2d6eec96a30b06abc5fcf70009a57d3d58b8f088e6b12a4d91f6e7bd44c",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.7999999523162842,
+            0.0,
+            -1.1399999856948853
+          ],
+          "bounds_max": [
+            1.7999999523162842,
+            2.4700002670288086,
+            1.1399999856948853
+          ]
+        },
+        "damaged": {
+          "triangles": 160,
+          "vertices": 276,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "88110e1318c1342a4e31e81fb02b57e78aa38627709fb4817758c2431dd81f5a",
+          "uv_pos_sha256": "7ef67982fa30bb71c5e80cdc0a322491d5caf864ebec538aa1e0385ad5113c0a",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.7999999523162842,
+            0.0,
+            -1.1399999856948853
+          ],
+          "bounds_max": [
+            1.7999999523162842,
+            2.4700002670288086,
+            1.1399999856948853
+          ]
+        },
+        "maintenance": {
+          "triangles": 210,
+          "vertices": 364,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "1534edcdf02cb8f7f6892186be81f1ee4f14a30064a410a69502a59bbe4d85bb",
+          "uv_pos_sha256": "ef455ed4a1a563a7c88c9916a4e483144f6fc5780fb25d3675acf2e416fe1a93",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.7999999523162842,
+            0.0,
+            -1.1399999856948853
+          ],
+          "bounds_max": [
+            1.7999999523162842,
+            2.4700002670288086,
+            1.1399999856948853
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000101",
+      "name": "Urban e-bike charging locker",
+      "description": "tall street-level multi-door bicycle accessory locker exterior",
+      "nodes": {
+        "MASTER": {
+          "triangles": 192,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 192,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 180,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 180,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 180,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 156,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 192,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 192,
+          "vertices": 320,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8b59d092e33320522715c54839ef32073b80d79697236452233a276c8a738790",
+          "uv_pos_sha256": "67ac99d2e110e29acd727b548c8dceb7b6c9f64cc5317b12c68d88cc9aa2f4da",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7099999785423279,
+            0.0,
+            -0.36000001430511475
+          ],
+          "bounds_max": [
+            0.7099999785423279,
+            1.84499990940094,
+            0.3710000216960907
+          ]
+        },
+        "R1": {
+          "triangles": 180,
+          "vertices": 300,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f544523f46fafc5beff9d531f3aa6c70991c3cd7084769c17e05dc5bf5702e53",
+          "uv_pos_sha256": "8b3f48ab3e51ec5165998a32539b55c31ed763be35978e2245855f4840ca0676",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7099999785423279,
+            0.0,
+            -0.36000001430511475
+          ],
+          "bounds_max": [
+            0.7099999785423279,
+            1.84499990940094,
+            0.3710000216960907
+          ]
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 300,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f544523f46fafc5beff9d531f3aa6c70991c3cd7084769c17e05dc5bf5702e53",
+          "uv_pos_sha256": "8b3f48ab3e51ec5165998a32539b55c31ed763be35978e2245855f4840ca0676",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7099999785423279,
+            0.0,
+            -0.36000001430511475
+          ],
+          "bounds_max": [
+            0.7099999785423279,
+            1.84499990940094,
+            0.3710000216960907
+          ]
+        },
+        "used": {
+          "triangles": 180,
+          "vertices": 300,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f544523f46fafc5beff9d531f3aa6c70991c3cd7084769c17e05dc5bf5702e53",
+          "uv_pos_sha256": "94900fbf5dd3d379a2f11aa1abb14066a968ee0df6911f1592872fd446339507",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7099999785423279,
+            0.0,
+            -0.36000001430511475
+          ],
+          "bounds_max": [
+            0.7099999785423279,
+            1.84499990940094,
+            0.3710000216960907
+          ]
+        },
+        "damaged": {
+          "triangles": 156,
+          "vertices": 260,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "cec24e11e10ad328d15549b83c937f4223100129abb5e66d631dafadfc41972d",
+          "uv_pos_sha256": "173d3ed208650082ac6385011bcfc6951bc1979b66b27bde4d31d638ee34ed1d",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7099999785423279,
+            0.0,
+            -0.36000001430511475
+          ],
+          "bounds_max": [
+            0.7099999785423279,
+            1.84499990940094,
+            0.3710000216960907
+          ]
+        },
+        "maintenance": {
+          "triangles": 192,
+          "vertices": 320,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "b1b9109520b08e4e09aa465c49003d5cce8f3ecbad9e1228265f7b37925ecb43",
+          "uv_pos_sha256": "698a1a70f7772f6b29642a4757c0b3f065d3bbc174a03f4980b2ddb3b093f560",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.7099999785423279,
+            0.0,
+            -0.36000001430511475
+          ],
+          "bounds_max": [
+            0.824999988079071,
+            1.84499990940094,
+            0.3799999952316284
+          ]
+        }
+      }
+    }
+  ],
+  "blender": "4.3.2",
+  "scope": "Inert external art only; no working energy generation, fuel, electrical systems, engineering or gameplay.",
+  "verification": {
+    "actual_godot_import": 48,
+    "unique_primary_r0_geometry": 8,
+    "zero_degenerate": true,
+    "materials": 1,
+    "images": 1,
+    "masked_surfaces": 0,
+    "R0_budget": 900,
+    "R1_budget": 300,
+    "R2_budget": 200,
+    "state_budget": 300,
+    "physical_android_fps": "Unmeasured. No gameplay.",
+    "images_decoded_rgba_bytes": 4194304
+  },
+  "canonical_blob": "56664d855adb650df9cd1e658ef17f646d3ff3b5",
+  "canonical_source": "docs/infrastructure/energy/originfall_energy_power_fuel_stations_master_plan_001.md.gz",
+  "sha256": {
+    "assets/blender/energy/Energy_Exterior_002.blend": "b6efc432412edb34206c6a2d189602b21d447fb788023a366c65ffc05efb13d0",
+    "assets/runtime/energy/Energy_Exterior_002.glb": "3de7d17e46fa806a426293f92d180ca7d7fd4006cd77a28738c9cf3999f96354"
+  }
+}
