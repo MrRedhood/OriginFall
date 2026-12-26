@@ -307,3 +307,29 @@ Batch 001 is the owner's supplied planning dataset: **575 uniquely identified en
 - [Complete provisional yield database](originfall_resource_yields.csv)
 
 Verified 353 new unique IDs/names, zero exact ID/name overlap against existing records where IDs exist, and **2,264 cumulative named planning entries (22.64% of 10,000 minimum)**. The supplied yield CSV covers all 2,264 catalog names exactly, with 2,264 unique IDs, no missing fields, and five finite nonnegative provisional equipment values per row. It supplies provisional IDs for the previously name-only Batch 002; do not lock stable IDs or semantic taxonomy without review. Every yield row is labeled `illustrative_placeholder_not_empirical`; numerical values are game-balancing placeholders, not verified biological or engineering measurements. Distinguish physical stock, recoverable yield and throughput; cap actual recovery by available stock and use recipe mass balance for processed goods. Future planning needs individualized species/deposit values, equipment feasibility, duration, durability, fatigue, weather, regeneration and storage losses. The repeated Batch 003 attachment matches the earlier original exactly; retain the existing corrected single-table-per-category repository copy. No new game code/assets or Godot import is authorized.
+
+## 15. Consolidated master resource name list
+
+[resource.md — consolidated name index](resource.md) contains **9,985** distinct normalized names after removing 15 obvious singular/plural aliases from the owner's 10,000-name attachment. All 2,264 names from the detailed catalog and provisional yield database are retained exactly. There are 7,721 additional candidate names, not 9,985 additional resources. This index supersedes cumulative name counting, not the detailed Batch 001–004 documentation or the 2,264 existing provisional yield profiles. Name coverage is 99.85% of the 10,000 target, while detailed definition/yield coverage is 22.64%. No additional candidate has a verified source, recipe, yield, technology or runtime implementation merely because it appears here. Further semantic deduplication (including synonyms and equivalent processing states), taxonomy and plausibility review are necessary before locking resource IDs. The incoming list includes proposed material-processing combinations and fictional materials; unsupported combinations must be revised or excluded rather than turned into artificial count padding.
+
+### Aliases excluded from the master index
+
+| Canonical retained name | Duplicate alias omitted |
+|---|---|
+| Oak log | Oak logs |
+| Hazel rod | Hazel rods |
+| Bulrush stem | Bulrush stems |
+| Water lily seed | Water lily seeds |
+| Lotus rhizome | Lotus rhizomes |
+| English oak log | English oak logs |
+| Sessile oak log | Sessile oak logs |
+| White oak log | White oak logs |
+| Scots pine needle | Scots pine needles |
+| Scots pine cone | Scots pine cones |
+| Norway spruce needle | Norway spruce needles |
+| Norway spruce cone | Norway spruce cones |
+| Lotus seed | Lotus seeds |
+| Water chestnut corm | Water chestnut corms |
+| Common reed culm | Common reed culms |
+
+The source attachment is unchanged. Planning only; no code or assets until the owner explicitly authorizes game development.
