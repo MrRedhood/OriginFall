@@ -1,0 +1,1565 @@
+{
+  "pack": "Crop Nurseries 052",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000511",
+      "name": "Wheat Crop Nursery",
+      "geometry_signature": "wheat hipped small shed and shaded open twin germination beds",
+      "material": "shared crop nursery natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000511 Wheat Crop Nursery",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000511_MASTER",
+          "triangles": 916,
+          "vertices": 1822
+        },
+        "R0": {
+          "object": "BLD-000511_R0",
+          "triangles": 880,
+          "vertices": 1750
+        },
+        "R1": {
+          "object": "BLD-000511_R1",
+          "triangles": 338,
+          "vertices": 678
+        },
+        "R2": {
+          "object": "BLD-000511_R2",
+          "triangles": 104,
+          "vertices": 210
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000511_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000511_damaged",
+          "triangles": 295
+        },
+        "ruined": {
+          "object": "BLD-000511_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 880,
+          "vertices": 1750,
+          "materials": 1,
+          "min_meters": [
+            -7.596200942993164,
+            -0.0037202441599220037,
+            -6.595916271209717
+          ],
+          "max_meters": [
+            7.599836349487305,
+            3.4280521869659424,
+            6.5881829261779785
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb650ee7b05af3b9b39042a984b19850f09a53b9ac0c337dfb4c03c70d19f96d"
+        },
+        "R1": {
+          "triangles": 338,
+          "vertices": 678,
+          "materials": 1,
+          "min_meters": [
+            -7.596200942993164,
+            -0.0037202441599220037,
+            -6.595916271209717
+          ],
+          "max_meters": [
+            7.599836349487305,
+            3.4280521869659424,
+            6.5881829261779785
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc0f19f0f3ed3c0eda30fdd4d1e420743910ca06a242ddb14ca775caf5f78f5f"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 210,
+          "materials": 1,
+          "min_meters": [
+            -7.596200942993164,
+            -0.0037202441599220037,
+            -6.595916271209717
+          ],
+          "max_meters": [
+            7.599836349487305,
+            3.4280521869659424,
+            6.5881829261779785
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70b7322f70625d38b57f1df9aabc8575074224a2567088e7cf8e1f2e05d10cfa"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -7.596200942993164,
+            -0.0037202441599220037,
+            -6.595916271209717
+          ],
+          "max_meters": [
+            7.599836349487305,
+            2.585315704345703,
+            6.5881829261779785
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "45c56f8e8fdc1bdc3d0af8f8174ad925a56f3c8744639817c25bce318338c057"
+        },
+        "damaged": {
+          "triangles": 295,
+          "vertices": 591,
+          "materials": 1,
+          "min_meters": [
+            -7.596200942993164,
+            -0.0037202441599220037,
+            -6.595916271209717
+          ],
+          "max_meters": [
+            7.599836349487305,
+            3.4280521869659424,
+            6.5881829261779785
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7908172cd90a41f3959cb62930a4b1e1de7a1ed0253edbd9a239011d8f0a181d"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -7.596200942993164,
+            -0.0037202441599220037,
+            -6.595916271209717
+          ],
+          "max_meters": [
+            7.599836349487305,
+            0.5899999737739563,
+            6.5881829261779785
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39410c9ccb5ce3e3c07814ff717a51639582326e31b1757ed8d6f1ea8f1a23f1"
+        }
+      }
+    },
+    {
+      "id": "BLD-000512",
+      "name": "Rice Crop Nursery",
+      "geometry_signature": "rice raised nursery with three shallow wet paddy beds and central channel",
+      "material": "shared crop nursery natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000512 Rice Crop Nursery",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000512_MASTER",
+          "triangles": 1922,
+          "vertices": 4014
+        },
+        "R0": {
+          "object": "BLD-000512_R0",
+          "triangles": 1392,
+          "vertices": 2832
+        },
+        "R1": {
+          "object": "BLD-000512_R1",
+          "triangles": 524,
+          "vertices": 1048
+        },
+        "R2": {
+          "object": "BLD-000512_R2",
+          "triangles": 146,
+          "vertices": 292
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000512_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-000512_damaged",
+          "triangles": 468
+        },
+        "ruined": {
+          "object": "BLD-000512_ruined",
+          "triangles": 100
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1392,
+          "vertices": 2832,
+          "materials": 1,
+          "min_meters": [
+            -8.095213890075684,
+            -0.016348205506801605,
+            -7.099842071533203
+          ],
+          "max_meters": [
+            8.098773956298828,
+            3.96376371383667,
+            7.088728904724121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ca319199a1ba4fae393b63f5efab01374e959904d7730ab5d6377a9225f64a8e"
+        },
+        "R1": {
+          "triangles": 524,
+          "vertices": 1048,
+          "materials": 1,
+          "min_meters": [
+            -8.095213890075684,
+            -0.012972534634172916,
+            -7.099842071533203
+          ],
+          "max_meters": [
+            8.098773956298828,
+            3.951809883117676,
+            7.088728904724121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a9a9f06199512dee4dbf2b43f6c78d2b36d829840bef5f9cf0f785a6bf7baed"
+        },
+        "R2": {
+          "triangles": 146,
+          "vertices": 292,
+          "materials": 1,
+          "min_meters": [
+            -8.095213890075684,
+            0.0,
+            -7.099842071533203
+          ],
+          "max_meters": [
+            8.098773956298828,
+            3.951809883117676,
+            7.088728904724121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1dc25152a29cdfc3ffd9ffc1ab82d8337dd312e689fc11b2e8f1214826f4c2a8"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -8.095213890075684,
+            0.0,
+            -7.099842071533203
+          ],
+          "max_meters": [
+            8.098773956298828,
+            3.0,
+            7.088728904724121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6015b8f3062964b5ef6e5002043dae02f609d6767d3320134648d89bbcc0aef6"
+        },
+        "damaged": {
+          "triangles": 468,
+          "vertices": 938,
+          "materials": 1,
+          "min_meters": [
+            -8.095213890075684,
+            -0.012972534634172916,
+            -7.099842071533203
+          ],
+          "max_meters": [
+            8.098773956298828,
+            3.858400583267212,
+            7.088728904724121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "28953a9d259034c2390015f4521ad281dbcf9eb503fdf1a12efedc90a2708751"
+        },
+        "ruined": {
+          "triangles": 100,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -8.095213890075684,
+            0.0012588739627972245,
+            -7.099842071533203
+          ],
+          "max_meters": [
+            8.098773956298828,
+            0.5899999737739563,
+            7.088728904724121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "631055d68793283c92003b550667eec50f94707ab94dc0fbc183c719ff624220"
+        }
+      }
+    },
+    {
+      "id": "BLD-000513",
+      "name": "Maize Crop Nursery",
+      "geometry_signature": "maize gabled store and elevated canopy beside broad test rows",
+      "material": "shared crop nursery natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000513 Maize Crop Nursery",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000513_MASTER",
+          "triangles": 1650,
+          "vertices": 3474
+        },
+        "R0": {
+          "object": "BLD-000513_R0",
+          "triangles": 1106,
+          "vertices": 2262
+        },
+        "R1": {
+          "object": "BLD-000513_R1",
+          "triangles": 398,
+          "vertices": 796
+        },
+        "R2": {
+          "object": "BLD-000513_R2",
+          "triangles": 124,
+          "vertices": 248
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000513_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000513_damaged",
+          "triangles": 342
+        },
+        "ruined": {
+          "object": "BLD-000513_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1106,
+          "vertices": 2262,
+          "materials": 1,
+          "min_meters": [
+            -7.573418617248535,
+            -0.017093269154429436,
+            -7.099846363067627
+          ],
+          "max_meters": [
+            7.589415550231934,
+            4.012207508087158,
+            7.084832668304443
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc6c37c96f9d670e2218e0d8f0ba0d03e35ab61097239a3865c9b69e6784cf46"
+        },
+        "R1": {
+          "triangles": 398,
+          "vertices": 796,
+          "materials": 1,
+          "min_meters": [
+            -7.573418617248535,
+            -0.017093269154429436,
+            -7.099846363067627
+          ],
+          "max_meters": [
+            7.589415550231934,
+            4.024939060211182,
+            7.084832668304443
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3459532d78b7cefecdbe56deb9233d95acb4be2397baec801cbfd508427f1b94"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 248,
+          "materials": 1,
+          "min_meters": [
+            -7.573418617248535,
+            -0.017093269154429436,
+            -7.099846363067627
+          ],
+          "max_meters": [
+            7.589415550231934,
+            4.024939060211182,
+            7.084832668304443
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "395a7e597aa2b8f52ea9e6a30ccec4023ed07b1360dfa8dc1bf9b05b7c0f5f89"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -7.573418617248535,
+            -0.017093269154429436,
+            -7.099846363067627
+          ],
+          "max_meters": [
+            7.589415550231934,
+            2.879427671432495,
+            7.084832668304443
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bae0b785d8260189c4da6b35232c8201c04945ccd0a2b6fa02397a972ba06676"
+        },
+        "damaged": {
+          "triangles": 342,
+          "vertices": 686,
+          "materials": 1,
+          "min_meters": [
+            -7.573418617248535,
+            -0.017093269154429436,
+            -7.099846363067627
+          ],
+          "max_meters": [
+            7.589415550231934,
+            3.910615921020508,
+            7.084832668304443
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9fce1760961ca422e777ed1d68a77ae7a6230c5256609ecfb931c6b7bccfeee0"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -7.573418617248535,
+            -0.017093269154429436,
+            -7.099846363067627
+          ],
+          "max_meters": [
+            7.589415550231934,
+            0.5899999737739563,
+            7.084832668304443
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ae157a0aaa91953189a7d2ad4f225da254280fdee76c2083fccdb745187e0ec4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000514",
+      "name": "Barley Crop Nursery",
+      "geometry_signature": "barley curved thatched seed room with three narrow rows",
+      "material": "shared crop nursery natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000514 Barley Crop Nursery",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000514_MASTER",
+          "triangles": 1134,
+          "vertices": 2242
+        },
+        "R0": {
+          "object": "BLD-000514_R0",
+          "triangles": 1134,
+          "vertices": 2242
+        },
+        "R1": {
+          "object": "BLD-000514_R1",
+          "triangles": 340,
+          "vertices": 676
+        },
+        "R2": {
+          "object": "BLD-000514_R2",
+          "triangles": 70,
+          "vertices": 140
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000514_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-000514_damaged",
+          "triangles": 314
+        },
+        "ruined": {
+          "object": "BLD-000514_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1134,
+          "vertices": 2242,
+          "materials": 1,
+          "min_meters": [
+            -7.097171306610107,
+            -0.012364590540528297,
+            -6.093047142028809
+          ],
+          "max_meters": [
+            7.085312366485596,
+            3.041826009750366,
+            6.095961093902588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7576c5d1e0ca31e192dba1a1d57422c06d1b8cd9bc3d240f0fb67bc46ffc7756"
+        },
+        "R1": {
+          "triangles": 340,
+          "vertices": 676,
+          "materials": 1,
+          "min_meters": [
+            -7.097171306610107,
+            -0.012364590540528297,
+            -6.093047142028809
+          ],
+          "max_meters": [
+            7.085312366485596,
+            3.0138537883758545,
+            6.095961093902588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9a39979bfedafdc17b2da5a8eac0f6099f52b06906af7d6a3da209c8de74286d"
+        },
+        "R2": {
+          "triangles": 70,
+          "vertices": 140,
+          "materials": 1,
+          "min_meters": [
+            -7.097171306610107,
+            -0.012364590540528297,
+            -6.093047142028809
+          ],
+          "max_meters": [
+            7.085312366485596,
+            2.9640164375305176,
+            6.095961093902588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "213da48080789951bf72ae2c2bb03eee19c32c53a105863baa53a664a9f2fd41"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -7.097171306610107,
+            -0.012364590540528297,
+            -6.093047142028809
+          ],
+          "max_meters": [
+            7.085312366485596,
+            2.5311076641082764,
+            6.095961093902588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9aaa5326dab3a9aabdfdd6edf7086e57ecc44d72d451cef6874498e40e00c73f"
+        },
+        "damaged": {
+          "triangles": 314,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -7.097171306610107,
+            -0.012364590540528297,
+            -6.093047142028809
+          ],
+          "max_meters": [
+            7.085312366485596,
+            3.015984296798706,
+            6.095961093902588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8cdfd5173942c020fc199ae7f834c6c2f015b6583cad827ed0af61a0f49a654d"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -7.097171306610107,
+            -0.012364590540528297,
+            -6.093047142028809
+          ],
+          "max_meters": [
+            7.085312366485596,
+            0.5899999737739563,
+            6.095961093902588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fde17b7cabdd9c6f0ec8eebd95adcf1f702e8b39c194b6ef5180e285a90c3e3d"
+        }
+      }
+    },
+    {
+      "id": "BLD-000515",
+      "name": "Millet Crop Nursery",
+      "geometry_signature": "millet small clay shed and open shade with dry divided seed plots",
+      "material": "shared crop nursery natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000515 Millet Crop Nursery",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000515_MASTER",
+          "triangles": 964,
+          "vertices": 1918
+        },
+        "R0": {
+          "object": "BLD-000515_R0",
+          "triangles": 940,
+          "vertices": 1870
+        },
+        "R1": {
+          "object": "BLD-000515_R1",
+          "triangles": 372,
+          "vertices": 746
+        },
+        "R2": {
+          "object": "BLD-000515_R2",
+          "triangles": 116,
+          "vertices": 234
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000515_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000515_damaged",
+          "triangles": 346
+        },
+        "ruined": {
+          "object": "BLD-000515_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 940,
+          "vertices": 1870,
+          "materials": 1,
+          "min_meters": [
+            -8.085829734802246,
+            -0.01570824347436428,
+            -6.089938640594482
+          ],
+          "max_meters": [
+            8.089683532714844,
+            3.2934842109680176,
+            6.0876078605651855
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5fc613ee2acace8af3eeaadc6c780aef23c5cad1074a5f9ca9354fa59fd313aa"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 746,
+          "materials": 1,
+          "min_meters": [
+            -8.085829734802246,
+            -0.01570824347436428,
+            -6.089938640594482
+          ],
+          "max_meters": [
+            8.089683532714844,
+            3.294349193572998,
+            6.0876078605651855
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36aa0933841019516a512c2eff621f85c99a57ce513686d2d47dd244038fd3a2"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 234,
+          "materials": 1,
+          "min_meters": [
+            -8.085829734802246,
+            -0.01570824347436428,
+            -6.089938640594482
+          ],
+          "max_meters": [
+            8.089683532714844,
+            3.29058837890625,
+            6.0876078605651855
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac4a934c90d0cd39b3be617b7f0635765e7f32666928a8a2aa2a1de18d04fbda"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -8.085829734802246,
+            -0.01570824347436428,
+            -6.089938640594482
+          ],
+          "max_meters": [
+            8.089683532714844,
+            2.4890615940093994,
+            6.0876078605651855
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "218766539cd7ec84cf9d149aec1b3bccef33fb478fd59f1ff72058783ba7d904"
+        },
+        "damaged": {
+          "triangles": 346,
+          "vertices": 694,
+          "materials": 1,
+          "min_meters": [
+            -8.085829734802246,
+            -0.01570824347436428,
+            -6.089938640594482
+          ],
+          "max_meters": [
+            8.089683532714844,
+            3.292229175567627,
+            6.0876078605651855
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7924cfe66f5acd8867ea12f12fc4efed82812abf7dac5f42db05390b69dbdf74"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -8.085829734802246,
+            -0.01570824347436428,
+            -6.089938640594482
+          ],
+          "max_meters": [
+            8.089683532714844,
+            0.5899999737739563,
+            6.0876078605651855
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d91c89f0a7ed7acfce67fcfb302e09e6c6136c2b2f7ee2251598d2bd31d6d23"
+        }
+      }
+    },
+    {
+      "id": "BLD-000516",
+      "name": "Potato Crop Nursery",
+      "geometry_signature": "potato broad stone-backed nursery with three raised wooden beds",
+      "material": "shared crop nursery natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000516 Potato Crop Nursery",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000516_MASTER",
+          "triangles": 1836,
+          "vertices": 3994
+        },
+        "R0": {
+          "object": "BLD-000516_R0",
+          "triangles": 1204,
+          "vertices": 2506
+        },
+        "R1": {
+          "object": "BLD-000516_R1",
+          "triangles": 382,
+          "vertices": 764
+        },
+        "R2": {
+          "object": "BLD-000516_R2",
+          "triangles": 122,
+          "vertices": 244
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000516_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-000516_damaged",
+          "triangles": 326
+        },
+        "ruined": {
+          "object": "BLD-000516_ruined",
+          "triangles": 100
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1204,
+          "vertices": 2506,
+          "materials": 1,
+          "min_meters": [
+            -8.091056823730469,
+            -0.013405384495854378,
+            -7.095782279968262
+          ],
+          "max_meters": [
+            8.09444808959961,
+            3.5367045402526855,
+            7.078951835632324
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7fc53ff40fd793d46ad7802ff76366847f163f96e4cfeea91cb41a80c18587c1"
+        },
+        "R1": {
+          "triangles": 382,
+          "vertices": 764,
+          "materials": 1,
+          "min_meters": [
+            -8.091056823730469,
+            -0.013405384495854378,
+            -7.095782279968262
+          ],
+          "max_meters": [
+            8.09444808959961,
+            3.5372729301452637,
+            7.078951835632324
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "22ab9b0e50303d4441ee81045572f6d48e71ccc60df7ca5e96f36f786b48b4cd"
+        },
+        "R2": {
+          "triangles": 122,
+          "vertices": 244,
+          "materials": 1,
+          "min_meters": [
+            -8.091056823730469,
+            -0.013405384495854378,
+            -7.095782279968262
+          ],
+          "max_meters": [
+            8.09444808959961,
+            3.5372729301452637,
+            7.078951835632324
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ea28b9e80a66d1796951b9b5db64144e363a2454e08943e5bf8f52833a0e7d1"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -8.091056823730469,
+            -0.013405384495854378,
+            -7.095782279968262
+          ],
+          "max_meters": [
+            8.09444808959961,
+            2.5349667072296143,
+            7.078951835632324
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "810855ec9a601e40f271e7231db0b6aaefb2e156be13469f33d40f36eea2b03b"
+        },
+        "damaged": {
+          "triangles": 326,
+          "vertices": 654,
+          "materials": 1,
+          "min_meters": [
+            -8.091056823730469,
+            -0.013405384495854378,
+            -7.095782279968262
+          ],
+          "max_meters": [
+            8.09444808959961,
+            3.4367120265960693,
+            7.078951835632324
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "187bc80d086e5f266d1931b226ab98e6a604296cd5aa992eac81160f7f77de51"
+        },
+        "ruined": {
+          "triangles": 100,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -8.091056823730469,
+            -0.013405384495854378,
+            -7.095782279968262
+          ],
+          "max_meters": [
+            8.09444808959961,
+            0.5899999737739563,
+            7.078951835632324
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "15004384fba20fc57a4bc5dc7221f9e5b64facf0cf2cbd0b0ef4bb780c2f76c2"
+        }
+      }
+    },
+    {
+      "id": "BLD-000517",
+      "name": "Legume Crop Nursery",
+      "geometry_signature": "legume timber covered growing shelter and twin raised beds",
+      "material": "shared crop nursery natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000517 Legume Crop Nursery",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000517_MASTER",
+          "triangles": 2236,
+          "vertices": 4852
+        },
+        "R0": {
+          "object": "BLD-000517_R0",
+          "triangles": 1156,
+          "vertices": 2428
+        },
+        "R1": {
+          "object": "BLD-000517_R1",
+          "triangles": 434,
+          "vertices": 866
+        },
+        "R2": {
+          "object": "BLD-000517_R2",
+          "triangles": 170,
+          "vertices": 338
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000517_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000517_damaged",
+          "triangles": 362
+        },
+        "ruined": {
+          "object": "BLD-000517_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1156,
+          "vertices": 2428,
+          "materials": 1,
+          "min_meters": [
+            -8.09389877319336,
+            0.007893390953540802,
+            -7.098143577575684
+          ],
+          "max_meters": [
+            8.099581718444824,
+            3.567310333251953,
+            7.0778632164001465
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e1a353848acea9b4531b2e27fc9bdbaeb48c25b2e8071edc8d038e27072eb141"
+        },
+        "R1": {
+          "triangles": 434,
+          "vertices": 866,
+          "materials": 1,
+          "min_meters": [
+            -8.09389877319336,
+            0.007893390953540802,
+            -7.098143577575684
+          ],
+          "max_meters": [
+            8.099581718444824,
+            3.566213369369507,
+            7.0778632164001465
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96accca58941d892cb53ec2c2b06527ab69a586a76cceafde940dfa8e3921e60"
+        },
+        "R2": {
+          "triangles": 170,
+          "vertices": 338,
+          "materials": 1,
+          "min_meters": [
+            -8.09389877319336,
+            0.007893390953540802,
+            -7.098143577575684
+          ],
+          "max_meters": [
+            8.099581718444824,
+            3.566213369369507,
+            7.0778632164001465
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "368ed39360de22d8fda909c86f2af87f124695a2b23cfa6c6cd6a09952a7c3d3"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -8.09389877319336,
+            0.007893390953540802,
+            -7.098143577575684
+          ],
+          "max_meters": [
+            8.099581718444824,
+            2.440000057220459,
+            7.0778632164001465
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18fe654deae40692a1d3317854efd3dc2d0fec18a3213bad9923218a36f3d85a"
+        },
+        "damaged": {
+          "triangles": 362,
+          "vertices": 726,
+          "materials": 1,
+          "min_meters": [
+            -8.09389877319336,
+            0.007893390953540802,
+            -7.098143577575684
+          ],
+          "max_meters": [
+            8.099581718444824,
+            3.4605865478515625,
+            7.0778632164001465
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f4031cdb1e13016378eb0c895730ce90188223aa7ed2e433a718684b37054a5d"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -8.09389877319336,
+            0.007893390953540802,
+            -7.098143577575684
+          ],
+          "max_meters": [
+            8.099581718444824,
+            0.5899999737739563,
+            7.0778632164001465
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "201c9ea13b568e1ff19a6382e783af268b974d7964cf6cbb4ab9d06cc5225ef4"
+        }
+      }
+    },
+    {
+      "id": "BLD-000518",
+      "name": "Cotton Crop Nursery",
+      "geometry_signature": "cotton long monitor nursery shed with wide field beds",
+      "material": "shared crop nursery natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000518 Cotton Crop Nursery",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000518_MASTER",
+          "triangles": 2126,
+          "vertices": 4502
+        },
+        "R0": {
+          "object": "BLD-000518_R0",
+          "triangles": 1538,
+          "vertices": 3146
+        },
+        "R1": {
+          "object": "BLD-000518_R1",
+          "triangles": 508,
+          "vertices": 1014
+        },
+        "R2": {
+          "object": "BLD-000518_R2",
+          "triangles": 96,
+          "vertices": 190
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000518_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-000518_damaged",
+          "triangles": 466
+        },
+        "ruined": {
+          "object": "BLD-000518_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1538,
+          "vertices": 3146,
+          "materials": 1,
+          "min_meters": [
+            -8.099361419677734,
+            -0.005083783995360136,
+            -6.599668502807617
+          ],
+          "max_meters": [
+            8.095195770263672,
+            4.184092998504639,
+            6.586614608764648
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "150db3dde11d3327fb3042ed8c9ab4bb4ee1a9c12edc9d7a01abc1fb2c5322df"
+        },
+        "R1": {
+          "triangles": 508,
+          "vertices": 1014,
+          "materials": 1,
+          "min_meters": [
+            -8.099361419677734,
+            -0.005083783995360136,
+            -6.599668502807617
+          ],
+          "max_meters": [
+            8.095195770263672,
+            4.178411483764648,
+            6.586614608764648
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8e7ad719e58148c9e5e37e05a3f23ef3811d9565647e987361ef27fc93eac90"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 190,
+          "materials": 1,
+          "min_meters": [
+            -8.099361419677734,
+            -0.005083783995360136,
+            -6.599668502807617
+          ],
+          "max_meters": [
+            8.095195770263672,
+            4.178411483764648,
+            6.586614608764648
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21ffdb48c54166b00a1d34ebb67c1cefa8ca87ef01fa13c7943c56524dedfec1"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -8.099361419677734,
+            -0.005083783995360136,
+            -6.599668502807617
+          ],
+          "max_meters": [
+            8.095195770263672,
+            2.782687187194824,
+            6.586614608764648
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "25f7c492ec2683ab9b2e43495e41ad7c6cef5e3037456448cf2082c160830499"
+        },
+        "damaged": {
+          "triangles": 466,
+          "vertices": 932,
+          "materials": 1,
+          "min_meters": [
+            -8.099361419677734,
+            -0.005083783995360136,
+            -6.599668502807617
+          ],
+          "max_meters": [
+            8.095195770263672,
+            4.082546234130859,
+            6.586614608764648
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6eeae5343ed8e2e30d53d2ff21565c501f40517844b163df27c277232b111538"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -8.099361419677734,
+            -0.005083783995360136,
+            -6.599668502807617
+          ],
+          "max_meters": [
+            8.095195770263672,
+            0.5899999737739563,
+            6.586614608764648
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "72e8b704b46c7384d37789dc4219b7ab138f215a41a02ce7ade1686edbf23f29"
+        }
+      }
+    },
+    {
+      "id": "BLD-000519",
+      "name": "Flax Crop Nursery",
+      "geometry_signature": "flax narrow sloping seed hut with covered shelter and divided trays",
+      "material": "shared crop nursery natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000519 Flax Crop Nursery",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000519_MASTER",
+          "triangles": 976,
+          "vertices": 1942
+        },
+        "R0": {
+          "object": "BLD-000519_R0",
+          "triangles": 952,
+          "vertices": 1894
+        },
+        "R1": {
+          "object": "BLD-000519_R1",
+          "triangles": 372,
+          "vertices": 746
+        },
+        "R2": {
+          "object": "BLD-000519_R2",
+          "triangles": 104,
+          "vertices": 210
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000519_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000519_damaged",
+          "triangles": 332
+        },
+        "ruined": {
+          "object": "BLD-000519_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 952,
+          "vertices": 1894,
+          "materials": 1,
+          "min_meters": [
+            -7.5877604484558105,
+            -0.004128621891140938,
+            -7.093095302581787
+          ],
+          "max_meters": [
+            7.574854850769043,
+            3.4437105655670166,
+            7.085620403289795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4668daa54119becc837043f5a3a7522939750b1d99b3d6239353ee37d2d7d757"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 746,
+          "materials": 1,
+          "min_meters": [
+            -7.5877604484558105,
+            -0.004128621891140938,
+            -7.093095302581787
+          ],
+          "max_meters": [
+            7.574854850769043,
+            3.4402740001678467,
+            7.085620403289795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "95869c076a51b47144d2925ea1ff75f6a8add9910aaa3dcc52429b00cb43ce46"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 210,
+          "materials": 1,
+          "min_meters": [
+            -7.5877604484558105,
+            -0.004128621891140938,
+            -7.093095302581787
+          ],
+          "max_meters": [
+            7.574854850769043,
+            3.443962574005127,
+            7.085620403289795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "99472b7e837e1a640465f76352c6792e9e2f863ddead4ee6670ca1d57979254b"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -7.5877604484558105,
+            -0.004128621891140938,
+            -7.093095302581787
+          ],
+          "max_meters": [
+            7.574854850769043,
+            2.6321990489959717,
+            7.085620403289795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c397fc21d4c1d838669c4ac55f4becfa56924f9d5fbc1bdc866c3041c6352061"
+        },
+        "damaged": {
+          "triangles": 332,
+          "vertices": 666,
+          "materials": 1,
+          "min_meters": [
+            -7.5877604484558105,
+            -0.004128621891140938,
+            -7.093095302581787
+          ],
+          "max_meters": [
+            7.574854850769043,
+            3.443962574005127,
+            7.085620403289795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f3249611fdf4b57768b4b8bd3abea40de215688b2ca44d7cb4d47708eac10203"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -7.5877604484558105,
+            -0.004128621891140938,
+            -7.093095302581787
+          ],
+          "max_meters": [
+            7.574854850769043,
+            0.5899999737739563,
+            7.085620403289795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "27e15d98cb3bb0d7c046db5a29cf0db07c75eb869c9fe46f8ffb6030e944531f"
+        }
+      }
+    },
+    {
+      "id": "BLD-000520",
+      "name": "Vegetable Crop Nursery",
+      "geometry_signature": "vegetable paired shelter and six distinct raised seedling beds",
+      "material": "shared crop nursery natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000520 Vegetable Crop Nursery",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000520_MASTER",
+          "triangles": 1800,
+          "vertices": 3770
+        },
+        "R0": {
+          "object": "BLD-000520_R0",
+          "triangles": 1246,
+          "vertices": 2540
+        },
+        "R1": {
+          "object": "BLD-000520_R1",
+          "triangles": 554,
+          "vertices": 1108
+        },
+        "R2": {
+          "object": "BLD-000520_R2",
+          "triangles": 246,
+          "vertices": 492
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000520_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000520_damaged",
+          "triangles": 481
+        },
+        "ruined": {
+          "object": "BLD-000520_ruined",
+          "triangles": 124
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1246,
+          "vertices": 2540,
+          "materials": 1,
+          "min_meters": [
+            -8.599644660949707,
+            -0.01557933073490858,
+            -7.599330902099609
+          ],
+          "max_meters": [
+            8.598179817199707,
+            3.6240317821502686,
+            7.5970563888549805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60dce6262164c6145e1889e5fbdd4aa9f6cc281c2fc9c9b0a43f4ae493ddcc38"
+        },
+        "R1": {
+          "triangles": 554,
+          "vertices": 1108,
+          "materials": 1,
+          "min_meters": [
+            -8.599644660949707,
+            -0.01557933073490858,
+            -7.599330902099609
+          ],
+          "max_meters": [
+            8.598179817199707,
+            3.6213600635528564,
+            7.5970563888549805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea59dc57d775f2f6b1230a414064eeac3502297c2747b24bbcf87d465a1afd7b"
+        },
+        "R2": {
+          "triangles": 246,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -8.599644660949707,
+            -0.01557933073490858,
+            -7.599330902099609
+          ],
+          "max_meters": [
+            8.598179817199707,
+            3.631497383117676,
+            7.5970563888549805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d9499c3653af8c23835ccf323edebab3192887173bda48a145212f06dc46cb6"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -8.599644660949707,
+            -0.01557933073490858,
+            -7.599330902099609
+          ],
+          "max_meters": [
+            8.598179817199707,
+            2.633253812789917,
+            7.5970563888549805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a6a10ed38094b4ce8b6f569cb43dc90103737f021179fa3a9de5fbe7ed4f6814"
+        },
+        "damaged": {
+          "triangles": 481,
+          "vertices": 963,
+          "materials": 1,
+          "min_meters": [
+            -8.599644660949707,
+            -0.01557933073490858,
+            -7.599330902099609
+          ],
+          "max_meters": [
+            8.598179817199707,
+            3.579740285873413,
+            7.5970563888549805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b88310e753318a912701d7da6953a9d7067c08a8803b1c25cdece8bc6a778e11"
+        },
+        "ruined": {
+          "triangles": 124,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -8.599644660949707,
+            -0.01557933073490858,
+            -7.599330902099609
+          ],
+          "max_meters": [
+            8.598179817199707,
+            0.5899999737739563,
+            7.5970563888549805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21eb2057c2bd95ec585fef29a7e69e59be230bb2237e9ced2cb10d9d8188804b"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2"
+  },
+  "map_atlas": {
+    "file": "Crop_Nurseries_052_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000511": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000512": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000513": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000514": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000515": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000516": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000517": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000518": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000519": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000520": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

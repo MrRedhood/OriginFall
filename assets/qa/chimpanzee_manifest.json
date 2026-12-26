@@ -1,0 +1,471 @@
+{
+  "id": "FAU-000012",
+  "name": "Adult chimpanzee",
+  "catalog_source": "docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz",
+  "catalog_blob": "dd1c3ef63c1b6ff2e2bb660befa71eb0179308c2",
+  "source_record": "FAU-00012 real, tropical rainforest; representative adult visual",
+  "source_master_triangles": 191912,
+  "source": {
+    "reconstruct_to": "Chimpanzee_RIGGED.blend",
+    "parts": [
+      {
+        "path": "Chimpanzee_RIGGED.blend.part01",
+        "size": 3500000,
+        "sha256": "3e01a6599083d47ac868474acff4668d1107b0054ad6866aafa1e24c3b9da283"
+      },
+      {
+        "path": "Chimpanzee_RIGGED.blend.part02",
+        "size": 3500000,
+        "sha256": "5eabd09924f392ef6b2f88578bd3569b75283ca8553cbc3c9b315ae100b70ead"
+      },
+      {
+        "path": "Chimpanzee_RIGGED.blend.part03",
+        "size": 3500000,
+        "sha256": "3bced5ba79ffc401a27f23ae63bd7d4dbe81db6e1463049b2a0061ecbaf91c27"
+      },
+      {
+        "path": "Chimpanzee_RIGGED.blend.part04",
+        "size": 1267982,
+        "sha256": "6818e5a91eb55551fe30fe01712102162a3f432c6a1d418692a3ea50ef80f8e9"
+      }
+    ],
+    "size": 11767982,
+    "sha256": "fb7b1a640b17d1b767ba1e3ddc8913f2e76524dfe5d7d8bd0eba22377cf3b930",
+    "note": "Lossless transport parts; join and verify before opening."
+  },
+  "rigged_source_reopen": {
+    "meshes": {
+      "FAU-000012_HQ": 6926,
+      "FAU-000012_MASTER": 191912,
+      "FAU-000012_R0": 1376,
+      "FAU-000012_R1": 313
+    },
+    "armatures": 1,
+    "bones": 24,
+    "actions": 15,
+    "packed_images": 8
+  },
+  "mobile": {
+    "meshes": [
+      {
+        "name": "FAU-000012_R0",
+        "triangles": 1376,
+        "vertices": 1569,
+        "degenerate": 0,
+        "mesh_sha256": "5991cf89acba8c357d5ae1305a952131296a874ef07461c9b0492e786e3e63ff"
+      },
+      {
+        "name": "FAU-000012_R1",
+        "triangles": 313,
+        "vertices": 534,
+        "degenerate": 0,
+        "mesh_sha256": "d2404191bb92ada26cd6c3560b16b4fe40ebefa4d5e6d2dc93d46f9386e331e8"
+      }
+    ],
+    "bones": 24,
+    "materials": 2,
+    "images": 4,
+    "clips": {
+      "idle": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 4
+      },
+      "walk": {
+        "duration_seconds": 2.0416667461395264,
+        "moving_tracks": 18
+      },
+      "trot": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 18
+      },
+      "run": {
+        "duration_seconds": 1.0416666269302368,
+        "moving_tracks": 18
+      },
+      "sniff_walk": {
+        "duration_seconds": 2.7083332538604736,
+        "moving_tracks": 18
+      },
+      "alert": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 6
+      },
+      "drink": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 19
+      },
+      "groom": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 19
+      },
+      "rest": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 18
+      },
+      "rise": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 18
+      },
+      "tool_use": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "listen": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 6
+      },
+      "stretch": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 18
+      },
+      "hurt": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 18
+      },
+      "death": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 14
+      }
+    },
+    "physical_android_fps": "not measured"
+  },
+  "HQ": {
+    "meshes": [
+      {
+        "name": "FAU-000012_HQ",
+        "triangles": 6926,
+        "vertices": 5473,
+        "degenerate": 0,
+        "mesh_sha256": "2d80847b46d532d8d0270d1f58814134624b148375afcb655a20eab00ff8b47f"
+      }
+    ],
+    "bones": 24,
+    "materials": 1,
+    "images": 2,
+    "clips": {
+      "idle": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 4
+      },
+      "walk": {
+        "duration_seconds": 2.0416667461395264,
+        "moving_tracks": 18
+      },
+      "trot": {
+        "duration_seconds": 1.375,
+        "moving_tracks": 18
+      },
+      "run": {
+        "duration_seconds": 1.0416666269302368,
+        "moving_tracks": 18
+      },
+      "sniff_walk": {
+        "duration_seconds": 2.7083332538604736,
+        "moving_tracks": 18
+      },
+      "alert": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 6
+      },
+      "drink": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 19
+      },
+      "groom": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 19
+      },
+      "rest": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 18
+      },
+      "rise": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 18
+      },
+      "tool_use": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 20
+      },
+      "listen": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 6
+      },
+      "stretch": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 18
+      },
+      "hurt": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 18
+      },
+      "death": {
+        "duration_seconds": 3.0416667461395264,
+        "moving_tracks": 14
+      }
+    },
+    "physical_android_fps": "not measured"
+  },
+  "godot_mobile": "{\"FAU-000012_R0\":1376,\"FAU-000012_R1\":313} bones 24 clips 15",
+  "godot_HQ": "{\"FAU-000012_HQ\":6926} bones 24 clips 15",
+  "motion_pose_bounds": [
+    {
+      "clip": "idle",
+      "frame": 1,
+      "bounds": [
+        [
+          -0.49394187331199646,
+          0.48958706855773926
+        ],
+        [
+          -0.8846526741981506,
+          0.541118323802948
+        ],
+        [
+          0.006000008434057236,
+          1.4654455184936523
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 13,
+      "bounds": [
+        [
+          -0.49648159742355347,
+          0.5021511912345886
+        ],
+        [
+          -0.8933933973312378,
+          0.541118323802948
+        ],
+        [
+          0.006000004708766937,
+          1.4189482927322388
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 25,
+      "bounds": [
+        [
+          -0.49673283100128174,
+          0.49004435539245605
+        ],
+        [
+          -0.8846021890640259,
+          0.675247073173523
+        ],
+        [
+          0.005999956279993057,
+          1.4443812370300293
+        ]
+      ]
+    },
+    {
+      "clip": "walk",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.5068506598472595,
+          0.49138009548187256
+        ],
+        [
+          -0.8770106434822083,
+          0.541118323802948
+        ],
+        [
+          0.005999963730573654,
+          1.457401990890503
+        ]
+      ]
+    },
+    {
+      "clip": "trot",
+      "frame": 17,
+      "bounds": [
+        [
+          -0.5019022226333618,
+          0.5003417730331421
+        ],
+        [
+          -0.8846021890640259,
+          0.7315049171447754
+        ],
+        [
+          0.00599999725818634,
+          1.4443014860153198
+        ]
+      ]
+    },
+    {
+      "clip": "drink",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.49529460072517395,
+          0.4908408522605896
+        ],
+        [
+          -0.8594512343406677,
+          0.542576789855957
+        ],
+        [
+          0.005999993532896042,
+          1.1554865837097168
+        ]
+      ]
+    },
+    {
+      "clip": "alert",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.49394187331199646,
+          0.48958706855773926
+        ],
+        [
+          -0.8729849457740784,
+          0.541118323802948
+        ],
+        [
+          0.006000008434057236,
+          1.5105024576187134
+        ]
+      ]
+    },
+    {
+      "clip": "listen",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.49394187331199646,
+          0.48958706855773926
+        ],
+        [
+          -0.8721017837524414,
+          0.541118323802948
+        ],
+        [
+          0.006000008434057236,
+          1.5181678533554077
+        ]
+      ]
+    },
+    {
+      "clip": "tool_use",
+      "frame": 33,
+      "bounds": [
+        [
+          -0.4535366892814636,
+          0.49331116676330566
+        ],
+        [
+          -0.891476035118103,
+          0.545670747756958
+        ],
+        [
+          0.00599999725818634,
+          1.3244075775146484
+        ]
+      ]
+    },
+    {
+      "clip": "sniff_walk",
+      "frame": 33,
+      "bounds": [
+        [
+          -0.4977293610572815,
+          0.4928646683692932
+        ],
+        [
+          -0.8847198486328125,
+          0.5904342532157898
+        ],
+        [
+          0.0060000233352184296,
+          1.252246618270874
+        ]
+      ]
+    },
+    {
+      "clip": "run",
+      "frame": 13,
+      "bounds": [
+        [
+          -0.5151791572570801,
+          0.49570178985595703
+        ],
+        [
+          -0.8846021890640259,
+          0.768689751625061
+        ],
+        [
+          0.006000015884637833,
+          1.4201979637145996
+        ]
+      ]
+    },
+    {
+      "clip": "rest",
+      "frame": 73,
+      "bounds": [
+        [
+          -0.49509382247924805,
+          0.49070605635643005
+        ],
+        [
+          -0.8824405074119568,
+          0.541118323802948
+        ],
+        [
+          0.005999967455863953,
+          1.2714396715164185
+        ]
+      ]
+    },
+    {
+      "clip": "stretch",
+      "frame": 37,
+      "bounds": [
+        [
+          -0.49569249153137207,
+          0.49127063155174255
+        ],
+        [
+          -0.9021207690238953,
+          0.5746060609817505
+        ],
+        [
+          0.006000000983476639,
+          1.2094717025756836
+        ]
+      ]
+    },
+    {
+      "clip": "death",
+      "frame": 73,
+      "bounds": [
+        [
+          -0.8325133919715881,
+          0.671425998210907
+        ],
+        [
+          -0.8846526741981506,
+          0.5844065546989441
+        ],
+        [
+          0.006000027060508728,
+          1.0048425197601318
+        ]
+      ]
+    }
+  ],
+  "runtime_sha256": {
+    "mobile": "8b76689a6fbfbe725b670bc3e6a027e571dc516d5badaceff8514a2a790c387d",
+    "HQ": "0c11465d6ff6a104f9e405cfb498e66d12fad8de6af21170b9017cab7a026f30"
+  },
+  "visual_review": "Distinct gracile inclined torso, narrow shoulders and tapered waist, rounded low cranial vault and projecting muzzle, prominent lateral ears, long thin articulated arms and folded knuckles, short bent hind legs with grasping great toes, no tail, dark warm short hair and mottled mature bare face. Species-specific investigatory tool-use gesture. Reviewed adult static previews, sampled actual poses and GLB roundtrip. R1 district silhouette only; no close-up or game physics claim.",
+  "physical_android_fps": "Not measured"
+}
