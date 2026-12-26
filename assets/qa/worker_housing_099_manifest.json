@@ -1,0 +1,1573 @@
+{
+  "pack": "Worker Housing 099",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000981",
+      "name": "Forest Worker Housing",
+      "geometry_signature": "Forest timber four-bay boarding row, shed roof annex and covered raised board walk",
+      "material": "shared worker housing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000981 Forest Worker Housing",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000981_MASTER",
+          "triangles": 584,
+          "vertices": 1166
+        },
+        "R0": {
+          "object": "BLD-000981_R0",
+          "triangles": 584,
+          "vertices": 1166
+        },
+        "R1": {
+          "object": "BLD-000981_R1",
+          "triangles": 382,
+          "vertices": 764
+        },
+        "R2": {
+          "object": "BLD-000981_R2",
+          "triangles": 100,
+          "vertices": 202
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000981_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-000981_damaged",
+          "triangles": 390
+        },
+        "ruined": {
+          "object": "BLD-000981_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 584,
+          "vertices": 1166,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            4.918113708496094,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "208182570e883cf6a8ace68eb8108ebed50112068888379fdd4badf589ec4f35"
+        },
+        "R1": {
+          "triangles": 382,
+          "vertices": 764,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            4.917379379272461,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8277c9df113aa2f8e3e256e37d6d2f13330d6853c03056d4a5b50f81e978b24c"
+        },
+        "R2": {
+          "triangles": 100,
+          "vertices": 202,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            4.915129661560059,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab372b67d7a63f5896844f98d84011abd2bf30d77a9a6d1354fc6453b13ad90f"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            2.7796146869659424,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4aae49dba3c081181c10d690aca000f4fe7bdf0e074c483b35a676247f5ca784"
+        },
+        "damaged": {
+          "triangles": 390,
+          "vertices": 782,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            4.824395656585693,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "955c830b82d74219c3421ab929be2c2631042681498149a4002003c986ae97b2"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            9.5,
+            0.6000000238418579,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8393552ad2b3407b638968edb901ade22bdb7234dc7bbbd8c35ad65eef8a9f40"
+        }
+      }
+    },
+    {
+      "id": "BLD-000982",
+      "name": "Desert Worker Housing",
+      "geometry_signature": "Desert four-bay flat adobe boarding with perpendicular two-room annex, shaded front",
+      "material": "shared worker housing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000982 Desert Worker Housing",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000982_MASTER",
+          "triangles": 512,
+          "vertices": 1012
+        },
+        "R0": {
+          "object": "BLD-000982_R0",
+          "triangles": 512,
+          "vertices": 1012
+        },
+        "R1": {
+          "object": "BLD-000982_R1",
+          "triangles": 406,
+          "vertices": 806
+        },
+        "R2": {
+          "object": "BLD-000982_R2",
+          "triangles": 82,
+          "vertices": 164
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000982_frame",
+          "triangles": 476
+        },
+        "damaged": {
+          "object": "BLD-000982_damaged",
+          "triangles": 430
+        },
+        "ruined": {
+          "object": "BLD-000982_ruined",
+          "triangles": 156
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 512,
+          "vertices": 1012,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.055000066757202,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7f6f1163f90fc2f1f202c4617379282dd216689b5e0c0c21a5fbcd41899e8fd6"
+        },
+        "R1": {
+          "triangles": 406,
+          "vertices": 806,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.055000066757202,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0c6229f95aea8ac9492150308cdc84e432701b93b22055beef4b48e68796744"
+        },
+        "R2": {
+          "triangles": 82,
+          "vertices": 164,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            2.869999885559082,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d134ac19c527d394c9dfad70185490f28dd17ffaf8410533b656754cefdde25"
+        },
+        "frame": {
+          "triangles": 476,
+          "vertices": 924,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            2.7796146869659424,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8140cb57ab35c062ed69165d377b25991305d0ef1416d889972ac48e0e7edf84"
+        },
+        "damaged": {
+          "triangles": 430,
+          "vertices": 854,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.055000066757202,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb3bfc47d2ecbf4f653f4a90f7d90069acad5a5acf075fb20d71956707c0151f"
+        },
+        "ruined": {
+          "triangles": 156,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            0.6000000238418579,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26df503073314ef682b2344da839f19fb73faff02137f7b8e5af733df7ea6015"
+        }
+      }
+    },
+    {
+      "id": "BLD-000983",
+      "name": "Mountain Worker Housing",
+      "geometry_signature": "Mountain paired steep masonry boarding wings on separate stepped foundations",
+      "material": "shared worker housing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000983 Mountain Worker Housing",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000983_MASTER",
+          "triangles": 622,
+          "vertices": 1226
+        },
+        "R0": {
+          "object": "BLD-000983_R0",
+          "triangles": 622,
+          "vertices": 1226
+        },
+        "R1": {
+          "object": "BLD-000983_R1",
+          "triangles": 460,
+          "vertices": 908
+        },
+        "R2": {
+          "object": "BLD-000983_R2",
+          "triangles": 138,
+          "vertices": 276
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000983_frame",
+          "triangles": 488
+        },
+        "damaged": {
+          "object": "BLD-000983_damaged",
+          "triangles": 452
+        },
+        "ruined": {
+          "object": "BLD-000983_ruined",
+          "triangles": 220
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 622,
+          "vertices": 1226,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            5.76811408996582,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d4573df697e3b606fe9c4ed3b97dffd9087c871d77779f168088caded96e7093"
+        },
+        "R1": {
+          "triangles": 460,
+          "vertices": 908,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            5.7673797607421875,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2f5325596a69560cb29366d393aaf0444102dc90ba120e02067b659fca188a6e"
+        },
+        "R2": {
+          "triangles": 138,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            5.765130043029785,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6bf6e45679282157fe17382134aeaf95d4cac159bba05272ea6993f9a49c6be4"
+        },
+        "frame": {
+          "triangles": 488,
+          "vertices": 942,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            3.020550489425659,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e84777252e18dcdd59cb15015c32dc08ee7be59cbec976489e6408b324438984"
+        },
+        "damaged": {
+          "triangles": 452,
+          "vertices": 896,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            5.674395561218262,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0bed16515673f8f1467ddaea703f070d61712ddd13106c4e154ef65e1f8b2cf"
+        },
+        "ruined": {
+          "triangles": 220,
+          "vertices": 414,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.5,
+            0.6706699132919312,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "217825b998298b470b60f755a32c1810cac56052ed301658a80a64d5a00dbf0e"
+        }
+      }
+    },
+    {
+      "id": "BLD-000984",
+      "name": "Riverside Worker Housing",
+      "geometry_signature": "Riverside four-bay long elevated worker row, broad narrow waterfront deck and landing",
+      "material": "shared worker housing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000984 Riverside Worker Housing",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000984_MASTER",
+          "triangles": 674,
+          "vertices": 1340
+        },
+        "R0": {
+          "object": "BLD-000984_R0",
+          "triangles": 674,
+          "vertices": 1340
+        },
+        "R1": {
+          "object": "BLD-000984_R1",
+          "triangles": 490,
+          "vertices": 976
+        },
+        "R2": {
+          "object": "BLD-000984_R2",
+          "triangles": 122,
+          "vertices": 244
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000984_frame",
+          "triangles": 356
+        },
+        "damaged": {
+          "object": "BLD-000984_damaged",
+          "triangles": 486
+        },
+        "ruined": {
+          "object": "BLD-000984_ruined",
+          "triangles": 152
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 674,
+          "vertices": 1340,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            -0.007799999788403511,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            5.158113956451416,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8e6b547f6bdaa83181f42b90f8616835aa61594adda8b3e6cd4c608e43895aad"
+        },
+        "R1": {
+          "triangles": 490,
+          "vertices": 976,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            -0.007799999788403511,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            5.157379627227783,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98ebbc9b85b57b276911138024d1631a76ece1c5eb0960b49da77fa29b815c16"
+        },
+        "R2": {
+          "triangles": 122,
+          "vertices": 244,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            5.155129909515381,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f82de834bf73f13933e8cc004673b73d8bf0fb82d08bd83f92a9f7c7e5e940e4"
+        },
+        "frame": {
+          "triangles": 356,
+          "vertices": 696,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            3.3196146488189697,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7eba80bfbac3b6c5c3ead3b678617d0706795b6a502867698788bcd265624dfd"
+        },
+        "damaged": {
+          "triangles": 486,
+          "vertices": 970,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            -0.007799999788403511,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            5.064395904541016,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "45d71feae6aa8b421ec1bfc04b38a09d3b7cc23ec2b5a2439fcc14f83a0548b9"
+        },
+        "ruined": {
+          "triangles": 152,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            0.6000000238418579,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "34b029e347173a7caa4cefbee0e31387333d887cd5ff6ed32b3f6def52e0a9f1"
+        }
+      }
+    },
+    {
+      "id": "BLD-000985",
+      "name": "Lakeside Worker Housing",
+      "geometry_signature": "Lakeside twin boarding wings with distinct hipped and shed silhouettes, low wood quay",
+      "material": "shared worker housing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000985 Lakeside Worker Housing",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000985_MASTER",
+          "triangles": 488,
+          "vertices": 972
+        },
+        "R0": {
+          "object": "BLD-000985_R0",
+          "triangles": 488,
+          "vertices": 972
+        },
+        "R1": {
+          "object": "BLD-000985_R1",
+          "triangles": 400,
+          "vertices": 800
+        },
+        "R2": {
+          "object": "BLD-000985_R2",
+          "triangles": 94,
+          "vertices": 192
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000985_frame",
+          "triangles": 440
+        },
+        "damaged": {
+          "object": "BLD-000985_damaged",
+          "triangles": 419
+        },
+        "ruined": {
+          "object": "BLD-000985_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 488,
+          "vertices": 972,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.0034000000450760126,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.990000009536743,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e5d43cb4d43ed178487da6561b771f1e91ba54ba790c150519ae1c6c1de295f"
+        },
+        "R1": {
+          "triangles": 400,
+          "vertices": 800,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.0034000000450760126,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.990000009536743,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61e8dbe867ef0711632833180243fa5804e044afa3290ac84bcaa26ab0c13071"
+        },
+        "R2": {
+          "triangles": 94,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.990000009536743,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bab118a0fa218a63602a19980caaa22d627f0c3f1f606d47ad55c83a0c1af37c"
+        },
+        "frame": {
+          "triangles": 440,
+          "vertices": 852,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            2.6305503845214844,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "283440fac0c498e10f2d43fcc5c0fb1d5e4c6e23c3ae771851e4002517c87ec4"
+        },
+        "damaged": {
+          "triangles": 419,
+          "vertices": 837,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.0034000000450760126,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.990000009536743,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b5b3726dc723f6ab5971e8c2cc1ae3e343009b7d541574f99b67b983d44d92c"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            0.6000000238418579,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a5e07b80bb22272ca86aaf9a5991a75b4e78938b61819ff26101b96b6cf4cfc"
+        }
+      }
+    },
+    {
+      "id": "BLD-000986",
+      "name": "Coastal Worker Housing",
+      "geometry_signature": "Coastal elongated low wind-shedding hipped five-bay boarding row on stone plinth",
+      "material": "shared worker housing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000986 Coastal Worker Housing",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000986_MASTER",
+          "triangles": 458,
+          "vertices": 908
+        },
+        "R0": {
+          "object": "BLD-000986_R0",
+          "triangles": 458,
+          "vertices": 908
+        },
+        "R1": {
+          "object": "BLD-000986_R1",
+          "triangles": 298,
+          "vertices": 592
+        },
+        "R2": {
+          "object": "BLD-000986_R2",
+          "triangles": 90,
+          "vertices": 182
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000986_frame",
+          "triangles": 308
+        },
+        "damaged": {
+          "object": "BLD-000986_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-000986_ruined",
+          "triangles": 184
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 458,
+          "vertices": 908,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.403772354125977,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cfad3278c36e21a56e721e18487b78461cb9dddfa2048537c45b983092e54325"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 592,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.4034199714660645,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e73da856e11aea69384028b7cc5c8d79337f0c0cec10221165c1603c3d3bb49f"
+        },
+        "R2": {
+          "triangles": 90,
+          "vertices": 182,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.4034199714660645,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53e441acd4ee4869f8bfdc4e86df11c6553ba8f607269be4da12ba6cf6d90004"
+        },
+        "frame": {
+          "triangles": 308,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            2.723579168319702,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b9d9682483c277cbe2bc0b882351c6397289cd52be7ac40c976c6a48374f5f2"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 605,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            4.4034199714660645,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7544cf84f78ec63e1f0bedc00e61aeec2b20185dc4dba42e1a8ce680d3c79f0a"
+        },
+        "ruined": {
+          "triangles": 184,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            11.0,
+            0.6000000238418579,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6121118f7c3803d04a04ceb5415e83f12497a52e6d65e9aa5564d9c86c221870"
+        }
+      }
+    },
+    {
+      "id": "BLD-000987",
+      "name": "Plains Worker Housing",
+      "geometry_signature": "Plains twin boarding wings, gable and shed roofs with covered front meeting apron",
+      "material": "shared worker housing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000987 Plains Worker Housing",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000987_MASTER",
+          "triangles": 512,
+          "vertices": 1022
+        },
+        "R0": {
+          "object": "BLD-000987_R0",
+          "triangles": 512,
+          "vertices": 1022
+        },
+        "R1": {
+          "object": "BLD-000987_R1",
+          "triangles": 370,
+          "vertices": 740
+        },
+        "R2": {
+          "object": "BLD-000987_R2",
+          "triangles": 88,
+          "vertices": 178
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000987_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-000987_damaged",
+          "triangles": 378
+        },
+        "ruined": {
+          "object": "BLD-000987_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 512,
+          "vertices": 1022,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.26811408996582,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "66780819cc9e3de8ecd399a2c5d875f9e9b1b86ea4ccc7ebeebc21db402b0960"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 740,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.2673797607421875,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "93769c5cb07cc06a8dea44a662da9f4b770bdba0d47d56e9f911aa8ff0bdd46c"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 178,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.265130043029785,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "537856ad04211b5eabfd6959875b13580b81ca3110e10f031ce69ff3e3e9b336"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.6205503940582275,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "375514c8a4d9ce219a66fa3897b06c2643d8c86c19d05fcbac13561922a3834c"
+        },
+        "damaged": {
+          "triangles": 378,
+          "vertices": 758,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.174395561218262,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a6bcf59aef22fcdc1db7a164cdd78f4bb7a0083a7f7f67abf52e27e2f5286a8"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            0.6000000238418579,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e04f93601be59dfc74a272cd6667cc80158d6ef6a50c62cffc6e23b85ad9ae3"
+        }
+      }
+    },
+    {
+      "id": "BLD-000988",
+      "name": "Wetland Worker Housing",
+      "geometry_signature": "Wetland high reed stilt four-bay single slope boarding row and raised bridge",
+      "material": "shared worker housing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000988 Wetland Worker Housing",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000988_MASTER",
+          "triangles": 542,
+          "vertices": 1086
+        },
+        "R0": {
+          "object": "BLD-000988_R0",
+          "triangles": 542,
+          "vertices": 1086
+        },
+        "R1": {
+          "object": "BLD-000988_R1",
+          "triangles": 446,
+          "vertices": 894
+        },
+        "R2": {
+          "object": "BLD-000988_R2",
+          "triangles": 102,
+          "vertices": 206
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000988_frame",
+          "triangles": 360
+        },
+        "damaged": {
+          "object": "BLD-000988_damaged",
+          "triangles": 458
+        },
+        "ruined": {
+          "object": "BLD-000988_ruined",
+          "triangles": 172
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 542,
+          "vertices": 1086,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            -0.014299999922513962,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            5.190000057220459,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1a706952e3eee3ebef890222d90e6b3a7162f31ceb88f938db76d1153639eb2c"
+        },
+        "R1": {
+          "triangles": 446,
+          "vertices": 894,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            -0.014299999922513962,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            5.190000057220459,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d9dae6215c3f480966f12b68fe1512042020f7a177348550718554f65497e61a"
+        },
+        "R2": {
+          "triangles": 102,
+          "vertices": 206,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            5.190000057220459,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9a3ffc8c8427d103f2641d7752d5d6658855f3abe7609f92c64d31328a8bcb5"
+        },
+        "frame": {
+          "triangles": 360,
+          "vertices": 708,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            3.8896145820617676,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9305aa86d7c825524446420b781fe01a480c783bf56eaaacdd16e006ebfb928d"
+        },
+        "damaged": {
+          "triangles": 458,
+          "vertices": 918,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            -0.014299999922513962,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            5.190000057220459,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d2e83394fda4243204c03c4ede8dbf2dc6553adbb483f289c393a7c5e4335d3"
+        },
+        "ruined": {
+          "triangles": 172,
+          "vertices": 330,
+          "materials": 1,
+          "min_meters": [
+            -11.0,
+            0.0,
+            -9.5
+          ],
+          "max_meters": [
+            11.0,
+            0.6200000047683716,
+            9.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "79279436146d2a7d9cd53fd2b6e3eb5997550ea20f79f57935e86f0d110b463c"
+        }
+      }
+    },
+    {
+      "id": "BLD-000989",
+      "name": "Tundra Worker Housing",
+      "geometry_signature": "Tundra low insulated pitched boarding row, small hipped service annex, stone windbreak",
+      "material": "shared worker housing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000989 Tundra Worker Housing",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000989_MASTER",
+          "triangles": 492,
+          "vertices": 984
+        },
+        "R0": {
+          "object": "BLD-000989_R0",
+          "triangles": 492,
+          "vertices": 984
+        },
+        "R1": {
+          "object": "BLD-000989_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-000989_R2",
+          "triangles": 106,
+          "vertices": 214
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000989_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-000989_damaged",
+          "triangles": 339
+        },
+        "ruined": {
+          "object": "BLD-000989_ruined",
+          "triangles": 176
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 492,
+          "vertices": 984,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.018113613128662,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8b7c395fbd2d38898b2a1a7b5929b5c7f06bc54c33abe1236e037a1802f498f4"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.0173797607421875,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df8a25e7a4472c20c68abeeef355f9ad939a5552e1d97eaf85ea65283ac099d4"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 214,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            4.015129566192627,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cedcbd103924e64b49ca8a229ca4a48b2676f397073a28daeb77e6122d010aab"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            2.0296146869659424,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf1e1f5a97bc3fcd9b9f78b57e477189a45d54dce2f735afbde11693f0ed0a70"
+        },
+        "damaged": {
+          "triangles": 339,
+          "vertices": 679,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            3.924395799636841,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73aecf513489fb2b3a58b423fbde9176d0a2fbec2e59952ba7aed842084a6665"
+        },
+        "ruined": {
+          "triangles": 176,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            10.0,
+            0.6000000238418579,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d71f71d310ceebe00c33d4b13ad202864e82ef43541c99835f4bacef8b4b4865"
+        }
+      }
+    },
+    {
+      "id": "BLD-000990",
+      "name": "Volcanic Worker Housing",
+      "geometry_signature": "Volcanic dark stone hipped worker row and low flat masonry wing, covered approach",
+      "material": "shared worker housing natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000990 Volcanic Worker Housing",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000990_MASTER",
+          "triangles": 554,
+          "vertices": 1092
+        },
+        "R0": {
+          "object": "BLD-000990_R0",
+          "triangles": 554,
+          "vertices": 1092
+        },
+        "R1": {
+          "object": "BLD-000990_R1",
+          "triangles": 440,
+          "vertices": 870
+        },
+        "R2": {
+          "object": "BLD-000990_R2",
+          "triangles": 76,
+          "vertices": 154
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000990_frame",
+          "triangles": 524
+        },
+        "damaged": {
+          "object": "BLD-000990_damaged",
+          "triangles": 459
+        },
+        "ruined": {
+          "object": "BLD-000990_ruined",
+          "triangles": 188
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 554,
+          "vertices": 1092,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.201918125152588,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0bdf6047e4cd5394b4c0359ad105fa91e073b7ceab9e54eeda79e4de773e168f"
+        },
+        "R1": {
+          "triangles": 440,
+          "vertices": 870,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.200123310089111,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d61c30d598eeffe7618edd51c72daca07ee99748885939cf8b5e06d2006d3db"
+        },
+        "R2": {
+          "triangles": 76,
+          "vertices": 154,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.198272705078125,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c79d2f5646651ea58ac1d4cc2f8c24ce549b3f41a9c22926b2a5e68fdd622eb3"
+        },
+        "frame": {
+          "triangles": 524,
+          "vertices": 1014,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            2.729614734649658,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "67151b12a2151f4b1ff53671e919e68e4b7aa19d3085f46c0fc6c22f2b8b543c"
+        },
+        "damaged": {
+          "triangles": 459,
+          "vertices": 907,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            4.198272705078125,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1863341e3fae3f5b39b610cf3bb5f0666446a08d6ef08522ca15a109d8b5e2b0"
+        },
+        "ruined": {
+          "triangles": 188,
+          "vertices": 354,
+          "materials": 1,
+          "min_meters": [
+            -10.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.5,
+            0.673128068447113,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7a8bc6d4e8f5c02cb4ad95d77c8891b3e1405396e2a80ad6e8c77bb020bc81d"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 22 x 19 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-000981\u2013000990",
+    "design_scope": "Exterior only; Technology-dependent worker housing exterior architecture, biome-specific terrain and access visual proxies only; no household gameplay, equipment or interiors."
+  },
+  "map_atlas": {
+    "file": "Worker_Housing_099_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000981": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000982": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000983": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000984": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000985": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000986": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000987": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000988": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000989": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000990": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

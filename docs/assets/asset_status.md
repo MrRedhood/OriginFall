@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 970.** 5820 named runtime meshes, plus 970 transparent map icons (all 970 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 990.** 5940 named runtime meshes, plus 990 transparent map icons (all 990 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 28. Combined primary asset count: 1447.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 28. Combined primary asset count: 1476.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -1766,7 +1766,7 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Observation_Stations_091.blend) · [Runtime GLB](../../assets/runtime/buildings/Observation_Stations_091.glb) · [Actual intact sheet](../../assets/qa/observation_stations_091_contact.jpg) · [Condition sheet](../../assets/qa/observation_stations_091_states.jpg) · [Distance LOD sheet](../../assets/qa/observation_stations_091_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Observation_Stations_091_map.png) · [QA manifest](../../assets/qa/observation_stations_091_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct thatched sample shelter, stone court, raised crop lodge, empty animal-viewing pen, stone/gambrel/monitor, vault/stepped/faceted observation architecture. Exterior art only. No game simulation or physical-device FPS.
 
-**Water exterior visuals:** 30 WTR primary, 183 static mesh nodes including three steel variants (alias WTR026 shares WTR025 family), 9 optional decorative motion clips excluded from count. [Water status](water_status.md) and [crosswalk](water_visual_crosswalk.csv). No hydraulic, water-quality, structural or gameplay certification.
+**Water exterior visuals:** 39 WTR primary, 237 static mesh nodes including three steel variants (alias WTR026 shares WTR025 family), 12 optional decorative motion clips excluded from count. [Water status](water_status.md) and [crosswalk](water_visual_crosswalk.csv). No hydraulic, water-quality, structural or gameplay certification.
 
 
 
@@ -1882,6 +1882,44 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Family_Residences_097.blend) · [Runtime GLB](../../assets/runtime/buildings/Family_Residences_097.glb) · [Actual intact sheet](../../assets/qa/family_residences_097_contact.jpg) · [Condition sheet](../../assets/qa/family_residences_097_states.jpg) · [Distance LOD sheet](../../assets/qa/family_residences_097_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Family_Residences_097_map.png) · [QA manifest](../../assets/qa/family_residences_097_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Ten different biome-specific early family residence silhouettes, compounds, stilt and paired shelters; exterior-only. No game simulation or physical-device FPS.
 
+
+
+## ✅ Created primary exterior shells (Batch 098: Biome-specific communal residences)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000971 | Forest Communal Residence | 638 | 436 | 102 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000972 | Desert Communal Residence | 628 | 564 | 100 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000973 | Mountain Communal Residence | 644 | 502 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000974 | Riverside Communal Residence | 724 | 576 | 196 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000975 | Lakeside Communal Residence | 434 | 300 | 122 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000976 | Coastal Communal Residence | 466 | 338 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000977 | Plains Communal Residence | 514 | 372 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000978 | Wetland Communal Residence | 732 | 580 | 196 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000979 | Tundra Communal Residence | 494 | 356 | 151 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000980 | Volcanic Communal Residence | 672 | 552 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Communal_Residences_098.blend) · [Runtime GLB](../../assets/runtime/buildings/Communal_Residences_098.glb) · [Actual intact sheet](../../assets/qa/communal_residences_098_contact.jpg) · [Condition sheet](../../assets/qa/communal_residences_098_states.jpg) · [Distance LOD sheet](../../assets/qa/communal_residences_098_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Communal_Residences_098_map.png) · [QA manifest](../../assets/qa/communal_residences_098_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Ten distinct biome-specific communal exteriors, irregular habitat patches and larger traditional compound shapes. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 099: Biome-specific worker housing)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000981 | Forest Worker Housing | 584 | 382 | 100 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000982 | Desert Worker Housing | 512 | 406 | 82 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000983 | Mountain Worker Housing | 622 | 460 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000984 | Riverside Worker Housing | 674 | 490 | 122 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000985 | Lakeside Worker Housing | 488 | 400 | 94 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000986 | Coastal Worker Housing | 458 | 298 | 90 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000987 | Plains Worker Housing | 512 | 370 | 88 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000988 | Wetland Worker Housing | 542 | 446 | 102 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000989 | Tundra Worker Housing | 492 | 336 | 106 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000990 | Volcanic Worker Housing | 554 | 440 | 76 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Worker_Housing_099.blend) · [Runtime GLB](../../assets/runtime/buildings/Worker_Housing_099.glb) · [Actual intact sheet](../../assets/qa/worker_housing_099_contact.jpg) · [Condition sheet](../../assets/qa/worker_housing_099_states.jpg) · [Distance LOD sheet](../../assets/qa/worker_housing_099_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Worker_Housing_099_map.png) · [QA manifest](../../assets/qa/worker_housing_099_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Ten original early worker housing exteriors, climate-specific roofs and quay/stilt access, no interiors or operation. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000971 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000991 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
