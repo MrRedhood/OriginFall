@@ -1,6 +1,6 @@
 # Civilian vehicle exterior asset catalog
 
-First 54 canonical profiles reviewed: 50 unique civilian exterior primaries, four military/dual-use profiles excluded. Exterior art only.
+First 64 canonical profiles reviewed: 60 unique civilian exterior primaries, four military/dual-use profiles excluded. Exterior art only.
 
 ## Vehicle 001 — human-powered civilian exterior vehicles
 
@@ -90,3 +90,21 @@ VEH-000031 excluded under civilian-only scope. Ten standalone new civilian water
 | ✅ | VEH-000054 | Early petrol motorcycle — historic bicycle-like open frame with dark wheels and sealed small body casing | 760 | 236 | map |
 
 VEH-000047/048/051 excluded under civilian-only scope. Ten standalone new civilian transition vehicle exterior silhouettes, canonically far map/route token only. Eight whole-shell rocking visual clips and two decorative wheel roll clips, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.
+
+
+## Vehicle 006 — civilian road vehicle exterior silhouettes
+
+| Status | ID | Visual | R0 | R1 | R2 map |
+|---|---|---|---:|---:|---:|
+| ✅ | VEH-000055 | Early petrol automobile — open-top carriage body, upright old-style hood and brass-toned exterior lamps | 698 | 258 | map |
+| ✅ | VEH-000056 | Early delivery van — historic squared cargo box, old-style small cab and separated wheel silhouette | 690 | 270 | map |
+| ✅ | VEH-000057 | City motorcycle — compact curved body and prominent exposed wheels, sealed exterior casing | 484 | 264 | map |
+| ✅ | VEH-000058 | Electric scooter — low open step-through deck and upright slender handlebar silhouette | 412 | 206 | map |
+| ✅ | VEH-000059 | Commuter hatchback — compact rounded five-door passenger shell and sloping rear glazing | 688 | 276 | map |
+| ✅ | VEH-000060 | Family sedan — long three-volume body, low hood and broad passenger greenhouse | 684 | 272 | map |
+| ✅ | VEH-000061 | Utility pickup — civilian double cabin and empty rear open cargo bed | 696 | 284 | map |
+| ✅ | VEH-000062 | Off-road utility vehicle — civilian high-clearance squared adventure vehicle and tall glazed cabin | 688 | 276 | map |
+| ✅ | VEH-000063 | City bus — long low-floor-like exterior, large passenger doors and repeating side window rhythm | 670 | 256 | map |
+| ✅ | VEH-000064 | Intercity coach — tall rounded long-distance passenger shell, darker lower luggage-band exterior | 682 | 260 | map |
+
+Ten standalone new civilian road vehicle exterior silhouettes, canonically far map/route token only. Ten decorative wheel roll clips, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.

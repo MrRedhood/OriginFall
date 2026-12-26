@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 1160.** 6960 named runtime meshes, plus 1160 transparent map icons (all 1160 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 1180.** 7080 named runtime meshes, plus 1180 transparent map icons (all 1180 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 34. Combined primary asset count: 1772.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 34. Combined primary asset count: 1802.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -2133,7 +2133,7 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Mine_Safety_Stations_110.blend) · [Runtime GLB](../../assets/runtime/buildings/Mine_Safety_Stations_110.glb) · [Actual intact sheet](../../assets/qa/mine_safety_stations_110_contact.jpg) · [Condition sheet](../../assets/qa/mine_safety_stations_110_states.jpg) · [Distance LOD sheet](../../assets/qa/mine_safety_stations_110_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Mine_Safety_Stations_110_map.png) · [QA manifest](../../assets/qa/mine_safety_stations_110_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original inert check-in/refuge exterior designs, covered/rest courtyards and decorative geological setting, no operational safety engineering. No game simulation or physical-device FPS.
 
-**Vehicle exteriors:** 50 unique civilian VEH primary, 250 static mesh nodes, far route-token only, forty-five decorative motion clips. [Status](vehicle_status.md), [crosswalk](vehicle_visual_crosswalk.csv). No real mechanics, rider/transport/gameplay.
+**Vehicle exteriors:** 60 unique civilian VEH primary, 300 static mesh nodes, far route-token only, fifty-five decorative motion clips. [Status](vehicle_status.md), [crosswalk](vehicle_visual_crosswalk.csv). No real mechanics, rider/transport/gameplay.
 
 
 
@@ -2249,6 +2249,44 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Materials_Preparation_Units_116.blend) · [Runtime GLB](../../assets/runtime/buildings/Materials_Preparation_Units_116.glb) · [Actual intact sheet](../../assets/qa/materials_preparation_units_116_contact.jpg) · [Condition sheet](../../assets/qa/materials_preparation_units_116_states.jpg) · [Distance LOD sheet](../../assets/qa/materials_preparation_units_116_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Materials_Preparation_Units_116_map.png) · [QA manifest](../../assets/qa/materials_preparation_units_116_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Generic speculative civilian opaque architectural shells only, no hazardous processing, radiation engineering or mechanisms. No game simulation or physical-device FPS.
 
+
+
+## ✅ Created primary exterior shells (Batch 117: Fabrication Modules)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001161 | Orbital Fabrication Module | 122 | 102 | 82 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001162 | Lunar Fabrication Module | 202 | 134 | 106 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001163 | Martian Fabrication Module | 178 | 126 | 106 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001164 | Asteroid Fabrication Module | 198 | 146 | 118 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001165 | Deep Space Fabrication Module | 198 | 162 | 118 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001166 | Cryogenic Fabrication Module | 210 | 158 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001167 | Vacuum Fabrication Module | 180 | 144 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001168 | Radiation Shielded Fabrication Module | 200 | 148 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001169 | Microgravity Fabrication Module | 166 | 146 | 110 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001170 | Closed Loop Fabrication Module | 212 | 176 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Fabrication_Modules_117.blend) · [Runtime GLB](../../assets/runtime/buildings/Fabrication_Modules_117.glb) · [Actual intact sheet](../../assets/qa/fabrication_modules_117_contact.jpg) · [Condition sheet](../../assets/qa/fabrication_modules_117_states.jpg) · [Distance LOD sheet](../../assets/qa/fabrication_modules_117_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Fabrication_Modules_117_map.png) · [QA manifest](../../assets/qa/fabrication_modules_117_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Inert speculative civilian shell exteriors, no operational fabrication, pressure, shielding, propulsion or weapons. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 118: Research Modules)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001171 | Orbital Research Module | 360 | 250 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001172 | Lunar Research Module | 374 | 244 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001173 | Martian Research Module | 490 | 348 | 190 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001174 | Asteroid Research Module | 390 | 248 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001175 | Deep Space Research Module | 404 | 294 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001176 | Cryogenic Research Module | 432 | 290 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001177 | Vacuum Research Module | 262 | 242 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001178 | Radiation Shielded Research Module | 318 | 266 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001179 | Microgravity Research Module | 470 | 360 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001180 | Closed Loop Research Module | 356 | 258 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Research_Modules_118.blend) · [Runtime GLB](../../assets/runtime/buildings/Research_Modules_118.glb) · [Actual intact sheet](../../assets/qa/research_modules_118_contact.jpg) · [Condition sheet](../../assets/qa/research_modules_118_states.jpg) · [Distance LOD sheet](../../assets/qa/research_modules_118_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Research_Modules_118_map.png) · [QA manifest](../../assets/qa/research_modules_118_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Generic civilian inert domed/capped/tower atrium architectural shells and annexes, no technical scientific equipment. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001161 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001181 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

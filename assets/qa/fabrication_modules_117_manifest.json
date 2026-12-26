@@ -1,0 +1,1573 @@
+{
+  "pack": "Fabrication Modules 117",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001161",
+      "name": "Orbital Fabrication Module",
+      "geometry_signature": "Orbital stepped main block and slanted side volume",
+      "material": "shared fabrication module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001161 Orbital Fabrication Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001161_MASTER",
+          "triangles": 122,
+          "vertices": 246
+        },
+        "R0": {
+          "object": "BLD-001161_R0",
+          "triangles": 122,
+          "vertices": 246
+        },
+        "R1": {
+          "object": "BLD-001161_R1",
+          "triangles": 102,
+          "vertices": 206
+        },
+        "R2": {
+          "object": "BLD-001161_R2",
+          "triangles": 82,
+          "vertices": 166
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001161_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001161_damaged",
+          "triangles": 88
+        },
+        "ruined": {
+          "object": "BLD-001161_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 122,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.808000087738037,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "534ca7c8e33d3f6b7a2754454d7b344b05a59657980f6585342a02ee397de484"
+        },
+        "R1": {
+          "triangles": 102,
+          "vertices": 206,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.808000087738037,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f2a9ca3af1b0762d05752b10ad391c3b1001bdd103e170b16115d1e25c078766"
+        },
+        "R2": {
+          "triangles": 82,
+          "vertices": 166,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.808000087738037,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d63e6fcbca0a47a157d1a952e5ff6cde9317f58796c6628390db6de5af6165bb"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.340000152587891,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf5b8ec1815a4c715e33126ae1ad7ae1740f5db2d45e98a708ecf8a445670e47"
+        },
+        "damaged": {
+          "triangles": 88,
+          "vertices": 178,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            4.668000221252441,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e6c46d28175650be6e2a76ab1e92cf79f30874091a9d473c6f09c7061fc8335"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -10.5
+          ],
+          "max_meters": [
+            12.5,
+            0.6331207156181335,
+            10.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "495c39f9c5bcab968b8488d6b9ff7b941863490120e3aa26da56de7a71a69ddd"
+        }
+      }
+    },
+    {
+      "id": "BLD-001162",
+      "name": "Lunar Fabrication Module",
+      "geometry_signature": "Lunar broad arched shell and small angular side unit",
+      "material": "shared fabrication module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001162 Lunar Fabrication Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001162_MASTER",
+          "triangles": 202,
+          "vertices": 384
+        },
+        "R0": {
+          "object": "BLD-001162_R0",
+          "triangles": 202,
+          "vertices": 384
+        },
+        "R1": {
+          "object": "BLD-001162_R1",
+          "triangles": 134,
+          "vertices": 260
+        },
+        "R2": {
+          "object": "BLD-001162_R2",
+          "triangles": 106,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001162_frame",
+          "triangles": 220
+        },
+        "damaged": {
+          "object": "BLD-001162_damaged",
+          "triangles": 120
+        },
+        "ruined": {
+          "object": "BLD-001162_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 202,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.440000057220459,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "db5fa1da168070dfdeca6248b1d66d94ca1a8c90fb867f3ef0b60950960ae3d4"
+        },
+        "R1": {
+          "triangles": 134,
+          "vertices": 260,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.440000057220459,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54bf3c8f5087f54a02ea2ad43910a562cfa9efd6c0f3ba157ef724cc8a17eea1"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.440000057220459,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9491aafb931d98c71de90e9c59316bccd9f75225e4563d88f710853de890c082"
+        },
+        "frame": {
+          "triangles": 220,
+          "vertices": 438,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            3.740000009536743,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64e400eacb5fc05edf9084d98f68abf6c49e12f32acc888b9d70fcca9c627ce8"
+        },
+        "damaged": {
+          "triangles": 120,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.440000057220459,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f1dff00f0d738de5b2f5562536c22f902afac57c1aba02a279559be72ef2d8d"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.6715180277824402,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f467a2c9fcaa7fadfd93e07bfefe60f6650d867b117a82a40378201a86677ef3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001163",
+      "name": "Martian Fabrication Module",
+      "geometry_signature": "Martian two opposing slanted roof volumes with small bridge",
+      "material": "shared fabrication module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001163 Martian Fabrication Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001163_MASTER",
+          "triangles": 178,
+          "vertices": 354
+        },
+        "R0": {
+          "object": "BLD-001163_R0",
+          "triangles": 178,
+          "vertices": 354
+        },
+        "R1": {
+          "object": "BLD-001163_R1",
+          "triangles": 126,
+          "vertices": 254
+        },
+        "R2": {
+          "object": "BLD-001163_R2",
+          "triangles": 106,
+          "vertices": 214
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001163_frame",
+          "triangles": 268
+        },
+        "damaged": {
+          "object": "BLD-001163_damaged",
+          "triangles": 122
+        },
+        "ruined": {
+          "object": "BLD-001163_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 178,
+          "vertices": 354,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            5.25600004196167,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c17b67d9dc2d35434a1737d71f116400e40e4d54f81affcee60dd23a4bca5b7"
+        },
+        "R1": {
+          "triangles": 126,
+          "vertices": 254,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            5.25600004196167,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6976a56f2cde777f72afb2d33da8e7093c50f60674a86ab16b3b06c8a0d12d88"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 214,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            5.25600004196167,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f75a8ec37a1531974da7d9110fe20fb33042ca7ad14786a2502c333d0c51c1aa"
+        },
+        "frame": {
+          "triangles": 268,
+          "vertices": 534,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            4.639999866485596,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "99028b5acb0699db8b4192628bee6dfdce2788adbf3c50e6886a48c389dec204"
+        },
+        "damaged": {
+          "triangles": 122,
+          "vertices": 246,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            5.25600004196167,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0025edb2b356d86d14dcff4d30ead4173babedc9d4b8867d22068c9f27081847"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            13.5,
+            0.6311944723129272,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a759f7bfcbeb28010d5b60516d462da427fcfc929e53b1fe4b9f5a19be2e937a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001164",
+      "name": "Asteroid Fabrication Module",
+      "geometry_signature": "Asteroid offset terraced block and rotated arched wing",
+      "material": "shared fabrication module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001164 Asteroid Fabrication Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001164_MASTER",
+          "triangles": 198,
+          "vertices": 384
+        },
+        "R0": {
+          "object": "BLD-001164_R0",
+          "triangles": 198,
+          "vertices": 384
+        },
+        "R1": {
+          "object": "BLD-001164_R1",
+          "triangles": 146,
+          "vertices": 284
+        },
+        "R2": {
+          "object": "BLD-001164_R2",
+          "triangles": 118,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001164_frame",
+          "triangles": 220
+        },
+        "damaged": {
+          "object": "BLD-001164_damaged",
+          "triangles": 120
+        },
+        "ruined": {
+          "object": "BLD-001164_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 198,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            5.760000228881836,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ec5684a7a42d34c36478cee2970233ddc4be98888afaaa42792e3f8be26bb82"
+        },
+        "R1": {
+          "triangles": 146,
+          "vertices": 284,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            5.760000228881836,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac82ba0c109382c67e261454317c655ee1b0f9e4e1a1b4fbd774f3b8cce8e5a8"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            5.760000228881836,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7fef87554f84ead759ff59244106454d8e6fb7fbc55252efcbb3374944318d78"
+        },
+        "frame": {
+          "triangles": 220,
+          "vertices": 438,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            4.739999771118164,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f14563bceee24822b26433f8d7ea022b86374841deab2c74783c364c6854b053"
+        },
+        "damaged": {
+          "triangles": 120,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            5.639999866485596,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8367b687fd3663ca6b46912803938ac1f25bfa2b696b4bbc97af0bbb32f0be2"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -13.0,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.0,
+            0.6655349135398865,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b09ee42dd83f1d3fc0b2f1ac85bc6fe75ef0699736f4af4b5d777c68b1aac8a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001165",
+      "name": "Deep Space Fabrication Module",
+      "geometry_signature": "Deep space double broad arched shells and lower angular annex",
+      "material": "shared fabrication module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001165 Deep Space Fabrication Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001165_MASTER",
+          "triangles": 198,
+          "vertices": 376
+        },
+        "R0": {
+          "object": "BLD-001165_R0",
+          "triangles": 198,
+          "vertices": 376
+        },
+        "R1": {
+          "object": "BLD-001165_R1",
+          "triangles": 162,
+          "vertices": 312
+        },
+        "R2": {
+          "object": "BLD-001165_R2",
+          "triangles": 118,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001165_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001165_damaged",
+          "triangles": 146
+        },
+        "ruined": {
+          "object": "BLD-001165_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 198,
+          "vertices": 376,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.5,
+            5.039999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84c3b4f4c3c102d83f14091af648766817fa09b6941228257250fc35d31efbbb"
+        },
+        "R1": {
+          "triangles": 162,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.5,
+            5.039999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "627bcdbdba042f86ce18a810ca06e3da93cb78aaee0d8064f197a378c1786b03"
+        },
+        "R2": {
+          "triangles": 118,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.5,
+            5.039999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fbeda4f23e3631a98d4849b4c7565536c3ec825914af63b13f9b20a6ada7d719"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.5,
+            4.239999771118164,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0953a3ca099706d3f85acc534e1995c7d7951c7d0bb263a70befd8b4d6ca9463"
+        },
+        "damaged": {
+          "triangles": 146,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.5,
+            5.039999961853027,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4b27229fd8efe3a155cb0c68241e932d48593a1e96975d74b997aa2f8977ebf4"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            14.5,
+            0.6332939863204956,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "75df2b201d7b3512c0db67e31ce097a4f621bac49d5ac033876633e0e0a2dcd3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001166",
+      "name": "Cryogenic Fabrication Module",
+      "geometry_signature": "Cryogenic terraced pale hall with twin rotated wing facades",
+      "material": "shared fabrication module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001166 Cryogenic Fabrication Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001166_MASTER",
+          "triangles": 210,
+          "vertices": 418
+        },
+        "R0": {
+          "object": "BLD-001166_R0",
+          "triangles": 210,
+          "vertices": 418
+        },
+        "R1": {
+          "object": "BLD-001166_R1",
+          "triangles": 158,
+          "vertices": 318
+        },
+        "R2": {
+          "object": "BLD-001166_R2",
+          "triangles": 130,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001166_frame",
+          "triangles": 316
+        },
+        "damaged": {
+          "object": "BLD-001166_damaged",
+          "triangles": 130
+        },
+        "ruined": {
+          "object": "BLD-001166_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 210,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            12.5,
+            5.400000095367432,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b2a4d9f303aa8876a86e52794b9e19b448f4706f0359d395f5c2120ce56eaa6"
+        },
+        "R1": {
+          "triangles": 158,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            12.5,
+            5.400000095367432,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "83016fc7123f551d7991dabb1c3345fae5f5a9950976d86830cf79ad0baef48d"
+        },
+        "R2": {
+          "triangles": 130,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            12.5,
+            5.400000095367432,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9cb805071a1bb21ccd96e13a8d2dafffeaa0c8bf70c5efef7d60e5e4ffdbb766"
+        },
+        "frame": {
+          "triangles": 316,
+          "vertices": 630,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            12.5,
+            4.440000057220459,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2c0058cd446117f687c0ade511c8d654fcc36ee76f97f953f3eee6f62020e0e9"
+        },
+        "damaged": {
+          "triangles": 130,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            12.5,
+            5.28000020980835,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38578a537c1b52971e5d9e8699b8d4d5f26a68edd8e25aefe6d00f68316e3390"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -12.5,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            12.5,
+            0.6622344255447388,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf8e12a97c36be83ad7ac8cf371f9c7958c4d7e906e80e7aba0bbd7006e96c51"
+        }
+      }
+    },
+    {
+      "id": "BLD-001167",
+      "name": "Vacuum Fabrication Module",
+      "geometry_signature": "Vacuum tall long turned barrel roof and low angular wing",
+      "material": "shared fabrication module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001167 Vacuum Fabrication Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001167_MASTER",
+          "triangles": 180,
+          "vertices": 346
+        },
+        "R0": {
+          "object": "BLD-001167_R0",
+          "triangles": 180,
+          "vertices": 346
+        },
+        "R1": {
+          "object": "BLD-001167_R1",
+          "triangles": 144,
+          "vertices": 282
+        },
+        "R2": {
+          "object": "BLD-001167_R2",
+          "triangles": 116,
+          "vertices": 230
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001167_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001167_damaged",
+          "triangles": 130
+        },
+        "ruined": {
+          "object": "BLD-001167_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 180,
+          "vertices": 346,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.28000020980835,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5b1ba0f14392c04d3080f325f9b65a2a5a975726aa8ebbcb013b03c33eca20a0"
+        },
+        "R1": {
+          "triangles": 144,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.28000020980835,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba97fb9eed38456177a71bc5922b3929b00811b2c9b8881e4dbb4fc992217a62"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 230,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.28000020980835,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cfdf9951a05ff0f8db4bc1c7223be27e0e5db8e207455da57652cd88fd03e20f"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            4.440000057220459,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18f6fd4cd0f7240c8661e4912b0317b0328cf1bb1b9d2ecb73a06a7ec5bb42a2"
+        },
+        "damaged": {
+          "triangles": 130,
+          "vertices": 254,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            5.28000020980835,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97885b881799572ff8ee5cac317bd09adc0c064827f2e45233dc0833ac94c58c"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -13.5,
+            0.0,
+            -11.0
+          ],
+          "max_meters": [
+            13.5,
+            0.6329637169837952,
+            11.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6bdf1988f39b3f4e4dece2a2f147f0589da1302980f9f1c378753cd24b281199"
+        }
+      }
+    },
+    {
+      "id": "BLD-001168",
+      "name": "Radiation Shielded Fabrication Module",
+      "geometry_signature": "Radiation shielded catalog identity, generic opaque terraced shell only",
+      "material": "shared fabrication module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001168 Radiation Shielded Fabrication Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001168_MASTER",
+          "triangles": 200,
+          "vertices": 394
+        },
+        "R0": {
+          "object": "BLD-001168_R0",
+          "triangles": 200,
+          "vertices": 394
+        },
+        "R1": {
+          "object": "BLD-001168_R1",
+          "triangles": 148,
+          "vertices": 294
+        },
+        "R2": {
+          "object": "BLD-001168_R2",
+          "triangles": 128,
+          "vertices": 254
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001168_frame",
+          "triangles": 220
+        },
+        "damaged": {
+          "object": "BLD-001168_damaged",
+          "triangles": 112
+        },
+        "ruined": {
+          "object": "BLD-001168_ruined",
+          "triangles": 136
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 200,
+          "vertices": 394,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            5.639999866485596,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e2b72d31f0873541c807b55bff1bc7ecb52115446a3ab68ada5e2255148f26ef"
+        },
+        "R1": {
+          "triangles": 148,
+          "vertices": 294,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            5.639999866485596,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d3141b11c16fd6d128d941798e1578ca1768f9a45eadd5c801c27efade0fb3b"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 254,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            5.639999866485596,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7fb170ab2b0779be66f9fa08801552bfbfed7a90300568c4cd490885b35dceb6"
+        },
+        "frame": {
+          "triangles": 220,
+          "vertices": 438,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            4.639999866485596,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d480a097cdc5b4852e8aeeaac8430962b642a6feb8c9bd95a10ac2bc77df5bfb"
+        },
+        "damaged": {
+          "triangles": 112,
+          "vertices": 222,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            5.519999980926514,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a239e506cdff8fb07f60ca9297514e8484c0a1d3f2e3a2ac2d94eea8c1eefbfa"
+        },
+        "ruined": {
+          "triangles": 136,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.0
+          ],
+          "max_meters": [
+            14.0,
+            0.6532948017120361,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "81887250dfed461bf7fd63b41f59566b16dc6ab00d1c8c4d5de337699bf8ad28"
+        }
+      }
+    },
+    {
+      "id": "BLD-001169",
+      "name": "Microgravity Fabrication Module",
+      "geometry_signature": "Microgravity rotated step and slant wings plus low arched front volume",
+      "material": "shared fabrication module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001169 Microgravity Fabrication Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001169_MASTER",
+          "triangles": 166,
+          "vertices": 328
+        },
+        "R0": {
+          "object": "BLD-001169_R0",
+          "triangles": 166,
+          "vertices": 328
+        },
+        "R1": {
+          "object": "BLD-001169_R1",
+          "triangles": 146,
+          "vertices": 288
+        },
+        "R2": {
+          "object": "BLD-001169_R2",
+          "triangles": 110,
+          "vertices": 220
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001169_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001169_damaged",
+          "triangles": 130
+        },
+        "ruined": {
+          "object": "BLD-001169_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 166,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            5.239999771118164,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d818d7d8bab1f391a5e7ebf11f88ef6d0916be24f2e7f5ebf64eedf04f1b45c"
+        },
+        "R1": {
+          "triangles": 146,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            5.239999771118164,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49fbcfec36eab6925bc7aacabff9946d91fc894de495f88e5cd738049d1cbb4e"
+        },
+        "R2": {
+          "triangles": 110,
+          "vertices": 220,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            5.239999771118164,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e397e675a5ce4e34e4f2ea7f4cb8a5b2160ee3b61d7311064e635fe6d3e0ad62"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            4.739999771118164,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc3cda98fa8e394e5d2c8991b35171a83cd60aaf88e02d73a037df9048bec42e"
+        },
+        "damaged": {
+          "triangles": 130,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            5.099999904632568,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d1539f72681ad0cf53484f85971880e1ddffe6b9a6d5ee23f2dffd7cd49cba35"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -11.5
+          ],
+          "max_meters": [
+            14.0,
+            0.6282030940055847,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00c7893d01134ae535578e942d1a585d660ed5d79f6e42e4f3f18c742a0c93db"
+        }
+      }
+    },
+    {
+      "id": "BLD-001170",
+      "name": "Closed Loop Fabrication Module",
+      "geometry_signature": "Closed loop U-shaped barrel and stepped varied wings around courtyard",
+      "material": "shared fabrication module natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001170 Closed Loop Fabrication Module",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001170_MASTER",
+          "triangles": 212,
+          "vertices": 410
+        },
+        "R0": {
+          "object": "BLD-001170_R0",
+          "triangles": 212,
+          "vertices": 410
+        },
+        "R1": {
+          "object": "BLD-001170_R1",
+          "triangles": 176,
+          "vertices": 346
+        },
+        "R2": {
+          "object": "BLD-001170_R2",
+          "triangles": 140,
+          "vertices": 278
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001170_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001170_damaged",
+          "triangles": 138
+        },
+        "ruined": {
+          "object": "BLD-001170_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 212,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            5.519999980926514,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b7840f640ff8e7da543e128e24db2723bb39e7432573452e37d19ba74b113cf4"
+        },
+        "R1": {
+          "triangles": 176,
+          "vertices": 346,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            5.519999980926514,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73d0e6c1e8d84f95873064f8aea157bf662f7a647236439969d3ae670addc862"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 278,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            5.519999980926514,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c995ce6ec8e1e3787a8d90aaf1ad30057c249cd3043cf49f19ace16aeef94853"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            4.639999866485596,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4997ab25360010fa5bd99e510d7663736bb2cdb56c9dece32dcd9a3c9746cc40"
+        },
+        "damaged": {
+          "triangles": 138,
+          "vertices": 270,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            5.519999980926514,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "125cda33d8038643dd9b5e7ed0fc9eb2e7cfd2daa9e29c495a07142b0d7ef2a8"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -14.0,
+            0.0,
+            -12.5
+          ],
+          "max_meters": [
+            14.0,
+            0.630954921245575,
+            12.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51dcf2026097bfbea163d7627ba1fd9a3593579d98918c7872152f866bf41336"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 29 x 25 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001161\u2013001170",
+    "design_scope": "Speculative inert civilian exterior art and generic terrain/architectural shell silhouettes only; no process equipment, pressure/shielding design, hazardous processing, propulsion, weapons, interiors, gameplay or operational engineering."
+  },
+  "map_atlas": {
+    "file": "Fabrication_Modules_117_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001161": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001162": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001163": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001164": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001165": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001166": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001167": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001168": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001169": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001170": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
