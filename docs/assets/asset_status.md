@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 200.** 1200 named runtime meshes, plus 200 transparent map icons (all 200 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 210.** 1260 named runtime meshes, plus 210 transparent map icons (all 210 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 2. Combined primary asset count: 202.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 2. Combined primary asset count: 212.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 ## ✅ Created primary exterior shells (Batch 001)
 
@@ -385,6 +385,24 @@
 
 [Blender source](../../assets/blender/buildings/Mineral_Workshops_020.blend) · [Runtime GLB](../../assets/runtime/buildings/Mineral_Workshops_020.glb) · [Actual intact contact sheet](../../assets/qa/mineral_workshops_020_contact.jpg) · [Actual condition sheet](../../assets/qa/mineral_workshops_020_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Mineral_Workshops_020_map.png) · [QA manifest](../../assets/qa/mineral_workshops_020_manifest.json) · [Authoring script](../../assets/authoring/mineral_workshops_020.py) · [State QA render](../../assets/authoring/render_mineral_workshops_020_states.py). 10 primary assets; R0 572–2132 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
+
+## ✅ Created primary exterior shells (Batch 021: Metallurgy Furnace 021)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000201 | Copper Smelting Furnace | 724 | 190 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000202 | Tin Smelting Furnace | 810 | 294 | 218 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000203 | Bronze Smelting Furnace | 1086 | 292 | 192 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000204 | Iron Smelting Furnace | 1690 | 680 | 358 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000205 | Steel Smelting Furnace | 778 | 742 | 418 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000206 | Lead Smelting Furnace | 1498 | 712 | 382 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000207 | Zinc Smelting Furnace | 1082 | 242 | 190 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000208 | Silver Smelting Furnace | 1360 | 536 | 310 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000209 | Gold Smelting Furnace | 1336 | 600 | 384 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000210 | Aluminum Smelting Furnace | 1116 | 1048 | 460 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Metallurgy_Furnace_021.blend) · [Runtime GLB](../../assets/runtime/buildings/Metallurgy_Furnace_021.glb) · [Actual intact contact sheet](../../assets/qa/metallurgy_furnace_021_contact.jpg) · [Actual condition sheet](../../assets/qa/metallurgy_furnace_021_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Metallurgy_Furnace_021_map.png) · [QA manifest](../../assets/qa/metallurgy_furnace_021_manifest.json) · [Authoring script](../../assets/authoring/metallurgy_furnace_021.py) · [State QA render](../../assets/authoring/render_metallurgy_furnace_021_states.py). 10 primary assets; R0 724–1690 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
+
 ## Verification and next step
 
-All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000201 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000211 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

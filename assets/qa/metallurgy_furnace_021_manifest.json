@@ -1,0 +1,1564 @@
+{
+  "pack": "Metallurgy Furnace 021",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-000201",
+      "name": "Copper Smelting Furnace",
+      "geometry_signature": "outdoor copper-metal courtyard shelter and opaque clay volume",
+      "material": "shared metallurgy exterior atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000201 Copper Smelting Furnace",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000201_MASTER",
+          "triangles": 736,
+          "vertices": 1384
+        },
+        "R0": {
+          "object": "BLD-000201_R0",
+          "triangles": 724,
+          "vertices": 1360
+        },
+        "R1": {
+          "object": "BLD-000201_R1",
+          "triangles": 190,
+          "vertices": 362
+        },
+        "R2": {
+          "object": "BLD-000201_R2",
+          "triangles": 156,
+          "vertices": 296
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000201_frame",
+          "triangles": 108
+        },
+        "damaged": {
+          "object": "BLD-000201_damaged",
+          "triangles": 190
+        },
+        "ruined": {
+          "object": "BLD-000201_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 724,
+          "vertices": 1360,
+          "materials": 1,
+          "min_meters": [
+            -3.390451669692993,
+            -0.008726638741791248,
+            -2.4747931957244873
+          ],
+          "max_meters": [
+            3.4388887882232666,
+            2.7853147983551025,
+            2.451918125152588
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2fdb39831b931023d870107775cdbb595c872d476ac90a22bf516f4226eb14ce"
+        },
+        "R1": {
+          "triangles": 190,
+          "vertices": 362,
+          "materials": 1,
+          "min_meters": [
+            -3.234818458557129,
+            -0.008726638741791248,
+            -2.3619115352630615
+          ],
+          "max_meters": [
+            3.2348477840423584,
+            2.7858197689056396,
+            2.3612442016601562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cce3f29efec876c03a4b142ac9c3fd23bb135456e0a2727d5968b2c50247b2ca"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 296,
+          "materials": 1,
+          "min_meters": [
+            -3.234818458557129,
+            -0.008726638741791248,
+            -2.3619115352630615
+          ],
+          "max_meters": [
+            3.2348477840423584,
+            2.7858197689056396,
+            2.3612442016601562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f4defe4239c289b41ff1a10a7780614a13b544d6c6aad5c78ac7c7670c3622f5"
+        },
+        "frame": {
+          "triangles": 108,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -3.234818458557129,
+            -0.008726638741791248,
+            -2.3619115352630615
+          ],
+          "max_meters": [
+            3.2348477840423584,
+            2.4434144496917725,
+            2.3612442016601562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aaddedd515990593b241484463a4b6bce51f675d15389a3dec32f5a8d03f33cb"
+        },
+        "damaged": {
+          "triangles": 190,
+          "vertices": 362,
+          "materials": 1,
+          "min_meters": [
+            -3.234818458557129,
+            -0.008726638741791248,
+            -2.3619115352630615
+          ],
+          "max_meters": [
+            3.2348477840423584,
+            2.7858197689056396,
+            2.3612442016601562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d3463be159932ee5cd203df7515ba3b06535b53fc6ee9923c8cb8b92950f139"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -2.904818534851074,
+            -0.008726638741791248,
+            -2.0304114818573
+          ],
+          "max_meters": [
+            2.9048478603363037,
+            0.39485839009284973,
+            2.0297441482543945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "24091c9b9f9b90b45ca6db73fc9e39598ecebb51f3672a89c1cd8698671bc704"
+        }
+      }
+    },
+    {
+      "id": "BLD-000202",
+      "name": "Tin Smelting Furnace",
+      "geometry_signature": "compact rectangular tin craft facade",
+      "material": "shared metallurgy exterior atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000202 Tin Smelting Furnace",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000202_MASTER",
+          "triangles": 918,
+          "vertices": 1742
+        },
+        "R0": {
+          "object": "BLD-000202_R0",
+          "triangles": 810,
+          "vertices": 1538
+        },
+        "R1": {
+          "object": "BLD-000202_R1",
+          "triangles": 294,
+          "vertices": 570
+        },
+        "R2": {
+          "object": "BLD-000202_R2",
+          "triangles": 218,
+          "vertices": 424
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000202_frame",
+          "triangles": 180
+        },
+        "damaged": {
+          "object": "BLD-000202_damaged",
+          "triangles": 192
+        },
+        "ruined": {
+          "object": "BLD-000202_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 810,
+          "vertices": 1538,
+          "materials": 1,
+          "min_meters": [
+            -3.1952860355377197,
+            -0.013369006104767323,
+            -2.4455535411834717
+          ],
+          "max_meters": [
+            3.1687896251678467,
+            3.2850000858306885,
+            2.3242897987365723
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a06f7abe715d28220b59d62792e071208358f6414801410c2da5e371bf074c83"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 570,
+          "materials": 1,
+          "min_meters": [
+            -2.9934232234954834,
+            -0.013369006104767323,
+            -2.439211368560791
+          ],
+          "max_meters": [
+            2.9931893348693848,
+            3.2850000858306885,
+            2.232617139816284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "46fcf91534a44a99ff0d582100e39f1ea4fa55c96f433bacdd8e2a9e5ce840b1"
+        },
+        "R2": {
+          "triangles": 218,
+          "vertices": 424,
+          "materials": 1,
+          "min_meters": [
+            -2.9934232234954834,
+            -0.013369006104767323,
+            -2.439211368560791
+          ],
+          "max_meters": [
+            2.9931893348693848,
+            3.2850000858306885,
+            2.232617139816284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5100f465f734eda5dd00e764b10cd2a2a536ad844efa083f37e4ab96930b2f44"
+        },
+        "frame": {
+          "triangles": 180,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -2.9934232234954834,
+            -0.013369006104767323,
+            -2.2342960834503174
+          ],
+          "max_meters": [
+            2.9931893348693848,
+            2.5225913524627686,
+            2.232617139816284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29cd2f976c6ccabf47eaddd692e4ae55583598fb9f144180896a8f6ae4f6a5b2"
+        },
+        "damaged": {
+          "triangles": 192,
+          "vertices": 378,
+          "materials": 1,
+          "min_meters": [
+            -2.9934232234954834,
+            -0.013369006104767323,
+            -2.439211368560791
+          ],
+          "max_meters": [
+            2.9931893348693848,
+            3.2850000858306885,
+            2.232617139816284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4926e8cec1ed5f5808c456c8dc1ac4b3ee9941093cd47e39352f3420a949cf2a"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -2.6884233951568604,
+            -0.013369006104767323,
+            -1.9222960472106934
+          ],
+          "max_meters": [
+            2.6881892681121826,
+            0.39803430438041687,
+            1.9206172227859497
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e61849ab6d06533072ae75792e6d4661cef46acab6f33ceb19073c124ec031dc"
+        }
+      }
+    },
+    {
+      "id": "BLD-000203",
+      "name": "Bronze Smelting Furnace",
+      "geometry_signature": "bronze courtyard with domed exterior silhouette",
+      "material": "shared metallurgy exterior atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000203 Bronze Smelting Furnace",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000203_MASTER",
+          "triangles": 2130,
+          "vertices": 4272
+        },
+        "R0": {
+          "object": "BLD-000203_R0",
+          "triangles": 1086,
+          "vertices": 2112
+        },
+        "R1": {
+          "object": "BLD-000203_R1",
+          "triangles": 292,
+          "vertices": 566
+        },
+        "R2": {
+          "object": "BLD-000203_R2",
+          "triangles": 192,
+          "vertices": 368
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000203_frame",
+          "triangles": 108
+        },
+        "damaged": {
+          "object": "BLD-000203_damaged",
+          "triangles": 276
+        },
+        "ruined": {
+          "object": "BLD-000203_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1086,
+          "vertices": 2112,
+          "materials": 1,
+          "min_meters": [
+            -3.6811535358428955,
+            -0.019092300906777382,
+            -2.6793947219848633
+          ],
+          "max_meters": [
+            3.7373249530792236,
+            2.8427982330322266,
+            2.6765687465667725
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b143980b47808e89973db4744600c04882e86844ca4b02dcaac18415c391189"
+        },
+        "R1": {
+          "triangles": 292,
+          "vertices": 566,
+          "materials": 1,
+          "min_meters": [
+            -3.5038883686065674,
+            -0.019092300906777382,
+            -2.5891478061676025
+          ],
+          "max_meters": [
+            3.500225067138672,
+            2.826709508895874,
+            2.5893707275390625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2281ef738ad419728e9617412c9b33f609d34019d5822a9f939c0dbd34e6803c"
+        },
+        "R2": {
+          "triangles": 192,
+          "vertices": 368,
+          "materials": 1,
+          "min_meters": [
+            -3.5038883686065674,
+            -0.019092300906777382,
+            -2.5891478061676025
+          ],
+          "max_meters": [
+            3.500225067138672,
+            2.8228559494018555,
+            2.5893707275390625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "04ea45cb66975cbe72d6dea8867c887b02ce330ccee6b1f2a0a3c7cccba5494b"
+        },
+        "frame": {
+          "triangles": 108,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -3.5038883686065674,
+            -0.019092300906777382,
+            -2.5891478061676025
+          ],
+          "max_meters": [
+            3.500225067138672,
+            2.502760887145996,
+            2.5893707275390625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d6cd4f0430440981f3f5df277be2fa0bbc6c3ba1b6d17a20e05993fcee1e4ee"
+        },
+        "damaged": {
+          "triangles": 276,
+          "vertices": 534,
+          "materials": 1,
+          "min_meters": [
+            -3.5038883686065674,
+            -0.019092300906777382,
+            -2.5891478061676025
+          ],
+          "max_meters": [
+            3.500225067138672,
+            2.826709508895874,
+            2.5893707275390625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e918c6e688c5227d5c31eccb73fb86f4037c7e7964685712348a993149fe8b4a"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -3.143888473510742,
+            -0.019092300906777382,
+            -2.2251477241516113
+          ],
+          "max_meters": [
+            3.1402251720428467,
+            0.398870587348938,
+            2.2253706455230713
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3af88976d9c83e34c9dff0502d87d3f9f39d6c4fee21263016ff5043c7db1775"
+        }
+      }
+    },
+    {
+      "id": "BLD-000204",
+      "name": "Iron Smelting Furnace",
+      "geometry_signature": "taller iron works masonry and exterior chimney",
+      "material": "shared metallurgy exterior atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000204 Iron Smelting Furnace",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000204_MASTER",
+          "triangles": 2418,
+          "vertices": 5030
+        },
+        "R0": {
+          "object": "BLD-000204_R0",
+          "triangles": 1690,
+          "vertices": 3374
+        },
+        "R1": {
+          "object": "BLD-000204_R1",
+          "triangles": 680,
+          "vertices": 1340
+        },
+        "R2": {
+          "object": "BLD-000204_R2",
+          "triangles": 358,
+          "vertices": 698
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000204_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-000204_damaged",
+          "triangles": 664
+        },
+        "ruined": {
+          "object": "BLD-000204_ruined",
+          "triangles": 72
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1690,
+          "vertices": 3374,
+          "materials": 1,
+          "min_meters": [
+            -5.036816120147705,
+            -0.01604319177567959,
+            -3.869497776031494
+          ],
+          "max_meters": [
+            5.0246806144714355,
+            6.909999847412109,
+            3.869372606277466
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f86eb559edd532b6c2d65ac9b3d031f705d01dc5ae61eee3509f1f2c8e6f3cfa"
+        },
+        "R1": {
+          "triangles": 680,
+          "vertices": 1340,
+          "materials": 1,
+          "min_meters": [
+            -5.0,
+            -0.01604319177567959,
+            -3.700000047683716
+          ],
+          "max_meters": [
+            5.0,
+            6.909999847412109,
+            3.700000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "16e16eddbf59aa722ab228b669fa7943ab22676889535b4cd3cf2deef80f29b1"
+        },
+        "R2": {
+          "triangles": 358,
+          "vertices": 698,
+          "materials": 1,
+          "min_meters": [
+            -5.0,
+            -0.01604319177567959,
+            -3.700000047683716
+          ],
+          "max_meters": [
+            5.0,
+            6.909999847412109,
+            3.700000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "682121fe83be5e3c10d1dc5add324f2f2bd80379c3e902d06ec32b23f40bd644"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -4.822248458862305,
+            -0.01604319177567959,
+            -3.3890106678009033
+          ],
+          "max_meters": [
+            4.847598075866699,
+            3.50195050239563,
+            3.3916471004486084
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a4b9d7b1e6532577349a0d6ec4f14b017433330368ec240bf8e8e07e64e7b9d9"
+        },
+        "damaged": {
+          "triangles": 664,
+          "vertices": 1310,
+          "materials": 1,
+          "min_meters": [
+            -5.0,
+            -0.01604319177567959,
+            -3.700000047683716
+          ],
+          "max_meters": [
+            5.0,
+            6.909999847412109,
+            3.700000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e269dfe9330514629180692a4f288d6a3c9ac4885e13429c2a4699d502ac269d"
+        },
+        "ruined": {
+          "triangles": 72,
+          "vertices": 138,
+          "materials": 1,
+          "min_meters": [
+            -4.322248458862305,
+            -0.05649365484714508,
+            -2.908010721206665
+          ],
+          "max_meters": [
+            4.347598075866699,
+            0.9361079335212708,
+            2.910646915435791
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "396c64331d6e5d23d357299c2b01abf3e7f0bccd72ebbb22c5917726b7461e38"
+        }
+      }
+    },
+    {
+      "id": "BLD-000205",
+      "name": "Steel Smelting Furnace",
+      "geometry_signature": "broad modern stepped steelworks exterior",
+      "material": "shared metallurgy exterior atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000205 Steel Smelting Furnace",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000205_MASTER",
+          "triangles": 2074,
+          "vertices": 3920
+        },
+        "R0": {
+          "object": "BLD-000205_R0",
+          "triangles": 778,
+          "vertices": 1520
+        },
+        "R1": {
+          "object": "BLD-000205_R1",
+          "triangles": 742,
+          "vertices": 1460
+        },
+        "R2": {
+          "object": "BLD-000205_R2",
+          "triangles": 418,
+          "vertices": 816
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000205_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-000205_damaged",
+          "triangles": 724
+        },
+        "ruined": {
+          "object": "BLD-000205_ruined",
+          "triangles": 60
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 778,
+          "vertices": 1520,
+          "materials": 1,
+          "min_meters": [
+            -7.408160209655762,
+            -0.012648701667785645,
+            -5.449999809265137
+          ],
+          "max_meters": [
+            7.413154125213623,
+            7.349999904632568,
+            5.449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb0d7aeaf3f7016a477c6de2708dc479d6e32edb7f3b278b7eaee92192cefb21"
+        },
+        "R1": {
+          "triangles": 742,
+          "vertices": 1460,
+          "materials": 1,
+          "min_meters": [
+            -7.408160209655762,
+            -0.012648701667785645,
+            -5.449999809265137
+          ],
+          "max_meters": [
+            7.413154125213623,
+            7.349999904632568,
+            5.449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "da77f54838c304984725a7c276db5c63b096c67bbafdeea28b685c3cf985c468"
+        },
+        "R2": {
+          "triangles": 418,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -7.408160209655762,
+            -0.012648701667785645,
+            -5.449999809265137
+          ],
+          "max_meters": [
+            7.413154125213623,
+            7.349999904632568,
+            5.449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57e75f23ae123b6de111edda8ab467d7917b9ab626ae98864422bc0cc2e44956"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -7.408160209655762,
+            -0.012648701667785645,
+            -4.943550109863281
+          ],
+          "max_meters": [
+            7.413154125213623,
+            4.706623554229736,
+            4.944737911224365
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6768f60475ca769d3bb23cededc55e28473cd0f1b5b042ad5a2fe5960d6c34d6"
+        },
+        "damaged": {
+          "triangles": 724,
+          "vertices": 1424,
+          "materials": 1,
+          "min_meters": [
+            -7.408160209655762,
+            -0.012648701667785645,
+            -4.943550109863281
+          ],
+          "max_meters": [
+            7.413154125213623,
+            7.349999904632568,
+            5.449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5213805f604bfd8878d5962bef49cc661f8d15738e71b468b04ddd83638a243b"
+        },
+        "ruined": {
+          "triangles": 60,
+          "vertices": 120,
+          "materials": 1,
+          "min_meters": [
+            -6.638160228729248,
+            -0.012648701667785645,
+            -4.235049724578857
+          ],
+          "max_meters": [
+            6.643154144287109,
+            0.9488629102706909,
+            4.2362380027771
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21407b9ddd48a72abb0f0d5b02c21f6a74496560249b50f7a7f161851ce4aea7"
+        }
+      }
+    },
+    {
+      "id": "BLD-000206",
+      "name": "Lead Smelting Furnace",
+      "geometry_signature": "closed weathered rectangular lead works shell",
+      "material": "shared metallurgy exterior atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000206 Lead Smelting Furnace",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000206_MASTER",
+          "triangles": 1658,
+          "vertices": 3146
+        },
+        "R0": {
+          "object": "BLD-000206_R0",
+          "triangles": 1498,
+          "vertices": 2870
+        },
+        "R1": {
+          "object": "BLD-000206_R1",
+          "triangles": 712,
+          "vertices": 1400
+        },
+        "R2": {
+          "object": "BLD-000206_R2",
+          "triangles": 382,
+          "vertices": 748
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000206_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-000206_damaged",
+          "triangles": 712
+        },
+        "ruined": {
+          "object": "BLD-000206_ruined",
+          "triangles": 72
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1498,
+          "vertices": 2870,
+          "materials": 1,
+          "min_meters": [
+            -4.708884239196777,
+            -0.011912299320101738,
+            -3.5179309844970703
+          ],
+          "max_meters": [
+            4.712536334991455,
+            5.309999942779541,
+            3.611992597579956
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d1866bbe15c6ec1f660182eb260124c8086a88e52a043fb5d128357a77b87cf2"
+        },
+        "R1": {
+          "triangles": 712,
+          "vertices": 1400,
+          "materials": 1,
+          "min_meters": [
+            -4.713273525238037,
+            -0.011912299320101738,
+            -3.51655650138855
+          ],
+          "max_meters": [
+            4.717395305633545,
+            5.309999942779541,
+            3.6118550300598145
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e2b77447de3d7b95c2e61d28493301088e1422e7ab96b246b7f89f0c136da0eb"
+        },
+        "R2": {
+          "triangles": 382,
+          "vertices": 748,
+          "materials": 1,
+          "min_meters": [
+            -4.711291313171387,
+            -0.011912299320101738,
+            -3.5172035694122314
+          ],
+          "max_meters": [
+            4.713867664337158,
+            5.309999942779541,
+            3.5075390338897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3aa0ce138ee50efb1bed35b5fb287ee6d5ac338330c1098a6738b159f6293a2"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -4.465923309326172,
+            -0.011912299320101738,
+            -3.107645273208618
+          ],
+          "max_meters": [
+            4.465237617492676,
+            3.386925458908081,
+            3.113675594329834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "477bdf4c3ddcfd383d45d3b1d0b5c2a4fd3581fc2a811b545c4fa089b006d36a"
+        },
+        "damaged": {
+          "triangles": 712,
+          "vertices": 1400,
+          "materials": 1,
+          "min_meters": [
+            -4.713273525238037,
+            -0.011912299320101738,
+            -3.51655650138855
+          ],
+          "max_meters": [
+            4.717395305633545,
+            5.309999942779541,
+            3.6118550300598145
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc6c71054b5342485c823e50ff86784a2dc38614a135090f66827f961ec49bf2"
+        },
+        "ruined": {
+          "triangles": 72,
+          "vertices": 138,
+          "materials": 1,
+          "min_meters": [
+            -4.005923271179199,
+            -0.07592256367206573,
+            -2.6656453609466553
+          ],
+          "max_meters": [
+            4.005237579345703,
+            0.9076841473579407,
+            2.671675682067871
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b1bd7ad82a62e3abb0bf34c2e3d8ece00e6f115d1fd752ddd08fc114a0fdedbd"
+        }
+      }
+    },
+    {
+      "id": "BLD-000207",
+      "name": "Zinc Smelting Furnace",
+      "geometry_signature": "twin exterior zinc vessel silhouettes under canopy",
+      "material": "shared metallurgy exterior atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000207 Zinc Smelting Furnace",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000207_MASTER",
+          "triangles": 1094,
+          "vertices": 2052
+        },
+        "R0": {
+          "object": "BLD-000207_R0",
+          "triangles": 1082,
+          "vertices": 2028
+        },
+        "R1": {
+          "object": "BLD-000207_R1",
+          "triangles": 242,
+          "vertices": 460
+        },
+        "R2": {
+          "object": "BLD-000207_R2",
+          "triangles": 190,
+          "vertices": 360
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000207_frame",
+          "triangles": 108
+        },
+        "damaged": {
+          "object": "BLD-000207_damaged",
+          "triangles": 242
+        },
+        "ruined": {
+          "object": "BLD-000207_ruined",
+          "triangles": 72
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1082,
+          "vertices": 2028,
+          "materials": 1,
+          "min_meters": [
+            -5.03701639175415,
+            -0.014630770310759544,
+            -3.9250001907348633
+          ],
+          "max_meters": [
+            5.065646171569824,
+            3.6617579460144043,
+            3.5350241661071777
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "15032bab1e133713d218acdc1dbed134fd8d6870d7bf1082f7de554c1fb298b3"
+        },
+        "R1": {
+          "triangles": 242,
+          "vertices": 460,
+          "materials": 1,
+          "min_meters": [
+            -4.900000095367432,
+            -0.014630770310759544,
+            -3.9250001907348633
+          ],
+          "max_meters": [
+            4.900000095367432,
+            3.6715145111083984,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0a194f6ab1daa9a4cd5f959f24d9d2bf2e9aca136df70fe039f2dac8486eea10"
+        },
+        "R2": {
+          "triangles": 190,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -4.900000095367432,
+            -0.014630770310759544,
+            -3.924999952316284
+          ],
+          "max_meters": [
+            4.900000095367432,
+            3.649484872817993,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "881ef361e53f9a4504796d0d960b980bb1a8c958ad6177ffd0a6c26888f94fdc"
+        },
+        "frame": {
+          "triangles": 108,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -4.840099334716797,
+            -0.014630770310759544,
+            -3.427642822265625
+          ],
+          "max_meters": [
+            4.845244884490967,
+            3.3268182277679443,
+            3.421816825866699
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a543bea3d7f31f4219b7405be308761f48595cb54d8468ba73528ba027c42d5c"
+        },
+        "damaged": {
+          "triangles": 242,
+          "vertices": 460,
+          "materials": 1,
+          "min_meters": [
+            -4.900000095367432,
+            -0.014630770310759544,
+            -3.9250001907348633
+          ],
+          "max_meters": [
+            4.900000095367432,
+            3.6715145111083984,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70d5871dde76bbf5e1a76c394dac0464e30acbd50e068901a77b717147c65c81"
+        },
+        "ruined": {
+          "triangles": 72,
+          "vertices": 138,
+          "materials": 1,
+          "min_meters": [
+            -4.340099334716797,
+            -0.13002581894397736,
+            -2.940142869949341
+          ],
+          "max_meters": [
+            4.345244884490967,
+            0.9113354086875916,
+            2.934316635131836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d5a1fcb482be7a0354ef3b1b04a1edda32a1867e0393d1b0abc65c385a70872f"
+        }
+      }
+    },
+    {
+      "id": "BLD-000208",
+      "name": "Silver Smelting Furnace",
+      "geometry_signature": "smaller silver craft hall and round annex",
+      "material": "shared metallurgy exterior atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000208 Silver Smelting Furnace",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000208_MASTER",
+          "triangles": 2022,
+          "vertices": 4190
+        },
+        "R0": {
+          "object": "BLD-000208_R0",
+          "triangles": 1360,
+          "vertices": 2708
+        },
+        "R1": {
+          "object": "BLD-000208_R1",
+          "triangles": 536,
+          "vertices": 1052
+        },
+        "R2": {
+          "object": "BLD-000208_R2",
+          "triangles": 310,
+          "vertices": 602
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000208_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000208_damaged",
+          "triangles": 520
+        },
+        "ruined": {
+          "object": "BLD-000208_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1360,
+          "vertices": 2708,
+          "materials": 1,
+          "min_meters": [
+            -4.00794792175293,
+            0.010952548123896122,
+            -3.21809458732605
+          ],
+          "max_meters": [
+            4.044703483581543,
+            4.110373020172119,
+            3.2190868854522705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d0031759009cf3efbd4d22a63b171ae141174c3b9dead235f2e66b95f6402ce8"
+        },
+        "R1": {
+          "triangles": 536,
+          "vertices": 1052,
+          "materials": 1,
+          "min_meters": [
+            -3.950000047683716,
+            0.010952548123896122,
+            -3.049999952316284
+          ],
+          "max_meters": [
+            3.950000047683716,
+            4.115684509277344,
+            3.049999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc4921a9ca391b21d4cd6b9c4cb5f62b8da5ccc17ffbdfbc899dc9ab2e6ff191"
+        },
+        "R2": {
+          "triangles": 310,
+          "vertices": 602,
+          "materials": 1,
+          "min_meters": [
+            -3.950000047683716,
+            0.010952548123896122,
+            -3.049999952316284
+          ],
+          "max_meters": [
+            3.950000047683716,
+            4.105892658233643,
+            3.049999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a9a20cfb0e342db2445de0fa2c188d0c796aa43e1cd56afdf129a7daa77ec72"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.8386499881744385,
+            0.010952548123896122,
+            -2.811044454574585
+          ],
+          "max_meters": [
+            3.85219144821167,
+            2.909224271774292,
+            2.8042070865631104
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8f60f6b88044aba0101d8cd1ab82f025f696dd0ca7e327b1cd5cab6e5760347d"
+        },
+        "damaged": {
+          "triangles": 520,
+          "vertices": 1022,
+          "materials": 1,
+          "min_meters": [
+            -3.950000047683716,
+            0.010952548123896122,
+            -3.049999952316284
+          ],
+          "max_meters": [
+            3.950000047683716,
+            4.007919788360596,
+            3.049999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "43bf753032856ff3fe71057c5f57997471133c38575ca835c88f29c4609ae5a4"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -3.443650007247925,
+            0.010952548123896122,
+            -2.4145445823669434
+          ],
+          "max_meters": [
+            3.4571914672851562,
+            0.3931363523006439,
+            2.4077072143554688
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1696123b38acc5013d88372f6af2f87839bcac5d4e022e41636bea69ab95ad64"
+        }
+      }
+    },
+    {
+      "id": "BLD-000209",
+      "name": "Gold Smelting Furnace",
+      "geometry_signature": "compact stone gold craft exterior with screened court",
+      "material": "shared metallurgy exterior atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000209 Gold Smelting Furnace",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000209_MASTER",
+          "triangles": 1496,
+          "vertices": 2832
+        },
+        "R0": {
+          "object": "BLD-000209_R0",
+          "triangles": 1336,
+          "vertices": 2556
+        },
+        "R1": {
+          "object": "BLD-000209_R1",
+          "triangles": 600,
+          "vertices": 1176
+        },
+        "R2": {
+          "object": "BLD-000209_R2",
+          "triangles": 384,
+          "vertices": 756
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000209_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-000209_damaged",
+          "triangles": 564
+        },
+        "ruined": {
+          "object": "BLD-000209_ruined",
+          "triangles": 148
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1336,
+          "vertices": 2556,
+          "materials": 1,
+          "min_meters": [
+            -4.310692310333252,
+            -0.016973616555333138,
+            -3.4649081230163574
+          ],
+          "max_meters": [
+            4.312283515930176,
+            3.9795093536376953,
+            3.8440001010894775
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53c639cc2a23723d6ae53e636c9de0b4c0828d4d0407c8f72dbafbcc41f319c2"
+        },
+        "R1": {
+          "triangles": 600,
+          "vertices": 1176,
+          "materials": 1,
+          "min_meters": [
+            -4.30569314956665,
+            -0.016973616555333138,
+            -3.4556281566619873
+          ],
+          "max_meters": [
+            4.314294815063477,
+            3.9742798805236816,
+            3.8440001010894775
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fabc61aef3ef6c616de3e019f0744cd70ce3c9daa604e6b815c171dd92fb0037"
+        },
+        "R2": {
+          "triangles": 384,
+          "vertices": 756,
+          "materials": 1,
+          "min_meters": [
+            -4.30544900894165,
+            -0.016973616555333138,
+            -3.466655731201172
+          ],
+          "max_meters": [
+            4.306825637817383,
+            3.978853702545166,
+            3.8440001010894775
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00f793ce44bca075e8da776ffa16bcd36d9b3660f46070af2f59e085dcfbbe57"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -4.086915016174316,
+            -0.016973616555333138,
+            -3.080528736114502
+          ],
+          "max_meters": [
+            4.086272716522217,
+            3.0944809913635254,
+            3.0790345668792725
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d5814555928e6008aaddc98bf90143956d20b6aee606914e779f4510fa993599"
+        },
+        "damaged": {
+          "triangles": 564,
+          "vertices": 1104,
+          "materials": 1,
+          "min_meters": [
+            -4.30569314956665,
+            -0.016973616555333138,
+            -3.4556281566619873
+          ],
+          "max_meters": [
+            4.314294815063477,
+            3.9742798805236816,
+            3.8440001010894775
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c20951269d1db63686ba11585f1a1a3e93d1c0cf1e54403b5c75d0699051e2fc"
+        },
+        "ruined": {
+          "triangles": 148,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -3.666914701461792,
+            -0.016973616555333138,
+            -2.645028829574585
+          ],
+          "max_meters": [
+            3.6662728786468506,
+            0.39715251326560974,
+            2.6435346603393555
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ae582f19b24f027c2ac6c9b158cf7793fb1a353c2eb49366f0b3c3e636d98e1b"
+        }
+      }
+    },
+    {
+      "id": "BLD-000210",
+      "name": "Aluminum Smelting Furnace",
+      "geometry_signature": "long modern aluminum factory and distinct upper roof volume",
+      "material": "shared metallurgy exterior atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-000210 Aluminum Smelting Furnace",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-000210_MASTER",
+          "triangles": 2652,
+          "vertices": 5024
+        },
+        "R0": {
+          "object": "BLD-000210_R0",
+          "triangles": 1116,
+          "vertices": 2180
+        },
+        "R1": {
+          "object": "BLD-000210_R1",
+          "triangles": 1048,
+          "vertices": 2060
+        },
+        "R2": {
+          "object": "BLD-000210_R2",
+          "triangles": 460,
+          "vertices": 900
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-000210_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-000210_damaged",
+          "triangles": 1048
+        },
+        "ruined": {
+          "object": "BLD-000210_ruined",
+          "triangles": 60
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1116,
+          "vertices": 2180,
+          "materials": 1,
+          "min_meters": [
+            -8.384849548339844,
+            -0.010673564858734608,
+            -6.130406379699707
+          ],
+          "max_meters": [
+            8.392045021057129,
+            6.570000171661377,
+            6.26800012588501
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "668298f95043a9ba285bd96f8e888b4700e274133d879d8369b76354199cdbc9"
+        },
+        "R1": {
+          "triangles": 1048,
+          "vertices": 2060,
+          "materials": 1,
+          "min_meters": [
+            -8.384849548339844,
+            -0.010673564858734608,
+            -6.130406379699707
+          ],
+          "max_meters": [
+            8.392045021057129,
+            6.570000171661377,
+            6.26800012588501
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8efdea9060469b1e3796fd81f09f96a893681bd770e50df037ddb32737b0fa62"
+        },
+        "R2": {
+          "triangles": 460,
+          "vertices": 900,
+          "materials": 1,
+          "min_meters": [
+            -8.393463134765625,
+            -0.010673564858734608,
+            -6.1406450271606445
+          ],
+          "max_meters": [
+            8.378493309020996,
+            6.570000171661377,
+            6.1376633644104
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4b227cf92b7271a289fdcf75bab692691b1df16e1835164f0d92f1541812d59"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -7.984543800354004,
+            -0.010673564858734608,
+            -5.457215785980225
+          ],
+          "max_meters": [
+            7.964659690856934,
+            4.961049556732178,
+            5.474964141845703
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "120b5914e25e16300f1c5a9af53b83d39b3726605a0280ab48299321795fc71a"
+        },
+        "damaged": {
+          "triangles": 1048,
+          "vertices": 2060,
+          "materials": 1,
+          "min_meters": [
+            -8.384849548339844,
+            -0.010673564858734608,
+            -6.130406379699707
+          ],
+          "max_meters": [
+            8.392045021057129,
+            6.570000171661377,
+            6.26800012588501
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49e768c81c6c23bb1150c8fa6ce5c37cd26114426d669dc9887d835bf7d076b0"
+        },
+        "ruined": {
+          "triangles": 60,
+          "vertices": 120,
+          "materials": 1,
+          "min_meters": [
+            -7.154543876647949,
+            -0.010673564858734608,
+            -4.670715808868408
+          ],
+          "max_meters": [
+            7.134659767150879,
+            0.9563859701156616,
+            4.688464164733887
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b8d9a699d4940d9f74eff00febf8083bba94ecc2c075f511c485286280b0f7c7"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual frame/damaged/ruined contact sheet reviewed with source master and Android R0; static exterior silhouettes only, no functional process or interior machinery."
+  },
+  "map_atlas": {
+    "file": "Metallurgy_Furnace_021_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-000201": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-000202": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-000203": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-000204": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-000205": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-000206": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-000207": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-000208": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-000209": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-000210": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent background"
+  }
+}

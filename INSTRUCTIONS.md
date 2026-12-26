@@ -85,6 +85,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 020 Blender source](assets/blender/buildings/Mineral_Workshops_020.blend), [Android GLB](assets/runtime/buildings/Mineral_Workshops_020.glb), [intact renders](assets/qa/mineral_workshops_020_contact.jpg), [condition sheet](assets/qa/mineral_workshops_020_states.jpg), [R3 map atlas](assets/runtime/map_icons/Mineral_Workshops_020_map.png), [QA manifest](assets/qa/mineral_workshops_020_manifest.json), [authoring script](assets/authoring/mineral_workshops_020.py), [state QA render](assets/authoring/render_mineral_workshops_020_states.py): BLD-000191–000200, Mineral Workshops 020. Use named meshes, not entire library scene; no game simulation.
 
+- [Batch 021 Blender source](assets/blender/buildings/Metallurgy_Furnace_021.blend), [Android GLB](assets/runtime/buildings/Metallurgy_Furnace_021.glb), [intact renders](assets/qa/metallurgy_furnace_021_contact.jpg), [condition sheet](assets/qa/metallurgy_furnace_021_states.jpg), [R3 map atlas](assets/runtime/map_icons/Metallurgy_Furnace_021_map.png), [QA manifest](assets/qa/metallurgy_furnace_021_manifest.json), [authoring script](assets/authoring/metallurgy_furnace_021.py), [state QA render](assets/authoring/render_metallurgy_furnace_021_states.py): BLD-000201–000210, Metallurgy Furnace 021. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
