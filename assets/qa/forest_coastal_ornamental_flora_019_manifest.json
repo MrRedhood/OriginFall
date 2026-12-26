@@ -1,0 +1,1799 @@
+{
+  "pack": "Forest, Coastal and Ornamental Flora 019",
+  "records": [
+    {
+      "id": "PLT-000193",
+      "name": "Sequoia",
+      "resource_reference": null,
+      "archetype": "giant_sequoia",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Sequoia and Redwood are distinct giant-sequoia-like and coast-redwood-like representatives; exact species not fixed. Mangrove aerial root morphology is included.",
+      "lods": {
+        "MASTER": {
+          "triangles": 6814,
+          "vertices": 7409
+        },
+        "R0": {
+          "triangles": 872,
+          "vertices": 904
+        },
+        "R1": {
+          "triangles": 250,
+          "vertices": 268
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 186
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 250,
+          "vertices": 268
+        },
+        "harvested": {
+          "triangles": 46,
+          "vertices": 31
+        },
+        "dead": {
+          "triangles": 84,
+          "vertices": 56
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -13.851222038269043,
+            -0.2547054588794708,
+            -12.484777450561523
+          ],
+          "bounds_max": [
+            15.201397895812988,
+            54.93488311767578,
+            13.426007270812988
+          ],
+          "triangles": 872,
+          "vertices": 1348,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f7775d7e5b7c50491ad82dbf82996a6d107263a2beea0382fbe5a31811c22fc1",
+          "uv_and_position_sha256": "9f72772eb8295139aa081bbf3a628706d7e672f47605e37d0bafd6ba2bc8e0f5",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -13.984339714050293,
+            -0.24858489632606506,
+            -9.798507690429688
+          ],
+          "bounds_max": [
+            14.981136322021484,
+            54.96775817871094,
+            9.595245361328125
+          ],
+          "triangles": 250,
+          "vertices": 414,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3bc0a08c7806ce2f040135de3f548b195e8f88596b0bad54fea5df8b4443a804",
+          "uv_and_position_sha256": "88e6f52e888c801555835d9aa1e30ba2ea6f89f46ea255bc40c10772d24e9212",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -16.701940536499023,
+            -0.2328064739704132,
+            -14.757281303405762
+          ],
+          "bounds_max": [
+            17.036773681640625,
+            56.18156814575195,
+            8.910894393920898
+          ],
+          "triangles": 180,
+          "vertices": 306,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7e9a71f4fb168e9caa967067630382bbc122fcbabba790afc157063b391e48ed",
+          "uv_and_position_sha256": "8e3b0ce5be84449426855b40cb94ba177e0282de5a2e17b4aae2f7baf3bcc551",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -2.0992395877838135,
+            0.00014966726303100586,
+            -1.469085454940796
+          ],
+          "bounds_max": [
+            2.2465829849243164,
+            5.57106351852417,
+            1.44048011302948
+          ],
+          "triangles": 250,
+          "vertices": 414,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "77e6555e099449343bef25ab477ef12bb89f1ef11796e8ce2d45ea2568e4db20",
+          "uv_and_position_sha256": "4f606294e28f0930c8ed01ecdb84dfa9629a3cdbc69d963b891e017df71343b9",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -3.013012647628784,
+            -0.03395805507898331,
+            -3.0025460720062256
+          ],
+          "bounds_max": [
+            2.9676008224487305,
+            5.209009647369385,
+            2.9906256198883057
+          ],
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "db1db352bd9186a67f12d5fff8227b289aea2759f6167985e1ee31705d430e34",
+          "uv_and_position_sha256": "94c1e0398534f0547f74b1dad606d14d765a76eee0a5c8a2492b4f77ac16eaa1",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -5.232237815856934,
+            -0.24858489632606506,
+            -3.847839593887329
+          ],
+          "bounds_max": [
+            7.175261497497559,
+            49.41352844238281,
+            6.036438465118408
+          ],
+          "triangles": 84,
+          "vertices": 178,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "dc07d729121c652b93b706adc5240fbcf0ce376c748c900ce19f0665aa7a61a2",
+          "uv_and_position_sha256": "4efe124c611193d3e4a3464e1c2061bd0d05e5e8e10ba07df83a66b309b0fbeb",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "timber",
+        "seeds"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services are not inventory items.",
+      "placement": "species-appropriate woodland or cultivated planting site; not universal climate placement",
+      "taxon_note": "Representative giant-sequoia-like and coast-redwood-like forms respectively; distinct common-name rows, exact taxa pending."
+    },
+    {
+      "id": "PLT-000194",
+      "name": "Redwood",
+      "resource_reference": null,
+      "archetype": "coast_redwood",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Sequoia and Redwood are distinct giant-sequoia-like and coast-redwood-like representatives; exact species not fixed. Mangrove aerial root morphology is included.",
+      "lods": {
+        "MASTER": {
+          "triangles": 6706,
+          "vertices": 7337
+        },
+        "R0": {
+          "triangles": 812,
+          "vertices": 864
+        },
+        "R1": {
+          "triangles": 226,
+          "vertices": 250
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 168
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 226,
+          "vertices": 250
+        },
+        "harvested": {
+          "triangles": 46,
+          "vertices": 31
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 38
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -10.130756378173828,
+            -0.006322265602648258,
+            -8.680888175964355
+          ],
+          "bounds_max": [
+            6.88217830657959,
+            71.0712890625,
+            7.9986572265625
+          ],
+          "triangles": 812,
+          "vertices": 1248,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a8ba50a3687956c88c82558e3fb2497505877549b89f8fe3b956232b9c21ba9d",
+          "uv_and_position_sha256": "f4cbf233a977b29b5b73ec64acdc99defe0d96da8e86704718dd838841e0803e",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -10.977221488952637,
+            -0.008778432384133339,
+            -8.91244125366211
+          ],
+          "bounds_max": [
+            6.458270072937012,
+            71.09464263916016,
+            8.148919105529785
+          ],
+          "triangles": 226,
+          "vertices": 360,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "96bb8fbb8c163897982ff577657abb9571d09965b659e50b8cd35262f42dd63a",
+          "uv_and_position_sha256": "bad7518083c0f60c8f1c96f4ca5b8bde32b05fe3610eda9b3514093b675ded45",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -11.85815143585205,
+            -0.008778432384133339,
+            -9.992307662963867
+          ],
+          "bounds_max": [
+            7.927650451660156,
+            72.1829605102539,
+            10.629202842712402
+          ],
+          "triangles": 156,
+          "vertices": 252,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "9053eaa7e0256009eae503fa6112b70ffe95ea2796f56b3f453e608a4115137d",
+          "uv_and_position_sha256": "1f77e28b80c2dbc874f404266aeec1e4bba8e6e6080bc7e89d33362ee9ee5870",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -1.6451501846313477,
+            0.005155619233846664,
+            -1.3363713026046753
+          ],
+          "bounds_max": [
+            0.9715425372123718,
+            7.064171314239502,
+            1.2233057022094727
+          ],
+          "triangles": 226,
+          "vertices": 360,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "110ad1a9f0dc4acf20273d6e2e73c2a5064718d78b4c78fbabdf266365947ca9",
+          "uv_and_position_sha256": "f3dbc1e69f6dfb7dd87c990733206f176c2c66302122538c38d9004eb6bc9009",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -2.158012628555298,
+            -0.023968996480107307,
+            -2.0311906337738037
+          ],
+          "bounds_max": [
+            1.9772553443908691,
+            6.506467342376709,
+            2.26357102394104
+          ],
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "03557b9f12e7193b8af73e48644e3f138a5e78e23d5107c2885b3956a6e9c48c",
+          "uv_and_position_sha256": "61210492b7565e82cbe8aae318556a77dcfe12a94f8f030cb293ebc4dd3bf2a4",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -3.717578887939453,
+            -0.008778432384133339,
+            -1.99884831905365
+          ],
+          "bounds_max": [
+            1.8839055299758911,
+            64.04095458984375,
+            2.2882070541381836
+          ],
+          "triangles": 60,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0d54124b71959c55d9a8fadab0c57ead7be65326a62c8a718dc33bff7edcc680",
+          "uv_and_position_sha256": "95407573201c7761a11bc90ad2b92baef9e2961aaaf985f275c485e652c693f8",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "timber",
+        "seeds"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services are not inventory items.",
+      "placement": "species-appropriate woodland or cultivated planting site; not universal climate placement",
+      "taxon_note": "Representative giant-sequoia-like and coast-redwood-like forms respectively; distinct common-name rows, exact taxa pending."
+    },
+    {
+      "id": "PLT-000195",
+      "name": "Mangrove red",
+      "resource_reference": null,
+      "archetype": "red_mangrove",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Sequoia and Redwood are distinct giant-sequoia-like and coast-redwood-like representatives; exact species not fixed. Mangrove aerial root morphology is included.",
+      "lods": {
+        "MASTER": {
+          "triangles": 5270,
+          "vertices": 5561
+        },
+        "R0": {
+          "triangles": 776,
+          "vertices": 733
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 260
+        },
+        "R2": {
+          "triangles": 184,
+          "vertices": 196
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 244,
+          "vertices": 260
+        },
+        "harvested": {
+          "triangles": 46,
+          "vertices": 31
+        },
+        "dead": {
+          "triangles": 92,
+          "vertices": 62
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -6.392333030700684,
+            -0.03592976927757263,
+            -6.7738566398620605
+          ],
+          "bounds_max": [
+            6.72443962097168,
+            9.785842895507812,
+            6.838760852813721
+          ],
+          "triangles": 776,
+          "vertices": 1250,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "00d50cd0b3aa738d62c6aad49e75ccd10e4595cfb548865fff2fe987a81dfaa2",
+          "uv_and_position_sha256": "d53cf21a94424edec4ff37bf88e22845fe3ecfeb35ac06c7d1e7847978bdf930",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -7.153874397277832,
+            -0.040093451738357544,
+            -6.222792625427246
+          ],
+          "bounds_max": [
+            6.4871931076049805,
+            10.020101547241211,
+            5.758846282958984
+          ],
+          "triangles": 244,
+          "vertices": 406,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "463a69b782c457c80b8dd5e866e9405af8a85dd61de4c00214baaeb82a77ded3",
+          "uv_and_position_sha256": "3acdd11a184fdecf2ca81eb545dbfc91f81dba1847e951491ca52b021dc75cdb",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -6.689684867858887,
+            -0.033146440982818604,
+            -7.342991828918457
+          ],
+          "bounds_max": [
+            5.165865421295166,
+            10.625420570373535,
+            6.663315296173096
+          ],
+          "triangles": 184,
+          "vertices": 304,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "dffd9aa28eea7e94dc7a61514dc742beaf9f7ee2dd962d3821f94de72b60ff65",
+          "uv_and_position_sha256": "2637528fdb7cfb99acb7188a049123b6df48d14f032f834423cd2e53d55f7e4e",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -1.7169297933578491,
+            0.0037315418012440205,
+            -1.4957892894744873
+          ],
+          "bounds_max": [
+            1.5569262504577637,
+            2.1239683628082275,
+            1.3821232318878174
+          ],
+          "triangles": 244,
+          "vertices": 406,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3aab811570059f158f47f5e2a375040b2541b18d423097a453abece56b2339ce",
+          "uv_and_position_sha256": "085645ff92d0c7c345a9074d87805b7f66a99fa1e11a746ac82d09e9f0bc851a",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.3630450665950775,
+            -0.018324675038456917,
+            -0.40030133724212646
+          ],
+          "bounds_max": [
+            0.41121622920036316,
+            0.8650795817375183,
+            0.38346001505851746
+          ],
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "2a7cab634c0d52f95eae79991ac4668d3ba581c96e5340c2544d5bc41f368a12",
+          "uv_and_position_sha256": "3c5b936bb2add730f022f07dddc3bce7c857e0221267d38c4103017dac3ad843",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -3.0227715969085693,
+            -0.040093451738357544,
+            -4.548631191253662
+          ],
+          "bounds_max": [
+            2.0103683471679688,
+            7.8090996742248535,
+            3.1831793785095215
+          ],
+          "triangles": 92,
+          "vertices": 196,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "913b410e58bceb6ea274379a11da1ed572b0dc469091ada37db3481f8ab7e6ba",
+          "uv_and_position_sha256": "f76b0607fd2a2df2ea0e191f68e8f36db47c82a6ce854043fa03e0406d4380eb",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "shore stabilization",
+        "nursery habitat"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services are not inventory items.",
+      "placement": "suitable intertidal brackish/saline coastal sediment; root geometry above grade, water surface separate"
+    },
+    {
+      "id": "PLT-000196",
+      "name": "Mangrove black",
+      "resource_reference": null,
+      "archetype": "black_mangrove",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Sequoia and Redwood are distinct giant-sequoia-like and coast-redwood-like representatives; exact species not fixed. Mangrove aerial root morphology is included.",
+      "lods": {
+        "MASTER": {
+          "triangles": 5626,
+          "vertices": 5801
+        },
+        "R0": {
+          "triangles": 740,
+          "vertices": 727
+        },
+        "R1": {
+          "triangles": 224,
+          "vertices": 224
+        },
+        "R2": {
+          "triangles": 200,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 224,
+          "vertices": 224
+        },
+        "harvested": {
+          "triangles": 46,
+          "vertices": 31
+        },
+        "dead": {
+          "triangles": 116,
+          "vertices": 80
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -5.7153825759887695,
+            -0.02059829980134964,
+            -5.840957164764404
+          ],
+          "bounds_max": [
+            6.559007167816162,
+            9.197049140930176,
+            6.130641460418701
+          ],
+          "triangles": 740,
+          "vertices": 1232,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "4125d2dcc8a82c4664c9cc381c390f912572a6b31aefce092b52e78cefd47e1b",
+          "uv_and_position_sha256": "229225b4ac664482535d784e2cae3e562bd85c4e3565daeccecf69243c78ff83",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -6.344661712646484,
+            -0.01436490286141634,
+            -6.021785259246826
+          ],
+          "bounds_max": [
+            5.398530960083008,
+            8.985782623291016,
+            5.1631879806518555
+          ],
+          "triangles": 224,
+          "vertices": 394,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "abe6c552d76fd1ee451531e5aeeb49a8408a9a3f5424dc9fb75a220eb76996b9",
+          "uv_and_position_sha256": "78fb2e3651a830a176f0fc8d0535a4439bc6b7de778f9f90b18bcbc4ca1431b3",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -7.090767860412598,
+            -0.017254997044801712,
+            -6.357560634613037
+          ],
+          "bounds_max": [
+            6.342273712158203,
+            9.370529174804688,
+            5.590784549713135
+          ],
+          "triangles": 200,
+          "vertices": 340,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e54fe0bca22b4997dafb9e9b99fd05647f51e7b1aca353484eb856f463a24ae3",
+          "uv_and_position_sha256": "4d5b5d2b790038d62079b32db04937be1ece1f4f61160b18eaafa1ef1168370f",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -1.522718906402588,
+            0.0035270345397293568,
+            -1.4452284574508667
+          ],
+          "bounds_max": [
+            1.2956475019454956,
+            1.8525878190994263,
+            1.23916494846344
+          ],
+          "triangles": 224,
+          "vertices": 394,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "469c140e9bf901e5679b67dc3bbd52887f5db29aa1f93b0dc5d82aedf32e75a1",
+          "uv_and_position_sha256": "9b3daecacaef5ca1229e80794a86f6e0509ee52afb262cf4bafee1ea329dc64b",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.389618843793869,
+            -0.018041620030999184,
+            -0.35749557614326477
+          ],
+          "bounds_max": [
+            0.3645856976509094,
+            0.8047675490379333,
+            0.40057405829429626
+          ],
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "57b023bdbd708d65e053c9cf394aef88cef0a6eec25aa0baf374bd697e7f7599",
+          "uv_and_position_sha256": "80aeccc1488dc76efa1772878862c922300c290d477a6e601856ee6ddf7af3b0",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -3.5402371883392334,
+            -0.01436490286141634,
+            -3.164202928543091
+          ],
+          "bounds_max": [
+            3.2176313400268555,
+            7.606877326965332,
+            2.33276104927063
+          ],
+          "triangles": 116,
+          "vertices": 250,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "74dadada514b829edd2ef51bfaba1bfa61c2f8837bad07f0ac227c03dbe2590f",
+          "uv_and_position_sha256": "3726a1dbbc214b39df61cf000d51fb73ef0fab3aa61ef62b9d81e3ae74683bcd",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "shore stabilization",
+        "woody biomass"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services are not inventory items.",
+      "placement": "suitable intertidal brackish/saline coastal sediment; root geometry above grade, water surface separate"
+    },
+    {
+      "id": "PLT-000197",
+      "name": "Alder",
+      "resource_reference": null,
+      "archetype": "alder",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Sequoia and Redwood are distinct giant-sequoia-like and coast-redwood-like representatives; exact species not fixed. Mangrove aerial root morphology is included.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4906,
+          "vertices": 5351
+        },
+        "R0": {
+          "triangles": 636,
+          "vertices": 649
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 332
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 178
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 284,
+          "vertices": 332
+        },
+        "harvested": {
+          "triangles": 46,
+          "vertices": 31
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 38
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -5.96866512298584,
+            -0.004223604686558247,
+            -5.914068222045898
+          ],
+          "bounds_max": [
+            5.923034191131592,
+            14.166664123535156,
+            7.214186668395996
+          ],
+          "triangles": 636,
+          "vertices": 998,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "54a1241835652a2961ad9fa9c328f0676f1dd6e9ea312ff26ef473b80604fb9e",
+          "uv_and_position_sha256": "d8b5485c63a04b3b31fc668ab1b8586dcea8a999daf5deaf01e4fa2e72e4f042",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -5.8291401863098145,
+            -0.005345812998712063,
+            -6.2808427810668945
+          ],
+          "bounds_max": [
+            7.493178844451904,
+            14.621742248535156,
+            6.123404026031494
+          ],
+          "triangles": 284,
+          "vertices": 430,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d1a131128726d3bbc5bc51e132fcddf08464858ae391c0cacdaa8eb1f3231e9d",
+          "uv_and_position_sha256": "ecc654bb9312b29d9275842c10ff21c7c31dca16efb1666746438f715a69e3e5",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -6.478859901428223,
+            -0.004507792182266712,
+            -5.647678375244141
+          ],
+          "bounds_max": [
+            7.597809314727783,
+            14.042037963867188,
+            5.091963768005371
+          ],
+          "triangles": 160,
+          "vertices": 250,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7a6816dfe43293db642336e2fd6c5444eb711132f8f9f97eb525370e2e78cc7a",
+          "uv_and_position_sha256": "45f9511e67678b97234453bddfec51e1f94b6bba77f8ce90f294a685a4804461",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -1.398993730545044,
+            0.004631899297237396,
+            -1.5074023008346558
+          ],
+          "bounds_max": [
+            1.7983628511428833,
+            3.038264751434326,
+            1.4696168899536133
+          ],
+          "triangles": 284,
+          "vertices": 430,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1b5b1b93b9c410bcbed05603363dad1c0c65a10d0cc1820f2e88d5d5b50bc2a2",
+          "uv_and_position_sha256": "14e59315fd50bdf824f14fc21ee29b47f3a854bf35def2d6a015e7239e2db2bc",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.38491150736808777,
+            -0.017852377146482468,
+            -0.3821392357349396
+          ],
+          "bounds_max": [
+            0.37181395292282104,
+            1.225193738937378,
+            0.3681753873825073
+          ],
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0383b0f8d1f7555086519aa4d181d1230f242d1eb82c579995dc6e5b7f3d48ac",
+          "uv_and_position_sha256": "55d0f991f97d0bcf1d3220d08a4a7fca55fa49c3ff1ba1b1c8f2947494215616",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -2.3658313751220703,
+            -0.005345812998712063,
+            -2.214244842529297
+          ],
+          "bounds_max": [
+            4.1735076904296875,
+            12.021985054016113,
+            1.5602388381958008
+          ],
+          "triangles": 60,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0540867d225066f042ae28758b66de2d5415f96a7cfac0cf146e828a0478ab57",
+          "uv_and_position_sha256": "d072edefe77cc101d092015a36d7c382c7e159312e299fdef15665366ae15483",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "wood",
+        "nitrogen-rich leaf litter"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services are not inventory items.",
+      "placement": "temperate wetland or river margin"
+    },
+    {
+      "id": "PLT-000198",
+      "name": "Aspen",
+      "resource_reference": null,
+      "archetype": "aspen",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Sequoia and Redwood are distinct giant-sequoia-like and coast-redwood-like representatives; exact species not fixed. Mangrove aerial root morphology is included.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4906,
+          "vertices": 5351
+        },
+        "R0": {
+          "triangles": 636,
+          "vertices": 649
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 332
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 178
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 284,
+          "vertices": 332
+        },
+        "harvested": {
+          "triangles": 46,
+          "vertices": 31
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 38
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -5.370100021362305,
+            0.0040147630497813225,
+            -4.819869041442871
+          ],
+          "bounds_max": [
+            5.11470890045166,
+            20.22449493408203,
+            5.30070686340332
+          ],
+          "triangles": 636,
+          "vertices": 998,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3b5a1ef559ff18a19a34e23d40be4359d11dbe062f2028145241bb0dc28ccf6c",
+          "uv_and_position_sha256": "f9253db9d7108dcaab0bc7059ea0a31792aa0c29066e4dff13b53e9b1cfecb69",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -5.041620254516602,
+            0.0036740638315677643,
+            -5.391002655029297
+          ],
+          "bounds_max": [
+            5.060312271118164,
+            20.942962646484375,
+            5.3625688552856445
+          ],
+          "triangles": 284,
+          "vertices": 430,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "840cf0179e396070f7ba33073cc0ddadc2b33a659997248a4ad2a0e8a921c4ad",
+          "uv_and_position_sha256": "db8bd649f02adf702f90f1c7b0ea7cc913f9925e448fc181e5b5444ceaf32e02",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -5.611174583435059,
+            0.0036740638315677643,
+            -5.641468524932861
+          ],
+          "bounds_max": [
+            4.872370719909668,
+            20.670867919921875,
+            5.554420471191406
+          ],
+          "triangles": 160,
+          "vertices": 250,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "539526a953e2559f30e32e44e338e502b8a64c8a6491210351755bb6bd4e2279",
+          "uv_and_position_sha256": "98aabea72db93cb13091b597cb9c2cc9005d95d13ac0ef0e7159ec05de23a9d7",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -1.2099889516830444,
+            0.0057199145667254925,
+            -1.2938406467437744
+          ],
+          "bounds_max": [
+            1.2144749164581299,
+            4.336811065673828,
+            1.28701651096344
+          ],
+          "triangles": 284,
+          "vertices": 430,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b130e46f8f9250991e1af4be7db8ba5ebcae7539a50d8a845b73c66397e059c1",
+          "uv_and_position_sha256": "d226c9cac101496e2825a039359620ed207e2fda6254c8e6906550b38f56c796",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.3692633807659149,
+            -0.002089914632961154,
+            -0.3646771013736725
+          ],
+          "bounds_max": [
+            0.35602453351020813,
+            1.753000020980835,
+            0.3658156394958496
+          ],
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "bfcd345b2eb0367ee68136b85497da544bc3ab705a6b022437f8e171bbf28e3f",
+          "uv_and_position_sha256": "05aa24a833c2a58029153b16d67ed265d44a56d2096fecdb3e21469b9f3fac86",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -1.7161741256713867,
+            0.0036740638315677643,
+            -2.177015542984009
+          ],
+          "bounds_max": [
+            1.776624321937561,
+            17.244535446166992,
+            1.7836638689041138
+          ],
+          "triangles": 60,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "79c2c7c207e8098320a1ae757f08f6086fe7af90640ac409d2e94ca09cd6d976",
+          "uv_and_position_sha256": "c115ca4ee0f44750fb43981162d816505de737a2ac22be304fb7343b84ba3cc7",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "wood",
+        "browse"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services are not inventory items.",
+      "placement": "species-appropriate woodland or cultivated planting site; not universal climate placement"
+    },
+    {
+      "id": "PLT-000199",
+      "name": "Sycamore",
+      "resource_reference": null,
+      "archetype": "sycamore",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Sequoia and Redwood are distinct giant-sequoia-like and coast-redwood-like representatives; exact species not fixed. Mangrove aerial root morphology is included.",
+      "lods": {
+        "MASTER": {
+          "triangles": 5014,
+          "vertices": 5423
+        },
+        "R0": {
+          "triangles": 696,
+          "vertices": 689
+        },
+        "R1": {
+          "triangles": 236,
+          "vertices": 254
+        },
+        "R2": {
+          "triangles": 184,
+          "vertices": 196
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 236,
+          "vertices": 254
+        },
+        "harvested": {
+          "triangles": 46,
+          "vertices": 31
+        },
+        "dead": {
+          "triangles": 84,
+          "vertices": 56
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -11.687689781188965,
+            -0.025595489889383316,
+            -10.722589492797852
+          ],
+          "bounds_max": [
+            10.096588134765625,
+            23.121244430541992,
+            12.052151679992676
+          ],
+          "triangles": 696,
+          "vertices": 1098,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "b3df22124d6186f387a7cc1860d390dddd6ac3cf362bfdb91e5988a254878e9f",
+          "uv_and_position_sha256": "358d5469bbfa72d1c03aaf9cec0b1f58adf6e7c92557f6c8fa227599f5fe8053",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -10.164978981018066,
+            -0.021976307034492493,
+            -11.642924308776855
+          ],
+          "bounds_max": [
+            10.92505931854248,
+            21.930694580078125,
+            11.82973861694336
+          ],
+          "triangles": 236,
+          "vertices": 388,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "103adac5efc3250edb683e05bdf6b33601d6e100942e79f8e5cabab340aace70",
+          "uv_and_position_sha256": "b9b06475308879d0de29b5dc09cea8fc509a92c78c1ba33425b05283e1b1861e",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -11.06619930267334,
+            -0.024173859506845474,
+            -11.621688842773438
+          ],
+          "bounds_max": [
+            9.37696361541748,
+            23.574668884277344,
+            13.056072235107422
+          ],
+          "triangles": 184,
+          "vertices": 304,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f397773187c269a57cceda5fb889ee45bd8dbb1dbbe801f76bb8bc0ab6b2fe0f",
+          "uv_and_position_sha256": "3b7f306865ac9300962c3f22604c43aba85c2e0360ac2882cddc1474e27e75b2",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -2.4395949840545654,
+            0.0032166808377951384,
+            -2.794301748275757
+          ],
+          "bounds_max": [
+            2.622014284133911,
+            4.514766693115234,
+            2.839137554168701
+          ],
+          "triangles": 236,
+          "vertices": 388,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a1ac83cd6881b1a4c1c6bcaf9db881d0ac0f88e9b9c94220dde6010039ce79b2",
+          "uv_and_position_sha256": "de2343d2cc9c223a3159a30d882256596f48465b552c9f9f725f6df4d9178845",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.7783440947532654,
+            -0.0370536744594574,
+            -0.7068011164665222
+          ],
+          "bounds_max": [
+            0.8168426752090454,
+            1.9114458560943604,
+            0.8200985193252563
+          ],
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7b87ab82e9cbd65a671389281d51f59cf08d67c7521a1bcee500758009e6806a",
+          "uv_and_position_sha256": "26fda948898fb031b5746d8e7e8f7ed9ba8e1ca69c6b5e4a338f322af806c34b",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -4.976348400115967,
+            -0.021976307034492493,
+            -6.306139945983887
+          ],
+          "bounds_max": [
+            4.013852119445801,
+            18.725791931152344,
+            7.5184807777404785
+          ],
+          "triangles": 84,
+          "vertices": 178,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "1606d69f85baf8f1474a94ee502b835c21399797bfef8b129efc1a3fe25b8e38",
+          "uv_and_position_sha256": "c3204f7ad68964eb97907f8e4f9f51912c78b93ca105fdda98866a7fe4c56823",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "wood",
+        "shade"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services are not inventory items.",
+      "placement": "species-appropriate woodland or cultivated planting site; not universal climate placement",
+      "taxon_note": "Plane-tree-like sycamore visual with palmate foliage and exfoliating bark; exact common-name taxon pending."
+    },
+    {
+      "id": "PLT-000200",
+      "name": "Ginkgo",
+      "resource_reference": null,
+      "archetype": "ginkgo",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Sequoia and Redwood are distinct giant-sequoia-like and coast-redwood-like representatives; exact species not fixed. Mangrove aerial root morphology is included.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4906,
+          "vertices": 5351
+        },
+        "R0": {
+          "triangles": 636,
+          "vertices": 649
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 332
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 178
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 284,
+          "vertices": 332
+        },
+        "harvested": {
+          "triangles": 46,
+          "vertices": 31
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 38
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -5.928642272949219,
+            -0.0030205650255084038,
+            -5.392431735992432
+          ],
+          "bounds_max": [
+            5.561360836029053,
+            15.843854904174805,
+            6.830583095550537
+          ],
+          "triangles": 636,
+          "vertices": 998,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0c25e088d5061938a6fb27895a69a6419870b5acd931836db6b6adf2fd855f56",
+          "uv_and_position_sha256": "6af794bbca07d8f232a3369052235cfc01aa773dd24cc1b9dab7fbb64cc41f67",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -6.048791408538818,
+            -0.0044693900272250175,
+            -5.5118727684021
+          ],
+          "bounds_max": [
+            5.670185565948486,
+            16.021831512451172,
+            7.276518821716309
+          ],
+          "triangles": 284,
+          "vertices": 430,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "a1ea05e3d44776517b6e315e17886fe2d4d00dea1c45525aa5ec7868e4b1403c",
+          "uv_and_position_sha256": "84b5f58a7dffeb841ffb2c74761ff3ee1709faabf8328c7ddafd673e0c59b368",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -5.9183549880981445,
+            -0.0029509644955396652,
+            -5.205561637878418
+          ],
+          "bounds_max": [
+            5.2666239738464355,
+            15.761693954467773,
+            7.875892639160156
+          ],
+          "triangles": 160,
+          "vertices": 250,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d35b76801de597418734a1baa166cb8ed69214ccf4765233c349adc515d6c150",
+          "uv_and_position_sha256": "cbcc6895f6e2542e99f21d1e26d466d75c5726e5261f1a36dcdb430bce864bb7",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -1.4517098665237427,
+            0.0047379666939377785,
+            -1.3228493928909302
+          ],
+          "bounds_max": [
+            1.360844612121582,
+            3.3330397605895996,
+            1.7463645935058594
+          ],
+          "triangles": 284,
+          "vertices": 430,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "e45919cfb5004b49c54294a242d4f949456bb7fd770b89c0b787628b43f7782c",
+          "uv_and_position_sha256": "16625db1441c86812a15ca4cd0542d190a8f80dd83e5a01a34f1ad52cd02afb7",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.35183534026145935,
+            -0.01723613403737545,
+            -0.3534322679042816
+          ],
+          "bounds_max": [
+            0.36282193660736084,
+            1.3045767545700073,
+            0.35715147852897644
+          ],
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "55e29b29357fb88f6c2a386977abfd82124b7e1eb5fc5da4affd0f8a4cb43325",
+          "uv_and_position_sha256": "8430ad81611b05b28377dc8b963c0f6d22b88b1fcf7a9053d20f2b3904e1d24b",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -2.1788411140441895,
+            -0.0044693900272250175,
+            -2.0502963066101074
+          ],
+          "bounds_max": [
+            2.1885318756103516,
+            12.810188293457031,
+            3.7856287956237793
+          ],
+          "triangles": 60,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "bb09010b2eaac19cf9617b69cbd5e43d6ae39716abdc30bde10feae2589bca2e",
+          "uv_and_position_sha256": "dcb87b7bf39f5b4deb5350564f4deeefd44c800522292236c6e37b85258cb7d7",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "seeds",
+        "leaves"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services are not inventory items.",
+      "placement": "species-appropriate woodland or cultivated planting site; not universal climate placement"
+    },
+    {
+      "id": "PLT-000201",
+      "name": "Jacaranda",
+      "resource_reference": null,
+      "archetype": "jacaranda",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Sequoia and Redwood are distinct giant-sequoia-like and coast-redwood-like representatives; exact species not fixed. Mangrove aerial root morphology is included.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4906,
+          "vertices": 5351
+        },
+        "R0": {
+          "triangles": 636,
+          "vertices": 649
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 332
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 178
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 284,
+          "vertices": 332
+        },
+        "harvested": {
+          "triangles": 46,
+          "vertices": 31
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 38
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -10.500428199768066,
+            -0.004482097923755646,
+            -10.083539962768555
+          ],
+          "bounds_max": [
+            10.112874031066895,
+            13.31196117401123,
+            8.93895149230957
+          ],
+          "triangles": 636,
+          "vertices": 998,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "0d8e3373a9806ad0f5fec1280f2d0a088bd6528fdd60e5e1e82a8d45f671955e",
+          "uv_and_position_sha256": "f1a56617b3e8f673c7ca81a564dee875d673c34321634d7868ba03c2a14db098",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -10.835393905639648,
+            -0.8190193176269531,
+            -9.948944091796875
+          ],
+          "bounds_max": [
+            10.093283653259277,
+            13.904709815979004,
+            8.650857925415039
+          ],
+          "triangles": 284,
+          "vertices": 430,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "72a1ad64dfa9fb617f69b3b5dd8c774ab3b8c50bd6eaa051be19b59689f8c963",
+          "uv_and_position_sha256": "42bc7de7d5af3cd5964ff71fbe64136c3a48f504ed64db151063197e78c1a4cf",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -10.334775924682617,
+            -0.14074385166168213,
+            -10.36860179901123
+          ],
+          "bounds_max": [
+            10.853771209716797,
+            14.968318939208984,
+            9.200579643249512
+          ],
+          "triangles": 160,
+          "vertices": 250,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "5d1db1ac927f5bde0160b523cf266925b2fc27009585831a530c359f7ff5847a",
+          "uv_and_position_sha256": "4386ec9d89c8b947f8598ff7be504fd490bae0d844453f97f8c8aaaa285b8bdb",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -2.600494623184204,
+            -0.3517845869064331,
+            -2.387746572494507
+          ],
+          "bounds_max": [
+            2.4223880767822266,
+            2.946699380874634,
+            2.0762059688568115
+          ],
+          "triangles": 284,
+          "vertices": 430,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "cbe71e051c16c7e3ca049579d1283e5daa9d010a8e35ec139f91c3e66be68df8",
+          "uv_and_position_sha256": "477088492363ab1c1a40c1838df78855d06dd741e62a4ae07e1c7cd927c81a17",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.3331785500049591,
+            -0.0177732165902853,
+            -0.36657893657684326
+          ],
+          "bounds_max": [
+            0.34599944949150085,
+            1.044458270072937,
+            0.33785173296928406
+          ],
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "748a581032e670e544903b48719a2407668a4eea5ba68ee2188942de66128164",
+          "uv_and_position_sha256": "bb2dc6a6ce210ec63fc8e8446c540ea5f4c114ced70aa0f26d6d60fedaad3873",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -6.706649303436279,
+            -0.0042354390025138855,
+            -4.687020778656006
+          ],
+          "bounds_max": [
+            5.000377178192139,
+            10.25086498260498,
+            3.3909690380096436
+          ],
+          "triangles": 60,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "3af99a170ab4efd7d6ffa90679c32921f279926d4e341ef36ceef00a42b7a14f",
+          "uv_and_position_sha256": "f0758d25d445354a12a7906fc08d8595b43a84428f8096fcafbcaeb898e6b8d1",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "flowers",
+        "shade"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services are not inventory items.",
+      "placement": "species-appropriate woodland or cultivated planting site; not universal climate placement"
+    },
+    {
+      "id": "PLT-000202",
+      "name": "Neem",
+      "resource_reference": null,
+      "archetype": "neem",
+      "source": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz",
+      "source_sha": "0fdc1e4257db5b5e72108b595c32b13d5cc95318",
+      "scope": "Representative common-name visual archetype, not calibrated species statistics. Mature primary only. Juvenile, harvested and dead variants visual, not simulated. Sequoia and Redwood are distinct giant-sequoia-like and coast-redwood-like representatives; exact species not fixed. Mangrove aerial root morphology is included.",
+      "lods": {
+        "MASTER": {
+          "triangles": 4906,
+          "vertices": 5351
+        },
+        "R0": {
+          "triangles": 636,
+          "vertices": 649
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 332
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 178
+        }
+      },
+      "states": {
+        "seedling": {
+          "triangles": 284,
+          "vertices": 332
+        },
+        "harvested": {
+          "triangles": 46,
+          "vertices": 31
+        },
+        "dead": {
+          "triangles": 60,
+          "vertices": 38
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "bounds_min": [
+            -8.976476669311523,
+            -0.008061324246227741,
+            -11.003291130065918
+          ],
+          "bounds_max": [
+            10.069555282592773,
+            19.189058303833008,
+            9.380197525024414
+          ],
+          "triangles": 636,
+          "vertices": 998,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "dd33832cbf8af71d6429144f970bbb0ca2a029af4f4042305320d4d71b33e071",
+          "uv_and_position_sha256": "97f335dff27669f09d52e1dc129f6a0f5baaa876874906f297028a909466c33f",
+          "degenerate": 0
+        },
+        "R1": {
+          "bounds_min": [
+            -9.235132217407227,
+            -0.01113204751163721,
+            -10.982786178588867
+          ],
+          "bounds_max": [
+            9.951273918151855,
+            18.783571243286133,
+            9.34831714630127
+          ],
+          "triangles": 284,
+          "vertices": 430,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "d65323eaa05d0cfb8410d76507fa8588b46fef4edf42e397bd627700c1fdda67",
+          "uv_and_position_sha256": "ad1c5bcd73e3555435a25a2836b832234346b58358342955bb9b8e27171585aa",
+          "degenerate": 0
+        },
+        "R2": {
+          "bounds_min": [
+            -10.089335441589355,
+            -0.009217212907969952,
+            -9.898324966430664
+          ],
+          "bounds_max": [
+            10.11401653289795,
+            18.800621032714844,
+            10.208365440368652
+          ],
+          "triangles": 160,
+          "vertices": 250,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "117869cea829fc088687d02b51b6cf3ccfd329cd60735c83ffa1f96a96266065",
+          "uv_and_position_sha256": "8151262c6a62122538edc79b8d74f833d6d969e94af246b229941fef5e0c12d4",
+          "degenerate": 0
+        },
+        "seedling": {
+          "bounds_min": [
+            -2.2164318561553955,
+            -0.08011773228645325,
+            -2.635868787765503
+          ],
+          "bounds_max": [
+            2.388305425643921,
+            3.9409103393554688,
+            2.243596076965332
+          ],
+          "triangles": 284,
+          "vertices": 430,
+          "surfaces": 2,
+          "masked_surfaces": 1,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "dd788eb8ae4c50c3bb7e108ac1eb28982e5b2b8ac907f48ced5fed13097e586b",
+          "uv_and_position_sha256": "ded7092acb11d21e3a0e5f9c17603fb5ef50f6dbd0ecb1f54189c545ba30da26",
+          "degenerate": 0
+        },
+        "harvested": {
+          "bounds_min": [
+            -0.5384343266487122,
+            -0.026737406849861145,
+            -0.5131132006645203
+          ],
+          "bounds_max": [
+            0.4885934293270111,
+            1.486893653869629,
+            0.5433759093284607
+          ],
+          "triangles": 46,
+          "vertices": 80,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "f7ee8d7ea38e2b72f1ce4f538bf81abe32f4abb95477c665aa45fcc4be4efee8",
+          "uv_and_position_sha256": "69ad0615883baac50c7fe848d93f4017336dea68f1935f9eaa0c84b018119dae",
+          "degenerate": 0
+        },
+        "dead": {
+          "bounds_min": [
+            -4.459946632385254,
+            -0.01113204751163721,
+            -4.434728622436523
+          ],
+          "bounds_max": [
+            5.1824564933776855,
+            14.587879180908203,
+            4.66956090927124
+          ],
+          "triangles": 60,
+          "vertices": 124,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "unlit_surfaces": 0,
+          "mesh_sha256": "7f782defe871eaf210e29372e12dae5ca585ed12451f01e39703ca1112e4cff4",
+          "uv_and_position_sha256": "e9f69e5f26e49a0adbc92ec354937805cbd65a54f6dd7660070a85131c0620a4",
+          "degenerate": 0
+        }
+      },
+      "resource_references": [],
+      "resource_names_pending": [
+        "leaves",
+        "seed oil",
+        "timber"
+      ],
+      "resource_id_status": "Pending per canonical source; no ID invented. Ecosystem services are not inventory items.",
+      "placement": "species-appropriate woodland or cultivated planting site; not universal climate placement"
+    }
+  ],
+  "blender": "4.3.2",
+  "notes": "Original exterior botanical architecture, two shared atlases; no gameplay or physical FPS measurement.",
+  "verification": {
+    "runtime_meshes": 60,
+    "unique_primary_r0_geometry": 10,
+    "zero_degenerate": true,
+    "materials": 2,
+    "maximum_surfaces_per_model": 2,
+    "foliage_cutoff": 0.42,
+    "far_geometry": "Original reduced trunk, root and branch geometry with multi-axis species-specific masked canopy sprays; dynamic lighting, no camera-facing billboards.",
+    "actual_godot_import": 60,
+    "r0_triangle_budget": 900,
+    "r1_triangle_budget": 300,
+    "r2_triangle_budget": 200,
+    "physical_android_fps": "Unmeasured; no gameplay implementation.",
+    "source_reopen": "70 meshes (10 master, 60 runtime/state), two packed textures; verified by reopen check.",
+    "visual_review": "Actual master and exported near/middle/far, juvenile, postharvest, dead and projected 32px views reviewed.",
+    "plant_identity": "Giant-sequoia massive red fluted trunk and broad conical crown; tall slim coast redwood; red mangrove above-grade stilt roots; black mangrove pencil pneumatophores; alder wetland spreading crown; aspen pale bole and round foliage; sycamore exfoliating bark and palmate leaves; Ginkgo notched fans; jacaranda lavender blossom sprays; neem simply pinnate serrated foliage. Common-name archetypes only, not calibrated taxa or simulation.",
+    "glb_sha256": "1f52afd7f610e22281ef8f9b785922db7b2f20c8ed7f3b34748292c7b04e7539",
+    "blend_sha256": "e4b675d7529be83b946084375a4880adbad351e6c3ecef8ae2e70f838f58a327"
+  },
+  "map_atlas": {
+    "file": "Forest_Coastal_Ornamental_Flora_019_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "PLT-000193": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "PLT-000194": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "PLT-000195": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "PLT-000196": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "PLT-000197": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "PLT-000198": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "PLT-000199": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "PLT-000200": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "PLT-000201": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "PLT-000202": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "Actual R0 export round-trip renders; transparent background"
+  },
+  "shared_visual_aliases": {}
+}

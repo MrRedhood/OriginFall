@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 180.** Source profiles PLT-000001–000192 (twelve shared visual aliases, 180 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 190.** Source profiles PLT-000001–000202 (twelve shared visual aliases, 190 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -354,3 +354,25 @@ Shared visuals (not new primary assets): PLT-000184 Watercress leaves → PLT-00
 [Editable Blender source](../../assets/blender/flora/Aquatic_Woodland_Flora_018.blend) · [Runtime GLB](../../assets/runtime/flora/Aquatic_Woodland_Flora_018.glb) · [Actual master and R0 sheet](../../assets/qa/aquatic_woodland_flora_018_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/aquatic_woodland_flora_018_lods.jpg) · [Growth state sheet](../../assets/qa/aquatic_woodland_flora_018_states.jpg) · [32px projection](../../assets/qa/aquatic_woodland_flora_018_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Aquatic_Woodland_Flora_018_map.png) · [Validation manifest](../../assets/qa/aquatic_woodland_flora_018_manifest.json).
 
 Original sea lettuce and Sargassum macroalgae, water chestnut culms, submeter duckweed and Azolla patches, three distinct flowering wetland herbs, umbrella Acacia and pale-trunk Eucalyptus. Actual Godot 60 meshes, unique primary geometry, zero degenerates, editable 70 source meshes, two packed textures. Far geometry with masked tree foliage and flat Azolla micro-frond patches (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
+
+
+## Batch 019: forest, coastal and ornamental trees
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000193 | Sequoia | 872 | 250 | 180 | giant_sequoia; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000194 | Redwood | 812 | 226 | 156 | coast_redwood; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000195 | Mangrove red | 776 | 244 | 184 | red_mangrove; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000196 | Mangrove black | 740 | 224 | 200 | black_mangrove; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000197 | Alder | 636 | 284 | 160 | alder; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000198 | Aspen | 636 | 284 | 160 | aspen; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000199 | Sycamore | 696 | 236 | 184 | sycamore; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000200 | Ginkgo | 636 | 284 | 160 | ginkgo; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000201 | Jacaranda | 636 | 284 | 160 | jacaranda; mature, juvenile, postharvest, dead. |
+| ✅ | PLT-000202 | Neem | 636 | 284 | 160 | neem; mature, juvenile, postharvest, dead. |
+
+No new shared visual aliases. All ten resource IDs pending source registry mapping; do not invent. Sequoia and redwood treated as distinct giant sequoia and coast redwood common-name representative visuals, exact taxa pending.
+
+[Editable Blender source](../../assets/blender/flora/Forest_Coastal_Ornamental_Flora_019.blend) · [Runtime GLB](../../assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb) · [Actual master and R0 sheet](../../assets/qa/forest_coastal_ornamental_flora_019_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/forest_coastal_ornamental_flora_019_lods.jpg) · [Growth state sheet](../../assets/qa/forest_coastal_ornamental_flora_019_states.jpg) · [32px projection](../../assets/qa/forest_coastal_ornamental_flora_019_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Forest_Coastal_Ornamental_Flora_019_map.png) · [Validation manifest](../../assets/qa/forest_coastal_ornamental_flora_019_manifest.json).
+
+Original forest/coastal/ornamental trees with distinct architectures, leaf/flower textures and bark atlas. Actual Godot 60 meshes, ten unique primary geometries, zero degenerates, editable 70 source meshes, two packed textures. Far geometry reduced with species-specific masked world-space canopy sprays (not camera-facing billboards), no ecology simulation or measured physical Android FPS.
