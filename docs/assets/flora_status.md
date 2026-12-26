@@ -1,6 +1,6 @@
 # OriginFall — Verified botanical exterior assets
 
-**Verified flora primaries: 100.** Source profiles PLT-000001–000101 (one shared visual alias, 100 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
+**Verified flora primaries: 110.** Source profiles PLT-000001–000111 (one shared visual alias, 110 unique primaries) from the botanical catalog (blob 0fdc1e4257db5b5e72108b595c32b13d5cc95318), mapped to existing resource IDs. These are representative common-name visual archetypes; taxonomy/stat calibration is still pending. Count only mature plant once, never every growth/LOD representation. No game implementation.
 
 | Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
 |---|---|---|---:|---:|---:|---|
@@ -192,3 +192,22 @@ Original botanical crop forms: dense amaranth panicle, paired lentil/chickpea le
 [Editable Blender source](../../assets/blender/flora/Roots_And_Pulses_Flora_010.blend) · [Runtime GLB](../../assets/runtime/flora/Roots_And_Pulses_Flora_010.glb) · [Actual master and R0 sheet](../../assets/qa/roots_and_pulses_flora_010_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/roots_and_pulses_flora_010_lods.jpg) · [State visuals](../../assets/qa/roots_and_pulses_flora_010_states.jpg) · [32px projection](../../assets/qa/roots_and_pulses_flora_010_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Roots_And_Pulses_Flora_010_map.png) · [Validation manifest](../../assets/qa/roots_and_pulses_flora_010_manifest.json).
 
 Original crop forms: upright pigeon pea, low peanut and flowering potato, broad creeping sweet-potato vine, distinct palmate cassava, climbing yam, lacy carrot, broad turnip, red-petiole beet and pinnate parsnip. R0 168–820, R1 64–222, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
+
+## Batch 011: Vegetable garden
+
+| Status | ID | Plant | R0 triangles | R1 | R2 | Visual distinctions |
+|---|---|---|---:|---:|---:|---|
+| ✅ | PLT-000102 | Radish | 480 | 192 | 6 | radish; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000103 | Onion | 288 | 120 | 6 | onion; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000104 | Garlic | 230 | 130 | 6 | garlic; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000105 | Leek | 172 | 68 | 6 | leek; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000106 | Cabbage | 638 | 180 | 6 | cabbage; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000107 | Kale | 596 | 194 | 6 | kale; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000108 | Lettuce | 408 | 132 | 6 | lettuce; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000109 | Cucumber | 792 | 284 | 6 | cucumber; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000110 | Pumpkin | 876 | 298 | 6 | pumpkin; mature, seedling, fruitless, dead. |
+| ✅ | PLT-000111 | Squash | 798 | 284 | 6 | squash; mature, seedling, fruitless, dead. |
+
+[Editable Blender source](../../assets/blender/flora/Vegetable_Garden_Flora_011.blend) · [Runtime GLB](../../assets/runtime/flora/Vegetable_Garden_Flora_011.glb) · [Actual master and R0 sheet](../../assets/qa/vegetable_garden_flora_011_contact.jpg) · [R1/R2 actual GLB sheet](../../assets/qa/vegetable_garden_flora_011_lods.jpg) · [State visuals](../../assets/qa/vegetable_garden_flora_011_states.jpg) · [32px projection](../../assets/qa/vegetable_garden_flora_011_projected_small.jpg) · [Map atlas](../../assets/runtime/map_icons/Vegetable_Garden_Flora_011_map.png) · [Validation manifest](../../assets/qa/vegetable_garden_flora_011_manifest.json).
+
+Original crop forms: low radish leaf rosette, onion tubes, garlic blades and scape, leek fan, layered closed cabbage and ruffled kale, loose-leaf lettuce, crawling cucumber/pumpkin and higher bush squash. R0 172–876, R1 68–298, far six triangles. Actual Godot 60 meshes, unique primary geometry, zero degens, editable 80 source meshes and three packed textures. Near and state geometry unchanged after actual far calibration. No ecological behavior, safety claim or measured physical Android FPS.
