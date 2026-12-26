@@ -1,0 +1,1573 @@
+{
+  "pack": "Harvest Shelters 102",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001011",
+      "name": "Berries Harvest Shelter",
+      "geometry_signature": "Berries open front gabled receiving shelter with two sides screened, elevated tray",
+      "material": "shared harvest shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001011 Berries Harvest Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001011_MASTER",
+          "triangles": 779,
+          "vertices": 1583
+        },
+        "R0": {
+          "object": "BLD-001011_R0",
+          "triangles": 779,
+          "vertices": 1583
+        },
+        "R1": {
+          "object": "BLD-001011_R1",
+          "triangles": 361,
+          "vertices": 711
+        },
+        "R2": {
+          "object": "BLD-001011_R2",
+          "triangles": 78,
+          "vertices": 154
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001011_frame",
+          "triangles": 92
+        },
+        "damaged": {
+          "object": "BLD-001011_damaged",
+          "triangles": 345
+        },
+        "ruined": {
+          "object": "BLD-001011_ruined",
+          "triangles": 92
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 779,
+          "vertices": 1583,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -4.5
+          ],
+          "max_meters": [
+            5.5,
+            3.484501600265503,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed354318f527902810b245db3d49bdc0ded91702cd026932d5c0e1dff627bff8"
+        },
+        "R1": {
+          "triangles": 361,
+          "vertices": 711,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -4.5
+          ],
+          "max_meters": [
+            5.5,
+            3.496814012527466,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7c2e3bc4d729741dac7b2722a19077cba23228b23f01eba9d3b819c393af41d7"
+        },
+        "R2": {
+          "triangles": 78,
+          "vertices": 154,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -4.5
+          ],
+          "max_meters": [
+            5.5,
+            3.491960048675537,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "760073c564d836edee88b6558e9f56ff00750eece85e70b17866c72de81b607a"
+        },
+        "frame": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -4.5
+          ],
+          "max_meters": [
+            5.5,
+            2.390451192855835,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "50a6a2adaa0a8db9b3815a51c24064fd90cc83398e9bf47f307d8796188c35fb"
+        },
+        "damaged": {
+          "triangles": 345,
+          "vertices": 681,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -4.5
+          ],
+          "max_meters": [
+            5.5,
+            3.386467218399048,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a99b9badf64e08f599d873df6e461124eebff72b25093809bce83afe7cb57f4"
+        },
+        "ruined": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -4.5
+          ],
+          "max_meters": [
+            5.5,
+            0.5258136987686157,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b20731c091a53f6b0910b2e716569d7c7780d8e628433ccafe1f84d41caee941"
+        }
+      }
+    },
+    {
+      "id": "BLD-001012",
+      "name": "Mushrooms Harvest Shelter",
+      "geometry_signature": "Mushrooms low curved arch shelter with rear windscreen and receiving trays",
+      "material": "shared harvest shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001012 Mushrooms Harvest Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001012_MASTER",
+          "triangles": 274,
+          "vertices": 526
+        },
+        "R0": {
+          "object": "BLD-001012_R0",
+          "triangles": 274,
+          "vertices": 526
+        },
+        "R1": {
+          "object": "BLD-001012_R1",
+          "triangles": 231,
+          "vertices": 447
+        },
+        "R2": {
+          "object": "BLD-001012_R2",
+          "triangles": 50,
+          "vertices": 100
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001012_frame",
+          "triangles": 212
+        },
+        "damaged": {
+          "object": "BLD-001012_damaged",
+          "triangles": 229
+        },
+        "ruined": {
+          "object": "BLD-001012_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 274,
+          "vertices": 526,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -4.5
+          ],
+          "max_meters": [
+            5.5,
+            2.4000000953674316,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c53cbd62f446a7fd48f0a70aa7c1f1d0228b6b8cf872e2314637123f770215d"
+        },
+        "R1": {
+          "triangles": 231,
+          "vertices": 447,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -4.5
+          ],
+          "max_meters": [
+            5.5,
+            2.294771432876587,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "225e0d17067790a125b4df37ca13d82dd3b6117fb044160370d4139d2bdca3dd"
+        },
+        "R2": {
+          "triangles": 50,
+          "vertices": 100,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -4.5
+          ],
+          "max_meters": [
+            5.5,
+            2.111954689025879,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "467d283c0177084ac0fd57def334173d6623aae72e1aea88f0bbcd5ebb264496"
+        },
+        "frame": {
+          "triangles": 212,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -4.5
+          ],
+          "max_meters": [
+            5.5,
+            2.35975980758667,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31fb2f174092abd10004457c6a80cd46817e19898dcd84f60aa435f7082c5ea2"
+        },
+        "damaged": {
+          "triangles": 229,
+          "vertices": 443,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -4.5
+          ],
+          "max_meters": [
+            5.5,
+            2.294771432876587,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1b73eefb1eb7fba86f4205650567a573bb0b2daa30667e89f0e1fc19edd0b64b"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -4.5
+          ],
+          "max_meters": [
+            5.5,
+            0.5266265273094177,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "958b9598ebd2239473fcadcad09171d6818287889d099646e84da41cc9686bb0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001013",
+      "name": "Medicinal Herbs Harvest Shelter",
+      "geometry_signature": "Medicinal herbs asymmetric high lean-to with side screen, herb rack and tray",
+      "material": "shared harvest shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001013 Medicinal Herbs Harvest Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001013_MASTER",
+          "triangles": 342,
+          "vertices": 678
+        },
+        "R0": {
+          "object": "BLD-001013_R0",
+          "triangles": 342,
+          "vertices": 678
+        },
+        "R1": {
+          "object": "BLD-001013_R1",
+          "triangles": 272,
+          "vertices": 540
+        },
+        "R2": {
+          "object": "BLD-001013_R2",
+          "triangles": 56,
+          "vertices": 112
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001013_frame",
+          "triangles": 68
+        },
+        "damaged": {
+          "object": "BLD-001013_damaged",
+          "triangles": 272
+        },
+        "ruined": {
+          "object": "BLD-001013_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 342,
+          "vertices": 678,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.5999999046325684,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c68f766bd088b616237b5bece3809657387521e39a173c417f99e4c3c3a9831"
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.5999999046325684,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42b18d67ad4f5bfd6cede85ca2715e5b93d4d1be8e29fdbace03343930f931f1"
+        },
+        "R2": {
+          "triangles": 56,
+          "vertices": 112,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.5999999046325684,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fe0d32ad5c9f9f03f0713f6affabc8580fb4acae0f9e3d15a87a51accad19fcb"
+        },
+        "frame": {
+          "triangles": 68,
+          "vertices": 132,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.5999999046325684,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "998ec4739ebf59cf870f98b972c22b7af7e2677a2800fbd17c7342b3ac2d379f"
+        },
+        "damaged": {
+          "triangles": 272,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.5999999046325684,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "674df8ba78a3610e2f282489c637cb97e93673abef1ce3e3cbd5e9602de9c065"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            0.5305972695350647,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9ab87c8904194ac4e0e81834472d73968b827ec06bba8c482503df09a2dd9f4f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001014",
+      "name": "Reeds Harvest Shelter",
+      "geometry_signature": "Reeds long gabled roof above timber platform, bank access and bundles",
+      "material": "shared harvest shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001014 Reeds Harvest Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001014_MASTER",
+          "triangles": 806,
+          "vertices": 1618
+        },
+        "R0": {
+          "object": "BLD-001014_R0",
+          "triangles": 806,
+          "vertices": 1618
+        },
+        "R1": {
+          "object": "BLD-001014_R1",
+          "triangles": 338,
+          "vertices": 658
+        },
+        "R2": {
+          "object": "BLD-001014_R2",
+          "triangles": 94,
+          "vertices": 186
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001014_frame",
+          "triangles": 120
+        },
+        "damaged": {
+          "object": "BLD-001014_damaged",
+          "triangles": 322
+        },
+        "ruined": {
+          "object": "BLD-001014_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 806,
+          "vertices": 1618,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.003599999938160181,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.2625014781951904,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e47601c7958c4bb17886c11cd2d410994ca6c08354fd0f561c6d458ffc826a8"
+        },
+        "R1": {
+          "triangles": 338,
+          "vertices": 658,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.003599999938160181,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.2748138904571533,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "43504a0a829f81685120161b40eab467a3ef3994f6e770756a35c50abf393275"
+        },
+        "R2": {
+          "triangles": 94,
+          "vertices": 186,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.2699599266052246,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "924d46504ae8ef04aeef193b36ee02c9f82d9683a2229a2714ea384971cdf97a"
+        },
+        "frame": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.1905100345611572,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "261fa68f7565f9bdd964008c59b50523a0296f7d67da40153562de43df71dd6e"
+        },
+        "damaged": {
+          "triangles": 322,
+          "vertices": 628,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.003599999938160181,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.1644673347473145,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84c0b88f0724f6c8f6feabe4654bc50cd99ab61ea635bcdd9c97adba48cf9814"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.6200000047683716,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54f4d757d9fcf5b6d96371b97e22b64d6e560156adbf4ee2f2f3b007fec3c3a1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001015",
+      "name": "Wild Grains Harvest Shelter",
+      "geometry_signature": "Wild grains round reed store and detached gabled work shade with grain mat",
+      "material": "shared harvest shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001015 Wild Grains Harvest Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001015_MASTER",
+          "triangles": 657,
+          "vertices": 1319
+        },
+        "R0": {
+          "object": "BLD-001015_R0",
+          "triangles": 657,
+          "vertices": 1319
+        },
+        "R1": {
+          "object": "BLD-001015_R1",
+          "triangles": 373,
+          "vertices": 749
+        },
+        "R2": {
+          "object": "BLD-001015_R2",
+          "triangles": 111,
+          "vertices": 227
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001015_frame",
+          "triangles": 152
+        },
+        "damaged": {
+          "object": "BLD-001015_damaged",
+          "triangles": 351
+        },
+        "ruined": {
+          "object": "BLD-001015_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 657,
+          "vertices": 1319,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            3.490000009536743,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40b8aa73b4efeebc791a5493a192f6968a817dde6138ec2bf166444c3124b368"
+        },
+        "R1": {
+          "triangles": 373,
+          "vertices": 749,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            3.490000009536743,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c952702bf897d24cb8c09860c11a8da38029efea927f315fcce8de26e3831ccb"
+        },
+        "R2": {
+          "triangles": 111,
+          "vertices": 227,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            3.490000009536743,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e58bf0cc39c8fba14b52b12f75d436f5f19baec5fb6ab816bd277816bfb7b8f7"
+        },
+        "frame": {
+          "triangles": 152,
+          "vertices": 300,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.0904815196990967,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a5e1168e00712d9c3ad060a7ff9c0d182328280dae524cfdbdf50a06cabb4c3"
+        },
+        "damaged": {
+          "triangles": 351,
+          "vertices": 705,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            3.490000009536743,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a63751b54ac05fe1969b92fe106bc4dfd166948dff9d680cafac6d11e4ed1ad3"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            0.529114305973053,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49c026283df7b40858e32b8e7d976399d642deb34c7e20a6604cfeb419071ad1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001016",
+      "name": "Resin Harvest Shelter",
+      "geometry_signature": "Resin narrow weathered hipped timber shelter, attached front shade and grove",
+      "material": "shared harvest shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001016 Resin Harvest Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001016_MASTER",
+          "triangles": 361,
+          "vertices": 707
+        },
+        "R0": {
+          "object": "BLD-001016_R0",
+          "triangles": 361,
+          "vertices": 707
+        },
+        "R1": {
+          "object": "BLD-001016_R1",
+          "triangles": 263,
+          "vertices": 519
+        },
+        "R2": {
+          "object": "BLD-001016_R2",
+          "triangles": 55,
+          "vertices": 113
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001016_frame",
+          "triangles": 236
+        },
+        "damaged": {
+          "object": "BLD-001016_damaged",
+          "triangles": 270
+        },
+        "ruined": {
+          "object": "BLD-001016_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 361,
+          "vertices": 707,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            4.0519118309021,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2c0dc44369f4e6c648288fc0cf5f0eada0272312b1728ddc37abd5124aa47a58"
+        },
+        "R1": {
+          "triangles": 263,
+          "vertices": 519,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            4.052985668182373,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a214b0f2d4cbb9bfa03744434249661b77a1eaf6fb7f7570103396f55651e78c"
+        },
+        "R2": {
+          "triangles": 55,
+          "vertices": 113,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            3.8499999046325684,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "69da550f9c322b11371266aa82be88613c54f567d281e3b358acf19aefa1a966"
+        },
+        "frame": {
+          "triangles": 236,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.381218433380127,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "815e0707c3e908e607e946e10041f6eff3e019750e827d14e528682f86587cc6"
+        },
+        "damaged": {
+          "triangles": 270,
+          "vertices": 532,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            4.052985668182373,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "611d45fe68892bf06c96993aef890cded9dc89aaabd8839ce51be417ff22c8ba"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            0.5303768515586853,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bda0962ee79c9229ad72f4139c8aaece7d35ee39d2d720ea85811f8c58faeb52"
+        }
+      }
+    },
+    {
+      "id": "BLD-001017",
+      "name": "Honey Harvest Shelter",
+      "geometry_signature": "Honey high timber gabled enclosure, low front porch with amber tray",
+      "material": "shared harvest shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001017 Honey Harvest Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001017_MASTER",
+          "triangles": 437,
+          "vertices": 863
+        },
+        "R0": {
+          "object": "BLD-001017_R0",
+          "triangles": 437,
+          "vertices": 863
+        },
+        "R1": {
+          "object": "BLD-001017_R1",
+          "triangles": 311,
+          "vertices": 615
+        },
+        "R2": {
+          "object": "BLD-001017_R2",
+          "triangles": 88,
+          "vertices": 176
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001017_frame",
+          "triangles": 236
+        },
+        "damaged": {
+          "object": "BLD-001017_damaged",
+          "triangles": 307
+        },
+        "ruined": {
+          "object": "BLD-001017_ruined",
+          "triangles": 92
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 437,
+          "vertices": 863,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            5.565200328826904,
+            4.17098331451416,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b00b207939d04be603c6934badd8dbba4fc2736c6215f782505cfd68ddf44b3"
+        },
+        "R1": {
+          "triangles": 311,
+          "vertices": 615,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            5.565200328826904,
+            4.164052486419678,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba5319fba28a42a5fb9ad607da91d9336ab9478d7456fabef2b7369df4b44196"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 176,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            5.5,
+            4.18074369430542,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2cae225fe3d80ddc1196b656d6e2077416e6ffd665a15b4b9610f448b8f47aa7"
+        },
+        "frame": {
+          "triangles": 236,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            5.5,
+            2.381218433380127,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "344082217e0ca2f5438450f7a2bb7fbf58e36f85bc3fe2041df32a0eee365f97"
+        },
+        "damaged": {
+          "triangles": 307,
+          "vertices": 609,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            5.565200328826904,
+            4.0699944496154785,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "da2d0b08293edac8db206c161da2b457a541ea8ee315ff443dd9f5df039e3c1c"
+        },
+        "ruined": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -5.5,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            5.5,
+            0.529740035533905,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96b5a3b4e92d2042cbe9f7c61653f613e04c96fd646e674838f6b8afda7251fc"
+        }
+      }
+    },
+    {
+      "id": "BLD-001018",
+      "name": "Loose Stone Harvest Shelter",
+      "geometry_signature": "Loose stone three-sided low roof collection shelter with rock apron and sorted stones",
+      "material": "shared harvest shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001018 Loose Stone Harvest Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001018_MASTER",
+          "triangles": 585,
+          "vertices": 1191
+        },
+        "R0": {
+          "object": "BLD-001018_R0",
+          "triangles": 585,
+          "vertices": 1191
+        },
+        "R1": {
+          "object": "BLD-001018_R1",
+          "triangles": 223,
+          "vertices": 435
+        },
+        "R2": {
+          "object": "BLD-001018_R2",
+          "triangles": 68,
+          "vertices": 136
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001018_frame",
+          "triangles": 92
+        },
+        "damaged": {
+          "object": "BLD-001018_damaged",
+          "triangles": 223
+        },
+        "ruined": {
+          "object": "BLD-001018_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 585,
+          "vertices": 1191,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.412163019180298,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f089f922ff635dec86689a1b91ab87e845cd63add27b0076ee377b35ab357b2"
+        },
+        "R1": {
+          "triangles": 223,
+          "vertices": 435,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.412163019180298,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b3bb282aad170234b83e8792b65496b00f2dd2ee4a06dd778f617fd79b9211f9"
+        },
+        "R2": {
+          "triangles": 68,
+          "vertices": 136,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.4000000953674316,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de763582dd8912cbe5da9881a8135f0ac8ff81f93d96454608af0e2ad4699d15"
+        },
+        "frame": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.0405538082122803,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5896afab50a43976a9382ca0b2fa886f3916b36f2be58da5e577520b5a69f0a"
+        },
+        "damaged": {
+          "triangles": 223,
+          "vertices": 435,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.412163019180298,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1dedfb0b64a523e1bd2ebb6a8cf6261435ca4c3d28597df57e5071b4c8b618ed"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            0.5306965112686157,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f809f25f036862c4edc5f9ea80c14b7032f2a988c70ffe5b189bb914f78ccf6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001019",
+      "name": "Clay Harvest Shelter",
+      "geometry_signature": "Clay domed circular adobe store paired with open single-slope work shade and bank",
+      "material": "shared harvest shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001019 Clay Harvest Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001019_MASTER",
+          "triangles": 515,
+          "vertices": 1031
+        },
+        "R0": {
+          "object": "BLD-001019_R0",
+          "triangles": 515,
+          "vertices": 1031
+        },
+        "R1": {
+          "object": "BLD-001019_R1",
+          "triangles": 301,
+          "vertices": 601
+        },
+        "R2": {
+          "object": "BLD-001019_R2",
+          "triangles": 75,
+          "vertices": 157
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001019_frame",
+          "triangles": 152
+        },
+        "damaged": {
+          "object": "BLD-001019_damaged",
+          "triangles": 295
+        },
+        "ruined": {
+          "object": "BLD-001019_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 515,
+          "vertices": 1031,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.8399999141693115,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "306c870e3b0859acb788b504da03ac39489e2dac76540a4983bffdbe6ad0c1e9"
+        },
+        "R1": {
+          "triangles": 301,
+          "vertices": 601,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.8399999141693115,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0d7a4292d5cb6e18e9284130160adad9c8821c8ea8eb6f483e90d724b4a31b44"
+        },
+        "R2": {
+          "triangles": 75,
+          "vertices": 157,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.8399999141693115,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9fb38b8318db9df915175d5c331f3cdd457245b35c3a85539e818381ef89f976"
+        },
+        "frame": {
+          "triangles": 152,
+          "vertices": 300,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.0905544757843018,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e539e04eccdf3a98f3bd3b75d84b5c99a89dcca5e0e2c58548baf1b3b77f28ae"
+        },
+        "damaged": {
+          "triangles": 295,
+          "vertices": 587,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.8399999141693115,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a315260b847e2a3e3a7c9a63ec3e60e4a0e90ac0925888b5ebf5ff956fcc1e3"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            0.5260509252548218,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc7511970aaef2cc8ae3255a5b5dd855722c4a30d0ddeb88d1ea2e890a11e746"
+        }
+      }
+    },
+    {
+      "id": "BLD-001020",
+      "name": "Seaweed Harvest Shelter",
+      "geometry_signature": "Seaweed coastal long sloping reed shelter, windscreen, waterfront landing and raised sorting tray",
+      "material": "shared harvest shelter natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001020 Seaweed Harvest Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001020_MASTER",
+          "triangles": 723,
+          "vertices": 1475
+        },
+        "R0": {
+          "object": "BLD-001020_R0",
+          "triangles": 723,
+          "vertices": 1475
+        },
+        "R1": {
+          "object": "BLD-001020_R1",
+          "triangles": 401,
+          "vertices": 797
+        },
+        "R2": {
+          "object": "BLD-001020_R2",
+          "triangles": 90,
+          "vertices": 180
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001020_frame",
+          "triangles": 116
+        },
+        "damaged": {
+          "object": "BLD-001020_damaged",
+          "triangles": 401
+        },
+        "ruined": {
+          "object": "BLD-001020_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 723,
+          "vertices": 1475,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.003100000089034438,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.512162923812866,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6ef1f63778afd079ba18a879acfc75e98500d1678f6290a1e1750fed2bf4fe9a"
+        },
+        "R1": {
+          "triangles": 401,
+          "vertices": 797,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.003100000089034438,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.512162923812866,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d25a3aa0f63de5371602e087399f8139d520f35412ffd22640b19c686285ebd4"
+        },
+        "R2": {
+          "triangles": 90,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.5,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40c30d70343332bb8743ec305c6eec25c66fd80f39eab9f5c74db35a3433634f"
+        },
+        "frame": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.1404600143432617,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "82152850ac2f5d49742924c902baf575dbb0c68abcae62734cfbc9f3eabec4f6"
+        },
+        "damaged": {
+          "triangles": 401,
+          "vertices": 797,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.003100000089034438,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.512162923812866,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61a8611b64c36705003c92028359075ff98975067c3b7dd31636d464116e93d2"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.5294954180717468,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1a5a0cee8281b8f2377b9eb3b696b2ae5777862e0d088aaf433f79a48076c1d8"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 13 x 11 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001011\u2013001020",
+    "design_scope": "Exterior only; Stone Age\u2013Neolithic harvest shelter exterior architecture, resource-specific habitat and container visual proxies only; no extraction gameplay, interior or operational guidance."
+  },
+  "map_atlas": {
+    "file": "Harvest_Shelters_102_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001011": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001012": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001013": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001014": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001015": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001016": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001017": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001018": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001019": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001020": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

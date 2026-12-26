@@ -1,0 +1,1235 @@
+{
+  "pack": "Energy Exterior 003",
+  "records": [
+    {
+      "id": "ENG-000108",
+      "name": "Primitive solar thermal cooker",
+      "description": "small reflective dish with dark closed pot silhouette on timber stand",
+      "nodes": {
+        "MASTER": {
+          "triangles": 296,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 296,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 200,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 190,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 200,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 186,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 212,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 296,
+          "vertices": 381,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "4d99828aef9ab49001c94c1e84b5d78ce7fcee978fd837d13ebd14c70ea47e93",
+          "uv_pos_sha256": "be9f5472ff2c2847ed8586916ebb2fb3d866a39468952a8b5feda312786358b3",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6499999761581421,
+            -0.008384797722101212,
+            -0.640125036239624
+          ],
+          "bounds_max": [
+            0.6499999761581421,
+            1.034999966621399,
+            0.640125036239624
+          ]
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 265,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "5591960c4904a23a30ff6ae2b9cd9836a7427b887736c6926234b63c878ca238",
+          "uv_pos_sha256": "41b5852aa6bce348d7c5f1cc8598674640cf202908b9ccb23f749e0bb7ce5093",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6499999761581421,
+            -0.008384797722101212,
+            -0.6181867122650146
+          ],
+          "bounds_max": [
+            0.6499999761581421,
+            1.034999966621399,
+            0.6181867122650146
+          ]
+        },
+        "R2": {
+          "triangles": 190,
+          "vertices": 247,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f7d4a7c37fe9717cbb308177ff875adcf569e757b724ded5072254ef356aa753",
+          "uv_pos_sha256": "a8f23e015605308c9d62e18732111e60eefa94a5da71b58c64ec6b7f6a159cfd",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6499999761581421,
+            -0.008384797722101212,
+            -0.6499999761581421
+          ],
+          "bounds_max": [
+            0.6499999761581421,
+            1.034999966621399,
+            0.6499999761581421
+          ]
+        },
+        "used": {
+          "triangles": 200,
+          "vertices": 265,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "5591960c4904a23a30ff6ae2b9cd9836a7427b887736c6926234b63c878ca238",
+          "uv_pos_sha256": "ed31e640ea4fc31508cbf972b99fd3646827f94304a0071f669b8e7bf273528c",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6499999761581421,
+            -0.008384797722101212,
+            -0.6181867122650146
+          ],
+          "bounds_max": [
+            0.6499999761581421,
+            1.034999966621399,
+            0.6181867122650146
+          ]
+        },
+        "damaged": {
+          "triangles": 186,
+          "vertices": 241,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "40662a16ecc96d412f00be87ee8a48f6e9128d7bd9ead56ce96c5a9d16262cd9",
+          "uv_pos_sha256": "b2a24e29c83587f353e170b8d3eca0452ef14959c1c21f20219a6d1500db392e",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6499999761581421,
+            -0.008384797722101212,
+            -0.6181867122650146
+          ],
+          "bounds_max": [
+            0.6499999761581421,
+            0.9950000047683716,
+            0.6181867122650146
+          ]
+        },
+        "maintenance": {
+          "triangles": 212,
+          "vertices": 285,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "3bbcfd9614f8ea08bca430b0e37ae87a061575484629477bb16de659e4c59e2f",
+          "uv_pos_sha256": "f880d65b8c73520a3065644544849c7baba82b7ede19bb8ef7fa55f212de6b84",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.6499999761581421,
+            -0.008384797722101212,
+            -0.6181867122650146
+          ],
+          "bounds_max": [
+            0.6499999761581421,
+            1.034999966621399,
+            0.6181867122650146
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000113",
+      "name": "Thin-film flexible solar sheet",
+      "description": "partly unfurled dark matte flexible sheet with rolled end",
+      "nodes": {
+        "MASTER": {
+          "triangles": 118,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 118,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 94,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 94,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 94,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 48,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 106,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 118,
+          "vertices": 192,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "c6e62bd07ed0bad161f6d86c941764c582a0056b00790afa80eb2a464d0078e6",
+          "uv_pos_sha256": "1735145c4bfae9ecfe5f2a795d6b762a56966d389607270bf20487c4718b0597",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5049999952316284,
+            0.013000000268220901,
+            -0.5199999809265137
+          ],
+          "bounds_max": [
+            0.5049999952316284,
+            0.24500000476837158,
+            0.6464999914169312
+          ]
+        },
+        "R1": {
+          "triangles": 94,
+          "vertices": 152,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "5dc0fbc09686349ea303b09d95c03dadf7af17e359a7a11675c88b56a3f5cc4d",
+          "uv_pos_sha256": "aa3695bee2c428586589987b17c149001e5702785d615215253b3b66fcf5e9a3",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5049999952316284,
+            0.013000000268220901,
+            -0.5199999809265137
+          ],
+          "bounds_max": [
+            0.5049999952316284,
+            0.24500000476837158,
+            0.6464999914169312
+          ]
+        },
+        "R2": {
+          "triangles": 94,
+          "vertices": 152,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "5dc0fbc09686349ea303b09d95c03dadf7af17e359a7a11675c88b56a3f5cc4d",
+          "uv_pos_sha256": "aa3695bee2c428586589987b17c149001e5702785d615215253b3b66fcf5e9a3",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5049999952316284,
+            0.013000000268220901,
+            -0.5199999809265137
+          ],
+          "bounds_max": [
+            0.5049999952316284,
+            0.24500000476837158,
+            0.6464999914169312
+          ]
+        },
+        "used": {
+          "triangles": 94,
+          "vertices": 152,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "b433a09bb4dfb11c33dcce219e58445ca924af167b689bae46c1da5bc461b2da",
+          "uv_pos_sha256": "625f4dcd80fb506d40f4b6b27db26aa0cc719a4748537dfa850194dadc0eb48f",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5049999952316284,
+            0.013000000268220901,
+            -0.5199999809265137
+          ],
+          "bounds_max": [
+            0.5049999952316284,
+            0.24500000476837158,
+            0.6464999914169312
+          ]
+        },
+        "damaged": {
+          "triangles": 48,
+          "vertices": 88,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "0bdb3d9c61985069990586bb9db527d387e4a857bed9a1a32e8ef9984a386380",
+          "uv_pos_sha256": "d09e371a4846bb6db6140449ab00a9ce31f40c3e4e611dcd8c9737c7878502b8",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5049999952316284,
+            0.02500000037252903,
+            -0.5199999809265137
+          ],
+          "bounds_max": [
+            0.5049999952316284,
+            0.19500000774860382,
+            0.6464999914169312
+          ]
+        },
+        "maintenance": {
+          "triangles": 106,
+          "vertices": 172,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "c8632106f4e4d20b7cf88a69b5fa85bdf6bafc62d96b6571475382e34071e3f7",
+          "uv_pos_sha256": "40a8a8420eff65eee440a4cfe35a7b062eaf5e09285651b4940216714dbd5ccd",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5049999952316284,
+            0.009999997913837433,
+            -0.5199999809265137
+          ],
+          "bounds_max": [
+            0.5724999904632568,
+            0.24500000476837158,
+            0.6464999914169312
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000121",
+      "name": "Solar thermal trough field",
+      "description": "broad curved reflective exterior surface and angled end supports; inert module",
+      "nodes": {
+        "MASTER": {
+          "triangles": 156,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 156,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 120,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 108,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 120,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 114,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 132,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 156,
+          "vertices": 284,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "eca4039301d1e9fadb027a5275628e0e396e9c2682a495227300f5e579a42889",
+          "uv_pos_sha256": "ef05ca778246d20b0b451aeabe6da4b2d9a3250e9151a70a1f89d1a2a41e2976",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.25,
+            0.0,
+            -0.6499999761581421
+          ],
+          "bounds_max": [
+            1.25,
+            0.9800000190734863,
+            0.6499999761581421
+          ]
+        },
+        "R1": {
+          "triangles": 120,
+          "vertices": 216,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "c1c9d8d368abfad7490c2a5c0019e43479829ba7813c3add08d2da7ebc97bfcf",
+          "uv_pos_sha256": "7f59a0120ccae023b843cd256f707cc4a582c0c3398fa6960d98b0fbac3a3d89",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.25,
+            0.0,
+            -0.6499999761581421
+          ],
+          "bounds_max": [
+            1.25,
+            0.9800000190734863,
+            0.6499999761581421
+          ]
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 192,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "f9feccf583fe142093c5b515a45e1b0a90b73f1fb2639882ec6c614ab9ebdbb0",
+          "uv_pos_sha256": "c44238e7c059896218625590a4f6c223dec0d57ddfd77478db95ee36dc07e461",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.25,
+            0.0,
+            -0.6499999761581421
+          ],
+          "bounds_max": [
+            1.25,
+            0.9800000190734863,
+            0.6499999761581421
+          ]
+        },
+        "used": {
+          "triangles": 120,
+          "vertices": 216,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "a2b5a7bd39eb2b769b96855eea73a3d981299c8c520e68e42306f531b0d37396",
+          "uv_pos_sha256": "ae352c232a4f538e5c59c4fb71e8c9642c31250a2d9065b0c0559c895f34f814",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.25,
+            0.0,
+            -0.6499999761581421
+          ],
+          "bounds_max": [
+            1.25,
+            0.9800000190734863,
+            0.6499999761581421
+          ]
+        },
+        "damaged": {
+          "triangles": 114,
+          "vertices": 204,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "3f9db763d9639662bd6100ca492ef50e40d563397c306acbbf840f3c7b9d6af7",
+          "uv_pos_sha256": "b6e531ba352e2b3b2ee8bc27b36763cba1842569667553b860ce0b773d754aed",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.25,
+            0.0,
+            -0.48750001192092896
+          ],
+          "bounds_max": [
+            1.25,
+            0.9800000190734863,
+            0.6499999761581421
+          ]
+        },
+        "maintenance": {
+          "triangles": 132,
+          "vertices": 236,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "078450c1bcb05b7a1e594ff63c0f2522106b03b4ff38922d915aaaf9cc4283b7",
+          "uv_pos_sha256": "00735d3bad9fa2caf2a8886583cbc09104de05d0dd27d79b966c2718d4d472fd",
+          "degenerate": 0,
+          "bounds_min": [
+            -1.25,
+            0.0,
+            -0.6499999761581421
+          ],
+          "bounds_max": [
+            1.25,
+            0.9800000190734863,
+            0.6499999761581421
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000122",
+      "name": "Portable folding PV charger",
+      "description": "three hinged fabric-style rectangular dark panels and closed pouch",
+      "nodes": {
+        "MASTER": {
+          "triangles": 114,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 114,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 102,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 102,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 102,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 64,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 114,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 114,
+          "vertices": 208,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "7fc2aa0f0408ad2c0d0b83d522fb653d82802384387e073c8e432f62d9f89e6f",
+          "uv_pos_sha256": "856aa8b72e47d1697d4d9a07b37b17f360a55840a73af5b7ae003782f720fb8b",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5600000023841858,
+            0.008500000461935997,
+            -0.2750000059604645
+          ],
+          "bounds_max": [
+            0.5600000023841858,
+            0.10000000149011612,
+            0.4124999940395355
+          ]
+        },
+        "R1": {
+          "triangles": 102,
+          "vertices": 184,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "ec011d2ef77b39226beab519f797e527817ea2e728ea020c677c80560debd7dd",
+          "uv_pos_sha256": "3fab835a5e7dfe91505a5702efcecfd58362fad86f494409a0b5afd59905df81",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5600000023841858,
+            0.008500000461935997,
+            -0.2750000059604645
+          ],
+          "bounds_max": [
+            0.5600000023841858,
+            0.10000000149011612,
+            0.4124999940395355
+          ]
+        },
+        "R2": {
+          "triangles": 102,
+          "vertices": 184,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "ec011d2ef77b39226beab519f797e527817ea2e728ea020c677c80560debd7dd",
+          "uv_pos_sha256": "3fab835a5e7dfe91505a5702efcecfd58362fad86f494409a0b5afd59905df81",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5600000023841858,
+            0.008500000461935997,
+            -0.2750000059604645
+          ],
+          "bounds_max": [
+            0.5600000023841858,
+            0.10000000149011612,
+            0.4124999940395355
+          ]
+        },
+        "used": {
+          "triangles": 102,
+          "vertices": 184,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "da11e490f3f8115731d2065d3b55d9ee44a26385af0e3864b12f9bb2fe7bf5cd",
+          "uv_pos_sha256": "0f922bbe128983133133e00a0c0faad6492f434c615a9cf3475a65e34ae29472",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5600000023841858,
+            0.008500000461935997,
+            -0.2750000059604645
+          ],
+          "bounds_max": [
+            0.5600000023841858,
+            0.10000000149011612,
+            0.4124999940395355
+          ]
+        },
+        "damaged": {
+          "triangles": 64,
+          "vertices": 116,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "019baaa5fdc630c84f7575b280bab420ee920cbba66185d3bd38a46f84efd855",
+          "uv_pos_sha256": "ad831dd3360c8e11be816106c71cc381ab76b4d130a74879ce398f33df4474aa",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5600000023841858,
+            0.008500000461935997,
+            -0.2750000059604645
+          ],
+          "bounds_max": [
+            0.18000000715255737,
+            0.10000000149011612,
+            0.39499998092651367
+          ]
+        },
+        "maintenance": {
+          "triangles": 114,
+          "vertices": 204,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "a75ead8ead31f4fa6d4b9eed6d027341d49e630745d8c5477749cf1492df6aeb",
+          "uv_pos_sha256": "829bb5589526424be3fb509c5d2f816ca61c750637b5575c7660eb514c29433f",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5600000023841858,
+            0.0040000006556510925,
+            -0.2750000059604645
+          ],
+          "bounds_max": [
+            0.609499990940094,
+            0.10599999874830246,
+            0.4124999940395355
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000136",
+      "name": "Swappable electric scooter pack",
+      "description": "upright closed portable carry cassette with recessed face and carry handle",
+      "nodes": {
+        "MASTER": {
+          "triangles": 108,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 108,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 84,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 84,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 84,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 72,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 96,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 108,
+          "vertices": 180,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "527e8180a56829d89e2e617512862866b5d53ebdcd79ed74611305b875480b70",
+          "uv_pos_sha256": "944b6461e650eb375054b8c48a3b0fb67e9b1a56afbd5c75cc4b58323bd51cc6",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1599999964237213,
+            0.01000000536441803,
+            -0.11999999731779099
+          ],
+          "bounds_max": [
+            0.1599999964237213,
+            0.6165000200271606,
+            0.1379999965429306
+          ]
+        },
+        "R1": {
+          "triangles": 84,
+          "vertices": 140,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "96da7a7803e62e14cd9dd5b22102e09dd3f1e8c11d23d8178064bc8db0e18224",
+          "uv_pos_sha256": "29c3de240617b43a7195917be8eaeaa82013e2e742fefedebc21dbea3fda6c1b",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1599999964237213,
+            0.01000000536441803,
+            -0.10999999940395355
+          ],
+          "bounds_max": [
+            0.1599999964237213,
+            0.6165000200271606,
+            0.1379999965429306
+          ]
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 140,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "96da7a7803e62e14cd9dd5b22102e09dd3f1e8c11d23d8178064bc8db0e18224",
+          "uv_pos_sha256": "29c3de240617b43a7195917be8eaeaa82013e2e742fefedebc21dbea3fda6c1b",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1599999964237213,
+            0.01000000536441803,
+            -0.10999999940395355
+          ],
+          "bounds_max": [
+            0.1599999964237213,
+            0.6165000200271606,
+            0.1379999965429306
+          ]
+        },
+        "used": {
+          "triangles": 84,
+          "vertices": 140,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "96da7a7803e62e14cd9dd5b22102e09dd3f1e8c11d23d8178064bc8db0e18224",
+          "uv_pos_sha256": "ec087c8f8f92a2f6a7761403eb79cdcf43513ddd05f41ca7731baa2b786890c8",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1599999964237213,
+            0.01000000536441803,
+            -0.10999999940395355
+          ],
+          "bounds_max": [
+            0.1599999964237213,
+            0.6165000200271606,
+            0.1379999965429306
+          ]
+        },
+        "damaged": {
+          "triangles": 72,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "09217bcb0490929d2ac299df1ed1cebbef5420f27bc004a85c19444b52dcd396",
+          "uv_pos_sha256": "12caca5a20ff57beea28db609787406f4886bb3884a92efa9c509dcc09848ccd",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1599999964237213,
+            0.01000000536441803,
+            -0.10999999940395355
+          ],
+          "bounds_max": [
+            0.1599999964237213,
+            0.6000000238418579,
+            0.1379999965429306
+          ]
+        },
+        "maintenance": {
+          "triangles": 96,
+          "vertices": 160,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "ddde42a8fdbc583eb03d10d32886b86b5841c8d9641caada2bf3cf2c876f8aa3",
+          "uv_pos_sha256": "64daeea4d35b361852f916a9a376f5a3d342f1bd76a5a8b24bdde87c0c7de1b4",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.1599999964237213,
+            0.01000000536441803,
+            -0.10999999940395355
+          ],
+          "bounds_max": [
+            0.26249998807907104,
+            0.6165000200271606,
+            0.1379999965429306
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000148",
+      "name": "Hand-crank emergency dynamo",
+      "description": "compact enclosed hand-powered device silhouette with exterior folding crank",
+      "nodes": {
+        "MASTER": {
+          "triangles": 132,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 132,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 76,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 76,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 76,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 52,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 88,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 132,
+          "vertices": 200,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "6d181763b95c67fec763f09a93c5b02b2163195bc172975b3c3ee76f374d022b",
+          "uv_pos_sha256": "6218141fb02f91bea69f7cec1d606702d92168185e821f0ec7bb69514e2d9c7a",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.20000000298023224,
+            0.025000005960464478,
+            -0.14800000190734863
+          ],
+          "bounds_max": [
+            0.3499999940395355,
+            0.34195974469184875,
+            0.164000004529953
+          ]
+        },
+        "R1": {
+          "triangles": 76,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "619c930e03288b9d5609a542d0e32157609ed1dde8038ba34873f08cd264dd11",
+          "uv_pos_sha256": "455126d202ab1965462439df49b20777a430d38f9b62b45cb46e33aa878dc07b",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.20000000298023224,
+            0.025000005960464478,
+            -0.12999999523162842
+          ],
+          "bounds_max": [
+            0.3499999940395355,
+            0.34195974469184875,
+            0.164000004529953
+          ]
+        },
+        "R2": {
+          "triangles": 76,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "619c930e03288b9d5609a542d0e32157609ed1dde8038ba34873f08cd264dd11",
+          "uv_pos_sha256": "455126d202ab1965462439df49b20777a430d38f9b62b45cb46e33aa878dc07b",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.20000000298023224,
+            0.025000005960464478,
+            -0.12999999523162842
+          ],
+          "bounds_max": [
+            0.3499999940395355,
+            0.34195974469184875,
+            0.164000004529953
+          ]
+        },
+        "used": {
+          "triangles": 76,
+          "vertices": 120,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "619c930e03288b9d5609a542d0e32157609ed1dde8038ba34873f08cd264dd11",
+          "uv_pos_sha256": "38630438cd3d5debdaa1420696bca3b320df4e983c1ce3bfea4fb69e423ca226",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.20000000298023224,
+            0.025000005960464478,
+            -0.12999999523162842
+          ],
+          "bounds_max": [
+            0.3499999940395355,
+            0.34195974469184875,
+            0.164000004529953
+          ]
+        },
+        "damaged": {
+          "triangles": 52,
+          "vertices": 82,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "34d26189c87cf5bd2ec113c1031d4a71ca95893b7a9b5d4200a8c97485790760",
+          "uv_pos_sha256": "19c084c253939470ecb7e020c84134832502060fdcf4acf94d36ed87ee5c21f8",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.20000000298023224,
+            0.025000005960464478,
+            -0.12999999523162842
+          ],
+          "bounds_max": [
+            0.25999999046325684,
+            0.2750000059604645,
+            0.164000004529953
+          ]
+        },
+        "maintenance": {
+          "triangles": 88,
+          "vertices": 140,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "8cc5d8306bd660f9d70f813ad6dfbcc284c5fa36b23d01f7885af3f1b9a4e9c5",
+          "uv_pos_sha256": "4f04bde4eb972964a164988e5c262191136844ddbf0a5999aae176d0df77c4a9",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.31599998474121094,
+            0.02199999988079071,
+            -0.12999999523162842
+          ],
+          "bounds_max": [
+            0.3499999940395355,
+            0.34195974469184875,
+            0.1679999977350235
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000149",
+      "name": "Bicycle pedal generator",
+      "description": "stationary bicycle-shaped exterior stand and closed neutral accessory housing",
+      "nodes": {
+        "MASTER": {
+          "triangles": 344,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 344,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 244,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 196,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 244,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 232,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 256,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 344,
+          "vertices": 560,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "122edd9cacc3aeea3df083a795085a113ced49378db8e197235b371ed0203255",
+          "uv_pos_sha256": "43e33e6dab6323f60ee80e80aa78a20dcf17bcb8dadc020730a7175349351141",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.8399999737739563,
+            0.0,
+            -0.25999999046325684
+          ],
+          "bounds_max": [
+            0.8399999737739563,
+            1.100000023841858,
+            0.25999999046325684
+          ]
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 424,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "1182b4c8cc647700b4bf8e7a50fa0714f748fefab03a13f5f9ae875cde212d07",
+          "uv_pos_sha256": "0e598bbb93befe3973b084020ea2eb8ab1d46d8e1756d03d891828a76a9dbe14",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.8399999737739563,
+            0.0,
+            -0.25999999046325684
+          ],
+          "bounds_max": [
+            0.8399999737739563,
+            1.100000023841858,
+            0.25999999046325684
+          ]
+        },
+        "R2": {
+          "triangles": 196,
+          "vertices": 340,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "abb758cbc3c195b82122ba8a3ccde97fdeefba0bd11b2eab8c3a7fc8c3eaf3e7",
+          "uv_pos_sha256": "15775d8a796d6793ec17ebd89f096662461c49747257cbfe6f851b7d342bc8d9",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.8399999737739563,
+            0.0,
+            -0.25999999046325684
+          ],
+          "bounds_max": [
+            0.8399999737739563,
+            1.100000023841858,
+            0.25999999046325684
+          ]
+        },
+        "used": {
+          "triangles": 244,
+          "vertices": 424,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "1182b4c8cc647700b4bf8e7a50fa0714f748fefab03a13f5f9ae875cde212d07",
+          "uv_pos_sha256": "4f50a518c6c5bb8fe3cd9956e7836a1cc7e9e91857d1944ea32e83a9b66ccc2c",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.8399999737739563,
+            0.0,
+            -0.25999999046325684
+          ],
+          "bounds_max": [
+            0.8399999737739563,
+            1.100000023841858,
+            0.25999999046325684
+          ]
+        },
+        "damaged": {
+          "triangles": 232,
+          "vertices": 404,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "6c6e821301675114490c28240859cccd4dc390946f4a9b1abc8ee910777aa392",
+          "uv_pos_sha256": "73bcc0977bb9a14b06250cb585643f3ac3a55a9c50ff54f072664718e391a9d8",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.8399999737739563,
+            0.0,
+            -0.25999999046325684
+          ],
+          "bounds_max": [
+            0.8399999737739563,
+            1.0700000524520874,
+            0.25999999046325684
+          ]
+        },
+        "maintenance": {
+          "triangles": 256,
+          "vertices": 444,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "fbcb41c2a7045b5ed0809e4223f7317452f5aab5283515b5ab68f1cfe92c7572",
+          "uv_pos_sha256": "54784cdeac8b7f8e59fbceaf3148f1c9c4fb911db0f1e8d91d099d5bcec9b3dd",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.8399999737739563,
+            0.0,
+            -0.25999999046325684
+          ],
+          "bounds_max": [
+            0.8399999737739563,
+            1.100000023841858,
+            0.2680000066757202
+          ]
+        }
+      }
+    },
+    {
+      "id": "ENG-000152",
+      "name": "Portable petrol generator",
+      "description": "small closed mobile utility case in external frame with decorative wheels",
+      "nodes": {
+        "MASTER": {
+          "triangles": 240,
+          "masked_faces": 0
+        },
+        "R0": {
+          "triangles": 240,
+          "masked_faces": 0
+        },
+        "R1": {
+          "triangles": 172,
+          "masked_faces": 0
+        },
+        "R2": {
+          "triangles": 172,
+          "masked_faces": 0
+        },
+        "used": {
+          "triangles": 172,
+          "masked_faces": 0
+        },
+        "damaged": {
+          "triangles": 160,
+          "masked_faces": 0
+        },
+        "maintenance": {
+          "triangles": 184,
+          "masked_faces": 0
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 240,
+          "vertices": 364,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "7efeb10857949610230e3a79bb556b315919b8f21d6f5977c851d417770e4da4",
+          "uv_pos_sha256": "18a6c6824f61451d34339e66bda4e28eb0336cc8f6f8c7391bb539496ce82560",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.48500001430511475,
+            0.001685813069343567,
+            -0.4099999964237213
+          ],
+          "bounds_max": [
+            0.48500001430511475,
+            0.7724999785423279,
+            0.4099999964237213
+          ]
+        },
+        "R1": {
+          "triangles": 172,
+          "vertices": 272,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "3dc612b79f38353e4cc0dfa7ae06eb16e6f1f370848dc85b5a54c8b2f009c719",
+          "uv_pos_sha256": "4b3ab611c4763ce8efbe233e9689a378b5921c0816d1c82d1e155d97698a7e5a",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.48500001430511475,
+            0.0028120428323745728,
+            -0.4099999964237213
+          ],
+          "bounds_max": [
+            0.48500001430511475,
+            0.7724999785423279,
+            0.4099999964237213
+          ]
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 272,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "3dc612b79f38353e4cc0dfa7ae06eb16e6f1f370848dc85b5a54c8b2f009c719",
+          "uv_pos_sha256": "4b3ab611c4763ce8efbe233e9689a378b5921c0816d1c82d1e155d97698a7e5a",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.48500001430511475,
+            0.0028120428323745728,
+            -0.4099999964237213
+          ],
+          "bounds_max": [
+            0.48500001430511475,
+            0.7724999785423279,
+            0.4099999964237213
+          ]
+        },
+        "used": {
+          "triangles": 172,
+          "vertices": 272,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "3dc612b79f38353e4cc0dfa7ae06eb16e6f1f370848dc85b5a54c8b2f009c719",
+          "uv_pos_sha256": "5c496dc884e3416a26e201c4957c01c82e06fb56eb113c929fc6896a971de7a6",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.48500001430511475,
+            0.0028120428323745728,
+            -0.4099999964237213
+          ],
+          "bounds_max": [
+            0.48500001430511475,
+            0.7724999785423279,
+            0.4099999964237213
+          ]
+        },
+        "damaged": {
+          "triangles": 160,
+          "vertices": 252,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "429630676d52d518f40d4e096fe372a239888acd9a4ea0caee7284e6164b40d4",
+          "uv_pos_sha256": "43ff0e1660eb94e81542be68823e8e27528e38a371a8689a8a06b6c506604f3b",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.48500001430511475,
+            0.0028120428323745728,
+            -0.4099999964237213
+          ],
+          "bounds_max": [
+            0.48500001430511475,
+            0.7724999785423279,
+            0.4099999964237213
+          ]
+        },
+        "maintenance": {
+          "triangles": 184,
+          "vertices": 292,
+          "surfaces": 1,
+          "masked_surfaces": 0,
+          "mesh_sha256": "6c4345b1dc010874bdd65463d06ea7ff758ba92bcd6c9299d58f87fb5f75ed8f",
+          "uv_pos_sha256": "96a4edbd379c1e70853aaf9163d43e88bf1d8fb9a492baeaa2bf34f44ef7b903",
+          "degenerate": 0,
+          "bounds_min": [
+            -0.5744999647140503,
+            0.0028120428323745728,
+            -0.4099999964237213
+          ],
+          "bounds_max": [
+            0.48500001430511475,
+            0.7724999785423279,
+            0.4410000145435333
+          ]
+        }
+      }
+    }
+  ],
+  "blender": "4.3.2",
+  "scope": "Inert external art only; no working energy generation, fuel, electrical systems, engineering or gameplay.",
+  "verification": {
+    "actual_godot_import": 48,
+    "unique_primary_r0_geometry": 8,
+    "zero_degenerate": true,
+    "materials": 1,
+    "images": 1,
+    "masked_surfaces": 0,
+    "R0_budget": 900,
+    "R1_budget": 300,
+    "R2_budget": 200,
+    "state_budget": 300,
+    "physical_android_fps": "Unmeasured. No gameplay.",
+    "images_decoded_rgba_bytes": 4194304
+  },
+  "canonical_blob": "7c212593cce87efa5eb9e28cd7e85309e75f8234",
+  "canonical_source": "docs/infrastructure/energy/originfall_energy_solar_batteries_generators_expansion_002_ENG_000108_000183.md.gz",
+  "sha256": {
+    "assets/blender/energy/Energy_Exterior_003.blend": "9177610abb5787b2775e252b6023c673268f3ae63cc504a6c98beafac343eed4",
+    "assets/runtime/energy/Energy_Exterior_003.glb": "834cd3dbae3ae5cd000c577bbc830682f1d929b061e4e9d614d14ef555c7ccff"
+  }
+}

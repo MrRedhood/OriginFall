@@ -1,0 +1,1573 @@
+{
+  "pack": "Sorting Stations 103",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001021",
+      "name": "Berries Sorting Station",
+      "geometry_signature": "Berry broad hipped open grading shade with divided horizontal tables and baskets",
+      "material": "shared sorting station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001021 Berries Sorting Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001021_MASTER",
+          "triangles": 502,
+          "vertices": 980
+        },
+        "R0": {
+          "object": "BLD-001021_R0",
+          "triangles": 502,
+          "vertices": 980
+        },
+        "R1": {
+          "object": "BLD-001021_R1",
+          "triangles": 372,
+          "vertices": 738
+        },
+        "R2": {
+          "object": "BLD-001021_R2",
+          "triangles": 74,
+          "vertices": 150
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001021_frame",
+          "triangles": 68
+        },
+        "damaged": {
+          "object": "BLD-001021_damaged",
+          "triangles": 367
+        },
+        "ruined": {
+          "object": "BLD-001021_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 502,
+          "vertices": 980,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.3621957302093506,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "174b4b405f67914cdde0177bab2c661191656c38665e09d0e88378e1a2259b7b"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 738,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.361186981201172,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39290e0f62c99c772690dbe2ee6aab5d40183ca54c0e437cca2beaa9e1d0bf43"
+        },
+        "R2": {
+          "triangles": 74,
+          "vertices": 150,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.353456497192383,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ffda274da6a96eb33abd408b747b5b662bbaa6d063a0a298f4435b4bb3cebbf"
+        },
+        "frame": {
+          "triangles": 68,
+          "vertices": 132,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.3399999141693115,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b29a0cce50ea03c793632f8a65b5c7385d4645f8d24900e49c2a0253987a07ef"
+        },
+        "damaged": {
+          "triangles": 367,
+          "vertices": 727,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.353456497192383,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29088146dcb6259306324ad9ac23ebbe2ba152242bd7c5795913b6391f92e587"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.5502750277519226,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "499fa256afb284a96de4e2ae8e5d8df999bcca6b1881c1dd7d567e04295deb61"
+        }
+      }
+    },
+    {
+      "id": "BLD-001022",
+      "name": "Mushrooms Sorting Station",
+      "geometry_signature": "Mushroom transverse curved arch and staggered broad sorting trays on damp woodland floor",
+      "material": "shared sorting station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001022 Mushrooms Sorting Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001022_MASTER",
+          "triangles": 427,
+          "vertices": 833
+        },
+        "R0": {
+          "object": "BLD-001022_R0",
+          "triangles": 427,
+          "vertices": 833
+        },
+        "R1": {
+          "object": "BLD-001022_R1",
+          "triangles": 342,
+          "vertices": 674
+        },
+        "R2": {
+          "object": "BLD-001022_R2",
+          "triangles": 66,
+          "vertices": 132
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001022_frame",
+          "triangles": 212
+        },
+        "damaged": {
+          "object": "BLD-001022_damaged",
+          "triangles": 340
+        },
+        "ruined": {
+          "object": "BLD-001022_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 427,
+          "vertices": 833,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.5,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "403d5b28867f8569402dec135f91a723de1b82f24e38f2dfc177487dda78f5da"
+        },
+        "R1": {
+          "triangles": 342,
+          "vertices": 674,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.3898770809173584,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e07a5de3be95e4a7aac1f2657bd0cad1fb9e4fee3224696da6d26bbf12e04c74"
+        },
+        "R2": {
+          "triangles": 66,
+          "vertices": 132,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.198557138442993,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fde97d1453fd0643d8524744db36d357082c196aadd01d132c0accff1bb1495f"
+        },
+        "frame": {
+          "triangles": 212,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.453509569168091,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "650630ba13a13b5dff42b55b159e11f15850759d2c8fbc2994a0d33a60b5e1c0"
+        },
+        "damaged": {
+          "triangles": 340,
+          "vertices": 670,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.3898770809173584,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a018b9e056c71ae4f5d5dc9b2e6345c8b3094268970eb14e6dd5cd0c4d4c47b3"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.5491597056388855,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ddfec2489b2ca4c47d7e32cf8e6b8ba3e67294c68c535338f22bd00c76aff507"
+        }
+      }
+    },
+    {
+      "id": "BLD-001023",
+      "name": "Medicinal Herbs Sorting Station",
+      "geometry_signature": "Herb split high lean-to and low hipped shade with contrasting material grading trays and upright rack",
+      "material": "shared sorting station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001023 Medicinal Herbs Sorting Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001023_MASTER",
+          "triangles": 530,
+          "vertices": 1050
+        },
+        "R0": {
+          "object": "BLD-001023_R0",
+          "triangles": 530,
+          "vertices": 1050
+        },
+        "R1": {
+          "object": "BLD-001023_R1",
+          "triangles": 436,
+          "vertices": 870
+        },
+        "R2": {
+          "object": "BLD-001023_R2",
+          "triangles": 84,
+          "vertices": 170
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001023_frame",
+          "triangles": 116
+        },
+        "damaged": {
+          "object": "BLD-001023_damaged",
+          "triangles": 431
+        },
+        "ruined": {
+          "object": "BLD-001023_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 530,
+          "vertices": 1050,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            7.0,
+            2.844407558441162,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0d446b1243b8bb0d1f8b9f1da4305ce66c50df783eec7df862f653554fe9a6a5"
+        },
+        "R1": {
+          "triangles": 436,
+          "vertices": 870,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            7.0,
+            2.844407558441162,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71db2fa2b29d3fb690ca927b456bfa48488d5812b06e929051096be3c9c79515"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 170,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            7.0,
+            2.837226152420044,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "79863d9cb034b9af2f243b66d380d00106dc90a7de3bab3b9b1fc46d28e3113d"
+        },
+        "frame": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            7.0,
+            2.549999952316284,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "efd20d58709ab5c18a42a0c4010cc88ca04481bb7508d5295ac07b22e1310619"
+        },
+        "damaged": {
+          "triangles": 431,
+          "vertices": 859,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            7.0,
+            2.837226152420044,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ab15bf02786871fda91d4527790847e2a9053ba27c7e510eef27de92c9b1340"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            7.0,
+            0.5485662221908569,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b681756d69c44b27a7cce45da35c2571f1a2c1af11ec632e36da26542606cf34"
+        }
+      }
+    },
+    {
+      "id": "BLD-001024",
+      "name": "Reeds Sorting Station",
+      "geometry_signature": "Reed long gabled broad waterfront sorting deck and bundle group",
+      "material": "shared sorting station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001024 Reeds Sorting Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001024_MASTER",
+          "triangles": 962,
+          "vertices": 1924
+        },
+        "R0": {
+          "object": "BLD-001024_R0",
+          "triangles": 962,
+          "vertices": 1924
+        },
+        "R1": {
+          "object": "BLD-001024_R1",
+          "triangles": 486,
+          "vertices": 954
+        },
+        "R2": {
+          "object": "BLD-001024_R2",
+          "triangles": 114,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001024_frame",
+          "triangles": 120
+        },
+        "damaged": {
+          "object": "BLD-001024_damaged",
+          "triangles": 470
+        },
+        "ruined": {
+          "object": "BLD-001024_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 962,
+          "vertices": 1924,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.003800000064074993,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            3.6285014152526855,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d0a919bbe0969fe489f3a245951fa59f96bf150d1f67bfb2d280de7a715a0d14"
+        },
+        "R1": {
+          "triangles": 486,
+          "vertices": 954,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.003800000064074993,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            3.6408138275146484,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a6a4e8556ba60881e7cd3719e16038563521e47f7170cec3a0ab1d969096c90"
+        },
+        "R2": {
+          "triangles": 114,
+          "vertices": 226,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            3.6359598636627197,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a93e9907283354ecfc6641ea39023b41d3082a31fd3fde54ba801ffed888c134"
+        },
+        "frame": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            2.490429401397705,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d651fb6e05d9f9ad3a80ca5a7d3a8ff7624fdb54acb0dffda1f70ef8ef7c5ce"
+        },
+        "damaged": {
+          "triangles": 470,
+          "vertices": 924,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.003800000064074993,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            3.5304670333862305,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "59efa57e3e3757f2382448cf61d75f1bbb6778a1a8f594f407c4af6e1b3041b7"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            0.6200000047683716,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3639a6163fbb9d6a4cdd2a9589c5ef6c022f796ee4a65caf59fb6c37d79f0029"
+        }
+      }
+    },
+    {
+      "id": "BLD-001025",
+      "name": "Wild Grains Sorting Station",
+      "geometry_signature": "Wild grains low gable store, broad open work shade and material mat apron",
+      "material": "shared sorting station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001025 Wild Grains Sorting Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001025_MASTER",
+          "triangles": 833,
+          "vertices": 1689
+        },
+        "R0": {
+          "object": "BLD-001025_R0",
+          "triangles": 833,
+          "vertices": 1689
+        },
+        "R1": {
+          "object": "BLD-001025_R1",
+          "triangles": 447,
+          "vertices": 887
+        },
+        "R2": {
+          "object": "BLD-001025_R2",
+          "triangles": 132,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001025_frame",
+          "triangles": 284
+        },
+        "damaged": {
+          "object": "BLD-001025_damaged",
+          "triangles": 427
+        },
+        "ruined": {
+          "object": "BLD-001025_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 833,
+          "vertices": 1689,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            3.4770052433013916,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "28a3e44623ad36e9391ede4fa48c2b4e1c4a4a7a615d1361cca83c202365970f"
+        },
+        "R1": {
+          "triangles": 447,
+          "vertices": 887,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            3.464052438735962,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4535153afe8814dfd09f23cc9d8e882df7b74c92d819e2a2e851e4f4bf82ad60"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            3.480743646621704,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7942f9ebe00acfe947644491909e9e04f5d27075ecd3803f50e360187a7c06ce"
+        },
+        "frame": {
+          "triangles": 284,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.1904938220977783,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c22f0d6743126d7e56f7e64aee283c1365268df32198b8b0f21f4c1c67153071"
+        },
+        "damaged": {
+          "triangles": 427,
+          "vertices": 851,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            3.3699944019317627,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "abba47d377221e93b4084d22e28d051809dfe798371a874e16bd96243be06ff2"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            0.5426013469696045,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42828574a9bb278c94b6ce45874df19f2ce765a237178c33db0a6e27dcaa00a6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001026",
+      "name": "Resin Sorting Station",
+      "geometry_signature": "Resin hipped wood store and long lean-to sorting ledge with amber containers",
+      "material": "shared sorting station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001026 Resin Sorting Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001026_MASTER",
+          "triangles": 553,
+          "vertices": 1089
+        },
+        "R0": {
+          "object": "BLD-001026_R0",
+          "triangles": 553,
+          "vertices": 1089
+        },
+        "R1": {
+          "object": "BLD-001026_R1",
+          "triangles": 403,
+          "vertices": 799
+        },
+        "R2": {
+          "object": "BLD-001026_R2",
+          "triangles": 83,
+          "vertices": 169
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001026_frame",
+          "triangles": 260
+        },
+        "damaged": {
+          "object": "BLD-001026_damaged",
+          "triangles": 410
+        },
+        "ruined": {
+          "object": "BLD-001026_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 553,
+          "vertices": 1089,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.721273899078369,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "625a897e62ccf76099e103105e2208f372f2e3e3005819c338c0e1e259786b8f"
+        },
+        "R1": {
+          "triangles": 403,
+          "vertices": 799,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.721273899078369,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b74b930b9da1e755450311149397b8c09a0d4a4150a554e01103468d5267c74c"
+        },
+        "R2": {
+          "triangles": 83,
+          "vertices": 169,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.5,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d0759657988ee95118ce61e9387a66f57be3467acf35bed18297139225711d2"
+        },
+        "frame": {
+          "triangles": 260,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.131218433380127,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "440c755279d9af2545b82b47fcb563661a8d746923ebc679d9f0566cb9e90815"
+        },
+        "damaged": {
+          "triangles": 410,
+          "vertices": 812,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.721273899078369,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e31ce856a7e4da61d859bfea995211cb7f3b3850858ff15b0a84b8b8778b7d19"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.5486621260643005,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef6c1250eae16caf521acdfce82a8278a3707dd520ca14cd8f1901a44e885d49"
+        }
+      }
+    },
+    {
+      "id": "BLD-001027",
+      "name": "Honey Sorting Station",
+      "geometry_signature": "Honey open square hipped pavilion with broad platform and split grading tables",
+      "material": "shared sorting station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001027 Honey Sorting Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001027_MASTER",
+          "triangles": 525,
+          "vertices": 1027
+        },
+        "R0": {
+          "object": "BLD-001027_R0",
+          "triangles": 525,
+          "vertices": 1027
+        },
+        "R1": {
+          "object": "BLD-001027_R1",
+          "triangles": 419,
+          "vertices": 833
+        },
+        "R2": {
+          "object": "BLD-001027_R2",
+          "triangles": 74,
+          "vertices": 150
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001027_frame",
+          "triangles": 116
+        },
+        "damaged": {
+          "object": "BLD-001027_damaged",
+          "triangles": 414
+        },
+        "ruined": {
+          "object": "BLD-001027_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 525,
+          "vertices": 1027,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.695505380630493,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d028a108591b6b603db8a174eb75a98f7dae3b61293d843388d6b9b7e8ff6e2"
+        },
+        "R1": {
+          "triangles": 419,
+          "vertices": 833,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.7104108333587646,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d47de3f30b09e6c3bcedb0139e9268b95be4619b88fc69799914b1c88b0e691"
+        },
+        "R2": {
+          "triangles": 74,
+          "vertices": 150,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.5439999103546143,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "612f6b26ba3e030384666b30151eb024e96ebc9cb2a60c2259be3cde8b8060e7"
+        },
+        "frame": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.440000057220459,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "160cfaed6f52bfd519a1b0f3bfa64d5d1e7bf6b6dcdfb9c174f7b02bba2013ac"
+        },
+        "damaged": {
+          "triangles": 414,
+          "vertices": 822,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.7104108333587646,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4fffa6ea8540592478bb45064159762890352176211077bc00b308895beb3846"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.5473190546035767,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e29219ae01d741248293f389701b2499a79d5de027890b62421ef39fdb70570d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001028",
+      "name": "Loose Stone Sorting Station",
+      "geometry_signature": "Loose stone rear gabled shade and broad rock-sorting bays in front",
+      "material": "shared sorting station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001028 Loose Stone Sorting Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001028_MASTER",
+          "triangles": 738,
+          "vertices": 1496
+        },
+        "R0": {
+          "object": "BLD-001028_R0",
+          "triangles": 738,
+          "vertices": 1496
+        },
+        "R1": {
+          "object": "BLD-001028_R1",
+          "triangles": 386,
+          "vertices": 760
+        },
+        "R2": {
+          "object": "BLD-001028_R2",
+          "triangles": 132,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001028_frame",
+          "triangles": 92
+        },
+        "damaged": {
+          "object": "BLD-001028_damaged",
+          "triangles": 370
+        },
+        "ruined": {
+          "object": "BLD-001028_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 738,
+          "vertices": 1496,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            3.3125014305114746,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a103c1aa19d431acddda20765ce6317928ab589bfd20ec7bfb7abcd3d6c66ac"
+        },
+        "R1": {
+          "triangles": 386,
+          "vertices": 760,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            3.3248138427734375,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ddc4a9e1028351eb290c0bf1f70aeca36f9c88d8f017e5cd3bde22de636bf93"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            3.319959878921509,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb09df80c14ea28e5036ca8c41da269624be4463f025a23618d25a8b60dac594"
+        },
+        "frame": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            2.240504026412964,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab4303f315eb1a646a3e583ed905d611009cca69ae6eb0da140e74565be5791c"
+        },
+        "damaged": {
+          "triangles": 370,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            3.2144670486450195,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b502558d1213931c31f10de79433a31cfd858063f5672de58735ebc36a7bfdb3"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            0.548355221748352,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c1b7d4ec8b4a092381e0dd6cc46e9089e50609df97a83de6c20b90e5431c05c2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001029",
+      "name": "Clay Sorting Station",
+      "geometry_signature": "Clay adobe flat store and covered side sorting area with tri-color collection bays",
+      "material": "shared sorting station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001029 Clay Sorting Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001029_MASTER",
+          "triangles": 521,
+          "vertices": 1017
+        },
+        "R0": {
+          "object": "BLD-001029_R0",
+          "triangles": 521,
+          "vertices": 1017
+        },
+        "R1": {
+          "object": "BLD-001029_R1",
+          "triangles": 455,
+          "vertices": 895
+        },
+        "R2": {
+          "object": "BLD-001029_R2",
+          "triangles": 134,
+          "vertices": 268
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001029_frame",
+          "triangles": 284
+        },
+        "damaged": {
+          "object": "BLD-001029_damaged",
+          "triangles": 467
+        },
+        "ruined": {
+          "object": "BLD-001029_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 521,
+          "vertices": 1017,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.6121628284454346,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff67b400813125abafd6ea4c01ecc133f2eb090165213bc0535bcc2f4664d343"
+        },
+        "R1": {
+          "triangles": 455,
+          "vertices": 895,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.6121628284454346,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a9080a643ad0a6b702a2c0e299f44344b08bafaf397076c6abe0f7b3d9968cf8"
+        },
+        "R2": {
+          "triangles": 134,
+          "vertices": 268,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.5999999046325684,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d2bfa60eed3c4c126fb64dd393dfcd41c76b56f74a67103c25c9a0328feed3f2"
+        },
+        "frame": {
+          "triangles": 284,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.240440845489502,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa21eaa2761e878ac22d110b89245019e2891893b21a666796f1cf9aa1c0a70c"
+        },
+        "damaged": {
+          "triangles": 467,
+          "vertices": 919,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.6121628284454346,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b7659f7745b7dbd0c0f17ad1b4de76037962c9685c6c83dd307f8b296a42ed42"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            0.5506146550178528,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ea9565ca0cec007e2ccd5c30de598ce4ab89f4968b6e29f7f03d592d7f11b15"
+        }
+      }
+    },
+    {
+      "id": "BLD-001030",
+      "name": "Seaweed Sorting Station",
+      "geometry_signature": "Seaweed wide hipped coastal roof on board platform, multiple separated visible sorting surfaces and landing",
+      "material": "shared sorting station natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001030 Seaweed Sorting Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001030_MASTER",
+          "triangles": 566,
+          "vertices": 1112
+        },
+        "R0": {
+          "object": "BLD-001030_R0",
+          "triangles": 566,
+          "vertices": 1112
+        },
+        "R1": {
+          "object": "BLD-001030_R1",
+          "triangles": 462,
+          "vertices": 922
+        },
+        "R2": {
+          "object": "BLD-001030_R2",
+          "triangles": 106,
+          "vertices": 214
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001030_frame",
+          "triangles": 92
+        },
+        "damaged": {
+          "object": "BLD-001030_damaged",
+          "triangles": 457
+        },
+        "ruined": {
+          "object": "BLD-001030_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 566,
+          "vertices": 1112,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.0031999999191612005,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            3.2598612308502197,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e260380a8f1f0dad197b9dbf5f88e89e2fada0ecc45d0428874fd44a8ddf3ec"
+        },
+        "R1": {
+          "triangles": 462,
+          "vertices": 922,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.0031999999191612005,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            3.2598612308502197,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4dc02d18b531d0c91d4745b010b4cb1b943ef0cabe04be258077e90f9cccb69f"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 214,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            3.2598612308502197,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d0ec82ca011ded1723740b7f4656d8616f02774e050366ec06b6ff9c4ddddc76"
+        },
+        "frame": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            2.190000057220459,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7413f333adb78af9a0de81ab9ed6dad07a45bed10a5ca28266b66c68f0cea32f"
+        },
+        "damaged": {
+          "triangles": 457,
+          "vertices": 911,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            -0.0031999999191612005,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            3.2598612308502197,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "356e7113447f896d802a6ea39f4b49b6521c3fa506520dd1b3103764e66d937d"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -7.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.5,
+            0.5476806163787842,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a4f98e514ccdb54903a042642159ee76a6d7bdf3c44c1c5c4b5024e10c8545b2"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 15 x 12 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001021\u2013001030",
+    "design_scope": "Exterior only; Technology-dependent sorting station exterior architecture, resource-specific habitat and container visual proxies only; no extraction gameplay, interior or operational guidance."
+  },
+  "map_atlas": {
+    "file": "Sorting_Stations_103_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001021": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001022": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001023": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001024": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001025": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001026": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001027": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001028": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001029": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001030": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

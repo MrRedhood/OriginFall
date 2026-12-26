@@ -1,0 +1,33 @@
+{
+  "reconstruct_to": "Deer_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Deer_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "6b7bae5282002b11a5cd0af5fcb8c1af60166725d346e727a48137c4c3f7191b"
+    },
+    {
+      "path": "Deer_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "22ee3d9172b494cde0302d913867e59226d2cba8d58ec59912bbe740a0e5b527"
+    },
+    {
+      "path": "Deer_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "8440d2adbbfda7a3f5cc12726979191cf14b0b0ac6d596472d930015bad2763b"
+    },
+    {
+      "path": "Deer_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "f77116ef7c38e580141d40d1a1b697275fa5a563f3d9a4ad551aad9d4d959a98"
+    },
+    {
+      "path": "Deer_RIGGED.blend.part05",
+      "size": 2690481,
+      "sha256": "524feeb90f1c4029dd52ca3438b269ee36919ea3f2440da9c05142ba8cde40e5"
+    }
+  ],
+  "size": 16690481,
+  "sha256": "e6edcf6724a9a0e1dfff8e01b44f358c09184c883819b8c17d3e7a240f0eca83",
+  "note": "Lossless transport parts; join and verify before opening."
+}

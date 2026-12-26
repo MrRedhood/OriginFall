@@ -1,6 +1,6 @@
 # Energy exterior asset catalog
 
-183 profiles; first 107 reviewed: 18 unique primary, 28 shared, 59 host compositions, 2 hidden pending. Exterior art only.
+183 profiles; All 183 profiles reviewed: 26 unique primary, 45 shared, 98 host compositions, 14 hidden pending. Exterior art only.
 
 ## Energy 001 — inert exterior energy modules
 
@@ -34,3 +34,19 @@
 | ✅ | ENG-000101 | Urban e-bike charging locker — tall street-level multi-door bicycle accessory locker exterior | 192 | 180 | 180 |
 
 12 shared visuals, 39 existing host candidates. Actual static visual states; no animation required. No electrical, fuel or other operational function or physical Android FPS verification.
+
+
+## Energy 003 — inert exterior energy modules
+
+| Status | ID | Visual | R0 | R1 | R2 |
+|---|---|---|---:|---:|---:|
+| ✅ | ENG-000108 | Primitive solar thermal cooker — small reflective dish with dark closed pot silhouette on timber stand | 296 | 200 | 190 |
+| ✅ | ENG-000113 | Thin-film flexible solar sheet — partly unfurled dark matte flexible sheet with rolled end | 118 | 94 | 94 |
+| ✅ | ENG-000121 | Solar thermal trough field — broad curved reflective exterior surface and angled end supports; inert module | 156 | 120 | 108 |
+| ✅ | ENG-000122 | Portable folding PV charger — three hinged fabric-style rectangular dark panels and closed pouch | 114 | 102 | 102 |
+| ✅ | ENG-000136 | Swappable electric scooter pack — upright closed portable carry cassette with recessed face and carry handle | 108 | 84 | 84 |
+| ✅ | ENG-000148 | Hand-crank emergency dynamo — compact enclosed hand-powered device silhouette with exterior folding crank | 132 | 76 | 76 |
+| ✅ | ENG-000149 | Bicycle pedal generator — stationary bicycle-shaped exterior stand and closed neutral accessory housing | 344 | 244 | 196 |
+| ✅ | ENG-000152 | Portable petrol generator — small closed mobile utility case in external frame with decorative wheels | 240 | 172 | 172 |
+
+17 shared visuals, 39 existing host candidates, 12 hidden/pending. Actual static visual states; no animation required. No electrical, fuel or other operational function or physical Android FPS verification.

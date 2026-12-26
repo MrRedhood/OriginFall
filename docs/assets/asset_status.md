@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 1000.** 6000 named runtime meshes, plus 1000 transparent map icons (all 1000 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 1030.** 6180 named runtime meshes, plus 1030 transparent map icons (all 1030 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 29. Combined primary asset count: 1505.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 30. Combined primary asset count: 1554.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -1920,7 +1920,7 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Worker_Housing_099.blend) · [Runtime GLB](../../assets/runtime/buildings/Worker_Housing_099.glb) · [Actual intact sheet](../../assets/qa/worker_housing_099_contact.jpg) · [Condition sheet](../../assets/qa/worker_housing_099_states.jpg) · [Distance LOD sheet](../../assets/qa/worker_housing_099_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Worker_Housing_099_map.png) · [QA manifest](../../assets/qa/worker_housing_099_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Ten original early worker housing exteriors, climate-specific roofs and quay/stilt access, no interiors or operation. No game simulation or physical-device FPS.
 
-**Energy exteriors:** 18 unique inert ENG primary, 108 static mesh nodes and three optional decorative motion clips, not counted as assets. [Status](energy_status.md), [crosswalk](energy_visual_crosswalk.csv). No energy/power/fuel engineering or gameplay.
+**Energy exteriors:** 26 unique inert ENG primary, 156 static mesh nodes and three optional decorative motion clips, not counted as assets. [Status](energy_status.md), [crosswalk](energy_visual_crosswalk.csv). No energy/power/fuel engineering or gameplay.
 
 
 
@@ -1941,6 +1941,65 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Multiunit_Residences_100.blend) · [Runtime GLB](../../assets/runtime/buildings/Multiunit_Residences_100.glb) · [Actual intact sheet](../../assets/qa/multiunit_residences_100_contact.jpg) · [Condition sheet](../../assets/qa/multiunit_residences_100_states.jpg) · [Distance LOD sheet](../../assets/qa/multiunit_residences_100_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Multiunit_Residences_100_map.png) · [QA manifest](../../assets/qa/multiunit_residences_100_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Ten original climate-adapted multilevel residence exteriors, differentiated stacked forms, covered entries, balconies and roof designs. No game simulation or physical-device FPS.
 
+
+
+## ✅ Created primary exterior shells (Batch 101: Gathering camps)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001001 | Berries Gathering Camp | 730 | 274 | 82 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001002 | Mushrooms Gathering Camp | 227 | 161 | 54 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001003 | Medicinal Herbs Gathering Camp | 505 | 225 | 77 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001004 | Reeds Gathering Camp | 572 | 236 | 72 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001005 | Wild Grains Gathering Camp | 315 | 225 | 74 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001006 | Resin Gathering Camp | 401 | 255 | 69 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001007 | Honey Gathering Camp | 458 | 226 | 78 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001008 | Loose Stone Gathering Camp | 411 | 157 | 60 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001009 | Clay Gathering Camp | 275 | 259 | 56 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001010 | Seaweed Gathering Camp | 355 | 265 | 82 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Gathering_Camps_101.blend) · [Runtime GLB](../../assets/runtime/buildings/Gathering_Camps_101.glb) · [Actual intact sheet](../../assets/qa/gathering_camps_101_contact.jpg) · [Condition sheet](../../assets/qa/gathering_camps_101_states.jpg) · [Distance LOD sheet](../../assets/qa/gathering_camps_101_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Gathering_Camps_101_map.png) · [QA manifest](../../assets/qa/gathering_camps_101_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original functional-looking early resource-gathering shelters with distinct habitat/resource cues; exterior art only. No game simulation or physical-device FPS.
+
+
+
+## ✅ Created primary exterior shells (Batch 102: Harvest shelters)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001011 | Berries Harvest Shelter | 779 | 361 | 78 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001012 | Mushrooms Harvest Shelter | 274 | 231 | 50 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001013 | Medicinal Herbs Harvest Shelter | 342 | 272 | 56 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001014 | Reeds Harvest Shelter | 806 | 338 | 94 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001015 | Wild Grains Harvest Shelter | 657 | 373 | 111 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001016 | Resin Harvest Shelter | 361 | 263 | 55 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001017 | Honey Harvest Shelter | 437 | 311 | 88 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001018 | Loose Stone Harvest Shelter | 585 | 223 | 68 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001019 | Clay Harvest Shelter | 515 | 301 | 75 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001020 | Seaweed Harvest Shelter | 723 | 401 | 90 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Harvest_Shelters_102.blend) · [Runtime GLB](../../assets/runtime/buildings/Harvest_Shelters_102.glb) · [Actual intact sheet](../../assets/qa/harvest_shelters_102_contact.jpg) · [Condition sheet](../../assets/qa/harvest_shelters_102_states.jpg) · [Distance LOD sheet](../../assets/qa/harvest_shelters_102_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Harvest_Shelters_102_map.png) · [QA manifest](../../assets/qa/harvest_shelters_102_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Original early receiving/storage shelter exteriors with trays, arches, porches, raised landings, distinct footprints. No game simulation or physical-device FPS.
+
+**Infrastructure exteriors:** 10 unique INF primary, 50 static mesh nodes, R2 map-only per canonical. [Status](infrastructure_status.md), [crosswalk](infrastructure_visual_crosswalk.csv). No terrain/engineering/gameplay.
+
+
+
+## ✅ Created primary exterior shells (Batch 103: Sorting stations)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001021 | Berries Sorting Station | 502 | 372 | 74 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001022 | Mushrooms Sorting Station | 427 | 342 | 66 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001023 | Medicinal Herbs Sorting Station | 530 | 436 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001024 | Reeds Sorting Station | 962 | 486 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001025 | Wild Grains Sorting Station | 833 | 447 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001026 | Resin Sorting Station | 553 | 403 | 83 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001027 | Honey Sorting Station | 525 | 419 | 74 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001028 | Loose Stone Sorting Station | 738 | 386 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001029 | Clay Sorting Station | 521 | 455 | 134 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001030 | Seaweed Sorting Station | 566 | 462 | 106 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Sorting_Stations_103.blend) · [Runtime GLB](../../assets/runtime/buildings/Sorting_Stations_103.glb) · [Actual intact sheet](../../assets/qa/sorting_stations_103_contact.jpg) · [Condition sheet](../../assets/qa/sorting_stations_103_states.jpg) · [Distance LOD sheet](../../assets/qa/sorting_stations_103_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Sorting_Stations_103_map.png) · [QA manifest](../../assets/qa/sorting_stations_103_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Distinct original sorting exterior divided trays, material bays, arched/hipped/gabled shade and waterfront platforms; visual only. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001001 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001031 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

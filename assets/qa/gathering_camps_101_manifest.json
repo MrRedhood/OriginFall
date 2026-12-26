@@ -1,0 +1,1573 @@
+{
+  "pack": "Gathering Camps 101",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001001",
+      "name": "Berries Gathering Camp",
+      "geometry_signature": "Berries open gabled shade camp with visible wild berries and harvest baskets",
+      "material": "shared gathering camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001001 Berries Gathering Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001001_MASTER",
+          "triangles": 730,
+          "vertices": 1478
+        },
+        "R0": {
+          "object": "BLD-001001_R0",
+          "triangles": 730,
+          "vertices": 1478
+        },
+        "R1": {
+          "object": "BLD-001001_R1",
+          "triangles": 274,
+          "vertices": 536
+        },
+        "R2": {
+          "object": "BLD-001001_R2",
+          "triangles": 82,
+          "vertices": 162
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001001_frame",
+          "triangles": 92
+        },
+        "damaged": {
+          "object": "BLD-001001_damaged",
+          "triangles": 258
+        },
+        "ruined": {
+          "object": "BLD-001001_ruined",
+          "triangles": 92
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 730,
+          "vertices": 1478,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            3.1525015830993652,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96462e029f14ca1e83a4cdf6ccb0cc8175bd52f5ec7bef6eea20a564ee9c29de"
+        },
+        "R1": {
+          "triangles": 274,
+          "vertices": 536,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            3.164813995361328,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6533066d85d5a229f954378ef15922f333f8b517e9f3da8122889a0b088d852b"
+        },
+        "R2": {
+          "triangles": 82,
+          "vertices": 162,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            3.1599600315093994,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f73ca6c7e6d8cf07b81c173511fd9f299fd6ab02474f01799bcc2d8ddee962b7"
+        },
+        "frame": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.1904959678649902,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e75233b2c347a25218bc987efa2a2b78c7c80ffbf27e4e487fcf0c947df5ab0"
+        },
+        "damaged": {
+          "triangles": 258,
+          "vertices": 506,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            3.05446720123291,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f231c3c742cf01eb2dc78ceccd2fea9c4e37a237e9320d8a635326a1e4fa9a0a"
+        },
+        "ruined": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            0.5195173025131226,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "573abd887e21c8cd93793b3bc1b46ac0d372188d01fe8dee3e9d330050468ddb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001002",
+      "name": "Mushrooms Gathering Camp",
+      "geometry_signature": "Mushrooms low reed wind-screen lean-to, fallen timber and humid fungus groups",
+      "material": "shared gathering camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001002 Mushrooms Gathering Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001002_MASTER",
+          "triangles": 227,
+          "vertices": 433
+        },
+        "R0": {
+          "object": "BLD-001002_R0",
+          "triangles": 227,
+          "vertices": 433
+        },
+        "R1": {
+          "object": "BLD-001002_R1",
+          "triangles": 161,
+          "vertices": 309
+        },
+        "R2": {
+          "object": "BLD-001002_R2",
+          "triangles": 54,
+          "vertices": 108
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001002_frame",
+          "triangles": 68
+        },
+        "damaged": {
+          "object": "BLD-001002_damaged",
+          "triangles": 161
+        },
+        "ruined": {
+          "object": "BLD-001002_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 227,
+          "vertices": 433,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.200000047683716,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d33d61b065416bb98bf448eda7eca79d62a5dd56591e5e8ae81bd7d4d05b6495"
+        },
+        "R1": {
+          "triangles": 161,
+          "vertices": 309,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.200000047683716,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ec0eb24199d27f447d5f2c6dd6b0be02173ccbecfbc2a47c62f2e21b5311d7c6"
+        },
+        "R2": {
+          "triangles": 54,
+          "vertices": 108,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.200000047683716,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ca9fe09f434de33122ca1cd90cda951f0aa4500688156114d78d048a7e4a9e2"
+        },
+        "frame": {
+          "triangles": 68,
+          "vertices": 132,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.200000047683716,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5981d3d8f96d9dd0ee19b891878841572d1a22b2579d4df1dd0aeb2161c02212"
+        },
+        "damaged": {
+          "triangles": 161,
+          "vertices": 309,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            2.200000047683716,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9f48f00465af057b092c8da4a79502d75539afdf66615c3b6ffbe9c5b538a96"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.0
+          ],
+          "max_meters": [
+            6.0,
+            0.5120401382446289,
+            5.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e7c26608afb6c8311fb0ac9d2c017d6085c3c8c3d11e875898e7f16370b17523"
+        }
+      }
+    },
+    {
+      "id": "BLD-001003",
+      "name": "Medicinal Herbs Gathering Camp",
+      "geometry_signature": "Medicinal herbs circular reed shelter with outdoor sorting rack and herb plant silhouettes",
+      "material": "shared gathering camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001003 Medicinal Herbs Gathering Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001003_MASTER",
+          "triangles": 505,
+          "vertices": 1017
+        },
+        "R0": {
+          "object": "BLD-001003_R0",
+          "triangles": 505,
+          "vertices": 1017
+        },
+        "R1": {
+          "object": "BLD-001003_R1",
+          "triangles": 225,
+          "vertices": 455
+        },
+        "R2": {
+          "object": "BLD-001003_R2",
+          "triangles": 77,
+          "vertices": 163
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001003_frame",
+          "triangles": 80
+        },
+        "damaged": {
+          "object": "BLD-001003_damaged",
+          "triangles": 219
+        },
+        "ruined": {
+          "object": "BLD-001003_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 505,
+          "vertices": 1017,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.240000009536743,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c87f7d3f4011c528d8d8da422ad3d6c10bbe0f3ae46c3b3cc2d064fd34dfeb1e"
+        },
+        "R1": {
+          "triangles": 225,
+          "vertices": 455,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.240000009536743,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc98f3dff997484be5e1d96de4c160e8d8c71aeea93e77e11ff2fed3894b01e4"
+        },
+        "R2": {
+          "triangles": 77,
+          "vertices": 163,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.240000009536743,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff1fb2a497d869923175cfb177551454128a78652f79ac5cb40161cc7a1b3dc7"
+        },
+        "frame": {
+          "triangles": 80,
+          "vertices": 156,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            1.4900000095367432,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb7095d73441bb2391bd8ca8288afc8d85cefa3ac3aa859a8b9e1b160987bb1d"
+        },
+        "damaged": {
+          "triangles": 219,
+          "vertices": 441,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            3.240000009536743,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d9db3e0cea5ff1fa00f1492e9d9e34af9f145c396a784c7c980db2696d6ba094"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.5214877128601074,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1bb30944f7112ffd90139b16bb4281feb6d79810ce7640b5a6fdf106ab2c2e00"
+        }
+      }
+    },
+    {
+      "id": "BLD-001004",
+      "name": "Reeds Gathering Camp",
+      "geometry_signature": "Reeds waterfront raised shade and board landing, reed bank and bundles",
+      "material": "shared gathering camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001004 Reeds Gathering Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001004_MASTER",
+          "triangles": 572,
+          "vertices": 1168
+        },
+        "R0": {
+          "object": "BLD-001004_R0",
+          "triangles": 572,
+          "vertices": 1168
+        },
+        "R1": {
+          "object": "BLD-001004_R1",
+          "triangles": 236,
+          "vertices": 464
+        },
+        "R2": {
+          "object": "BLD-001004_R2",
+          "triangles": 72,
+          "vertices": 146
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001004_frame",
+          "triangles": 120
+        },
+        "damaged": {
+          "object": "BLD-001004_damaged",
+          "triangles": 236
+        },
+        "ruined": {
+          "object": "BLD-001004_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 572,
+          "vertices": 1168,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.0038999998942017555,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            2.512162923812866,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2aba390ee4f99d3defe7a80267ffc647d5f83044b983354b962d9888b3555e48"
+        },
+        "R1": {
+          "triangles": 236,
+          "vertices": 464,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.0038999998942017555,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            2.512162923812866,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed9346a5e14660245ef616295b7f3aa0e10c39593941ac1732c0c008eac62be5"
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 146,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            2.5,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8f7601b1e412c5f7d8929affebed0780ccf9cca989ff62dc4337c16644274164"
+        },
+        "frame": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            2.140512466430664,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d46095040929b0ea0244013b6221751dc08c379ae8f477b8921ec0363aea56d0"
+        },
+        "damaged": {
+          "triangles": 236,
+          "vertices": 464,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            -0.0038999998942017555,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            2.512162923812866,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "956050e3e872a56d4563ada8ca958ceda52945546b965586f0ad8e0b0cbd74d2"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            6.5,
+            0.6200000047683716,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21a6bd49005a4934d6450a3d73e981b18ca4ad51230c9b2794118bd77df1fbdd"
+        }
+      }
+    },
+    {
+      "id": "BLD-001005",
+      "name": "Wild Grains Gathering Camp",
+      "geometry_signature": "Wild grains paired low lean-to and open gable shade, wild grain clusters and sorting mat",
+      "material": "shared gathering camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001005 Wild Grains Gathering Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001005_MASTER",
+          "triangles": 315,
+          "vertices": 617
+        },
+        "R0": {
+          "object": "BLD-001005_R0",
+          "triangles": 315,
+          "vertices": 617
+        },
+        "R1": {
+          "object": "BLD-001005_R1",
+          "triangles": 225,
+          "vertices": 441
+        },
+        "R2": {
+          "object": "BLD-001005_R2",
+          "triangles": 74,
+          "vertices": 148
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001005_frame",
+          "triangles": 140
+        },
+        "damaged": {
+          "object": "BLD-001005_damaged",
+          "triangles": 209
+        },
+        "ruined": {
+          "object": "BLD-001005_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 315,
+          "vertices": 617,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.6653358936309814,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40d628a7113592163cd5e8910afab465139fc1804c0cca65aba9f32b79af9ec9"
+        },
+        "R1": {
+          "triangles": 225,
+          "vertices": 441,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.666813850402832,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f15c04d602e49ea792bc5faf9a72a9c790dbc2b682d7fada9260203d037257a"
+        },
+        "R2": {
+          "triangles": 74,
+          "vertices": 148,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.6619598865509033,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fedcf0ade40e5229c7fe16a9eef9b5d5264e241e55802040f9534aafa1af98f1"
+        },
+        "frame": {
+          "triangles": 140,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.0999999046325684,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1a3fc30b0d2b3546ee23d3268c5578dc137fcaf010a63565bf3e661535c1eeac"
+        },
+        "damaged": {
+          "triangles": 209,
+          "vertices": 411,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.556467294692993,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e32ef74a4a280f7916aa75a7c1a202c71a16a1627597889a3f7dbda74460566c"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.5206202268600464,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c720df7bbe437fa0044d57499f7f3433a1a4a67ec754b003ef1d83daf61ebb8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001006",
+      "name": "Resin Gathering Camp",
+      "geometry_signature": "Resin compact timber gable store next to wooded habitat, abstract amber container",
+      "material": "shared gathering camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001006 Resin Gathering Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001006_MASTER",
+          "triangles": 401,
+          "vertices": 785
+        },
+        "R0": {
+          "object": "BLD-001006_R0",
+          "triangles": 401,
+          "vertices": 785
+        },
+        "R1": {
+          "object": "BLD-001006_R1",
+          "triangles": 255,
+          "vertices": 501
+        },
+        "R2": {
+          "object": "BLD-001006_R2",
+          "triangles": 69,
+          "vertices": 139
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001006_frame",
+          "triangles": 212
+        },
+        "damaged": {
+          "object": "BLD-001006_damaged",
+          "triangles": 251
+        },
+        "ruined": {
+          "object": "BLD-001006_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 401,
+          "vertices": 785,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.0,
+            4.314028263092041,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e7edea85921d74a1c723eef30aa42402e621105f39a8ee2c3a519d6ea62ca7c"
+        },
+        "R1": {
+          "triangles": 255,
+          "vertices": 501,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.0,
+            4.311935901641846,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed52b80dd283735d36089bb30922deff3c34f4d4c43c28b322715eb36dd37330"
+        },
+        "R2": {
+          "triangles": 69,
+          "vertices": 139,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.0,
+            4.099999904632568,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2fb58e83202a0b28b9d347de75d5ef42e5867568410b6d3483a41b7600e7279"
+        },
+        "frame": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.0,
+            1.9812185764312744,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7450592615da5ad27cc119a0414bff0bf7e20b1968a5c67210ece7617a8a5897"
+        },
+        "damaged": {
+          "triangles": 251,
+          "vertices": 495,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.0,
+            4.311935901641846,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96d381847a6baeebbd17ff659c25096ff5dfd740f6c09b0518834fea019957b5"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.0,
+            0.5217733979225159,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "25cf53f6d0bccec358c035d7cc8d4ae8cda17c671b617eb6b48f9e7e913f14cc"
+        }
+      }
+    },
+    {
+      "id": "BLD-001007",
+      "name": "Honey Gathering Camp",
+      "geometry_signature": "Honey low rounded hide-like shelter, wooded clearing and amber-topped baskets",
+      "material": "shared gathering camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001007 Honey Gathering Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001007_MASTER",
+          "triangles": 458,
+          "vertices": 912
+        },
+        "R0": {
+          "object": "BLD-001007_R0",
+          "triangles": 458,
+          "vertices": 912
+        },
+        "R1": {
+          "object": "BLD-001007_R1",
+          "triangles": 226,
+          "vertices": 450
+        },
+        "R2": {
+          "object": "BLD-001007_R2",
+          "triangles": 78,
+          "vertices": 164
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001007_frame",
+          "triangles": 80
+        },
+        "damaged": {
+          "object": "BLD-001007_damaged",
+          "triangles": 220
+        },
+        "ruined": {
+          "object": "BLD-001007_ruined",
+          "triangles": 92
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 458,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.0,
+            4.008245468139648,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36124e4beaa99e45b56d9c8c98aaeefd84307291ad722d73c8e4359cf4eba732"
+        },
+        "R1": {
+          "triangles": 226,
+          "vertices": 450,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.0,
+            4.1136956214904785,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9aaa56aaa004aa6b4ee77fa2d14d7bf6231252c516a485bdf589f3c893f0bf01"
+        },
+        "R2": {
+          "triangles": 78,
+          "vertices": 164,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.0,
+            3.9000000953674316,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1eace141b42fe64e237529671a3ef016a7645f7d99faee3bb5de5c4507d05ba5"
+        },
+        "frame": {
+          "triangles": 80,
+          "vertices": 156,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.0,
+            1.340000033378601,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57192d498ec17f03f263bf1eaedcc57cac97a1d917277796babe62f22b6577cd"
+        },
+        "damaged": {
+          "triangles": 220,
+          "vertices": 436,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.0,
+            4.1136956214904785,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3bd1b9ccd6569e9903dce3e8802232a10f0f3937f7abb8b31b105263c32e9357"
+        },
+        "ruined": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.0,
+            0.5148379802703857,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ff285c0d1bd2f1adee38ddfe351de3f91cd8c9df77d5afc2a8e00581f910651"
+        }
+      }
+    },
+    {
+      "id": "BLD-001008",
+      "name": "Loose Stone Gathering Camp",
+      "geometry_signature": "Loose stone wide open low shade, sorted natural stones and basket",
+      "material": "shared gathering camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001008 Loose Stone Gathering Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001008_MASTER",
+          "triangles": 411,
+          "vertices": 843
+        },
+        "R0": {
+          "object": "BLD-001008_R0",
+          "triangles": 411,
+          "vertices": 843
+        },
+        "R1": {
+          "object": "BLD-001008_R1",
+          "triangles": 157,
+          "vertices": 303
+        },
+        "R2": {
+          "object": "BLD-001008_R2",
+          "triangles": 60,
+          "vertices": 120
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001008_frame",
+          "triangles": 92
+        },
+        "damaged": {
+          "object": "BLD-001008_damaged",
+          "triangles": 157
+        },
+        "ruined": {
+          "object": "BLD-001008_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 411,
+          "vertices": 843,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.3621628284454346,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ec583fad4f629f58ee0ecdda7fcf17c6cb456c1442da714e735ed3b88c5b03d"
+        },
+        "R1": {
+          "triangles": 157,
+          "vertices": 303,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.3621628284454346,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e02b555b494d21fc0be7b25c57c84c3d122b4aededb5b1182cac44110903b20"
+        },
+        "R2": {
+          "triangles": 60,
+          "vertices": 120,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.3499999046325684,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "30428e6aede8c9d7c779dca6610544c414affd253cb853801f661dca060d2686"
+        },
+        "frame": {
+          "triangles": 92,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            1.9905601739883423,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4940305e5413a5fa78098de10727a3073c1f5d755fe5f955dc355acae4885dc4"
+        },
+        "damaged": {
+          "triangles": 157,
+          "vertices": 303,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.3621628284454346,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1164a28cd5caa283067edcb64430edd3e4a55df14a2452e20ddcd1e96f0bee23"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.5222130417823792,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "956b76df2b69c257bbd4a064df4da706ae8e98276686e5174aaa26806db1b86c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001009",
+      "name": "Clay Gathering Camp",
+      "geometry_signature": "Clay compact low adobe shelter, irregular mud bank collection patches and ceramic containers",
+      "material": "shared gathering camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001009 Clay Gathering Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001009_MASTER",
+          "triangles": 275,
+          "vertices": 531
+        },
+        "R0": {
+          "object": "BLD-001009_R0",
+          "triangles": 275,
+          "vertices": 531
+        },
+        "R1": {
+          "object": "BLD-001009_R1",
+          "triangles": 259,
+          "vertices": 503
+        },
+        "R2": {
+          "object": "BLD-001009_R2",
+          "triangles": 56,
+          "vertices": 112
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001009_frame",
+          "triangles": 212
+        },
+        "damaged": {
+          "object": "BLD-001009_damaged",
+          "triangles": 271
+        },
+        "ruined": {
+          "object": "BLD-001009_ruined",
+          "triangles": 116
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 275,
+          "vertices": 531,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.315000057220459,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a95df495d062ec8e15a5b3011b024e6c53272ed24b9c7ee994db232eac003602"
+        },
+        "R1": {
+          "triangles": 259,
+          "vertices": 503,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.315000057220459,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2bc89f6e47b17d522d10a181a945cfcebe1887126dcda7c39e0d85e6077cefd3"
+        },
+        "R2": {
+          "triangles": 56,
+          "vertices": 112,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.1700000762939453,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e212cc2f8a87ae5ff3b490b117c299e3d8fed717c2a924342757ecab44ae79c"
+        },
+        "frame": {
+          "triangles": 212,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.0812184810638428,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd8861f8c167024938b3b4d1cf0709e0f5cbbcac9009c99259eee6a46979d443"
+        },
+        "damaged": {
+          "triangles": 271,
+          "vertices": 527,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            2.315000057220459,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01f22846625cd2c5b2d9043efffe76c19bec0ccb100372014ab7d8b5db55a2f7"
+        },
+        "ruined": {
+          "triangles": 116,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -5.5
+          ],
+          "max_meters": [
+            6.5,
+            0.5186852812767029,
+            5.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "87c4ffa8b4430a9221f34bbdc7d6d72a40b642a220db1a60adf1d05e15f6cd06"
+        }
+      }
+    },
+    {
+      "id": "BLD-001010",
+      "name": "Seaweed Gathering Camp",
+      "geometry_signature": "Seaweed sheltered green reed hip roof near shore, wooden landing and outdoor sorting rack",
+      "material": "shared gathering camp natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+      "source_collection": "BLD-001010 Seaweed Gathering Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001010_MASTER",
+          "triangles": 355,
+          "vertices": 695
+        },
+        "R0": {
+          "object": "BLD-001010_R0",
+          "triangles": 355,
+          "vertices": 695
+        },
+        "R1": {
+          "object": "BLD-001010_R1",
+          "triangles": 265,
+          "vertices": 525
+        },
+        "R2": {
+          "object": "BLD-001010_R2",
+          "triangles": 82,
+          "vertices": 166
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001010_frame",
+          "triangles": 224
+        },
+        "damaged": {
+          "object": "BLD-001010_damaged",
+          "triangles": 272
+        },
+        "ruined": {
+          "object": "BLD-001010_ruined",
+          "triangles": 104
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 355,
+          "vertices": 695,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            -0.0031999999191612005,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            3.1036500930786133,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e3d84be15047d4aef549747fdcca2d8236497727ee3c63f1cea3af48c574b157"
+        },
+        "R1": {
+          "triangles": 265,
+          "vertices": 525,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            -0.0031999999191612005,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            3.1036500930786133,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "44d4e8b0b25394d9ae693a34f114603d13b8dc81f09ac9f28f83b12ccdcd0cfb"
+        },
+        "R2": {
+          "triangles": 82,
+          "vertices": 166,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            3.1036500930786133,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "033e29169b132165ea1a6bca02cc50e7304dcf434f170759b993bc907fdd2e1a"
+        },
+        "frame": {
+          "triangles": 224,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            2.0312185287475586,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a97f0f0037b458a6312ac0b32e9997337f8d41c0df033e381d285d597bf370d6"
+        },
+        "damaged": {
+          "triangles": 272,
+          "vertices": 538,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            -0.0031999999191612005,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            3.1036500930786133,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e97711e1f426e36396297e982b13861e5098e5583390aef1ba822c4f0b6083ab"
+        },
+        "ruined": {
+          "triangles": 104,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -7.0,
+            0.0,
+            -6.0
+          ],
+          "max_meters": [
+            7.0,
+            0.5202869176864624,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df8dd0c661b319c3e5c0aaad8780f6e7938e0628a50585d33481bed2ba12411d"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "valid glTF2, 60 named meshes; 1 shared material, 2 atlas textures",
+    "godot_import": "Godot 4.8.stable headless GL Compatibility project; all 60 mesh triangle counts match GLB",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "visual_review": "actual source MASTER and Android R0 previews reviewed for distinct silhouettes and same color; static models only",
+    "android_performance": "No physical Android device FPS measured. Mesh and material budget validated only.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "REOPEN 70 2",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 14 x 12 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ced0181a2e76b6bf4728c3f28f64658d50cdbcaa",
+    "source_blob_sha": "a795e02402f0109983d16be901ce701018cc1dab",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "source_ids": "BLD-001001\u2013001010",
+    "design_scope": "Exterior only; Stone Age\u2013Neolithic gathering camp exterior architecture, resource-specific habitat and container visual proxies only; no extraction gameplay, interior or operational guidance."
+  },
+  "map_atlas": {
+    "file": "Gathering_Camps_101_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001001": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001002": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001003": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001004": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001005": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001006": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001007": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001008": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001009": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001010": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
