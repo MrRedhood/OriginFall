@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 290.** 1740 named runtime meshes, plus 290 transparent map icons (all 290 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 300.** 1800 named runtime meshes, plus 300 transparent map icons (all 300 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 2. Combined primary asset count: 322.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 2. Combined primary asset count: 332.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 30.** 180 named runtime botanical meshes and 30 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -573,6 +573,24 @@ Batch 025 includes [actual intermediate/far LOD comparisons](../../assets/qa/met
 
 [Blender source](../../assets/blender/buildings/Tile_Workshops_029.blend) · [Runtime GLB](../../assets/runtime/buildings/Tile_Workshops_029.glb) · [Actual intact contact sheet](../../assets/qa/tile_workshops_029_contact.jpg) · [Actual condition sheet](../../assets/qa/tile_workshops_029_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Tile_Workshops_029_map.png) · [QA manifest](../../assets/qa/tile_workshops_029_manifest.json) · [Authoring script](../../assets/authoring/tile_workshops_029.py) · [State QA render](../../assets/authoring/render_tile_workshops_029_states.py). 10 primary assets; R0 758–1858 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
 
+
+## ✅ Created primary exterior shells (Batch 030: Masonry Works 030)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-000291 | Adobe Masonry Works | 322 | 148 | 110 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000292 | Fired Clay Masonry Works | 1124 | 228 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000293 | Terracotta Masonry Works | 1170 | 222 | 126 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000294 | Stoneware Masonry Works | 908 | 188 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000295 | Porcelain Masonry Works | 984 | 168 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000296 | Refractory Masonry Works | 1184 | 268 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000297 | Lime Masonry Works | 1026 | 240 | 170 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000298 | Gypsum Masonry Works | 1392 | 196 | 72 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000299 | Concrete Masonry Works | 1266 | 246 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-000300 | Composite Masonry Masonry Works | 1690 | 280 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Masonry_Works_030.blend) · [Runtime GLB](../../assets/runtime/buildings/Masonry_Works_030.glb) · [Actual intact contact sheet](../../assets/qa/masonry_works_030_contact.jpg) · [Actual condition sheet](../../assets/qa/masonry_works_030_states.jpg) · [R3 map atlas](../../assets/runtime/map_icons/Masonry_Works_030_map.png) · [QA manifest](../../assets/qa/masonry_works_030_manifest.json) · [Authoring script](../../assets/authoring/masonry_works_030.py) · [State QA render](../../assets/authoring/render_masonry_works_030_states.py). 10 primary assets; R0 322–1690 triangles. Actual Godot import matches 60 unique mesh hashes and zero degenerate geometry. No gameplay or physical Android FPS claim.
+
 ## Verification and next step
 
-All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000291 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+All ten distinct exterior models inspected in contact sheet, each has 539–1,876 R0 triangles, one material shared within pack, R1/R2 reduced detail; 50 unique mesh digests and zero degenerate triangles, genuine headless Godot 4.8 Compatibility-project import with exact per-mesh triangle matching. The GLB has shared 1024 base color/512 normal textures. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-000301 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

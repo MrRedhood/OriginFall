@@ -175,6 +175,8 @@ When Aman authorizes development, read this guide and the relevant source docume
 
 - [Batch 029 Blender source](assets/blender/buildings/Tile_Workshops_029.blend), [Android GLB](assets/runtime/buildings/Tile_Workshops_029.glb), [intact renders](assets/qa/tile_workshops_029_contact.jpg), [condition sheet](assets/qa/tile_workshops_029_states.jpg), [R3 map atlas](assets/runtime/map_icons/Tile_Workshops_029_map.png), [QA manifest](assets/qa/tile_workshops_029_manifest.json), [authoring script](assets/authoring/tile_workshops_029.py), [state QA render](assets/authoring/render_tile_workshops_029_states.py): BLD-000281–000290, Tile Workshops 029. Use named meshes, not entire library scene; no game simulation.
 
+- [Batch 030 Blender source](assets/blender/buildings/Masonry_Works_030.blend), [Android GLB](assets/runtime/buildings/Masonry_Works_030.glb), [intact renders](assets/qa/masonry_works_030_contact.jpg), [condition sheet](assets/qa/masonry_works_030_states.jpg), [R3 map atlas](assets/runtime/map_icons/Masonry_Works_030_map.png), [QA manifest](assets/qa/masonry_works_030_manifest.json), [authoring script](assets/authoring/masonry_works_030.py), [state QA render](assets/authoring/render_masonry_works_030_states.py): BLD-000291–000300, Masonry Works 030. Use named meshes, not entire library scene; no game simulation.
+
 ## Planning file register
 
 ### World, menus, settlements, and core simulation
@@ -317,3 +319,5 @@ Blender assets and related validation are authorized. Game code, gameplay implem
 - [Brickworks 028 R1/R2 QA renderer](assets/authoring/render_masonry_brickworks_028_lods.py) regenerates distance contact sheet; actual masonry stacks and distinct loading bays retained; adobe remains sun-dried, no operational gameplay.
 
 - [Tile workshops 029 LOD QA renderer](assets/authoring/render_tile_workshops_029_lods.py) regenerates real reduced-detail sheet. Select appropriate named mesh; a source label is not a validated material recipe.
+
+- [Masonry works 030 LOD QA renderer](assets/authoring/render_masonry_works_030_lods.py) regenerates reduced-detail sheet; stock staging and original massing preserved, no industrial operation logic.
