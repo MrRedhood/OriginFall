@@ -1,0 +1,347 @@
+{
+  "assets": [
+    {
+      "id": "BLD-005616",
+      "name": "Aluminium smelter hall",
+      "triangle_counts": {
+        "MASTER": 852,
+        "R0": 852,
+        "R1": 312,
+        "R2": 256
+      },
+      "nominal_width_depth_m": [
+        18.0,
+        13.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005621",
+      "name": "Titanium refining works exterior",
+      "triangle_counts": {
+        "MASTER": 788,
+        "R0": 788,
+        "R1": 260,
+        "R2": 164
+      },
+      "nominal_width_depth_m": [
+        15.0,
+        11.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005641",
+      "name": "Precision lathe workshop exterior",
+      "triangle_counts": {
+        "MASTER": 560,
+        "R0": 560,
+        "R1": 248,
+        "R2": 192
+      },
+      "nominal_width_depth_m": [
+        11.0,
+        8.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005651",
+      "name": "Bearing and rotating-part factory",
+      "triangle_counts": {
+        "MASTER": 1028,
+        "R0": 1028,
+        "R1": 452,
+        "R2": 248
+      },
+      "nominal_width_depth_m": [
+        13.0,
+        9.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005656",
+      "name": "Fastener factory exterior",
+      "triangle_counts": {
+        "MASTER": 800,
+        "R0": 800,
+        "R1": 248,
+        "R2": 176
+      },
+      "nominal_width_depth_m": [
+        12.0,
+        9.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005661",
+      "name": "Hydraulic component workshop exterior",
+      "triangle_counts": {
+        "MASTER": 684,
+        "R0": 684,
+        "R1": 344,
+        "R2": 264
+      },
+      "nominal_width_depth_m": [
+        11.5,
+        8.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005671",
+      "name": "CNC machining center exterior",
+      "triangle_counts": {
+        "MASTER": 984,
+        "R0": 984,
+        "R1": 348,
+        "R2": 244
+      },
+      "nominal_width_depth_m": [
+        13.8,
+        10.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005701",
+      "name": "Ceramic pipe works",
+      "triangle_counts": {
+        "MASTER": 1044,
+        "R0": 1012,
+        "R1": 424,
+        "R2": 296
+      },
+      "nominal_width_depth_m": [
+        14.2,
+        11.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005736",
+      "name": "Optical lens workshop",
+      "triangle_counts": {
+        "MASTER": 632,
+        "R0": 632,
+        "R1": 224,
+        "R2": 128
+      },
+      "nominal_width_depth_m": [
+        8.5,
+        7.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005741",
+      "name": "Glass fibre plant exterior",
+      "triangle_counts": {
+        "MASTER": 804,
+        "R0": 804,
+        "R1": 276,
+        "R2": 172
+      },
+      "nominal_width_depth_m": [
+        15.1,
+        10.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005751",
+      "name": "Mirror coating works exterior",
+      "triangle_counts": {
+        "MASTER": 576,
+        "R0": 576,
+        "R1": 252,
+        "R2": 204
+      },
+      "nominal_width_depth_m": [
+        12.1,
+        10.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005771",
+      "name": "Cement grinding mill exterior",
+      "triangle_counts": {
+        "MASTER": 848,
+        "R0": 704,
+        "R1": 316,
+        "R2": 236
+      },
+      "nominal_width_depth_m": [
+        15.0,
+        12.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005786",
+      "name": "Concrete pipe factory",
+      "triangle_counts": {
+        "MASTER": 1032,
+        "R0": 1032,
+        "R1": 460,
+        "R2": 348
+      },
+      "nominal_width_depth_m": [
+        16.0,
+        13.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005796",
+      "name": "Concrete recycling plant",
+      "triangle_counts": {
+        "MASTER": 404,
+        "R0": 404,
+        "R1": 248,
+        "R2": 164
+      },
+      "nominal_width_depth_m": [
+        15.5,
+        12.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005806",
+      "name": "Industrial cotton spinning mill",
+      "triangle_counts": {
+        "MASTER": 928,
+        "R0": 896,
+        "R1": 256,
+        "R2": 136
+      },
+      "nominal_width_depth_m": [
+        13.2,
+        8.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005821",
+      "name": "Silk reeling workshop exterior",
+      "triangle_counts": {
+        "MASTER": 828,
+        "R0": 828,
+        "R1": 320,
+        "R2": 248
+      },
+      "nominal_width_depth_m": [
+        8.3,
+        6.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005826",
+      "name": "Industrial textile dye house",
+      "triangle_counts": {
+        "MASTER": 836,
+        "R0": 740,
+        "R1": 256,
+        "R2": 176
+      },
+      "nominal_width_depth_m": [
+        13.0,
+        10.3
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005861",
+      "name": "Canning factory exterior",
+      "triangle_counts": {
+        "MASTER": 1056,
+        "R0": 1056,
+        "R1": 344,
+        "R2": 240
+      },
+      "nominal_width_depth_m": [
+        13.2,
+        9.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005871",
+      "name": "Freeze-drying food facility",
+      "triangle_counts": {
+        "MASTER": 588,
+        "R0": 588,
+        "R1": 240,
+        "R2": 192
+      },
+      "nominal_width_depth_m": [
+        11.8,
+        9.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005886",
+      "name": "Animal-powered grain mill shelter",
+      "triangle_counts": {
+        "MASTER": 328,
+        "R0": 328,
+        "R1": 216,
+        "R2": 200
+      },
+      "nominal_width_depth_m": [
+        10.8,
+        10.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 20,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}

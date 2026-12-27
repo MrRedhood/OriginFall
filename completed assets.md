@@ -8,7 +8,7 @@
 
 | Category | ✅ Created primary visuals | Source |
 |---|---:|---|
-| Buildings | 1830 | [asset_status.md](docs/assets/asset_status.md) |
+| Buildings | 1850 | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
 | Crops | 22 | [crop_status.md](docs/assets/crop_status.md) |
 | Energy | 26 | [energy_status.md](docs/assets/energy_status.md) |
 | Animals & wildlife | 36 | [Complete previously underway American alligator](docs/assets/fauna_status.md) |
@@ -34,7 +34,7 @@
 | Mining-site exteriors | 15 | [Priority Gravemica cave exterior replacement](docs/assets/priority_gravemica_cave_exterior.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3452** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3472** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3825,3 +3825,29 @@
 | ✅ | VEH-000198 | Firefighting water bomber | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
 | ✅ | VEH-000199 | Air ambulance plane | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
 | ✅ | VEH-000222 | Modular mountain cable pod | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+
+
+### Legacy priority industrial exteriors 001 — 20 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | BLD-005616 | Aluminium smelter hall | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005621 | Titanium refining works exterior | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005641 | Precision lathe workshop exterior | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005651 | Bearing and rotating-part factory | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005656 | Fastener factory exterior | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005661 | Hydraulic component workshop exterior | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005671 | CNC machining center exterior | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005701 | Ceramic pipe works | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005736 | Optical lens workshop | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005741 | Glass fibre plant exterior | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005751 | Mirror coating works exterior | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005771 | Cement grinding mill exterior | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005786 | Concrete pipe factory | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005796 | Concrete recycling plant | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005806 | Industrial cotton spinning mill | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005821 | Silk reeling workshop exterior | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005826 | Industrial textile dye house | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005861 | Canning factory exterior | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005871 | Freeze-drying food facility | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| ✅ | BLD-005886 | Animal-powered grain mill shelter | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |

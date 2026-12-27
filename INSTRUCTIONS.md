@@ -985,3 +985,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Legacy priority civilian air and rail 001: [docs/assets/legacy_priority_air_rail_001.md](docs/assets/legacy_priority_air_rail_001.md) (new priority queue, 20 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Legacy priority industrial exteriors 001: [docs/assets/legacy_priority_buildings_001.md](docs/assets/legacy_priority_buildings_001.md) (new priority queue, 20 verified primaries). Use named IDs independently and load only the required LOD.
