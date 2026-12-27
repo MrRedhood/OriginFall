@@ -1,0 +1,66 @@
+{
+  "primary_count": 2,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000059",
+      "name": "Wild river fish school visual",
+      "kind": "fish",
+      "size_scale_m": 0.47,
+      "triangles": {
+        "MASTER": 7490,
+        "R0": 1308,
+        "R1": 396,
+        "R2": 138
+      },
+      "bones": 5,
+      "clip": "Group body sway only; no full or individual locomotion."
+    },
+    {
+      "id": "PAN-000060",
+      "name": "Honeybee colony and hive visual",
+      "kind": "bee",
+      "size_scale_m": 0.075,
+      "triangles": {
+        "MASTER": 8970,
+        "R0": 1660,
+        "R1": 172,
+        "R2": 100
+      },
+      "bones": 5,
+      "clip": "Group body sway only; no full or individual locomotion."
+    }
+  ],
+  "limits": "Two ecological visual proxies, count two primary assets only. River school distinct ordinary silvery stream fish, no luminous marking. Living honeybee worker colony proxy with striped abdomen, thorax, wings and legs; reuses existing separate hive PRS-000116. Group sway only, no individual flight or fin movement. Actual Blender source reopened; verified GLB geometry and Godot import. Source count may differ slightly from evaluated/exported degeneracy filtering. Physical low-end Android FPS not measured.",
+  "source_reopen": {
+    "meshes": {
+      "PAN-000059_MASTER": 7490,
+      "PAN-000059_R0": 1308,
+      "PAN-000059_R1": 396,
+      "PAN-000059_R2": 138,
+      "PAN-000060_MASTER": 8970,
+      "PAN-000060_R0": 1660,
+      "PAN-000060_R1": 172,
+      "PAN-000060_R2": 100
+    },
+    "armatures": 2,
+    "actions": 2,
+    "packed_images": 1
+  },
+  "godot": {
+    "clips": {
+      "PAN-000059_behavior": 2,
+      "PAN-000060_behavior": 2
+    },
+    "meshes": {
+      "PAN-000059_R0": 1308,
+      "PAN-000059_R1": 396,
+      "PAN-000059_R2": 138,
+      "PAN-000060_R0": 1660,
+      "PAN-000060_R1": 172,
+      "PAN-000060_R2": 100
+    },
+    "skeletons": 2,
+    "skins": 2
+  }
+}

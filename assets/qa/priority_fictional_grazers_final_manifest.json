@@ -1,0 +1,72 @@
+{
+  "primary_count": 2,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000057",
+      "name": "Crystalhorn ibex",
+      "kind": "ibex",
+      "scale": 0.86,
+      "triangles": {
+        "MASTER": 20308,
+        "R0": 1330,
+        "R1": 426,
+        "R2": 282
+      },
+      "bones": 12,
+      "clips": 3,
+      "limits": "Bounded head/tail gesture clips, no full locomotion or gameplay."
+    },
+    {
+      "id": "PAN-000058",
+      "name": "Dunewalker strider",
+      "kind": "strider",
+      "scale": 1.64,
+      "triangles": {
+        "MASTER": 18904,
+        "R0": 1174,
+        "R1": 344,
+        "R2": 200
+      },
+      "bones": 12,
+      "clips": 3,
+      "limits": "Bounded head/tail gesture clips, no full locomotion or gameplay."
+    }
+  ],
+  "limits": "Ibex with long backward ridged horns and compact tail vs long-legged arid strider with raised back/neck and padded-distance silhouette. Bounded idle/head/tail gestures, not locomotion. Actual Blender source reopened; verified GLB geometry and Godot import. Source count may differ slightly from evaluated/exported degeneracy filtering. Physical low-end Android FPS not measured.",
+  "source_reopen": {
+    "meshes": {
+      "PAN-000057_MASTER": 20308,
+      "PAN-000057_R0": 1330,
+      "PAN-000057_R1": 426,
+      "PAN-000057_R2": 282,
+      "PAN-000058_MASTER": 18904,
+      "PAN-000058_R0": 1174,
+      "PAN-000058_R1": 344,
+      "PAN-000058_R2": 200
+    },
+    "armatures": 2,
+    "actions": 6,
+    "packed_images": 1
+  },
+  "godot": {
+    "clips": {
+      "PAN-000057_attention": 8,
+      "PAN-000057_idle": 8,
+      "PAN-000057_tail_sway": 8,
+      "PAN-000058_attention": 8,
+      "PAN-000058_idle": 8,
+      "PAN-000058_tail_sway": 8
+    },
+    "meshes": {
+      "PAN-000057_R0": 1330,
+      "PAN-000057_R1": 426,
+      "PAN-000057_R2": 282,
+      "PAN-000058_R0": 1168,
+      "PAN-000058_R1": 338,
+      "PAN-000058_R2": 194
+    },
+    "skeletons": 2,
+    "skins": 2
+  }
+}

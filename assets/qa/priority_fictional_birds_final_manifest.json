@@ -1,0 +1,66 @@
+{
+  "primary_count": 2,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000055",
+      "name": "Embercrest fowl",
+      "height_scale_m": 0.57,
+      "anatomy": "embercrest",
+      "triangles": {
+        "MASTER": 7110,
+        "R0": 1554,
+        "R1": 544,
+        "R2": 208
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000056",
+      "name": "Nectarcrest drake",
+      "height_scale_m": 0.48,
+      "anatomy": "nectarcrest",
+      "triangles": {
+        "MASTER": 6712,
+        "R0": 1212,
+        "R1": 426,
+        "R2": 234
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    }
+  ],
+  "limits": "Distinct crown feather shape, body ratios, tail feather profiles, seed eater bill vs river adapted broad bill. Bounded idle/peck, no full locomotion. Actual Blender source reopened; verified GLB geometry and Godot import. Source count may differ slightly from evaluated/exported degeneracy filtering. Physical low-end Android FPS not measured.",
+  "source_reopen": {
+    "meshes": {
+      "PAN-000055_MASTER": 7110,
+      "PAN-000055_R0": 1554,
+      "PAN-000055_R1": 544,
+      "PAN-000055_R2": 208,
+      "PAN-000056_MASTER": 6712,
+      "PAN-000056_R0": 1212,
+      "PAN-000056_R1": 426,
+      "PAN-000056_R2": 234
+    },
+    "armatures": 2,
+    "actions": 2,
+    "packed_images": 1
+  },
+  "godot": {
+    "clips": {
+      "PAN-000055_idle_peck": 8,
+      "PAN-000056_idle_peck": 8
+    },
+    "meshes": {
+      "PAN-000055_R0": 1554,
+      "PAN-000055_R1": 544,
+      "PAN-000055_R2": 208,
+      "PAN-000056_R0": 1212,
+      "PAN-000056_R1": 426,
+      "PAN-000056_R2": 234
+    },
+    "skeletons": 2,
+    "skins": 2
+  }
+}

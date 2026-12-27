@@ -964,3 +964,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority domestic dog, cat, sheep and goat 008: [docs/assets/priority_domestic_animals_008.md](docs/assets/priority_domestic_animals_008.md) (new priority queue, 4 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority final fictional, river and honeybee fauna 009: [docs/assets/priority_final_fauna_009.md](docs/assets/priority_final_fauna_009.md) (new priority queue, 6 verified primaries). Use named IDs independently and load only the required LOD.

@@ -1,0 +1,61 @@
+{
+  "meshes": [
+    {
+      "node": "PAN-000055_R0",
+      "triangles": 1554,
+      "vertices": 859,
+      "degenerate": 0,
+      "geometry_sha256": "61052a99d1782bbb2ca03e50f010c3f2e649c56c803799fb9decb9510ec400dc",
+      "skinned": true
+    },
+    {
+      "node": "PAN-000055_R1",
+      "triangles": 544,
+      "vertices": 302,
+      "degenerate": 0,
+      "geometry_sha256": "b6678271636dcc4760db7fa3b12c5f36c730a9e35810b00696e564971e5f1835",
+      "skinned": false
+    },
+    {
+      "node": "PAN-000055_R2",
+      "triangles": 208,
+      "vertices": 118,
+      "degenerate": 0,
+      "geometry_sha256": "d6a6ea6b1528bd756a1de9faa59095171ddfe12a5ce9ef267b02ebd72bc2ef60",
+      "skinned": false
+    },
+    {
+      "node": "PAN-000056_R0",
+      "triangles": 1212,
+      "vertices": 676,
+      "degenerate": 0,
+      "geometry_sha256": "40378c9dc68fe5af9fa77b2a0a222cfbcd1bc081706d1b35efd8dc4ad3bd9c9f",
+      "skinned": true
+    },
+    {
+      "node": "PAN-000056_R1",
+      "triangles": 426,
+      "vertices": 243,
+      "degenerate": 0,
+      "geometry_sha256": "371739a0be6f460f8798b56cd5a862653aa55331a7f9da0fbaf90df9b4d0be90",
+      "skinned": false
+    },
+    {
+      "node": "PAN-000056_R2",
+      "triangles": 234,
+      "vertices": 135,
+      "degenerate": 0,
+      "geometry_sha256": "33e81cddfe9a5357ac6fb9a4a86826936f49cdcf04fb9027b0b36359d97dbe40",
+      "skinned": false
+    }
+  ],
+  "unique_geometry": 6,
+  "skins": 2,
+  "animations": 2,
+  "materials": 1,
+  "texture_bytes": 202431,
+  "texture_decoded_rgba_bytes": 1048576,
+  "isolated_animations": true,
+  "bytes": 382820,
+  "sha256": "e59f415ca1d5051361848acc9020cb40bd1175aa93a12a6017488fa179bf15e2"
+}

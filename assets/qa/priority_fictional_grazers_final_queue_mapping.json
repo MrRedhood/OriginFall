@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PAN-000057",
+    "name": "Crystalhorn ibex",
+    "row": "| 17 | \u2b1c Review/create | Crystalhorn ibex | Mountain | Mineral-rich shed horns for artisan crafts | Shrubs and grasses | Medium | Cliff habitat and ranger care |",
+    "triangles": {
+      "MASTER": 20308,
+      "R0": 1330,
+      "R1": 426,
+      "R2": 282
+    }
+  },
+  {
+    "id": "PAN-000058",
+    "name": "Dunewalker strider",
+    "row": "| 18 | \u2b1c Review/create | Dunewalker strider | Arid dunes | Light caravan freight and desert scouting | Hardy desert plants | Medium | Saddle, harness and water logistics |",
+    "triangles": {
+      "MASTER": 18904,
+      "R0": 1174,
+      "R1": 344,
+      "R2": 200
+    }
+  }
+]

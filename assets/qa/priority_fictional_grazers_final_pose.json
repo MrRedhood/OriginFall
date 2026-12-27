@@ -1,0 +1,146 @@
+[
+  {
+    "id": "PAN-000057",
+    "clip": "PAN-000057_idle",
+    "frame": 1,
+    "max_stretch": 1.0,
+    "over_2x": 0,
+    "min_z_m": 0.0036845772992819548
+  },
+  {
+    "id": "PAN-000057",
+    "clip": "PAN-000057_idle",
+    "frame": 16,
+    "max_stretch": 1.0428892859946077,
+    "over_2x": 0,
+    "min_z_m": 0.0036845772992819548
+  },
+  {
+    "id": "PAN-000057",
+    "clip": "PAN-000057_idle",
+    "frame": 32,
+    "max_stretch": 1.0,
+    "over_2x": 0,
+    "min_z_m": 0.0036845772992819548
+  },
+  {
+    "id": "PAN-000057",
+    "clip": "PAN-000057_attention",
+    "frame": 1,
+    "max_stretch": 1.0,
+    "over_2x": 0,
+    "min_z_m": 0.0036845772992819548
+  },
+  {
+    "id": "PAN-000057",
+    "clip": "PAN-000057_attention",
+    "frame": 16,
+    "max_stretch": 1.0648054715497068,
+    "over_2x": 0,
+    "min_z_m": 0.0036845772992819548
+  },
+  {
+    "id": "PAN-000057",
+    "clip": "PAN-000057_attention",
+    "frame": 32,
+    "max_stretch": 1.0,
+    "over_2x": 0,
+    "min_z_m": 0.0036845772992819548
+  },
+  {
+    "id": "PAN-000057",
+    "clip": "PAN-000057_tail_sway",
+    "frame": 1,
+    "max_stretch": 1.0,
+    "over_2x": 0,
+    "min_z_m": 0.0036845772992819548
+  },
+  {
+    "id": "PAN-000057",
+    "clip": "PAN-000057_tail_sway",
+    "frame": 16,
+    "max_stretch": 1.0000021024655412,
+    "over_2x": 0,
+    "min_z_m": 0.0036845772992819548
+  },
+  {
+    "id": "PAN-000057",
+    "clip": "PAN-000057_tail_sway",
+    "frame": 32,
+    "max_stretch": 1.0,
+    "over_2x": 0,
+    "min_z_m": 0.0036845772992819548
+  },
+  {
+    "id": "PAN-000058",
+    "clip": "PAN-000058_idle",
+    "frame": 1,
+    "max_stretch": 1.0,
+    "over_2x": 0,
+    "min_z_m": 0.005742906127125025
+  },
+  {
+    "id": "PAN-000058",
+    "clip": "PAN-000058_idle",
+    "frame": 16,
+    "max_stretch": 1.0244968958153584,
+    "over_2x": 0,
+    "min_z_m": 0.005742906127125025
+  },
+  {
+    "id": "PAN-000058",
+    "clip": "PAN-000058_idle",
+    "frame": 32,
+    "max_stretch": 1.0,
+    "over_2x": 0,
+    "min_z_m": 0.005742906127125025
+  },
+  {
+    "id": "PAN-000058",
+    "clip": "PAN-000058_attention",
+    "frame": 1,
+    "max_stretch": 1.0,
+    "over_2x": 0,
+    "min_z_m": 0.005742906127125025
+  },
+  {
+    "id": "PAN-000058",
+    "clip": "PAN-000058_attention",
+    "frame": 16,
+    "max_stretch": 1.0489426190400297,
+    "over_2x": 0,
+    "min_z_m": 0.005742906127125025
+  },
+  {
+    "id": "PAN-000058",
+    "clip": "PAN-000058_attention",
+    "frame": 32,
+    "max_stretch": 1.0,
+    "over_2x": 0,
+    "min_z_m": 0.005742906127125025
+  },
+  {
+    "id": "PAN-000058",
+    "clip": "PAN-000058_tail_sway",
+    "frame": 1,
+    "max_stretch": 1.0,
+    "over_2x": 0,
+    "min_z_m": 0.005742906127125025
+  },
+  {
+    "id": "PAN-000058",
+    "clip": "PAN-000058_tail_sway",
+    "frame": 16,
+    "max_stretch": 1.0000039021094673,
+    "over_2x": 0,
+    "min_z_m": 0.005742906127125025
+  },
+  {
+    "id": "PAN-000058",
+    "clip": "PAN-000058_tail_sway",
+    "frame": 32,
+    "max_stretch": 1.0,
+    "over_2x": 0,
+    "min_z_m": 0.005742906127125025
+  }
+]

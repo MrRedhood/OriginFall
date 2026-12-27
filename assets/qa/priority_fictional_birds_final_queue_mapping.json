@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PAN-000055",
+    "name": "Embercrest fowl",
+    "row": "| 3 | \u2b1c Review/create | Embercrest fowl | Volcanic scrub | Heat-resistant eggs and insect control | Seeds and insects | Low | Coop and safe volcanic-range husbandry |",
+    "triangles": {
+      "MASTER": 7110,
+      "R0": 1554,
+      "R1": 544,
+      "R2": 208
+    }
+  },
+  {
+    "id": "PAN-000056",
+    "name": "Nectarcrest drake",
+    "row": "| 15 | \u2b1c Review/create | Nectarcrest drake | Tropical river | Seed dispersal and ceremonial plumage from natural molt | Fruit and aquatic insects | Low | Conservation breeding |",
+    "triangles": {
+      "MASTER": 6712,
+      "R0": 1212,
+      "R1": 426,
+      "R2": 234
+    }
+  }
+]
