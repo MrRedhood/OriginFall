@@ -1,0 +1,649 @@
+{
+  "batch": "001_010",
+  "asset_count": 10,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000001",
+      "row": 1,
+      "name": "Barefoot wrap and footcloth",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.25,
+        "width": 0.095
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 656,
+            "verts": 340,
+            "preview_offset_x_m": -0.06649999999999999
+          },
+          "R": {
+            "triangles": 656,
+            "verts": 340,
+            "preview_offset_x_m": 0.06649999999999999
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 312,
+            "verts": 168,
+            "preview_offset_x_m": -0.06649999999999999
+          },
+          "R": {
+            "triangles": 312,
+            "verts": 168,
+            "preview_offset_x_m": 0.06649999999999999
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 160,
+            "verts": 110,
+            "preview_offset_x_m": -0.06649999999999999
+          },
+          "R": {
+            "triangles": 160,
+            "verts": 110,
+            "preview_offset_x_m": 0.06649999999999999
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 152,
+            "verts": 102,
+            "preview_offset_x_m": -0.06649999999999999
+          },
+          "R": {
+            "triangles": 152,
+            "verts": 102,
+            "preview_offset_x_m": 0.06649999999999999
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000002",
+      "row": 2,
+      "name": "Woven grass sandals",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.27,
+        "width": 0.105
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 738,
+            "verts": 391,
+            "preview_offset_x_m": -0.0735
+          },
+          "R": {
+            "triangles": 738,
+            "verts": 391,
+            "preview_offset_x_m": 0.0735
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 248,
+            "verts": 132,
+            "preview_offset_x_m": -0.0735
+          },
+          "R": {
+            "triangles": 248,
+            "verts": 132,
+            "preview_offset_x_m": 0.0735
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 130,
+            "verts": 93,
+            "preview_offset_x_m": -0.0735
+          },
+          "R": {
+            "triangles": 130,
+            "verts": 93,
+            "preview_offset_x_m": 0.0735
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 122,
+            "verts": 85,
+            "preview_offset_x_m": -0.0735
+          },
+          "R": {
+            "triangles": 122,
+            "verts": 85,
+            "preview_offset_x_m": 0.0735
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000003",
+      "row": 3,
+      "name": "Bark sandals",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.275,
+        "width": 0.105
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 448,
+            "verts": 230,
+            "preview_offset_x_m": -0.0735
+          },
+          "R": {
+            "triangles": 448,
+            "verts": 230,
+            "preview_offset_x_m": 0.0735
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 208,
+            "verts": 110,
+            "preview_offset_x_m": -0.0735
+          },
+          "R": {
+            "triangles": 208,
+            "verts": 110,
+            "preview_offset_x_m": 0.0735
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 76,
+            "preview_offset_x_m": -0.0735
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 76,
+            "preview_offset_x_m": 0.0735
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 92,
+            "verts": 68,
+            "preview_offset_x_m": -0.0735
+          },
+          "R": {
+            "triangles": 92,
+            "verts": 68,
+            "preview_offset_x_m": 0.0735
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000004",
+      "row": 4,
+      "name": "Leather thong sandals",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.265,
+        "width": 0.098
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 384,
+            "verts": 198,
+            "preview_offset_x_m": -0.0686
+          },
+          "R": {
+            "triangles": 384,
+            "verts": 198,
+            "preview_offset_x_m": 0.0686
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 176,
+            "verts": 94,
+            "preview_offset_x_m": -0.0686
+          },
+          "R": {
+            "triangles": 176,
+            "verts": 94,
+            "preview_offset_x_m": 0.0686
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 76,
+            "verts": 64,
+            "preview_offset_x_m": -0.0686
+          },
+          "R": {
+            "triangles": 76,
+            "verts": 64,
+            "preview_offset_x_m": 0.0686
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 68,
+            "verts": 56,
+            "preview_offset_x_m": -0.0686
+          },
+          "R": {
+            "triangles": 68,
+            "verts": 56,
+            "preview_offset_x_m": 0.0686
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000005",
+      "row": 5,
+      "name": "Wooden clogs",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.27,
+        "width": 0.11
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 648,
+            "verts": 362,
+            "preview_offset_x_m": -0.077
+          },
+          "R": {
+            "triangles": 648,
+            "verts": 362,
+            "preview_offset_x_m": 0.077
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 288,
+            "verts": 162,
+            "preview_offset_x_m": -0.077
+          },
+          "R": {
+            "triangles": 288,
+            "verts": 162,
+            "preview_offset_x_m": 0.077
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.077
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.077
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.077
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.077
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000006",
+      "row": 6,
+      "name": "Leather moccasins",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.265,
+        "width": 0.101
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 808,
+            "verts": 446,
+            "preview_offset_x_m": -0.0707
+          },
+          "R": {
+            "triangles": 808,
+            "verts": 446,
+            "preview_offset_x_m": 0.0707
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 368,
+            "verts": 206,
+            "preview_offset_x_m": -0.0707
+          },
+          "R": {
+            "triangles": 368,
+            "verts": 206,
+            "preview_offset_x_m": 0.0707
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.0707
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.0707
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.0707
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.0707
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000007",
+      "row": 7,
+      "name": "Leather ankle boots",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.275,
+        "width": 0.102
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 1336,
+            "verts": 752,
+            "preview_offset_x_m": -0.07139999999999999
+          },
+          "R": {
+            "triangles": 1336,
+            "verts": 752,
+            "preview_offset_x_m": 0.07139999999999999
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 512,
+            "verts": 292,
+            "preview_offset_x_m": -0.07139999999999999
+          },
+          "R": {
+            "triangles": 512,
+            "verts": 292,
+            "preview_offset_x_m": 0.07139999999999999
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 172,
+            "verts": 136,
+            "preview_offset_x_m": -0.07139999999999999
+          },
+          "R": {
+            "triangles": 172,
+            "verts": 136,
+            "preview_offset_x_m": 0.07139999999999999
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.07139999999999999
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.07139999999999999
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000008",
+      "row": 8,
+      "name": "Leather knee-high boots",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.282,
+        "width": 0.105
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 948,
+            "verts": 542,
+            "preview_offset_x_m": -0.0735
+          },
+          "R": {
+            "triangles": 948,
+            "verts": 542,
+            "preview_offset_x_m": 0.0735
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 372,
+            "verts": 210,
+            "preview_offset_x_m": -0.0735
+          },
+          "R": {
+            "triangles": 372,
+            "verts": 210,
+            "preview_offset_x_m": 0.0735
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.0735
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.0735
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.0735
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.0735
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000009",
+      "row": 9,
+      "name": "Fur-lined winter boots",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.284,
+        "width": 0.119
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 1248,
+            "verts": 738,
+            "preview_offset_x_m": -0.08329999999999999
+          },
+          "R": {
+            "triangles": 1248,
+            "verts": 738,
+            "preview_offset_x_m": 0.08329999999999999
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 464,
+            "verts": 278,
+            "preview_offset_x_m": -0.08329999999999999
+          },
+          "R": {
+            "triangles": 464,
+            "verts": 278,
+            "preview_offset_x_m": 0.08329999999999999
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 172,
+            "verts": 136,
+            "preview_offset_x_m": -0.08329999999999999
+          },
+          "R": {
+            "triangles": 172,
+            "verts": 136,
+            "preview_offset_x_m": 0.08329999999999999
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.08329999999999999
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.08329999999999999
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000010",
+      "row": 10,
+      "name": "Sheepskin snow boots",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.287,
+        "width": 0.128
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 984,
+            "verts": 598,
+            "preview_offset_x_m": -0.0896
+          },
+          "R": {
+            "triangles": 984,
+            "verts": 598,
+            "preview_offset_x_m": 0.0896
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 368,
+            "verts": 222,
+            "preview_offset_x_m": -0.0896
+          },
+          "R": {
+            "triangles": 368,
+            "verts": 222,
+            "preview_offset_x_m": 0.0896
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.0896
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.0896
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.0896
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.0896
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    }
+  ],
+  "blend_sha256": "5f3ca880b5ba7390246c131471cae1d8dee44eb89e2ba0c5663c9622d4db6392",
+  "glb_sha256": "e1f23448f7edad6faedf1b661a7e19747b90f0699774ccdb205fb84c30d0fff7"
+}

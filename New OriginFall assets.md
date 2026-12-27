@@ -1864,16 +1864,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 
 | # | Status | Category | Proposed asset or resource | Usage |
 |---:|---|---|---|---|
-| 1 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Barefoot wrap and footcloth | Early foot protection |
-| 2 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Woven grass sandals | Warm climate basic footwear |
-| 3 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Bark sandals | Forest survival footwear |
-| 4 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Leather thong sandals | Early durable sandals |
-| 5 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Wooden clogs | Mud and workshop protection |
-| 6 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Leather moccasins | Flexible travel shoes |
-| 7 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Leather ankle boots | Everyday travel |
-| 8 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Leather knee-high boots | Cold and wet travel |
-| 9 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Fur-lined winter boots | Cold-climate insulation |
-| 10 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Sheepskin snow boots | Extreme winter protection |
 | 11 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Rainproof rubber boots | Mud and flooded terrain |
 | 12 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Farm work boots | Field work and manure protection |
 | 13 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Steel-toe safety boots | Industrial foot protection |
@@ -2097,3 +2087,21 @@ Latest checked primary count: **2509**. These checked rows are no longer in the 
 | ✅ | Morrowite | PRS-000019 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 
 Latest checked primary count: **2528**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority footwear 001
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Barefoot wrap and footcloth | WEA-000001 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | Woven grass sandals | WEA-000002 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | Bark sandals | WEA-000003 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | Leather thong sandals | WEA-000004 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | Wooden clogs | WEA-000005 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | Leather moccasins | WEA-000006 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | Leather ankle boots | WEA-000007 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | Leather knee-high boots | WEA-000008 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | Fur-lined winter boots | WEA-000009 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | Sheepskin snow boots | WEA-000010 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+
+Latest checked primary count: **2538**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

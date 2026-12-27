@@ -23,7 +23,8 @@
 | Transport equipment | 11 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
 | Priority buildings | 12 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
-| **TOTAL** | **2528** | **Unique primary IDs; LODs/aliases excluded** |
+| Footwear and boots | 10 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| **TOTAL** | **2538** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2646,3 +2647,19 @@
 | ✅ | PRS-000017 | Fluxstone | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | ✅ | PRS-000018 | Glowphosphate | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | ✅ | PRS-000019 | Morrowite | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+
+
+### Priority footwear 001 — 10 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | WEA-000001 | Barefoot wrap and footcloth | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | WEA-000002 | Woven grass sandals | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | WEA-000003 | Bark sandals | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | WEA-000004 | Leather thong sandals | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | WEA-000005 | Wooden clogs | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | WEA-000006 | Leather moccasins | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | WEA-000007 | Leather ankle boots | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | WEA-000008 | Leather knee-high boots | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | WEA-000009 | Fur-lined winter boots | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| ✅ | WEA-000010 | Sheepskin snow boots | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
