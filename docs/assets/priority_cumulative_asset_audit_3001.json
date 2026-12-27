@@ -1,0 +1,4851 @@
+{
+  "exact_main": "18393d0f0a22c9d1b73ed7e62e10c7b6ab39cb46",
+  "distinct_primary_ids": 3001,
+  "reviewed_new_primaries": 518,
+  "existing_register_only": 2483,
+  "categories": {
+    "Buildings and farm modules": {
+      "primaries": 91,
+      "R0": {
+        "count": 91,
+        "min": 140,
+        "max": 2160,
+        "total_triangles": 38304
+      },
+      "R1": {
+        "count": 91,
+        "min": 80,
+        "max": 360,
+        "total_triangles": 17032
+      },
+      "R2": {
+        "count": 91,
+        "min": 32,
+        "max": 168,
+        "total_triangles": 8888
+      }
+    },
+    "Machinery and tools": {
+      "primaries": 124,
+      "R0": {
+        "count": 124,
+        "min": 48,
+        "max": 1932,
+        "total_triangles": 79288
+      },
+      "R1": {
+        "count": 124,
+        "min": 48,
+        "max": 868,
+        "total_triangles": 33908
+      },
+      "R2": {
+        "count": 124,
+        "min": 48,
+        "max": 620,
+        "total_triangles": 26984
+      }
+    },
+    "Wearables and clothing components": {
+      "primaries": 83,
+      "R0": {
+        "count": 83,
+        "min": 52,
+        "max": 1632,
+        "total_triangles": 53008
+      },
+      "R1": {
+        "count": 83,
+        "min": 18,
+        "max": 640,
+        "total_triangles": 18386
+      },
+      "R2": {
+        "count": 83,
+        "min": 14,
+        "max": 410,
+        "total_triangles": 11046
+      }
+    },
+    "Resources and mining sites": {
+      "primaries": 82,
+      "R0": {
+        "count": 82,
+        "min": 128,
+        "max": 1960,
+        "total_triangles": 81186
+      },
+      "R1": {
+        "count": 82,
+        "min": 24,
+        "max": 800,
+        "total_triangles": 28648
+      },
+      "R2": {
+        "count": 82,
+        "min": 12,
+        "max": 580,
+        "total_triangles": 11554
+      }
+    },
+    "Terrain": {
+      "primaries": 5,
+      "R0": {
+        "count": 5,
+        "min": 2048,
+        "max": 2304,
+        "total_triangles": 10700
+      },
+      "R1": {
+        "count": 5,
+        "min": 512,
+        "max": 744,
+        "total_triangles": 3008
+      },
+      "R2": {
+        "count": 5,
+        "min": 128,
+        "max": 248,
+        "total_triangles": 800
+      }
+    },
+    "Animals and birds": {
+      "primaries": 23,
+      "R0": {
+        "count": 23,
+        "min": 1030,
+        "max": 1662,
+        "total_triangles": 29031
+      },
+      "R1": {
+        "count": 23,
+        "min": 338,
+        "max": 528,
+        "total_triangles": 9786
+      },
+      "R2": {
+        "count": 22,
+        "min": 148,
+        "max": 174,
+        "total_triangles": 3430
+      },
+      "HQ": {
+        "count": 1,
+        "min": 7312,
+        "max": 7312,
+        "total_triangles": 7312
+      }
+    },
+    "Food visuals": {
+      "primaries": 99,
+      "R0": {
+        "count": 99,
+        "min": 392,
+        "max": 2004,
+        "total_triangles": 115264
+      },
+      "R1": {
+        "count": 99,
+        "min": 158,
+        "max": 492,
+        "total_triangles": 35928
+      },
+      "R2": {
+        "count": 99,
+        "min": 80,
+        "max": 212,
+        "total_triangles": 17351
+      }
+    },
+    "Transport equipment": {
+      "primaries": 11,
+      "R0": {
+        "count": 11,
+        "min": 120,
+        "max": 1560,
+        "total_triangles": 7518
+      },
+      "R1": {
+        "count": 11,
+        "min": 68,
+        "max": 464,
+        "total_triangles": 3166
+      },
+      "R2": {
+        "count": 11,
+        "min": 56,
+        "max": 284,
+        "total_triangles": 1990
+      }
+    }
+  },
+  "per_asset": {
+    "PBL-000063": {
+      "category": "Buildings and farm modules",
+      "name": "Butcher and meat retailer",
+      "triangles": {
+        "R0": 192,
+        "R1": 120,
+        "R2": 72
+      }
+    },
+    "PBL-000064": {
+      "category": "Buildings and farm modules",
+      "name": "Fish and seafood retailer",
+      "triangles": {
+        "R0": 236,
+        "R1": 188,
+        "R2": 92
+      }
+    },
+    "PBL-000065": {
+      "category": "Buildings and farm modules",
+      "name": "Bakery and pastry shop",
+      "triangles": {
+        "R0": 348,
+        "R1": 204,
+        "R2": 116
+      }
+    },
+    "PBL-000066": {
+      "category": "Buildings and farm modules",
+      "name": "Noodle and ramen shop",
+      "triangles": {
+        "R0": 256,
+        "R1": 136,
+        "R2": 112
+      }
+    },
+    "PBL-000067": {
+      "category": "Buildings and farm modules",
+      "name": "Sushi takeaway",
+      "triangles": {
+        "R0": 244,
+        "R1": 136,
+        "R2": 88
+      }
+    },
+    "PBL-000068": {
+      "category": "Buildings and farm modules",
+      "name": "Pizza and pasta restaurant",
+      "triangles": {
+        "R0": 348,
+        "R1": 220,
+        "R2": 104
+      }
+    },
+    "PBL-000069": {
+      "category": "Buildings and farm modules",
+      "name": "Chinese dim sum shop",
+      "triangles": {
+        "R0": 344,
+        "R1": 216,
+        "R2": 112
+      }
+    },
+    "PBL-000070": {
+      "category": "Buildings and farm modules",
+      "name": "Kebab and shawarma shop",
+      "triangles": {
+        "R0": 280,
+        "R1": 140,
+        "R2": 84
+      }
+    },
+    "PBL-000071": {
+      "category": "Buildings and farm modules",
+      "name": "Modern supermarket food department",
+      "triangles": {
+        "R0": 192,
+        "R1": 120,
+        "R2": 96
+      }
+    },
+    "PBL-000072": {
+      "category": "Buildings and farm modules",
+      "name": "Wholesale food distribution market",
+      "triangles": {
+        "R0": 224,
+        "R1": 176,
+        "R2": 116
+      }
+    },
+    "PBL-000073": {
+      "category": "Buildings and farm modules",
+      "name": "Community canteen exterior",
+      "triangles": {
+        "R0": 200,
+        "R1": 140,
+        "R2": 128
+      }
+    },
+    "PBL-000074": {
+      "category": "Buildings and farm modules",
+      "name": "Seed and farm-supply shop",
+      "triangles": {
+        "R0": 284,
+        "R1": 152,
+        "R2": 88
+      }
+    },
+    "PBL-000075": {
+      "category": "Buildings and farm modules",
+      "name": "Village general store",
+      "triangles": {
+        "R0": 316,
+        "R1": 208,
+        "R2": 136
+      }
+    },
+    "PBL-000076": {
+      "category": "Buildings and farm modules",
+      "name": "Pottery and ceramic market shop",
+      "triangles": {
+        "R0": 432,
+        "R1": 212,
+        "R2": 68
+      }
+    },
+    "PBL-000077": {
+      "category": "Buildings and farm modules",
+      "name": "Modern pharmacy storefront",
+      "triangles": {
+        "R0": 192,
+        "R1": 120,
+        "R2": 72
+      }
+    },
+    "PBL-000078": {
+      "category": "Buildings and farm modules",
+      "name": "Hardware and equipment shop",
+      "triangles": {
+        "R0": 236,
+        "R1": 116,
+        "R2": 80
+      }
+    },
+    "PBL-000079": {
+      "category": "Buildings and farm modules",
+      "name": "Electronics and mobile phone store",
+      "triangles": {
+        "R0": 236,
+        "R1": 164,
+        "R2": 104
+      }
+    },
+    "PBL-000080": {
+      "category": "Buildings and farm modules",
+      "name": "Village cobbler shop exterior",
+      "triangles": {
+        "R0": 304,
+        "R1": 196,
+        "R2": 136
+      }
+    },
+    "PBL-000081": {
+      "category": "Buildings and farm modules",
+      "name": "Modern shoe retail storefront",
+      "triangles": {
+        "R0": 308,
+        "R1": 236,
+        "R2": 104
+      }
+    },
+    "PBL-000082": {
+      "category": "Buildings and farm modules",
+      "name": "Rubber tapping and collection shed",
+      "triangles": {
+        "R0": 336,
+        "R1": 176,
+        "R2": 112
+      }
+    },
+    "PBL-000083": {
+      "category": "Buildings and farm modules",
+      "name": "Leather goods merchant shop",
+      "triangles": {
+        "R0": 312,
+        "R1": 144,
+        "R2": 84
+      }
+    },
+    "PBL-000084": {
+      "category": "Buildings and farm modules",
+      "name": "Clothing and footwear department store",
+      "triangles": {
+        "R0": 200,
+        "R1": 116,
+        "R2": 104
+      }
+    },
+    "PBL-000085": {
+      "category": "Buildings and farm modules",
+      "name": "Protective workwear supply shop",
+      "triangles": {
+        "R0": 264,
+        "R1": 144,
+        "R2": 108
+      }
+    },
+    "PBL-000086": {
+      "category": "Buildings and farm modules",
+      "name": "Winter clothing outfitter shop",
+      "triangles": {
+        "R0": 256,
+        "R1": 160,
+        "R2": 112
+      }
+    },
+    "PBL-000087": {
+      "category": "Buildings and farm modules",
+      "name": "Travel and hiking equipment shop",
+      "triangles": {
+        "R0": 200,
+        "R1": 152,
+        "R2": 92
+      }
+    },
+    "PBL-000088": {
+      "category": "Buildings and farm modules",
+      "name": "Tailor and alterations workshop",
+      "triangles": {
+        "R0": 212,
+        "R1": 116,
+        "R2": 80
+      }
+    },
+    "PBL-000089": {
+      "category": "Buildings and farm modules",
+      "name": "Silk and fabric merchant stall",
+      "triangles": {
+        "R0": 260,
+        "R1": 164,
+        "R2": 92
+      }
+    },
+    "PBL-000090": {
+      "category": "Buildings and farm modules",
+      "name": "Rope and net supply shop",
+      "triangles": {
+        "R0": 248,
+        "R1": 176,
+        "R2": 92
+      }
+    },
+    "PBL-000091": {
+      "category": "Buildings and farm modules",
+      "name": "Carpet and rug workshop storefront",
+      "triangles": {
+        "R0": 224,
+        "R1": 128,
+        "R2": 68
+      }
+    },
+    "PBL-000013": {
+      "category": "Buildings and farm modules",
+      "name": "Jaggery boiling and moulding workshop",
+      "triangles": {
+        "R0": 292,
+        "R1": 216,
+        "R2": 80
+      }
+    },
+    "PBL-000014": {
+      "category": "Buildings and farm modules",
+      "name": "Sugar mill factory exterior",
+      "triangles": {
+        "R0": 632,
+        "R1": 268,
+        "R2": 80
+      }
+    },
+    "PBL-000015": {
+      "category": "Buildings and farm modules",
+      "name": "Sugar refinery exterior",
+      "triangles": {
+        "R0": 612,
+        "R1": 224,
+        "R2": 108
+      }
+    },
+    "PBL-000016": {
+      "category": "Buildings and farm modules",
+      "name": "Ethanol distillery exterior",
+      "triangles": {
+        "R0": 536,
+        "R1": 196,
+        "R2": 80
+      }
+    },
+    "PBL-000017": {
+      "category": "Buildings and farm modules",
+      "name": "Sugarcane residue composting yard",
+      "triangles": {
+        "R0": 144,
+        "R1": 108,
+        "R2": 72
+      }
+    },
+    "PBL-000018": {
+      "category": "Buildings and farm modules",
+      "name": "Spice grinding and packing workshop",
+      "triangles": {
+        "R0": 260,
+        "R1": 128,
+        "R2": 56
+      }
+    },
+    "PBL-000019": {
+      "category": "Buildings and farm modules",
+      "name": "Fruit juice extraction and bottling plant",
+      "triangles": {
+        "R0": 564,
+        "R1": 196,
+        "R2": 60
+      }
+    },
+    "PBL-000020": {
+      "category": "Buildings and farm modules",
+      "name": "Fruit jam and preserves workshop",
+      "triangles": {
+        "R0": 540,
+        "R1": 320,
+        "R2": 80
+      }
+    },
+    "PBL-000021": {
+      "category": "Buildings and farm modules",
+      "name": "Vegetable dehydration plant",
+      "triangles": {
+        "R0": 600,
+        "R1": 192,
+        "R2": 60
+      }
+    },
+    "PBL-000022": {
+      "category": "Buildings and farm modules",
+      "name": "Potato chips processing factory",
+      "triangles": {
+        "R0": 396,
+        "R1": 168,
+        "R2": 84
+      }
+    },
+    "PBL-000023": {
+      "category": "Buildings and farm modules",
+      "name": "Noodle and pasta processing factory",
+      "triangles": {
+        "R0": 492,
+        "R1": 168,
+        "R2": 84
+      }
+    },
+    "PBL-000024": {
+      "category": "Buildings and farm modules",
+      "name": "Dairy pasteurization and bottling plant",
+      "triangles": {
+        "R0": 656,
+        "R1": 272,
+        "R2": 140
+      }
+    },
+    "PBL-000025": {
+      "category": "Buildings and farm modules",
+      "name": "Cheese and yogurt production house",
+      "triangles": {
+        "R0": 208,
+        "R1": 152,
+        "R2": 52
+      }
+    },
+    "PBL-000026": {
+      "category": "Buildings and farm modules",
+      "name": "Meat cold processing and packing plant",
+      "triangles": {
+        "R0": 408,
+        "R1": 156,
+        "R2": 60
+      }
+    },
+    "PBL-000027": {
+      "category": "Buildings and farm modules",
+      "name": "Fish cleaning and freezing plant",
+      "triangles": {
+        "R0": 344,
+        "R1": 164,
+        "R2": 68
+      }
+    },
+    "PBL-000028": {
+      "category": "Buildings and farm modules",
+      "name": "Tea leaf drying and grading factory",
+      "triangles": {
+        "R0": 316,
+        "R1": 196,
+        "R2": 64
+      }
+    },
+    "PBL-000029": {
+      "category": "Buildings and farm modules",
+      "name": "Coffee roasting and grinding plant",
+      "triangles": {
+        "R0": 356,
+        "R1": 156,
+        "R2": 80
+      }
+    },
+    "PBL-000030": {
+      "category": "Buildings and farm modules",
+      "name": "Cocoa bean roasting and chocolate factory",
+      "triangles": {
+        "R0": 396,
+        "R1": 168,
+        "R2": 84
+      }
+    },
+    "PBL-000031": {
+      "category": "Buildings and farm modules",
+      "name": "Fermentation and pickle production house",
+      "triangles": {
+        "R0": 472,
+        "R1": 236,
+        "R2": 148
+      }
+    },
+    "PBL-000032": {
+      "category": "Buildings and farm modules",
+      "name": "Food quality testing laboratory exterior",
+      "triangles": {
+        "R0": 264,
+        "R1": 132,
+        "R2": 72
+      }
+    },
+    "PBL-000033": {
+      "category": "Buildings and farm modules",
+      "name": "Food packaging and labelling factory",
+      "triangles": {
+        "R0": 704,
+        "R1": 236,
+        "R2": 32
+      }
+    },
+    "PBL-000034": {
+      "category": "Buildings and farm modules",
+      "name": "Cold-chain distribution warehouse",
+      "triangles": {
+        "R0": 624,
+        "R1": 204,
+        "R2": 60
+      }
+    },
+    "PBL-000035": {
+      "category": "Buildings and farm modules",
+      "name": "Seed bank exterior facility",
+      "triangles": {
+        "R0": 140,
+        "R1": 80,
+        "R2": 56
+      }
+    },
+    "PBL-000036": {
+      "category": "Buildings and farm modules",
+      "name": "Industrial footwear factory exterior",
+      "triangles": {
+        "R0": 500,
+        "R1": 176,
+        "R2": 92
+      }
+    },
+    "PBL-000037": {
+      "category": "Buildings and farm modules",
+      "name": "Rubber processing factory exterior",
+      "triangles": {
+        "R0": 416,
+        "R1": 204,
+        "R2": 128
+      }
+    },
+    "PBL-000038": {
+      "category": "Buildings and farm modules",
+      "name": "Textile and leather recycling depot",
+      "triangles": {
+        "R0": 248,
+        "R1": 104,
+        "R2": 68
+      }
+    },
+    "PBL-000039": {
+      "category": "Buildings and farm modules",
+      "name": "General hospital exterior",
+      "triangles": {
+        "R0": 1836,
+        "R1": 336,
+        "R2": 168
+      }
+    },
+    "PBL-000040": {
+      "category": "Buildings and farm modules",
+      "name": "Ambulance dispatch depot",
+      "triangles": {
+        "R0": 288,
+        "R1": 180,
+        "R2": 132
+      }
+    },
+    "PBL-000041": {
+      "category": "Buildings and farm modules",
+      "name": "Garbage truck loading and transfer depot",
+      "triangles": {
+        "R0": 308,
+        "R1": 116,
+        "R2": 104
+      }
+    },
+    "PBL-000042": {
+      "category": "Buildings and farm modules",
+      "name": "Emergency service vehicle depot",
+      "triangles": {
+        "R0": 476,
+        "R1": 176,
+        "R2": 128
+      }
+    },
+    "PBL-000043": {
+      "category": "Buildings and farm modules",
+      "name": "Electric fleet charging depot",
+      "triangles": {
+        "R0": 240,
+        "R1": 192,
+        "R2": 96
+      }
+    },
+    "PBL-000044": {
+      "category": "Buildings and farm modules",
+      "name": "Council gathering shelter",
+      "triangles": {
+        "R0": 296,
+        "R1": 160,
+        "R2": 140
+      }
+    },
+    "PBL-000045": {
+      "category": "Buildings and farm modules",
+      "name": "Schoolhouse with exterior yard",
+      "triangles": {
+        "R0": 388,
+        "R1": 256,
+        "R2": 100
+      }
+    },
+    "PBL-000046": {
+      "category": "Buildings and farm modules",
+      "name": "Technical college campus exterior",
+      "triangles": {
+        "R0": 1452,
+        "R1": 240,
+        "R2": 96
+      }
+    },
+    "PBL-000047": {
+      "category": "Buildings and farm modules",
+      "name": "University research campus exterior",
+      "triangles": {
+        "R0": 792,
+        "R1": 284,
+        "R2": 148
+      }
+    },
+    "PBL-000048": {
+      "category": "Buildings and farm modules",
+      "name": "Bank and trade-finance office exterior",
+      "triangles": {
+        "R0": 312,
+        "R1": 220,
+        "R2": 100
+      }
+    },
+    "PBL-000049": {
+      "category": "Buildings and farm modules",
+      "name": "Mixed-use commercial and residential tower",
+      "triangles": {
+        "R0": 2160,
+        "R1": 360,
+        "R2": 72
+      }
+    },
+    "PBL-000050": {
+      "category": "Buildings and farm modules",
+      "name": "Advanced mega-skyscraper exterior",
+      "triangles": {
+        "R0": 288,
+        "R1": 204,
+        "R2": 120
+      }
+    },
+    "PBL-000051": {
+      "category": "Buildings and farm modules",
+      "name": "High-rise emergency access and utility core exterior",
+      "triangles": {
+        "R0": 792,
+        "R1": 252,
+        "R2": 108
+      }
+    },
+    "PBL-000052": {
+      "category": "Buildings and farm modules",
+      "name": "Astronomical observation platform",
+      "triangles": {
+        "R0": 236,
+        "R1": 172,
+        "R2": 116
+      }
+    },
+    "PBL-000053": {
+      "category": "Buildings and farm modules",
+      "name": "Data center exterior with cooling plant",
+      "triangles": {
+        "R0": 564,
+        "R1": 144,
+        "R2": 120
+      }
+    },
+    "PBL-000054": {
+      "category": "Buildings and farm modules",
+      "name": "Quantum research facility exterior",
+      "triangles": {
+        "R0": 336,
+        "R1": 180,
+        "R2": 120
+      }
+    },
+    "PBL-000055": {
+      "category": "Buildings and farm modules",
+      "name": "Robotics maintenance and automation depot",
+      "triangles": {
+        "R0": 264,
+        "R1": 156,
+        "R2": 120
+      }
+    },
+    "PBL-000056": {
+      "category": "Buildings and farm modules",
+      "name": "Advanced materials research plant exterior",
+      "triangles": {
+        "R0": 616,
+        "R1": 164,
+        "R2": 72
+      }
+    },
+    "PBL-000057": {
+      "category": "Buildings and farm modules",
+      "name": "Rural postal and courier sorting office",
+      "triangles": {
+        "R0": 224,
+        "R1": 212,
+        "R2": 92
+      }
+    },
+    "PBL-000058": {
+      "category": "Buildings and farm modules",
+      "name": "Bonded customs warehouse exterior",
+      "triangles": {
+        "R0": 236,
+        "R1": 128,
+        "R2": 104
+      }
+    },
+    "PBL-000059": {
+      "category": "Buildings and farm modules",
+      "name": "Municipal road maintenance yard",
+      "triangles": {
+        "R0": 164,
+        "R1": 104,
+        "R2": 68
+      }
+    },
+    "PBL-000060": {
+      "category": "Buildings and farm modules",
+      "name": "Industrial calibration and metrology laboratory exterior",
+      "triangles": {
+        "R0": 528,
+        "R1": 132,
+        "R2": 60
+      }
+    },
+    "PBL-000061": {
+      "category": "Buildings and farm modules",
+      "name": "Automated warehouse robot charging depot",
+      "triangles": {
+        "R0": 444,
+        "R1": 192,
+        "R2": 144
+      }
+    },
+    "PBL-000062": {
+      "category": "Buildings and farm modules",
+      "name": "Fictional veterinary and ecology research station",
+      "triangles": {
+        "R0": 320,
+        "R1": 260,
+        "R2": 80
+      }
+    },
+    "PBL-000001": {
+      "category": "Buildings and farm modules",
+      "name": "Indian thali restaurant exterior",
+      "triangles": {
+        "R0": 528,
+        "R1": 320,
+        "R2": 136
+      }
+    },
+    "PBL-000002": {
+      "category": "Buildings and farm modules",
+      "name": "South Indian tiffin shop",
+      "triangles": {
+        "R0": 660,
+        "R1": 320,
+        "R2": 156
+      }
+    },
+    "PBL-000003": {
+      "category": "Buildings and farm modules",
+      "name": "Samosa and kachori shop",
+      "triangles": {
+        "R0": 416,
+        "R1": 232,
+        "R2": 124
+      }
+    },
+    "PBL-000004": {
+      "category": "Buildings and farm modules",
+      "name": "Biryani kitchen and takeaway",
+      "triangles": {
+        "R0": 448,
+        "R1": 264,
+        "R2": 140
+      }
+    },
+    "PBL-000005": {
+      "category": "Buildings and farm modules",
+      "name": "Sweet and mithai shop",
+      "triangles": {
+        "R0": 552,
+        "R1": 132,
+        "R2": 72
+      }
+    },
+    "PBL-000006": {
+      "category": "Buildings and farm modules",
+      "name": "Tea and chai stall",
+      "triangles": {
+        "R0": 440,
+        "R1": 232,
+        "R2": 140
+      }
+    },
+    "PBL-000007": {
+      "category": "Buildings and farm modules",
+      "name": "Fresh sugarcane juice stall",
+      "triangles": {
+        "R0": 384,
+        "R1": 232,
+        "R2": 152
+      }
+    },
+    "PBL-000008": {
+      "category": "Buildings and farm modules",
+      "name": "Fruit and vegetable greengrocer",
+      "triangles": {
+        "R0": 848,
+        "R1": 224,
+        "R2": 152
+      }
+    },
+    "PBL-000009": {
+      "category": "Buildings and farm modules",
+      "name": "Rice and grain merchant shop",
+      "triangles": {
+        "R0": 508,
+        "R1": 196,
+        "R2": 44
+      }
+    },
+    "PBL-000010": {
+      "category": "Buildings and farm modules",
+      "name": "Spice and dry goods shop",
+      "triangles": {
+        "R0": 508,
+        "R1": 196,
+        "R2": 60
+      }
+    },
+    "PBL-000011": {
+      "category": "Buildings and farm modules",
+      "name": "Dairy and milk booth",
+      "triangles": {
+        "R0": 376,
+        "R1": 176,
+        "R2": 60
+      }
+    },
+    "PBL-000012": {
+      "category": "Buildings and farm modules",
+      "name": "Ice cream shop",
+      "triangles": {
+        "R0": 272,
+        "R1": 192,
+        "R2": 144
+      }
+    },
+    "PMC-000031": {
+      "category": "Machinery and tools",
+      "name": "Silk cocoon sorting tray",
+      "triangles": {
+        "R0": 852,
+        "R1": 396,
+        "R2": 252
+      }
+    },
+    "PMC-000032": {
+      "category": "Machinery and tools",
+      "name": "Silk reeling basin and reel",
+      "triangles": {
+        "R0": 584,
+        "R1": 416,
+        "R2": 308
+      }
+    },
+    "PMC-000033": {
+      "category": "Machinery and tools",
+      "name": "Silk degumming and washing line",
+      "triangles": {
+        "R0": 820,
+        "R1": 548,
+        "R2": 484
+      }
+    },
+    "PMC-000034": {
+      "category": "Machinery and tools",
+      "name": "Wild silk hand-spinning spindle",
+      "triangles": {
+        "R0": 220,
+        "R1": 116,
+        "R2": 76
+      }
+    },
+    "PMC-000035": {
+      "category": "Machinery and tools",
+      "name": "Mulberry leaf chopping tool",
+      "triangles": {
+        "R0": 136,
+        "R1": 104,
+        "R2": 88
+      }
+    },
+    "PMC-000036": {
+      "category": "Machinery and tools",
+      "name": "Silkworm rearing rack and tray",
+      "triangles": {
+        "R0": 624,
+        "R1": 336,
+        "R2": 336
+      }
+    },
+    "PMC-000037": {
+      "category": "Machinery and tools",
+      "name": "Handloom shuttle and reed set",
+      "triangles": {
+        "R0": 360,
+        "R1": 168,
+        "R2": 120
+      }
+    },
+    "PMC-000038": {
+      "category": "Machinery and tools",
+      "name": "Foot-powered treadle loom",
+      "triangles": {
+        "R0": 612,
+        "R1": 272,
+        "R2": 256
+      }
+    },
+    "PMC-000039": {
+      "category": "Machinery and tools",
+      "name": "Spinning wheel and bobbin set",
+      "triangles": {
+        "R0": 928,
+        "R1": 500,
+        "R2": 332
+      }
+    },
+    "PMC-000040": {
+      "category": "Machinery and tools",
+      "name": "Mechanical fibre carding machine",
+      "triangles": {
+        "R0": 988,
+        "R1": 296,
+        "R2": 256
+      }
+    },
+    "PMC-000041": {
+      "category": "Machinery and tools",
+      "name": "Textile combing machine",
+      "triangles": {
+        "R0": 888,
+        "R1": 312,
+        "R2": 288
+      }
+    },
+    "PMC-000042": {
+      "category": "Machinery and tools",
+      "name": "Cotton gin roller machine",
+      "triangles": {
+        "R0": 892,
+        "R1": 300,
+        "R2": 268
+      }
+    },
+    "PMC-000043": {
+      "category": "Machinery and tools",
+      "name": "Jute fibre stripping tool",
+      "triangles": {
+        "R0": 148,
+        "R1": 116,
+        "R2": 100
+      }
+    },
+    "PMC-000044": {
+      "category": "Machinery and tools",
+      "name": "Coir decorticator",
+      "triangles": {
+        "R0": 844,
+        "R1": 252,
+        "R2": 220
+      }
+    },
+    "PMC-000045": {
+      "category": "Machinery and tools",
+      "name": "Sisal leaf decorticator",
+      "triangles": {
+        "R0": 908,
+        "R1": 316,
+        "R2": 284
+      }
+    },
+    "PMC-000046": {
+      "category": "Machinery and tools",
+      "name": "Fibre retting tank module",
+      "triangles": {
+        "R0": 180,
+        "R1": 144,
+        "R2": 144
+      }
+    },
+    "PMC-000047": {
+      "category": "Machinery and tools",
+      "name": "Yarn winding and warping frame",
+      "triangles": {
+        "R0": 880,
+        "R1": 508,
+        "R2": 380
+      }
+    },
+    "PMC-000048": {
+      "category": "Machinery and tools",
+      "name": "Industrial power loom machine",
+      "triangles": {
+        "R0": 1236,
+        "R1": 320,
+        "R2": 280
+      }
+    },
+    "PMC-000049": {
+      "category": "Machinery and tools",
+      "name": "Circular knitting machine",
+      "triangles": {
+        "R0": 1652,
+        "R1": 652,
+        "R2": 484
+      }
+    },
+    "PMC-000050": {
+      "category": "Machinery and tools",
+      "name": "Textile dye dosing and mixing unit",
+      "triangles": {
+        "R0": 876,
+        "R1": 372,
+        "R2": 276
+      }
+    },
+    "PMC-000051": {
+      "category": "Machinery and tools",
+      "name": "Fabric printing roller machine",
+      "triangles": {
+        "R0": 936,
+        "R1": 312,
+        "R2": 264
+      }
+    },
+    "PMC-000052": {
+      "category": "Machinery and tools",
+      "name": "Fabric cutting table and cutter",
+      "triangles": {
+        "R0": 240,
+        "R1": 168,
+        "R2": 132
+      }
+    },
+    "PMC-000053": {
+      "category": "Machinery and tools",
+      "name": "Industrial sewing machine",
+      "triangles": {
+        "R0": 808,
+        "R1": 344,
+        "R2": 276
+      }
+    },
+    "PMC-000054": {
+      "category": "Machinery and tools",
+      "name": "Rope twisting and braiding machine",
+      "triangles": {
+        "R0": 1500,
+        "R1": 652,
+        "R2": 492
+      }
+    },
+    "PMC-000055": {
+      "category": "Machinery and tools",
+      "name": "Textile tensile testing rig",
+      "triangles": {
+        "R0": 504,
+        "R1": 144,
+        "R2": 144
+      }
+    },
+    "PMC-000116": {
+      "category": "Machinery and tools",
+      "name": "Aetherite survey hammer",
+      "triangles": {
+        "R0": 112,
+        "R1": 80,
+        "R2": 64
+      }
+    },
+    "PMC-000117": {
+      "category": "Machinery and tools",
+      "name": "Ferracite compass",
+      "triangles": {
+        "R0": 160,
+        "R1": 80,
+        "R2": 64
+      }
+    },
+    "PMC-000118": {
+      "category": "Machinery and tools",
+      "name": "Lumicopper cave lantern",
+      "triangles": {
+        "R0": 372,
+        "R1": 252,
+        "R2": 164
+      }
+    },
+    "PMC-000119": {
+      "category": "Machinery and tools",
+      "name": "Cryosteel ice pick",
+      "triangles": {
+        "R0": 124,
+        "R1": 92,
+        "R2": 76
+      }
+    },
+    "PMC-000120": {
+      "category": "Machinery and tools",
+      "name": "Verdantite soil test kit",
+      "triangles": {
+        "R0": 336,
+        "R1": 240,
+        "R2": 192
+      }
+    },
+    "PMC-000121": {
+      "category": "Machinery and tools",
+      "name": "Stormsilver insulated line tester",
+      "triangles": {
+        "R0": 132,
+        "R1": 108,
+        "R2": 84
+      }
+    },
+    "PMC-000122": {
+      "category": "Machinery and tools",
+      "name": "Duskium furnace tongs",
+      "triangles": {
+        "R0": 244,
+        "R1": 164,
+        "R2": 116
+      }
+    },
+    "PMC-000123": {
+      "category": "Machinery and tools",
+      "name": "Tidelith marine wrench",
+      "triangles": {
+        "R0": 228,
+        "R1": 148,
+        "R2": 116
+      }
+    },
+    "PMC-000124": {
+      "category": "Machinery and tools",
+      "name": "Gravemica damping mallet",
+      "triangles": {
+        "R0": 220,
+        "R1": 140,
+        "R2": 100
+      }
+    },
+    "PMC-000125": {
+      "category": "Machinery and tools",
+      "name": "Solarium lens alignment gauge",
+      "triangles": {
+        "R0": 332,
+        "R1": 212,
+        "R2": 172
+      }
+    },
+    "PMC-000126": {
+      "category": "Machinery and tools",
+      "name": "Mistquartz moisture probe",
+      "triangles": {
+        "R0": 464,
+        "R1": 88,
+        "R2": 72
+      }
+    },
+    "PMC-000127": {
+      "category": "Machinery and tools",
+      "name": "Frostopal cold-chain thermometer",
+      "triangles": {
+        "R0": 164,
+        "R1": 124,
+        "R2": 92
+      }
+    },
+    "PMC-000128": {
+      "category": "Machinery and tools",
+      "name": "Rootgold plating brush",
+      "triangles": {
+        "R0": 148,
+        "R1": 80,
+        "R2": 64
+      }
+    },
+    "PMC-000129": {
+      "category": "Machinery and tools",
+      "name": "Echozinc acoustic probe",
+      "triangles": {
+        "R0": 168,
+        "R1": 120,
+        "R2": 88
+      }
+    },
+    "PMC-000130": {
+      "category": "Machinery and tools",
+      "name": "Bastionium rivet driver",
+      "triangles": {
+        "R0": 48,
+        "R1": 48,
+        "R2": 48
+      }
+    },
+    "PMC-000131": {
+      "category": "Machinery and tools",
+      "name": "Fluxstone thermal inspection wand",
+      "triangles": {
+        "R0": 124,
+        "R1": 92,
+        "R2": 76
+      }
+    },
+    "PMC-000132": {
+      "category": "Machinery and tools",
+      "name": "Starshard precision cutter",
+      "triangles": {
+        "R0": 432,
+        "R1": 72,
+        "R2": 72
+      }
+    },
+    "PMC-000133": {
+      "category": "Machinery and tools",
+      "name": "Glowphosphate rescue beacon",
+      "triangles": {
+        "R0": 200,
+        "R1": 136,
+        "R2": 96
+      }
+    },
+    "PMC-000134": {
+      "category": "Machinery and tools",
+      "name": "Morrowite sterile scalpel",
+      "triangles": {
+        "R0": 108,
+        "R1": 108,
+        "R2": 108
+      }
+    },
+    "PMC-000056": {
+      "category": "Machinery and tools",
+      "name": "Poultry egg incubator cabinet",
+      "triangles": {
+        "R0": 492,
+        "R1": 132,
+        "R2": 132
+      }
+    },
+    "PMC-000057": {
+      "category": "Machinery and tools",
+      "name": "Automatic egg turner rack",
+      "triangles": {
+        "R0": 1844,
+        "R1": 868,
+        "R2": 620
+      }
+    },
+    "PMC-000058": {
+      "category": "Machinery and tools",
+      "name": "Chick brooder heat lamp and guard",
+      "triangles": {
+        "R0": 528,
+        "R1": 288,
+        "R2": 192
+      }
+    },
+    "PMC-000059": {
+      "category": "Machinery and tools",
+      "name": "Egg candling inspection lamp",
+      "triangles": {
+        "R0": 352,
+        "R1": 176,
+        "R2": 112
+      }
+    },
+    "PMC-000060": {
+      "category": "Machinery and tools",
+      "name": "Automatic poultry feed hopper",
+      "triangles": {
+        "R0": 320,
+        "R1": 224,
+        "R2": 184
+      }
+    },
+    "PMC-000061": {
+      "category": "Machinery and tools",
+      "name": "Poultry feed grinder and mixer",
+      "triangles": {
+        "R0": 936,
+        "R1": 304,
+        "R2": 240
+      }
+    },
+    "PMC-000062": {
+      "category": "Machinery and tools",
+      "name": "Poultry water-line filter and pump",
+      "triangles": {
+        "R0": 924,
+        "R1": 276,
+        "R2": 196
+      }
+    },
+    "PMC-000063": {
+      "category": "Machinery and tools",
+      "name": "Egg collection conveyor module",
+      "triangles": {
+        "R0": 1248,
+        "R1": 552,
+        "R2": 256
+      }
+    },
+    "PMC-000065": {
+      "category": "Machinery and tools",
+      "name": "Egg tray and carton packing machine",
+      "triangles": {
+        "R0": 1132,
+        "R1": 500,
+        "R2": 420
+      }
+    },
+    "PMC-000066": {
+      "category": "Machinery and tools",
+      "name": "Poultry manure belt and scraper",
+      "triangles": {
+        "R0": 976,
+        "R1": 248,
+        "R2": 208
+      }
+    },
+    "PMC-000067": {
+      "category": "Machinery and tools",
+      "name": "Poultry house ventilation fan",
+      "triangles": {
+        "R0": 996,
+        "R1": 432,
+        "R2": 296
+      }
+    },
+    "PMC-000068": {
+      "category": "Machinery and tools",
+      "name": "Poultry barn environmental controller",
+      "triangles": {
+        "R0": 572,
+        "R1": 172,
+        "R2": 140
+      }
+    },
+    "PMC-000069": {
+      "category": "Machinery and tools",
+      "name": "Portable poultry weighing scale",
+      "triangles": {
+        "R0": 484,
+        "R1": 116,
+        "R2": 108
+      }
+    },
+    "PMC-000070": {
+      "category": "Machinery and tools",
+      "name": "Poultry vaccination and examination kit",
+      "triangles": {
+        "R0": 144,
+        "R1": 120,
+        "R2": 96
+      }
+    },
+    "PMC-000071": {
+      "category": "Machinery and tools",
+      "name": "Humane bird transport crate",
+      "triangles": {
+        "R0": 324,
+        "R1": 276,
+        "R2": 276
+      }
+    },
+    "PMC-000072": {
+      "category": "Machinery and tools",
+      "name": "Poultry fencing hand tool set",
+      "triangles": {
+        "R0": 224,
+        "R1": 160,
+        "R2": 128
+      }
+    },
+    "PMC-000073": {
+      "category": "Machinery and tools",
+      "name": "Feed scoop and measuring bucket",
+      "triangles": {
+        "R0": 428,
+        "R1": 276,
+        "R2": 204
+      }
+    },
+    "PMC-000074": {
+      "category": "Machinery and tools",
+      "name": "Poultry nest box module",
+      "triangles": {
+        "R0": 408,
+        "R1": 264,
+        "R2": 216
+      }
+    },
+    "PMC-000135": {
+      "category": "Machinery and tools",
+      "name": "Embernickel welding clamp",
+      "triangles": {
+        "R0": 236,
+        "R1": 172,
+        "R2": 140
+      }
+    },
+    "PMC-000136": {
+      "category": "Machinery and tools",
+      "name": "Mineral exploration drill rig",
+      "triangles": {
+        "R0": 1932,
+        "R1": 192,
+        "R2": 192
+      }
+    },
+    "PMC-000137": {
+      "category": "Machinery and tools",
+      "name": "Mine ventilation fan and duct exterior",
+      "triangles": {
+        "R0": 884,
+        "R1": 332,
+        "R2": 268
+      }
+    },
+    "PMC-000096": {
+      "category": "Machinery and tools",
+      "name": "Aetherite gravity-balanced crane",
+      "triangles": {
+        "R0": 680,
+        "R1": 208,
+        "R2": 160
+      }
+    },
+    "PMC-000097": {
+      "category": "Machinery and tools",
+      "name": "Ferracite magnetic ore sorter",
+      "triangles": {
+        "R0": 1664,
+        "R1": 664,
+        "R2": 488
+      }
+    },
+    "PMC-000098": {
+      "category": "Machinery and tools",
+      "name": "Lumicopper signal loom",
+      "triangles": {
+        "R0": 1184,
+        "R1": 372,
+        "R2": 300
+      }
+    },
+    "PMC-000099": {
+      "category": "Machinery and tools",
+      "name": "Cryosteel cold-forging press",
+      "triangles": {
+        "R0": 572,
+        "R1": 196,
+        "R2": 188
+      }
+    },
+    "PMC-000100": {
+      "category": "Machinery and tools",
+      "name": "Verdantite nutrient blender",
+      "triangles": {
+        "R0": 960,
+        "R1": 336,
+        "R2": 296
+      }
+    },
+    "PMC-000101": {
+      "category": "Machinery and tools",
+      "name": "Stormsilver surge shield assembler",
+      "triangles": {
+        "R0": 576,
+        "R1": 216,
+        "R2": 204
+      }
+    },
+    "PMC-000102": {
+      "category": "Machinery and tools",
+      "name": "Duskium thermal coating furnace",
+      "triangles": {
+        "R0": 548,
+        "R1": 172,
+        "R2": 164
+      }
+    },
+    "PMC-000103": {
+      "category": "Machinery and tools",
+      "name": "Tidelith corrosion-proof ship forge",
+      "triangles": {
+        "R0": 704,
+        "R1": 272,
+        "R2": 220
+      }
+    },
+    "PMC-000104": {
+      "category": "Machinery and tools",
+      "name": "Gravemica vibration laminator",
+      "triangles": {
+        "R0": 716,
+        "R1": 292,
+        "R2": 260
+      }
+    },
+    "PMC-000105": {
+      "category": "Machinery and tools",
+      "name": "Solarium concentrator mill",
+      "triangles": {
+        "R0": 760,
+        "R1": 264,
+        "R2": 216
+      }
+    },
+    "PMC-000106": {
+      "category": "Machinery and tools",
+      "name": "Mistquartz humidity sensor printer",
+      "triangles": {
+        "R0": 528,
+        "R1": 168,
+        "R2": 168
+      }
+    },
+    "PMC-000107": {
+      "category": "Machinery and tools",
+      "name": "Embernickel heat exchanger forge",
+      "triangles": {
+        "R0": 1152,
+        "R1": 448,
+        "R2": 328
+      }
+    },
+    "PMC-000108": {
+      "category": "Machinery and tools",
+      "name": "Frostopal cooling panel press",
+      "triangles": {
+        "R0": 528,
+        "R1": 168,
+        "R2": 168
+      }
+    },
+    "PMC-000109": {
+      "category": "Machinery and tools",
+      "name": "Rootgold electroplating station",
+      "triangles": {
+        "R0": 672,
+        "R1": 288,
+        "R2": 264
+      }
+    },
+    "PMC-000110": {
+      "category": "Machinery and tools",
+      "name": "Echozinc resonance lathe",
+      "triangles": {
+        "R0": 568,
+        "R1": 176,
+        "R2": 160
+      }
+    },
+    "PMC-000111": {
+      "category": "Machinery and tools",
+      "name": "Bastionium structural rolling mill",
+      "triangles": {
+        "R0": 880,
+        "R1": 272,
+        "R2": 232
+      }
+    },
+    "PMC-000112": {
+      "category": "Machinery and tools",
+      "name": "Fluxstone geothermal heat loop",
+      "triangles": {
+        "R0": 1040,
+        "R1": 352,
+        "R2": 248
+      }
+    },
+    "PMC-000113": {
+      "category": "Machinery and tools",
+      "name": "Starshard alloy vacuum furnace",
+      "triangles": {
+        "R0": 600,
+        "R1": 192,
+        "R2": 168
+      }
+    },
+    "PMC-000114": {
+      "category": "Machinery and tools",
+      "name": "Glowphosphate lamp coater",
+      "triangles": {
+        "R0": 1120,
+        "R1": 464,
+        "R2": 352
+      }
+    },
+    "PMC-000076": {
+      "category": "Machinery and tools",
+      "name": "Cobbler's wooden shoe last",
+      "triangles": {
+        "R0": 296,
+        "R1": 136,
+        "R2": 80
+      }
+    },
+    "PMC-000077": {
+      "category": "Machinery and tools",
+      "name": "Leather cutting knife",
+      "triangles": {
+        "R0": 112,
+        "R1": 80,
+        "R2": 64
+      }
+    },
+    "PMC-000078": {
+      "category": "Machinery and tools",
+      "name": "Shoe awl and stitching needle",
+      "triangles": {
+        "R0": 336,
+        "R1": 240,
+        "R2": 184
+      }
+    },
+    "PMC-000079": {
+      "category": "Machinery and tools",
+      "name": "Sole stitching bench machine",
+      "triangles": {
+        "R0": 840,
+        "R1": 360,
+        "R2": 284
+      }
+    },
+    "PMC-000080": {
+      "category": "Machinery and tools",
+      "name": "Leather skiving machine",
+      "triangles": {
+        "R0": 668,
+        "R1": 244,
+        "R2": 200
+      }
+    },
+    "PMC-000081": {
+      "category": "Machinery and tools",
+      "name": "Footwear pattern cutting press",
+      "triangles": {
+        "R0": 516,
+        "R1": 156,
+        "R2": 144
+      }
+    },
+    "PMC-000082": {
+      "category": "Machinery and tools",
+      "name": "Shoe upper sewing machine",
+      "triangles": {
+        "R0": 812,
+        "R1": 340,
+        "R2": 272
+      }
+    },
+    "PMC-000083": {
+      "category": "Machinery and tools",
+      "name": "Sole bonding and pressing machine",
+      "triangles": {
+        "R0": 1124,
+        "R1": 412,
+        "R2": 284
+      }
+    },
+    "PMC-000084": {
+      "category": "Machinery and tools",
+      "name": "Rubber sole vulcanizing press",
+      "triangles": {
+        "R0": 528,
+        "R1": 168,
+        "R2": 168
+      }
+    },
+    "PMC-000085": {
+      "category": "Machinery and tools",
+      "name": "Boot waterproof seam sealer",
+      "triangles": {
+        "R0": 820,
+        "R1": 236,
+        "R2": 192
+      }
+    },
+    "PMC-000086": {
+      "category": "Machinery and tools",
+      "name": "Leather dyeing and finishing station equipment",
+      "triangles": {
+        "R0": 792,
+        "R1": 336,
+        "R2": 288
+      }
+    },
+    "PMC-000087": {
+      "category": "Machinery and tools",
+      "name": "Shoe size measuring gauge",
+      "triangles": {
+        "R0": 156,
+        "R1": 108,
+        "R2": 108
+      }
+    },
+    "PMC-000088": {
+      "category": "Machinery and tools",
+      "name": "Cobbler repair bench",
+      "triangles": {
+        "R0": 300,
+        "R1": 252,
+        "R2": 216
+      }
+    },
+    "PMC-000089": {
+      "category": "Machinery and tools",
+      "name": "Boot drying rack",
+      "triangles": {
+        "R0": 672,
+        "R1": 384,
+        "R2": 288
+      }
+    },
+    "PMC-000090": {
+      "category": "Machinery and tools",
+      "name": "Shoe cleaning and polishing stand",
+      "triangles": {
+        "R0": 228,
+        "R1": 156,
+        "R2": 132
+      }
+    },
+    "PMC-000091": {
+      "category": "Machinery and tools",
+      "name": "Footwear quality flex-test machine",
+      "triangles": {
+        "R0": 784,
+        "R1": 248,
+        "R2": 184
+      }
+    },
+    "PMC-000092": {
+      "category": "Machinery and tools",
+      "name": "Orthopedic insole shaping machine",
+      "triangles": {
+        "R0": 512,
+        "R1": 136,
+        "R2": 128
+      }
+    },
+    "PMC-000093": {
+      "category": "Machinery and tools",
+      "name": "Protective boot impact tester",
+      "triangles": {
+        "R0": 560,
+        "R1": 184,
+        "R2": 176
+      }
+    },
+    "PMC-000094": {
+      "category": "Machinery and tools",
+      "name": "Textile shoe knitting machine",
+      "triangles": {
+        "R0": 1132,
+        "R1": 548,
+        "R2": 420
+      }
+    },
+    "PMC-000095": {
+      "category": "Machinery and tools",
+      "name": "Footwear recycling shredder",
+      "triangles": {
+        "R0": 836,
+        "R1": 260,
+        "R2": 236
+      }
+    },
+    "PMC-000001": {
+      "category": "Machinery and tools",
+      "name": "Hand sickle and harvest knife",
+      "triangles": {
+        "R0": 524,
+        "R1": 264,
+        "R2": 176
+      }
+    },
+    "PMC-000002": {
+      "category": "Machinery and tools",
+      "name": "Hoe and hand cultivator",
+      "triangles": {
+        "R0": 368,
+        "R1": 256,
+        "R2": 176
+      }
+    },
+    "PMC-000003": {
+      "category": "Machinery and tools",
+      "name": "Seed dibbler and planting stick",
+      "triangles": {
+        "R0": 352,
+        "R1": 200,
+        "R2": 136
+      }
+    },
+    "PMC-000004": {
+      "category": "Machinery and tools",
+      "name": "Manual seed drill",
+      "triangles": {
+        "R0": 436,
+        "R1": 300,
+        "R2": 220
+      }
+    },
+    "PMC-000006": {
+      "category": "Machinery and tools",
+      "name": "Animal-drawn seed drill",
+      "triangles": {
+        "R0": 692,
+        "R1": 260,
+        "R2": 212
+      }
+    },
+    "PMC-000008": {
+      "category": "Machinery and tools",
+      "name": "Hand-pushed produce trolley",
+      "triangles": {
+        "R0": 1104,
+        "R1": 468,
+        "R2": 348
+      }
+    },
+    "PMC-000011": {
+      "category": "Machinery and tools",
+      "name": "Mechanical sugarcane planter",
+      "triangles": {
+        "R0": 688,
+        "R1": 480,
+        "R2": 368
+      }
+    },
+    "PMC-000012": {
+      "category": "Machinery and tools",
+      "name": "Sugarcane harvester",
+      "triangles": {
+        "R0": 660,
+        "R1": 468,
+        "R2": 372
+      }
+    },
+    "PMC-000013": {
+      "category": "Machinery and tools",
+      "name": "Sugarcane loader and cane trailer",
+      "triangles": {
+        "R0": 864,
+        "R1": 672,
+        "R2": 504
+      }
+    },
+    "PMC-000018": {
+      "category": "Machinery and tools",
+      "name": "Rice threshing machine",
+      "triangles": {
+        "R0": 880,
+        "R1": 288,
+        "R2": 256
+      }
+    },
+    "PMC-000020": {
+      "category": "Machinery and tools",
+      "name": "Grain moisture meter",
+      "triangles": {
+        "R0": 116,
+        "R1": 100,
+        "R2": 92
+      }
+    },
+    "PMC-000021": {
+      "category": "Machinery and tools",
+      "name": "Mechanical grain dryer",
+      "triangles": {
+        "R0": 620,
+        "R1": 244,
+        "R2": 228
+      }
+    },
+    "PMC-000022": {
+      "category": "Machinery and tools",
+      "name": "Vegetable washing and grading line",
+      "triangles": {
+        "R0": 1480,
+        "R1": 464,
+        "R2": 400
+      }
+    },
+    "PMC-000023": {
+      "category": "Machinery and tools",
+      "name": "Potato harvester",
+      "triangles": {
+        "R0": 712,
+        "R1": 444,
+        "R2": 332
+      }
+    },
+    "PMC-000024": {
+      "category": "Machinery and tools",
+      "name": "Bale press and hay baler",
+      "triangles": {
+        "R0": 416,
+        "R1": 304,
+        "R2": 240
+      }
+    },
+    "PMC-000025": {
+      "category": "Machinery and tools",
+      "name": "Irrigation diesel/electric pump",
+      "triangles": {
+        "R0": 572,
+        "R1": 244,
+        "R2": 164
+      }
+    },
+    "PMC-000026": {
+      "category": "Machinery and tools",
+      "name": "Solar irrigation pump",
+      "triangles": {
+        "R0": 652,
+        "R1": 296,
+        "R2": 216
+      }
+    },
+    "PMC-000027": {
+      "category": "Machinery and tools",
+      "name": "Farm sprayer and safety kit",
+      "triangles": {
+        "R0": 256,
+        "R1": 200,
+        "R2": 152
+      }
+    },
+    "PMC-000028": {
+      "category": "Machinery and tools",
+      "name": "Cold-storage refrigeration unit",
+      "triangles": {
+        "R0": 1268,
+        "R1": 544,
+        "R2": 416
+      }
+    },
+    "PMC-000029": {
+      "category": "Machinery and tools",
+      "name": "Food-grade conveyor and sorting belt",
+      "triangles": {
+        "R0": 1036,
+        "R1": 380,
+        "R2": 316
+      }
+    },
+    "WEA-000071": {
+      "category": "Wearables and clothing components",
+      "name": "Tanned leather sheet",
+      "triangles": {
+        "R0": 186,
+        "R1": 56,
+        "R2": 40
+      }
+    },
+    "WEA-000072": {
+      "category": "Wearables and clothing components",
+      "name": "Rawhide strip bundle",
+      "triangles": {
+        "R0": 1070,
+        "R1": 490,
+        "R2": 410
+      }
+    },
+    "WEA-000074": {
+      "category": "Wearables and clothing components",
+      "name": "Wool felt roll",
+      "triangles": {
+        "R0": 144,
+        "R1": 96,
+        "R2": 64
+      }
+    },
+    "WEA-000075": {
+      "category": "Wearables and clothing components",
+      "name": "Fur lining bundle",
+      "triangles": {
+        "R0": 144,
+        "R1": 108,
+        "R2": 72
+      }
+    },
+    "WEA-000076": {
+      "category": "Wearables and clothing components",
+      "name": "Cotton canvas roll",
+      "triangles": {
+        "R0": 144,
+        "R1": 60,
+        "R2": 44
+      }
+    },
+    "WEA-000077": {
+      "category": "Wearables and clothing components",
+      "name": "Jute woven sheet",
+      "triangles": {
+        "R0": 194,
+        "R1": 18,
+        "R2": 14
+      }
+    },
+    "WEA-000078": {
+      "category": "Wearables and clothing components",
+      "name": "Natural rubber latex stock",
+      "triangles": {
+        "R0": 302,
+        "R1": 168,
+        "R2": 112
+      }
+    },
+    "WEA-000079": {
+      "category": "Wearables and clothing components",
+      "name": "Vulcanized rubber sole blank",
+      "triangles": {
+        "R0": 304,
+        "R1": 96,
+        "R2": 64
+      }
+    },
+    "WEA-000080": {
+      "category": "Wearables and clothing components",
+      "name": "Wooden sole blank",
+      "triangles": {
+        "R0": 160,
+        "R1": 96,
+        "R2": 64
+      }
+    },
+    "WEA-000082": {
+      "category": "Wearables and clothing components",
+      "name": "Leather insole blank",
+      "triangles": {
+        "R0": 208,
+        "R1": 96,
+        "R2": 64
+      }
+    },
+    "WEA-000083": {
+      "category": "Wearables and clothing components",
+      "name": "Shoe lace spool",
+      "triangles": {
+        "R0": 864,
+        "R1": 144,
+        "R2": 96
+      }
+    },
+    "WEA-000084": {
+      "category": "Wearables and clothing components",
+      "name": "Metal eyelet and hook set",
+      "triangles": {
+        "R0": 312,
+        "R1": 200,
+        "R2": 184
+      }
+    },
+    "WEA-000085": {
+      "category": "Wearables and clothing components",
+      "name": "Shoe buckle and strap set",
+      "triangles": {
+        "R0": 164,
+        "R1": 68,
+        "R2": 52
+      }
+    },
+    "WEA-000086": {
+      "category": "Wearables and clothing components",
+      "name": "Sewing thread spool",
+      "triangles": {
+        "R0": 864,
+        "R1": 144,
+        "R2": 96
+      }
+    },
+    "WEA-000088": {
+      "category": "Wearables and clothing components",
+      "name": "Protective toe-cap insert",
+      "triangles": {
+        "R0": 126,
+        "R1": 84,
+        "R2": 56
+      }
+    },
+    "WEA-000089": {
+      "category": "Wearables and clothing components",
+      "name": "Tread outsole mould",
+      "triangles": {
+        "R0": 138,
+        "R1": 48,
+        "R2": 36
+      }
+    },
+    "WEA-000090": {
+      "category": "Wearables and clothing components",
+      "name": "Shoe polish and wax tin",
+      "triangles": {
+        "R0": 396,
+        "R1": 264,
+        "R2": 176
+      }
+    },
+    "WEA-000001": {
+      "category": "Wearables and clothing components",
+      "name": "Barefoot wrap and footcloth",
+      "triangles": {
+        "R0": 624,
+        "R1": 320,
+        "R2": 304
+      }
+    },
+    "WEA-000002": {
+      "category": "Wearables and clothing components",
+      "name": "Woven grass sandals",
+      "triangles": {
+        "R0": 496,
+        "R1": 260,
+        "R2": 244
+      }
+    },
+    "WEA-000003": {
+      "category": "Wearables and clothing components",
+      "name": "Bark sandals",
+      "triangles": {
+        "R0": 416,
+        "R1": 200,
+        "R2": 184
+      }
+    },
+    "WEA-000004": {
+      "category": "Wearables and clothing components",
+      "name": "Leather thong sandals",
+      "triangles": {
+        "R0": 352,
+        "R1": 152,
+        "R2": 136
+      }
+    },
+    "WEA-000005": {
+      "category": "Wearables and clothing components",
+      "name": "Wooden clogs",
+      "triangles": {
+        "R0": 576,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000006": {
+      "category": "Wearables and clothing components",
+      "name": "Leather moccasins",
+      "triangles": {
+        "R0": 736,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000007": {
+      "category": "Wearables and clothing components",
+      "name": "Leather ankle boots",
+      "triangles": {
+        "R0": 1024,
+        "R1": 344,
+        "R2": 128
+      }
+    },
+    "WEA-000008": {
+      "category": "Wearables and clothing components",
+      "name": "Leather knee-high boots",
+      "triangles": {
+        "R0": 744,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000009": {
+      "category": "Wearables and clothing components",
+      "name": "Fur-lined winter boots",
+      "triangles": {
+        "R0": 928,
+        "R1": 344,
+        "R2": 128
+      }
+    },
+    "WEA-000010": {
+      "category": "Wearables and clothing components",
+      "name": "Sheepskin snow boots",
+      "triangles": {
+        "R0": 736,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000061": {
+      "category": "Wearables and clothing components",
+      "name": "Straw sunhat",
+      "triangles": {
+        "R0": 864,
+        "R1": 144,
+        "R2": 90
+      }
+    },
+    "WEA-000062": {
+      "category": "Wearables and clothing components",
+      "name": "Leather brimmed hat",
+      "triangles": {
+        "R0": 264,
+        "R1": 144,
+        "R2": 90
+      }
+    },
+    "WEA-000063": {
+      "category": "Wearables and clothing components",
+      "name": "Rain poncho",
+      "triangles": {
+        "R0": 206,
+        "R1": 112,
+        "R2": 80
+      }
+    },
+    "WEA-000064": {
+      "category": "Wearables and clothing components",
+      "name": "Apron and tool pockets",
+      "triangles": {
+        "R0": 190,
+        "R1": 92,
+        "R2": 84
+      }
+    },
+    "WEA-000065": {
+      "category": "Wearables and clothing components",
+      "name": "High-visibility vest",
+      "triangles": {
+        "R0": 564,
+        "R1": 240,
+        "R2": 172
+      }
+    },
+    "WEA-000066": {
+      "category": "Wearables and clothing components",
+      "name": "Protective hard hat",
+      "triangles": {
+        "R0": 354,
+        "R1": 144,
+        "R2": 90
+      }
+    },
+    "WEA-000067": {
+      "category": "Wearables and clothing components",
+      "name": "Protective goggles",
+      "triangles": {
+        "R0": 186,
+        "R1": 150,
+        "R2": 138
+      }
+    },
+    "WEA-000068": {
+      "category": "Wearables and clothing components",
+      "name": "Respirator face mask",
+      "triangles": {
+        "R0": 488,
+        "R1": 200,
+        "R2": 172
+      }
+    },
+    "WEA-000069": {
+      "category": "Wearables and clothing components",
+      "name": "Backpack and shoulder straps",
+      "triangles": {
+        "R0": 456,
+        "R1": 300,
+        "R2": 244
+      }
+    },
+    "WEA-000070": {
+      "category": "Wearables and clothing components",
+      "name": "Leather satchel",
+      "triangles": {
+        "R0": 228,
+        "R1": 180,
+        "R2": 148
+      }
+    },
+    "WEA-000041": {
+      "category": "Wearables and clothing components",
+      "name": "Cotton socks",
+      "triangles": {
+        "R0": 576,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000042": {
+      "category": "Wearables and clothing components",
+      "name": "Wool thermal socks",
+      "triangles": {
+        "R0": 576,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000043": {
+      "category": "Wearables and clothing components",
+      "name": "Silk stockings",
+      "triangles": {
+        "R0": 576,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000045": {
+      "category": "Wearables and clothing components",
+      "name": "Leather belt",
+      "triangles": {
+        "R0": 196,
+        "R1": 132,
+        "R2": 100
+      }
+    },
+    "WEA-000046": {
+      "category": "Wearables and clothing components",
+      "name": "Canvas utility belt",
+      "triangles": {
+        "R0": 256,
+        "R1": 180,
+        "R2": 148
+      }
+    },
+    "WEA-000047": {
+      "category": "Wearables and clothing components",
+      "name": "Leather work gloves",
+      "triangles": {
+        "R0": 1248,
+        "R1": 640,
+        "R2": 336
+      }
+    },
+    "WEA-000048": {
+      "category": "Wearables and clothing components",
+      "name": "Heat-resistant forge gloves",
+      "triangles": {
+        "R0": 1248,
+        "R1": 640,
+        "R2": 336
+      }
+    },
+    "WEA-000049": {
+      "category": "Wearables and clothing components",
+      "name": "Cold-weather mittens",
+      "triangles": {
+        "R0": 480,
+        "R1": 256,
+        "R2": 144
+      }
+    },
+    "WEA-000050": {
+      "category": "Wearables and clothing components",
+      "name": "Waterproof raincoat",
+      "triangles": {
+        "R0": 720,
+        "R1": 316,
+        "R2": 208
+      }
+    },
+    "WEA-000011": {
+      "category": "Wearables and clothing components",
+      "name": "Rainproof rubber boots",
+      "triangles": {
+        "R0": 704,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000012": {
+      "category": "Wearables and clothing components",
+      "name": "Farm work boots",
+      "triangles": {
+        "R0": 808,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000013": {
+      "category": "Wearables and clothing components",
+      "name": "Steel-toe safety boots",
+      "triangles": {
+        "R0": 1296,
+        "R1": 440,
+        "R2": 128
+      }
+    },
+    "WEA-000014": {
+      "category": "Wearables and clothing components",
+      "name": "Mining safety boots",
+      "triangles": {
+        "R0": 1328,
+        "R1": 440,
+        "R2": 128
+      }
+    },
+    "WEA-000015": {
+      "category": "Wearables and clothing components",
+      "name": "Fire-resistant forge boots",
+      "triangles": {
+        "R0": 880,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000016": {
+      "category": "Wearables and clothing components",
+      "name": "Non-slip kitchen shoes",
+      "triangles": {
+        "R0": 576,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000017": {
+      "category": "Wearables and clothing components",
+      "name": "Medical work clogs",
+      "triangles": {
+        "R0": 656,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000018": {
+      "category": "Wearables and clothing components",
+      "name": "Riding boots",
+      "triangles": {
+        "R0": 672,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000019": {
+      "category": "Wearables and clothing components",
+      "name": "Desert travel boots",
+      "triangles": {
+        "R0": 768,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000020": {
+      "category": "Wearables and clothing components",
+      "name": "Mountain hiking boots",
+      "triangles": {
+        "R0": 1296,
+        "R1": 440,
+        "R2": 128
+      }
+    },
+    "WEA-000021": {
+      "category": "Wearables and clothing components",
+      "name": "Climbing approach shoes",
+      "triangles": {
+        "R0": 816,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000022": {
+      "category": "Wearables and clothing components",
+      "name": "Military marching boots",
+      "triangles": {
+        "R0": 1216,
+        "R1": 440,
+        "R2": 128
+      }
+    },
+    "WEA-000024": {
+      "category": "Wearables and clothing components",
+      "name": "Urban leather dress shoes",
+      "triangles": {
+        "R0": 1152,
+        "R1": 440,
+        "R2": 128
+      }
+    },
+    "WEA-000025": {
+      "category": "Wearables and clothing components",
+      "name": "Canvas sneakers",
+      "triangles": {
+        "R0": 1136,
+        "R1": 440,
+        "R2": 128
+      }
+    },
+    "WEA-000026": {
+      "category": "Wearables and clothing components",
+      "name": "Running shoes",
+      "triangles": {
+        "R0": 1216,
+        "R1": 440,
+        "R2": 128
+      }
+    },
+    "WEA-000027": {
+      "category": "Wearables and clothing components",
+      "name": "Sports cleats",
+      "triangles": {
+        "R0": 1632,
+        "R1": 440,
+        "R2": 128
+      }
+    },
+    "WEA-000028": {
+      "category": "Wearables and clothing components",
+      "name": "Dance slippers",
+      "triangles": {
+        "R0": 656,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000029": {
+      "category": "Wearables and clothing components",
+      "name": "Children's shoes",
+      "triangles": {
+        "R0": 736,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000030": {
+      "category": "Wearables and clothing components",
+      "name": "Infant soft booties",
+      "triangles": {
+        "R0": 720,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000031": {
+      "category": "Wearables and clothing components",
+      "name": "Ceremonial embroidered jutti",
+      "triangles": {
+        "R0": 1528,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000032": {
+      "category": "Wearables and clothing components",
+      "name": "Kolhapuri leather chappals",
+      "triangles": {
+        "R0": 432,
+        "R1": 212,
+        "R2": 196
+      }
+    },
+    "WEA-000033": {
+      "category": "Wearables and clothing components",
+      "name": "Peshawari sandals",
+      "triangles": {
+        "R0": 496,
+        "R1": 260,
+        "R2": 244
+      }
+    },
+    "WEA-000034": {
+      "category": "Wearables and clothing components",
+      "name": "Rubber flip-flops",
+      "triangles": {
+        "R0": 352,
+        "R1": 152,
+        "R2": 136
+      }
+    },
+    "WEA-000035": {
+      "category": "Wearables and clothing components",
+      "name": "Fishing wading boots",
+      "triangles": {
+        "R0": 880,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000036": {
+      "category": "Wearables and clothing components",
+      "name": "Insulated electrician boots",
+      "triangles": {
+        "R0": 1232,
+        "R1": 440,
+        "R2": 128
+      }
+    },
+    "WEA-000038": {
+      "category": "Wearables and clothing components",
+      "name": "Hazardous-weather rescue boots",
+      "triangles": {
+        "R0": 1120,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000039": {
+      "category": "Wearables and clothing components",
+      "name": "Astronaut-style pressure boots",
+      "triangles": {
+        "R0": 976,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000040": {
+      "category": "Wearables and clothing components",
+      "name": "Fictional Aetherite light-load boots",
+      "triangles": {
+        "R0": 1120,
+        "R1": 200,
+        "R2": 128
+      }
+    },
+    "WEA-000051": {
+      "category": "Wearables and clothing components",
+      "name": "Wool winter coat",
+      "triangles": {
+        "R0": 612,
+        "R1": 172,
+        "R2": 112
+      }
+    },
+    "WEA-000052": {
+      "category": "Wearables and clothing components",
+      "name": "Cotton tunic",
+      "triangles": {
+        "R0": 324,
+        "R1": 160,
+        "R2": 112
+      }
+    },
+    "WEA-000053": {
+      "category": "Wearables and clothing components",
+      "name": "Linen shirt",
+      "triangles": {
+        "R0": 552,
+        "R1": 172,
+        "R2": 112
+      }
+    },
+    "WEA-000054": {
+      "category": "Wearables and clothing components",
+      "name": "Silk kurta",
+      "triangles": {
+        "R0": 552,
+        "R1": 172,
+        "R2": 112
+      }
+    },
+    "WEA-000055": {
+      "category": "Wearables and clothing components",
+      "name": "Cotton saree",
+      "triangles": {
+        "R0": 528,
+        "R1": 228,
+        "R2": 164
+      }
+    },
+    "WEA-000057": {
+      "category": "Wearables and clothing components",
+      "name": "Dhoti garment",
+      "triangles": {
+        "R0": 224,
+        "R1": 140,
+        "R2": 112
+      }
+    },
+    "WEA-000058": {
+      "category": "Wearables and clothing components",
+      "name": "Salwar kameez set",
+      "triangles": {
+        "R0": 672,
+        "R1": 292,
+        "R2": 208
+      }
+    },
+    "WEA-000059": {
+      "category": "Wearables and clothing components",
+      "name": "Headscarf and shawl",
+      "triangles": {
+        "R0": 52,
+        "R1": 28,
+        "R2": 24
+      }
+    },
+    "WEA-000060": {
+      "category": "Wearables and clothing components",
+      "name": "Turban wrap",
+      "triangles": {
+        "R0": 1064,
+        "R1": 112,
+        "R2": 70
+      }
+    },
+    "PRS-000069": {
+      "category": "Resources and mining sites",
+      "name": "Open-pit coal mine",
+      "triangles": {
+        "R0": 1436,
+        "R1": 554,
+        "R2": 298
+      }
+    },
+    "PRS-000070": {
+      "category": "Resources and mining sites",
+      "name": "Bauxite mining site",
+      "triangles": {
+        "R0": 1216,
+        "R1": 440,
+        "R2": 196
+      }
+    },
+    "PRS-000071": {
+      "category": "Resources and mining sites",
+      "name": "Lithium mineral extraction site",
+      "triangles": {
+        "R0": 824,
+        "R1": 528,
+        "R2": 452
+      }
+    },
+    "PRS-000072": {
+      "category": "Resources and mining sites",
+      "name": "Silica sand quarry",
+      "triangles": {
+        "R0": 844,
+        "R1": 332,
+        "R2": 184
+      }
+    },
+    "PRS-000073": {
+      "category": "Resources and mining sites",
+      "name": "Mine tailings and rehabilitation yard",
+      "triangles": {
+        "R0": 1208,
+        "R1": 432,
+        "R2": 284
+      }
+    },
+    "PRS-000074": {
+      "category": "Resources and mining sites",
+      "name": "Aetherite impact quarry and assay outpost",
+      "triangles": {
+        "R0": 764,
+        "R1": 394,
+        "R2": 274
+      }
+    },
+    "PRS-000075": {
+      "category": "Resources and mining sites",
+      "name": "Ferracite magnetic mountain mine",
+      "triangles": {
+        "R0": 1108,
+        "R1": 404,
+        "R2": 184
+      }
+    },
+    "PRS-000076": {
+      "category": "Resources and mining sites",
+      "name": "Lumicopper cave mining camp",
+      "triangles": {
+        "R0": 772,
+        "R1": 356,
+        "R2": 208
+      }
+    },
+    "PRS-000077": {
+      "category": "Resources and mining sites",
+      "name": "Cryosteel polar mine and shelter",
+      "triangles": {
+        "R0": 1144,
+        "R1": 464,
+        "R2": 196
+      }
+    },
+    "PRS-000078": {
+      "category": "Resources and mining sites",
+      "name": "Verdantite forest mineral nursery",
+      "triangles": {
+        "R0": 1960,
+        "R1": 656,
+        "R2": 328
+      }
+    },
+    "PRS-000079": {
+      "category": "Resources and mining sites",
+      "name": "Stormsilver stormplain mining station",
+      "triangles": {
+        "R0": 872,
+        "R1": 264,
+        "R2": 164
+      }
+    },
+    "PRS-000080": {
+      "category": "Resources and mining sites",
+      "name": "Duskium volcanic mining platform",
+      "triangles": {
+        "R0": 1004,
+        "R1": 396,
+        "R2": 188
+      }
+    },
+    "PRS-000081": {
+      "category": "Resources and mining sites",
+      "name": "Tidelith coastal nodule dock",
+      "triangles": {
+        "R0": 1240,
+        "R1": 368,
+        "R2": 148
+      }
+    },
+    "PRS-000082": {
+      "category": "Resources and mining sites",
+      "name": "Solarium salt-flat crystal farm",
+      "triangles": {
+        "R0": 1096,
+        "R1": 800,
+        "R2": 580
+      }
+    },
+    "TRN-000004": {
+      "category": "Terrain",
+      "name": "Rockfall and landslide scar",
+      "triangles": {
+        "R0": 2304,
+        "R1": 728,
+        "R2": 248
+      }
+    },
+    "TRN-000005": {
+      "category": "Terrain",
+      "name": "Wetland reedbed habitat",
+      "triangles": {
+        "R0": 2252,
+        "R1": 744,
+        "R2": 168
+      }
+    },
+    "PRS-000020": {
+      "category": "Resources and mining sites",
+      "name": "Sugarcane seed-sett planting material",
+      "triangles": {
+        "R0": 720,
+        "R1": 324,
+        "R2": 180
+      }
+    },
+    "PRS-000021": {
+      "category": "Resources and mining sites",
+      "name": "Rice paddy seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000022": {
+      "category": "Resources and mining sites",
+      "name": "Wheat seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000023": {
+      "category": "Resources and mining sites",
+      "name": "Maize seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000024": {
+      "category": "Resources and mining sites",
+      "name": "Millet seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000025": {
+      "category": "Resources and mining sites",
+      "name": "Sorghum seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000026": {
+      "category": "Resources and mining sites",
+      "name": "Chickpea seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000027": {
+      "category": "Resources and mining sites",
+      "name": "Lentil seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000028": {
+      "category": "Resources and mining sites",
+      "name": "Soybean seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000029": {
+      "category": "Resources and mining sites",
+      "name": "Mustard seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000030": {
+      "category": "Resources and mining sites",
+      "name": "Sesame seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000031": {
+      "category": "Resources and mining sites",
+      "name": "Groundnut seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000032": {
+      "category": "Resources and mining sites",
+      "name": "Sunflower seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000033": {
+      "category": "Resources and mining sites",
+      "name": "Potato seed tubers",
+      "triangles": {
+        "R0": 672,
+        "R1": 336,
+        "R2": 120
+      }
+    },
+    "PRS-000034": {
+      "category": "Resources and mining sites",
+      "name": "Sweet potato slips",
+      "triangles": {
+        "R0": 300,
+        "R1": 132,
+        "R2": 76
+      }
+    },
+    "PRS-000035": {
+      "category": "Resources and mining sites",
+      "name": "Onion seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000036": {
+      "category": "Resources and mining sites",
+      "name": "Garlic cloves planting stock",
+      "triangles": {
+        "R0": 336,
+        "R1": 144,
+        "R2": 40
+      }
+    },
+    "PRS-000037": {
+      "category": "Resources and mining sites",
+      "name": "Tomato seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000038": {
+      "category": "Resources and mining sites",
+      "name": "Okra seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000039": {
+      "category": "Resources and mining sites",
+      "name": "Carrot seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000040": {
+      "category": "Resources and mining sites",
+      "name": "Spinach seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000041": {
+      "category": "Resources and mining sites",
+      "name": "Coriander seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000042": {
+      "category": "Resources and mining sites",
+      "name": "Cumin seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000043": {
+      "category": "Resources and mining sites",
+      "name": "Turmeric rhizome stock",
+      "triangles": {
+        "R0": 720,
+        "R1": 324,
+        "R2": 80
+      }
+    },
+    "PRS-000044": {
+      "category": "Resources and mining sites",
+      "name": "Ginger rhizome stock",
+      "triangles": {
+        "R0": 720,
+        "R1": 324,
+        "R2": 80
+      }
+    },
+    "PRS-000045": {
+      "category": "Resources and mining sites",
+      "name": "Banana planting suckers",
+      "triangles": {
+        "R0": 496,
+        "R1": 276,
+        "R2": 136
+      }
+    },
+    "PRS-000046": {
+      "category": "Resources and mining sites",
+      "name": "Grape cuttings",
+      "triangles": {
+        "R0": 1440,
+        "R1": 648,
+        "R2": 300
+      }
+    },
+    "PRS-000047": {
+      "category": "Resources and mining sites",
+      "name": "Sugar beet seed stock",
+      "triangles": {
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      }
+    },
+    "PRS-000048": {
+      "category": "Resources and mining sites",
+      "name": "Silkworm cocoon batch",
+      "triangles": {
+        "R0": 576,
+        "R1": 216,
+        "R2": 60
+      }
+    },
+    "PRS-000049": {
+      "category": "Resources and mining sites",
+      "name": "Mulberry leaf fodder",
+      "triangles": {
+        "R0": 572,
+        "R1": 84,
+        "R2": 48
+      }
+    },
+    "PRS-000050": {
+      "category": "Resources and mining sites",
+      "name": "Raw reeled silk filament",
+      "triangles": {
+        "R0": 1112,
+        "R1": 372,
+        "R2": 72
+      }
+    },
+    "PRS-000051": {
+      "category": "Resources and mining sites",
+      "name": "Tussar wild silk cocoon batch",
+      "triangles": {
+        "R0": 704,
+        "R1": 264,
+        "R2": 80
+      }
+    },
+    "PRS-000052": {
+      "category": "Resources and mining sites",
+      "name": "Eri silk cocoon batch",
+      "triangles": {
+        "R0": 1152,
+        "R1": 420,
+        "R2": 216
+      }
+    },
+    "PRS-000053": {
+      "category": "Resources and mining sites",
+      "name": "Cotton lint bale",
+      "triangles": {
+        "R0": 612,
+        "R1": 300,
+        "R2": 164
+      }
+    },
+    "PRS-000054": {
+      "category": "Resources and mining sites",
+      "name": "Cottonseed byproduct",
+      "triangles": {
+        "R0": 1296,
+        "R1": 432,
+        "R2": 120
+      }
+    },
+    "PRS-000055": {
+      "category": "Resources and mining sites",
+      "name": "Flax bast fibre bundle",
+      "triangles": {
+        "R0": 780,
+        "R1": 304,
+        "R2": 120
+      }
+    },
+    "PRS-000056": {
+      "category": "Resources and mining sites",
+      "name": "Jute bast fibre bundle",
+      "triangles": {
+        "R0": 780,
+        "R1": 304,
+        "R2": 120
+      }
+    },
+    "PRS-000057": {
+      "category": "Resources and mining sites",
+      "name": "Ramie fibre bundle",
+      "triangles": {
+        "R0": 780,
+        "R1": 304,
+        "R2": 120
+      }
+    },
+    "PRS-000058": {
+      "category": "Resources and mining sites",
+      "name": "Coir fibre bale",
+      "triangles": {
+        "R0": 744,
+        "R1": 324,
+        "R2": 156
+      }
+    },
+    "PRS-000059": {
+      "category": "Resources and mining sites",
+      "name": "Sisal leaf fibre bale",
+      "triangles": {
+        "R0": 780,
+        "R1": 304,
+        "R2": 120
+      }
+    },
+    "PRS-000060": {
+      "category": "Resources and mining sites",
+      "name": "Kapok seed fibre",
+      "triangles": {
+        "R0": 960,
+        "R1": 324,
+        "R2": 120
+      }
+    },
+    "PRS-000061": {
+      "category": "Resources and mining sites",
+      "name": "Banana pseudostem fibre",
+      "triangles": {
+        "R0": 200,
+        "R1": 24,
+        "R2": 12
+      }
+    },
+    "PRS-000062": {
+      "category": "Resources and mining sites",
+      "name": "Wool fleece batch",
+      "triangles": {
+        "R0": 1310,
+        "R1": 456,
+        "R2": 176
+      }
+    },
+    "PRS-000063": {
+      "category": "Resources and mining sites",
+      "name": "Cashmere undercoat fibre",
+      "triangles": {
+        "R0": 1190,
+        "R1": 520,
+        "R2": 92
+      }
+    },
+    "PRS-000064": {
+      "category": "Resources and mining sites",
+      "name": "Mohair fleece",
+      "triangles": {
+        "R0": 1658,
+        "R1": 500,
+        "R2": 158
+      }
+    },
+    "PRS-000065": {
+      "category": "Resources and mining sites",
+      "name": "Synthetic polyester staple",
+      "triangles": {
+        "R0": 780,
+        "R1": 304,
+        "R2": 120
+      }
+    },
+    "PRS-000066": {
+      "category": "Resources and mining sites",
+      "name": "Nylon filament spool",
+      "triangles": {
+        "R0": 1088,
+        "R1": 416,
+        "R2": 176
+      }
+    },
+    "PRS-000067": {
+      "category": "Resources and mining sites",
+      "name": "Aramid technical fibre",
+      "triangles": {
+        "R0": 420,
+        "R1": 48,
+        "R2": 36
+      }
+    },
+    "PRS-000068": {
+      "category": "Resources and mining sites",
+      "name": "Recycled textile fibre bale",
+      "triangles": {
+        "R0": 128,
+        "R1": 108,
+        "R2": 100
+      }
+    },
+    "PRS-000001": {
+      "category": "Resources and mining sites",
+      "name": "Geological survey outcrop",
+      "triangles": {
+        "R0": 1200,
+        "R1": 336,
+        "R2": 120
+      }
+    },
+    "PRS-000002": {
+      "category": "Resources and mining sites",
+      "name": "Coal seam outcrop",
+      "triangles": {
+        "R0": 1320,
+        "R1": 336,
+        "R2": 120
+      }
+    },
+    "PRS-000003": {
+      "category": "Resources and mining sites",
+      "name": "Gold-bearing quartz vein outcrop",
+      "triangles": {
+        "R0": 1320,
+        "R1": 336,
+        "R2": 120
+      }
+    },
+    "PRS-000004": {
+      "category": "Resources and mining sites",
+      "name": "Diamond-bearing kimberlite outcrop",
+      "triangles": {
+        "R0": 1608,
+        "R1": 464,
+        "R2": 136
+      }
+    },
+    "PRS-000005": {
+      "category": "Resources and mining sites",
+      "name": "Aetherite",
+      "triangles": {
+        "R0": 820,
+        "R1": 252,
+        "R2": 68
+      }
+    },
+    "PRS-000006": {
+      "category": "Resources and mining sites",
+      "name": "Lumicopper",
+      "triangles": {
+        "R0": 312,
+        "R1": 176,
+        "R2": 88
+      }
+    },
+    "PRS-000007": {
+      "category": "Resources and mining sites",
+      "name": "Cryosteel ore",
+      "triangles": {
+        "R0": 664,
+        "R1": 192,
+        "R2": 80
+      }
+    },
+    "PRS-000008": {
+      "category": "Resources and mining sites",
+      "name": "Verdantite",
+      "triangles": {
+        "R0": 1008,
+        "R1": 384,
+        "R2": 136
+      }
+    },
+    "PRS-000009": {
+      "category": "Resources and mining sites",
+      "name": "Stormsilver",
+      "triangles": {
+        "R0": 1680,
+        "R1": 432,
+        "R2": 144
+      }
+    },
+    "PRS-000010": {
+      "category": "Resources and mining sites",
+      "name": "Duskium",
+      "triangles": {
+        "R0": 168,
+        "R1": 72,
+        "R2": 48
+      }
+    },
+    "PRS-000011": {
+      "category": "Resources and mining sites",
+      "name": "Tidelith",
+      "triangles": {
+        "R0": 840,
+        "R1": 288,
+        "R2": 96
+      }
+    },
+    "PRS-000012": {
+      "category": "Resources and mining sites",
+      "name": "Mistquartz",
+      "triangles": {
+        "R0": 264,
+        "R1": 144,
+        "R2": 72
+      }
+    },
+    "PRS-000013": {
+      "category": "Resources and mining sites",
+      "name": "Embernickel",
+      "triangles": {
+        "R0": 960,
+        "R1": 288,
+        "R2": 96
+      }
+    },
+    "PRS-000014": {
+      "category": "Resources and mining sites",
+      "name": "Rootgold",
+      "triangles": {
+        "R0": 1200,
+        "R1": 336,
+        "R2": 96
+      }
+    },
+    "PRS-000015": {
+      "category": "Resources and mining sites",
+      "name": "Echozinc",
+      "triangles": {
+        "R0": 424,
+        "R1": 192,
+        "R2": 80
+      }
+    },
+    "PRS-000016": {
+      "category": "Resources and mining sites",
+      "name": "Bastionium",
+      "triangles": {
+        "R0": 184,
+        "R1": 80,
+        "R2": 56
+      }
+    },
+    "PRS-000017": {
+      "category": "Resources and mining sites",
+      "name": "Fluxstone",
+      "triangles": {
+        "R0": 960,
+        "R1": 288,
+        "R2": 120
+      }
+    },
+    "PRS-000018": {
+      "category": "Resources and mining sites",
+      "name": "Glowphosphate",
+      "triangles": {
+        "R0": 880,
+        "R1": 292,
+        "R2": 88
+      }
+    },
+    "PRS-000019": {
+      "category": "Resources and mining sites",
+      "name": "Morrowite",
+      "triangles": {
+        "R0": 300,
+        "R1": 136,
+        "R2": 68
+      }
+    },
+    "PAN-000001": {
+      "category": "Animals and birds",
+      "name": "Domestic chicken \u2014 adult hen",
+      "triangles": {
+        "R0": 1358,
+        "R1": 468,
+        "R2": 148
+      }
+    },
+    "PAN-000002": {
+      "category": "Animals and birds",
+      "name": "Domestic chicken \u2014 rooster",
+      "triangles": {
+        "R0": 1486,
+        "R1": 512,
+        "R2": 148
+      }
+    },
+    "PAN-000003": {
+      "category": "Animals and birds",
+      "name": "Domestic chicken \u2014 chick",
+      "triangles": {
+        "R0": 1286,
+        "R1": 424,
+        "R2": 148
+      }
+    },
+    "PAN-000004": {
+      "category": "Animals and birds",
+      "name": "Domestic turkey \u2014 adult hen",
+      "triangles": {
+        "R0": 1248,
+        "R1": 408,
+        "R2": 148
+      }
+    },
+    "PAN-000005": {
+      "category": "Animals and birds",
+      "name": "Domestic turkey \u2014 adult tom",
+      "triangles": {
+        "R0": 1400,
+        "R1": 528,
+        "R2": 148
+      }
+    },
+    "PAN-000006": {
+      "category": "Animals and birds",
+      "name": "Domestic turkey \u2014 poult",
+      "triangles": {
+        "R0": 1286,
+        "R1": 424,
+        "R2": 148
+      }
+    },
+    "PAN-000007": {
+      "category": "Animals and birds",
+      "name": "Domestic duck \u2014 female",
+      "triangles": {
+        "R0": 1032,
+        "R1": 366,
+        "R2": 174
+      }
+    },
+    "PAN-000008": {
+      "category": "Animals and birds",
+      "name": "Domestic duck \u2014 duckling",
+      "triangles": {
+        "R0": 1112,
+        "R1": 402,
+        "R2": 174
+      }
+    },
+    "PAN-000009": {
+      "category": "Animals and birds",
+      "name": "Domestic goose \u2014 female",
+      "triangles": {
+        "R0": 1030,
+        "R1": 366,
+        "R2": 174
+      }
+    },
+    "PAN-000010": {
+      "category": "Animals and birds",
+      "name": "Domestic quail \u2014 adult",
+      "triangles": {
+        "R0": 1286,
+        "R1": 424,
+        "R2": 148
+      }
+    },
+    "PAN-000011": {
+      "category": "Animals and birds",
+      "name": "Domestic guinea fowl \u2014 adult",
+      "triangles": {
+        "R0": 1352,
+        "R1": 468,
+        "R2": 148
+      }
+    },
+    "PAN-000012": {
+      "category": "Animals and birds",
+      "name": "Domestic pigeon \u2014 adult",
+      "triangles": {
+        "R0": 1246,
+        "R1": 406,
+        "R2": 166
+      }
+    },
+    "PAN-000013": {
+      "category": "Animals and birds",
+      "name": "Domestic duck \u2014 drake",
+      "triangles": {
+        "R0": 1042,
+        "R1": 392,
+        "R2": 174
+      }
+    },
+    "PAN-000014": {
+      "category": "Animals and birds",
+      "name": "Domestic goose \u2014 gosling",
+      "triangles": {
+        "R0": 1110,
+        "R1": 402,
+        "R2": 174
+      }
+    },
+    "PAN-000015": {
+      "category": "Animals and birds",
+      "name": "Domestic quail \u2014 chick",
+      "triangles": {
+        "R0": 1286,
+        "R1": 424,
+        "R2": 148
+      }
+    },
+    "PAN-000016": {
+      "category": "Animals and birds",
+      "name": "Domestic guinea fowl \u2014 keet",
+      "triangles": {
+        "R0": 1286,
+        "R1": 424,
+        "R2": 148
+      }
+    },
+    "PAN-000017": {
+      "category": "Animals and birds",
+      "name": "Domestic pigeon \u2014 squab",
+      "triangles": {
+        "R0": 1286,
+        "R1": 424,
+        "R2": 148
+      }
+    },
+    "PAN-000018": {
+      "category": "Animals and birds",
+      "name": "Domestic peafowl \u2014 peahen",
+      "triangles": {
+        "R0": 1346,
+        "R1": 468,
+        "R2": 148
+      }
+    },
+    "PAN-000019": {
+      "category": "Animals and birds",
+      "name": "Domestic peafowl \u2014 peacock",
+      "triangles": {
+        "R0": 1662,
+        "R1": 528,
+        "R2": 148
+      }
+    },
+    "PAN-000020": {
+      "category": "Animals and birds",
+      "name": "Domestic ostrich \u2014 adult",
+      "triangles": {
+        "R0": 1154,
+        "R1": 388,
+        "R2": 148
+      }
+    },
+    "PAN-000021": {
+      "category": "Animals and birds",
+      "name": "Domestic emu \u2014 adult",
+      "triangles": {
+        "R0": 1214,
+        "R1": 388,
+        "R2": 148
+      }
+    },
+    "PAN-000022": {
+      "category": "Animals and birds",
+      "name": "Domestic Muscovy duck \u2014 adult",
+      "triangles": {
+        "R0": 1176,
+        "R1": 414,
+        "R2": 174
+      }
+    },
+    "PFD-000001": {
+      "category": "Food visuals",
+      "name": "Chole bhature",
+      "triangles": {
+        "R0": 1788,
+        "R1": 491,
+        "R2": 208
+      }
+    },
+    "PFD-000002": {
+      "category": "Food visuals",
+      "name": "Rajma chawal",
+      "triangles": {
+        "R0": 2004,
+        "R1": 492,
+        "R2": 211
+      }
+    },
+    "PFD-000003": {
+      "category": "Food visuals",
+      "name": "Dal makhani",
+      "triangles": {
+        "R0": 1388,
+        "R1": 432,
+        "R2": 211
+      }
+    },
+    "PFD-000004": {
+      "category": "Food visuals",
+      "name": "Butter chicken",
+      "triangles": {
+        "R0": 908,
+        "R1": 362,
+        "R2": 212
+      }
+    },
+    "PFD-000005": {
+      "category": "Food visuals",
+      "name": "Paneer butter masala",
+      "triangles": {
+        "R0": 956,
+        "R1": 408,
+        "R2": 212
+      }
+    },
+    "PFD-000006": {
+      "category": "Food visuals",
+      "name": "Palak paneer",
+      "triangles": {
+        "R0": 744,
+        "R1": 268,
+        "R2": 148
+      }
+    },
+    "PFD-000007": {
+      "category": "Food visuals",
+      "name": "Shahi paneer",
+      "triangles": {
+        "R0": 1048,
+        "R1": 400,
+        "R2": 212
+      }
+    },
+    "PFD-000008": {
+      "category": "Food visuals",
+      "name": "Kadai paneer",
+      "triangles": {
+        "R0": 1052,
+        "R1": 352,
+        "R2": 172
+      }
+    },
+    "PFD-000009": {
+      "category": "Food visuals",
+      "name": "Aloo paratha",
+      "triangles": {
+        "R0": 1480,
+        "R1": 492,
+        "R2": 210
+      }
+    },
+    "PFD-000010": {
+      "category": "Food visuals",
+      "name": "Gobi paratha",
+      "triangles": {
+        "R0": 1560,
+        "R1": 492,
+        "R2": 209
+      }
+    },
+    "PFD-000011": {
+      "category": "Food visuals",
+      "name": "Mooli paratha",
+      "triangles": {
+        "R0": 1704,
+        "R1": 491,
+        "R2": 209
+      }
+    },
+    "PFD-000012": {
+      "category": "Food visuals",
+      "name": "Amritsari kulcha",
+      "triangles": {
+        "R0": 1536,
+        "R1": 492,
+        "R2": 209
+      }
+    },
+    "PFD-000013": {
+      "category": "Food visuals",
+      "name": "Sarson ka saag",
+      "triangles": {
+        "R0": 1196,
+        "R1": 412,
+        "R2": 212
+      }
+    },
+    "PFD-000014": {
+      "category": "Food visuals",
+      "name": "Makki di roti",
+      "triangles": {
+        "R0": 828,
+        "R1": 304,
+        "R2": 192
+      }
+    },
+    "PFD-000015": {
+      "category": "Food visuals",
+      "name": "Kadhi pakora",
+      "triangles": {
+        "R0": 696,
+        "R1": 232,
+        "R2": 144
+      }
+    },
+    "PFD-000016": {
+      "category": "Food visuals",
+      "name": "Jeera rice",
+      "triangles": {
+        "R0": 1452,
+        "R1": 390,
+        "R2": 148
+      }
+    },
+    "PFD-000017": {
+      "category": "Food visuals",
+      "name": "Tandoori roti",
+      "triangles": {
+        "R0": 828,
+        "R1": 304,
+        "R2": 192
+      }
+    },
+    "PFD-000018": {
+      "category": "Food visuals",
+      "name": "Naan",
+      "triangles": {
+        "R0": 1020,
+        "R1": 334,
+        "R2": 200
+      }
+    },
+    "PFD-000019": {
+      "category": "Food visuals",
+      "name": "Lachha paratha",
+      "triangles": {
+        "R0": 1320,
+        "R1": 488,
+        "R2": 209
+      }
+    },
+    "PFD-000020": {
+      "category": "Food visuals",
+      "name": "Tandoori chicken",
+      "triangles": {
+        "R0": 1344,
+        "R1": 182,
+        "R2": 96
+      }
+    },
+    "PFD-000021": {
+      "category": "Food visuals",
+      "name": "Chicken tikka",
+      "triangles": {
+        "R0": 768,
+        "R1": 464,
+        "R2": 211
+      }
+    },
+    "PFD-000022": {
+      "category": "Food visuals",
+      "name": "Seekh kebab",
+      "triangles": {
+        "R0": 1188,
+        "R1": 158,
+        "R2": 116
+      }
+    },
+    "PFD-000023": {
+      "category": "Food visuals",
+      "name": "Baingan bharta",
+      "triangles": {
+        "R0": 1192,
+        "R1": 408,
+        "R2": 172
+      }
+    },
+    "PFD-000024": {
+      "category": "Food visuals",
+      "name": "Aloo gobi",
+      "triangles": {
+        "R0": 936,
+        "R1": 298,
+        "R2": 156
+      }
+    },
+    "PFD-000025": {
+      "category": "Food visuals",
+      "name": "Gajar ka halwa",
+      "triangles": {
+        "R0": 1232,
+        "R1": 422,
+        "R2": 144
+      }
+    },
+    "PFD-000076": {
+      "category": "Food visuals",
+      "name": "Dhokla",
+      "triangles": {
+        "R0": 900,
+        "R1": 310,
+        "R2": 136
+      }
+    },
+    "PFD-000077": {
+      "category": "Food visuals",
+      "name": "Khandvi",
+      "triangles": {
+        "R0": 2004,
+        "R1": 488,
+        "R2": 211
+      }
+    },
+    "PFD-000078": {
+      "category": "Food visuals",
+      "name": "Thepla",
+      "triangles": {
+        "R0": 1188,
+        "R1": 354,
+        "R2": 200
+      }
+    },
+    "PFD-000079": {
+      "category": "Food visuals",
+      "name": "Undhiyu",
+      "triangles": {
+        "R0": 1264,
+        "R1": 382,
+        "R2": 180
+      }
+    },
+    "PFD-000080": {
+      "category": "Food visuals",
+      "name": "Fafda",
+      "triangles": {
+        "R0": 392,
+        "R1": 212,
+        "R2": 108
+      }
+    },
+    "PFD-000081": {
+      "category": "Food visuals",
+      "name": "Jalebi",
+      "triangles": {
+        "R0": 1320,
+        "R1": 492,
+        "R2": 212
+      }
+    },
+    "PFD-000082": {
+      "category": "Food visuals",
+      "name": "Handvo",
+      "triangles": {
+        "R0": 876,
+        "R1": 238,
+        "R2": 128
+      }
+    },
+    "PFD-000083": {
+      "category": "Food visuals",
+      "name": "Gujarati kadhi",
+      "triangles": {
+        "R0": 864,
+        "R1": 252,
+        "R2": 144
+      }
+    },
+    "PFD-000084": {
+      "category": "Food visuals",
+      "name": "Dal dhokli",
+      "triangles": {
+        "R0": 1088,
+        "R1": 372,
+        "R2": 156
+      }
+    },
+    "PFD-000085": {
+      "category": "Food visuals",
+      "name": "Sev tameta",
+      "triangles": {
+        "R0": 1304,
+        "R1": 464,
+        "R2": 172
+      }
+    },
+    "PFD-000086": {
+      "category": "Food visuals",
+      "name": "Pav bhaji",
+      "triangles": {
+        "R0": 1500,
+        "R1": 492,
+        "R2": 211
+      }
+    },
+    "PFD-000087": {
+      "category": "Food visuals",
+      "name": "Vada pav",
+      "triangles": {
+        "R0": 774,
+        "R1": 236,
+        "R2": 160
+      }
+    },
+    "PFD-000088": {
+      "category": "Food visuals",
+      "name": "Misal pav",
+      "triangles": {
+        "R0": 1500,
+        "R1": 492,
+        "R2": 211
+      }
+    },
+    "PFD-000089": {
+      "category": "Food visuals",
+      "name": "Sabudana khichdi",
+      "triangles": {
+        "R0": 1464,
+        "R1": 314,
+        "R2": 136
+      }
+    },
+    "PFD-000090": {
+      "category": "Food visuals",
+      "name": "Puran poli",
+      "triangles": {
+        "R0": 900,
+        "R1": 352,
+        "R2": 211
+      }
+    },
+    "PFD-000091": {
+      "category": "Food visuals",
+      "name": "Bharli vangi",
+      "triangles": {
+        "R0": 1494,
+        "R1": 272,
+        "R2": 184
+      }
+    },
+    "PFD-000092": {
+      "category": "Food visuals",
+      "name": "Sol kadhi",
+      "triangles": {
+        "R0": 432,
+        "R1": 212,
+        "R2": 136
+      }
+    },
+    "PFD-000093": {
+      "category": "Food visuals",
+      "name": "Kothimbir vadi",
+      "triangles": {
+        "R0": 844,
+        "R1": 264,
+        "R2": 128
+      }
+    },
+    "PFD-000094": {
+      "category": "Food visuals",
+      "name": "Modak",
+      "triangles": {
+        "R0": 792,
+        "R1": 432,
+        "R2": 212
+      }
+    },
+    "PFD-000095": {
+      "category": "Food visuals",
+      "name": "Thalipeeth",
+      "triangles": {
+        "R0": 988,
+        "R1": 292,
+        "R2": 140
+      }
+    },
+    "PFD-000096": {
+      "category": "Food visuals",
+      "name": "Bajra rotla",
+      "triangles": {
+        "R0": 828,
+        "R1": 304,
+        "R2": 192
+      }
+    },
+    "PFD-000097": {
+      "category": "Food visuals",
+      "name": "Goan fish curry",
+      "triangles": {
+        "R0": 1188,
+        "R1": 252,
+        "R2": 168
+      }
+    },
+    "PFD-000098": {
+      "category": "Food visuals",
+      "name": "Chicken xacuti",
+      "triangles": {
+        "R0": 1112,
+        "R1": 346,
+        "R2": 164
+      }
+    },
+    "PFD-000099": {
+      "category": "Food visuals",
+      "name": "Vindaloo",
+      "triangles": {
+        "R0": 916,
+        "R1": 288,
+        "R2": 168
+      }
+    },
+    "PFD-000100": {
+      "category": "Food visuals",
+      "name": "Bebinca",
+      "triangles": {
+        "R0": 448,
+        "R1": 268,
+        "R2": 132
+      }
+    },
+    "PFD-000051": {
+      "category": "Food visuals",
+      "name": "Luchi",
+      "triangles": {
+        "R0": 1116,
+        "R1": 420,
+        "R2": 209
+      }
+    },
+    "PFD-000052": {
+      "category": "Food visuals",
+      "name": "Alur dom",
+      "triangles": {
+        "R0": 744,
+        "R1": 232,
+        "R2": 144
+      }
+    },
+    "PFD-000053": {
+      "category": "Food visuals",
+      "name": "Shorshe ilish",
+      "triangles": {
+        "R0": 1572,
+        "R1": 312,
+        "R2": 184
+      }
+    },
+    "PFD-000054": {
+      "category": "Food visuals",
+      "name": "Macher jhol",
+      "triangles": {
+        "R0": 1248,
+        "R1": 288,
+        "R2": 164
+      }
+    },
+    "PFD-000055": {
+      "category": "Food visuals",
+      "name": "Chingri malai curry",
+      "triangles": {
+        "R0": 1206,
+        "R1": 492,
+        "R2": 210
+      }
+    },
+    "PFD-000056": {
+      "category": "Food visuals",
+      "name": "Kosha mangsho",
+      "triangles": {
+        "R0": 856,
+        "R1": 324,
+        "R2": 160
+      }
+    },
+    "PFD-000057": {
+      "category": "Food visuals",
+      "name": "Shukto",
+      "triangles": {
+        "R0": 1192,
+        "R1": 408,
+        "R2": 172
+      }
+    },
+    "PFD-000058": {
+      "category": "Food visuals",
+      "name": "Mochar ghonto",
+      "triangles": {
+        "R0": 1176,
+        "R1": 388,
+        "R2": 140
+      }
+    },
+    "PFD-000059": {
+      "category": "Food visuals",
+      "name": "Begun bhaja",
+      "triangles": {
+        "R0": 792,
+        "R1": 432,
+        "R2": 212
+      }
+    },
+    "PFD-000060": {
+      "category": "Food visuals",
+      "name": "Panta bhat",
+      "triangles": {
+        "R0": 1532,
+        "R1": 360,
+        "R2": 180
+      }
+    },
+    "PFD-000061": {
+      "category": "Food visuals",
+      "name": "Mishti doi",
+      "triangles": {
+        "R0": 540,
+        "R1": 264,
+        "R2": 176
+      }
+    },
+    "PFD-000062": {
+      "category": "Food visuals",
+      "name": "Rasgulla",
+      "triangles": {
+        "R0": 1440,
+        "R1": 232,
+        "R2": 160
+      }
+    },
+    "PFD-000063": {
+      "category": "Food visuals",
+      "name": "Sandesh",
+      "triangles": {
+        "R0": 660,
+        "R1": 304,
+        "R2": 212
+      }
+    },
+    "PFD-000064": {
+      "category": "Food visuals",
+      "name": "Chhena poda",
+      "triangles": {
+        "R0": 524,
+        "R1": 158,
+        "R2": 80
+      }
+    },
+    "PFD-000065": {
+      "category": "Food visuals",
+      "name": "Dalma",
+      "triangles": {
+        "R0": 996,
+        "R1": 352,
+        "R2": 172
+      }
+    },
+    "PFD-000067": {
+      "category": "Food visuals",
+      "name": "Santula",
+      "triangles": {
+        "R0": 1180,
+        "R1": 372,
+        "R2": 92
+      }
+    },
+    "PFD-000068": {
+      "category": "Food visuals",
+      "name": "Ghugni",
+      "triangles": {
+        "R0": 1196,
+        "R1": 310,
+        "R2": 164
+      }
+    },
+    "PFD-000069": {
+      "category": "Food visuals",
+      "name": "Muri ghonto",
+      "triangles": {
+        "R0": 1708,
+        "R1": 466,
+        "R2": 168
+      }
+    },
+    "PFD-000070": {
+      "category": "Food visuals",
+      "name": "Cholar dal",
+      "triangles": {
+        "R0": 1296,
+        "R1": 348,
+        "R2": 164
+      }
+    },
+    "PFD-000071": {
+      "category": "Food visuals",
+      "name": "Patishapta",
+      "triangles": {
+        "R0": 628,
+        "R1": 276,
+        "R2": 184
+      }
+    },
+    "PFD-000072": {
+      "category": "Food visuals",
+      "name": "Pithe",
+      "triangles": {
+        "R0": 576,
+        "R1": 288,
+        "R2": 192
+      }
+    },
+    "PFD-000073": {
+      "category": "Food visuals",
+      "name": "Radhaballabhi",
+      "triangles": {
+        "R0": 1044,
+        "R1": 334,
+        "R2": 200
+      }
+    },
+    "PFD-000074": {
+      "category": "Food visuals",
+      "name": "Dhokar dalna",
+      "triangles": {
+        "R0": 884,
+        "R1": 296,
+        "R2": 160
+      }
+    },
+    "PFD-000075": {
+      "category": "Food visuals",
+      "name": "Kheer kadam",
+      "triangles": {
+        "R0": 1440,
+        "R1": 162,
+        "R2": 96
+      }
+    },
+    "PFD-000026": {
+      "category": "Food visuals",
+      "name": "Masala dosa",
+      "triangles": {
+        "R0": 1506,
+        "R1": 492,
+        "R2": 211
+      }
+    },
+    "PFD-000027": {
+      "category": "Food visuals",
+      "name": "Plain dosa",
+      "triangles": {
+        "R0": 1218,
+        "R1": 492,
+        "R2": 210
+      }
+    },
+    "PFD-000028": {
+      "category": "Food visuals",
+      "name": "Rava dosa",
+      "triangles": {
+        "R0": 1412,
+        "R1": 492,
+        "R2": 211
+      }
+    },
+    "PFD-000029": {
+      "category": "Food visuals",
+      "name": "Set dosa",
+      "triangles": {
+        "R0": 1548,
+        "R1": 492,
+        "R2": 209
+      }
+    },
+    "PFD-000030": {
+      "category": "Food visuals",
+      "name": "Idli",
+      "triangles": {
+        "R0": 1116,
+        "R1": 492,
+        "R2": 212
+      }
+    },
+    "PFD-000031": {
+      "category": "Food visuals",
+      "name": "Medu vada",
+      "triangles": {
+        "R0": 1224,
+        "R1": 492,
+        "R2": 212
+      }
+    },
+    "PFD-000032": {
+      "category": "Food visuals",
+      "name": "Sambar",
+      "triangles": {
+        "R0": 1104,
+        "R1": 326,
+        "R2": 180
+      }
+    },
+    "PFD-000033": {
+      "category": "Food visuals",
+      "name": "Rasam",
+      "triangles": {
+        "R0": 912,
+        "R1": 262,
+        "R2": 144
+      }
+    },
+    "PFD-000034": {
+      "category": "Food visuals",
+      "name": "Uttapam",
+      "triangles": {
+        "R0": 1212,
+        "R1": 404,
+        "R2": 152
+      }
+    },
+    "PFD-000035": {
+      "category": "Food visuals",
+      "name": "Pongal",
+      "triangles": {
+        "R0": 1428,
+        "R1": 318,
+        "R2": 152
+      }
+    },
+    "PFD-000036": {
+      "category": "Food visuals",
+      "name": "Ven pongal",
+      "triangles": {
+        "R0": 1644,
+        "R1": 348,
+        "R2": 160
+      }
+    },
+    "PFD-000037": {
+      "category": "Food visuals",
+      "name": "Bisi bele bath",
+      "triangles": {
+        "R0": 1552,
+        "R1": 396,
+        "R2": 184
+      }
+    },
+    "PFD-000038": {
+      "category": "Food visuals",
+      "name": "Lemon rice",
+      "triangles": {
+        "R0": 1560,
+        "R1": 390,
+        "R2": 200
+      }
+    },
+    "PFD-000039": {
+      "category": "Food visuals",
+      "name": "Tamarind rice",
+      "triangles": {
+        "R0": 1548,
+        "R1": 348,
+        "R2": 152
+      }
+    },
+    "PFD-000040": {
+      "category": "Food visuals",
+      "name": "Curd rice",
+      "triangles": {
+        "R0": 1404,
+        "R1": 344,
+        "R2": 156
+      }
+    },
+    "PFD-000041": {
+      "category": "Food visuals",
+      "name": "Coconut rice",
+      "triangles": {
+        "R0": 1740,
+        "R1": 466,
+        "R2": 168
+      }
+    },
+    "PFD-000042": {
+      "category": "Food visuals",
+      "name": "Upma",
+      "triangles": {
+        "R0": 1776,
+        "R1": 448,
+        "R2": 168
+      }
+    },
+    "PFD-000043": {
+      "category": "Food visuals",
+      "name": "Puttu",
+      "triangles": {
+        "R0": 1332,
+        "R1": 492,
+        "R2": 210
+      }
+    },
+    "PFD-000044": {
+      "category": "Food visuals",
+      "name": "Appam",
+      "triangles": {
+        "R0": 756,
+        "R1": 408,
+        "R2": 212
+      }
+    },
+    "PFD-000045": {
+      "category": "Food visuals",
+      "name": "Idiyappam",
+      "triangles": {
+        "R0": 1386,
+        "R1": 432,
+        "R2": 212
+      }
+    },
+    "PFD-000046": {
+      "category": "Food visuals",
+      "name": "Kerala parotta",
+      "triangles": {
+        "R0": 1368,
+        "R1": 400,
+        "R2": 210
+      }
+    },
+    "PFD-000047": {
+      "category": "Food visuals",
+      "name": "Avial",
+      "triangles": {
+        "R0": 1192,
+        "R1": 408,
+        "R2": 172
+      }
+    },
+    "PFD-000048": {
+      "category": "Food visuals",
+      "name": "Thoran",
+      "triangles": {
+        "R0": 1296,
+        "R1": 442,
+        "R2": 144
+      }
+    },
+    "PFD-000049": {
+      "category": "Food visuals",
+      "name": "Kootu",
+      "triangles": {
+        "R0": 1144,
+        "R1": 336,
+        "R2": 156
+      }
+    },
+    "PFD-000050": {
+      "category": "Food visuals",
+      "name": "Payasam",
+      "triangles": {
+        "R0": 792,
+        "R1": 242,
+        "R2": 144
+      }
+    },
+    "TRN-000001": {
+      "category": "Terrain",
+      "name": "Watershed outlet and stream junction",
+      "triangles": {
+        "R0": 2048,
+        "R1": 512,
+        "R2": 128
+      }
+    },
+    "TRN-000002": {
+      "category": "Terrain",
+      "name": "Coastal tidal inlet",
+      "triangles": {
+        "R0": 2048,
+        "R1": 512,
+        "R2": 128
+      }
+    },
+    "TRN-000003": {
+      "category": "Terrain",
+      "name": "Terraced hillside field",
+      "triangles": {
+        "R0": 2048,
+        "R1": 512,
+        "R2": 128
+      }
+    },
+    "PTE-000001": {
+      "category": "Transport equipment",
+      "name": "Horse collar, bridle, reins and draft traces",
+      "triangles": {
+        "R0": 1114,
+        "R1": 422,
+        "R2": 230
+      }
+    },
+    "PTE-000002": {
+      "category": "Transport equipment",
+      "name": "Ox yoke, neck padding and hitch fittings",
+      "triangles": {
+        "R0": 1560,
+        "R1": 448,
+        "R2": 268
+      }
+    },
+    "PTE-000003": {
+      "category": "Transport equipment",
+      "name": "Donkey/mule cart harness and load straps",
+      "triangles": {
+        "R0": 410,
+        "R1": 214,
+        "R2": 178
+      }
+    },
+    "PTE-000004": {
+      "category": "Transport equipment",
+      "name": "Camel draft harness and cargo lashings",
+      "triangles": {
+        "R0": 1168,
+        "R1": 464,
+        "R2": 284
+      }
+    },
+    "PTE-000005": {
+      "category": "Transport equipment",
+      "name": "Cart wheel repair kit and spare wheel",
+      "triangles": {
+        "R0": 640,
+        "R1": 316,
+        "R2": 184
+      }
+    },
+    "PTE-000006": {
+      "category": "Transport equipment",
+      "name": "Cart brake and wheel chock set",
+      "triangles": {
+        "R0": 536,
+        "R1": 232,
+        "R2": 124
+      }
+    },
+    "PTE-000007": {
+      "category": "Transport equipment",
+      "name": "Rural cart route milestone and road sign",
+      "triangles": {
+        "R0": 120,
+        "R1": 68,
+        "R2": 56
+      }
+    },
+    "PTE-000008": {
+      "category": "Transport equipment",
+      "name": "Farm manure collection cart attachment",
+      "triangles": {
+        "R0": 568,
+        "R1": 252,
+        "R2": 180
+      }
+    },
+    "PTE-000009": {
+      "category": "Transport equipment",
+      "name": "Timber logging cart attachment",
+      "triangles": {
+        "R0": 1018,
+        "R1": 430,
+        "R2": 238
+      }
+    },
+    "PTE-000011": {
+      "category": "Transport equipment",
+      "name": "Horse/mule animal trailer loading gate",
+      "triangles": {
+        "R0": 228,
+        "R1": 212,
+        "R2": 164
+      }
+    },
+    "PTE-000012": {
+      "category": "Transport equipment",
+      "name": "Cart loading ramp and cargo scale",
+      "triangles": {
+        "R0": 156,
+        "R1": 108,
+        "R2": 84
+      }
+    },
+    "FAU-000036": {
+      "category": "Animals and birds",
+      "name": "Adult American Alligator",
+      "triangles": {
+        "R0": 1347,
+        "R1": 338,
+        "HQ": 7312
+      }
+    }
+  },
+  "limitations": [
+    "New primaries matched directly to per-pack Blender and Godot verification evidence. Older 2483 entries checked for ID uniqueness and existing tracker only; their prior validation results not rerun.",
+    "Totals of triangle counts are catalog arithmetic, not simultaneous on-screen geometry or FPS. Select one LOD per asset and stream by region/importance.",
+    "Physical Android PSS/FPS, collision, gameplay integration, and complete variant production remain unverified."
+  ]
+}
