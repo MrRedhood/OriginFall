@@ -1,0 +1,94 @@
+{
+  "id": "JUV-FAU-000001",
+  "name": "African elephant calf",
+  "adult_id": "FAU-000001",
+  "adult_path": "assets/runtime/fauna/African_Elephant_mobile.glb",
+  "adult_sha256": "df828173f1291909cd6f7a11ba48d9ab83fc65ca00a32574bab1755765d5616f",
+  "source_blend": "African_Elephant_juvenile.blend",
+  "runtime_glb": "African_Elephant_juvenile.glb",
+  "bones": 21,
+  "clips": [
+    "social_touch",
+    "standing_rest",
+    "flee",
+    "alert",
+    "drink",
+    "feed",
+    "fast_walk",
+    "walk",
+    "idle"
+  ],
+  "triangle_counts": {
+    "R0": 1324,
+    "R1": 382
+  },
+  "nominal_scale": 0.43,
+  "adult_height": 3.5564963618526235,
+  "juvenile_height": 1.3129837699234486,
+  "mature_features_removed": {
+    "FAU-000001_R0": [
+      {
+        "vertices": 49,
+        "min": [
+          0.23171605169773102,
+          -4.001179218292236,
+          1.995650291442871
+        ],
+        "max": [
+          0.5603194236755371,
+          -2.3335530757904053,
+          2.4634406566619873
+        ]
+      },
+      {
+        "vertices": 48,
+        "min": [
+          -0.5508292317390442,
+          -4.003381252288818,
+          2.0021133422851562
+        ],
+        "max": [
+          -0.25449106097221375,
+          -2.3320672512054443,
+          2.4621195793151855
+        ]
+      }
+    ],
+    "FAU-000001_R1": [
+      {
+        "vertices": 18,
+        "min": [
+          0.26250508427619934,
+          -4.006739616394043,
+          2.0275251865386963
+        ],
+        "max": [
+          0.5674450397491455,
+          -2.3500618934631348,
+          2.4524435997009277
+        ]
+      },
+      {
+        "vertices": 18,
+        "min": [
+          -0.5200729966163635,
+          -3.9767959117889404,
+          2.0148327350616455
+        ],
+        "max": [
+          -0.2415645569562912,
+          -2.4005630016326904,
+          2.3972322940826416
+        ]
+      }
+    ]
+  },
+  "rest_shape_warp": {
+    "body_width": 0.88,
+    "longitudinal": 0.9,
+    "leg_height": 0.83,
+    "head_relative": 1.16,
+    "kind": "elephant"
+  },
+  "limitations": "Representative juvenile mobile art; adult UV textures adapted for selected juvenile coat and retained for others, no HQ master, no independent biological age thresholds or juvenile-exclusive animation authoring."
+}

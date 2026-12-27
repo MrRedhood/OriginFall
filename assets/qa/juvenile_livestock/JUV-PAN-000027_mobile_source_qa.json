@@ -1,0 +1,301 @@
+{
+  "id": "JUV-PAN-000027",
+  "adult_id": "PAN-000027",
+  "full_master_file": "BuffaloCalf_RIGGED.blend",
+  "full_master_sha256": "41c7ae6a2eff0fd194365ae248ced50ff16313e83877d2832f7df806b759440a",
+  "full_master_bytes": 13618727,
+  "mobile_editable_file": "BuffaloCalf_MOBILE_EDITABLE.blend",
+  "mobile_editable_sha256": "f8d293b79512ebc04e31608a760eb409926c04da7e5c48623722b07d6355ae58",
+  "mobile_editable_bytes": 1539037,
+  "scope": "Android-editable source: exact R0/R1 and shared rest rig, packed mobile textures, 15 actions. Optional HQ/MASTER geometry/textures deliberately omitted; separate full master is unchanged. Blender compressed save is not intended byte-identical to full master.",
+  "blender_compressed_save": true,
+  "reopen_content_signature": "8314f2165fa333ac1deebcebf48262549be5205e627827aa8d860173a0511fc4",
+  "retained_components": {
+    "R0": {
+      "mesh_sha256": "9e03fc061d4a15de3d33cbc8aa013e43521ea14aa01193cb00e357ed3c164524",
+      "vertices": 681,
+      "polygons": 1300,
+      "packed_images": [
+        {
+          "name": "waterbuffalo_R0_diffuse",
+          "size": [
+            768,
+            768
+          ],
+          "colorspace": "sRGB",
+          "sha256": "6bf828d4cd94aa05063171fcbde33c1e492aef5282f428f2319d2ef72f5ff246"
+        },
+        {
+          "name": "waterbuffalo_R0_normal",
+          "size": [
+            768,
+            768
+          ],
+          "colorspace": "Non-Color",
+          "sha256": "9b30955ebf6dcf1e996899a2eb6356a652fc313a5b12cd898f7836e6a52544e7"
+        }
+      ]
+    },
+    "R1": {
+      "mesh_sha256": "ab6380ff4ab731058eda4af872988ba2c3bac60c829bb32b0da01947bc8f75e5",
+      "vertices": 150,
+      "polygons": 295,
+      "packed_images": [
+        {
+          "name": "waterbuffalo_R1_diffuse",
+          "size": [
+            256,
+            256
+          ],
+          "colorspace": "sRGB",
+          "sha256": "48cdd60608068aca98f9d0b82fcf478722c87611411111ac89f4426634fedf61"
+        },
+        {
+          "name": "waterbuffalo_R1_normal",
+          "size": [
+            256,
+            256
+          ],
+          "colorspace": "Non-Color",
+          "sha256": "8c9c987c68689f3ab59d5d46359648a4e603e2ccd91756eed0671508c88a0e8c"
+        }
+      ]
+    },
+    "rig_sha256": "9affdd96e4c0101337d06bc4f7f99cf00b2c9f7038e874ec7c25408eae249666",
+    "bone_count": 25,
+    "actions": {
+      "alert": "61a30f65ed686d5957db44ef86ee7fb4bf63374ca47462ee6eb02ef0a818f185",
+      "death": "73495ddeab2fda15191403dac36045c00668ac264f26ea0e23fc23030cda381a",
+      "defense_display": "5be6014098abb414a3911c2b61709593b5da6dae53e24c8ef6d34e4773409e1a",
+      "drink": "7b05448dc7493cd0545f4eb6c030947fb262f02ebb4634e11facb9737708ec26",
+      "graze_walk": "13ea73ace756526bf0be7a31508053f8ffd73a8233a2f7768211c53c2b1b1593",
+      "hurt": "bc017cc0fd259620d5610bf39956a13de6bdff4eefb2f9dc08d1834cf203217d",
+      "idle": "316e2852ebbe99f85b2193e7907288187465503fa1aa3f2d79a4485b6f05a64d",
+      "listen": "1225d2b00ac0f03a9a870180f8e78dd1e2a4f10d255f726338e1f665d9dfdf2a",
+      "rest": "82cd6bf2fc08d286f5b0d0da15a61c652bf915d545646ac187ca3874c331be13",
+      "rise": "283e708f5f3881738dda8838d1e29f4236dbe6c5258b638e9a45582f5cbf5333",
+      "run": "de1c328fe099512c18a25f26c08454276e499d0ef29116b7c1a29c6625987575",
+      "stretch": "290f94f5368091c78fde782985f793ba4129cb0d4c3dea48df9868c1b848ebde",
+      "trot": "f0681e0b54840309726a79a4045659c86706acbcd6abf932a6448c0f02a12421",
+      "wade": "5159308b56e54c65ea6319fde30ab18eed0a4c564342cede06a7a6d8678d3893",
+      "walk": "f16ec850d75f597b78b9ef421caa01063f20d8291c70eba431825e19acee62ad"
+    },
+    "nla": [
+      [
+        "alert",
+        true,
+        [
+          [
+            "alert",
+            "alert",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "death",
+        true,
+        [
+          [
+            "death",
+            "death",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "defense_display",
+        true,
+        [
+          [
+            "defense_display",
+            "defense_display",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "drink",
+        true,
+        [
+          [
+            "drink",
+            "drink",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "graze_walk",
+        true,
+        [
+          [
+            "graze_walk",
+            "graze_walk",
+            1.0,
+            65.0,
+            1.0,
+            65.0
+          ]
+        ]
+      ],
+      [
+        "hurt",
+        true,
+        [
+          [
+            "hurt",
+            "hurt",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "idle",
+        true,
+        [
+          [
+            "idle",
+            "idle",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "listen",
+        true,
+        [
+          [
+            "listen",
+            "listen",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "rest",
+        true,
+        [
+          [
+            "rest",
+            "rest",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "rise",
+        true,
+        [
+          [
+            "rise",
+            "rise",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "run",
+        true,
+        [
+          [
+            "run",
+            "run",
+            1.0,
+            25.0,
+            1.0,
+            25.0
+          ]
+        ]
+      ],
+      [
+        "stretch",
+        true,
+        [
+          [
+            "stretch",
+            "stretch",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "trot",
+        true,
+        [
+          [
+            "trot",
+            "trot",
+            1.0,
+            33.0,
+            1.0,
+            33.0
+          ]
+        ]
+      ],
+      [
+        "wade",
+        true,
+        [
+          [
+            "wade",
+            "wade",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "walk",
+        true,
+        [
+          [
+            "walk",
+            "walk",
+            1.0,
+            49.0,
+            1.0,
+            49.0
+          ]
+        ]
+      ]
+    ]
+  },
+  "repository_source_path": "assets/blender/fauna/BuffaloCalf_MOBILE_EDITABLE.blend",
+  "repository_transport_paths": [
+    "assets/blender/fauna/BuffaloCalf_MOBILE_EDITABLE.blend"
+  ],
+  "source_parts_manifest": null
+}

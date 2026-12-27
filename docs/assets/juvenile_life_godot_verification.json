@@ -1,0 +1,1869 @@
+{
+  "checks": [
+    {
+      "adult_species_id": "FAU-000001",
+      "checks": [
+        {
+          "bones": 21,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0306779159020797,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 21,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.0901134467973989,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 21,
+          "clip": "fast_walk",
+          "peak_relative_surface_motion": 0.1363068210954,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 21,
+          "clip": "flee",
+          "peak_relative_surface_motion": 0.162957720772207,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 21,
+          "clip": "feed",
+          "peak_relative_surface_motion": 0.0965888047427178,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 21,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.035829945763597,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 21,
+          "clip": "standing_rest",
+          "peak_relative_surface_motion": 0.039978756739383,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 21,
+          "clip": "dead",
+          "peak_relative_surface_motion": 0.147332245662173,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 116,
+          "source": "authored"
+        }
+      ],
+      "model_id": "JUV-FAU-000001"
+    },
+    {
+      "adult_species_id": "FAU-000002",
+      "checks": [
+        {
+          "bones": 21,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0349118543025046,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 21,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.104046424605475,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 21,
+          "clip": "fast_walk",
+          "peak_relative_surface_motion": 0.0868500141347707,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 21,
+          "clip": "flee",
+          "peak_relative_surface_motion": 0.0855487596904817,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 21,
+          "clip": "feed",
+          "peak_relative_surface_motion": 0.109005068772447,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 21,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.0396797437344235,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 21,
+          "clip": "standing_rest",
+          "peak_relative_surface_motion": 0.0452369115488006,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 21,
+          "clip": "dead",
+          "peak_relative_surface_motion": 0.129923354704145,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 117,
+          "source": "authored"
+        }
+      ],
+      "model_id": "JUV-FAU-000002"
+    },
+    {
+      "adult_species_id": "FAU-000003",
+      "checks": [
+        {
+          "bones": 23,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0820867856870341,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.0830606981317376,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.0994596278595031,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.0994596278595031,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "eat",
+          "peak_relative_surface_motion": 0.0382649632857185,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 117,
+          "source": "authored"
+        },
+        {
+          "bones": 23,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.240752834853931,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.0557873058177704,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 23,
+          "clip": "dead",
+          "peak_relative_surface_motion": 0.108135247031922,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 117,
+          "source": "authored"
+        }
+      ],
+      "model_id": "JUV-FAU-000003"
+    },
+    {
+      "adult_species_id": "FAU-000004",
+      "checks": [
+        {
+          "bones": 23,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0271565274950949,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.0306134968639383,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.0537708056070662,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.0537708056070662,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "eat",
+          "peak_relative_surface_motion": 0.0387739102833634,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 120,
+          "source": "authored"
+        },
+        {
+          "bones": 23,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.0913151412267413,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.0445218454478943,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 23,
+          "clip": "dead",
+          "peak_relative_surface_motion": 0.105714444966617,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 120,
+          "source": "authored"
+        }
+      ],
+      "model_id": "JUV-FAU-000004"
+    },
+    {
+      "adult_species_id": "FAU-000006",
+      "checks": [
+        {
+          "bones": 23,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0577120422834497,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.078300962380041,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.133677745744861,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.133677745744861,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "eat",
+          "peak_relative_surface_motion": 0.0532247437130298,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 117,
+          "source": "authored"
+        },
+        {
+          "bones": 23,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.348176676770381,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.187286491994651,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 23,
+          "clip": "dead",
+          "peak_relative_surface_motion": 0.144105041877032,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 117,
+          "source": "authored"
+        }
+      ],
+      "model_id": "JUV-FAU-000006"
+    },
+    {
+      "adult_species_id": "FAU-000007",
+      "checks": [
+        {
+          "bones": 23,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.110545606202182,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 123,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.0598279710111288,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 123,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.0823421716614106,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 123,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.0823421716614106,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 123,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "eat",
+          "peak_relative_surface_motion": 0.0488206536720545,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 123,
+          "source": "authored"
+        },
+        {
+          "bones": 23,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.15781797830518,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 123,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.352725876790724,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 123,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 23,
+          "clip": "dead",
+          "peak_relative_surface_motion": 0.127285180854873,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 123,
+          "source": "authored"
+        }
+      ],
+      "model_id": "JUV-FAU-000007"
+    },
+    {
+      "adult_species_id": "FAU-000008",
+      "checks": [
+        {
+          "bones": 23,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.00493933222922942,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 121,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.111145863472743,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 121,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.128953930171518,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 121,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.128953930171518,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 121,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "forage_dig",
+          "peak_relative_surface_motion": 0.163692080104485,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 121,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.152341629945259,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 121,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.0551828802743592,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 121,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 23,
+          "clip": "dead",
+          "peak_relative_surface_motion": 0.131546153395143,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 121,
+          "source": "authored"
+        }
+      ],
+      "model_id": "JUV-FAU-000008"
+    },
+    {
+      "adult_species_id": "FAU-000014",
+      "checks": [
+        {
+          "bones": 26,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0251471294847686,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 26,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.116237658871346,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 26,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.19255520027358,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 26,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.19255520027358,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 26,
+          "clip": "browse_high",
+          "peak_relative_surface_motion": 0.0884808737531713,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 26,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.5877237852585,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 26,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.0596093164090612,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 26,
+          "clip": "dead",
+          "peak_relative_surface_motion": 0.232205827606396,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 118,
+          "source": "authored"
+        }
+      ],
+      "model_id": "JUV-FAU-000014"
+    },
+    {
+      "adult_species_id": "FAU-000015",
+      "checks": [
+        {
+          "bones": 25,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0313005851456334,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.112216199013077,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.209024002285422,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.209024002285422,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "graze_walk",
+          "peak_relative_surface_motion": 0.063134416873513,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.35277947131397,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.0511992476063188,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 25,
+          "clip": "dead",
+          "peak_relative_surface_motion": 0.19080636090571,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 117,
+          "source": "authored"
+        }
+      ],
+      "model_id": "JUV-FAU-000015"
+    },
+    {
+      "adult_species_id": "FAU-000028",
+      "checks": [
+        {
+          "bones": 25,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0151822033328905,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 127,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.10734980535888,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 127,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.201937690260165,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 127,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.201937690260165,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 127,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "lichen_browse",
+          "peak_relative_surface_motion": 0.060267720579431,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 127,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.188541856034618,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 127,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.117163266820026,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 127,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 25,
+          "clip": "dead",
+          "peak_relative_surface_motion": 0.240094590384012,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 127,
+          "source": "authored"
+        }
+      ],
+      "model_id": "JUV-FAU-000028"
+    },
+    {
+      "adult_species_id": "FAU-000030",
+      "checks": [
+        {
+          "bones": 25,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0136670800473758,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.108318289276783,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.202634354809915,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "bolt",
+          "peak_relative_surface_motion": 0.154851858013842,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "graze_walk",
+          "peak_relative_surface_motion": 0.0608797050885249,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.15648961012708,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.115272705283793,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 25,
+          "clip": "dead",
+          "peak_relative_surface_motion": 0.242127633299925,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 118,
+          "source": "authored"
+        }
+      ],
+      "model_id": "JUV-FAU-000030"
+    },
+    {
+      "adult_species_id": "PAN-000023",
+      "checks": [
+        {
+          "bones": 25,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0227858659991706,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.0912683859824933,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.191312326471217,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.191312326471217,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "graze_walk",
+          "peak_relative_surface_motion": 0.0585590528957178,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.375783092419253,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.0631862074381488,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 25,
+          "clip": "death",
+          "peak_relative_surface_motion": 0.597066655300842,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 120,
+          "source": "native"
+        }
+      ],
+      "model_id": "JUV-PAN-000023"
+    },
+    {
+      "adult_species_id": "PAN-000024",
+      "checks": [
+        {
+          "bones": 25,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0137968490446281,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.0955051503803463,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.174955874587033,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.174955874587033,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "graze_walk",
+          "peak_relative_surface_motion": 0.053462016527088,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.438964272778098,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.0609398927190069,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 25,
+          "clip": "death",
+          "peak_relative_surface_motion": 0.665520763328848,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 120,
+          "source": "native"
+        }
+      ],
+      "model_id": "JUV-PAN-000024"
+    },
+    {
+      "adult_species_id": "PAN-000026",
+      "checks": [
+        {
+          "bones": 25,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0171020477269013,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.0981485935926381,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.180659418948347,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.180659418948347,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "graze_walk",
+          "peak_relative_surface_motion": 0.0550613720562095,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.220070875993557,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.0624698006714752,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 118,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 25,
+          "clip": "death",
+          "peak_relative_surface_motion": 0.460859410366886,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 118,
+          "source": "native"
+        }
+      ],
+      "model_id": "JUV-PAN-000026"
+    },
+    {
+      "adult_species_id": "PAN-000027",
+      "checks": [
+        {
+          "bones": 25,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0171503204695145,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.094904255815391,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.173993208531438,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.173993208531438,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "graze_walk",
+          "peak_relative_surface_motion": 0.0532032683116656,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.279294275983793,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.0613865744554566,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 120,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 25,
+          "clip": "death",
+          "peak_relative_surface_motion": 0.454658924914123,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 120,
+          "source": "native"
+        }
+      ],
+      "model_id": "JUV-PAN-000027"
+    },
+    {
+      "adult_species_id": "PAN-000049",
+      "checks": [
+        {
+          "bones": 23,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0247507370255573,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.0802705364187431,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.0745469876612314,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.0745469876612314,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "eat",
+          "peak_relative_surface_motion": 0.0697405342382501,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 116,
+          "source": "authored"
+        },
+        {
+          "bones": 23,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.253059327011698,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.0961884810764043,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 23,
+          "clip": "death",
+          "peak_relative_surface_motion": 0.393654416145715,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 116,
+          "source": "native"
+        }
+      ],
+      "model_id": "JUV-PAN-000049"
+    },
+    {
+      "adult_species_id": "PAN-000050",
+      "checks": [
+        {
+          "bones": 23,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0865001172511466,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.0863163382726619,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.0812912540653082,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.0812912540653082,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "eat",
+          "peak_relative_surface_motion": 0.0657929218060908,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 116,
+          "source": "authored"
+        },
+        {
+          "bones": 23,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.316145609581173,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "bones": 23,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.116944534253234,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 116,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 23,
+          "clip": "death",
+          "peak_relative_surface_motion": 0.442912500745885,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 116,
+          "source": "native"
+        }
+      ],
+      "model_id": "JUV-PAN-000050"
+    },
+    {
+      "adult_species_id": "PAN-000051",
+      "checks": [
+        {
+          "bones": 25,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0120623664833734,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 122,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.101311300347641,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 122,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.12250580859939,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 122,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.12250580859939,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 122,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "graze_walk",
+          "peak_relative_surface_motion": 0.0568935182789857,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 122,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.303370509383922,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 122,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.0587506881107399,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 122,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 25,
+          "clip": "death",
+          "peak_relative_surface_motion": 0.48861337617532,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 122,
+          "source": "native"
+        }
+      ],
+      "model_id": "JUV-PAN-000051"
+    },
+    {
+      "adult_species_id": "PAN-000052",
+      "checks": [
+        {
+          "bones": 25,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0109474686222781,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.107492726000043,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.132497520381425,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.132497520381425,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "graze_walk",
+          "peak_relative_surface_motion": 0.0602850114526068,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.160890239933312,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.059160362092828,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 117,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 25,
+          "clip": "death",
+          "peak_relative_surface_motion": 0.50516774144049,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 117,
+          "source": "native"
+        }
+      ],
+      "model_id": "JUV-PAN-000052"
+    },
+    {
+      "adult_species_id": "PAN-000053",
+      "checks": [
+        {
+          "bones": 25,
+          "clip": "idle",
+          "peak_relative_surface_motion": 0.0116759995562798,
+          "requested": "idle",
+          "resolved": "idle",
+          "sampled_vertices": 119,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "walk",
+          "peak_relative_surface_motion": 0.0860142719121661,
+          "requested": "walk",
+          "resolved": "walk",
+          "sampled_vertices": 119,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.164050275460553,
+          "requested": "run",
+          "resolved": "run",
+          "sampled_vertices": 119,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "run",
+          "peak_relative_surface_motion": 0.164050275460553,
+          "requested": "flee",
+          "resolved": "flee",
+          "sampled_vertices": 119,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "root_soil",
+          "peak_relative_surface_motion": 0.0500571878380102,
+          "requested": "eat",
+          "resolved": "eat",
+          "sampled_vertices": 119,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "drink",
+          "peak_relative_surface_motion": 0.141317458964472,
+          "requested": "drink",
+          "resolved": "drink",
+          "sampled_vertices": 119,
+          "source": "native"
+        },
+        {
+          "bones": 25,
+          "clip": "rest",
+          "peak_relative_surface_motion": 0.0871550298660487,
+          "requested": "rest",
+          "resolved": "rest",
+          "sampled_vertices": 119,
+          "source": "native"
+        },
+        {
+          "fallback": true,
+          "requested": "attack",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "swim",
+          "resolved": "idle"
+        },
+        {
+          "fallback": true,
+          "requested": "fly",
+          "resolved": "idle"
+        },
+        {
+          "bones": 25,
+          "clip": "death",
+          "peak_relative_surface_motion": 0.410259595235043,
+          "requested": "dead",
+          "resolved": "dead",
+          "sampled_vertices": 119,
+          "source": "native"
+        }
+      ],
+      "model_id": "JUV-PAN-000053"
+    }
+  ],
+  "dedicated_variants": 20,
+  "failed": [],
+  "fallback_actions": 60,
+  "godot": "4.8-stable (official)",
+  "verified_action_surface_motions": 160
+}

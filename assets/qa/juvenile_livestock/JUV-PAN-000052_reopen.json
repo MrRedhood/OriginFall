@@ -1,0 +1,44 @@
+{
+  "id": "JUV-PAN-000052",
+  "file": "GoatKid_RIGGED.blend",
+  "sha256": "0de3ae12b711b41264dd73055029a86ad7ffda508f762d66269466b661a3b766",
+  "tiers": {
+    "MASTER": {
+      "vertices": 129168,
+      "polygons": 129400
+    },
+    "HQ": {
+      "vertices": 3950,
+      "polygons": 7766
+    },
+    "R0": {
+      "vertices": 756,
+      "polygons": 1464
+    },
+    "R1": {
+      "vertices": 190,
+      "polygons": 370
+    }
+  },
+  "bones": 25,
+  "clips": [
+    "alert",
+    "climb_step",
+    "death",
+    "drink",
+    "graze_walk",
+    "hop",
+    "hurt",
+    "idle",
+    "ledge_step",
+    "listen",
+    "rest",
+    "rise",
+    "run",
+    "trot",
+    "walk"
+  ],
+  "packed_images": 8,
+  "status": "BLENDER_SOURCE_REOPEN_PASS",
+  "scope": "Completed four-tier full master reopened in authoring; full master retained separately, not in compact delivery."
+}

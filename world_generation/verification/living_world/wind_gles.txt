@@ -1,0 +1,2 @@
+llvmpipe (LLVM 19.1.7, 256 bits) OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1
+GLES WIND: calm 0.00000 slow 0.02161 strong 0.12964 flexible 0.57840; anchored root; temporal deformation distinct; repeat exact.

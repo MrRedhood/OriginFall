@@ -1,0 +1,60 @@
+{
+  "variant_id": "JUV-FAU-000002",
+  "edge_threshold_m": 0.005928137302398682,
+  "clips": {
+    "alert": {
+      "sample_frames": 4,
+      "max_edge_stretch": 1.2692,
+      "edge_observations_gt2": 0,
+      "max_abs_floor_m": 0.0008
+    },
+    "drink": {
+      "sample_frames": 4,
+      "max_edge_stretch": 1.2177,
+      "edge_observations_gt2": 0,
+      "max_abs_floor_m": 0.0008
+    },
+    "fast_walk": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.1199,
+      "edge_observations_gt2": 2,
+      "max_abs_floor_m": 0.0118
+    },
+    "feed": {
+      "sample_frames": 4,
+      "max_edge_stretch": 1.3899,
+      "edge_observations_gt2": 0,
+      "max_abs_floor_m": 0.0008
+    },
+    "flee": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.1007,
+      "edge_observations_gt2": 2,
+      "max_abs_floor_m": 0.0148
+    },
+    "idle": {
+      "sample_frames": 4,
+      "max_edge_stretch": 1.1217,
+      "edge_observations_gt2": 0,
+      "max_abs_floor_m": 0.0008
+    },
+    "social_touch": {
+      "sample_frames": 4,
+      "max_edge_stretch": 1.2164,
+      "edge_observations_gt2": 0,
+      "max_abs_floor_m": 0.0008
+    },
+    "standing_rest": {
+      "sample_frames": 4,
+      "max_edge_stretch": 1.2959,
+      "edge_observations_gt2": 0,
+      "max_abs_floor_m": 0.0008
+    },
+    "walk": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.3798,
+      "edge_observations_gt2": 4,
+      "max_abs_floor_m": 0.0011
+    }
+  }
+}

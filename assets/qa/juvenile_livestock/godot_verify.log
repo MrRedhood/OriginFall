@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+JUVENILE_GODOT_PASS JUV-PAN-000026 {"JUV-PAN-000026_R0":1249,"JUV-PAN-000026_R1":276} bones 25 clips ["alert","death","defense_display","drink","graze_walk","hurt","idle","listen","rest","rise","run","stretch","trot","wade","walk"]
+JUVENILE_GODOT_PASS JUV-PAN-000027 {"JUV-PAN-000027_R0":1308,"JUV-PAN-000027_R1":296} bones 25 clips ["alert","death","defense_display","drink","graze_walk","hurt","idle","listen","rest","rise","run","stretch","trot","wade","walk"]
+JUVENILE_GODOT_PASS JUV-PAN-000051 {"JUV-PAN-000051_R0":1470,"JUV-PAN-000051_R1":416} bones 25 clips ["alert","climb_step","death","drink","graze_walk","hop","hurt","idle","ledge_step","listen","rest","rise","run","trot","walk"]
+JUVENILE_GODOT_PASS JUV-PAN-000052 {"JUV-PAN-000052_R0":1472,"JUV-PAN-000052_R1":371} bones 25 clips ["alert","climb_step","death","drink","graze_walk","hop","hurt","idle","ledge_step","listen","rest","rise","run","trot","walk"]
+JUVENILE_GODOT_PASS JUV-PAN-000053 {"JUV-PAN-000053_R0":1469,"JUV-PAN-000053_R1":470} bones 25 clips ["alert","alert_display","charge","death","drink","forage_step","hurt","idle","rest","rise","root_dig","root_soil","run","trot","walk"]
+JUVENILE_GODOT_PASS JUV-PAN-000023 {"JUV-PAN-000023_R0":1466,"JUV-PAN-000023_R1":432} bones 25 clips ["alert","death","drink","graze_walk","groom","hurt","idle","kick_defense","listen","rest","rise","run","stretch","trot","walk"]
+JUVENILE_GODOT_PASS JUV-PAN-000024 {"JUV-PAN-000024_R0":1418,"JUV-PAN-000024_R1":418} bones 25 clips ["alert","death","drink","graze_walk","groom","hurt","idle","kick_defense","listen","rest","rise","run","stretch","trot","walk"]
+JUVENILE_GODOT_PASS JUV-PAN-000049 {"JUV-PAN-000049_R0":1109,"JUV-PAN-000049_R1":301} bones 23 clips ["alert","death","drink","groom","howl_pose","hurt","idle","leap","rest","rise","run","sniff_walk","social_rub","trot","walk"]
+JUVENILE_GODOT_PASS JUV-PAN-000050 {"JUV-PAN-000050_R0":1159,"JUV-PAN-000050_R1":327} bones 23 clips ["alert","death","drink","groom","hurt","idle","pounce","rest","rise","run","social_rub","stalk","trot","vocal_pose","walk"]

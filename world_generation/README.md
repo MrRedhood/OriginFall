@@ -39,3 +39,6 @@ Godot 4.8 headless: reference atlas, exact feature counts, unique names, eligibl
 
 ## Environment expansion (geography v1 + environment revision 1)
 The next verified milestone adds a separately versioned environment layer without changing the older atlas bytes, seed algorithm, ocean quotas or 24,836 named feature records. See [ENVIRONMENT.md](ENVIRONMENT.md) and `data/environment_profiles.json`. The actual local terrain and vegetation use the new profiles automatically for new worlds; old seed descriptors without the environment revision keep legacy rendering mode. The preview now prepares 128 m terrain/water/vegetation chunks on a bounded background worker and only builds/presents the completed meshes on the main thread. [Atlas visual](data/planet_environment_overview.jpg), [actual nine-region Blender gallery](blender/OriginFall_Environment_Gallery.jpg).
+
+## Living world milestone
+Read [LIVING_WORLD.md](LIVING_WORLD.md), [plant ecology](PLANT_ECOLOGY.md), [vegetation wind and state](VEGETATION_MOTION.md), and [animal calendar lifecycle](game/ANIMAL_LIFECYCLE.md). This is the independent nonhuman living-world integration layer, with actual habitat, feeding, reproduction, elapsed game-day growth, animation and rendered age variants. It does not require OriginAI. Keep world generation and presentation separate from stock/population authority.

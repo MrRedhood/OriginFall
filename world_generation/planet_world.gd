@@ -286,7 +286,7 @@ func natural_instances(chunk:Vector2i,day:int=0)->Array[Dictionary]:
 			if f.biome in [6,9,10,13]:density=0.10
 			if plant_noise(row,col,0,33)>density:continue
 			var pick:=int(plant_noise(row,col,0,34)*pool.size())
-			result.append({"id":"PLANT:%s:%s:%s"%[world_seed,row,col],"asset":"PLT-%06d"%pool[pick],"position":Vector3(pos[0]-chunk.x*CHUNK_M,f.height-anchor_height,pos[1]-chunk.y*CHUNK_M),"rotation":plant_noise(row,col,0,35)*TAU,"scale":0.7+plant_noise(row,col,0,36)*0.6})
+			result.append({"id":"PLANT:%s:%s:%s"%[world_seed,row,col],"lat":lat,"lon":lon,"asset":"PLT-%06d"%pool[pick],"position":Vector3(pos[0]-chunk.x*CHUNK_M,f.height-anchor_height,pos[1]-chunk.y*CHUNK_M),"rotation":plant_noise(row,col,0,35)*TAU,"scale":0.7+plant_noise(row,col,0,36)*0.6})
 	# Catalogued geological objects: one stable global identity per source.
 	var midpoint:=geodesic(anchor_lat,anchor_lon,chunk.x*CHUNK_M+64,-chunk.y*CHUNK_M-64)
 	var c:=cell(midpoint[0],midpoint[1])

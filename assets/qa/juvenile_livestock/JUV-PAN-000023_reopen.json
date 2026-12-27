@@ -1,0 +1,44 @@
+{
+  "id": "JUV-PAN-000023",
+  "file": "Foal_RIGGED.blend",
+  "sha256": "2077b92a645423009ca214002e9751e4268179b5982f544f2b841b83dfdddb05",
+  "tiers": {
+    "MASTER": {
+      "vertices": 100752,
+      "polygons": 101026
+    },
+    "HQ": {
+      "vertices": 3952,
+      "polygons": 7721
+    },
+    "R0": {
+      "vertices": 756,
+      "polygons": 1457
+    },
+    "R1": {
+      "vertices": 239,
+      "polygons": 432
+    }
+  },
+  "bones": 25,
+  "clips": [
+    "alert",
+    "death",
+    "drink",
+    "graze_walk",
+    "groom",
+    "hurt",
+    "idle",
+    "kick_defense",
+    "listen",
+    "rest",
+    "rise",
+    "run",
+    "stretch",
+    "trot",
+    "walk"
+  ],
+  "packed_images": 8,
+  "status": "BLENDER_SOURCE_REOPEN_PASS",
+  "scope": "Completed four-tier full master reopened in authoring; full master retained separately, not in compact delivery."
+}

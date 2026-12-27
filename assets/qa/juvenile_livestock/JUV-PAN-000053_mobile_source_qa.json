@@ -1,0 +1,303 @@
+{
+  "id": "JUV-PAN-000053",
+  "adult_id": "PAN-000053",
+  "full_master_file": "Piglet_RIGGED.blend",
+  "full_master_sha256": "26dc71821fc48dc3dd3fc76eadeddcddc849a4ffbae01340dcca2b1928dc153f",
+  "full_master_bytes": 20068965,
+  "mobile_editable_file": "Piglet_MOBILE_EDITABLE.blend",
+  "mobile_editable_sha256": "dae3743763af216b2bbf89a6b2f502c53f517fb850b25ae1f7c0c505ac87749f",
+  "mobile_editable_bytes": 2242057,
+  "scope": "Android-editable source: exact R0/R1 and shared rest rig, packed mobile textures, 15 actions. Optional HQ/MASTER geometry/textures deliberately omitted; separate full master is unchanged. Blender compressed save is not intended byte-identical to full master.",
+  "blender_compressed_save": true,
+  "reopen_content_signature": "a09eca205fd3a1e2e370a9cf51222e77cdac9fb9ec7697a571bcc110e87aa919",
+  "retained_components": {
+    "R0": {
+      "mesh_sha256": "8d85a9fb23785cd3c2700f9202d82aa438fca1f4c1302952801787551929078f",
+      "vertices": 750,
+      "polygons": 1461,
+      "packed_images": [
+        {
+          "name": "pig_R0_diffuse",
+          "size": [
+            768,
+            768
+          ],
+          "colorspace": "sRGB",
+          "sha256": "a7b7ab5280b16646c1af4db611a44e788d882978a8ed2481d27a7d79f0c10993"
+        },
+        {
+          "name": "pig_R0_normal",
+          "size": [
+            768,
+            768
+          ],
+          "colorspace": "Non-Color",
+          "sha256": "ef196be2ba5739581690313cdf7ae1151814ef6bb42776d010375d08112a76b1"
+        }
+      ]
+    },
+    "R1": {
+      "mesh_sha256": "f843afd82de2b11b8d71acda320eb28850b0d0db63257a83715d8ee305552f87",
+      "vertices": 233,
+      "polygons": 469,
+      "packed_images": [
+        {
+          "name": "pig_R1_diffuse",
+          "size": [
+            256,
+            256
+          ],
+          "colorspace": "sRGB",
+          "sha256": "4b00e0cfdcd54f72ea3b66b7c3ec1657bb0cc10f0a8f4c181eefe5c3bd8a24f8"
+        },
+        {
+          "name": "pig_R1_normal",
+          "size": [
+            256,
+            256
+          ],
+          "colorspace": "Non-Color",
+          "sha256": "0c3848ff53f07005abfa7e7a05c3b4b8016233ab92af607475e175f6b872f446"
+        }
+      ]
+    },
+    "rig_sha256": "dc4ce2e0120de88cb1f80827f8d17a40f49d3aa51d84e1bb275cae01b32df560",
+    "bone_count": 25,
+    "actions": {
+      "alert": "733cc3e1ba654594ff35d1c22ad2ef8cfe38be4f01d5c2a6d779d53a853e17e9",
+      "alert_display": "c9aab3dc598cb0e74229f168cc45aac95e6afa2f4b81fa2e65c9e9e8278f3b2c",
+      "charge": "ae07b0963f914871685f8b976afcaf8ea0d7e76803454adb0a7b119fe4e90127",
+      "death": "9d771ecf69e89cfecf41d32e2dbf87054855fbf8d97cab17f3cc67f902243c58",
+      "drink": "5f3d9b0683cc68e5336d3533fcb584f14afc204160c6a38f6234fa2b630e51dc",
+      "forage_step": "88a38d7848b6727de903108fddcf55c44f288b0baba487687d5ea62e74fb419e",
+      "hurt": "917a3965cde14f1b4c137cac3aa3449924fcf5b002e3facd4b91aa6b922c5929",
+      "idle": "b9f64042b7fdd4a890b2b807db7b50f8cbd527c5a88f745b5a7c155b1b7699c9",
+      "rest": "d0008730c6001b2a28566d2ac96391504bac0c2d295ce034be431b1ce6e7ac89",
+      "rise": "0e380fc93e88eeeac8e99cd4633b85a2b1a03a3ab906fa60d46cda22a9d675fc",
+      "root_dig": "eb87ac8cfb5183518f371d35bad31ae1946f12d3f49e7319f5e85abca2a7bfbe",
+      "root_soil": "4729a39282c76a215ea9852c537933fa85b824123306fb68d4859f7aeac39a1d",
+      "run": "42e9ff2dbe2db4c727504cd6bc7cb0213dbadbf19c74c2c82de81308b15224da",
+      "trot": "8644bd19971b76d8928c458abceed05812f7ff0d1b6dfc3a0e0dba9072761ee6",
+      "walk": "f0a2acf3862b85accbf9592f297e01d331121af564887b4da4d2b94267825486"
+    },
+    "nla": [
+      [
+        "alert",
+        true,
+        [
+          [
+            "alert",
+            "alert",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "alert_display",
+        true,
+        [
+          [
+            "alert_display",
+            "alert_display",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "charge",
+        true,
+        [
+          [
+            "charge",
+            "charge",
+            1.0,
+            25.0,
+            1.0,
+            25.0
+          ]
+        ]
+      ],
+      [
+        "death",
+        true,
+        [
+          [
+            "death",
+            "death",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "drink",
+        true,
+        [
+          [
+            "drink",
+            "drink",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "forage_step",
+        true,
+        [
+          [
+            "forage_step",
+            "forage_step",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "hurt",
+        true,
+        [
+          [
+            "hurt",
+            "hurt",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "idle",
+        true,
+        [
+          [
+            "idle",
+            "idle",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "rest",
+        true,
+        [
+          [
+            "rest",
+            "rest",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "rise",
+        true,
+        [
+          [
+            "rise",
+            "rise",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "root_dig",
+        true,
+        [
+          [
+            "root_dig",
+            "root_dig",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "root_soil",
+        true,
+        [
+          [
+            "root_soil",
+            "root_soil",
+            1.0,
+            65.0,
+            1.0,
+            65.0
+          ]
+        ]
+      ],
+      [
+        "run",
+        true,
+        [
+          [
+            "run",
+            "run",
+            1.0,
+            25.0,
+            1.0,
+            25.0
+          ]
+        ]
+      ],
+      [
+        "trot",
+        true,
+        [
+          [
+            "trot",
+            "trot",
+            1.0,
+            33.0,
+            1.0,
+            33.0
+          ]
+        ]
+      ],
+      [
+        "walk",
+        true,
+        [
+          [
+            "walk",
+            "walk",
+            1.0,
+            49.0,
+            1.0,
+            49.0
+          ]
+        ]
+      ]
+    ]
+  },
+  "repository_source_path": "assets/blender/fauna/Piglet_MOBILE_EDITABLE.blend",
+  "repository_transport_paths": [
+    "assets/blender/fauna/Piglet_MOBILE_EDITABLE.blend.part01",
+    "assets/blender/fauna/Piglet_MOBILE_EDITABLE.blend.part02",
+    "assets/blender/fauna/Piglet_MOBILE_EDITABLE.blend.parts.json"
+  ],
+  "source_parts_manifest": "assets/blender/fauna/Piglet_MOBILE_EDITABLE.blend.parts.json"
+}

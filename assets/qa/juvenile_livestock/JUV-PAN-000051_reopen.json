@@ -1,0 +1,44 @@
+{
+  "id": "JUV-PAN-000051",
+  "file": "Lamb_RIGGED.blend",
+  "sha256": "b70d8712c6b14985475d1bd88aece71cb5b7749e6851abda2105e41fefd1dbf9",
+  "tiers": {
+    "MASTER": {
+      "vertices": 143426,
+      "polygons": 143660
+    },
+    "HQ": {
+      "vertices": 3948,
+      "polygons": 7794
+    },
+    "R0": {
+      "vertices": 754,
+      "polygons": 1467
+    },
+    "R1": {
+      "vertices": 210,
+      "polygons": 414
+    }
+  },
+  "bones": 25,
+  "clips": [
+    "alert",
+    "climb_step",
+    "death",
+    "drink",
+    "graze_walk",
+    "hop",
+    "hurt",
+    "idle",
+    "ledge_step",
+    "listen",
+    "rest",
+    "rise",
+    "run",
+    "trot",
+    "walk"
+  ],
+  "packed_images": 8,
+  "status": "BLENDER_SOURCE_REOPEN_PASS",
+  "scope": "Completed four-tier full master reopened in authoring; full master retained separately, not in compact delivery."
+}

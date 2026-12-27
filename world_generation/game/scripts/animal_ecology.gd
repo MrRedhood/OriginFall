@@ -1,0 +1,745 @@
+class_name OriginFallAnimalEcology
+extends RefCounted
+## Sparse offline ecology for nonhuman animals only. Rendering and OriginAI
+## do not own authoritative state. Fixed simulation ticks are 4 seconds.
+const SCHEMA:=1
+const TICK_SECONDS:=4
+const DAY_TICKS:=21600
+const TILE_M:=512.0
+const MAX_PATCHES:=512
+const MAX_ENTITIES:=4096
+const MAX_PLANT_SOURCES:=128
+const MAX_FILE_BYTES:=24000000
+var world
+var plants # OriginFallPlantEcology: optional during isolated animal tests
+var lifecycle # OriginFallAnimalLifecycle module; configured before execution
+const LifecycleModule=preload("res://game/scripts/animal_lifecycle.gd")
+var profiles:Dictionary={}
+var entities:Dictionary={}
+var patches:Dictionary={}
+var plant_locations:Dictionary={}
+var active:Dictionary={}
+var occupants:Dictionary={}
+var managed_receipts:Dictionary={}
+var managed_feed:Dictionary={}
+var tick:=0
+var cursor:=0
+var pending:Array=[]
+var managed_counter:=0
+var birth_counter:=0
+var test_mode:=false
+var event_counts:Dictionary={"births":0,"deaths":0,"attacks":0,"feeding":0,"drinking":0,"travel":0}
+var juvenile_assets:Dictionary={}
+var juvenile_growth:Dictionary={}
+var capacity_rejections:=0
+var plant_weather_day:=0
+var plant_weather_cursor:=0
+var plant_weather_ids:Array=[]
+var birth_events:Dictionary={}
+var wood_harvested:=0
+var fast_day:=0
+var fast_order:Array=[]
+var fast_cursor:=0
+var fast_fraction:=1.0
+var profile_digest:=""
+
+func initialize(w,plant_engine=null,life_engine=null,synthetic:bool=false)->bool:
+	world=w;plants=plant_engine;lifecycle=life_engine if life_engine!=null else LifecycleModule.new();test_mode=synthetic
+	var data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/animal_species.json"))
+	if not data is Dictionary or data.get("schema_version",0)!=SCHEMA:return false
+	profiles.clear()
+	for row in data.records:
+		profiles[row.id]=row
+	var variants=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/juvenile_model_bindings.json")) if FileAccess.file_exists("res://game/data/juvenile_model_bindings.json") else {}
+	if profiles.size()!=156:return false
+	var variant_records:Dictionary=variants.get("variants",{}) if variants is Dictionary else {}
+	if FileAccess.file_exists("res://game/data/juvenile_growth_scales.json"):
+		var scales=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/juvenile_growth_scales.json"))
+		if scales is Dictionary:juvenile_growth=scales.get("models",{})
+	var overlay:Dictionary={}
+	for model_id in variant_records:
+		var row:Dictionary=variant_records[model_id]
+		var adult:String=row.get("adult_species_id","")
+		if not profiles.has(adult) or model_id!="JUV-"+adult:continue
+		var baby:Dictionary=profiles[adult].duplicate(true);baby.id=model_id;baby.model_stage="juvenile"
+		data.records.append(baby);juvenile_assets[adult]={"id":model_id}
+		overlay[baby.species_key]=model_id
+	var life_text:=FileAccess.get_file_as_string("res://game/data/animal_lifecycle_profiles.json")
+	profile_digest=life_text.sha256_text()
+	var life_data=JSON.parse_string(life_text)
+	if lifecycle==null or not life_data is Dictionary:return false
+	return bool(lifecycle.configure(data,life_data,overlay).get("ok",false))
+
+func tile(lat:float,lon:float)->Vector2i:
+	var row:=clampi(floori((lat+PI/2)*world.RADIUS_M/TILE_M),0,floori(PI*world.RADIUS_M/TILE_M))
+	var row_lat:float=minf(PI/2,-PI/2+(row+.5)*TILE_M/world.RADIUS_M)
+	var cols:=maxi(1,roundi(TAU*world.RADIUS_M*maxf(.00000001,cos(row_lat))/TILE_M))
+	return Vector2i(row,posmod(floori(fposmod(lon+PI,TAU)/TAU*cols),cols))
+
+func tile_geo(t:Vector2i,u:float=.5,v:float=.5)->Array[float]:
+	var lat:float=clampf(-PI/2+(t.x+u)*TILE_M/world.RADIUS_M,-PI/2,PI/2)
+	var row_lat:float=minf(PI/2,-PI/2+(t.x+.5)*TILE_M/world.RADIUS_M)
+	var cols:=maxi(1,roundi(TAU*world.RADIUS_M*maxf(.00000001,cos(row_lat))/TILE_M))
+	return [lat,(t.y+v)*TAU/cols-PI]
+
+func key(t:Vector2i)->String:return "%d:%d"%[t.x,t.y]
+func _tile_key(lat:float,lon:float)->String:return key(tile(lat,lon))
+func _hash(s:String)->int:
+	var h:=5381
+	for i in range(s.length()):h=posmod((h^(s.unicode_at(i)+31))*48271+104729,2147483647)
+	return h
+func _rand(id:String,salt:int)->float:
+	var h:=_hash("%s/%s/%s/%s"%[world.world_seed,id,tick,salt])
+	return float(h)/2147483647.0
+
+func native_candidates(lat:float,lon:float)->Array[String]:
+	var result:Array[String]=[]
+	var s:Dictionary=world.sample(lat,lon,180)
+	var r:Dictionary=world.field(world.cell(lat,lon))
+	for x in world.habitat.eligible(s,r):
+		var id:="FAU-%06d"%int(x)
+		if profiles.has(id) and _domain_ok(profiles[id],s,true):result.append(id)
+	# Fictional life only in matching fictional region or biome-specific water.
+	var landform:int=s.get("landform_id",0)
+	for id in profiles:
+		var p:Dictionary=profiles[id]
+		if not p.fictional:continue
+		var found:=false
+		for entry in p.habitat_profiles:
+			if int(entry)==landform:found=true;break
+		if not found or not _domain_ok(p,s,true):continue
+		if s.temp<-22 and landform not in [45,46]:continue
+		if s.height>4500 and landform not in [45,51]:continue
+		result.append(id)
+	if s.water=="none" and s.temp>=8 and s.temp<=36 and s.moisture>.25 and not s.get("vegetation_pool",[]).is_empty():
+		result.append("PAN-000034");result.append("PAN-000060")
+	if s.water in ["river","freshwater lake","oasis pool"] and s.get("water_depth_m",0.0)>.4:result.append("PAN-000059")
+	result.sort()
+	return result
+
+func _domain_ok(p:Dictionary,s:Dictionary,for_spawn:bool=false)->bool:
+	var w:String=s.water
+	var d:String=p.domain
+	if d=="marine":return w=="ocean"
+	if d=="freshwater":return w in ["river","freshwater lake","oasis pool"]
+	if d=="amphibious":
+		if w=="thermal spring" or w=="saline lake":return false
+		# Marine birds and mammals have true marine/coastal habitat restrictions.
+		if p.id in ["FAU-000072","FAU-000074"]:return true
+		return w!="ocean"
+	if d=="flyer":return not for_spawn or w=="none"
+	return w=="none"
+
+func activate_region(lat:float,lon:float)->int:
+	# Explicit simulation interest request. Materialization reveals seeded
+	# baseline cohorts once; a revisit never resets killed animals or stock.
+	var new_active:Dictionary={}
+	for z in range(-1,2):
+		for x in range(-1,2):
+			var p:Array=world.geodesic(lat,lon,x*TILE_M,z*TILE_M)
+			var t:=tile(p[0],p[1])
+			if _ensure_patch(t):new_active[key(t)]=true
+	active=new_active
+	return active.size()
+
+func _ensure_patch(t:Vector2i,materialize:bool=true)->bool:
+	var k:=key(t)
+	if patches.has(k):
+		if not materialize or patches[k].generated:return true
+		patches[k].generated=true
+		return _populate_patch(t,k)
+	if patches.size()>=MAX_PATCHES:
+		capacity_rejections+=1;return false
+	var geo:=tile_geo(t)
+	var site:Dictionary=world.sample(geo[0],geo[1],180)
+	var water:bool=site.water!="none"
+	# Aquatic microorganisms/plankton are a separate finite local reservoir;
+	# terrestrial herbivores never eat a generic patch stock.
+	var capacity:=int(500+1500*site.moisture) if water else 0
+	patches[k]={"key":k,"row":t.x,"col":t.y,"plankton":capacity,"plankton_initial":capacity,"plankton_capacity":capacity,"plankton_regenerated":0,"plankton_consumed":0,"last_regen_tick":tick,"generated":materialize,"plant_ids":[]}
+	if not materialize:return true
+	return _populate_patch(t,k)
+
+func _populate_patch(t:Vector2i,k:String)->bool:
+	var geo:=tile_geo(t)
+	var site:Dictionary=world.sample(geo[0],geo[1],180)
+	if site.water=="none" and plants!=null:_materialize_patch_plants(t,k)
+	if test_mode:return true
+	# Separate named native profiles are selected from real sample eligibility.
+	# Same seed, tile and slot produce the same cohort before any camera visits.
+	for slot in range(8):
+		if entities.size()>=MAX_ENTITIES:capacity_rejections+=1;break
+		var rid:="W:%s:%s:%d"%[world.world_seed,k,slot]
+		var rng:=RandomNumberGenerator.new();rng.seed=_hash(rid)
+		var p:=tile_geo(t,rng.randf_range(.08,.92),rng.randf_range(.08,.92))
+		var pool:=native_candidates(p[0],p[1])
+		if pool.is_empty():continue
+		var chosen:String=pool[rng.randi_range(0,pool.size()-1)]
+		var pr:Dictionary=profiles[chosen]
+		var chance:=.60
+		if pr.diet=="predator":chance=.24
+		if pr.mass>500:chance*=.7
+		if rng.randf()>chance:continue
+		if chosen=="FAU-000029" and rng.randf()<.18:chosen="PAN-000054";pr=profiles[chosen]
+		var actor:=_new_actor(rid,pr,p[0],p[1],"",rng)
+		_add_actor(actor)
+	return true
+
+func _materialize_patch_plants(t:Vector2i,k:String)->void:
+	# Actual stable PLANT rows already produced by the geography sampler.
+	# Only a bounded subset is materialized per ecology patch, never based on FPS.
+	var g:=tile_geo(t)
+	var view=world.render_snapshot();view.set_anchor(g[0],g[1])
+	var candidates:Array=[]
+	for z in range(-1,1):
+		for x in range(-1,1):
+			for item in view.natural_instances(Vector2i(x,z),180):
+				if not str(item.id).begins_with("PLANT:"):continue
+				if not item.has("lat"):continue
+				candidates.append(item)
+	candidates.sort_custom(func(a,b):return str(a.id)<str(b.id))
+	for item in candidates:
+		if patches[k].plant_ids.size()>=MAX_PLANT_SOURCES:break
+		register_plant(item)
+
+func register_plant(item:Dictionary)->bool:
+	if plants==null or not str(item.get("id","")).begins_with("PLANT:") or not item.has("lat"):return false
+	var id:String=item.id
+	if plant_locations.has(id):return true
+	var lat:float=item.lat;var lon:float=item.lon
+	var k:=_tile_key(lat,lon)
+	if not patches.has(k):
+		if not _ensure_patch(tile(lat,lon),false):return false
+	if patches[k].plant_ids.size()>=MAX_PLANT_SOURCES:return false
+	var s:Dictionary=world.sample(lat,lon,180)
+	var habitat_data:Dictionary={"temperature_c":s.temp,"humidity":s.get("soil_moisture",s.moisture),"water":s.water,"landform_id":s.get("landform_id",0),"latitude":lat,"longitude":lon,"soil_fertility":s.get("soil_fertility",.4)}
+	if not plants.register_initial(id,item.asset,habitat_data,false):return false
+	plant_locations[id]={"lat":lat,"lon":lon,"asset":item.asset,"tile":k}
+	patches[k].plant_ids.append(id)
+	return true
+
+func _new_actor(id:String,pr:Dictionary,lat:float,lon:float,owner:String,rng:RandomNumberGenerator,juvenile:bool=false,sex_hint:String="")->Dictionary:
+	juvenile=juvenile or "juvenile" in str(pr.model_stage)
+	var actor:Dictionary={"id":id,"species_id":pr.id,"species_key":pr.species_key,"model_id":pr.id,"lat":lat,"lon":lon,"home_lat":lat,"home_lon":lon,"bearing":rng.randf_range(0,TAU),"tile":_tile_key(lat,lon),"health":1000,"hunger":rng.randi_range(120,660),"thirst":rng.randi_range(30,360),"fatigue":rng.randi_range(0,470),"action":"idle","alive":true,"carcass_remaining":0,"carcass_created":0,"carcass_consumed":0,"owner":owner,"represented_count":rng.randi_range(4,12) if pr.group_visual and pr.id!="PAN-000060" else 1,"goal_id":"","last_action_tick":tick,"age_days":0 if juvenile else 365,"life_stage":"juvenile" if juvenile else "adult","mother_id":"","father_id":""}
+	if lifecycle!=null:
+		if not juvenile:actor.erase("age_days")
+		actor=lifecycle.initialize(actor,pr,tick/DAY_TICKS,sex_hint)
+	if juvenile and not actor.has("lifecycle"):actor.age_days=0;actor.life_stage="juvenile"
+	return actor
+
+func _add_actor(a:Dictionary)->void:
+	entities[a.id]=a
+	if not occupants.has(a.tile):occupants[a.tile]={}
+	occupants[a.tile][a.id]=true
+
+func _reindex()->void:
+	occupants.clear()
+	for id in entities:
+		var a:Dictionary=entities[id]
+		if not occupants.has(a.tile):occupants[a.tile]={}
+		occupants[a.tile][id]=true
+
+func _nearby(a:Dictionary,range_m:float)->Array:
+	var result:Array=[]
+	var keys:Dictionary={}
+	for z in range(-1,2):
+		for x in range(-1,2):
+			var p:Array=world.geodesic(a.lat,a.lon,x*TILE_M,z*TILE_M)
+			keys[_tile_key(p[0],p[1])]=true
+	for k in keys:
+		for id in occupants.get(k,{}):
+			if id==a.id:continue
+			var b:Dictionary=entities[id]
+			var d:float=world.distance_m(a.lat,a.lon,b.lat,b.lon)
+			if d<=range_m:result.append({"id":id,"distance":d})
+	result.sort_custom(func(x,y):return x.distance<y.distance if x.distance!=y.distance else str(x.id)<str(y.id))
+	return result
+
+func _bearing(a:Dictionary,lat:float,lon:float)->float:
+	var d:=fposmod(lon-a.lon+PI,TAU)-PI
+	return atan2(sin(d)*cos(lat),cos(a.lat)*sin(lat)-sin(a.lat)*cos(lat)*cos(d))
+
+func _move(a:Dictionary,pr:Dictionary,bearing:float,fast:bool,action:String)->bool:
+	var speed:float=(pr.run_mps if fast else pr.walk_mps)
+	if a.life_stage=="juvenile":speed*=.65
+	speed*=clampf(a.health/1000.0,.25,1.0)
+	var dist:=speed*TICK_SECONDS
+	for turn in [0.0,.55,-.55,1.1,-1.1,PI]:
+		var b:float=bearing+turn
+		var p:Array=world.geodesic(a.lat,a.lon,dist*sin(b),dist*cos(b))
+		var mid:Array=world.geodesic(a.lat,a.lon,dist*.5*sin(b),dist*.5*cos(b))
+		if not _domain_ok(pr,world.sample(p[0],p[1],180+tick/DAY_TICKS)) or not _domain_ok(pr,world.sample(mid[0],mid[1],180+tick/DAY_TICKS)):continue
+		var next:=_tile_key(p[0],p[1])
+		if next!=a.tile:
+			# Moving across an unmaterialized boundary reveals that patch's
+			# deterministic baseline. No loss or teleportation if budget/cap.
+			if not _ensure_patch(tile(p[0],p[1])):continue
+			occupants[a.tile].erase(a.id)
+			if not occupants.has(next):occupants[next]={}
+			occupants[next][a.id]=true
+			a.tile=next
+		a.lat=p[0];a.lon=p[1];a.bearing=b
+		a.action="swim" if pr.domain in ["marine","freshwater"] else "fly" if pr.domain=="flyer" and fast else action
+		a.fatigue=mini(1000,a.fatigue+(5 if fast else 2));event_counts.travel+=1
+		return true
+	a.action="idle";return false
+
+func _prey_ok(p:Dictionary,q:Dictionary,a:Dictionary,b:Dictionary)->bool:
+	if not b.alive or a.species_key==b.species_key or a.owner!="" or b.owner!="":return false
+	if p.diet!="predator" and p.diet!="omnivore":return false
+	var ratio:float=q.mass/maxf(p.mass,.01)
+	if ratio<.035 or ratio>2.0:return false
+	if p.domain in ["marine","freshwater"] and q.domain not in ["marine","freshwater","amphibious"]:return false
+	if p.domain=="land" and q.domain in ["marine","freshwater"]:return false
+	return true
+
+func _kill(a:Dictionary,reason:String)->void:
+	if not a.alive:return
+	a.alive=false;a.health=0;a.action="dead";a.goal_id=""
+	var pr:Dictionary=profiles[a.species_id]
+	a.carcass_created=maxi(1,int(pr.mass*(.5 if a.life_stage=="juvenile" else 1.0)*8))
+	a.carcass_remaining=a.carcass_created;a.carcass_consumed=0;a.death_reason=reason
+	event_counts.deaths+=a.represented_count
+
+func _refill_patch(p:Dictionary)->void:
+	var periods:=maxi(0,(tick-int(p.last_regen_tick))/16)
+	if periods==0:return
+	var added:=mini(p.plankton_capacity-p.plankton,periods*2)
+	p.plankton+=added;p.plankton_regenerated+=added;p.last_regen_tick+=periods*16
+
+func _nearest_forage(a:Dictionary,pr:Dictionary)->Dictionary:
+	if plants==null:return {}
+	var best:Dictionary={};var best_d:=INF
+	for id in patches.get(a.tile,{}).get("plant_ids",[]):
+		if not plant_locations.has(id):continue
+		var v:Dictionary=plants.view(id)
+		# Actual acceptance is authoritative in consume_forage; query state
+		# only narrows movement targets so a barren plant isn't an infinite loop.
+		if v.is_empty() or v.stage!="mature" or (v.get("nectar",0) if pr.forage_kind=="nectar" else v.get("edible",0))<=0:continue
+		var pp:Dictionary=plants.profiles.get(v.asset,{})
+		if pr.forage_kind!="any_plant" and not pr.forage_kind in pp.get("diets",[]):continue
+		var loc:Dictionary=plant_locations[id];var d:float=world.distance_m(a.lat,a.lon,loc.lat,loc.lon)
+		if d<best_d and d<240.0:best_d=d;best={"id":id,"lat":loc.lat,"lon":loc.lon,"distance":d}
+	return best
+
+func _feed(a:Dictionary,pr:Dictionary,near:Array)->bool:
+	if a.owner!="" and managed_feed.get(a.owner,0)>0:
+		var take:=mini(int(managed_feed[a.owner]),maxi(1,int(pr.mass/8.0)+1))
+		managed_feed[a.owner]-=take;a.hunger=maxi(0,a.hunger-120);a.action="eat";event_counts.feeding+=1;return true
+	if pr.diet in ["predator","omnivore","scavenger"]:
+		for row in near:
+			var b:Dictionary=entities[row.id]
+			if b.alive or b.carcass_remaining<=0 or a.id==b.id:continue
+			if row.distance<=maxf(2.5,sqrt(pr.mass)*.16):
+				var take:=mini(int(b.carcass_remaining),maxi(1,int(pr.mass/5.0)+1))
+				b.carcass_remaining-=take;b.carcass_consumed+=take;a.hunger=maxi(0,a.hunger-160);a.action="eat";event_counts.feeding+=1;return true
+			_move(a,pr,_bearing(a,b.lat,b.lon),false,"walk");return true
+	if pr.diet in ["predator","omnivore"] and a.owner=="":
+		for row in near:
+			var b:Dictionary=entities[row.id];var q:Dictionary=profiles[b.species_id]
+			if not _prey_ok(pr,q,a,b):continue
+			a.goal_id=b.id
+			if row.distance<=maxf(2.5,sqrt(pr.mass)*.15):
+				a.action="attack";b.health=maxi(0,b.health-maxi(35,int(sqrt(pr.mass)*12)))
+				event_counts.attacks+=1
+				if b.health==0:_kill(b,"predation")
+			else:_move(a,pr,_bearing(a,b.lat,b.lon),true,"run")
+			return true
+	if pr.domain in ["marine","freshwater"] and pr.diet in ["filter","grazer","omnivore","detritivore","insect_or_nectar"]:
+		var p:Dictionary=patches[a.tile];_refill_patch(p)
+		if p.plankton>0:
+			var take:=mini(int(p.plankton),maxi(1,int(pr.mass/10.0)+1))
+			p.plankton-=take;p.plankton_consumed+=take;a.hunger=maxi(0,a.hunger-95);a.action="eat";event_counts.feeding+=1;return true
+	if pr.diet in ["grazer","omnivore","detritivore","insect_or_nectar"] and plants!=null:
+		var target:=_nearest_forage(a,pr)
+		if not target.is_empty():
+			a.goal_id=target.id
+			if target.distance<=maxf(3.0,sqrt(pr.mass)*.16):
+				var request:=maxi(1,int(pr.mass/10.0)+1)
+				var taken:int=plants.consume_forage(target.id,request,pr.get("forage_kind","any_plant"))
+				if taken>0:
+					a.hunger=maxi(0,a.hunger-maxi(1,roundi(95.0*taken/request)));a.action="eat";event_counts.feeding+=1;return true
+			else:
+				_move(a,pr,_bearing(a,target.lat,target.lon),false,"walk");return true
+	return false
+
+func _drink(a:Dictionary,pr:Dictionary,s:Dictionary)->bool:
+	if pr.domain in ["marine","freshwater"]:
+		a.thirst=maxi(0,a.thirst-30);return false
+	if s.water in ["river","freshwater lake","oasis pool"] or s.get("freshwater_distance_m",INF)<5:
+		a.thirst=maxi(0,a.thirst-220);a.action="drink";event_counts.drinking+=1;return true
+	var best:float=s.get("freshwater_distance_m",INF);var chosen:=INF
+	for j in range(8):
+		var b:=j*TAU/8
+		var p:Array=world.geodesic(a.lat,a.lon,80*sin(b),80*cos(b))
+		var f:Dictionary=world.sample(p[0],p[1],180+tick/DAY_TICKS)
+		var d:float=f.get("freshwater_distance_m",INF)
+		if d<best:best=d;chosen=b
+	if chosen!=INF:_move(a,pr,chosen,false,"walk");return true
+	return false
+
+func _update_actor(a:Dictionary)->void:
+	if not a.alive:return
+	var pr:Dictionary=profiles[a.species_id]
+	var is_active:=active.has(a.tile)
+	a.action="idle";a.goal_id="";a.last_action_tick=tick
+	# Fixed-clock fractional needs: no frame-dependent metabolism.
+	var food_rate:int=1400 if pr.mass<1 else 1050 if pr.mass>200 else 820
+	var water_rate:int=350 if pr.species_key in ["wild_20","wild_21","dunewalker_strider"] else 1050
+	if pr.domain in ["marine","freshwater"]:water_rate=0
+	if a.life_stage=="juvenile":food_rate=int(food_rate*1.22);water_rate=int(water_rate*1.15)
+	var fq:int=int(a.get("food_remainder",0))+food_rate
+	var wq:int=int(a.get("water_remainder",0))+water_rate
+	a.hunger=mini(1000,int(a.hunger)+fq/DAY_TICKS);a.food_remainder=posmod(fq,DAY_TICKS)
+	a.thirst=mini(1000,int(a.thirst)+wq/DAY_TICKS);a.water_remainder=posmod(wq,DAY_TICKS)
+	if (a.hunger>=1000 or a.thirst>=1000) and tick%15==0:a.health=maxi(0,a.health-2)
+	if a.health==0:_kill(a,"deprivation");return
+	# Lifecycle daily updates use one authoritative day boundary per entity.
+	if lifecycle!=null and tick>0 and tick%DAY_TICKS==0:_lifecycle_update(a,pr,tick/DAY_TICKS)
+	if not a.alive:return
+	# Offscreen materialized entities still incur essential needs. Sparse
+	# detailed work is reduced offscreen, not silently deleted.
+	if not is_active and tick%8!=0:
+		a.fatigue=maxi(0,a.fatigue-8);a.action="rest";return
+	var near:=_nearby(a,180)
+	for row in near:
+		var b:Dictionary=entities[row.id]
+		if not b.alive:continue
+		var q:Dictionary=profiles[b.species_id]
+		if q.diet=="predator" and b.owner=="" and row.distance<55 and _prey_ok(q,pr,b,a):
+			if pr.can_attack and pr.mass>q.mass*2 and row.distance<5:
+				a.action="attack";b.health=maxi(0,b.health-80);event_counts.attacks+=1
+				if b.health==0:_kill(b,"defense")
+			else:_move(a,pr,_bearing(a,b.lat,b.lon)+PI,true,"flee")
+			return
+	var s:Dictionary=world.sample(a.lat,a.lon,180+tick/DAY_TICKS)
+	if a.thirst>480 and _drink(a,pr,s):return
+	if a.hunger>320 and _feed(a,pr,near):return
+	if a.fatigue>620 or _rand(a.id,11)<.12:
+		a.fatigue=maxi(0,a.fatigue-30)
+		if a.hunger<650 and a.thirst<650:a.health=mini(1000,a.health+2)
+		a.action="rest";return
+	var distance:float=world.distance_m(a.lat,a.lon,a.home_lat,a.home_lon)
+	var b:float=_bearing(a,a.home_lat,a.home_lon) if distance>1100 else a.bearing+(_rand(a.id,12)-.5)*1.9
+	var fast:bool=_rand(a.id,13)<.06
+	_move(a,pr,b,fast,"run" if fast else "walk")
+
+func _life_input(actor:Dictionary)->Dictionary:
+	var x:=actor.duplicate(true)
+	x.wellbeing={"health":float(actor.health)/10.0,"nutrition":float(1000-actor.hunger)/10.0,"hydration":float(1000-actor.thirst)/10.0}
+	x.available_food=float(1000-actor.hunger)/10.0
+	x.available_water=float(1000-actor.thirst)/10.0
+	x.cell_key=actor.tile
+	return x
+
+func _apply_life(a:Dictionary,out:Dictionary)->void:
+	for k in ["lifecycle","model_id","species_id","species_key","sex","stage","life_stage","birth_day","age_days","represented_count","management"]:
+		if out.has(k):a[k]=out[k]
+
+func _lifecycle_update(a:Dictionary,pr:Dictionary,day:int)->void:
+	var actor:=_life_input(a)
+	var partner:Dictionary={}
+	for row in _nearby(a,60):
+		var other:Dictionary=_life_input(entities[row.id])
+		if lifecycle.eligible_pair(actor,other,pr,day):
+			partner=other;break
+	var result:Dictionary=lifecycle.daily_update(actor,pr,day,partner)
+	if not result.get("ok",false):return
+	_apply_life(a,result.actor)
+	a.hunger=mini(1000,int(a.hunger)+ceili(float(result.get("extra_food_cost",0))*10))
+	a.thirst=mini(1000,int(a.thirst)+ceili(float(result.get("extra_water_cost",0))*10))
+	if not result.get("death_proposal",{}).is_empty():_kill(a,"old age");return
+	for proposal in result.get("birth_proposals",[]):
+		_commit_birth(a,pr,proposal,day)
+
+func _commit_birth(parent:Dictionary,pr:Dictionary,proposal:Dictionary,day:int)->bool:
+	if not parent.alive:return false
+	var event_id:String=proposal.get("event_id","")
+	var children:Array=proposal.get("offspring",[])
+	if event_id.is_empty() or birth_events.has(event_id) or children.is_empty() or children.size()>6 or entities.size()+children.size()>MAX_ENTITIES:return false
+	var food:=ceili(float(proposal.get("birth_food_cost",0))*10)
+	var water:=ceili(float(proposal.get("birth_water_cost",0))*10)
+	if parent.hunger+food>1000 or parent.thirst+water>1000:return false
+	var proposed:Array[Dictionary]=[]
+	for i in range(children.size()):
+		var spec:Dictionary=children[i]
+		var canonical:String=spec.get("species_id",pr.id)
+		if not profiles.has(canonical) or profiles[canonical].species_key!=parent.species_key:return false
+		var id:="B:%s:%s:%d"%[world.world_seed,event_id,i]
+		if entities.has(id):return false
+		var rng:=RandomNumberGenerator.new();rng.seed=_hash(id)
+		var child:=_new_actor(id,profiles[canonical],parent.lat,parent.lon,parent.owner,rng,true,spec.sex)
+		child.erase("lifecycle")
+		child.mother_id=parent.id if parent.sex=="female" else proposal.get("partner_id","")
+		child.father_id=parent.id if parent.sex=="male" else proposal.get("partner_id","")
+		child.age_days=0;child.life_stage="juvenile";child.birth_day=day
+		child.model_id=spec.model_id;child.species_id=canonical;child.represented_count=spec.represented_count
+		child.hunger=250;child.thirst=170;child.fatigue=300
+		child=lifecycle.initialize(child,profiles[canonical],day,spec.sex)
+		if not lifecycle.validate_actor(child):return false
+		proposed.append(child)
+	# Atomic within one authorized simulation operation: validate before any
+	# registry/cost mutation, persist acknowledgement with admission and IDs.
+	var ack:Dictionary=lifecycle.acknowledge_birth(parent,event_id,proposed.size(),day)
+	if ack.get("lifecycle",{}).get("last_ack_event_id","")!=event_id:return false
+	_apply_life(parent,ack);parent.hunger+=food;parent.thirst+=water
+	birth_events[event_id]=proposed.size()
+	for child in proposed:
+		_add_actor(child);birth_counter+=1;event_counts.births+=int(child.represented_count)
+	return true
+
+func admit_managed(receipt:String,model_id:String,lat:float,lon:float,count:int,feed_units:int)->Array[String]:
+	# Explicit validated adapter boundary for future husbandry. No domestic
+	# animal appears in the founder scenario without a stock admission receipt.
+	var result:Array[String]=[]
+	if receipt.is_empty() or managed_receipts.has(receipt) or count<1 or count>20 or feed_units<0 or not profiles.has(model_id):return result
+	var p:Dictionary=profiles[model_id]
+	if p.management!="managed" or entities.size()+count>MAX_ENTITIES:return result
+	if not _domain_ok(p,world.sample(lat,lon,180),true) or not _ensure_patch(tile(lat,lon),false):return result
+	managed_receipts[receipt]=true;managed_feed[receipt]=feed_units
+	for i in range(count):
+		managed_counter+=1
+		var id:="M:%s:%d"%[world.world_seed,managed_counter]
+		var rng:=RandomNumberGenerator.new();rng.seed=_hash(id)
+		var a:=_new_actor(id,p,lat,lon,receipt,rng)
+		_add_actor(a);result.append(id)
+	return result
+
+func create_test_actor(model_id:String,lat:float,lon:float,sex:String="female")->String:
+	if not test_mode or not profiles.has(model_id) or entities.size()>=MAX_ENTITIES:return ""
+	var p:Dictionary=profiles[model_id]
+	if not _domain_ok(p,world.sample(lat,lon,180)) or not _ensure_patch(tile(lat,lon),false):return ""
+	managed_counter+=1
+	var id:="T:%s:%d"%[world.world_seed,managed_counter]
+	var rng:=RandomNumberGenerator.new();rng.seed=_hash(id)
+	var a:=_new_actor(id,p,lat,lon,"",rng,false,sex)
+	_add_actor(a);return id
+
+func advance_to(target_tick:int,budget:int)->Dictionary:
+	var work:=0
+	if fast_day>0:return {"tick":tick,"work":0,"pending":fast_order.size()-fast_cursor,"blocked":"day_advance"}
+	if target_tick<=tick or budget<=0:return {"tick":tick,"work":0,"pending":pending.size()-cursor}
+	var max_target:=mini(target_tick,tick+1024)
+	while tick<max_target and work<budget:
+		if plants!=null and (plants.clock<tick/DAY_TICKS or plants.pending):
+			var day_target:int=tick/DAY_TICKS
+			if plant_weather_day<day_target:
+				if plant_weather_ids.is_empty():
+					plant_weather_ids=plant_locations.keys();plant_weather_ids.sort();plant_weather_cursor=0
+				while plant_weather_cursor<plant_weather_ids.size() and work<budget:
+					var loc:Dictionary=plant_locations[plant_weather_ids[plant_weather_cursor]]
+					var h:Dictionary=world.sample(loc.lat,loc.lon,180+day_target)
+					plants.update_habitat(plant_weather_ids[plant_weather_cursor],{"temperature_c":h.temp,"humidity":h.get("soil_moisture",h.moisture),"water":h.water,"suitable":true,"bloom":h.temp>5 and h.moisture>.18})
+					plant_weather_cursor+=1;work+=1
+				if plant_weather_cursor<plant_weather_ids.size():break
+				plant_weather_ids.clear();plant_weather_cursor=0;plant_weather_day=day_target
+			if work>=budget:break
+			var plant_step:Dictionary=plants.advance_budget(day_target,budget-work)
+			work+=int(plant_step.work)
+			if not plant_step.complete or work>=budget:break
+		if pending.is_empty():
+			# Deterministic sorted actor processing; newly introduced animals
+			# enter the next tick. Mid-tick saves retain this order and cursor.
+			pending=entities.keys();pending.sort();cursor=0
+			if pending.is_empty():tick+=1;work+=1;continue
+		while cursor<pending.size() and work<budget:
+			var id:String=pending[cursor];cursor+=1;work+=1
+			if entities.has(id):_update_actor(entities[id])
+		if cursor==pending.size():
+			pending.clear();cursor=0;tick+=1
+	return {"tick":tick,"work":work,"pending":pending.size()-cursor}
+
+func visible_snapshots(lat:float,lon:float,radius_m:float=450.0,limit:int=24)->Array[Dictionary]:
+	var result:Array[Dictionary]=[]
+	var a:={"id":"","lat":lat,"lon":lon}
+	for row in _nearby(a,minf(radius_m,650)):
+		var entity:Dictionary=entities[row.id]
+		if not entity.alive and entity.carcass_remaining<=0:continue
+		var copy:Dictionary=entity.duplicate(true)
+		copy.species_id=entity.model_id # exact visual asset, not taxon ID
+		copy.taxon_model_id=entity.species_id
+		var life:Dictionary=entity.get("lifecycle",{})
+		copy.juvenile_visual_available=life.get("juvenile_visual_available",false)
+		copy.juvenile_render_mode=life.get("juvenile_render_mode","adult")
+		copy.juvenile_visual_fallback=entity.life_stage=="juvenile" and not copy.juvenile_visual_available
+		copy.visual_scale=life.get("visual_scale",1.0)
+		copy.growth_progress=clampf(float(life.get("age_days",0))/maxf(1.0,float(life.get("maturity_days",1))),0,1)
+		copy.juvenile_growth_ratio=juvenile_growth.get(entity.model_id,{}).get("scale_to_adult_height",1.0)
+		copy.action_sequence=entity.last_action_tick if entity.action=="attack" else entity.action
+		result.append(copy)
+		if result.size()>=clampi(limit,1,64):break
+	return result
+
+func snapshot()->Dictionary:
+	return {"version":SCHEMA,"timing_version":2,"lifecycle_profile_sha256":profile_digest,"fast_day":fast_day,"fast_order":fast_order.duplicate(),"fast_cursor":fast_cursor,"fast_fraction":fast_fraction,"seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"tick":tick,"cursor":cursor,"pending":pending.duplicate(),"entities":entities.duplicate(true),"patches":patches.duplicate(true),"active":active.duplicate(true),"plant_locations":plant_locations.duplicate(true),"managed_receipts":managed_receipts.duplicate(true),"managed_feed":managed_feed.duplicate(true),"managed_counter":managed_counter,"birth_counter":birth_counter,"events":event_counts.duplicate(true),"test_mode":test_mode,"capacity_rejections":capacity_rejections,"birth_events":birth_events.duplicate(true),"wood_harvested":wood_harvested,"plant_weather_day":plant_weather_day,"plant_weather_cursor":plant_weather_cursor,"plant_weather_ids":plant_weather_ids.duplicate(),"plants":plants.snapshot() if plants!=null else {}}
+
+func _canonical(value):
+	if value is Dictionary:
+		var out:Dictionary={}
+		for k in value:out[k]=_canonical(value[k])
+		return out
+	if value is Array:
+		var out:Array=[]
+		for item in value:out.append(_canonical(item))
+		return out
+	if value is float and is_finite(value) and absf(value)<9007199254740992.0 and floorf(value)==value:return int(value)
+	return value
+
+func state_hash()->String:
+	return JSON.stringify(_canonical(snapshot()),"",true,true).sha256_text()
+
+func save(path:String)->Error:
+	var payload:=JSON.stringify(_canonical(snapshot()),"",true,true)
+	if payload.length()>MAX_FILE_BYTES:return ERR_OUT_OF_MEMORY
+	var tmp:=path+".tmp"
+	var file:=FileAccess.open(tmp,FileAccess.WRITE)
+	if file==null:return FileAccess.get_open_error()
+	file.store_string(JSON.stringify({"sha256":payload.sha256_text(),"payload":payload}));file.flush()
+	var error:=file.get_error();file.close()
+	if error!=OK:return error
+	return DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp),ProjectSettings.globalize_path(path))
+
+func restore(data:Dictionary)->bool:
+	if int(data.get("version",0))!=SCHEMA or int(data.get("timing_version",0))!=2 or data.get("lifecycle_profile_sha256","")!=profile_digest or data.get("seed","")!=str(world.world_seed) or data.get("atlas","")!=world.atlas_hash() or data.get("environment","")!=world.environment_hash():return false
+	if not data.get("entities") is Dictionary or not data.get("patches") is Dictionary or data.entities.size()>MAX_ENTITIES or data.patches.size()>MAX_PATCHES:return false
+	if not data.get("pending") is Array or not data.get("plant_locations") is Dictionary or data.plant_locations.size()>MAX_PATCHES*MAX_PLANT_SOURCES:return false
+	if data.get("tick",-1)<0 or data.get("cursor",-1)<0 or data.cursor>data.pending.size():return false
+	if not data.get("fast_order",[]) is Array or not data.get("birth_events",{}) is Dictionary or not data.get("plant_weather_ids",[]) is Array:return false
+	var fd:int=int(data.get("fast_day",0));var fc:int=int(data.get("fast_cursor",0));var fo:Array=data.get("fast_order",[])
+	var ff:float=data.get("fast_fraction",1.0)
+	if fd<0 or fc<0 or fc>fo.size() or fo.size()>MAX_ENTITIES or not is_finite(ff) or ff<=0 or ff>1:return false
+	if fd==0 and (fc!=0 or not fo.is_empty()):return false
+	if fd>0 and fd!=int(data.tick)/DAY_TICKS+1:return false
+	var fast_seen:Dictionary={}
+	for id in fo:
+		if not data.entities.has(id) or fast_seen.has(id):return false
+		fast_seen[id]=true
+	for event in data.birth_events:
+		if int(data.birth_events[event])<1 or int(data.birth_events[event])>6:return false
+	var seen:Dictionary={}
+	for id in data.pending:
+		if not data.entities.has(id) or seen.has(id):return false
+		seen[id]=true
+	for k in data.patches:
+		var p:Dictionary=data.patches[k]
+		if p.get("plankton",-1)<0 or p.plankton>p.plankton_capacity or p.plankton_initial+p.plankton_regenerated-p.plankton_consumed!=p.plankton:return false
+	for id in data.entities:
+		var a:Dictionary=data.entities[id]
+		if a.id!=id or not profiles.has(a.species_id) or not data.patches.has(a.tile):return false
+		if not is_finite(float(a.lat)) or not is_finite(float(a.lon)) or absf(a.lat)>PI/2 or absf(a.lon)>PI:return false
+		for field in ["health","hunger","thirst","fatigue"]:
+			if a[field]<0 or a[field]>1000:return false
+		if a.alive!=(a.health>0) or a.carcass_created-a.carcass_consumed!=a.carcass_remaining or a.carcass_remaining<0:return false
+		if lifecycle!=null and not lifecycle.validate_actor(a):return false
+	if plants!=null and not plants.restore(data.get("plants",{})):return false
+	entities=data.entities.duplicate(true);patches=data.patches.duplicate(true);pending=data.pending.duplicate(true);active=data.active.duplicate(true);plant_locations=data.plant_locations.duplicate(true)
+	managed_receipts=data.managed_receipts.duplicate(true);managed_feed=data.managed_feed.duplicate(true);event_counts=data.events.duplicate(true);tick=int(data.tick);cursor=int(data.cursor);managed_counter=int(data.managed_counter);birth_counter=int(data.birth_counter);test_mode=data.test_mode;fast_day=int(data.get("fast_day",0));fast_order=data.get("fast_order",[]).duplicate();fast_cursor=int(data.get("fast_cursor",0));fast_fraction=float(data.get("fast_fraction",1.0));capacity_rejections=int(data.capacity_rejections);birth_events=data.get("birth_events",{}).duplicate(true);wood_harvested=int(data.get("wood_harvested",0));plant_weather_day=int(data.get("plant_weather_day",0));plant_weather_cursor=int(data.get("plant_weather_cursor",0));plant_weather_ids=data.get("plant_weather_ids",[]).duplicate()
+	_reindex()
+	return true
+
+func load_save(path:String)->bool:
+	var f:=FileAccess.open(path,FileAccess.READ)
+	if f==null or f.get_length()>MAX_FILE_BYTES:return false
+	var envelope=JSON.parse_string(f.get_as_text());f.close()
+	if not envelope is Dictionary or not envelope.get("payload") is String:return false
+	if envelope.payload.sha256_text()!=envelope.get("sha256",""):return false
+	var data=JSON.parse_string(envelope.payload)
+	return data is Dictionary and restore(data)
+
+func fell_tree(id:String)->int:
+	if plants==null or not plant_locations.has(id) or plants.pending or not pending.is_empty() or fast_day>0:return 0
+	var units:int=plants.fell(id)
+	wood_harvested+=units
+	return units
+
+func _move_daily(a:Dictionary,pr:Dictionary,lat:float,lon:float)->bool:
+	# Coarse elapsed-day travel is bounded by actual distance and domain.
+	# This is not a render teleport or a detailed 4-second movement action.
+	var distance:float=world.distance_m(a.lat,a.lon,lat,lon)
+	if distance>300.0:return false
+	var b:=_bearing(a,lat,lon)
+	var mid:Array=world.geodesic(a.lat,a.lon,distance*.5*sin(b),distance*.5*cos(b))
+	if not _domain_ok(pr,world.sample(lat,lon,180+fast_day)) or not _domain_ok(pr,world.sample(mid[0],mid[1],180+fast_day)):return false
+	var next:=_tile_key(lat,lon)
+	if next!=a.tile:
+		if not _ensure_patch(tile(lat,lon)):return false
+		occupants[a.tile].erase(a.id)
+		if not occupants.has(next):occupants[next]={}
+		occupants[next][a.id]=true;a.tile=next
+	a.lat=lat;a.lon=lon;a.bearing=b;a.action="walk";event_counts.travel+=1
+	return true
+
+func _daily_actor(a:Dictionary)->void:
+	if not a.alive:return
+	var pr:Dictionary=profiles[a.species_id]
+	a.hunger=mini(1000,int(a.hunger)+roundi(820*fast_fraction))
+	if pr.domain not in ["marine","freshwater"]:a.thirst=mini(1000,int(a.thirst)+roundi(1050*fast_fraction))
+	else:a.thirst=0
+	# An elapsed day permits at most eight local feeding opportunities, using
+	# finite plant/carcass/plankton/managed stock. No free aggregate intake.
+	for attempt in range(8):
+		if a.hunger<220:break
+		var target:=_nearest_forage(a,pr)
+		if pr.diet in ["grazer","detritivore","insect_or_nectar","omnivore"] and not target.is_empty() and target.distance>4:
+			_move_daily(a,pr,target.lat,target.lon)
+		var nearby:=_nearby(a,180)
+		if pr.diet in ["predator","omnivore"] and a.owner=="":
+			for row in nearby:
+				var other:Dictionary=entities[row.id]
+				if other.alive and _prey_ok(pr,profiles[other.species_id],a,other) and row.distance>4:
+					_move_daily(a,pr,other.lat,other.lon)
+					nearby=_nearby(a,180);break
+		if not _feed(a,pr,nearby):break
+	if a.thirst>300 and pr.domain not in ["marine","freshwater"]:
+		var here:Dictionary=world.sample(a.lat,a.lon,180+fast_day)
+		if here.water in ["river","freshwater lake","oasis pool"] or here.get("freshwater_distance_m",INF)<5:
+			a.thirst=maxi(0,a.thirst-760);event_counts.drinking+=1;a.action="drink"
+		else:
+			for i in range(16):
+				var angle:=float(i%8)*TAU/8
+				var d:=60.0 if i<8 else 200.0
+				var p:Array=world.geodesic(a.lat,a.lon,d*sin(angle),d*cos(angle))
+				var f:Dictionary=world.sample(p[0],p[1],180+fast_day)
+				if f.get("freshwater_distance_m",INF)<5 and _domain_ok(pr,f) and _move_daily(a,pr,p[0],p[1]):
+					a.thirst=maxi(0,a.thirst-760);event_counts.drinking+=1;a.action="drink";break
+	a.fatigue=maxi(0,int(a.fatigue)-450)
+	if a.hunger>=1000 or a.thirst>=1000:a.health=maxi(0,int(a.health)-100)
+	else:a.health=mini(1000,int(a.health)+8)
+	if a.health<=0:_kill(a,"daily deprivation");return
+	_lifecycle_update(a,pr,fast_day)
+	if a.alive:a.action="rest"
+
+func advance_days(target_day:int,budget:int)->Dictionary:
+	# Explicit accelerated calendar mode. Each day is processed, including
+	# plant development, actual food/water consumption, welfare, birth and
+	# mortality. Detailed strides are approximated by bounded daily movement.
+	if budget<=0 or not pending.is_empty():return {"day":tick/DAY_TICKS,"work":0,"busy":true}
+	var work:=0
+	while tick/DAY_TICKS<target_day and work<budget:
+		if fast_day==0:
+			fast_day=tick/DAY_TICKS+1
+			fast_fraction=float(fast_day*DAY_TICKS-tick)/DAY_TICKS
+		if plants!=null and (plants.clock<fast_day or plants.pending):
+			if plant_weather_day<fast_day:
+				if plant_weather_ids.is_empty():plant_weather_ids=plant_locations.keys();plant_weather_ids.sort();plant_weather_cursor=0
+				while plant_weather_cursor<plant_weather_ids.size() and work<budget:
+					var id:String=plant_weather_ids[plant_weather_cursor]
+					var loc:Dictionary=plant_locations[id]
+					var s:Dictionary=world.sample(loc.lat,loc.lon,180+fast_day)
+					plants.update_habitat(id,{"temperature_c":s.temp,"humidity":s.get("soil_moisture",s.moisture),"water":s.water,"suitable":true,"bloom":s.temp>5 and s.moisture>.18})
+					plant_weather_cursor+=1;work+=1
+				if plant_weather_cursor<plant_weather_ids.size():break
+				plant_weather_ids.clear();plant_weather_cursor=0;plant_weather_day=fast_day
+			if work>=budget:break
+			var step:Dictionary=plants.advance_budget(fast_day,budget-work)
+			work+=int(step.work)
+			if not step.complete or work>=budget:break
+		if fast_order.is_empty():fast_order=entities.keys();fast_order.sort();fast_cursor=0
+		while fast_cursor<fast_order.size() and work<budget:
+			var id:String=fast_order[fast_cursor];fast_cursor+=1;work+=1
+			if entities.has(id) and entities[id].alive:_daily_actor(entities[id])
+		if fast_cursor==fast_order.size():
+			tick=fast_day*DAY_TICKS;fast_day=0;fast_cursor=0;fast_order.clear()
+			if entities.is_empty():work+=1
+		else:break
+	return {"day":tick/DAY_TICKS,"work":work,"busy":fast_day>0,"remaining":maxi(0,target_day-tick/DAY_TICKS)}

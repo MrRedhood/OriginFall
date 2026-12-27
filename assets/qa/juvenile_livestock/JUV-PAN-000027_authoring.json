@@ -1,0 +1,291 @@
+{
+  "variant_id": "JUV-PAN-000027",
+  "adult_id": "PAN-000027",
+  "name": "Domestic water buffalo calf",
+  "source": "assets/blender/fauna/WaterBuffalo_RIGGED.blend (authorized original assembled source parts)",
+  "source_sha256": "f9a5cc80288ec1ffbd8bf5c4995e8080465cbc7ff672d0d32b7d142d9a0f9c30",
+  "source_variant_blend": "Full four-tier juvenile master retained separately (not embedded in compact repository delivery).",
+  "source_variant_sha256": "41c7ae6a2eff0fd194365ae248ced50ff16313e83877d2832f7df806b759440a",
+  "runtime_path": "assets/runtime/fauna/BuffaloCalf_mobile.glb",
+  "glb_sha256": "19ec2f88402747ad808f0a069c8b57684de8e3bfa6c15223e7aa0c4ee5d77daf",
+  "anatomical_parameters": {
+    "body_length": 0.54,
+    "leg_height": 0.65,
+    "barrel_depth": 0.42,
+    "barrel_breadth": 0.43,
+    "neck_length": 0.5,
+    "neck_elevation": 0.51,
+    "muzzle_length": 0.61,
+    "cranium_breadth": 0.74,
+    "cranium_height": 0.72,
+    "paw_breadth": 0.59,
+    "tail_length": 0.63
+  },
+  "adult_bounds": {
+    "MASTER": [
+      [
+        -0.9834488034248352,
+        0.9830174446105957
+      ],
+      [
+        -1.8105485439300537,
+        1.422023057937622
+      ],
+      [
+        0.01600000075995922,
+        2.0777337551116943
+      ]
+    ],
+    "HQ": [
+      [
+        -0.9844688177108765,
+        0.9820923805236816
+      ],
+      [
+        -1.8108035326004028,
+        1.4237630367279053
+      ],
+      [
+        0.015501884743571281,
+        2.0790557861328125
+      ]
+    ],
+    "R0": [
+      [
+        -0.9825983047485352,
+        0.9763113260269165
+      ],
+      [
+        -1.8096750974655151,
+        1.41701078414917
+      ],
+      [
+        0.01067432202398777,
+        2.0704054832458496
+      ]
+    ],
+    "R1": [
+      [
+        -0.9733703136444092,
+        0.9684860110282898
+      ],
+      [
+        -1.8141287565231323,
+        1.3952174186706543
+      ],
+      [
+        0.012686538510024548,
+        1.9826349020004272
+      ]
+    ]
+  },
+  "juvenile_bounds": {
+    "MASTER": [
+      [
+        -0.3019420802593231,
+        0.3019420802593231
+      ],
+      [
+        -0.98963463306427,
+        0.7115442156791687
+      ],
+      [
+        0.007461691740900278,
+        1.0320775508880615
+      ]
+    ],
+    "HQ": [
+      [
+        -0.3020963966846466,
+        0.3021329343318939
+      ],
+      [
+        -0.989790141582489,
+        0.7121362090110779
+      ],
+      [
+        0.007137915585190058,
+        1.032729148864746
+      ]
+    ],
+    "R0": [
+      [
+        -0.30301451683044434,
+        0.30280667543411255
+      ],
+      [
+        -0.9891018271446228,
+        0.7098390460014343
+      ],
+      [
+        0.004000000189989805,
+        1.0300277471542358
+      ]
+    ],
+    "R1": [
+      [
+        -0.32537776231765747,
+        0.31844258308410645
+      ],
+      [
+        -0.9918185472488403,
+        0.702424943447113
+      ],
+      [
+        0.005307941231876612,
+        1.0496571063995361
+      ]
+    ]
+  },
+  "bone_names": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "bone_parents": {
+    "root": null,
+    "pelvis": "root",
+    "spine": "pelvis",
+    "chest": "spine",
+    "neckA": "chest",
+    "neckB": "neckA",
+    "neckC": "neckB",
+    "head": "neckC",
+    "earL": "head",
+    "earR": "head",
+    "frontLUpper": "chest",
+    "frontLLower": "frontLUpper",
+    "frontLPaw": "frontLLower",
+    "frontRUpper": "chest",
+    "frontRLower": "frontRUpper",
+    "frontRPaw": "frontRLower",
+    "tailA": "pelvis",
+    "tailB": "tailA",
+    "tailC": "tailB",
+    "hindLUpper": "pelvis",
+    "hindLLower": "hindLUpper",
+    "hindLPaw": "hindLLower",
+    "hindRUpper": "pelvis",
+    "hindRLower": "hindRUpper",
+    "hindRPaw": "hindRLower"
+  },
+  "clips": {
+    "alert": {
+      "frames": 19,
+      "minimum_ground_z": 0.0040000383742153645,
+      "maximum_ground_z": 0.0040000383742153645,
+      "largest_root_adjustment": 0.0030383086260408164
+    },
+    "death": {
+      "frames": 19,
+      "minimum_ground_z": 0.003999888896942139,
+      "maximum_ground_z": 0.0040000383742153645,
+      "largest_root_adjustment": 0.19289750671386718
+    },
+    "defense_display": {
+      "frames": 19,
+      "minimum_ground_z": 0.0039999764412641525,
+      "maximum_ground_z": 0.004000034183263779,
+      "largest_root_adjustment": 0.007940880298614502
+    },
+    "drink": {
+      "frames": 19,
+      "minimum_ground_z": 0.0039999764412641525,
+      "maximum_ground_z": 0.004000040702521801,
+      "largest_root_adjustment": 0.007276784438639879
+    },
+    "graze_walk": {
+      "frames": 17,
+      "minimum_ground_z": 0.003999954555183649,
+      "maximum_ground_z": 0.00400004955008626,
+      "largest_root_adjustment": 0.0070766106210649014
+    },
+    "hurt": {
+      "frames": 19,
+      "minimum_ground_z": 0.0039999475702643394,
+      "maximum_ground_z": 0.004000040236860514,
+      "largest_root_adjustment": 0.005188959460705519
+    },
+    "idle": {
+      "frames": 19,
+      "minimum_ground_z": 0.0040000383742153645,
+      "maximum_ground_z": 0.0040000383742153645,
+      "largest_root_adjustment": 0.0030383086260408164
+    },
+    "listen": {
+      "frames": 19,
+      "minimum_ground_z": 0.0040000383742153645,
+      "maximum_ground_z": 0.0040000383742153645,
+      "largest_root_adjustment": 0.0030383086260408164
+    },
+    "rest": {
+      "frames": 19,
+      "minimum_ground_z": 0.0039999596774578094,
+      "maximum_ground_z": 0.004000029992312193,
+      "largest_root_adjustment": 0.006261410001665354
+    },
+    "rise": {
+      "frames": 19,
+      "minimum_ground_z": 0.0039999596774578094,
+      "maximum_ground_z": 0.004000029992312193,
+      "largest_root_adjustment": 0.006261410001665354
+    },
+    "run": {
+      "frames": 7,
+      "minimum_ground_z": 0.0039999885484576225,
+      "maximum_ground_z": 0.004000035114586353,
+      "largest_root_adjustment": 0.010153365131467581
+    },
+    "stretch": {
+      "frames": 19,
+      "minimum_ground_z": 0.003999966196715832,
+      "maximum_ground_z": 0.0040000444278120995,
+      "largest_root_adjustment": 0.0077315315566957
+    },
+    "trot": {
+      "frames": 9,
+      "minimum_ground_z": 0.003999956883490086,
+      "maximum_ground_z": 0.004000021144747734,
+      "largest_root_adjustment": 0.007633564803749323
+    },
+    "wade": {
+      "frames": 19,
+      "minimum_ground_z": 0.003999941982328892,
+      "maximum_ground_z": 0.004000044893473387,
+      "largest_root_adjustment": 0.007617310896515846
+    },
+    "walk": {
+      "frames": 13,
+      "minimum_ground_z": 0.003999962005764246,
+      "maximum_ground_z": 0.0040000202134251595,
+      "largest_root_adjustment": 0.007410642500966787
+    }
+  },
+  "source_textures": "Original packed coat/normal atlases; no external art.",
+  "scope": "Juvenile-specific static anatomy and inherited retargeted clips; age-specific nursing/feeding behavior belongs to simulation; physical Android FPS not measured.",
+  "geometry_qa": "assets/qa/juvenile_livestock/JUV-PAN-000027_geometry.json",
+  "android_editable_source": "assets/blender/fauna/BuffaloCalf_MOBILE_EDITABLE.blend",
+  "android_editable_sha256": "f8d293b79512ebc04e31608a760eb409926c04da7e5c48623722b07d6355ae58"
+}

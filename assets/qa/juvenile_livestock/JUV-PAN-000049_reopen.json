@@ -1,0 +1,44 @@
+{
+  "id": "JUV-PAN-000049",
+  "file": "Puppy_RIGGED.blend",
+  "sha256": "89963c72801a692325880ab05843049853db8afef20ad2eba801f84624240d44",
+  "tiers": {
+    "MASTER": {
+      "vertices": 137046,
+      "polygons": 137160
+    },
+    "HQ": {
+      "vertices": 3262,
+      "polygons": 6039
+    },
+    "R0": {
+      "vertices": 579,
+      "polygons": 1095
+    },
+    "R1": {
+      "vertices": 177,
+      "polygons": 300
+    }
+  },
+  "bones": 23,
+  "clips": [
+    "alert",
+    "death",
+    "drink",
+    "groom",
+    "howl_pose",
+    "hurt",
+    "idle",
+    "leap",
+    "rest",
+    "rise",
+    "run",
+    "sniff_walk",
+    "social_rub",
+    "trot",
+    "walk"
+  ],
+  "packed_images": 8,
+  "status": "BLENDER_SOURCE_REOPEN_PASS",
+  "scope": "Completed four-tier full master reopened in authoring; full master retained separately, not in compact delivery."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "JUV-FAU-000015",
+  "name": "Zebra foal",
+  "adult_id": "FAU-000015",
+  "adult_path": "assets/runtime/fauna/Zebra_mobile.glb",
+  "adult_sha256": "523064bb23c9ca5710cca8d9a4d9e8bac48d9e514794d76bf4147d80e6963e37",
+  "source_blend": "Zebra_juvenile.blend",
+  "runtime_glb": "Zebra_juvenile.glb",
+  "bones": 25,
+  "clips": [
+    "rise",
+    "rest",
+    "groom",
+    "drink",
+    "alert",
+    "graze_walk",
+    "run",
+    "trot",
+    "walk",
+    "idle"
+  ],
+  "triangle_counts": {
+    "R0": 1404,
+    "R1": 414
+  },
+  "nominal_scale": 0.56,
+  "adult_height": 2.266087571159005,
+  "juvenile_height": 1.183774709701538,
+  "mature_features_removed": {
+    "FAU-000015_R0": [],
+    "FAU-000015_R1": []
+  },
+  "rest_shape_warp": {
+    "body_width": 0.83,
+    "longitudinal": 0.78,
+    "leg_height": 1.02,
+    "head_relative": 1.13,
+    "kind": "foal"
+  },
+  "limitations": "Representative juvenile mobile art; adult UV textures adapted for selected juvenile coat and retained for others, no HQ master, no independent biological age thresholds or juvenile-exclusive animation authoring."
+}

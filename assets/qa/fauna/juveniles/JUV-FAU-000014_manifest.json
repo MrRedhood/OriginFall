@@ -1,0 +1,42 @@
+{
+  "id": "JUV-FAU-000014",
+  "name": "Giraffe calf",
+  "adult_id": "FAU-000014",
+  "adult_path": "assets/runtime/fauna/Giraffe_mobile.glb",
+  "adult_sha256": "019e0a2bfc2855ecb85185c5935dffbe6e0155210638e0d4e37b35a346c4f746",
+  "source_blend": "Giraffe_juvenile.blend",
+  "runtime_glb": "Giraffe_juvenile.glb",
+  "bones": 26,
+  "clips": [
+    "browse_high",
+    "rise",
+    "rest",
+    "groom",
+    "drink",
+    "alert",
+    "sniff_walk",
+    "run",
+    "fast_walk",
+    "walk",
+    "idle"
+  ],
+  "triangle_counts": {
+    "R0": 1178,
+    "R1": 280
+  },
+  "nominal_scale": 0.53,
+  "adult_height": 5.094753823708743,
+  "juvenile_height": 2.2049405574798584,
+  "mature_features_removed": {
+    "FAU-000014_R0": [],
+    "FAU-000014_R1": []
+  },
+  "rest_shape_warp": {
+    "body_width": 0.82,
+    "longitudinal": 0.82,
+    "leg_height": 0.96,
+    "head_relative": 1.15,
+    "kind": "giraffe"
+  },
+  "limitations": "Representative juvenile mobile art; adult UV textures adapted for selected juvenile coat and retained for others, no HQ master, no independent biological age thresholds or juvenile-exclusive animation authoring."
+}

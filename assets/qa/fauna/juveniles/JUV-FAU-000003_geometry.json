@@ -1,0 +1,64 @@
+{
+  "meshes": [
+    {
+      "name": "JUV-FAU-000003_R0",
+      "triangles": 966,
+      "vertices": 1221,
+      "degenerate": 0,
+      "mesh_sha256": "5274605d43a79806cd2e32e03aba83078532e32234e9e3488feea507c08385fd"
+    },
+    {
+      "name": "JUV-FAU-000003_R1",
+      "triangles": 326,
+      "vertices": 528,
+      "degenerate": 0,
+      "mesh_sha256": "1d759337d36798fa0c8d1e6f6f56256d5024145b7ec3f1fea23ca68f433b5f08"
+    }
+  ],
+  "bones": 23,
+  "materials": 2,
+  "images": 4,
+  "clips": {
+    "social_rub": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "rise": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "rest": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "groom": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "drink": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "alert": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "run": {
+      "duration_seconds": 1.0416666269302368,
+      "moving_tracks": 21
+    },
+    "trot": {
+      "duration_seconds": 1.375,
+      "moving_tracks": 21
+    },
+    "walk": {
+      "duration_seconds": 2.0416667461395264,
+      "moving_tracks": 21
+    },
+    "idle": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 7
+    }
+  },
+  "physical_android_fps": "not measured"
+}

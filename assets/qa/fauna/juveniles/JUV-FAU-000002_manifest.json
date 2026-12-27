@@ -1,0 +1,158 @@
+{
+  "id": "JUV-FAU-000002",
+  "name": "Asian elephant calf",
+  "adult_id": "FAU-000002",
+  "adult_path": "assets/runtime/fauna/Asian_Elephant_mobile.glb",
+  "adult_sha256": "2e5f7b53be941f6f8beca1f4934c54ff86bbccf29c606cd468eedd3aae0e6724",
+  "source_blend": "Asian_Elephant_juvenile.blend",
+  "runtime_glb": "Asian_Elephant_juvenile.glb",
+  "bones": 21,
+  "clips": [
+    "social_touch",
+    "standing_rest",
+    "flee",
+    "alert",
+    "drink",
+    "feed",
+    "fast_walk",
+    "walk",
+    "idle"
+  ],
+  "triangle_counts": {
+    "R0": 1336,
+    "R1": 386
+  },
+  "nominal_scale": 0.44,
+  "adult_height": 3.0949339023791254,
+  "juvenile_height": 1.1856274604797363,
+  "mature_features_removed": {
+    "FAU-000002_R0": [
+      {
+        "vertices": 47,
+        "min": [
+          0.20575734972953796,
+          -2.911956787109375,
+          1.756401538848877
+        ],
+        "max": [
+          0.4229266941547394,
+          -2.030505895614624,
+          2.037287712097168
+        ]
+      },
+      {
+        "vertices": 44,
+        "min": [
+          -0.42317143082618713,
+          -2.908428192138672,
+          1.7640788555145264
+        ],
+        "max": [
+          -0.1902463138103485,
+          -2.0322253704071045,
+          2.0537776947021484
+        ]
+      }
+    ],
+    "FAU-000002_R1": [
+      {
+        "vertices": 18,
+        "min": [
+          0.264214426279068,
+          -2.904676675796509,
+          1.7492238283157349
+        ],
+        "max": [
+          0.4105246961116791,
+          -2.0344672203063965,
+          2.067368984222412
+        ]
+      },
+      {
+        "vertices": 18,
+        "min": [
+          -0.428051233291626,
+          -2.911642074584961,
+          1.7939815521240234
+        ],
+        "max": [
+          -0.2354467511177063,
+          -2.027088165283203,
+          2.0415892601013184
+        ]
+      }
+    ]
+  },
+  "rest_shape_warp": {
+    "body_width": 0.89,
+    "longitudinal": 0.9,
+    "leg_height": 0.84,
+    "head_relative": 1.17,
+    "kind": "elephant"
+  },
+  "limitations": "Representative juvenile mobile art; adult UV textures adapted for selected juvenile coat and retained for others, no HQ master, no independent biological age thresholds or juvenile-exclusive animation authoring.",
+  "motion_amplitude_adaptations": {
+    "fast_walk": 0.5424709552009402,
+    "flee": 0.44179368235034233
+  },
+  "pose_qa_before_adaptation": {
+    "variant_id": "JUV-FAU-000002",
+    "edge_threshold_m": 0.005928137302398682,
+    "clips": {
+      "alert": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.2692,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0008
+      },
+      "drink": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.2177,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0008
+      },
+      "fast_walk": {
+        "sample_frames": 4,
+        "max_edge_stretch": 3.2121,
+        "edge_observations_gt2": 12,
+        "max_abs_floor_m": 0.0025
+      },
+      "feed": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.3899,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0008
+      },
+      "flee": {
+        "sample_frames": 4,
+        "max_edge_stretch": 3.7162,
+        "edge_observations_gt2": 19,
+        "max_abs_floor_m": 0.0059
+      },
+      "idle": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.1217,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0008
+      },
+      "social_touch": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.2164,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0008
+      },
+      "standing_rest": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.2959,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0008
+      },
+      "walk": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.3798,
+        "edge_observations_gt2": 4,
+        "max_abs_floor_m": 0.0011
+      }
+    }
+  }
+}

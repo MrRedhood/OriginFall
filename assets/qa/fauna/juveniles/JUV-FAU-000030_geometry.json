@@ -1,0 +1,68 @@
+{
+  "meshes": [
+    {
+      "name": "JUV-FAU-000030_R0",
+      "triangles": 825,
+      "vertices": 1037,
+      "degenerate": 0,
+      "mesh_sha256": "21a265344f4530183dfcde86337937a2ffeeab1b51143f3d56a58d0170c98416"
+    },
+    {
+      "name": "JUV-FAU-000030_R1",
+      "triangles": 198,
+      "vertices": 299,
+      "degenerate": 0,
+      "mesh_sha256": "b2da8456f0929a94211fbc8831e42aa2f8b94f13dbe87f028c2fe456646851eb"
+    }
+  ],
+  "bones": 25,
+  "materials": 2,
+  "images": 4,
+  "clips": {
+    "bolt": {
+      "duration_seconds": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "rise": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "rest": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "freeze": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "drink": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "alert": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "graze_walk": {
+      "duration_seconds": 2.7083332538604736,
+      "moving_tracks": 22
+    },
+    "run": {
+      "duration_seconds": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "trot": {
+      "duration_seconds": 1.375,
+      "moving_tracks": 22
+    },
+    "walk": {
+      "duration_seconds": 2.0416667461395264,
+      "moving_tracks": 22
+    },
+    "idle": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 9
+    }
+  },
+  "physical_android_fps": "not measured"
+}

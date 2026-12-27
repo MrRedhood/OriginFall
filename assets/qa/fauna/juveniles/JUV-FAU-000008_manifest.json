@@ -1,0 +1,120 @@
+{
+  "id": "JUV-FAU-000008",
+  "name": "Brown bear cub",
+  "adult_id": "FAU-000008",
+  "adult_path": "assets/runtime/fauna/Brown_Bear_mobile.glb",
+  "adult_sha256": "808ae2f1287886d30c577ba23a28b4cf5a2f3a08680deacb07ed3070e0d4993f",
+  "source_blend": "Brown_Bear_juvenile.blend",
+  "runtime_glb": "Brown_Bear_juvenile.glb",
+  "bones": 23,
+  "clips": [
+    "forage_dig",
+    "rise",
+    "rest",
+    "groom",
+    "drink",
+    "alert",
+    "sniff_walk",
+    "run",
+    "trot",
+    "walk",
+    "idle"
+  ],
+  "triangle_counts": {
+    "R0": 1202,
+    "R1": 312
+  },
+  "nominal_scale": 0.43,
+  "adult_height": 1.3900465592741966,
+  "juvenile_height": 0.47219881415367126,
+  "mature_features_removed": {
+    "FAU-000008_R0": [],
+    "FAU-000008_R1": []
+  },
+  "rest_shape_warp": {
+    "body_width": 0.83,
+    "longitudinal": 0.92,
+    "leg_height": 0.79,
+    "head_relative": 1.25,
+    "kind": "bear"
+  },
+  "limitations": "Representative juvenile mobile art; adult UV textures adapted for selected juvenile coat and retained for others, no HQ master, no independent biological age thresholds or juvenile-exclusive animation authoring.",
+  "motion_amplitude_adaptations": {
+    "drink": 0.6415396952686447,
+    "rest": 0.40814938267405865,
+    "rise": 0.42202996412745303,
+    "run": 0.669904538603249
+  },
+  "pose_qa_before_adaptation": {
+    "variant_id": "JUV-FAU-000008",
+    "edge_threshold_m": 0.0023609940707683564,
+    "clips": {
+      "alert": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.2487,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0216
+      },
+      "drink": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.8705,
+        "edge_observations_gt2": 13,
+        "max_abs_floor_m": 0.0186
+      },
+      "forage_dig": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.8063,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0203
+      },
+      "groom": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.982,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0204
+      },
+      "idle": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.0451,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0216
+      },
+      "rest": {
+        "sample_frames": 4,
+        "max_edge_stretch": 3.9401,
+        "edge_observations_gt2": 37,
+        "max_abs_floor_m": 0.0197
+      },
+      "rise": {
+        "sample_frames": 4,
+        "max_edge_stretch": 3.8434,
+        "edge_observations_gt2": 34,
+        "max_abs_floor_m": 0.0204
+      },
+      "run": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.7913,
+        "edge_observations_gt2": 36,
+        "max_abs_floor_m": 0.0208
+      },
+      "sniff_walk": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.4573,
+        "edge_observations_gt2": 12,
+        "max_abs_floor_m": 0.0156
+      },
+      "trot": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.2533,
+        "edge_observations_gt2": 5,
+        "max_abs_floor_m": 0.0203
+      },
+      "walk": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.2196,
+        "edge_observations_gt2": 4,
+        "max_abs_floor_m": 0.0214
+      }
+    }
+  }
+}

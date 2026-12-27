@@ -1,0 +1,114 @@
+{
+  "id": "JUV-FAU-000007",
+  "name": "Red fox kit",
+  "adult_id": "FAU-000007",
+  "adult_path": "assets/runtime/fauna/Red_Fox_mobile.glb",
+  "adult_sha256": "272b332dec16d3dfdb1448360f02ed56539fd9f9a5179acce0cd63f8e0f13714",
+  "source_blend": "Red_Fox_juvenile.blend",
+  "runtime_glb": "Red_Fox_juvenile.glb",
+  "bones": 23,
+  "clips": [
+    "rise",
+    "rest",
+    "groom",
+    "drink",
+    "alert",
+    "sniff_walk",
+    "run",
+    "trot",
+    "walk",
+    "idle"
+  ],
+  "triangle_counts": {
+    "R0": 1126,
+    "R1": 306
+  },
+  "nominal_scale": 0.43,
+  "adult_height": 0.6300227353349328,
+  "juvenile_height": 0.23377829790115356,
+  "mature_features_removed": {
+    "FAU-000007_R0": [],
+    "FAU-000007_R1": []
+  },
+  "rest_shape_warp": {
+    "body_width": 0.82,
+    "longitudinal": 0.87,
+    "leg_height": 0.77,
+    "head_relative": 1.24,
+    "kind": "dog"
+  },
+  "limitations": "Representative juvenile mobile art; adult UV textures adapted for selected juvenile coat and retained for others, no HQ master, no independent biological age thresholds or juvenile-exclusive animation authoring.",
+  "motion_amplitude_adaptations": {
+    "drink": 0.7992540295723991,
+    "run": 0.5060942178735607,
+    "sniff_walk": 0.47125353440150797,
+    "trot": 0.5329070077271516,
+    "walk": 0.5327177483796501
+  },
+  "pose_qa_before_adaptation": {
+    "variant_id": "JUV-FAU-000007",
+    "edge_threshold_m": 0.0011688914895057678,
+    "clips": {
+      "alert": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.1554,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0038
+      },
+      "drink": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.5014,
+        "edge_observations_gt2": 5,
+        "max_abs_floor_m": 0.0019
+      },
+      "groom": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.3204,
+        "edge_observations_gt2": 2,
+        "max_abs_floor_m": 0.0028
+      },
+      "idle": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.1409,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0038
+      },
+      "rest": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.3474,
+        "edge_observations_gt2": 9,
+        "max_abs_floor_m": 0.0072
+      },
+      "rise": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.3089,
+        "edge_observations_gt2": 7,
+        "max_abs_floor_m": 0.0068
+      },
+      "run": {
+        "sample_frames": 4,
+        "max_edge_stretch": 3.3711,
+        "edge_observations_gt2": 23,
+        "max_abs_floor_m": 0.0029
+      },
+      "sniff_walk": {
+        "sample_frames": 4,
+        "max_edge_stretch": 3.5464,
+        "edge_observations_gt2": 20,
+        "max_abs_floor_m": 0.0015
+      },
+      "trot": {
+        "sample_frames": 4,
+        "max_edge_stretch": 3.2518,
+        "edge_observations_gt2": 11,
+        "max_abs_floor_m": 0.0026
+      },
+      "walk": {
+        "sample_frames": 4,
+        "max_edge_stretch": 3.2526,
+        "edge_observations_gt2": 10,
+        "max_abs_floor_m": 0.0031
+      }
+    }
+  }
+}

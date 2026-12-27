@@ -1,0 +1,44 @@
+{
+  "id": "JUV-PAN-000053",
+  "file": "Piglet_RIGGED.blend",
+  "sha256": "26dc71821fc48dc3dd3fc76eadeddcddc849a4ffbae01340dcca2b1928dc153f",
+  "tiers": {
+    "MASTER": {
+      "vertices": 193050,
+      "polygons": 193296
+    },
+    "HQ": {
+      "vertices": 3944,
+      "polygons": 7753
+    },
+    "R0": {
+      "vertices": 750,
+      "polygons": 1461
+    },
+    "R1": {
+      "vertices": 233,
+      "polygons": 469
+    }
+  },
+  "bones": 25,
+  "clips": [
+    "alert",
+    "alert_display",
+    "charge",
+    "death",
+    "drink",
+    "forage_step",
+    "hurt",
+    "idle",
+    "rest",
+    "rise",
+    "root_dig",
+    "root_soil",
+    "run",
+    "trot",
+    "walk"
+  ],
+  "packed_images": 8,
+  "status": "BLENDER_SOURCE_REOPEN_PASS",
+  "scope": "Completed four-tier full master reopened in authoring; full master retained separately, not in compact delivery."
+}

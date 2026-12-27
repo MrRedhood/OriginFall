@@ -1,0 +1,301 @@
+{
+  "id": "JUV-PAN-000051",
+  "adult_id": "PAN-000051",
+  "full_master_file": "Lamb_RIGGED.blend",
+  "full_master_sha256": "b70d8712c6b14985475d1bd88aece71cb5b7749e6851abda2105e41fefd1dbf9",
+  "full_master_bytes": 16408075,
+  "mobile_editable_file": "Lamb_MOBILE_EDITABLE.blend",
+  "mobile_editable_sha256": "328f05bcdb1ae7c2afa0a64dd1442cc4adcf5a3a33bde169e15804d30e3e4a30",
+  "mobile_editable_bytes": 1698332,
+  "scope": "Android-editable source: exact R0/R1 and shared rest rig, packed mobile textures, 15 actions. Optional HQ/MASTER geometry/textures deliberately omitted; separate full master is unchanged. Blender compressed save is not intended byte-identical to full master.",
+  "blender_compressed_save": true,
+  "reopen_content_signature": "5a026222605491b148bfdc1507e45d63968d4a086a781b9185a6ae6fd9cde1ef",
+  "retained_components": {
+    "R0": {
+      "mesh_sha256": "0b839919779f7c53d243c5619d2966bbd72d80d531034965186fa9ae935b955d",
+      "vertices": 754,
+      "polygons": 1467,
+      "packed_images": [
+        {
+          "name": "sheep_R0_diffuse",
+          "size": [
+            768,
+            768
+          ],
+          "colorspace": "sRGB",
+          "sha256": "932d346da5f74a73f3d06d8e60e384e24b96f8ecf0dd4f92bfc38e344e5be489"
+        },
+        {
+          "name": "sheep_R0_normal",
+          "size": [
+            768,
+            768
+          ],
+          "colorspace": "Non-Color",
+          "sha256": "17fc6eb2f01b57e0e07c7437e14ef3b275ac67f3668027702bc08657faa62377"
+        }
+      ]
+    },
+    "R1": {
+      "mesh_sha256": "43f8ebd6543f70230573ecd4c78bd9eaf2dfcfb43a3df29193e67ec6c6a8c752",
+      "vertices": 210,
+      "polygons": 414,
+      "packed_images": [
+        {
+          "name": "sheep_R1_diffuse",
+          "size": [
+            256,
+            256
+          ],
+          "colorspace": "sRGB",
+          "sha256": "4b13c105e0561296a80b96e4044e764dbe1fff035490aa94d3f4eb9ae9c7935a"
+        },
+        {
+          "name": "sheep_R1_normal",
+          "size": [
+            256,
+            256
+          ],
+          "colorspace": "Non-Color",
+          "sha256": "ea5389923c407cbe42503c6447ae82c3dbb7713b721b539284921e59ee56684a"
+        }
+      ]
+    },
+    "rig_sha256": "2928f59cb0b9940f82fdd99316a207d4e1e0da7b46899d0146e8af2956c91be7",
+    "bone_count": 25,
+    "actions": {
+      "alert": "725c0f0324c89f9ebb31b2d4efcaa29429e1971429c7ac84451dd3aa22616728",
+      "climb_step": "23fd6f57b75c6b923aea18c2b98121b033d064dc8fdb9d91665df06931910d72",
+      "death": "9f100fab2344495d6f7cdd4b8bb2b62dde1c1339028341c945d313b394eb22b3",
+      "drink": "8297cf94e354ef739e7d5223d204d51477167602bb23dc1a9629938be530610f",
+      "graze_walk": "648a9a106bcd8579cbcc3b606fe174f836a120ec063f00eae1112da3ba48833f",
+      "hop": "388339667f1da9c4645dbe97c77cd029515d5b71df77ff18edca9d121361a66e",
+      "hurt": "36b8348bc614592f849477a8b8f6ec3cd5b5c46f8e0a444fad71e9571e861b01",
+      "idle": "5b5aeb7babf5b4c9d5def910af5c96e10a8e7aefd5a33cff7661496d08e5fd0d",
+      "ledge_step": "5b3ed4667dd23d4b9115ff6a819a8f9bb3593da5dafa11812762b07ba96ff826",
+      "listen": "92d30e32f6c36483ac527cc1109c3cd0a59612d69f25ec7819c8543ffabe13e2",
+      "rest": "fdea67aa12d022f187d210bb52d16b478492af173277f4a46fa32145a1d02cad",
+      "rise": "786e566658af0574fd75c9321138b4554912cf1f9e51bbf7f09d2b77968239ef",
+      "run": "527fe9607456ffcdbac02bcf52e249c1c6b40d9a034de301af5bf1982bfe8e38",
+      "trot": "deb9ad664f7784cde362f48db099ddd32ff348bee7fce66daf307a5f88c66ab0",
+      "walk": "d70605de23bdaa869f105fec9bdef46e3522c50cda9eb709143217c1662e6915"
+    },
+    "nla": [
+      [
+        "alert",
+        true,
+        [
+          [
+            "alert",
+            "alert",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "climb_step",
+        true,
+        [
+          [
+            "climb_step",
+            "climb_step",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "death",
+        true,
+        [
+          [
+            "death",
+            "death",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "drink",
+        true,
+        [
+          [
+            "drink",
+            "drink",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "graze_walk",
+        true,
+        [
+          [
+            "graze_walk",
+            "graze_walk",
+            1.0,
+            65.0,
+            1.0,
+            65.0
+          ]
+        ]
+      ],
+      [
+        "hop",
+        true,
+        [
+          [
+            "hop",
+            "hop",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "hurt",
+        true,
+        [
+          [
+            "hurt",
+            "hurt",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "idle",
+        true,
+        [
+          [
+            "idle",
+            "idle",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "ledge_step",
+        true,
+        [
+          [
+            "ledge_step",
+            "ledge_step",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "listen",
+        true,
+        [
+          [
+            "listen",
+            "listen",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "rest",
+        true,
+        [
+          [
+            "rest",
+            "rest",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "rise",
+        true,
+        [
+          [
+            "rise",
+            "rise",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "run",
+        true,
+        [
+          [
+            "run",
+            "run",
+            1.0,
+            25.0,
+            1.0,
+            25.0
+          ]
+        ]
+      ],
+      [
+        "trot",
+        true,
+        [
+          [
+            "trot",
+            "trot",
+            1.0,
+            33.0,
+            1.0,
+            33.0
+          ]
+        ]
+      ],
+      [
+        "walk",
+        true,
+        [
+          [
+            "walk",
+            "walk",
+            1.0,
+            49.0,
+            1.0,
+            49.0
+          ]
+        ]
+      ]
+    ]
+  },
+  "repository_source_path": "assets/blender/fauna/Lamb_MOBILE_EDITABLE.blend",
+  "repository_transport_paths": [
+    "assets/blender/fauna/Lamb_MOBILE_EDITABLE.blend"
+  ],
+  "source_parts_manifest": null
+}

@@ -1,0 +1,119 @@
+{
+  "id": "JUV-FAU-000004",
+  "name": "Bengal tiger cub",
+  "adult_id": "FAU-000004",
+  "adult_path": "assets/runtime/fauna/Bengal_Tiger_mobile.glb",
+  "adult_sha256": "baf00f71ab85f6edb3633ad85a6435e73f6223b91d7201cef3eeb9103649f8b2",
+  "source_blend": "Bengal_Tiger_juvenile.blend",
+  "runtime_glb": "Bengal_Tiger_juvenile.glb",
+  "bones": 23,
+  "clips": [
+    "social_rub",
+    "rise",
+    "rest",
+    "groom",
+    "drink",
+    "alert",
+    "run",
+    "trot",
+    "walk",
+    "idle"
+  ],
+  "triangle_counts": {
+    "R0": 1191,
+    "R1": 353
+  },
+  "nominal_scale": 0.44,
+  "adult_height": 1.3552828524261713,
+  "juvenile_height": 0.5278998613357544,
+  "mature_features_removed": {
+    "FAU-000004_R0": [],
+    "FAU-000004_R1": []
+  },
+  "rest_shape_warp": {
+    "body_width": 0.84,
+    "longitudinal": 0.87,
+    "leg_height": 0.8,
+    "head_relative": 1.22,
+    "kind": "cat"
+  },
+  "limitations": "Representative juvenile mobile art; adult UV textures adapted for selected juvenile coat and retained for others, no HQ master, no independent biological age thresholds or juvenile-exclusive animation authoring.",
+  "motion_amplitude_adaptations": {
+    "alert": 0.3960526750057758,
+    "drink": 0.3960526750057758,
+    "groom": 0.3960526750057758,
+    "idle": 0.3960526750057758,
+    "rest": 0.30403607894803514,
+    "rise": 0.31436655139893116,
+    "run": 0.408177148882615,
+    "social_rub": 0.3960526750057758,
+    "trot": 0.39847252199900385,
+    "walk": 0.398949433159347
+  },
+  "pose_qa_before_adaptation": {
+    "variant_id": "JUV-FAU-000004",
+    "edge_threshold_m": 0.0026394993066787722,
+    "clips": {
+      "alert": {
+        "sample_frames": 4,
+        "max_edge_stretch": 4.0299,
+        "edge_observations_gt2": 11,
+        "max_abs_floor_m": 0.0152
+      },
+      "drink": {
+        "sample_frames": 4,
+        "max_edge_stretch": 4.0299,
+        "edge_observations_gt2": 20,
+        "max_abs_floor_m": 0.012
+      },
+      "groom": {
+        "sample_frames": 4,
+        "max_edge_stretch": 4.0299,
+        "edge_observations_gt2": 13,
+        "max_abs_floor_m": 0.0135
+      },
+      "idle": {
+        "sample_frames": 4,
+        "max_edge_stretch": 4.0299,
+        "edge_observations_gt2": 11,
+        "max_abs_floor_m": 0.0152
+      },
+      "rest": {
+        "sample_frames": 4,
+        "max_edge_stretch": 4.9469,
+        "edge_observations_gt2": 70,
+        "max_abs_floor_m": 0.0123
+      },
+      "rise": {
+        "sample_frames": 4,
+        "max_edge_stretch": 4.8172,
+        "edge_observations_gt2": 68,
+        "max_abs_floor_m": 0.013
+      },
+      "run": {
+        "sample_frames": 4,
+        "max_edge_stretch": 3.9399,
+        "edge_observations_gt2": 62,
+        "max_abs_floor_m": 0.0152
+      },
+      "social_rub": {
+        "sample_frames": 4,
+        "max_edge_stretch": 4.0299,
+        "edge_observations_gt2": 11,
+        "max_abs_floor_m": 0.0152
+      },
+      "trot": {
+        "sample_frames": 4,
+        "max_edge_stretch": 4.0115,
+        "edge_observations_gt2": 27,
+        "max_abs_floor_m": 0.0122
+      },
+      "walk": {
+        "sample_frames": 4,
+        "max_edge_stretch": 4.0079,
+        "edge_observations_gt2": 17,
+        "max_abs_floor_m": 0.0147
+      }
+    }
+  }
+}

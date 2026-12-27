@@ -1,0 +1,209 @@
+{
+  "id": "JUV-PAN-000027",
+  "adult_id": "PAN-000027",
+  "runtime_path": "assets/runtime/fauna/BuffaloCalf_mobile.glb",
+  "sha256": "19ec2f88402747ad808f0a069c8b57684de8e3bfa6c15223e7aa0c4ee5d77daf",
+  "adult_runtime_sha256": "153c60ee97277aa53e007f93106edfc48e31a9afb043a6eb0316d25d48868120",
+  "lods": [
+    {
+      "node": "JUV-PAN-000027_R0",
+      "triangles": 1308,
+      "vertices": 1448,
+      "min_double_triangle_area": 1.1369083040335681e-05,
+      "bounds_m": [
+        [
+          -0.30301451683044434,
+          0.004000000189989805,
+          -0.7098390460014343
+        ],
+        [
+          0.30280667543411255,
+          1.0300277471542358,
+          0.9891018271446228
+        ]
+      ],
+      "juvenile_adult_extent_ratio_xyz": [
+        0.30926448106765747,
+        0.4981367290019989,
+        0.5265281200408936
+      ],
+      "normalized_shape_distance_mean": 0.03793809190392494,
+      "normalized_shape_distance_max": 0.21719983220100403,
+      "mesh_sha256": "e234a55c4b1cc3cca7f1595995aeac82590565e7a2af12f926d88e1b215f3984"
+    },
+    {
+      "node": "JUV-PAN-000027_R1",
+      "triangles": 296,
+      "vertices": 427,
+      "min_double_triangle_area": 0.00023731403052806854,
+      "bounds_m": [
+        [
+          -0.32537776231765747,
+          0.005307941231876612,
+          -0.702424943447113
+        ],
+        [
+          0.31844258308410645,
+          1.0496571063995361,
+          0.9918185472488403
+        ]
+      ],
+      "juvenile_adult_extent_ratio_xyz": [
+        0.33154889941215515,
+        0.5301403999328613,
+        0.5279092192649841
+      ],
+      "normalized_shape_distance_mean": 0.04737047851085663,
+      "normalized_shape_distance_max": 0.20859268307685852,
+      "mesh_sha256": "eb7c6314d30d4f893a59f308c3f836a1d87f4036fbd570e67f0c7f22541f848b"
+    }
+  ],
+  "bone_names": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "bone_parents": {
+    "root": null,
+    "pelvis": "root",
+    "spine": "pelvis",
+    "chest": "spine",
+    "neckA": "chest",
+    "neckB": "neckA",
+    "neckC": "neckB",
+    "head": "neckC",
+    "earL": "head",
+    "earR": "head",
+    "frontLUpper": "chest",
+    "frontLLower": "frontLUpper",
+    "frontLPaw": "frontLLower",
+    "frontRUpper": "chest",
+    "frontRLower": "frontRUpper",
+    "frontRPaw": "frontRLower",
+    "tailA": "pelvis",
+    "tailB": "tailA",
+    "tailC": "tailB",
+    "hindLUpper": "pelvis",
+    "hindLLower": "hindLUpper",
+    "hindLPaw": "hindLLower",
+    "hindRUpper": "pelvis",
+    "hindRLower": "hindRUpper",
+    "hindRPaw": "hindRLower"
+  },
+  "bone_count": 25,
+  "bone_segment_length_ratios": {
+    "pelvis": 0.5389428838148864,
+    "spine": 0.5372391068699857,
+    "chest": 0.5390840758039451,
+    "neckA": 0.5384986016617523,
+    "neckB": 0.49628918470532907,
+    "neckC": 0.4994709897309563,
+    "head": 0.5037747487867325,
+    "earL": 0.604158402609742,
+    "earR": 0.604158520667698,
+    "frontLUpper": 0.5166535674270295,
+    "frontLLower": 0.512429401151706,
+    "frontLPaw": 0.6499530500172767,
+    "frontRUpper": 0.5166536517207209,
+    "frontRLower": 0.5124294424285302,
+    "frontRPaw": 0.6499529937964854,
+    "tailA": 0.537527964579653,
+    "tailB": 0.29396530744810295,
+    "tailC": 0.3702199435571964,
+    "hindLUpper": 0.43034467869051746,
+    "hindLLower": 0.5457204891860634,
+    "hindLPaw": 0.6499303141433869,
+    "hindRUpper": 0.43034467869051746,
+    "hindRLower": 0.5457204521244916,
+    "hindRPaw": 0.6499304709434243
+  },
+  "clips": {
+    "alert": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "death": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 19
+    },
+    "defense_display": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "drink": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "graze_walk": {
+      "duration_seconds": 2.7083332538604736,
+      "moving_tracks": 22
+    },
+    "hurt": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "idle": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "listen": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "rest": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "rise": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "run": {
+      "duration_seconds": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "stretch": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "trot": {
+      "duration_seconds": 1.375,
+      "moving_tracks": 22
+    },
+    "wade": {
+      "duration_seconds": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "walk": {
+      "duration_seconds": 2.0416667461395264,
+      "moving_tracks": 22
+    }
+  },
+  "materials": 2,
+  "embedded_images": 4,
+  "runtime_bytes": 1766116,
+  "status": "GLB_VALIDATED",
+  "limits": "Static geometry and animation channel integrity, not physical Android FPS."
+}

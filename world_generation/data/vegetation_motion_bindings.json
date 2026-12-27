@@ -1,0 +1,3584 @@
+{
+  "PLT-000001": {
+    "name": "Wild apple",
+    "form": "tree_wide",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_001.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000002": {
+    "name": "Wild pear",
+    "form": "tree_column",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_001.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000003": {
+    "name": "Crabapple",
+    "form": "tree_multi",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_001.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000004": {
+    "name": "Blackberry",
+    "form": "cane_arch",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_001.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000005": {
+    "name": "Raspberry",
+    "form": "cane_upright",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_001.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000006": {
+    "name": "Blueberry",
+    "form": "bush_round",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_001.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000007": {
+    "name": "Elderberry",
+    "form": "bush_vase",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_001.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000008": {
+    "name": "Wild strawberry",
+    "form": "rosette",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_001.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000009": {
+    "name": "Sloe",
+    "form": "bush_thorn",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_001.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000010": {
+    "name": "Hawthorn berry",
+    "form": "tree_irregular",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_001.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000011": {
+    "name": "Rose hip",
+    "form": "cane_arch",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_002.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000012": {
+    "name": "Bilberry",
+    "form": "bush_round",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_002.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000013": {
+    "name": "Lingonberry",
+    "form": "bush_prostrate",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_002.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000014": {
+    "name": "Cloudberry",
+    "form": "herb_cloudberry",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_002.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000015": {
+    "name": "Mulberry",
+    "form": "tree_wide",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_002.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000016": {
+    "name": "Wild fig",
+    "form": "tree_multi",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_002.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000017": {
+    "name": "Baobab fruit",
+    "form": "tree_baobab",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_002.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000018": {
+    "name": "Marula fruit",
+    "form": "tree_savanna",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_002.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000019": {
+    "name": "Tamarind pod",
+    "form": "tree_tamarind",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_002.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000020": {
+    "name": "Wild mango",
+    "form": "tree_mango",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_002.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000021": {
+    "name": "Breadfruit",
+    "form": "tree_breadfruit",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_003.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000022": {
+    "name": "Jackfruit",
+    "form": "tree_jackfruit",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_003.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000023": {
+    "name": "Guava",
+    "form": "tree_multi",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_003.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000024": {
+    "name": "Passion fruit",
+    "form": "vine",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_003.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000025": {
+    "name": "Prickly pear fruit",
+    "form": "cactus",
+    "kind": "stiff",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_003.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000026": {
+    "name": "Acorn",
+    "form": "tree_oak",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_003.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000027": {
+    "name": "Hazelnut",
+    "form": "bush_vase",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Wild_Fruits_Flora_003.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000028": {
+    "name": "Beechnut",
+    "form": "tree_beech",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_003.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000029": {
+    "name": "Chestnut",
+    "form": "tree_chestnut",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_003.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000030": {
+    "name": "Walnut",
+    "form": "tree_walnut",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wild_Fruits_Flora_003.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000031": {
+    "name": "Pine nut",
+    "form": "tree_stone_pine",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Nut_Trees_Flora_004.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000032": {
+    "name": "Hickory nut",
+    "form": "tree_hickory",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Nut_Trees_Flora_004.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000033": {
+    "name": "Pecan",
+    "form": "tree_pecan",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Nut_Trees_Flora_004.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000035": {
+    "name": "Coconut",
+    "form": "palm",
+    "kind": "palm",
+    "can_fell": true,
+    "pack": "Nut_Trees_Flora_004.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000036": {
+    "name": "Brazil nut",
+    "form": "tree_brazil",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Nut_Trees_Flora_004.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000037": {
+    "name": "Cashew nut",
+    "form": "tree_cashew",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Nut_Trees_Flora_004.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000038": {
+    "name": "Macadamia nut",
+    "form": "tree_macadamia",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Nut_Trees_Flora_004.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000039": {
+    "name": "Shea nut",
+    "form": "tree_shea",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Nut_Trees_Flora_004.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000040": {
+    "name": "Kola nut",
+    "form": "tree_kola",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Nut_Trees_Flora_004.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000041": {
+    "name": "Dandelion leaf",
+    "form": "dandelion",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Nut_Trees_Flora_004.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000042": {
+    "name": "Nettle leaf",
+    "form": "nettle",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wild_Herbs_Flora_005.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000043": {
+    "name": "Wild garlic",
+    "form": "garlic",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wild_Herbs_Flora_005.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000044": {
+    "name": "Wild onion",
+    "form": "onion",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wild_Herbs_Flora_005.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000045": {
+    "name": "Cattail rhizome",
+    "form": "cattail",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Wild_Herbs_Flora_005.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000046": {
+    "name": "Burdock root",
+    "form": "burdock",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wild_Herbs_Flora_005.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000047": {
+    "name": "Chicory root",
+    "form": "chicory",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wild_Herbs_Flora_005.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000048": {
+    "name": "Watercress",
+    "form": "watercress",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wild_Herbs_Flora_005.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000049": {
+    "name": "Sorrel leaf",
+    "form": "sorrel",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wild_Herbs_Flora_005.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000050": {
+    "name": "Purslane",
+    "form": "purslane",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wild_Herbs_Flora_005.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000051": {
+    "name": "Lambsquarters",
+    "form": "lambsquarters",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wild_Herbs_Flora_005.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000052": {
+    "name": "Fiddlehead fern",
+    "form": "fern",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Botanical_Herbs_Flora_006.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000053": {
+    "name": "Yarrow",
+    "form": "yarrow",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Botanical_Herbs_Flora_006.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000054": {
+    "name": "Chamomile",
+    "form": "chamomile",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Botanical_Herbs_Flora_006.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000055": {
+    "name": "Willow bark",
+    "form": "willow",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Botanical_Herbs_Flora_006.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000056": {
+    "name": "Peppermint leaf",
+    "form": "mint",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Botanical_Herbs_Flora_006.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000057": {
+    "name": "Sage leaf",
+    "form": "sage",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Botanical_Herbs_Flora_006.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000058": {
+    "name": "Thyme",
+    "form": "thyme",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Botanical_Herbs_Flora_006.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000059": {
+    "name": "Lavender",
+    "form": "lavender",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Botanical_Herbs_Flora_006.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000060": {
+    "name": "Rosemary",
+    "form": "rosemary",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Botanical_Herbs_Flora_006.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000061": {
+    "name": "Plantain leaf",
+    "form": "plantain",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Botanical_Herbs_Flora_006.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000062": {
+    "name": "Calendula flower",
+    "form": "calendula",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Medicinal_Grains_Flora_007.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000063": {
+    "name": "Valerian root",
+    "form": "valerian",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Medicinal_Grains_Flora_007.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000064": {
+    "name": "Echinacea",
+    "form": "echinacea",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Medicinal_Grains_Flora_007.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000065": {
+    "name": "Aloe leaf",
+    "form": "aloe",
+    "kind": "stiff",
+    "can_fell": false,
+    "pack": "Medicinal_Grains_Flora_007.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000066": {
+    "name": "Juniper berry",
+    "form": "juniper",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Medicinal_Grains_Flora_007.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000067": {
+    "name": "Mugwort",
+    "form": "mugwort",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Medicinal_Grains_Flora_007.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000068": {
+    "name": "Einkorn wheat",
+    "form": "einkorn",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Medicinal_Grains_Flora_007.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000069": {
+    "name": "Emmer wheat",
+    "form": "emmer",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Medicinal_Grains_Flora_007.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000070": {
+    "name": "Bread wheat",
+    "form": "breadwheat",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Medicinal_Grains_Flora_007.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000071": {
+    "name": "Durum wheat",
+    "form": "durum",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Medicinal_Grains_Flora_007.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000072": {
+    "name": "Barley",
+    "form": "barley",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Cereal_Field_Flora_008.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000073": {
+    "name": "Rye",
+    "form": "rye",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Cereal_Field_Flora_008.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000074": {
+    "name": "Oats",
+    "form": "oats",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Cereal_Field_Flora_008.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000075": {
+    "name": "Rice",
+    "form": "rice",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Cereal_Field_Flora_008.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000076": {
+    "name": "Millet",
+    "form": "millet",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Cereal_Field_Flora_008.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000077": {
+    "name": "Sorghum",
+    "form": "sorghum",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Cereal_Field_Flora_008.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000078": {
+    "name": "Maize",
+    "form": "maize",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Cereal_Field_Flora_008.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000079": {
+    "name": "Quinoa",
+    "form": "quinoa",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Cereal_Field_Flora_008.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000080": {
+    "name": "Buckwheat",
+    "form": "buckwheat",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Cereal_Field_Flora_008.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000081": {
+    "name": "Teff",
+    "form": "teff",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Cereal_Field_Flora_008.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000082": {
+    "name": "Amaranth grain",
+    "form": "amaranth",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Legume_Amaranth_Flora_009.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000083": {
+    "name": "Lentil",
+    "form": "lentil",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Legume_Amaranth_Flora_009.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000084": {
+    "name": "Chickpea",
+    "form": "chickpea",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Legume_Amaranth_Flora_009.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000085": {
+    "name": "Pea",
+    "form": "pea",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Legume_Amaranth_Flora_009.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000086": {
+    "name": "Fava bean",
+    "form": "fava",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Legume_Amaranth_Flora_009.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000087": {
+    "name": "Soybean",
+    "form": "soy",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Legume_Amaranth_Flora_009.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000088": {
+    "name": "Kidney bean",
+    "form": "kidney",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Legume_Amaranth_Flora_009.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000089": {
+    "name": "Black bean",
+    "form": "blackbean",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Legume_Amaranth_Flora_009.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000090": {
+    "name": "Mung bean",
+    "form": "mung",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Legume_Amaranth_Flora_009.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000091": {
+    "name": "Cowpea",
+    "form": "cowpea",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Legume_Amaranth_Flora_009.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000092": {
+    "name": "Pigeon pea",
+    "form": "pigeonpea",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Roots_And_Pulses_Flora_010.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000093": {
+    "name": "Peanut",
+    "form": "peanut",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Roots_And_Pulses_Flora_010.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000094": {
+    "name": "Potato",
+    "form": "potato",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Roots_And_Pulses_Flora_010.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000095": {
+    "name": "Sweet potato",
+    "form": "sweetpotato",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Roots_And_Pulses_Flora_010.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000096": {
+    "name": "Cassava",
+    "form": "cassava",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Roots_And_Pulses_Flora_010.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000097": {
+    "name": "Yam",
+    "form": "yam",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Roots_And_Pulses_Flora_010.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000098": {
+    "name": "Carrot",
+    "form": "carrot",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Roots_And_Pulses_Flora_010.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000099": {
+    "name": "Turnip",
+    "form": "turnip",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Roots_And_Pulses_Flora_010.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000100": {
+    "name": "Beetroot",
+    "form": "beet",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Roots_And_Pulses_Flora_010.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000101": {
+    "name": "Parsnip",
+    "form": "parsnip",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Roots_And_Pulses_Flora_010.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000102": {
+    "name": "Radish",
+    "form": "radish",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Vegetable_Garden_Flora_011.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000103": {
+    "name": "Onion",
+    "form": "onion",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Vegetable_Garden_Flora_011.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000104": {
+    "name": "Garlic",
+    "form": "garlic",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Vegetable_Garden_Flora_011.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000105": {
+    "name": "Leek",
+    "form": "leek",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Vegetable_Garden_Flora_011.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000106": {
+    "name": "Cabbage",
+    "form": "cabbage",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Vegetable_Garden_Flora_011.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000107": {
+    "name": "Kale",
+    "form": "kale",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Vegetable_Garden_Flora_011.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000108": {
+    "name": "Lettuce",
+    "form": "lettuce",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Vegetable_Garden_Flora_011.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000109": {
+    "name": "Cucumber",
+    "form": "cucumber",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Vegetable_Garden_Flora_011.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000110": {
+    "name": "Pumpkin",
+    "form": "pumpkin",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Vegetable_Garden_Flora_011.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000111": {
+    "name": "Squash",
+    "form": "squash",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Vegetable_Garden_Flora_011.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000112": {
+    "name": "Tomato",
+    "form": "tomato",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Orchard_And_Vegetable_Flora_012.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000113": {
+    "name": "Eggplant",
+    "form": "eggplant",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Orchard_And_Vegetable_Flora_012.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000114": {
+    "name": "Okra",
+    "form": "okra",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Orchard_And_Vegetable_Flora_012.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000115": {
+    "name": "Spinach",
+    "form": "spinach",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Orchard_And_Vegetable_Flora_012.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000116": {
+    "name": "Apple tree",
+    "form": "orchard_apple",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Orchard_And_Vegetable_Flora_012.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000117": {
+    "name": "Pear tree",
+    "form": "orchard_pear",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Orchard_And_Vegetable_Flora_012.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000118": {
+    "name": "Peach",
+    "form": "peach",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Orchard_And_Vegetable_Flora_012.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000119": {
+    "name": "Plum",
+    "form": "plum",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Orchard_And_Vegetable_Flora_012.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000120": {
+    "name": "Apricot",
+    "form": "apricot",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Orchard_And_Vegetable_Flora_012.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000121": {
+    "name": "Cherry",
+    "form": "cherry",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Orchard_And_Vegetable_Flora_012.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000122": {
+    "name": "Olive tree",
+    "form": "olive",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Mediterranean_Tropical_Flora_013.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000123": {
+    "name": "Date palm",
+    "form": "date_palm",
+    "kind": "palm",
+    "can_fell": true,
+    "pack": "Mediterranean_Tropical_Flora_013.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000124": {
+    "name": "Banana plant",
+    "form": "banana",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Mediterranean_Tropical_Flora_013.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000125": {
+    "name": "Orange",
+    "form": "orange",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Mediterranean_Tropical_Flora_013.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000126": {
+    "name": "Lemon",
+    "form": "lemon",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Mediterranean_Tropical_Flora_013.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000127": {
+    "name": "Lime",
+    "form": "lime",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Mediterranean_Tropical_Flora_013.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000128": {
+    "name": "Grapevine",
+    "form": "grapevine",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Mediterranean_Tropical_Flora_013.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000129": {
+    "name": "Pomegranate",
+    "form": "pomegranate",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Mediterranean_Tropical_Flora_013.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000130": {
+    "name": "Mango",
+    "form": "orchard_mango",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Mediterranean_Tropical_Flora_013.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000131": {
+    "name": "Pineapple",
+    "form": "pineapple",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Mediterranean_Tropical_Flora_013.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000132": {
+    "name": "Cacao tree",
+    "form": "cacao_tree",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Plantation_Fiber_Flora_014.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000133": {
+    "name": "Coffee shrub",
+    "form": "coffee_shrub",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Plantation_Fiber_Flora_014.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000134": {
+    "name": "Tea shrub",
+    "form": "tea_shrub",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Plantation_Fiber_Flora_014.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000135": {
+    "name": "Sugarcane",
+    "form": "sugarcane",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Plantation_Fiber_Flora_014.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000136": {
+    "name": "Sugar beet",
+    "form": "sugar_beet_rosette",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Plantation_Fiber_Flora_014.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000137": {
+    "name": "Flax",
+    "form": "flax_blue_flower",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Plantation_Fiber_Flora_014.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000138": {
+    "name": "Hemp",
+    "form": "hemp_palmate",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Plantation_Fiber_Flora_014.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000139": {
+    "name": "Cotton",
+    "form": "cotton_white_boll",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Plantation_Fiber_Flora_014.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000140": {
+    "name": "Jute",
+    "form": "jute_straight_stem",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Plantation_Fiber_Flora_014.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000141": {
+    "name": "Sisal",
+    "form": "sisal_sword_rosette",
+    "kind": "stiff",
+    "can_fell": false,
+    "pack": "Plantation_Fiber_Flora_014.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000142": {
+    "name": "Ramie",
+    "form": "ramie",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Fiber_Woodland_Flora_015.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000143": {
+    "name": "Kenaf",
+    "form": "kenaf",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Fiber_Woodland_Flora_015.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000144": {
+    "name": "Abaca",
+    "form": "abaca",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Fiber_Woodland_Flora_015.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000147": {
+    "name": "Birch",
+    "form": "birch",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Fiber_Woodland_Flora_015.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000149": {
+    "name": "Maple",
+    "form": "maple",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Fiber_Woodland_Flora_015.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000150": {
+    "name": "Ash",
+    "form": "ash",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Fiber_Woodland_Flora_015.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000151": {
+    "name": "Elm",
+    "form": "elm",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Fiber_Woodland_Flora_015.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000154": {
+    "name": "Poplar",
+    "form": "poplar",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Fiber_Woodland_Flora_015.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000155": {
+    "name": "Pine",
+    "form": "scots_pine",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Fiber_Woodland_Flora_015.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000156": {
+    "name": "Spruce",
+    "form": "spruce",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Fiber_Woodland_Flora_015.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000157": {
+    "name": "Fir",
+    "form": "fir",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Timber_Palm_Flora_016.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000158": {
+    "name": "Cedar",
+    "form": "cedar",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Timber_Palm_Flora_016.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000159": {
+    "name": "Larch",
+    "form": "larch",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Timber_Palm_Flora_016.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000161": {
+    "name": "Teak",
+    "form": "teak",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Timber_Palm_Flora_016.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000162": {
+    "name": "Mahogany",
+    "form": "mahogany",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Timber_Palm_Flora_016.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000163": {
+    "name": "Bamboo",
+    "form": "bamboo",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Timber_Palm_Flora_016.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000165": {
+    "name": "Rubber tree",
+    "form": "rubber",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Timber_Palm_Flora_016.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000166": {
+    "name": "Cork oak",
+    "form": "cork_oak",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Timber_Palm_Flora_016.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000168": {
+    "name": "Rattan palm",
+    "form": "rattan",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Timber_Palm_Flora_016.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000169": {
+    "name": "Ebony",
+    "form": "ebony",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Timber_Palm_Flora_016.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000170": {
+    "name": "Sandalwood",
+    "form": "sandalwood",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Wetland_Marine_Flora_017.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000171": {
+    "name": "Common reed",
+    "form": "reed",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Wetland_Marine_Flora_017.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000173": {
+    "name": "Papyrus",
+    "form": "papyrus",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Wetland_Marine_Flora_017.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000174": {
+    "name": "Bulrush",
+    "form": "bulrush",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Wetland_Marine_Flora_017.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000175": {
+    "name": "Sedge",
+    "form": "sedge",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Wetland_Marine_Flora_017.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000176": {
+    "name": "Water lily",
+    "form": "water_lily",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Wetland_Marine_Flora_017.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000177": {
+    "name": "Lotus",
+    "form": "lotus",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Wetland_Marine_Flora_017.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000178": {
+    "name": "Kelp",
+    "form": "kelp",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Wetland_Marine_Flora_017.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000179": {
+    "name": "Nori seaweed",
+    "form": "nori",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Wetland_Marine_Flora_017.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000180": {
+    "name": "Dulse seaweed",
+    "form": "dulse",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Wetland_Marine_Flora_017.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000181": {
+    "name": "Sea lettuce",
+    "form": "sea_lettuce",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Aquatic_Woodland_Flora_018.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000182": {
+    "name": "Sargassum",
+    "form": "sargassum",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Aquatic_Woodland_Flora_018.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000183": {
+    "name": "Water chestnut corms",
+    "form": "water_chestnut",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Aquatic_Woodland_Flora_018.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000185": {
+    "name": "Duckweed biomass",
+    "form": "duckweed",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Aquatic_Woodland_Flora_018.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000186": {
+    "name": "Azolla biomass",
+    "form": "azolla",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Aquatic_Woodland_Flora_018.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000187": {
+    "name": "Marsh mallow roots",
+    "form": "marsh_mallow",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Aquatic_Woodland_Flora_018.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000188": {
+    "name": "Marsh marigold seeds",
+    "form": "marsh_marigold",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Aquatic_Woodland_Flora_018.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000189": {
+    "name": "Pickerelweed seeds",
+    "form": "pickerelweed",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Aquatic_Woodland_Flora_018.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000190": {
+    "name": "Acacia",
+    "form": "acacia",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Aquatic_Woodland_Flora_018.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000192": {
+    "name": "Eucalyptus",
+    "form": "eucalyptus",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Aquatic_Woodland_Flora_018.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000193": {
+    "name": "Sequoia",
+    "form": "giant_sequoia",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000194": {
+    "name": "Redwood",
+    "form": "coast_redwood",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000195": {
+    "name": "Mangrove red",
+    "form": "red_mangrove",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000196": {
+    "name": "Mangrove black",
+    "form": "black_mangrove",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000197": {
+    "name": "Alder",
+    "form": "alder",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000198": {
+    "name": "Aspen",
+    "form": "aspen",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000199": {
+    "name": "Sycamore",
+    "form": "sycamore",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000200": {
+    "name": "Ginkgo",
+    "form": "ginkgo",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000201": {
+    "name": "Jacaranda",
+    "form": "jacaranda",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000202": {
+    "name": "Neem",
+    "form": "neem",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000203": {
+    "name": "Moringa",
+    "form": "moringa",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Tropical_Arid_Shrub_Flora_020.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000206": {
+    "name": "Avocado tree",
+    "form": "avocado",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Tropical_Arid_Shrub_Flora_020.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000208": {
+    "name": "Papaya plant",
+    "form": "papaya",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Tropical_Arid_Shrub_Flora_020.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000209": {
+    "name": "Dragon fruit cactus",
+    "form": "dragon_fruit",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Tropical_Arid_Shrub_Flora_020.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000211": {
+    "name": "Saguaro cactus",
+    "form": "saguaro",
+    "kind": "stiff",
+    "can_fell": false,
+    "pack": "Tropical_Arid_Shrub_Flora_020.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000212": {
+    "name": "Agave",
+    "form": "agave",
+    "kind": "stiff",
+    "can_fell": false,
+    "pack": "Tropical_Arid_Shrub_Flora_020.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000217": {
+    "name": "Gorse",
+    "form": "gorse",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Tropical_Arid_Shrub_Flora_020.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000214": {
+    "name": "Creosote bush",
+    "form": "creosote",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Tropical_Arid_Shrub_Flora_020.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000215": {
+    "name": "Sagebrush",
+    "form": "sagebrush",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Tropical_Arid_Shrub_Flora_020.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000216": {
+    "name": "Heather",
+    "form": "heather",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Tropical_Arid_Shrub_Flora_020.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000218": {
+    "name": "Sea buckthorn",
+    "form": "sea_buckthorn",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Spice_Coastal_Herb_Flora_021.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000221": {
+    "name": "Vanilla orchid",
+    "form": "vanilla_orchid",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Spice_Coastal_Herb_Flora_021.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000222": {
+    "name": "Black pepper vine",
+    "form": "black_pepper",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Spice_Coastal_Herb_Flora_021.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000223": {
+    "name": "Cinnamon tree",
+    "form": "cinnamon",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Spice_Coastal_Herb_Flora_021.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000224": {
+    "name": "Clove tree",
+    "form": "clove",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Spice_Coastal_Herb_Flora_021.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000225": {
+    "name": "Nutmeg tree",
+    "form": "nutmeg",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Spice_Coastal_Herb_Flora_021.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000226": {
+    "name": "Cardamom",
+    "form": "cardamom",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Spice_Coastal_Herb_Flora_021.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000227": {
+    "name": "Ginger",
+    "form": "ginger",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Spice_Coastal_Herb_Flora_021.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000228": {
+    "name": "Turmeric",
+    "form": "turmeric",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Spice_Coastal_Herb_Flora_021.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000229": {
+    "name": "Saffron crocus",
+    "form": "saffron_crocus",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Spice_Coastal_Herb_Flora_021.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000230": {
+    "name": "Basil",
+    "form": "basil",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Culinary_Herb_Vegetable_Flora_022.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000232": {
+    "name": "Oregano",
+    "form": "oregano",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Culinary_Herb_Vegetable_Flora_022.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000233": {
+    "name": "Coriander",
+    "form": "coriander",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Culinary_Herb_Vegetable_Flora_022.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000234": {
+    "name": "Parsley",
+    "form": "parsley",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Culinary_Herb_Vegetable_Flora_022.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000235": {
+    "name": "Dill",
+    "form": "dill",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Culinary_Herb_Vegetable_Flora_022.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000236": {
+    "name": "Chili pepper",
+    "form": "chili_pepper",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Culinary_Herb_Vegetable_Flora_022.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000237": {
+    "name": "Bell pepper",
+    "form": "bell_pepper",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Culinary_Herb_Vegetable_Flora_022.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000238": {
+    "name": "Broccoli",
+    "form": "broccoli",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Culinary_Herb_Vegetable_Flora_022.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000239": {
+    "name": "Cauliflower",
+    "form": "cauliflower",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Culinary_Herb_Vegetable_Flora_022.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000240": {
+    "name": "Brussels sprouts",
+    "form": "brussels_sprouts",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Culinary_Herb_Vegetable_Flora_022.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000241": {
+    "name": "Asparagus",
+    "form": "asparagus",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Field_Forage_Vegetable_Flora_023.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000242": {
+    "name": "Artichoke",
+    "form": "artichoke",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Field_Forage_Vegetable_Flora_023.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000243": {
+    "name": "Celery",
+    "form": "celery",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Field_Forage_Vegetable_Flora_023.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000244": {
+    "name": "Rhubarb",
+    "form": "rhubarb",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Field_Forage_Vegetable_Flora_023.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000245": {
+    "name": "Triticale",
+    "form": "triticale",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Field_Forage_Vegetable_Flora_023.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000246": {
+    "name": "Fonio",
+    "form": "fonio",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Field_Forage_Vegetable_Flora_023.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000247": {
+    "name": "Alfalfa",
+    "form": "alfalfa",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Field_Forage_Vegetable_Flora_023.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000248": {
+    "name": "Clover red",
+    "form": "red_clover",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Field_Forage_Vegetable_Flora_023.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000249": {
+    "name": "Clover white",
+    "form": "white_clover",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Field_Forage_Vegetable_Flora_023.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000250": {
+    "name": "Timothy grass",
+    "form": "timothy_grass",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Field_Forage_Vegetable_Flora_023.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000251": {
+    "name": "Ryegrass",
+    "form": "ryegrass",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Energy_Aquatic_Flora_024.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000252": {
+    "name": "Switchgrass",
+    "form": "switchgrass",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Energy_Aquatic_Flora_024.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000253": {
+    "name": "Miscanthus",
+    "form": "miscanthus",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Energy_Aquatic_Flora_024.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000254": {
+    "name": "Jatropha",
+    "form": "jatropha",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Energy_Aquatic_Flora_024.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000256": {
+    "name": "Eelgrass",
+    "form": "eelgrass",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Energy_Aquatic_Flora_024.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000257": {
+    "name": "Kelp giant",
+    "form": "giant_kelp",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Energy_Aquatic_Flora_024.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000258": {
+    "name": "Spirulina culture",
+    "form": "spirulina_culture",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Energy_Aquatic_Flora_024.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000259": {
+    "name": "Hornwort",
+    "form": "hornwort",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Energy_Aquatic_Flora_024.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000260": {
+    "name": "Water hyacinth",
+    "form": "water_hyacinth",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Energy_Aquatic_Flora_024.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000262": {
+    "name": "Taro",
+    "form": "taro",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Energy_Aquatic_Flora_024.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000263": {
+    "name": "Wild rice",
+    "form": "wild_rice",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000264": {
+    "name": "Pitcher plant",
+    "form": "pitcher_plant",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000265": {
+    "name": "Venus flytrap",
+    "form": "venus_flytrap",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000266": {
+    "name": "Sundew",
+    "form": "sundew",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000267": {
+    "name": "Orchid epiphyte",
+    "form": "orchid_epiphyte",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000268": {
+    "name": "Bromeliad",
+    "form": "bromeliad",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000269": {
+    "name": "Air plant",
+    "form": "air_plant",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000270": {
+    "name": "Moss cushion",
+    "form": "moss_cushion",
+    "kind": "stiff",
+    "can_fell": false,
+    "pack": "Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000271": {
+    "name": "Sphagnum moss",
+    "form": "sphagnum",
+    "kind": "stiff",
+    "can_fell": false,
+    "pack": "Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000272": {
+    "name": "Liverwort",
+    "form": "liverwort",
+    "kind": "stiff",
+    "can_fell": false,
+    "pack": "Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000273": {
+    "name": "Fern bracken",
+    "form": "bracken_fern",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Fern_Tundra_Moonleaf_Flora_026.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000274": {
+    "name": "Tree fern",
+    "form": "tree_fern",
+    "kind": "tree",
+    "can_fell": false,
+    "pack": "Fern_Tundra_Moonleaf_Flora_026.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000275": {
+    "name": "Horsetail",
+    "form": "horsetail",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Fern_Tundra_Moonleaf_Flora_026.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000276": {
+    "name": "Clubmoss",
+    "form": "clubmoss",
+    "kind": "stiff",
+    "can_fell": false,
+    "pack": "Fern_Tundra_Moonleaf_Flora_026.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000277": {
+    "name": "Arctic willow",
+    "form": "arctic_willow",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Fern_Tundra_Moonleaf_Flora_026.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000278": {
+    "name": "Dwarf birch",
+    "form": "dwarf_birch",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Fern_Tundra_Moonleaf_Flora_026.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000279": {
+    "name": "Arctic poppy",
+    "form": "arctic_poppy",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Fern_Tundra_Moonleaf_Flora_026.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000280": {
+    "name": "Snow grass",
+    "form": "snow_grass",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Fern_Tundra_Moonleaf_Flora_026.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000281": {
+    "name": "Edelweiss",
+    "form": "edelweiss",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Fern_Tundra_Moonleaf_Flora_026.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000282": {
+    "name": "Moonleaf shrub",
+    "form": "moonleaf_shrub",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Fern_Tundra_Moonleaf_Flora_026.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000283": {
+    "name": "Ironroot tree",
+    "form": "ironroot_tree",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Fictional_Biome_Flora_027.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000284": {
+    "name": "Mistcap reed",
+    "form": "mistcap_reed",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Fictional_Biome_Flora_027.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000285": {
+    "name": "Starglass cactus",
+    "form": "starglass_cactus",
+    "kind": "stiff",
+    "can_fell": false,
+    "pack": "Fictional_Biome_Flora_027.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000286": {
+    "name": "Glowfern",
+    "form": "glowfern",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Fictional_Biome_Flora_027.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000287": {
+    "name": "Stormbark cedar",
+    "form": "stormbark_cedar",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Fictional_Biome_Flora_027.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000288": {
+    "name": "Deepwater ribbonweed",
+    "form": "deepwater_ribbonweed",
+    "kind": "aquatic",
+    "can_fell": false,
+    "pack": "Fictional_Biome_Flora_027.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000289": {
+    "name": "Amberfruit vine",
+    "form": "amberfruit_vine",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Fictional_Biome_Flora_027.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000290": {
+    "name": "Ashflower bush",
+    "form": "ashflower_bush",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Fictional_Biome_Flora_027.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000291": {
+    "name": "Frostsilk grass",
+    "form": "frostsilk_grass",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Fictional_Biome_Flora_027.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000292": {
+    "name": "Skyvine",
+    "form": "skyvine",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Fictional_Biome_Flora_027.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "PLT-000293": {
+    "name": "Duskberry shrub",
+    "form": "duskberry_shrub",
+    "kind": "shrub",
+    "can_fell": false,
+    "pack": "Fictional_Biome_Flora_027.glb",
+    "states": [
+      "seedling",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000149": {
+    "name": "Spelt",
+    "form": "spelt",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Crop_Field_Orchard_001.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000150": {
+    "name": "Pearl millet",
+    "form": "pearl_millet",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Crop_Field_Orchard_001.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000151": {
+    "name": "Finger millet",
+    "form": "finger_millet",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Crop_Field_Orchard_001.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000152": {
+    "name": "Black gram",
+    "form": "black_gram",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Field_Orchard_001.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000153": {
+    "name": "Lupin",
+    "form": "lupin",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Field_Orchard_001.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000154": {
+    "name": "Adzuki bean",
+    "form": "adzuki",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Field_Orchard_001.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000156": {
+    "name": "Winged bean",
+    "form": "winged_bean",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Field_Orchard_001.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000164": {
+    "name": "Zucchini",
+    "form": "zucchini",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Field_Orchard_001.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000169": {
+    "name": "Strawberry cultivated",
+    "form": "cultivated_strawberry",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Field_Orchard_001.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000173": {
+    "name": "Kiwi fruit",
+    "form": "kiwi",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Field_Orchard_001.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000175": {
+    "name": "Pistachio",
+    "form": "pistachio",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Crop_Oilseed_Orchard_Forage_002.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000176": {
+    "name": "Almond",
+    "form": "almond",
+    "kind": "tree",
+    "can_fell": true,
+    "pack": "Crop_Oilseed_Orchard_Forage_002.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000178": {
+    "name": "Sunflower",
+    "form": "sunflower",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Oilseed_Orchard_Forage_002.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000179": {
+    "name": "Rapeseed",
+    "form": "rapeseed",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Oilseed_Orchard_Forage_002.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000180": {
+    "name": "Sesame",
+    "form": "sesame",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Oilseed_Orchard_Forage_002.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000181": {
+    "name": "Safflower",
+    "form": "safflower",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Oilseed_Orchard_Forage_002.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000182": {
+    "name": "Castor bean",
+    "form": "castor",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Oilseed_Orchard_Forage_002.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000183": {
+    "name": "Oil palm",
+    "form": "oil_palm",
+    "kind": "palm",
+    "can_fell": true,
+    "pack": "Crop_Oilseed_Orchard_Forage_002.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000184": {
+    "name": "Mustard seed",
+    "form": "mustard",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Oilseed_Orchard_Forage_002.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000185": {
+    "name": "Niger seed",
+    "form": "niger",
+    "kind": "herb",
+    "can_fell": false,
+    "pack": "Crop_Oilseed_Orchard_Forage_002.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000188": {
+    "name": "Napier grass",
+    "form": "napier",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Crop_Oilseed_Orchard_Forage_002.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  },
+  "CRP-000191": {
+    "name": "Vetiver",
+    "form": "vetiver",
+    "kind": "flexible",
+    "can_fell": false,
+    "pack": "Crop_Oilseed_Orchard_Forage_002.glb",
+    "states": [
+      "seedling",
+      "vegetative",
+      "flowering",
+      "stressed",
+      "harvested",
+      "dead"
+    ]
+  }
+}

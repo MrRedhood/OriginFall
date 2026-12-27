@@ -1,0 +1,108 @@
+{
+  "source_reopened_blender": "4.3.2",
+  "rigs": 20,
+  "actions": 17,
+  "verified_keyframe_components": 1224,
+  "species": [
+    {
+      "species_id": "JUV-FAU-000001",
+      "bones": 21,
+      "overlay_actions": 1
+    },
+    {
+      "species_id": "JUV-FAU-000002",
+      "bones": 21,
+      "overlay_actions": 1
+    },
+    {
+      "species_id": "JUV-FAU-000003",
+      "bones": 23,
+      "overlay_actions": 2
+    },
+    {
+      "species_id": "JUV-FAU-000004",
+      "bones": 23,
+      "overlay_actions": 2
+    },
+    {
+      "species_id": "JUV-FAU-000006",
+      "bones": 23,
+      "overlay_actions": 2
+    },
+    {
+      "species_id": "JUV-FAU-000007",
+      "bones": 23,
+      "overlay_actions": 2
+    },
+    {
+      "species_id": "JUV-FAU-000008",
+      "bones": 23,
+      "overlay_actions": 1
+    },
+    {
+      "species_id": "JUV-FAU-000014",
+      "bones": 26,
+      "overlay_actions": 1
+    },
+    {
+      "species_id": "JUV-FAU-000015",
+      "bones": 25,
+      "overlay_actions": 1
+    },
+    {
+      "species_id": "JUV-FAU-000028",
+      "bones": 25,
+      "overlay_actions": 1
+    },
+    {
+      "species_id": "JUV-FAU-000030",
+      "bones": 25,
+      "overlay_actions": 1
+    },
+    {
+      "species_id": "JUV-PAN-000023",
+      "bones": 25,
+      "overlay_actions": 0
+    },
+    {
+      "species_id": "JUV-PAN-000024",
+      "bones": 25,
+      "overlay_actions": 0
+    },
+    {
+      "species_id": "JUV-PAN-000026",
+      "bones": 25,
+      "overlay_actions": 0
+    },
+    {
+      "species_id": "JUV-PAN-000027",
+      "bones": 25,
+      "overlay_actions": 0
+    },
+    {
+      "species_id": "JUV-PAN-000049",
+      "bones": 23,
+      "overlay_actions": 1
+    },
+    {
+      "species_id": "JUV-PAN-000050",
+      "bones": 23,
+      "overlay_actions": 1
+    },
+    {
+      "species_id": "JUV-PAN-000051",
+      "bones": 25,
+      "overlay_actions": 0
+    },
+    {
+      "species_id": "JUV-PAN-000052",
+      "bones": 25,
+      "overlay_actions": 0
+    },
+    {
+      "species_id": "JUV-PAN-000053",
+      "bones": 25,
+      "overlay_actions": 0
+    }
+  ]
+}

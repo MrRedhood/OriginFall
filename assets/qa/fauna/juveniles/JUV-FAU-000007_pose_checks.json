@@ -1,0 +1,66 @@
+{
+  "variant_id": "JUV-FAU-000007",
+  "edge_threshold_m": 0.0011688914895057678,
+  "clips": {
+    "alert": {
+      "sample_frames": 4,
+      "max_edge_stretch": 1.1554,
+      "edge_observations_gt2": 0,
+      "max_abs_floor_m": 0.0038
+    },
+    "drink": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.2032,
+      "edge_observations_gt2": 2,
+      "max_abs_floor_m": 0.002
+    },
+    "groom": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.3204,
+      "edge_observations_gt2": 2,
+      "max_abs_floor_m": 0.0028
+    },
+    "idle": {
+      "sample_frames": 4,
+      "max_edge_stretch": 1.1409,
+      "edge_observations_gt2": 0,
+      "max_abs_floor_m": 0.0038
+    },
+    "rest": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.3474,
+      "edge_observations_gt2": 9,
+      "max_abs_floor_m": 0.0072
+    },
+    "rise": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.3089,
+      "edge_observations_gt2": 7,
+      "max_abs_floor_m": 0.0068
+    },
+    "run": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.0122,
+      "edge_observations_gt2": 1,
+      "max_abs_floor_m": 0.0022
+    },
+    "sniff_walk": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.169,
+      "edge_observations_gt2": 1,
+      "max_abs_floor_m": 0.0036
+    },
+    "trot": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.1623,
+      "edge_observations_gt2": 1,
+      "max_abs_floor_m": 0.002
+    },
+    "walk": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.1558,
+      "edge_observations_gt2": 1,
+      "max_abs_floor_m": 0.0023
+    }
+  }
+}

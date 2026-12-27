@@ -1,0 +1,44 @@
+{
+  "id": "JUV-PAN-000024",
+  "file": "DonkeyFoal_RIGGED.blend",
+  "sha256": "128aa0d4172cb9cd859e493835d643bd3c6e21f9cf0319c5e743add4a3060be3",
+  "tiers": {
+    "MASTER": {
+      "vertices": 96838,
+      "polygons": 97108
+    },
+    "HQ": {
+      "vertices": 4025,
+      "polygons": 7852
+    },
+    "R0": {
+      "vertices": 736,
+      "polygons": 1411
+    },
+    "R1": {
+      "vertices": 236,
+      "polygons": 416
+    }
+  },
+  "bones": 25,
+  "clips": [
+    "alert",
+    "death",
+    "drink",
+    "graze_walk",
+    "groom",
+    "hurt",
+    "idle",
+    "kick_defense",
+    "listen",
+    "rest",
+    "rise",
+    "run",
+    "stretch",
+    "trot",
+    "walk"
+  ],
+  "packed_images": 8,
+  "status": "BLENDER_SOURCE_REOPEN_PASS",
+  "scope": "Completed four-tier full master reopened in authoring; full master retained separately, not in compact delivery."
+}

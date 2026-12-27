@@ -4388,3 +4388,31 @@
 | ✅ | INF-000055 | Canoe beach | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
 | ✅ | INF-000064 | Canal lock | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
 | ✅ | INF-000078 | Taxiway | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+
+
+## Verified independently modeled juvenile age variants (not extra primary IDs)
+
+20 additional dedicated juvenile visual models, 11 wild and 9 domestic; see [age variant register](docs/assets/animal_age_variant_status.md). Base primary asset total remains 3,946; existing juvenile PAN primaries remain counted once. These age meshes are not additional species or LOD duplicates.
+
+| Status | Age variant ID | Adult ID | Model | Runtime |
+|---|---|---|---|---|
+| ✅ age variant | JUV-FAU-000001 | FAU-000001 | African elephant calf | [assets/runtime/fauna/juveniles/African_Elephant_juvenile.glb](assets/runtime/fauna/juveniles/African_Elephant_juvenile.glb) |
+| ✅ age variant | JUV-FAU-000002 | FAU-000002 | Asian elephant calf | [assets/runtime/fauna/juveniles/Asian_Elephant_juvenile.glb](assets/runtime/fauna/juveniles/Asian_Elephant_juvenile.glb) |
+| ✅ age variant | JUV-FAU-000003 | FAU-000003 | African lion cub | [assets/runtime/fauna/juveniles/African_Lion_juvenile.glb](assets/runtime/fauna/juveniles/African_Lion_juvenile.glb) |
+| ✅ age variant | JUV-FAU-000004 | FAU-000004 | Bengal tiger cub | [assets/runtime/fauna/juveniles/Bengal_Tiger_juvenile.glb](assets/runtime/fauna/juveniles/Bengal_Tiger_juvenile.glb) |
+| ✅ age variant | JUV-FAU-000006 | FAU-000006 | Grey wolf pup | [assets/runtime/fauna/juveniles/Grey_Wolf_juvenile.glb](assets/runtime/fauna/juveniles/Grey_Wolf_juvenile.glb) |
+| ✅ age variant | JUV-FAU-000007 | FAU-000007 | Red fox kit | [assets/runtime/fauna/juveniles/Red_Fox_juvenile.glb](assets/runtime/fauna/juveniles/Red_Fox_juvenile.glb) |
+| ✅ age variant | JUV-FAU-000008 | FAU-000008 | Brown bear cub | [assets/runtime/fauna/juveniles/Brown_Bear_juvenile.glb](assets/runtime/fauna/juveniles/Brown_Bear_juvenile.glb) |
+| ✅ age variant | JUV-FAU-000014 | FAU-000014 | Giraffe calf | [assets/runtime/fauna/juveniles/Giraffe_juvenile.glb](assets/runtime/fauna/juveniles/Giraffe_juvenile.glb) |
+| ✅ age variant | JUV-FAU-000015 | FAU-000015 | Zebra foal | [assets/runtime/fauna/juveniles/Zebra_juvenile.glb](assets/runtime/fauna/juveniles/Zebra_juvenile.glb) |
+| ✅ age variant | JUV-FAU-000028 | FAU-000028 | Reindeer calf | [assets/runtime/fauna/juveniles/Reindeer_juvenile.glb](assets/runtime/fauna/juveniles/Reindeer_juvenile.glb) |
+| ✅ age variant | JUV-FAU-000030 | FAU-000030 | Red deer fawn | [assets/runtime/fauna/juveniles/Deer_juvenile.glb](assets/runtime/fauna/juveniles/Deer_juvenile.glb) |
+| ✅ age variant | JUV-PAN-000023 | PAN-000023 | Domestic horse foal | [assets/runtime/fauna/Foal_mobile.glb](assets/runtime/fauna/Foal_mobile.glb) |
+| ✅ age variant | JUV-PAN-000024 | PAN-000024 | Domestic donkey foal | [assets/runtime/fauna/DonkeyFoal_mobile.glb](assets/runtime/fauna/DonkeyFoal_mobile.glb) |
+| ✅ age variant | JUV-PAN-000026 | PAN-000026 | Domestic cattle calf | [assets/runtime/fauna/CattleCalf_mobile.glb](assets/runtime/fauna/CattleCalf_mobile.glb) |
+| ✅ age variant | JUV-PAN-000027 | PAN-000027 | Domestic water buffalo calf | [assets/runtime/fauna/BuffaloCalf_mobile.glb](assets/runtime/fauna/BuffaloCalf_mobile.glb) |
+| ✅ age variant | JUV-PAN-000049 | PAN-000049 | Domestic dog puppy | [assets/runtime/fauna/Puppy_mobile.glb](assets/runtime/fauna/Puppy_mobile.glb) |
+| ✅ age variant | JUV-PAN-000050 | PAN-000050 | Domestic cat kitten | [assets/runtime/fauna/Kitten_mobile.glb](assets/runtime/fauna/Kitten_mobile.glb) |
+| ✅ age variant | JUV-PAN-000051 | PAN-000051 | Domestic sheep lamb | [assets/runtime/fauna/Lamb_mobile.glb](assets/runtime/fauna/Lamb_mobile.glb) |
+| ✅ age variant | JUV-PAN-000052 | PAN-000052 | Domestic goat kid | [assets/runtime/fauna/GoatKid_mobile.glb](assets/runtime/fauna/GoatKid_mobile.glb) |
+| ✅ age variant | JUV-PAN-000053 | PAN-000053 | Domestic piglet | [assets/runtime/fauna/Piglet_mobile.glb](assets/runtime/fauna/Piglet_mobile.glb) |

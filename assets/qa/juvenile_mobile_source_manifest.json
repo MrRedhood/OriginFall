@@ -1,0 +1,112 @@
+[
+  {
+    "id": "JUV-PAN-000026",
+    "source_path": "assets/blender/fauna/CattleCalf_MOBILE_EDITABLE.blend",
+    "source_transport_paths": [
+      "assets/blender/fauna/CattleCalf_MOBILE_EDITABLE.blend"
+    ],
+    "mobile_sha256": "2bd49abef8a6da3ba4a59ece7256051be59b7dbdc21f6df540166f56454269fa",
+    "mobile_bytes": 1568866,
+    "full_master_sha256": "2f3c47c36310af179d8041b546ad13fd4e07200e2c1042feb35a08e336a5d0f7",
+    "full_master_bytes": 13395761,
+    "content_signature": "1eef59d9828e86f8604ceb64dc4bbb7686bf8ef38125a9f97526dfbabaa6bfe7"
+  },
+  {
+    "id": "JUV-PAN-000027",
+    "source_path": "assets/blender/fauna/BuffaloCalf_MOBILE_EDITABLE.blend",
+    "source_transport_paths": [
+      "assets/blender/fauna/BuffaloCalf_MOBILE_EDITABLE.blend"
+    ],
+    "mobile_sha256": "f8d293b79512ebc04e31608a760eb409926c04da7e5c48623722b07d6355ae58",
+    "mobile_bytes": 1539037,
+    "full_master_sha256": "41c7ae6a2eff0fd194365ae248ced50ff16313e83877d2832f7df806b759440a",
+    "full_master_bytes": 13618727,
+    "content_signature": "8314f2165fa333ac1deebcebf48262549be5205e627827aa8d860173a0511fc4"
+  },
+  {
+    "id": "JUV-PAN-000051",
+    "source_path": "assets/blender/fauna/Lamb_MOBILE_EDITABLE.blend",
+    "source_transport_paths": [
+      "assets/blender/fauna/Lamb_MOBILE_EDITABLE.blend"
+    ],
+    "mobile_sha256": "328f05bcdb1ae7c2afa0a64dd1442cc4adcf5a3a33bde169e15804d30e3e4a30",
+    "mobile_bytes": 1698332,
+    "full_master_sha256": "b70d8712c6b14985475d1bd88aece71cb5b7749e6851abda2105e41fefd1dbf9",
+    "full_master_bytes": 16408075,
+    "content_signature": "5a026222605491b148bfdc1507e45d63968d4a086a781b9185a6ae6fd9cde1ef"
+  },
+  {
+    "id": "JUV-PAN-000052",
+    "source_path": "assets/blender/fauna/GoatKid_MOBILE_EDITABLE.blend",
+    "source_transport_paths": [
+      "assets/blender/fauna/GoatKid_MOBILE_EDITABLE.blend"
+    ],
+    "mobile_sha256": "e10125e7041fee6063d64cd1a84dbb0a878703bfada27277af923470212c3a7f",
+    "mobile_bytes": 1539084,
+    "full_master_sha256": "0de3ae12b711b41264dd73055029a86ad7ffda508f762d66269466b661a3b766",
+    "full_master_bytes": 15254837,
+    "content_signature": "410d95059407cef284e73fbcaa72c116b85c018cea2877d4e68c703df4b39c41"
+  },
+  {
+    "id": "JUV-PAN-000053",
+    "source_path": "assets/blender/fauna/Piglet_MOBILE_EDITABLE.blend",
+    "source_transport_paths": [
+      "assets/blender/fauna/Piglet_MOBILE_EDITABLE.blend.part01",
+      "assets/blender/fauna/Piglet_MOBILE_EDITABLE.blend.part02",
+      "assets/blender/fauna/Piglet_MOBILE_EDITABLE.blend.parts.json"
+    ],
+    "mobile_sha256": "dae3743763af216b2bbf89a6b2f502c53f517fb850b25ae1f7c0c505ac87749f",
+    "mobile_bytes": 2242057,
+    "full_master_sha256": "26dc71821fc48dc3dd3fc76eadeddcddc849a4ffbae01340dcca2b1928dc153f",
+    "full_master_bytes": 20068965,
+    "content_signature": "a09eca205fd3a1e2e370a9cf51222e77cdac9fb9ec7697a571bcc110e87aa919"
+  },
+  {
+    "id": "JUV-PAN-000023",
+    "source_path": "assets/blender/fauna/Foal_MOBILE_EDITABLE.blend",
+    "source_transport_paths": [
+      "assets/blender/fauna/Foal_MOBILE_EDITABLE.blend"
+    ],
+    "mobile_sha256": "cb23914e263105ef17d0a5a43d1cb6c3b8609c6abe17a077a7351432220547c9",
+    "mobile_bytes": 1507288,
+    "full_master_sha256": "2077b92a645423009ca214002e9751e4268179b5982f544f2b841b83dfdddb05",
+    "full_master_bytes": 12988271,
+    "content_signature": "023bf9b20c992d024d4ebe32bd57da504bdc56331370a52d2d6b11e28db9640c"
+  },
+  {
+    "id": "JUV-PAN-000024",
+    "source_path": "assets/blender/fauna/DonkeyFoal_MOBILE_EDITABLE.blend",
+    "source_transport_paths": [
+      "assets/blender/fauna/DonkeyFoal_MOBILE_EDITABLE.blend"
+    ],
+    "mobile_sha256": "b1508972c3ed53316690c26f6169d53b0dba281e950e2963e4d0f50790d5ec4f",
+    "mobile_bytes": 1509686,
+    "full_master_sha256": "128aa0d4172cb9cd859e493835d643bd3c6e21f9cf0319c5e743add4a3060be3",
+    "full_master_bytes": 12703491,
+    "content_signature": "9b2970de2f129015344bd40fb9428e746d56f26579780e889251ce69b6412fbc"
+  },
+  {
+    "id": "JUV-PAN-000049",
+    "source_path": "assets/blender/fauna/Puppy_MOBILE_EDITABLE.blend",
+    "source_transport_paths": [
+      "assets/blender/fauna/Puppy_MOBILE_EDITABLE.blend"
+    ],
+    "mobile_sha256": "023bdd70c7a17635f7a73838a6143e356b1877acba94f6c5a69fe8024a4e97e1",
+    "mobile_bytes": 1547199,
+    "full_master_sha256": "89963c72801a692325880ab05843049853db8afef20ad2eba801f84624240d44",
+    "full_master_bytes": 15084794,
+    "content_signature": "dfc20c6348fe0fe0b9cb0d8a510ee5f1df3411b0ed50a922d6fbf5f7f6f76327"
+  },
+  {
+    "id": "JUV-PAN-000050",
+    "source_path": "assets/blender/fauna/Kitten_MOBILE_EDITABLE.blend",
+    "source_transport_paths": [
+      "assets/blender/fauna/Kitten_MOBILE_EDITABLE.blend"
+    ],
+    "mobile_sha256": "ed52cef2ef70a76cb43683b2d2d82f8f72bf691598fa057c38d9de896c696eb9",
+    "mobile_bytes": 1605351,
+    "full_master_sha256": "cd22d599e247bf6020aab8f8b8cc3b8d05270bcb71af2a57d9fc217cab2e41af",
+    "full_master_bytes": 16035068,
+    "content_signature": "a99a235341f34ee6d5240b5e253c41d8a5095f3fd5a9eba148f6b0e2dd6a62f8"
+  }
+]

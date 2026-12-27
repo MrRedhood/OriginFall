@@ -1,0 +1,44 @@
+{
+  "id": "JUV-PAN-000050",
+  "file": "Kitten_RIGGED.blend",
+  "sha256": "cd22d599e247bf6020aab8f8b8cc3b8d05270bcb71af2a57d9fc217cab2e41af",
+  "tiers": {
+    "MASTER": {
+      "vertices": 149464,
+      "polygons": 149685
+    },
+    "HQ": {
+      "vertices": 3527,
+      "polygons": 6465
+    },
+    "R0": {
+      "vertices": 649,
+      "polygons": 1156
+    },
+    "R1": {
+      "vertices": 237,
+      "polygons": 327
+    }
+  },
+  "bones": 23,
+  "clips": [
+    "alert",
+    "death",
+    "drink",
+    "groom",
+    "hurt",
+    "idle",
+    "pounce",
+    "rest",
+    "rise",
+    "run",
+    "social_rub",
+    "stalk",
+    "trot",
+    "vocal_pose",
+    "walk"
+  ],
+  "packed_images": 8,
+  "status": "BLENDER_SOURCE_REOPEN_PASS",
+  "scope": "Completed four-tier full master reopened in authoring; full master retained separately, not in compact delivery."
+}

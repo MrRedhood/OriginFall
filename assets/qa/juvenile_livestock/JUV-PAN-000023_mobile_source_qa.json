@@ -1,0 +1,301 @@
+{
+  "id": "JUV-PAN-000023",
+  "adult_id": "PAN-000023",
+  "full_master_file": "Foal_RIGGED.blend",
+  "full_master_sha256": "2077b92a645423009ca214002e9751e4268179b5982f544f2b841b83dfdddb05",
+  "full_master_bytes": 12988271,
+  "mobile_editable_file": "Foal_MOBILE_EDITABLE.blend",
+  "mobile_editable_sha256": "cb23914e263105ef17d0a5a43d1cb6c3b8609c6abe17a077a7351432220547c9",
+  "mobile_editable_bytes": 1507288,
+  "scope": "Android-editable source: exact R0/R1 and shared rest rig, packed mobile textures, 15 actions. Optional HQ/MASTER geometry/textures deliberately omitted; separate full master is unchanged. Blender compressed save is not intended byte-identical to full master.",
+  "blender_compressed_save": true,
+  "reopen_content_signature": "023bf9b20c992d024d4ebe32bd57da504bdc56331370a52d2d6b11e28db9640c",
+  "retained_components": {
+    "R0": {
+      "mesh_sha256": "cc757fab806123a60f2a06ce4191fb362ab496de13493e3587f36cccbb54dd5d",
+      "vertices": 756,
+      "polygons": 1457,
+      "packed_images": [
+        {
+          "name": "horse_R0_diffuse",
+          "size": [
+            768,
+            768
+          ],
+          "colorspace": "sRGB",
+          "sha256": "984e727204476482aacd911605fa55518bcfbceed6d0afc2afc2abb4ea798ee0"
+        },
+        {
+          "name": "horse_R0_normal",
+          "size": [
+            768,
+            768
+          ],
+          "colorspace": "Non-Color",
+          "sha256": "004e3cb44d46fcff85beec914d8a9d2df02a734c5bf057bf8e9acdaf6a47d079"
+        }
+      ]
+    },
+    "R1": {
+      "mesh_sha256": "fba2bbda3cbaacd0a648264a54396ce98d26c2a7024206b2090dce389992a039",
+      "vertices": 239,
+      "polygons": 432,
+      "packed_images": [
+        {
+          "name": "horse_R1_diffuse",
+          "size": [
+            256,
+            256
+          ],
+          "colorspace": "sRGB",
+          "sha256": "bfd3276fb24b746ced64f948dd974f606726ae1f3465432a11e13d52a9122064"
+        },
+        {
+          "name": "horse_R1_normal",
+          "size": [
+            256,
+            256
+          ],
+          "colorspace": "Non-Color",
+          "sha256": "928d24638259ec1995a41641a2706cd0cbcdad486bc1acfea7ceb822342ec160"
+        }
+      ]
+    },
+    "rig_sha256": "162ad8627651519c9cc0b4ff949a299cd43bfde919237bfd02d8be00fa59d9e7",
+    "bone_count": 25,
+    "actions": {
+      "alert": "ddd0c397f4a0f2fed360eb9f2a10db62508449995901d61e9fa6e325a290198d",
+      "death": "31baa6fd2a6a3347a1a5e079c9ef061ec5e0b0a2f3b8ab8861bc0c702b216476",
+      "drink": "7de0852c0812e6c3763d35f9acfe7b0c9413ba1ab6febf8a32bf0079ad3e797d",
+      "graze_walk": "eeceb437661ce35ed8b4cbe67b9840a517203b1a8a2b043899378240a0e91c73",
+      "groom": "8ed43ea51dc514d0091537bd8b2b84d90a020f577a1671d0e4295d2f733861d2",
+      "hurt": "7153dd76cabc83edaad00c5b343314be32a37338eb4b0082c7e763345a74e766",
+      "idle": "e66b4ed3efea3ab14396bc27552e3227e338ad14660e8a48a8c91c89e9c6d2ec",
+      "kick_defense": "c5fc9ed997766c2173f268e43eb2dfe53f86a81e023f99b0c9750d1900e08cde",
+      "listen": "4a5262c59d7a763a7cb56d50fff682a180d385c76b456592d8bf1275f7486013",
+      "rest": "2fc7d2a67611b6d919d1b954527ac9ee75cd229d0d363745443b807faf21a7de",
+      "rise": "1d7cacf0065d42971b649a53df4ceeda68df3b0d52d2562c77d2ebd606d1768e",
+      "run": "6206f3ec4533ffeddd61aef1616d69a85f16a0447521b52fc2a5e15694c6bfc5",
+      "stretch": "fe745fdf744887545da6299033a33f075446aecdb92c34732c17dea48ffde7b5",
+      "trot": "d2138e8cceff5d7a356458e4a8c0dc8ac79773f4a71509fc16385a80a3bd9dba",
+      "walk": "a1afb6d26f06a78cd8aa51f561ea1296c2df36a49c6ff83e731d7c834fc927a5"
+    },
+    "nla": [
+      [
+        "alert",
+        true,
+        [
+          [
+            "alert",
+            "alert",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "death",
+        true,
+        [
+          [
+            "death",
+            "death",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "drink",
+        true,
+        [
+          [
+            "drink",
+            "drink",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "graze_walk",
+        true,
+        [
+          [
+            "graze_walk",
+            "graze_walk",
+            1.0,
+            65.0,
+            1.0,
+            65.0
+          ]
+        ]
+      ],
+      [
+        "groom",
+        true,
+        [
+          [
+            "groom",
+            "groom",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "hurt",
+        true,
+        [
+          [
+            "hurt",
+            "hurt",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "idle",
+        true,
+        [
+          [
+            "idle",
+            "idle",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "kick_defense",
+        true,
+        [
+          [
+            "kick_defense",
+            "kick_defense",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "listen",
+        true,
+        [
+          [
+            "listen",
+            "listen",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "rest",
+        true,
+        [
+          [
+            "rest",
+            "rest",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "rise",
+        true,
+        [
+          [
+            "rise",
+            "rise",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "run",
+        true,
+        [
+          [
+            "run",
+            "run",
+            1.0,
+            25.0,
+            1.0,
+            25.0
+          ]
+        ]
+      ],
+      [
+        "stretch",
+        true,
+        [
+          [
+            "stretch",
+            "stretch",
+            1.0,
+            73.0,
+            1.0,
+            73.0
+          ]
+        ]
+      ],
+      [
+        "trot",
+        true,
+        [
+          [
+            "trot",
+            "trot",
+            1.0,
+            33.0,
+            1.0,
+            33.0
+          ]
+        ]
+      ],
+      [
+        "walk",
+        true,
+        [
+          [
+            "walk",
+            "walk",
+            1.0,
+            49.0,
+            1.0,
+            49.0
+          ]
+        ]
+      ]
+    ]
+  },
+  "repository_source_path": "assets/blender/fauna/Foal_MOBILE_EDITABLE.blend",
+  "repository_transport_paths": [
+    "assets/blender/fauna/Foal_MOBILE_EDITABLE.blend"
+  ],
+  "source_parts_manifest": null
+}

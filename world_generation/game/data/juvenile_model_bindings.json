@@ -1,0 +1,2255 @@
+{
+  "schema": 1,
+  "variants": {
+    "JUV-FAU-000001": {
+      "species_id": "JUV-FAU-000001",
+      "adult_species_id": "FAU-000001",
+      "name": "African elephant calf",
+      "path": "res://animal_assets/African_Elephant_juvenile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/African_Elephant_juvenile.glb",
+      "mesh": "JUV-FAU-000001_R0",
+      "lods": [
+        "JUV-FAU-000001_R0",
+        "JUV-FAU-000001_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "head",
+        "trunk0",
+        "trunk1",
+        "trunk2",
+        "trunk3",
+        "trunk4",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontRUpper",
+        "frontRLower",
+        "hindLUpper",
+        "hindLLower",
+        "hindRUpper",
+        "hindRLower",
+        "tail0",
+        "tail1"
+      ],
+      "native_clips": [
+        "social_touch",
+        "standing_rest",
+        "flee",
+        "alert",
+        "drink",
+        "feed",
+        "fast_walk",
+        "walk",
+        "idle"
+      ],
+      "profile": "large",
+      "sha256": "ccb3cb5871f0eef511e907181bf61a3936bbc047b4faf8db61be956e348862ef",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "fast_walk",
+        "flee": "flee",
+        "eat": "feed",
+        "drink": "drink",
+        "rest": "standing_rest",
+        "alert": "alert",
+        "social": "social_touch"
+      },
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "authored",
+          "clip": "dead"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "feed"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "flee"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "standing_rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "fast_walk"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-FAU-000002": {
+      "species_id": "JUV-FAU-000002",
+      "adult_species_id": "FAU-000002",
+      "name": "Asian elephant calf",
+      "path": "res://animal_assets/Asian_Elephant_juvenile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/Asian_Elephant_juvenile.glb",
+      "mesh": "JUV-FAU-000002_R0",
+      "lods": [
+        "JUV-FAU-000002_R0",
+        "JUV-FAU-000002_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "head",
+        "trunk0",
+        "trunk1",
+        "trunk2",
+        "trunk3",
+        "trunk4",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontRUpper",
+        "frontRLower",
+        "hindLUpper",
+        "hindLLower",
+        "hindRUpper",
+        "hindRLower",
+        "tail0",
+        "tail1"
+      ],
+      "native_clips": [
+        "social_touch",
+        "standing_rest",
+        "flee",
+        "alert",
+        "drink",
+        "feed",
+        "fast_walk",
+        "walk",
+        "idle"
+      ],
+      "profile": "large",
+      "sha256": "1da05a208eab35f1eb21a3ec3b7a3436ba8585975b10e76c4d2659c44b9eba67",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "fast_walk",
+        "flee": "flee",
+        "eat": "feed",
+        "drink": "drink",
+        "rest": "standing_rest",
+        "alert": "alert",
+        "social": "social_touch"
+      },
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "authored",
+          "clip": "dead"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "feed"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "flee"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "standing_rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "fast_walk"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-FAU-000003": {
+      "species_id": "JUV-FAU-000003",
+      "adult_species_id": "FAU-000003",
+      "name": "African lion cub",
+      "path": "res://animal_assets/African_Lion_juvenile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/African_Lion_juvenile.glb",
+      "mesh": "JUV-FAU-000003_R0",
+      "lods": [
+        "JUV-FAU-000003_R0",
+        "JUV-FAU-000003_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw",
+        "tail0",
+        "tail1",
+        "tail2"
+      ],
+      "native_clips": [
+        "social_rub",
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "run",
+        "trot",
+        "walk",
+        "idle"
+      ],
+      "profile": "large",
+      "sha256": "e672c569b06c948746880e0dd66ebee2511e61b1ace656cd2e780dab6ebc04ee",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "alert": "alert",
+        "social": "social_rub"
+      },
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "authored",
+          "clip": "dead"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "authored",
+          "clip": "eat"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-FAU-000004": {
+      "species_id": "JUV-FAU-000004",
+      "adult_species_id": "FAU-000004",
+      "name": "Bengal tiger cub",
+      "path": "res://animal_assets/Bengal_Tiger_juvenile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/Bengal_Tiger_juvenile.glb",
+      "mesh": "JUV-FAU-000004_R0",
+      "lods": [
+        "JUV-FAU-000004_R0",
+        "JUV-FAU-000004_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw",
+        "tail0",
+        "tail1",
+        "tail2"
+      ],
+      "native_clips": [
+        "social_rub",
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "run",
+        "trot",
+        "walk",
+        "idle"
+      ],
+      "profile": "large",
+      "sha256": "fc275b8fcc38cf90c95950643140099d86326cf35f612c7e3b1cc5a9fefc09d1",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "alert": "alert",
+        "social": "social_rub"
+      },
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "authored",
+          "clip": "dead"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "authored",
+          "clip": "eat"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-FAU-000006": {
+      "species_id": "JUV-FAU-000006",
+      "adult_species_id": "FAU-000006",
+      "name": "Grey wolf pup",
+      "path": "res://animal_assets/Grey_Wolf_juvenile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/Grey_Wolf_juvenile.glb",
+      "mesh": "JUV-FAU-000006_R0",
+      "lods": [
+        "JUV-FAU-000006_R0",
+        "JUV-FAU-000006_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw",
+        "tail0",
+        "tail1",
+        "tail2"
+      ],
+      "native_clips": [
+        "social_rub",
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "sniff_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle"
+      ],
+      "profile": "large",
+      "sha256": "8308a7bbb1e883722087ae9736fd17e3620483b6283233ae30b9ea7c49954bb8",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "alert": "alert",
+        "social": "social_rub"
+      },
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "authored",
+          "clip": "dead"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "authored",
+          "clip": "eat"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-FAU-000007": {
+      "species_id": "JUV-FAU-000007",
+      "adult_species_id": "FAU-000007",
+      "name": "Red fox kit",
+      "path": "res://animal_assets/Red_Fox_juvenile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/Red_Fox_juvenile.glb",
+      "mesh": "JUV-FAU-000007_R0",
+      "lods": [
+        "JUV-FAU-000007_R0",
+        "JUV-FAU-000007_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw",
+        "tail0",
+        "tail1",
+        "tail2"
+      ],
+      "native_clips": [
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "sniff_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle"
+      ],
+      "profile": "large",
+      "sha256": "bda34bb7ae4b2dc2c0884f8e845e9cd0303e067659ba864d7a0030cdd0a697c5",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "alert": "alert",
+        "social": "groom"
+      },
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "authored",
+          "clip": "dead"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "authored",
+          "clip": "eat"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-FAU-000008": {
+      "species_id": "JUV-FAU-000008",
+      "adult_species_id": "FAU-000008",
+      "name": "Brown bear cub",
+      "path": "res://animal_assets/Brown_Bear_juvenile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/Brown_Bear_juvenile.glb",
+      "mesh": "JUV-FAU-000008_R0",
+      "lods": [
+        "JUV-FAU-000008_R0",
+        "JUV-FAU-000008_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw",
+        "tail0",
+        "tail1",
+        "tail2"
+      ],
+      "native_clips": [
+        "forage_dig",
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "sniff_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle"
+      ],
+      "profile": "large",
+      "sha256": "56fffb5f15dacdfeb70971b2d7d449fcb09c81e6dab66280369611698d31d27d",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "eat": "forage_dig",
+        "drink": "drink",
+        "rest": "rest",
+        "alert": "alert",
+        "social": "groom"
+      },
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "authored",
+          "clip": "dead"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "forage_dig"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-FAU-000014": {
+      "species_id": "JUV-FAU-000014",
+      "adult_species_id": "FAU-000014",
+      "name": "Giraffe calf",
+      "path": "res://animal_assets/Giraffe_juvenile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/Giraffe_juvenile.glb",
+      "mesh": "JUV-FAU-000014_R0",
+      "lods": [
+        "JUV-FAU-000014_R0",
+        "JUV-FAU-000014_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "neckD",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "browse_high",
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "sniff_walk",
+        "run",
+        "fast_walk",
+        "walk",
+        "idle"
+      ],
+      "profile": "large",
+      "sha256": "4eb7fc401028cc1986771b25a6e42cbedf6c0d3c8e6f7d8847d706c02b271f32",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "eat": "browse_high",
+        "drink": "drink",
+        "rest": "rest",
+        "alert": "alert",
+        "social": "groom"
+      },
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "authored",
+          "clip": "dead"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "browse_high"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-FAU-000015": {
+      "species_id": "JUV-FAU-000015",
+      "adult_species_id": "FAU-000015",
+      "name": "Zebra foal",
+      "path": "res://animal_assets/Zebra_juvenile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/Zebra_juvenile.glb",
+      "mesh": "JUV-FAU-000015_R0",
+      "lods": [
+        "JUV-FAU-000015_R0",
+        "JUV-FAU-000015_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle"
+      ],
+      "profile": "large",
+      "sha256": "5a9a2659c3127b8472c4a39166fc655c912314d4da185030fab4bf12b5a08134",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "eat": "graze_walk",
+        "drink": "drink",
+        "rest": "rest",
+        "alert": "alert",
+        "social": "groom"
+      },
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "authored",
+          "clip": "dead"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-FAU-000028": {
+      "species_id": "JUV-FAU-000028",
+      "adult_species_id": "FAU-000028",
+      "name": "Reindeer calf",
+      "path": "res://animal_assets/Reindeer_juvenile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/Reindeer_juvenile.glb",
+      "mesh": "JUV-FAU-000028_R0",
+      "lods": [
+        "JUV-FAU-000028_R0",
+        "JUV-FAU-000028_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "migration_trot",
+        "rise",
+        "rest",
+        "drink",
+        "alert",
+        "lichen_browse",
+        "run",
+        "trot",
+        "walk",
+        "idle"
+      ],
+      "profile": "large",
+      "sha256": "7dd8a28869a31a7d6170285973d84dcff5b46d04ddeea07d03797aaf3ca80abd",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "eat": "lichen_browse",
+        "drink": "drink",
+        "rest": "rest",
+        "alert": "alert"
+      },
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "authored",
+          "clip": "dead"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "lichen_browse"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-FAU-000030": {
+      "species_id": "JUV-FAU-000030",
+      "adult_species_id": "FAU-000030",
+      "name": "Red deer fawn",
+      "path": "res://animal_assets/Deer_juvenile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/Deer_juvenile.glb",
+      "mesh": "JUV-FAU-000030_R0",
+      "lods": [
+        "JUV-FAU-000030_R0",
+        "JUV-FAU-000030_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "bolt",
+        "rise",
+        "rest",
+        "freeze",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle"
+      ],
+      "profile": "large",
+      "sha256": "376793e89ed1c59f57c08e2f7f9101391a9269ee9d81ca5e76b6d0e3a4d1c23e",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "bolt",
+        "eat": "graze_walk",
+        "drink": "drink",
+        "rest": "rest",
+        "alert": "alert"
+      },
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "authored",
+          "clip": "dead"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "bolt"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-PAN-000023": {
+      "species_id": "JUV-PAN-000023",
+      "adult_species_id": "PAN-000023",
+      "name": "Domestic horse foal",
+      "path": "res://animal_assets/Foal_mobile.glb",
+      "repository_path": "assets/runtime/fauna/Foal_mobile.glb",
+      "mesh": "JUV-PAN-000023_R0",
+      "lods": [
+        "JUV-PAN-000023_R0",
+        "JUV-PAN-000023_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "alert",
+        "death",
+        "drink",
+        "graze_walk",
+        "groom",
+        "hurt",
+        "idle",
+        "kick_defense",
+        "listen",
+        "rest",
+        "rise",
+        "run",
+        "stretch",
+        "trot",
+        "walk"
+      ],
+      "profile": "large",
+      "sha256": "c6db571b017d7c754b240819828a40f81aaf8d87835f6aec2c29431318c03381",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {},
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-PAN-000024": {
+      "species_id": "JUV-PAN-000024",
+      "adult_species_id": "PAN-000024",
+      "name": "Domestic donkey foal",
+      "path": "res://animal_assets/DonkeyFoal_mobile.glb",
+      "repository_path": "assets/runtime/fauna/DonkeyFoal_mobile.glb",
+      "mesh": "JUV-PAN-000024_R0",
+      "lods": [
+        "JUV-PAN-000024_R0",
+        "JUV-PAN-000024_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "alert",
+        "death",
+        "drink",
+        "graze_walk",
+        "groom",
+        "hurt",
+        "idle",
+        "kick_defense",
+        "listen",
+        "rest",
+        "rise",
+        "run",
+        "stretch",
+        "trot",
+        "walk"
+      ],
+      "profile": "large",
+      "sha256": "57ddd911eed9de1ef7e50c54fde278417c0a587894e203eb26106153e85c28d4",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {},
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-PAN-000026": {
+      "species_id": "JUV-PAN-000026",
+      "adult_species_id": "PAN-000026",
+      "name": "Domestic cattle calf",
+      "path": "res://animal_assets/CattleCalf_mobile.glb",
+      "repository_path": "assets/runtime/fauna/CattleCalf_mobile.glb",
+      "mesh": "JUV-PAN-000026_R0",
+      "lods": [
+        "JUV-PAN-000026_R0",
+        "JUV-PAN-000026_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "alert",
+        "death",
+        "defense_display",
+        "drink",
+        "graze_walk",
+        "hurt",
+        "idle",
+        "listen",
+        "rest",
+        "rise",
+        "run",
+        "stretch",
+        "trot",
+        "wade",
+        "walk"
+      ],
+      "profile": "large",
+      "sha256": "11a7230b4f7bc090b7bed13d0ed0de1643a8188808869d3ae1b6c6bcf7fb195c",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {},
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-PAN-000027": {
+      "species_id": "JUV-PAN-000027",
+      "adult_species_id": "PAN-000027",
+      "name": "Domestic water buffalo calf",
+      "path": "res://animal_assets/BuffaloCalf_mobile.glb",
+      "repository_path": "assets/runtime/fauna/BuffaloCalf_mobile.glb",
+      "mesh": "JUV-PAN-000027_R0",
+      "lods": [
+        "JUV-PAN-000027_R0",
+        "JUV-PAN-000027_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "alert",
+        "death",
+        "defense_display",
+        "drink",
+        "graze_walk",
+        "hurt",
+        "idle",
+        "listen",
+        "rest",
+        "rise",
+        "run",
+        "stretch",
+        "trot",
+        "wade",
+        "walk"
+      ],
+      "profile": "large",
+      "sha256": "19ec2f88402747ad808f0a069c8b57684de8e3bfa6c15223e7aa0c4ee5d77daf",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {},
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-PAN-000049": {
+      "species_id": "JUV-PAN-000049",
+      "adult_species_id": "PAN-000049",
+      "name": "Domestic dog puppy",
+      "path": "res://animal_assets/Puppy_mobile.glb",
+      "repository_path": "assets/runtime/fauna/Puppy_mobile.glb",
+      "mesh": "JUV-PAN-000049_R0",
+      "lods": [
+        "JUV-PAN-000049_R0",
+        "JUV-PAN-000049_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw",
+        "tail0",
+        "tail1",
+        "tail2"
+      ],
+      "native_clips": [
+        "alert",
+        "death",
+        "drink",
+        "groom",
+        "howl_pose",
+        "hurt",
+        "idle",
+        "leap",
+        "rest",
+        "rise",
+        "run",
+        "sniff_walk",
+        "social_rub",
+        "trot",
+        "walk"
+      ],
+      "profile": "large",
+      "sha256": "655b5d8f6f56b132d7583b496ce342d4b13a80872726f4709a1248785b6015c4",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {},
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "authored",
+          "clip": "eat"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-PAN-000050": {
+      "species_id": "JUV-PAN-000050",
+      "adult_species_id": "PAN-000050",
+      "name": "Domestic cat kitten",
+      "path": "res://animal_assets/Kitten_mobile.glb",
+      "repository_path": "assets/runtime/fauna/Kitten_mobile.glb",
+      "mesh": "JUV-PAN-000050_R0",
+      "lods": [
+        "JUV-PAN-000050_R0",
+        "JUV-PAN-000050_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw",
+        "tail0",
+        "tail1",
+        "tail2"
+      ],
+      "native_clips": [
+        "alert",
+        "death",
+        "drink",
+        "groom",
+        "hurt",
+        "idle",
+        "pounce",
+        "rest",
+        "rise",
+        "run",
+        "social_rub",
+        "stalk",
+        "trot",
+        "vocal_pose",
+        "walk"
+      ],
+      "profile": "large",
+      "sha256": "142aef4bdedcd723b8b90e2c1a1466b269daba740989d4964c614b51fda3738f",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {},
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "authored",
+          "clip": "eat"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-PAN-000051": {
+      "species_id": "JUV-PAN-000051",
+      "adult_species_id": "PAN-000051",
+      "name": "Domestic sheep lamb",
+      "path": "res://animal_assets/Lamb_mobile.glb",
+      "repository_path": "assets/runtime/fauna/Lamb_mobile.glb",
+      "mesh": "JUV-PAN-000051_R0",
+      "lods": [
+        "JUV-PAN-000051_R0",
+        "JUV-PAN-000051_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "alert",
+        "climb_step",
+        "death",
+        "drink",
+        "graze_walk",
+        "hop",
+        "hurt",
+        "idle",
+        "ledge_step",
+        "listen",
+        "rest",
+        "rise",
+        "run",
+        "trot",
+        "walk"
+      ],
+      "profile": "large",
+      "sha256": "710149f3b76582c91fa72e6bde3cf747327eeea77475404a4ba23e6559f6e6b1",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {},
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-PAN-000052": {
+      "species_id": "JUV-PAN-000052",
+      "adult_species_id": "PAN-000052",
+      "name": "Domestic goat kid",
+      "path": "res://animal_assets/GoatKid_mobile.glb",
+      "repository_path": "assets/runtime/fauna/GoatKid_mobile.glb",
+      "mesh": "JUV-PAN-000052_R0",
+      "lods": [
+        "JUV-PAN-000052_R0",
+        "JUV-PAN-000052_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "alert",
+        "climb_step",
+        "death",
+        "drink",
+        "graze_walk",
+        "hop",
+        "hurt",
+        "idle",
+        "ledge_step",
+        "listen",
+        "rest",
+        "rise",
+        "run",
+        "trot",
+        "walk"
+      ],
+      "profile": "large",
+      "sha256": "de50f10121a3f2a984751389864bee020d78b319f1f22e028774dbed776c52af",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {},
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    },
+    "JUV-PAN-000053": {
+      "species_id": "JUV-PAN-000053",
+      "adult_species_id": "PAN-000053",
+      "name": "Domestic piglet",
+      "path": "res://animal_assets/Piglet_mobile.glb",
+      "repository_path": "assets/runtime/fauna/Piglet_mobile.glb",
+      "mesh": "JUV-PAN-000053_R0",
+      "lods": [
+        "JUV-PAN-000053_R0",
+        "JUV-PAN-000053_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "alert",
+        "alert_display",
+        "charge",
+        "death",
+        "drink",
+        "forage_step",
+        "hurt",
+        "idle",
+        "rest",
+        "rise",
+        "root_dig",
+        "root_soil",
+        "run",
+        "trot",
+        "walk"
+      ],
+      "profile": "large",
+      "sha256": "11164b99913ec8bbb0ea6f0c135e24f0d7242000372b92c5907a021dbbdaeb6c",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {},
+      "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
+      "actions": {
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "root_soil"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "swim": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "JUV-FAU-000003",
+  "name": "African lion cub",
+  "adult_id": "FAU-000003",
+  "adult_path": "assets/runtime/fauna/African_Lion_mobile.glb",
+  "adult_sha256": "7f2b060fa5060da926cc3847c2a58211731559aa678c07e64184ef351480c17a",
+  "source_blend": "African_Lion_juvenile.blend",
+  "runtime_glb": "African_Lion_juvenile.glb",
+  "bones": 23,
+  "clips": [
+    "social_rub",
+    "rise",
+    "rest",
+    "groom",
+    "drink",
+    "alert",
+    "run",
+    "trot",
+    "walk",
+    "idle"
+  ],
+  "triangle_counts": {
+    "R0": 966,
+    "R1": 326
+  },
+  "nominal_scale": 0.45,
+  "adult_height": 1.362129671499133,
+  "juvenile_height": 0.5356022715568542,
+  "mature_features_removed": {
+    "FAU-000003_R0": [
+      {
+        "vertices": 495,
+        "min": [
+          -0.34575003385543823,
+          -1.1938735246658325,
+          0.4159040153026581
+        ],
+        "max": [
+          0.3463156223297119,
+          -0.29866713285446167,
+          1.3389824628829956
+        ]
+      }
+    ],
+    "FAU-000003_R1": [
+      {
+        "vertices": 166,
+        "min": [
+          -0.3443787097930908,
+          -1.2106754779815674,
+          0.4433963894844055
+        ],
+        "max": [
+          0.34588050842285156,
+          -0.32319891452789307,
+          1.3209048509597778
+        ]
+      }
+    ]
+  },
+  "rest_shape_warp": {
+    "body_width": 0.82,
+    "longitudinal": 0.86,
+    "leg_height": 0.8,
+    "head_relative": 1.23,
+    "kind": "lion"
+  },
+  "limitations": "Representative juvenile mobile art; adult UV textures adapted for selected juvenile coat and retained for others, no HQ master, no independent biological age thresholds or juvenile-exclusive animation authoring.",
+  "motion_amplitude_adaptations": {
+    "rest": 0.4248238751017807,
+    "rise": 0.4394316683755676,
+    "run": 0.7528703180877093
+  },
+  "pose_qa_before_adaptation": {
+    "variant_id": "JUV-FAU-000003",
+    "edge_threshold_m": 0.0026780113577842715,
+    "clips": {
+      "alert": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.2099,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0134
+      },
+      "drink": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.2795,
+        "edge_observations_gt2": 4,
+        "max_abs_floor_m": 0.0097
+      },
+      "groom": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.8596,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0114
+      },
+      "idle": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.043,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0134
+      },
+      "rest": {
+        "sample_frames": 4,
+        "max_edge_stretch": 3.8247,
+        "edge_observations_gt2": 26,
+        "max_abs_floor_m": 0.0145
+      },
+      "rise": {
+        "sample_frames": 4,
+        "max_edge_stretch": 3.7308,
+        "edge_observations_gt2": 25,
+        "max_abs_floor_m": 0.0138
+      },
+      "run": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.5939,
+        "edge_observations_gt2": 20,
+        "max_abs_floor_m": 0.0132
+      },
+      "social_rub": {
+        "sample_frames": 4,
+        "max_edge_stretch": 1.3459,
+        "edge_observations_gt2": 0,
+        "max_abs_floor_m": 0.0134
+      },
+      "trot": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.1659,
+        "edge_observations_gt2": 4,
+        "max_abs_floor_m": 0.0105
+      },
+      "walk": {
+        "sample_frames": 4,
+        "max_edge_stretch": 2.2628,
+        "edge_observations_gt2": 2,
+        "max_abs_floor_m": 0.013
+      }
+    }
+  }
+}

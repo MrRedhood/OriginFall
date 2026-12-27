@@ -1,0 +1,30 @@
+{
+  "new_variants": {
+    "PAN-000026": "JUV-PAN-000026",
+    "PAN-000027": "JUV-PAN-000027",
+    "PAN-000051": "JUV-PAN-000051",
+    "PAN-000052": "JUV-PAN-000052",
+    "PAN-000053": "JUV-PAN-000053",
+    "PAN-000023": "JUV-PAN-000023",
+    "PAN-000024": "JUV-PAN-000024",
+    "PAN-000049": "JUV-PAN-000049",
+    "PAN-000050": "JUV-PAN-000050"
+  },
+  "existing_juveniles": {
+    "PAN-000001": "PAN-000003",
+    "PAN-000002": "PAN-000003",
+    "PAN-000004": "PAN-000006",
+    "PAN-000005": "PAN-000006",
+    "PAN-000007": "PAN-000008",
+    "PAN-000013": "PAN-000008",
+    "PAN-000009": "PAN-000014",
+    "PAN-000010": "PAN-000015",
+    "PAN-000011": "PAN-000016",
+    "PAN-000012": "PAN-000017",
+    "FAU-000029": "PAN-000054"
+  },
+  "nonbreeding_taxon_model_ids": [
+    "PAN-000025"
+  ],
+  "note": "Existing juvenile IDs remain existing assets. Nine JUV age variants do not increase unique species count. Wild boar is not domestic piglet."
+}

@@ -1,0 +1,96 @@
+{
+  "id": "JUV-FAU-000030",
+  "name": "Red deer fawn",
+  "adult_id": "FAU-000030",
+  "adult_path": "assets/runtime/fauna/Deer_mobile.glb",
+  "adult_sha256": "bf5b568a8f2a2098973f2699c2b6542aa1db5cfb783978b6ccf8b3072b84a34d",
+  "source_blend": "Deer_juvenile.blend",
+  "runtime_glb": "Deer_juvenile.glb",
+  "bones": 25,
+  "clips": [
+    "bolt",
+    "rise",
+    "rest",
+    "freeze",
+    "drink",
+    "alert",
+    "graze_walk",
+    "run",
+    "trot",
+    "walk",
+    "idle"
+  ],
+  "triangle_counts": {
+    "R0": 825,
+    "R1": 198
+  },
+  "nominal_scale": 0.47,
+  "adult_height": 2.330340711399913,
+  "juvenile_height": 0.750684104859829,
+  "mature_features_removed": {
+    "FAU-000030_R0": [
+      {
+        "vertices": 321,
+        "min": [
+          -0.628510057926178,
+          -1.1456416845321655,
+          1.619589924812317
+        ],
+        "max": [
+          -0.030653756111860275,
+          -0.2915279269218445,
+          2.3402485847473145
+        ]
+      },
+      {
+        "vertices": 321,
+        "min": [
+          0.031196145340800285,
+          -1.1787383556365967,
+          1.6201002597808838
+        ],
+        "max": [
+          0.6352194547653198,
+          -0.3056507408618927,
+          2.3112175464630127
+        ]
+      }
+    ],
+    "FAU-000030_R1": [
+      {
+        "vertices": 124,
+        "min": [
+          -0.5902889370918274,
+          -1.1142175197601318,
+          1.6220756769180298
+        ],
+        "max": [
+          -0.036682505160570145,
+          -0.3235938549041748,
+          2.261931896209717
+        ]
+      },
+      {
+        "vertices": 117,
+        "min": [
+          0.03151744604110718,
+          -1.179474115371704,
+          1.6317567825317383
+        ],
+        "max": [
+          0.6074715256690979,
+          -0.35060790181159973,
+          2.2568764686584473
+        ]
+      }
+    ]
+  },
+  "rest_shape_warp": {
+    "body_width": 0.83,
+    "longitudinal": 0.78,
+    "leg_height": 1.02,
+    "head_relative": 1.17,
+    "kind": "deer"
+  },
+  "limitations": "Representative juvenile mobile art; adult UV textures adapted for selected juvenile coat and retained for others, no HQ master, no independent biological age thresholds or juvenile-exclusive animation authoring."
+}

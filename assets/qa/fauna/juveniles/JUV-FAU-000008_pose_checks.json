@@ -1,0 +1,72 @@
+{
+  "variant_id": "JUV-FAU-000008",
+  "edge_threshold_m": 0.0023609940707683564,
+  "clips": {
+    "alert": {
+      "sample_frames": 4,
+      "max_edge_stretch": 1.2487,
+      "edge_observations_gt2": 0,
+      "max_abs_floor_m": 0.0216
+    },
+    "drink": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.0717,
+      "edge_observations_gt2": 2,
+      "max_abs_floor_m": 0.0113
+    },
+    "forage_dig": {
+      "sample_frames": 4,
+      "max_edge_stretch": 1.8063,
+      "edge_observations_gt2": 0,
+      "max_abs_floor_m": 0.0203
+    },
+    "groom": {
+      "sample_frames": 4,
+      "max_edge_stretch": 1.982,
+      "edge_observations_gt2": 0,
+      "max_abs_floor_m": 0.0204
+    },
+    "idle": {
+      "sample_frames": 4,
+      "max_edge_stretch": 1.0451,
+      "edge_observations_gt2": 0,
+      "max_abs_floor_m": 0.0216
+    },
+    "rest": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.034,
+      "edge_observations_gt2": 2,
+      "max_abs_floor_m": 0.0071
+    },
+    "rise": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.0268,
+      "edge_observations_gt2": 2,
+      "max_abs_floor_m": 0.0085
+    },
+    "run": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.121,
+      "edge_observations_gt2": 2,
+      "max_abs_floor_m": 0.0132
+    },
+    "sniff_walk": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.4573,
+      "edge_observations_gt2": 12,
+      "max_abs_floor_m": 0.0156
+    },
+    "trot": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.2533,
+      "edge_observations_gt2": 5,
+      "max_abs_floor_m": 0.0203
+    },
+    "walk": {
+      "sample_frames": 4,
+      "max_edge_stretch": 2.2196,
+      "edge_observations_gt2": 4,
+      "max_abs_floor_m": 0.0214
+    }
+  }
+}

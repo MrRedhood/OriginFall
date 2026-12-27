@@ -1,0 +1,95 @@
+{
+  "id": "JUV-FAU-000028",
+  "name": "Reindeer calf",
+  "adult_id": "FAU-000028",
+  "adult_path": "assets/runtime/fauna/Reindeer_mobile.glb",
+  "adult_sha256": "cda57b16fa6a51aa1b647ee857e4595287f75e407d4c69be2096df6d96ee1284",
+  "source_blend": "Reindeer_juvenile.blend",
+  "runtime_glb": "Reindeer_juvenile.glb",
+  "bones": 25,
+  "clips": [
+    "migration_trot",
+    "rise",
+    "rest",
+    "drink",
+    "alert",
+    "lichen_browse",
+    "run",
+    "trot",
+    "walk",
+    "idle"
+  ],
+  "triangle_counts": {
+    "R0": 793,
+    "R1": 186
+  },
+  "nominal_scale": 0.48,
+  "adult_height": 2.244262296706438,
+  "juvenile_height": 0.7332562804222107,
+  "mature_features_removed": {
+    "FAU-000028_R0": [
+      {
+        "vertices": 445,
+        "min": [
+          0.03036128170788288,
+          -1.315921425819397,
+          1.5205711126327515
+        ],
+        "max": [
+          0.49227243661880493,
+          -0.2546587586402893,
+          2.254136800765991
+        ]
+      },
+      {
+        "vertices": 311,
+        "min": [
+          -0.43474096059799194,
+          -1.2649049758911133,
+          1.5239886045455933
+        ],
+        "max": [
+          -0.022666193544864655,
+          -0.24421802163124084,
+          2.2243194580078125
+        ]
+      }
+    ],
+    "FAU-000028_R1": [
+      {
+        "vertices": 166,
+        "min": [
+          0.03289739787578583,
+          -1.2880600690841675,
+          1.5218509435653687
+        ],
+        "max": [
+          0.4794847071170807,
+          -0.29503095149993896,
+          2.176358699798584
+        ]
+      },
+      {
+        "vertices": 120,
+        "min": [
+          -0.42162615060806274,
+          -1.2368649244308472,
+          1.5263285636901855
+        ],
+        "max": [
+          -0.02322368510067463,
+          -0.2967376708984375,
+          2.1813104152679443
+        ]
+      }
+    ]
+  },
+  "rest_shape_warp": {
+    "body_width": 0.83,
+    "longitudinal": 0.78,
+    "leg_height": 1.02,
+    "head_relative": 1.17,
+    "kind": "deer"
+  },
+  "limitations": "Representative juvenile mobile art; adult UV textures adapted for selected juvenile coat and retained for others, no HQ master, no independent biological age thresholds or juvenile-exclusive animation authoring."
+}

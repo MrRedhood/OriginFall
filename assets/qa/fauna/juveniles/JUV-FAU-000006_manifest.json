@@ -1,0 +1,42 @@
+{
+  "id": "JUV-FAU-000006",
+  "name": "Grey wolf pup",
+  "adult_id": "FAU-000006",
+  "adult_path": "assets/runtime/fauna/Grey_Wolf_mobile.glb",
+  "adult_sha256": "af831f02567f9f4e2adc27976f12046c93f1733ef2699dbe28c013db5c8fa6de",
+  "source_blend": "Grey_Wolf_juvenile.blend",
+  "runtime_glb": "Grey_Wolf_juvenile.glb",
+  "bones": 23,
+  "clips": [
+    "social_rub",
+    "rise",
+    "rest",
+    "groom",
+    "drink",
+    "alert",
+    "sniff_walk",
+    "run",
+    "trot",
+    "walk",
+    "idle"
+  ],
+  "triangle_counts": {
+    "R0": 1168,
+    "R1": 322
+  },
+  "nominal_scale": 0.45,
+  "adult_height": 1.1538283480331302,
+  "juvenile_height": 0.45674902526661754,
+  "mature_features_removed": {
+    "FAU-000006_R0": [],
+    "FAU-000006_R1": []
+  },
+  "rest_shape_warp": {
+    "body_width": 0.84,
+    "longitudinal": 0.87,
+    "leg_height": 0.79,
+    "head_relative": 1.25,
+    "kind": "dog"
+  },
+  "limitations": "Representative juvenile mobile art; adult UV textures adapted for selected juvenile coat and retained for others, no HQ master, no independent biological age thresholds or juvenile-exclusive animation authoring."
+}

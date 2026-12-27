@@ -1,0 +1,44 @@
+{
+  "id": "JUV-PAN-000026",
+  "file": "CattleCalf_RIGGED.blend",
+  "sha256": "2f3c47c36310af179d8041b546ad13fd4e07200e2c1042feb35a08e336a5d0f7",
+  "tiers": {
+    "MASTER": {
+      "vertices": 105394,
+      "polygons": 105668
+    },
+    "HQ": {
+      "vertices": 3421,
+      "polygons": 6672
+    },
+    "R0": {
+      "vertices": 651,
+      "polygons": 1243
+    },
+    "R1": {
+      "vertices": 140,
+      "polygons": 276
+    }
+  },
+  "bones": 25,
+  "clips": [
+    "alert",
+    "death",
+    "defense_display",
+    "drink",
+    "graze_walk",
+    "hurt",
+    "idle",
+    "listen",
+    "rest",
+    "rise",
+    "run",
+    "stretch",
+    "trot",
+    "wade",
+    "walk"
+  ],
+  "packed_images": 8,
+  "status": "BLENDER_SOURCE_REOPEN_PASS",
+  "scope": "Completed four-tier full master reopened in authoring; full master retained separately, not in compact delivery."
+}

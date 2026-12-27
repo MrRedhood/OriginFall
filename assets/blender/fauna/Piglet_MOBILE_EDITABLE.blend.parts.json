@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Piglet_MOBILE_EDITABLE.blend",
+  "size": 2242057,
+  "sha256": "dae3743763af216b2bbf89a6b2f502c53f517fb850b25ae1f7c0c505ac87749f",
+  "parts": [
+    {
+      "path": "Piglet_MOBILE_EDITABLE.blend.part01",
+      "size": 1700000,
+      "sha256": "f7ecc70277783c16ec341cb9d1e34f67afbc67c930af1dd27b9cf5dab40af67c"
+    },
+    {
+      "path": "Piglet_MOBILE_EDITABLE.blend.part02",
+      "size": 542057,
+      "sha256": "905a6d01437e6231d5ec0b9a66adf1b25c9bc0a4aadb48b6263025f8b161e426"
+    }
+  ],
+  "scope": "Android-editable mobile source, exact lossless transport parts; reconstruct in order and SHA-verify."
+}

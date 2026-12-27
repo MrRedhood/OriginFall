@@ -1,0 +1,430 @@
+extends Node3D
+## Render-side presenter only. Authoritative ecology supplies positions, bearing and
+## desired actions; this script never changes population, health or behavior.
+const BINDINGS_PATH = "res://game/data/animal_animation_bindings.json"
+const MOTION_PATH = "res://game/data/animal_motion_library.json"
+const JUVENILE_BINDINGS_PATH = "res://game/data/juvenile_model_bindings.json"
+const JUVENILE_MOTION_PATH = "res://game/data/juvenile_motion_library.json"
+const ACTIONS = ["idle","walk","run","flee","eat","drink","rest","attack","swim","fly","dead"]
+const EXISTING_JUVENILE_MODELS = {
+    "PAN-000003":["PAN-000001","PAN-000002"],
+    "PAN-000006":["PAN-000004","PAN-000005"],
+    "PAN-000008":["PAN-000007","PAN-000013"],
+    "PAN-000014":["PAN-000009"],
+    "PAN-000015":["PAN-000010"],
+    "PAN-000016":["PAN-000011"],
+    "PAN-000017":["PAN-000012"],
+    "PAN-000054":["FAU-000029"]
+}
+@export_range(0, 128) var max_near: int = 24
+@export_range(1, 512) var max_entities: int = 128
+@export_range(1, 60) var pack_cache_limit: int = 8
+var _bindings: Dictionary = {}
+var _motion: Dictionary = {}
+var _juvenile_bindings: Dictionary = {}
+var _entities: Dictionary = {}
+var _cache: Dictionary = {}
+var _cache_order: Array[String] = []
+var _near_count: int = 0
+var _last_error: String = ""
+
+func _ready() -> void:
+    _initialize_registry()
+
+func _read_json(path: String) -> Dictionary:
+    if not FileAccess.file_exists(path):
+        return {}
+    var decoded: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+    return decoded if decoded is Dictionary else {}
+
+func _initialize_registry() -> bool:
+    if not _bindings.is_empty():
+        return true
+    var registry = _read_json(BINDINGS_PATH)
+    var lib = _read_json(MOTION_PATH)
+    if int(registry.get("schema", 0)) != 1 or int(lib.get("schema", 0)) != 1:
+        _last_error = "Animal bindings or motion schema missing"
+        return false
+    _bindings = registry.get("animals", {})
+    _motion = lib.get("motions", {})
+    if _bindings.size() != 156 or _motion.size() != 156:
+        _last_error = "Animal asset registry incomplete"
+        _bindings.clear()
+        _motion.clear()
+        return false
+    # Optional additive juvenile overlay. Base 156 canonical adult records are
+    # not changed, and juvenile visual IDs never become additional species.
+    var variants = _read_json(JUVENILE_BINDINGS_PATH)
+    var juvenile_motion = _read_json(JUVENILE_MOTION_PATH)
+    if int(variants.get("schema",0)) == 1:
+        var v: Dictionary = variants.get("variants",{})
+        var vm: Dictionary = juvenile_motion.get("motions",{}) if int(juvenile_motion.get("schema",0))==1 else {}
+        for model_id in v:
+            var entry: Dictionary = v[model_id]
+            var adult_id = str(entry.get("adult_species_id",""))
+            if str(model_id) != "JUV-"+adult_id or not _bindings.has(adult_id) or str(entry.get("species_id",""))!=str(model_id):
+                continue
+            if not str(entry.get("path","")).begins_with("res://animal_assets/") or not str(entry.get("mesh","")).begins_with(str(model_id)+"_"):
+                continue
+            if not entry.has("actions") or not entry["actions"].has("idle") or not entry.has("native_clips") or not entry.has("lods"):
+                continue
+            var valid = true
+            for action in entry["actions"]:
+                var spec: Dictionary = entry["actions"][action]
+                if spec.get("kind","") == "authored" and not vm.get(model_id,{}).has(spec.get("clip","")):
+                    valid = false
+                if spec.get("kind","") == "native" and not entry["native_clips"].has(spec.get("clip","")):
+                    valid = false
+            if not valid:
+                continue
+            _juvenile_bindings[str(model_id)] = entry
+            _motion[str(model_id)] = vm.get(model_id,{})
+    return true
+
+func _pack(path: String) -> PackedScene:
+    if _cache.has(path):
+        _cache_order.erase(path)
+        _cache_order.append(path)
+        return _cache[path] as PackedScene
+    if not ResourceLoader.exists(path):
+        _last_error = "Missing staged animal asset: " + path
+        return null
+    var pack = ResourceLoader.load(path, "PackedScene", ResourceLoader.CACHE_MODE_REUSE) as PackedScene
+    if pack == null:
+        _last_error = "Animal asset invalid: " + path
+        return null
+    _cache[path] = pack
+    _cache_order.append(path)
+    while _cache_order.size() > maxi(1, pack_cache_limit):
+        var evicted: String = _cache_order.pop_front()
+        _cache.erase(evicted)
+    return pack
+
+func _remember_ancestors(node: Node, model: Node, keep: Dictionary) -> void:
+    var current: Node = node
+    while current != null:
+        keep[current] = true
+        if current == model:
+            break
+        current = current.get_parent()
+
+func _prune(node: Node, keep: Dictionary) -> void:
+    for child in node.get_children():
+        if keep.has(child):
+            _prune(child, keep)
+        else:
+            node.remove_child(child)
+            child.free()
+
+func _native_player(model: Node, entry: Dictionary) -> AnimationPlayer:
+    var wanted: Dictionary = {}
+    for spec in entry["actions"].values():
+        if spec["kind"] == "native":
+            wanted[String(spec["clip"])] = true
+    for candidate in model.find_children("*", "AnimationPlayer", true, false):
+        var player = candidate as AnimationPlayer
+        var found: Dictionary = {}
+        for clip in player.get_animation_list():
+            if wanted.has(String(clip)):
+                found[String(clip)] = true
+        if found.size() == wanted.size() and not wanted.is_empty():
+            return player
+    return null
+
+func _limit_native(player: AnimationPlayer, entry: Dictionary, model: Node3D, skeleton: Skeleton3D, mesh: MeshInstance3D) -> bool:
+    var keep = AnimationLibrary.new()
+    var selected: Dictionary = {}
+    var selected_skeleton = String(model.get_path_to(skeleton))
+    var selected_mesh = String(model.get_path_to(mesh))
+    # Clip aliases share one duplicated animation. Loop semantics are set at play.
+    for spec in entry["actions"].values():
+        if spec["kind"] != "native":
+            continue
+        var clip = String(spec["clip"])
+        if selected.has(clip):
+            continue
+        if not player.has_animation(clip):
+            return false
+        var anim = player.get_animation(clip).duplicate(true) as Animation
+        if anim == null:
+            return false
+        # Godot's glTF importer generates constant reset tracks for the other
+        # rigs in a packed scene even when raw glTF channels were isolated.
+        # Drop those exact foreign node paths before pruning the model scene.
+        for i in range(anim.get_track_count()-1, -1, -1):
+            var path = String(anim.track_get_path(i)).split(":")[0]
+            if path != selected_skeleton and path != selected_mesh:
+                anim.remove_track(i)
+        if anim.get_track_count() == 0 or keep.add_animation(clip, anim) != OK:
+            return false
+        selected[clip] = true
+    for lib in player.get_animation_library_list():
+        player.remove_animation_library(lib)
+    return player.add_animation_library("", keep) == OK
+
+func _create_motion_player(model: Node3D, skeleton: Skeleton3D, species: String) -> AnimationPlayer:
+    var player = AnimationPlayer.new()
+    player.name = "LifeMotionPlayer"
+    player.root_node = NodePath("..")
+    model.add_child(player)
+    var library = AnimationLibrary.new()
+    var authored: Dictionary = _motion.get(species, {})
+    skeleton.reset_bone_poses()
+    var skeleton_path = String(model.get_path_to(skeleton))
+    for action in authored:
+        var definition: Dictionary = authored[action]
+        var times: Array = definition["times"]
+        var animation = Animation.new()
+        animation.length = float(definition["duration"])
+        animation.loop_mode = Animation.LOOP_LINEAR if bool(definition["loop"]) else Animation.LOOP_NONE
+        for bone in definition["rotations"]:
+            var bone_index = skeleton.find_bone(String(bone))
+            if bone_index < 0:
+                _last_error = "Authored motion bone missing: %s %s" % [species,bone]
+                player.free()
+                return null
+            var rest_q = skeleton.get_bone_pose_rotation(bone_index)
+            var quats: Array = definition["rotations"][bone]
+            if quats.size() != times.size():
+                _last_error = "Invalid authored quaternion grid"
+                player.free()
+                return null
+            var track = animation.add_track(Animation.TYPE_ROTATION_3D)
+            animation.track_set_path(track, NodePath(skeleton_path + ":" + String(bone)))
+            animation.track_set_interpolation_type(track, Animation.INTERPOLATION_LINEAR)
+            for i in range(times.size()):
+                var value: Array = quats[i]
+                if value.size() != 4:
+                    player.free()
+                    return null
+                var delta = Quaternion(float(value[0]), float(value[1]), float(value[2]), float(value[3])).normalized()
+                animation.rotation_track_insert_key(track, float(times[i]), (rest_q * delta).normalized())
+        if animation.get_track_count() == 0 or library.add_animation(String(action), animation) != OK:
+            player.free()
+            return null
+    if player.add_animation_library("", library) != OK:
+        player.free()
+        return null
+    return player
+
+func _instantiate(entry: Dictionary, near: bool) -> Dictionary:
+    var pack = _pack(String(entry["path"]))
+    if pack == null:
+        return {}
+    var instance = pack.instantiate()
+    if not instance is Node3D:
+        instance.free()
+        return {}
+    var model = instance as Node3D
+    var mesh_name: String = String(entry["mesh"])
+    if not near:
+        var far_list: Array = entry["lods"]
+        var desired = mesh_name.trim_suffix("_R0") + "_R1"
+        if far_list.has(desired):
+            mesh_name = desired
+    var mesh = model.find_child(mesh_name, true, false) as MeshInstance3D
+    if mesh == null:
+        _last_error = "Animal mesh node missing: " + mesh_name
+        model.free()
+        return {}
+    var keep: Dictionary = {}
+    _remember_ancestors(mesh, model, keep)
+    var skeleton: Skeleton3D = null
+    var native: AnimationPlayer = null
+    var overlay: AnimationPlayer = null
+    if near:
+        skeleton = mesh.get_node_or_null(mesh.skeleton) as Skeleton3D
+        if skeleton == null:
+            _last_error = "Animal mesh has no runtime skeleton: " + mesh_name
+            model.free()
+            return {}
+        native = _native_player(model, entry)
+        if native == null:
+            _last_error = "Animal native animation player not found: " + mesh_name
+            model.free()
+            return {}
+        _remember_ancestors(skeleton, model, keep)
+        _remember_ancestors(native, model, keep)
+        # Filter native clips BEFORE tree insertion so removed rig targets cannot run.
+        if not _limit_native(native, entry, model, skeleton, mesh):
+            model.free()
+            return {}
+    _prune(model, keep)
+    if near:
+        overlay = _create_motion_player(model, skeleton, String(entry["species_id"]))
+        if overlay == null:
+            model.free()
+            return {}
+    model.name = "AnimalVisual"
+    var wrapper = Node3D.new()
+    wrapper.name = "AnimalEntity"
+    wrapper.add_child(model)
+    model.rotate_y(float(entry["yaw_offset_radians"]))
+    add_child(wrapper)
+    if near:
+        _near_count += 1
+    return {"wrapper":wrapper,"model":model,"mesh":mesh,"skeleton":skeleton,"native":native,"overlay":overlay,"near":near,"species_id":entry["species_id"],"requested":"","resolved":"","clip":"","source":"","animation":null,"action_sequence":null}
+
+func _play(state: Dictionary, requested: String, entry: Dictionary, action_sequence: Variant = null) -> bool:
+    if not ACTIONS.has(requested):
+        requested = "idle"
+    var resolved = requested if entry["actions"].has(requested) else String(entry["unsupported_fallback"].get(requested, "idle"))
+    if not entry["actions"].has(resolved):
+        return false
+    if state["requested"] == requested and state["resolved"] == resolved and state["action_sequence"] == action_sequence:
+        return true
+    if not bool(state["near"]):
+        state["requested"] = requested
+        state["resolved"] = resolved
+        state["action_sequence"] = action_sequence
+        state["clip"] = ""
+        state["source"] = "static_distance_lod"
+        return true
+    var choice: Dictionary = entry["actions"][resolved]
+    var kind: String = String(choice["kind"])
+    var clip: String = String(choice["clip"])
+    var player = state["native"] as AnimationPlayer if kind == "native" else state["overlay"] as AnimationPlayer
+    var other = state["overlay"] as AnimationPlayer if kind == "native" else state["native"] as AnimationPlayer
+    if player == null or not player.has_animation(clip):
+        _last_error = "Resolved clip missing %s %s" % [entry["species_id"], clip]
+        return false
+    if other != null:
+        other.stop()
+    player.stop()
+    var skeleton = state["skeleton"] as Skeleton3D
+    skeleton.reset_bone_poses()
+    var animation = player.get_animation(clip)
+    animation.loop_mode = Animation.LOOP_NONE if resolved in ["attack","dead"] else Animation.LOOP_LINEAR
+    player.play(clip)
+    player.advance(0.0)
+    state["requested"] = requested
+    state["resolved"] = resolved
+    state["action_sequence"] = action_sequence
+    state["clip"] = clip
+    state["source"] = kind
+    state["animation"] = player
+    return true
+
+## snapshot.id is the authoritative stable ID; snapshot.species_id is exact FAU-/PAN-ID.
+## bearing radians clockwise from +Z toward +X. local_position is render-local metres.
+## snapshot.visual_detail may be "far" to request static distance LOD. No simulation writes.
+func show_entity(snapshot: Dictionary, local_position: Vector3, bearing: float, desired_action: String) -> bool:
+    _last_error = ""
+    if not _initialize_registry():
+        return false
+    if not snapshot.has("id") or not snapshot.has("species_id") or not local_position.is_finite() or not is_finite(bearing):
+        _last_error = "Invalid animal visual snapshot"
+        return false
+    var id = str(snapshot["id"])
+    var requested_model = str(snapshot["species_id"])
+    var adult_id = str(snapshot.get("taxon_model_id", requested_model.trim_prefix("JUV-")))
+    var life_stage = str(snapshot.get("life_stage","adult")).to_lower()
+    var young = life_stage in ["newborn","infant","baby","juvenile","young","child","adolescent","hatchling","larva"]
+    var fallback_requested = bool(snapshot.get("juvenile_visual_fallback",false))
+    var species = requested_model
+    var dedicated = false
+    var fallback = false
+    var visual_scale = 1.0
+    var entry: Dictionary = {}
+    if id.is_empty():
+        _last_error = "Unknown animal ID"
+        return false
+    if _juvenile_bindings.has(requested_model):
+        entry = _juvenile_bindings[requested_model]
+        if adult_id != str(entry["adult_species_id"]):
+            _last_error = "Juvenile taxon/model identity mismatch"
+            return false
+        dedicated = true
+    elif _bindings.has(requested_model):
+        entry = _bindings[requested_model]
+        var verified_young = bool(snapshot.get("juvenile_visual_available",false)) or str(snapshot.get("juvenile_render_mode",""))=="verified_juvenile"
+        if EXISTING_JUVENILE_MODELS.has(requested_model) and (young or verified_young):
+            var accepted_adults: Array = EXISTING_JUVENILE_MODELS[requested_model]
+            if snapshot.has("taxon_model_id") and not accepted_adults.has(adult_id):
+                _last_error = "Existing juvenile taxon/model identity mismatch"
+                return false
+            adult_id = adult_id if accepted_adults.has(adult_id) else String(accepted_adults[0])
+            dedicated = true
+        else:
+            adult_id = requested_model
+            fallback = young or fallback_requested
+    elif requested_model.begins_with("JUV-") and _bindings.has(adult_id) and requested_model == "JUV-"+adult_id and (young or fallback_requested):
+        if bool(snapshot.get("juvenile_visual_available",false)) or str(snapshot.get("juvenile_render_mode",""))=="verified_juvenile":
+            _last_error = "Declared dedicated juvenile model is not staged/bound: "+requested_model
+            return false
+        species = adult_id
+        entry = _bindings[adult_id]
+        fallback = true
+    else:
+        _last_error = "Unknown animal model or species"
+        return false
+    if young and not fallback and snapshot.has("growth_progress"):
+        var fraction = clampf(float(snapshot.get("growth_progress",0.0)),0.0,1.0)
+        var ratio = clampf(float(snapshot.get("juvenile_growth_ratio",1.0)),1.0,4.0)
+        visual_scale = lerpf(1.0,ratio,smoothstep(0.0,1.0,fraction))
+    if fallback and not dedicated:
+        var default_scale = 0.40 if life_stage in ["newborn","infant","baby","hatchling","larva"] else 0.75 if life_stage=="adolescent" else 0.60
+        var requested_scale = float(snapshot.get("visual_scale",default_scale))
+        visual_scale = clampf(requested_scale,0.25,0.95) if is_finite(requested_scale) else default_scale
+    var want_near = String(snapshot.get("visual_detail","near")) != "far"
+    if _entities.has(id):
+        var previous: Dictionary = _entities[id]
+        var previous_near = bool(previous["near"])
+        var near = want_near and (_near_count < max_near or (previous_near and _near_count <= max_near))
+        if previous["species_id"] != species or previous_near != near:
+            remove_entity(id)
+    if not _entities.has(id):
+        if _entities.size() >= max_entities:
+            _last_error = "Animal visual entity budget reached"
+            return false
+        var state = _instantiate(entry, want_near and _near_count < max_near)
+        if state.is_empty():
+            return false
+        _entities[id] = state
+    var state: Dictionary = _entities[id]
+    var wrapper = state["wrapper"] as Node3D
+    wrapper.position = local_position
+    wrapper.rotation.y = bearing
+    wrapper.scale = Vector3.ONE * visual_scale
+    state["requested_model_id"] = requested_model
+    state["adult_species_id"] = adult_id
+    state["life_stage"] = life_stage
+    state["juvenile_visual_fallback"] = fallback and not dedicated
+    state["dedicated_juvenile_model"] = dedicated
+    state["visual_scale"] = visual_scale
+    return _play(state, desired_action, entry, snapshot.get("action_sequence",null))
+
+func remove_entity(id: Variant) -> void:
+    var key = str(id)
+    if not _entities.has(key):
+        return
+    var state: Dictionary = _entities[key]
+    if bool(state["near"]):
+        _near_count = maxi(0, _near_count-1)
+    var wrapper = state["wrapper"] as Node3D
+    if is_instance_valid(wrapper):
+        remove_child(wrapper)
+        wrapper.queue_free()
+    _entities.erase(key)
+
+func clear_entities() -> void:
+    for id in _entities.keys():
+        remove_entity(id)
+
+func set_detail_limit(maximum: int) -> void:
+    max_near = clampi(maximum, 0, 128)
+
+func get_active_action(id: Variant) -> String:
+    return String(_entities.get(str(id), {}).get("resolved", ""))
+
+func get_entity_visual_state(id: Variant) -> Dictionary:
+    if not _entities.has(str(id)):
+        return {}
+    var state: Dictionary = _entities[str(id)]
+    return {"species_id":state["species_id"],"requested":state["requested"],"resolved":state["resolved"],"clip":state["clip"],"source":state["source"],"near":state["near"],"requested_model_id":state.get("requested_model_id",state["species_id"]),"adult_species_id":state.get("adult_species_id",state["species_id"]),"life_stage":state.get("life_stage","adult"),"juvenile_visual_fallback":state.get("juvenile_visual_fallback",false),"dedicated_juvenile_model":state.get("dedicated_juvenile_model",false),"visual_scale":state.get("visual_scale",1.0)}
+
+func get_visual_counts() -> Dictionary:
+    return {"active":_entities.size(),"near":_near_count,"far":_entities.size()-_near_count,"cached_packs":_cache.size()}
+
+func get_last_error() -> String:
+    return _last_error

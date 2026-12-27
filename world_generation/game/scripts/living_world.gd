@@ -1,0 +1,249 @@
+extends Node3D
+## Connects the standalone ecology owner to the geographic preview and the
+## render-only animation presenter. No OriginAI or cloud dependency.
+signal vegetation_changed(ids:Array)
+const Ecology=preload("res://game/scripts/animal_ecology.gd")
+const PlantEcology=preload("res://plant_ecology.gd")
+const PlantVisual=preload("res://vegetation_state.gd")
+const Presenter=preload("res://game/scripts/animal_animation_presenter.gd")
+var world
+var ecology
+var plants
+var journal
+var presenter
+var focus_job:Thread
+var requested:Dictionary={}
+var focus_lat:=0.0
+var focus_lon:=0.0
+var focus_key:=""
+var tick_target:=0
+var time_debt:=0.0
+var game_speed:=8.0
+var visual_seconds:=0.0
+var actor_snapshots:Array[Dictionary]=[]
+var displays:Dictionary={}
+var watched_by_chunk:Dictionary={}
+var watched_candidates:Dictionary={}
+var visual_stages:Dictionary={}
+var visual_scales:Dictionary={}
+var pending_cut:=false
+var pending_save:="none"
+var message:="Initializing ecology"
+var climate:Dictionary={}
+var last_published:=-1
+var placed_animals:=0
+var ready_for_life:=false
+var harvest_id:=""
+var calendar_target:=0
+var fall_ids:Dictionary={}
+
+func _ready()->void:
+	presenter=Presenter.new();presenter.max_entities=24;presenter.set_detail_limit(12);add_child(presenter)
+
+func focus(w,lat:float,lon:float)->void:
+	# Queue the latest requested region. No render-only input creates repeated
+	# baseline cohorts. The simulation owner is exclusively used by worker or main.
+	if ecology!=null and w==world:
+		var key:String=ecology.key(ecology.tile(lat,lon))
+		if key==focus_key and requested.is_empty():return
+	requested={"world":w,"lat":lat,"lon":lon}
+
+func _reset(w)->bool:
+	world=w;plants=PlantEcology.new(world.world_seed);journal=PlantVisual.new(world.world_seed)
+	ecology=Ecology.new()
+	if not ecology.initialize(w,plants,null,false):
+		message="Life catalog failed";return false
+	presenter.clear_entities();actor_snapshots.clear();displays.clear();visual_stages.clear();visual_scales.clear();watched_by_chunk.clear();watched_candidates.clear();fall_ids.clear()
+	ready_for_life=false;tick_target=0;calendar_target=0;time_debt=0;last_published=-1;focus_key="";message="Materializing seeded wildlife and vegetation"
+	return true
+
+func _at_boundary()->bool:
+	return ecology!=null and ecology.pending.is_empty() and not plants.pending and ecology.fast_day==0
+
+func _begin_focus()->void:
+	var q:=requested;requested={}
+	if world==null or world!=q.world:
+		if not _reset(q.world):return
+	focus_lat=q.lat;focus_lon=q.lon
+	focus_key=ecology.key(ecology.tile(focus_lat,focus_lon))
+	var s:Dictionary=world.sample(focus_lat,focus_lon,ecology.tick/Ecology.DAY_TICKS);climate=s.get("climate",{})
+	# Only pure RefCounted geography/stock state runs here; no SceneTree, nodes or GPU.
+	focus_job=Thread.new()
+	presenter.visible=false
+	focus_job.start(_materialize.bind(ecology,focus_lat,focus_lon))
+	message="Preparing local life"
+
+func _materialize(e,lat:float,lon:float)->int:
+	return e.activate_region(lat,lon)
+
+func watch_chunk(c:Vector2i,items:Array)->void:
+	var ids:Dictionary={}
+	for row in items:
+		if str(row.id).begins_with("PLANT:"):
+			ids[row.id]=row.asset;watched_candidates[row.id]=row
+	watched_by_chunk[c]=ids
+	if plants!=null and focus_job==null:_refresh_plants()
+
+func unwatch_chunk(c:Vector2i)->void:
+	for id in watched_by_chunk.get(c,{}):watched_candidates.erase(id)
+	watched_by_chunk.erase(c)
+
+func clear_watches()->void:
+	watched_by_chunk.clear();watched_candidates.clear()
+
+func vegetation_visual(id:String,asset:String)->Dictionary:
+	if not id.begins_with("PLANT:"):return {"visible":true,"state":"mature","mesh":asset+"_R1","fall_angle":0.0}
+	if fall_ids.has(id) and journal!=null:
+		return journal.visual(id,asset,visual_seconds,"R1")
+	var state:String=visual_stages.get(id,"mature")
+	if state in ["removed","felled","seed"]:return {"visible":false,"state":state,"mesh":asset+"_R1","fall_angle":0.0}
+	return {"visible":true,"state":state,"mesh":asset+("_R1" if state=="mature" else "_"+state),"fall_angle":0.0,"growth_scale":visual_scales.get(id,1.0)}
+
+func _refresh_plants()->void:
+	if plants==null:return
+	var changes:Array=[]
+	for key in watched_by_chunk:
+		var ids:Dictionary=watched_by_chunk[key]
+		for id in ids:
+			var state:String=plants.visual_stage(id)
+			if state.is_empty():state="mature"
+			var old:String=visual_stages.get(id,"mature")
+			var scale:float=plants.visual_scale(id) if plants.has_method("visual_scale") and plants.plants.has(id) else 1.0
+			if old!=state or absf(scale-float(visual_scales.get(id,1.0)))>.01:
+				visual_stages[id]=state;visual_scales[id]=scale;changes.append(id)
+	if not changes.is_empty():vegetation_changed.emit(changes)
+
+func cut_nearest()->void:
+	pending_cut=true;message="Tree harvest queued"
+
+func request_days(days:int)->void:
+	if ecology==null:return
+	calendar_target=maxi(calendar_target,ecology.tick/Ecology.DAY_TICKS)+clampi(days,1,365)
+	message="Advancing simulated calendar"
+
+func request_save()->void:
+	pending_save="save";message="Life save queued"
+
+func request_restore()->void:
+	pending_save="restore";message="Life restore queued"
+
+func _apply_cut()->void:
+	pending_cut=false
+	var best:=INF;var selected:=""
+	for id in ecology.plant_locations:
+		var row:Dictionary=ecology.plant_locations[id];var state:Dictionary=plants.view(id)
+		if state.get("stage","")!="mature" or state.get("wood",0)<=0:continue
+		var binding:Dictionary=journal.bindings.get(row.asset,{})
+		if not binding.get("can_fell",false):continue
+		var d:float=world.distance_m(focus_lat,focus_lon,row.lat,row.lon)
+		if d<best and d<160:best=d;selected=id
+	# Explicit player harvest can materialize a genuine seeded visible tree
+	# that has not yet been materialized by the simulation interest patch.
+	if selected.is_empty():
+		for id in watched_candidates:
+			var row:Dictionary=watched_candidates[id]
+			if not row.has("lat") or not journal.bindings.get(row.asset,{}).get("can_fell",false):continue
+			if plants.plants.has(id):continue
+			var d:float=world.distance_m(focus_lat,focus_lon,row.lat,row.lon)
+			if d<best and d<160:best=d;selected=id
+		if not selected.is_empty() and not ecology.register_plant(watched_candidates[selected]):selected=""
+	if selected.is_empty():message="No mature harvestable tree within 160 metres";return
+	var units:int=ecology.fell_tree(selected)
+	if units<=0:message="Tree could not be harvested";return
+	var asset:String=ecology.plant_locations[selected].asset
+	# Journal records a visual-only fall after the finite wood transaction.
+	if journal.transition_accepted(selected,asset,"fell",visual_seconds,1.4):
+		fall_ids[selected]=asset
+		harvest_id=selected;vegetation_changed.emit([selected])
+	message="Tree felled: %d wood units recovered"%units
+	_refresh_plants()
+
+func _save_path()->String:
+	return "user://originfall_life_%s.json"%world.world_seed
+
+func _apply_save()->void:
+	var operation:=pending_save;pending_save="none"
+	if operation=="save":
+		message="Life saved" if ecology.save(_save_path())==OK else "Life save failed"
+	elif operation=="restore":
+		if ecology.load_save(_save_path()):
+			journal=PlantVisual.new(world.world_seed);fall_ids.clear();tick_target=ecology.tick;time_debt=0;_publish()
+			message="Life restored"
+		else:message="No compatible life save"
+
+func _publish()->void:
+	if ecology==null:return
+	actor_snapshots=ecology.visible_snapshots(focus_lat,focus_lon,450,24)
+	for actor in actor_snapshots:
+		var xy:Array=world.local_xy(actor.lat,actor.lon)
+		var state:Dictionary=world.sample(actor.lat,actor.lon,180+ecology.tick/Ecology.DAY_TICKS)
+		var altitude:float=state.height
+		var profile:Dictionary=ecology.profiles.get(actor.taxon_model_id,{})
+		if actor.action=="swim" or profile.get("domain","") in ["marine","freshwater"]:
+			if state.water!="none":altitude=float(state.water_height)-minf(1.2,maxf(.15,float(state.get("water_depth_m",2.0))*.25))
+		if actor.action=="fly":altitude=maxf(altitude,float(state.water_height))+10.0
+		actor.render_position=Vector3(xy[0],altitude-world.anchor_height,xy[1])
+	presenter.visible=true
+	last_published=ecology.tick
+	_refresh_plants()
+	var s:Dictionary=world.sample(focus_lat,focus_lon,ecology.tick/Ecology.DAY_TICKS);climate=s.get("climate",{})
+	ready_for_life=true
+	if message in ["Preparing local life","Initializing ecology","Materializing seeded wildlife and vegetation"]:
+		message="Living world active"
+
+func _present(delta:float)->void:
+	if world==null:return
+	var desired:Dictionary={}
+	var newly_created:=0
+	for actor in actor_snapshots:
+		desired[actor.id]=true
+		var next:Vector3=actor.render_position
+		if not displays.has(actor.id):
+			if newly_created>=1:continue
+			displays[actor.id]=next
+			newly_created+=1
+		else:displays[actor.id]=displays[actor.id].lerp(next,clampf(delta*7.0,0,1))
+		var snap:Dictionary=actor.duplicate(true)
+		snap.visual_detail="near" if Vector2(next.x,next.z).length()<230 else "far"
+		if not presenter.show_entity(snap,displays[actor.id],PI-actor.bearing,actor.action):
+			displays.erase(actor.id)
+	for id in displays.keys():
+		if not desired.has(id):presenter.remove_entity(id);displays.erase(id)
+	placed_animals=displays.size()
+
+func _process(delta:float)->void:
+	visual_seconds+=delta
+	for id in fall_ids.keys():
+		var v:Dictionary=journal.visual(id,fall_ids[id],visual_seconds)
+		if v.state=="felled":
+			journal.transition_accepted(id,fall_ids[id],"remove",visual_seconds)
+			fall_ids.erase(id);vegetation_changed.emit([id])
+	if focus_job!=null:
+		if focus_job.is_alive():return
+		focus_job.wait_to_finish();focus_job=null;_publish()
+	if not requested.is_empty() and (ecology==null or _at_boundary()):
+		_begin_focus();return
+	if ecology==null:return
+	if _at_boundary() and pending_cut:_apply_cut()
+	if _at_boundary() and pending_save!="none":_apply_save()
+	if calendar_target>ecology.tick/Ecology.DAY_TICKS:
+		if not ecology.pending.is_empty():
+			ecology.advance_to(ecology.tick+1,24)
+		else:
+			ecology.advance_days(calendar_target,48)
+		if ecology.tick/Ecology.DAY_TICKS>=calendar_target:
+			tick_target=ecology.tick;time_debt=0;calendar_target=0;message="Calendar advance completed"
+	else:
+		time_debt+=delta*game_speed
+		var due:=floori(time_debt/Ecology.TICK_SECONDS)
+		if due>0:tick_target+=due;time_debt-=due*Ecology.TICK_SECONDS
+		if tick_target>ecology.tick:ecology.advance_to(tick_target,12)
+	if ecology.tick!=last_published:_publish()
+	_present(delta)
+
+func status_text()->String:
+	if ecology==null or focus_job!=null:return message
+	return "%s  |  game day %d  |  life models %d  |  animal entities %d  |  plants %d  |  births %d  |  harvested wood %d"%[message,ecology.tick/Ecology.DAY_TICKS,placed_animals,ecology.entities.size(),plants.plants.size(),ecology.event_counts.births,ecology.wood_harvested]
+
+func _exit_tree()->void:
+	if focus_job!=null:focus_job.wait_to_finish()

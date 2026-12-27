@@ -1,6 +1,17 @@
 extends Node3D
 ## Development-only interactive world inspection, not game implementation.
 const World=preload("res://planet_world.gd")
+const Living=preload("res://game/scripts/living_world.gd")
+const Motion=preload("res://vegetation_motion.gd")
+var living
+var motion=Motion.new()
+var wind_cache:Dictionary={}
+var chunk_natural:Dictionary={}
+var plant_chunks:Dictionary={}
+var dirty_chunks:Dictionary={}
+var falling_nodes:Array[Dictionary]=[]
+var life_label:Label
+var vegetation_bindings:Dictionary={}
 var world:=World.new()
 var chunks:Dictionary={}
 var pending:Array[Vector2i]=[]
@@ -58,21 +69,39 @@ func _ready()->void:
 	add_child(camera);camera.current=true
 	var layer:=CanvasLayer.new();add_child(layer)
 	var root:=Control.new();root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.mouse_filter=Control.MOUSE_FILTER_IGNORE;layer.add_child(root)
+	living=Living.new();add_child(living);living.vegetation_changed.connect(_vegetation_changed)
+	var vb=JSON.parse_string(FileAccess.get_file_as_string("res://data/vegetation_motion_bindings.json"))
+	if vb is Dictionary:vegetation_bindings=vb
 	label=Label.new();label.position=Vector2(18,12);label.add_theme_font_size_override("font_size",18);label.add_theme_color_override("font_color",Color.WHITE);label.add_theme_color_override("font_outline_color",Color("#17282b"));label.add_theme_constant_override("outline_size",6);root.add_child(label)
 	var globe:=Button.new();globe.text="Planet map";globe.position=Vector2(18,76);root.add_child(globe);globe.pressed.connect(_toggle_map)
 	new_button=Button.new();new_button.text="New planet";new_button.position=Vector2(284,76);root.add_child(new_button);new_button.pressed.connect(_start_new)
 	var seasons:=Button.new();seasons.text="Next season";seasons.position=Vector2(148,76);root.add_child(seasons);seasons.pressed.connect(_season)
-	map=TextureRect.new();map.texture=ImageTexture.create_from_image(world.environment_map_image());map.position=Vector2(12,120);map.size=Vector2(760,380);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
+	var cut:=Button.new();cut.text="Cut tree";cut.position=Vector2(405,76);root.add_child(cut);cut.pressed.connect(func():living.cut_nearest())
+	var save_life:=Button.new();save_life.text="Save life";save_life.position=Vector2(505,76);root.add_child(save_life);save_life.pressed.connect(func():living.request_save())
+	var restore_life:=Button.new();restore_life.text="Load life";restore_life.position=Vector2(605,76);root.add_child(restore_life);restore_life.pressed.connect(func():living.request_restore())
+	var days:=Button.new();days.text="+30 days";days.position=Vector2(710,76);root.add_child(days);days.pressed.connect(func():living.request_days(30))
+	var year:=Button.new();year.text="+1 year";year.position=Vector2(825,76);root.add_child(year);year.pressed.connect(func():living.request_days(365))
+	life_label=Label.new();life_label.position=Vector2(18,112);life_label.add_theme_color_override("font_outline_color",Color("#17282b"));life_label.add_theme_constant_override("outline_size",5);root.add_child(life_label)
+	map=TextureRect.new();map.texture=ImageTexture.create_from_image(world.environment_map_image());map.position=Vector2(12,145);map.size=Vector2(760,380);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://data/natural_asset_bindings.json"))
 	for row in data:binds[row.id]=row.path.get_file()
 	binds["PRS-000117"]="Gravemica_Cave_Exterior.glb"
-	# A reasonable forest/grassland inspection point. The map can jump anywhere.
-	for y in range(180,320):
-		var found:=false
-		for x in range(20,980):
-			if world.field(Vector2i(x,y)).biome==2:
-				var p:=world.center(Vector2i(x,y));_jump(p[0],p[1]);found=true;break
-		if found:break
+	# Deterministically choose an actual eligible wooded habitat, not merely a
+	# macro biome label. This gives the living preview an honest tree fixture.
+	var found:=false
+	for i in range(world.environment.provinces.size()):
+		if world.environment.provinces[i] not in [6,42,44]:continue
+		var p:=world.center(Vector2i(i%World.WIDTH,i/World.WIDTH))
+		var sample:=world.sample(p[0],p[1],180)
+		if sample.water!="none":continue
+		var eligible:Array=world.habitat.flora_eligible(sample.get("vegetation_pool",[]),sample,p[0])
+		var trees:=false
+		for plant_id in eligible:
+			var id:="PLT-%06d"%int(plant_id)
+			if vegetation_bindings.get(id,{}).get("can_fell",false):trees=true;break
+		if trees:
+			_jump(p[0],p[1]);found=true;break
+	if not found:_jump(.18,.4)
 
 func _toggle_map()->void:
 	map_open=not map_open;map.visible=map_open
@@ -90,10 +119,12 @@ func _season()->void:
 func _jump(lat:float,lon:float)->void:
 	stream_revision+=1
 	for node in chunks.values():node.queue_free()
-	chunks.clear();pending.clear();decoration_queue.clear()
+	chunks.clear();pending.clear();decoration_queue.clear();chunk_natural.clear();plant_chunks.clear();dirty_chunks.clear();falling_nodes.clear()
+	if living!=null:living.clear_watches()
 	# Mesh resource caches are bounded to the current biome; no global asset residency.
-	meshes.clear();pack_cache.clear()
+	meshes.clear();pack_cache.clear();wind_cache.clear()
 	world.set_anchor(lat,lon);target=Vector3.ZERO
+	if living!=null:living.focus(world,lat,lon)
 	_update_camera();_schedule()
 
 func _update_camera()->void:
@@ -114,12 +145,20 @@ func _schedule()->void:
 	for key in chunks.keys():
 		if key not in needed:
 			chunks[key].queue_free();chunks.erase(key)
+			for item in chunk_natural.get(key,[]):plant_chunks.erase(item.id)
+			chunk_natural.erase(key);dirty_chunks.erase(key)
+			if living!=null:living.unwatch_chunk(key)
 	pending.clear()
 	for key in needed:
 		if not chunks.has(key) and not (chunk_worker!=null and job_revision==stream_revision and key==job_cell):pending.append(key)
 	pending.sort_custom(func(a,b):return a.distance_squared_to(c)<b.distance_squared_to(c))
+	if living!=null:
+		var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+		living.focus(world,ll[0],ll[1])
 
 func _process(_delta:float)->void:
+	if living!=null and life_label!=null:life_label.text=living.status_text()
+	_update_vegetation_motion()
 	if worker!=null:
 		if not worker.is_alive():
 			var generated=worker.wait_to_finish();worker=null;new_button.disabled=false
@@ -127,6 +166,7 @@ func _process(_delta:float)->void:
 				world=generated;map.texture=ImageTexture.create_from_image(world.environment_map_image());_jump(0.18,0.4)
 			else:label.text="Generation did not meet feature quotas. Try another seed."
 		return
+	_process_dirty_vegetation()
 	_process_decorations()
 	if chunk_worker!=null:
 		if chunk_worker.is_alive():return
@@ -151,12 +191,54 @@ func _create_chunk(c:Vector2i,prepared:Dictionary)->void:
 	var wm:=world.mesh_from_prepared(prepared,true)
 	if wm.get_surface_count()>0:
 		var water:=MeshInstance3D.new();water.mesh=wm;water.material_override=water_material;holder.add_child(water)
+	chunk_natural[c]=prepared.natural
+	if living!=null:living.watch_chunk(c,prepared.natural)
+	for item in prepared.natural:plant_chunks[item.id]=c
+	_queue_life_decorations(c,holder)
+
+func _queue_life_decorations(c:Vector2i,holder:Node3D)->void:
 	var groups:Dictionary={}
-	for item in prepared.natural:
-		if not groups.has(item.asset):groups[item.asset]=[]
-		groups[item.asset].append(item)
-	for id in groups:
-		decoration_queue.append({"cell":c,"revision":stream_revision,"holder":holder,"id":id,"items":groups[id]})
+	for raw in chunk_natural.get(c,[]):
+		var item:Dictionary=raw.duplicate(true)
+		var asset:String=item.asset
+		var v:Dictionary=living.vegetation_visual(item.id,asset) if living!=null else {"visible":true,"state":"mature","mesh":asset+"_R1"}
+		if not v.visible:continue
+		var mesh_name:String=v.mesh
+		var falling:bool=v.state=="falling"
+		var key:=mesh_name+(":"+str(item.id) if falling else "")
+		item.growth_scale=v.get("growth_scale",1.0)
+		if not groups.has(key):groups[key]={"asset":asset,"mesh":mesh_name,"falling":falling,"items":[]}
+		groups[key].items.append(item)
+	for key in groups:
+		var group:Dictionary=groups[key]
+		decoration_queue.append({"cell":c,"revision":stream_revision,"holder":holder,"id":group.asset,"mesh_name":group.mesh,"falling":group.falling,"items":group.items})
+
+func _vegetation_changed(ids:Array)->void:
+	for id in ids:
+		if plant_chunks.has(id):dirty_chunks[plant_chunks[id]]=true
+
+func _process_dirty_vegetation()->void:
+	if dirty_chunks.is_empty():return
+	var c=dirty_chunks.keys()[0];dirty_chunks.erase(c)
+	if not chunks.has(c):return
+	var holder:Node3D=chunks[c]
+	for i in range(decoration_queue.size()-1,-1,-1):
+		if decoration_queue[i].cell==c:decoration_queue.remove_at(i)
+	for node in holder.get_children():
+		if node is MultiMeshInstance3D:node.queue_free()
+	_queue_life_decorations(c,holder)
+
+func _update_vegetation_motion()->void:
+	if living==null:return
+	for mesh in wind_cache.values():
+		motion.update_weather(mesh,living.climate,living.visual_seconds)
+	for i in range(falling_nodes.size()-1,-1,-1):
+		var row:Dictionary=falling_nodes[i]
+		if not is_instance_valid(row.node):falling_nodes.remove_at(i);continue
+		var v:Dictionary=living.vegetation_visual(row.item.id,row.item.asset)
+		if not v.visible or v.state!="falling":
+			row.node.multimesh.set_instance_transform(0,Transform3D(Basis().scaled(Vector3.ZERO),row.base.origin));falling_nodes.remove_at(i);continue
+		row.node.multimesh.set_instance_transform(0,living.journal.apply_visual(row.base,v))
 
 func _process_decorations()->void:
 	# Drop groups from unloaded chunks and stale anchors. At most two engine
@@ -187,14 +269,33 @@ func _process_decorations()->void:
 		var file:String=binds.get(id,"")
 		if file.is_empty() or pack_failures.has(file):
 			decoration_queue.remove_at(i);return
-		var mesh:=_cached_mesh(id,file)
+		var mesh:=_cached_mesh(id,file,q.get("mesh_name",id+"_R1"))
 		if mesh!=null:
 			var start:=Time.get_ticks_msec()
-			var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=mesh;mm.instance_count=q.items.size()
-			for j in range(mm.instance_count):
-				var item:Dictionary=q.items[j]
-				mm.set_instance_transform(j,Transform3D(Basis(Vector3.UP,item.rotation).scaled(Vector3.ONE*item.scale),item.position))
+			var mm:MultiMesh
+			if vegetation_bindings.has(id):
+				var mkey:String=q.get("mesh_name",id+"_R1")
+				if not wind_cache.has(mkey):
+					if wind_cache.size()>=64:wind_cache.erase(wind_cache.keys()[0])
+					wind_cache[mkey]=motion.build_mesh(mesh,vegetation_bindings[id],"R1")
+				var wind_mesh:Mesh=wind_cache[mkey]
+				motion.update_weather(wind_mesh,living.climate if living!=null else {},living.visual_seconds if living!=null else 0.0)
+				var base_mesh:=_cached_mesh(id,file,id+"_R1")
+				var adjusted:Array=[]
+				for raw in q.items:
+					var item:Dictionary=raw.duplicate(true)
+					var growth:float=item.get("growth_scale",1.0)
+					if growth<.999 and base_mesh!=null:item.scale*=clampf(base_mesh.get_aabb().size.y*growth/maxf(.01,mesh.get_aabb().size.y),.08,6.0)
+					adjusted.append(item)
+				mm=motion.prepare_multimesh(wind_mesh,adjusted)
+			else:
+				mm=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=mesh;mm.instance_count=q.items.size()
+				for j in range(mm.instance_count):
+					var item:Dictionary=q.items[j]
+					mm.set_instance_transform(j,Transform3D(Basis(Vector3.UP,item.rotation).scaled(Vector3.ONE*item.scale),item.position))
 			var node:=MultiMeshInstance3D.new();node.multimesh=mm;q.holder.add_child(node)
+			if q.get("falling",false) and mm.instance_count==1:
+				falling_nodes.append({"node":node,"item":q.items[0],"base":mm.get_instance_transform(0)})
 			decoration_queue.remove_at(i)
 			max_decoration_apply_ms=maxi(max_decoration_apply_ms,Time.get_ticks_msec()-start)
 			return
@@ -210,18 +311,21 @@ func _process_decorations()->void:
 			else:pack_failures[file]=true
 			return
 
-func _cached_mesh(id:String,file:String)->Mesh:
-	if meshes.has(id):return meshes[id]
+func _cached_mesh(id:String,file:String,mesh_name:String="")->Mesh:
+	var selected:=mesh_name if not mesh_name.is_empty() else id+"_R1"
+	if meshes.has(selected):return meshes[selected]
 	if not pack_cache.has(file):return null
 	for meshname in pack_cache[file]:
-		if str(meshname).replace("_","-").contains(id) and str(meshname).ends_with("R1"):
-			if meshes.size()>=32:meshes.erase(meshes.keys()[0])
-			meshes[id]=pack_cache[file][meshname];return meshes[id]
+		if str(meshname)==selected or (selected==id+"_R1" and str(meshname).replace("_","-").contains(id) and str(meshname).ends_with("R1")):
+			if meshes.size()>=48:meshes.erase(meshes.keys()[0])
+			meshes[selected]=pack_cache[file][meshname];return meshes[selected]
 	return null
 
 func _collect(n:Node,found:Dictionary)->void:
-	if n is MeshInstance3D and str(n.name).ends_with("R1"):
-		found[str(n.name)]=n.mesh
+	if n is MeshInstance3D:
+		var nm:=str(n.name)
+		if nm.ends_with("R1") or nm.ends_with("_seedling") or nm.ends_with("_harvested") or nm.ends_with("_dead") or nm.ends_with("_vegetative") or nm.ends_with("_flowering") or nm.ends_with("_stressed"):
+			found[nm]=n.mesh
 	for child in n.get_children():_collect(child,found)
 
 func _unhandled_input(e:InputEvent)->void:
