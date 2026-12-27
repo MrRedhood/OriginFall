@@ -1,0 +1,347 @@
+{
+  "assets": [
+    {
+      "id": "BLD-006976",
+      "name": "Telegraph office exterior",
+      "triangle_counts": {
+        "MASTER": 484,
+        "R0": 484,
+        "R1": 176,
+        "R2": 116
+      },
+      "nominal_width_depth_m": [
+        8.0,
+        7.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006981",
+      "name": "Radio broadcast station exterior",
+      "triangle_counts": {
+        "MASTER": 592,
+        "R0": 592,
+        "R1": 284,
+        "R2": 224
+      },
+      "nominal_width_depth_m": [
+        11.2,
+        9.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006991",
+      "name": "Satellite ground station",
+      "triangle_counts": {
+        "MASTER": 462,
+        "R0": 462,
+        "R1": 230,
+        "R2": 150
+      },
+      "nominal_width_depth_m": [
+        12.1,
+        11.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006996",
+      "name": "Deep-space communications array",
+      "triangle_counts": {
+        "MASTER": 858,
+        "R0": 858,
+        "R1": 364,
+        "R2": 264
+      },
+      "nominal_width_depth_m": [
+        15.2,
+        14.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007006",
+      "name": "Craft exhibition pavilion",
+      "triangle_counts": {
+        "MASTER": 416,
+        "R0": 416,
+        "R1": 168,
+        "R2": 156
+      },
+      "nominal_width_depth_m": [
+        11.7,
+        10.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007011",
+      "name": "Village open-air theatre",
+      "triangle_counts": {
+        "MASTER": 200,
+        "R0": 200,
+        "R1": 164,
+        "R2": 140
+      },
+      "nominal_width_depth_m": [
+        12.8,
+        11.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007016",
+      "name": "Public bathhouse exterior",
+      "triangle_counts": {
+        "MASTER": 852,
+        "R0": 852,
+        "R1": 440,
+        "R2": 316
+      },
+      "nominal_width_depth_m": [
+        10.5,
+        9.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007021",
+      "name": "Museum exterior",
+      "triangle_counts": {
+        "MASTER": 1108,
+        "R0": 1108,
+        "R1": 392,
+        "R2": 236
+      },
+      "nominal_width_depth_m": [
+        14.6,
+        11.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007026",
+      "name": "Open civic sports arena",
+      "triangle_counts": {
+        "MASTER": 348,
+        "R0": 348,
+        "R1": 276,
+        "R2": 264
+      },
+      "nominal_width_depth_m": [
+        18.2,
+        14.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007031",
+      "name": "Digital media studio exterior",
+      "triangle_counts": {
+        "MASTER": 756,
+        "R0": 756,
+        "R1": 300,
+        "R2": 216
+      },
+      "nominal_width_depth_m": [
+        12.2,
+        9.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007036",
+      "name": "Immersive culture pavilion",
+      "triangle_counts": {
+        "MASTER": 384,
+        "R0": 384,
+        "R1": 244,
+        "R2": 200
+      },
+      "nominal_width_depth_m": [
+        11.8,
+        11.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007051",
+      "name": "Riverbank restoration depot",
+      "triangle_counts": {
+        "MASTER": 488,
+        "R0": 488,
+        "R1": 212,
+        "R2": 152
+      },
+      "nominal_width_depth_m": [
+        11.1,
+        10.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007056",
+      "name": "Wetland rehabilitation station",
+      "triangle_counts": {
+        "MASTER": 500,
+        "R0": 500,
+        "R1": 308,
+        "R2": 212
+      },
+      "nominal_width_depth_m": [
+        13.6,
+        11.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007066",
+      "name": "Soil remediation facility exterior",
+      "triangle_counts": {
+        "MASTER": 440,
+        "R0": 440,
+        "R1": 260,
+        "R2": 164
+      },
+      "nominal_width_depth_m": [
+        14.0,
+        11.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007071",
+      "name": "Coral restoration shore station",
+      "triangle_counts": {
+        "MASTER": 756,
+        "R0": 756,
+        "R1": 348,
+        "R2": 288
+      },
+      "nominal_width_depth_m": [
+        11.2,
+        10.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007086",
+      "name": "Electromechanical computing hall exterior",
+      "triangle_counts": {
+        "MASTER": 920,
+        "R0": 920,
+        "R1": 248,
+        "R2": 116
+      },
+      "nominal_width_depth_m": [
+        11.4,
+        9.3
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007106",
+      "name": "Edge computing station exterior",
+      "triangle_counts": {
+        "MASTER": 324,
+        "R0": 324,
+        "R1": 120,
+        "R2": 84
+      },
+      "nominal_width_depth_m": [
+        6.3,
+        5.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007126",
+      "name": "Space greenhouse exterior",
+      "triangle_counts": {
+        "MASTER": 352,
+        "R0": 352,
+        "R1": 172,
+        "R2": 100
+      },
+      "nominal_width_depth_m": [
+        13.0,
+        10.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007131",
+      "name": "Regolith-shielded habitat exterior",
+      "triangle_counts": {
+        "MASTER": 232,
+        "R0": 232,
+        "R1": 136,
+        "R2": 112
+      },
+      "nominal_width_depth_m": [
+        12.9,
+        11.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-007151",
+      "name": "Rotating space settlement exterior",
+      "triangle_counts": {
+        "MASTER": 648,
+        "R0": 648,
+        "R1": 384,
+        "R2": 192
+      },
+      "nominal_width_depth_m": [
+        18.0,
+        18.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 20,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}

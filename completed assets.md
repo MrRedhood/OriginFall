@@ -8,7 +8,7 @@
 
 | Category | ✅ Created primary visuals | Source |
 |---|---:|---|
-| Buildings | 1850 | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+| Buildings | 1910 | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
 | Crops | 22 | [crop_status.md](docs/assets/crop_status.md) |
 | Energy | 26 | [energy_status.md](docs/assets/energy_status.md) |
 | Animals & wildlife | 36 | [Complete previously underway American alligator](docs/assets/fauna_status.md) |
@@ -34,7 +34,7 @@
 | Mining-site exteriors | 15 | [Priority Gravemica cave exterior replacement](docs/assets/priority_gravemica_cave_exterior.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3472** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3532** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3851,3 +3851,69 @@
 | ✅ | BLD-005861 | Canning factory exterior | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
 | ✅ | BLD-005871 | Freeze-drying food facility | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
 | ✅ | BLD-005886 | Animal-powered grain mill shelter | [Legacy priority industrial exteriors 001](docs/assets/legacy_priority_buildings_001.md) |
+
+
+### Legacy priority production, infrastructure and civic exteriors 002–004 — 60 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | BLD-005891 | Water-powered grain mill | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-005896 | Wind-powered grain mill | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-005901 | Steam flour mill | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-005916 | Industrial bread factory | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-005966 | Cheese aging cellars exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-005981 | Bone meal processing exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-005991 | Feather processing plant exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006016 | Seaweed cultivation field | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006021 | Shellfish nursery rafts | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006061 | Pulp mill exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006066 | Paper mill exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006136 | Mountain ropeway station | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006141 | Avalanche refuge exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006196 | Coastal desalination house | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006211 | Floating service pontoon | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006221 | Flood refuge elevated hall | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006296 | Permafrost research station | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006356 | Rainforest biodiversity station | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006396 | Volcanic hazard observatory | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006411 | Sand filtration waterworks | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006451 | Reed-bed water treatment wetland | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006471 | Nutrient recovery facility exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006476 | Closed-loop water reclamation plant exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006496 | Glass recycling yard exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006501 | Paper recycling mill exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006506 | Plastic reprocessing plant exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006511 | Battery recycling center exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006516 | Electronic scrap recovery depot | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006586 | Flywheel energy storage hall exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006591 | Thermal energy storage exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006831 | AI research institute exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006851 | Census and civil registry exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006861 | Civic courthouse exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006871 | Disaster coordination center exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006901 | Mountain search-rescue post | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006921 | Open-air barter square | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006931 | Covered historical bazaar | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006941 | Commodity exchange hall | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006966 | Messenger relay house | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006971 | Historical printworks exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006976 | Telegraph office exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006981 | Radio broadcast station exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006991 | Satellite ground station | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-006996 | Deep-space communications array | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007006 | Craft exhibition pavilion | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007011 | Village open-air theatre | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007016 | Public bathhouse exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007021 | Museum exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007026 | Open civic sports arena | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007031 | Digital media studio exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007036 | Immersive culture pavilion | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007051 | Riverbank restoration depot | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007056 | Wetland rehabilitation station | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007066 | Soil remediation facility exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007071 | Coral restoration shore station | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007086 | Electromechanical computing hall exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007106 | Edge computing station exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007126 | Space greenhouse exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007131 | Regolith-shielded habitat exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| ✅ | BLD-007151 | Rotating space settlement exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |

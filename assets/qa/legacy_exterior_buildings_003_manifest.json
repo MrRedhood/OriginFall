@@ -1,0 +1,347 @@
+{
+  "assets": [
+    {
+      "id": "BLD-006451",
+      "name": "Reed-bed water treatment wetland",
+      "triangle_counts": {
+        "MASTER": 548,
+        "R0": 548,
+        "R1": 320,
+        "R2": 284
+      },
+      "nominal_width_depth_m": [
+        13.8,
+        11.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006471",
+      "name": "Nutrient recovery facility exterior",
+      "triangle_counts": {
+        "MASTER": 832,
+        "R0": 832,
+        "R1": 324,
+        "R2": 240
+      },
+      "nominal_width_depth_m": [
+        12.3,
+        10.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006476",
+      "name": "Closed-loop water reclamation plant exterior",
+      "triangle_counts": {
+        "MASTER": 1104,
+        "R0": 1104,
+        "R1": 360,
+        "R2": 204
+      },
+      "nominal_width_depth_m": [
+        14.6,
+        11.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006496",
+      "name": "Glass recycling yard exterior",
+      "triangle_counts": {
+        "MASTER": 392,
+        "R0": 392,
+        "R1": 236,
+        "R2": 164
+      },
+      "nominal_width_depth_m": [
+        12.4,
+        10.3
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006501",
+      "name": "Paper recycling mill exterior",
+      "triangle_counts": {
+        "MASTER": 720,
+        "R0": 720,
+        "R1": 276,
+        "R2": 208
+      },
+      "nominal_width_depth_m": [
+        14.2,
+        10.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006506",
+      "name": "Plastic reprocessing plant exterior",
+      "triangle_counts": {
+        "MASTER": 440,
+        "R0": 440,
+        "R1": 260,
+        "R2": 164
+      },
+      "nominal_width_depth_m": [
+        13.1,
+        10.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006511",
+      "name": "Battery recycling center exterior",
+      "triangle_counts": {
+        "MASTER": 624,
+        "R0": 624,
+        "R1": 264,
+        "R2": 204
+      },
+      "nominal_width_depth_m": [
+        11.9,
+        9.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006516",
+      "name": "Electronic scrap recovery depot",
+      "triangle_counts": {
+        "MASTER": 528,
+        "R0": 528,
+        "R1": 252,
+        "R2": 160
+      },
+      "nominal_width_depth_m": [
+        10.8,
+        9.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006586",
+      "name": "Flywheel energy storage hall exterior",
+      "triangle_counts": {
+        "MASTER": 612,
+        "R0": 612,
+        "R1": 316,
+        "R2": 224
+      },
+      "nominal_width_depth_m": [
+        12.8,
+        10.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006591",
+      "name": "Thermal energy storage exterior",
+      "triangle_counts": {
+        "MASTER": 720,
+        "R0": 624,
+        "R1": 248,
+        "R2": 156
+      },
+      "nominal_width_depth_m": [
+        13.3,
+        11.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006831",
+      "name": "AI research institute exterior",
+      "triangle_counts": {
+        "MASTER": 864,
+        "R0": 864,
+        "R1": 336,
+        "R2": 228
+      },
+      "nominal_width_depth_m": [
+        12.4,
+        10.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006851",
+      "name": "Census and civil registry exterior",
+      "triangle_counts": {
+        "MASTER": 696,
+        "R0": 696,
+        "R1": 312,
+        "R2": 204
+      },
+      "nominal_width_depth_m": [
+        10.1,
+        8.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006861",
+      "name": "Civic courthouse exterior",
+      "triangle_counts": {
+        "MASTER": 604,
+        "R0": 604,
+        "R1": 208,
+        "R2": 148
+      },
+      "nominal_width_depth_m": [
+        12.3,
+        10.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006871",
+      "name": "Disaster coordination center exterior",
+      "triangle_counts": {
+        "MASTER": 684,
+        "R0": 684,
+        "R1": 328,
+        "R2": 252
+      },
+      "nominal_width_depth_m": [
+        12.0,
+        9.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006901",
+      "name": "Mountain search-rescue post",
+      "triangle_counts": {
+        "MASTER": 608,
+        "R0": 576,
+        "R1": 284,
+        "R2": 208
+      },
+      "nominal_width_depth_m": [
+        9.8,
+        8.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006921",
+      "name": "Open-air barter square",
+      "triangle_counts": {
+        "MASTER": 728,
+        "R0": 728,
+        "R1": 384,
+        "R2": 212
+      },
+      "nominal_width_depth_m": [
+        12.8,
+        12.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006931",
+      "name": "Covered historical bazaar",
+      "triangle_counts": {
+        "MASTER": 684,
+        "R0": 684,
+        "R1": 264,
+        "R2": 204
+      },
+      "nominal_width_depth_m": [
+        13.9,
+        10.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006941",
+      "name": "Commodity exchange hall",
+      "triangle_counts": {
+        "MASTER": 696,
+        "R0": 696,
+        "R1": 312,
+        "R2": 220
+      },
+      "nominal_width_depth_m": [
+        11.8,
+        9.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006966",
+      "name": "Messenger relay house",
+      "triangle_counts": {
+        "MASTER": 400,
+        "R0": 400,
+        "R1": 220,
+        "R2": 160
+      },
+      "nominal_width_depth_m": [
+        9.0,
+        8.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006971",
+      "name": "Historical printworks exterior",
+      "triangle_counts": {
+        "MASTER": 588,
+        "R0": 588,
+        "R1": 228,
+        "R2": 160
+      },
+      "nominal_width_depth_m": [
+        8.5,
+        6.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 20,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}

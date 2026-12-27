@@ -1,0 +1,347 @@
+{
+  "assets": [
+    {
+      "id": "BLD-005891",
+      "name": "Water-powered grain mill",
+      "triangle_counts": {
+        "MASTER": 684,
+        "R0": 684,
+        "R1": 280,
+        "R2": 204
+      },
+      "nominal_width_depth_m": [
+        9.2,
+        7.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005896",
+      "name": "Wind-powered grain mill",
+      "triangle_counts": {
+        "MASTER": 628,
+        "R0": 628,
+        "R1": 356,
+        "R2": 288
+      },
+      "nominal_width_depth_m": [
+        10.2,
+        10.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005901",
+      "name": "Steam flour mill",
+      "triangle_counts": {
+        "MASTER": 944,
+        "R0": 912,
+        "R1": 292,
+        "R2": 192
+      },
+      "nominal_width_depth_m": [
+        12.6,
+        8.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005916",
+      "name": "Industrial bread factory",
+      "triangle_counts": {
+        "MASTER": 780,
+        "R0": 780,
+        "R1": 276,
+        "R2": 208
+      },
+      "nominal_width_depth_m": [
+        14.1,
+        10.3
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005966",
+      "name": "Cheese aging cellars exterior",
+      "triangle_counts": {
+        "MASTER": 444,
+        "R0": 444,
+        "R1": 220,
+        "R2": 184
+      },
+      "nominal_width_depth_m": [
+        10.1,
+        8.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005981",
+      "name": "Bone meal processing exterior",
+      "triangle_counts": {
+        "MASTER": 684,
+        "R0": 684,
+        "R1": 300,
+        "R2": 216
+      },
+      "nominal_width_depth_m": [
+        11.5,
+        9.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005991",
+      "name": "Feather processing plant exterior",
+      "triangle_counts": {
+        "MASTER": 540,
+        "R0": 540,
+        "R1": 228,
+        "R2": 160
+      },
+      "nominal_width_depth_m": [
+        10.2,
+        8.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006016",
+      "name": "Seaweed cultivation field",
+      "triangle_counts": {
+        "MASTER": 1132,
+        "R0": 1132,
+        "R1": 612,
+        "R2": 300
+      },
+      "nominal_width_depth_m": [
+        13.2,
+        13.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006021",
+      "name": "Shellfish nursery rafts",
+      "triangle_counts": {
+        "MASTER": 396,
+        "R0": 396,
+        "R1": 300,
+        "R2": 204
+      },
+      "nominal_width_depth_m": [
+        12.8,
+        11.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006061",
+      "name": "Pulp mill exterior",
+      "triangle_counts": {
+        "MASTER": 860,
+        "R0": 764,
+        "R1": 316,
+        "R2": 224
+      },
+      "nominal_width_depth_m": [
+        15.4,
+        12.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006066",
+      "name": "Paper mill exterior",
+      "triangle_counts": {
+        "MASTER": 756,
+        "R0": 756,
+        "R1": 308,
+        "R2": 240
+      },
+      "nominal_width_depth_m": [
+        15.7,
+        11.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006136",
+      "name": "Mountain ropeway station",
+      "triangle_counts": {
+        "MASTER": 496,
+        "R0": 496,
+        "R1": 236,
+        "R2": 160
+      },
+      "nominal_width_depth_m": [
+        10.7,
+        8.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006141",
+      "name": "Avalanche refuge exterior",
+      "triangle_counts": {
+        "MASTER": 332,
+        "R0": 332,
+        "R1": 152,
+        "R2": 92
+      },
+      "nominal_width_depth_m": [
+        8.5,
+        7.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006196",
+      "name": "Coastal desalination house",
+      "triangle_counts": {
+        "MASTER": 908,
+        "R0": 812,
+        "R1": 316,
+        "R2": 152
+      },
+      "nominal_width_depth_m": [
+        12.4,
+        9.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006211",
+      "name": "Floating service pontoon",
+      "triangle_counts": {
+        "MASTER": 468,
+        "R0": 468,
+        "R1": 280,
+        "R2": 232
+      },
+      "nominal_width_depth_m": [
+        11.7,
+        8.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006221",
+      "name": "Flood refuge elevated hall",
+      "triangle_counts": {
+        "MASTER": 400,
+        "R0": 400,
+        "R1": 136,
+        "R2": 100
+      },
+      "nominal_width_depth_m": [
+        12.1,
+        9.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006296",
+      "name": "Permafrost research station",
+      "triangle_counts": {
+        "MASTER": 200,
+        "R0": 200,
+        "R1": 152,
+        "R2": 116
+      },
+      "nominal_width_depth_m": [
+        11.1,
+        8.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006356",
+      "name": "Rainforest biodiversity station",
+      "triangle_counts": {
+        "MASTER": 272,
+        "R0": 272,
+        "R1": 176,
+        "R2": 140
+      },
+      "nominal_width_depth_m": [
+        11.6,
+        10.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006396",
+      "name": "Volcanic hazard observatory",
+      "triangle_counts": {
+        "MASTER": 508,
+        "R0": 508,
+        "R1": 236,
+        "R2": 144
+      },
+      "nominal_width_depth_m": [
+        8.5,
+        8.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006411",
+      "name": "Sand filtration waterworks",
+      "triangle_counts": {
+        "MASTER": 452,
+        "R0": 452,
+        "R1": 248,
+        "R2": 212
+      },
+      "nominal_width_depth_m": [
+        12.6,
+        10.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 20,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}
