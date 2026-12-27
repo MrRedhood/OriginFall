@@ -1,0 +1,128 @@
+[
+  {
+    "id": "PRS-000048",
+    "name": "Silkworm cocoon batch",
+    "queue_row": "| 1 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Silkworm cocoon batch | Sericulture output for silk reeling |",
+    "number": 1
+  },
+  {
+    "id": "PRS-000049",
+    "name": "Mulberry leaf fodder",
+    "queue_row": "| 2 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Mulberry leaf fodder | Silkworm feed resource |",
+    "number": 2
+  },
+  {
+    "id": "PRS-000050",
+    "name": "Raw reeled silk filament",
+    "queue_row": "| 3 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Raw reeled silk filament | Fine thread and textile input |",
+    "number": 3
+  },
+  {
+    "id": "PRS-000051",
+    "name": "Tussar wild silk cocoon batch",
+    "queue_row": "| 4 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Tussar wild silk cocoon batch | Regional non-mulberry silk input |",
+    "number": 4
+  },
+  {
+    "id": "PRS-000052",
+    "name": "Eri silk cocoon batch",
+    "queue_row": "| 5 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Eri silk cocoon batch | Spun silk textile input |",
+    "number": 5
+  },
+  {
+    "id": "PRS-000053",
+    "name": "Cotton lint bale",
+    "queue_row": "| 7 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Cotton lint bale | Spinning and medical cotton input |",
+    "number": 7
+  },
+  {
+    "id": "PRS-000054",
+    "name": "Cottonseed byproduct",
+    "queue_row": "| 8 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Cottonseed byproduct | Seed oil and animal feed processing |",
+    "number": 8
+  },
+  {
+    "id": "PRS-000055",
+    "name": "Flax bast fibre bundle",
+    "queue_row": "| 9 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Flax bast fibre bundle | Linen spinning |",
+    "number": 9
+  },
+  {
+    "id": "PRS-000056",
+    "name": "Jute bast fibre bundle",
+    "queue_row": "| 10 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Jute bast fibre bundle | Sacks, rope and geotextiles |",
+    "number": 10
+  },
+  {
+    "id": "PRS-000057",
+    "name": "Ramie fibre bundle",
+    "queue_row": "| 12 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Ramie fibre bundle | Fine plant fibre textiles |",
+    "number": 12
+  },
+  {
+    "id": "PRS-000058",
+    "name": "Coir fibre bale",
+    "queue_row": "| 14 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Coir fibre bale | Mats, rope and erosion control |",
+    "number": 14
+  },
+  {
+    "id": "PRS-000059",
+    "name": "Sisal leaf fibre bale",
+    "queue_row": "| 15 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Sisal leaf fibre bale | Twine and durable rope |",
+    "number": 15
+  },
+  {
+    "id": "PRS-000060",
+    "name": "Kapok seed fibre",
+    "queue_row": "| 17 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Kapok seed fibre | Stuffing and insulation |",
+    "number": 17
+  },
+  {
+    "id": "PRS-000061",
+    "name": "Banana pseudostem fibre",
+    "queue_row": "| 18 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Banana pseudostem fibre | Cordage and craft textiles |",
+    "number": 18
+  },
+  {
+    "id": "PRS-000062",
+    "name": "Wool fleece batch",
+    "queue_row": "| 20 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Wool fleece batch | Spun yarn and insulation |",
+    "number": 20
+  },
+  {
+    "id": "PRS-000063",
+    "name": "Cashmere undercoat fibre",
+    "queue_row": "| 21 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Cashmere undercoat fibre | Fine warm clothing |",
+    "number": 21
+  },
+  {
+    "id": "PRS-000064",
+    "name": "Mohair fleece",
+    "queue_row": "| 22 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Mohair fleece | Specialty yarn |",
+    "number": 22
+  },
+  {
+    "id": "PRS-000065",
+    "name": "Synthetic polyester staple",
+    "queue_row": "| 25 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Synthetic polyester staple | Modern textile feedstock |",
+    "number": 25
+  },
+  {
+    "id": "PRS-000066",
+    "name": "Nylon filament spool",
+    "queue_row": "| 26 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Nylon filament spool | Modern rope and garments |",
+    "number": 26
+  },
+  {
+    "id": "PRS-000067",
+    "name": "Aramid technical fibre",
+    "queue_row": "| 27 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Aramid technical fibre | High-strength protective fabrics |",
+    "number": 27
+  },
+  {
+    "id": "PRS-000068",
+    "name": "Recycled textile fibre bale",
+    "queue_row": "| 28 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Recycled textile fibre bale | Circular yarn and insulation |",
+    "number": 28
+  }
+]

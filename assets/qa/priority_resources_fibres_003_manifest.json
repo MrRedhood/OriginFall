@@ -1,0 +1,499 @@
+{
+  "asset_count": 21,
+  "assets": [
+    {
+      "id": "PRS-000048",
+      "name": "Silkworm cocoon batch",
+      "queue_row": "| 1 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Silkworm cocoon batch | Sericulture output for silk reeling |",
+      "number": 1,
+      "lod_triangles": {
+        "MASTER": 2736,
+        "R0": 576,
+        "R1": 216,
+        "R2": 60
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000049",
+      "name": "Mulberry leaf fodder",
+      "queue_row": "| 2 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Mulberry leaf fodder | Silkworm feed resource |",
+      "number": 2,
+      "lod_triangles": {
+        "MASTER": 1320,
+        "R0": 572,
+        "R1": 84,
+        "R2": 48
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000050",
+      "name": "Raw reeled silk filament",
+      "queue_row": "| 3 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Raw reeled silk filament | Fine thread and textile input |",
+      "number": 3,
+      "lod_triangles": {
+        "MASTER": 9228,
+        "R0": 1112,
+        "R1": 372,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000051",
+      "name": "Tussar wild silk cocoon batch",
+      "queue_row": "| 4 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Tussar wild silk cocoon batch | Regional non-mulberry silk input |",
+      "number": 4,
+      "lod_triangles": {
+        "MASTER": 3072,
+        "R0": 704,
+        "R1": 264,
+        "R2": 80
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000052",
+      "name": "Eri silk cocoon batch",
+      "queue_row": "| 5 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Eri silk cocoon batch | Spun silk textile input |",
+      "number": 5,
+      "lod_triangles": {
+        "MASTER": 7448,
+        "R0": 1152,
+        "R1": 420,
+        "R2": 216
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000053",
+      "name": "Cotton lint bale",
+      "queue_row": "| 7 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Cotton lint bale | Spinning and medical cotton input |",
+      "number": 7,
+      "lod_triangles": {
+        "MASTER": 4404,
+        "R0": 612,
+        "R1": 300,
+        "R2": 164
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000054",
+      "name": "Cottonseed byproduct",
+      "queue_row": "| 8 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Cottonseed byproduct | Seed oil and animal feed processing |",
+      "number": 8,
+      "lod_triangles": {
+        "MASTER": 7632,
+        "R0": 1296,
+        "R1": 432,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000055",
+      "name": "Flax bast fibre bundle",
+      "queue_row": "| 9 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Flax bast fibre bundle | Linen spinning |",
+      "number": 9,
+      "lod_triangles": {
+        "MASTER": 7296,
+        "R0": 780,
+        "R1": 304,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000056",
+      "name": "Jute bast fibre bundle",
+      "queue_row": "| 10 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Jute bast fibre bundle | Sacks, rope and geotextiles |",
+      "number": 10,
+      "lod_triangles": {
+        "MASTER": 7296,
+        "R0": 780,
+        "R1": 304,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000057",
+      "name": "Ramie fibre bundle",
+      "queue_row": "| 12 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Ramie fibre bundle | Fine plant fibre textiles |",
+      "number": 12,
+      "lod_triangles": {
+        "MASTER": 7296,
+        "R0": 780,
+        "R1": 304,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000058",
+      "name": "Coir fibre bale",
+      "queue_row": "| 14 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Coir fibre bale | Mats, rope and erosion control |",
+      "number": 14,
+      "lod_triangles": {
+        "MASTER": 5844,
+        "R0": 744,
+        "R1": 324,
+        "R2": 156
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000059",
+      "name": "Sisal leaf fibre bale",
+      "queue_row": "| 15 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Sisal leaf fibre bale | Twine and durable rope |",
+      "number": 15,
+      "lod_triangles": {
+        "MASTER": 7296,
+        "R0": 780,
+        "R1": 304,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000060",
+      "name": "Kapok seed fibre",
+      "queue_row": "| 17 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Kapok seed fibre | Stuffing and insulation |",
+      "number": 17,
+      "lod_triangles": {
+        "MASTER": 4608,
+        "R0": 960,
+        "R1": 324,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000061",
+      "name": "Banana pseudostem fibre",
+      "queue_row": "| 18 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Banana pseudostem fibre | Cordage and craft textiles |",
+      "number": 18,
+      "lod_triangles": {
+        "MASTER": 448,
+        "R0": 200,
+        "R1": 24,
+        "R2": 12
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000062",
+      "name": "Wool fleece batch",
+      "queue_row": "| 20 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Wool fleece batch | Spun yarn and insulation |",
+      "number": 20,
+      "lod_triangles": {
+        "MASTER": 9400,
+        "R0": 1310,
+        "R1": 456,
+        "R2": 176
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000063",
+      "name": "Cashmere undercoat fibre",
+      "queue_row": "| 21 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Cashmere undercoat fibre | Fine warm clothing |",
+      "number": 21,
+      "lod_triangles": {
+        "MASTER": 6792,
+        "R0": 1190,
+        "R1": 520,
+        "R2": 92
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000064",
+      "name": "Mohair fleece",
+      "queue_row": "| 22 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Mohair fleece | Specialty yarn |",
+      "number": 22,
+      "lod_triangles": {
+        "MASTER": 11192,
+        "R0": 1658,
+        "R1": 500,
+        "R2": 158
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000065",
+      "name": "Synthetic polyester staple",
+      "queue_row": "| 25 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Synthetic polyester staple | Modern textile feedstock |",
+      "number": 25,
+      "lod_triangles": {
+        "MASTER": 7296,
+        "R0": 780,
+        "R1": 304,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000066",
+      "name": "Nylon filament spool",
+      "queue_row": "| 26 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Nylon filament spool | Modern rope and garments |",
+      "number": 26,
+      "lod_triangles": {
+        "MASTER": 9408,
+        "R0": 1088,
+        "R1": 416,
+        "R2": 176
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000067",
+      "name": "Aramid technical fibre",
+      "queue_row": "| 27 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Aramid technical fibre | High-strength protective fabrics |",
+      "number": 27,
+      "lod_triangles": {
+        "MASTER": 1064,
+        "R0": 420,
+        "R1": 48,
+        "R2": 36
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    },
+    {
+      "id": "PRS-000068",
+      "name": "Recycled textile fibre bale",
+      "queue_row": "| 28 | \u2b1c Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Recycled textile fibre bale | Circular yarn and insulation |",
+      "number": 28,
+      "lod_triangles": {
+        "MASTER": 204,
+        "R0": 128,
+        "R1": 108,
+        "R2": 100
+      },
+      "material_count": 1,
+      "placement": "representative raw fibre stock; no production/processing simulation"
+    }
+  ],
+  "shared_material": "vertex palette; no runtime textures",
+  "blender": "4.3.2",
+  "godot_version": "4.8.stable Compatibility headless",
+  "actual_godot_import_meshes": {
+    "PRS-000048_R0": 576,
+    "PRS-000048_R1": 216,
+    "PRS-000048_R2": 60,
+    "PRS-000049_R0": 572,
+    "PRS-000049_R1": 84,
+    "PRS-000049_R2": 48,
+    "PRS-000050_R0": 1112,
+    "PRS-000050_R1": 372,
+    "PRS-000050_R2": 72,
+    "PRS-000051_R0": 704,
+    "PRS-000051_R1": 264,
+    "PRS-000051_R2": 80,
+    "PRS-000052_R0": 1152,
+    "PRS-000052_R1": 420,
+    "PRS-000052_R2": 216,
+    "PRS-000053_R0": 612,
+    "PRS-000053_R1": 300,
+    "PRS-000053_R2": 164,
+    "PRS-000054_R0": 1296,
+    "PRS-000054_R1": 432,
+    "PRS-000054_R2": 120,
+    "PRS-000055_R0": 780,
+    "PRS-000055_R1": 304,
+    "PRS-000055_R2": 120,
+    "PRS-000056_R0": 780,
+    "PRS-000056_R1": 304,
+    "PRS-000056_R2": 120,
+    "PRS-000057_R0": 780,
+    "PRS-000057_R1": 304,
+    "PRS-000057_R2": 120,
+    "PRS-000058_R0": 744,
+    "PRS-000058_R1": 324,
+    "PRS-000058_R2": 156,
+    "PRS-000059_R0": 780,
+    "PRS-000059_R1": 304,
+    "PRS-000059_R2": 120,
+    "PRS-000060_R0": 960,
+    "PRS-000060_R1": 324,
+    "PRS-000060_R2": 120,
+    "PRS-000061_R0": 200,
+    "PRS-000061_R1": 24,
+    "PRS-000061_R2": 12,
+    "PRS-000062_R0": 1310,
+    "PRS-000062_R1": 456,
+    "PRS-000062_R2": 176,
+    "PRS-000063_R0": 1190,
+    "PRS-000063_R1": 520,
+    "PRS-000063_R2": 92,
+    "PRS-000064_R0": 1658,
+    "PRS-000064_R1": 500,
+    "PRS-000064_R2": 158,
+    "PRS-000065_R0": 780,
+    "PRS-000065_R1": 304,
+    "PRS-000065_R2": 120,
+    "PRS-000066_R0": 1088,
+    "PRS-000066_R1": 416,
+    "PRS-000066_R2": 176,
+    "PRS-000067_R0": 420,
+    "PRS-000067_R1": 48,
+    "PRS-000067_R2": 36,
+    "PRS-000068_R0": 128,
+    "PRS-000068_R1": 108,
+    "PRS-000068_R2": 100
+  },
+  "source_meshes": 84,
+  "visual_review": "all 21 R0 specimens reviewed; optimized high-cost strands, reduced peak R0 from 3152 to 1658; wool and mohair lock forms revised",
+  "geometry_report": "geometry.json; non-degeneracy squared-cross threshold 1e-16 m^4 because genuine 1mm fibre veins are smaller than terrain mesh tolerances",
+  "icons_atlas": {
+    "PRS-000048": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "PRS-000049": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "PRS-000050": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "PRS-000051": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "PRS-000052": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "PRS-000053": [
+      640,
+      0,
+      128,
+      128
+    ],
+    "PRS-000054": [
+      768,
+      0,
+      128,
+      128
+    ],
+    "PRS-000055": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "PRS-000056": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "PRS-000057": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "PRS-000058": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "PRS-000059": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "PRS-000060": [
+      640,
+      128,
+      128,
+      128
+    ],
+    "PRS-000061": [
+      768,
+      128,
+      128,
+      128
+    ],
+    "PRS-000062": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "PRS-000063": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "PRS-000064": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "PRS-000065": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "PRS-000066": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "PRS-000067": [
+      640,
+      256,
+      128,
+      128
+    ],
+    "PRS-000068": [
+      768,
+      256,
+      128,
+      128
+    ]
+  },
+  "physical_android_fps": "not measured"
+}

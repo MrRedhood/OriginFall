@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Muga silk cocoon batch",
+    "queue_row": "| 6 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Muga silk cocoon batch | Specialty silk textile input |",
+    "id": "PRS-000051",
+    "proof": "Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary."
+  },
+  {
+    "name": "Hemp bast fibre bundle",
+    "queue_row": "| 11 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Hemp bast fibre bundle | Rope, fabric and composites |",
+    "id": "PRS-000056",
+    "proof": "Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary."
+  },
+  {
+    "name": "Nettle bast fibre bundle",
+    "queue_row": "| 13 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Nettle bast fibre bundle | Wild fibre textiles |",
+    "id": "PRS-000055",
+    "proof": "Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary."
+  },
+  {
+    "name": "Abaca fibre bundle",
+    "queue_row": "| 16 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Abaca fibre bundle | Marine rope and specialty paper |",
+    "id": "PRS-000059",
+    "proof": "Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary."
+  },
+  {
+    "name": "Pineapple leaf fibre",
+    "queue_row": "| 19 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Pineapple leaf fibre | Specialty woven fabric |",
+    "id": "PRS-000057",
+    "proof": "Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary."
+  },
+  {
+    "name": "Alpaca fleece",
+    "queue_row": "| 23 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Alpaca fleece | Warm textiles |",
+    "id": "PRS-000062",
+    "proof": "Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary."
+  },
+  {
+    "name": "Yak down fibre",
+    "queue_row": "| 24 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Yak down fibre | Mountain insulation garments |",
+    "id": "PRS-000063",
+    "proof": "Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary."
+  }
+]

@@ -27,7 +27,8 @@
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
 | Machinery and tools | 83 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
 | Apparel and components | 45 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
-| **TOTAL** | **2772** | **Unique primary IDs; LODs/aliases excluded** |
+| Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| **TOTAL** | **2793** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2936,3 +2937,30 @@
 | ✅ | PBL-000060 | Industrial calibration and metrology laboratory exterior | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
 | ✅ | PBL-000061 | Automated warehouse robot charging depot | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
 | ✅ | PBL-000062 | Fictional veterinary and ecology research station | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+
+
+### Priority raw fibres 003 — 21 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PRS-000048 | Silkworm cocoon batch | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000049 | Mulberry leaf fodder | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000050 | Raw reeled silk filament | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000051 | Tussar wild silk cocoon batch | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000052 | Eri silk cocoon batch | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000053 | Cotton lint bale | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000054 | Cottonseed byproduct | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000055 | Flax bast fibre bundle | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000056 | Jute bast fibre bundle | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000057 | Ramie fibre bundle | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000058 | Coir fibre bale | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000059 | Sisal leaf fibre bale | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000060 | Kapok seed fibre | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000061 | Banana pseudostem fibre | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000062 | Wool fleece batch | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000063 | Cashmere undercoat fibre | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000064 | Mohair fleece | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000065 | Synthetic polyester staple | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000066 | Nylon filament spool | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000067 | Aramid technical fibre | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | PRS-000068 | Recycled textile fibre bale | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |

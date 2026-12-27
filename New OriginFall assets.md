@@ -1494,34 +1494,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 
 | # | Status | Group | Proposed item | Gameplay function |
 |---:|---|---|---|---|
-| 1 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Silkworm cocoon batch | Sericulture output for silk reeling |
-| 2 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Mulberry leaf fodder | Silkworm feed resource |
-| 3 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Raw reeled silk filament | Fine thread and textile input |
-| 4 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Tussar wild silk cocoon batch | Regional non-mulberry silk input |
-| 5 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Eri silk cocoon batch | Spun silk textile input |
-| 6 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Muga silk cocoon batch | Specialty silk textile input |
-| 7 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Cotton lint bale | Spinning and medical cotton input |
-| 8 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Cottonseed byproduct | Seed oil and animal feed processing |
-| 9 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Flax bast fibre bundle | Linen spinning |
-| 10 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Jute bast fibre bundle | Sacks, rope and geotextiles |
-| 11 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Hemp bast fibre bundle | Rope, fabric and composites |
-| 12 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Ramie fibre bundle | Fine plant fibre textiles |
-| 13 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Nettle bast fibre bundle | Wild fibre textiles |
-| 14 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Coir fibre bale | Mats, rope and erosion control |
-| 15 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Sisal leaf fibre bale | Twine and durable rope |
-| 16 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Abaca fibre bundle | Marine rope and specialty paper |
-| 17 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Kapok seed fibre | Stuffing and insulation |
-| 18 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Banana pseudostem fibre | Cordage and craft textiles |
-| 19 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Pineapple leaf fibre | Specialty woven fabric |
-| 20 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Wool fleece batch | Spun yarn and insulation |
-| 21 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Cashmere undercoat fibre | Fine warm clothing |
-| 22 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Mohair fleece | Specialty yarn |
-| 23 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Alpaca fleece | Warm textiles |
-| 24 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Yak down fibre | Mountain insulation garments |
-| 25 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Synthetic polyester staple | Modern textile feedstock |
-| 26 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Nylon filament spool | Modern rope and garments |
-| 27 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Aramid technical fibre | High-strength protective fabrics |
-| 28 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Recycled textile fibre bale | Circular yarn and insulation |
 | 29 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Mulberry plantation field | Feeds silk moth larvae |
 | 30 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Tussar host tree grove | Wild silk habitat and forestry |
 | 31 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Eri castor host plantation | Eri silkworm feed |
@@ -2153,3 +2125,39 @@ Latest checked primary count: **2748**. These checked rows are no longer in the 
 | ✅ Reuse | Public library exterior | BLD-000891 | existing Literacy Knowledge Archive exterior same knowledge/literacy storage visual function; no new primary until distinct architectural requirement |
 
 Latest checked primary count: **2772**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority raw fibres 003
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Silkworm cocoon batch | PRS-000048 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Mulberry leaf fodder | PRS-000049 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Raw reeled silk filament | PRS-000050 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Tussar wild silk cocoon batch | PRS-000051 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Eri silk cocoon batch | PRS-000052 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Cotton lint bale | PRS-000053 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Cottonseed byproduct | PRS-000054 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Flax bast fibre bundle | PRS-000055 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Jute bast fibre bundle | PRS-000056 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Ramie fibre bundle | PRS-000057 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Coir fibre bale | PRS-000058 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Sisal leaf fibre bale | PRS-000059 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Kapok seed fibre | PRS-000060 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Banana pseudostem fibre | PRS-000061 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Wool fleece batch | PRS-000062 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Cashmere undercoat fibre | PRS-000063 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Mohair fleece | PRS-000064 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Synthetic polyester staple | PRS-000065 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Nylon filament spool | PRS-000066 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Aramid technical fibre | PRS-000067 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ | Recycled textile fibre bale | PRS-000068 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+| ✅ Reuse | Muga silk cocoon batch | PRS-000051 | Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary. |
+| ✅ Reuse | Hemp bast fibre bundle | PRS-000056 | Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary. |
+| ✅ Reuse | Nettle bast fibre bundle | PRS-000055 | Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary. |
+| ✅ Reuse | Abaca fibre bundle | PRS-000059 | Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary. |
+| ✅ Reuse | Pineapple leaf fibre | PRS-000057 | Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary. |
+| ✅ Reuse | Alpaca fleece | PRS-000062 | Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary. |
+| ✅ Reuse | Yak down fibre | PRS-000063 | Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary. |
+
+Latest checked primary count: **2793**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
