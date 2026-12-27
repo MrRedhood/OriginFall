@@ -1,0 +1,12 @@
+{
+  "id": "building_00013",
+  "type": "building",
+  "triangles": 9704,
+  "format": "glb",
+  "status": "validated",
+  "style": "village_inn",
+  "quality_tier": "high_detail_mobile",
+  "variation_seed": 91013,
+  "reference": "user-provided cottage image",
+  "preview": "building_00013.png"
+}

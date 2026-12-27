@@ -1,0 +1,12 @@
+{
+  "id": "building_00012",
+  "type": "building",
+  "triangles": 9328,
+  "format": "glb",
+  "status": "validated",
+  "style": "rustic_workshop",
+  "quality_tier": "high_detail_mobile",
+  "variation_seed": 91012,
+  "reference": "user-provided cottage image",
+  "preview": "building_00012.png"
+}
