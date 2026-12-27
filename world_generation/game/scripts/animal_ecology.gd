@@ -450,14 +450,38 @@ func _reindex()->void:
 		if not occupants.has(a.tile):occupants[a.tile]={}
 		occupants[a.tile][id]=true
 
+# Conservative spherical-cap tile cover at the same resolution as tile().
+# A fixed 3x3 of sample points misses the second ring at 650m and can skip
+# whole longitude sectors near the poles. Never generate or scan patches here.
+func _nearby_tile_keys(lat:float,lon:float,range_m:float)->Array[String]:
+	var keys:Array[String]=[]
+	if not is_finite(lat) or not is_finite(lon) or not is_finite(range_m) or absf(lat)>PI/2 or range_m<0.0 or range_m>650.0:return keys
+	# Extra angular epsilon covers floating boundary rounding (<1mm on this
+	# globe). Actual membership is still filtered by exact distance_m below.
+	var angle:float=range_m/world.RADIUS_M+1e-12
+	var low:float=maxf(-PI/2,lat-angle)
+	var high:float=minf(PI/2,lat+angle)
+	var first:int=tile(low,lon).x
+	var last:int=tile(high,lon).x
+	# Great-circle cap longitude extent. If it reaches a pole, every
+	# longitude may be relevant, but those rows have only a few columns.
+	var half_lon:float=PI if low<=-PI/2 or high>=PI/2 else asin(clampf(sin(angle)/maxf(1e-15,cos(lat)),0.0,1.0))+1e-12
+	var base:float=fposmod(lon+PI,TAU)
+	for row in range(first,last+1):
+		var row_lat:float=minf(PI/2,-PI/2+(row+.5)*TILE_M/world.RADIUS_M)
+		var cols:int=maxi(1,roundi(TAU*world.RADIUS_M*maxf(.00000001,cos(row_lat))/TILE_M))
+		var lo:int=floori((base-half_lon)/TAU*cols)
+		var hi:int=floori((base+half_lon)/TAU*cols)
+		# Wrap only when necessary; never scan the same tile twice.
+		if hi-lo+1>=cols:
+			lo=0;hi=cols-1
+		for col in range(lo,hi+1):
+			keys.append(key(Vector2i(row,posmod(col,cols))))
+	return keys
+
 func _nearby(a:Dictionary,range_m:float)->Array:
 	var result:Array=[]
-	var keys:Dictionary={}
-	for z in range(-1,2):
-		for x in range(-1,2):
-			var p:Array=world.geodesic(a.lat,a.lon,x*TILE_M,z*TILE_M)
-			keys[_tile_key(p[0],p[1])]=true
-	for k in keys:
+	for k in _nearby_tile_keys(a.lat,a.lon,range_m):
 		for id in occupants.get(k,{}):
 			if id==a.id:continue
 			var b:Dictionary=entities[id]

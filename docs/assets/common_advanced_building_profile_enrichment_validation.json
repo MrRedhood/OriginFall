@@ -1,0 +1,216 @@
+{
+  "fixed_main_commit": "ff96f3b9b150e96b4cb6b46a0c6dd6dde308ac37",
+  "completed_register_blob": "46c8b8636fb17214ad1cf7ab567b98b719d09062",
+  "asset_status_metadata_blob": "3bc4b9be53efbdaea30e02e6de2dbf63687da15e",
+  "canonical_source": {
+    "path": "docs/buildings/originfall_buildings_mega_batch_006_030.md.gz",
+    "git_blob": "a795e02402f0109983d16be901ce701018cc1dab"
+  },
+  "source_files": {
+    "world_generation/data/production_catalog.json": "740458eb6f310a5abbefc1411be23b16324d1242",
+    "world_generation/game/data/building_definitions.json": "2c1a88ddef99f7b4c8a0ff70ef2c2c2aa00a3d7b",
+    "world_generation/game/data/station_expansion_report.json": "ecc55be9ad9f4f07b23a934e906ebd1008b3c154",
+    "world_generation/game/data/asset_profiles/BLD_6.json": "f4bbecde9d8b824ab651e726d29cb56c66b18089",
+    "world_generation/game/data/asset_profiles/BLD_7.json": "868d3f2529beeffec5d749ecd98c6087e03ff315",
+    "world_generation/game/data/asset_profiles/BLD_8.json": "6102332bc6c89a4e303ad05a799f7bdec47ebf7c",
+    "world_generation/game/data/asset_profiles/BLD_9.json": "ffd77006a516021cdb791207fcb80e3f92a71d94"
+  },
+  "exact_25_qa_manifest_and_runtime_path_records": {
+    "assets/runtime/buildings/Public_Service_Centers_113.glb": {
+      "runtime_git_blob_sha1": "f5517e58d7f9a159becde365463a3d20286345a4",
+      "qa_manifest": "assets/qa/public_service_centers_113_manifest.json",
+      "manifest_git_blob_sha1": "ed5617e40a4904dc94f54c8b3d760161be62e738",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Household_Shelters_096.glb": {
+      "runtime_git_blob_sha1": "ac4425777f91fdb214b5bbbca1445f94a1fea6de",
+      "qa_manifest": "assets/qa/household_shelters_096_manifest.json",
+      "manifest_git_blob_sha1": "30a6d2f82edc087413a639915fb1eb4949b3e5bc",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Fabrication_Modules_117.glb": {
+      "runtime_git_blob_sha1": "73904b62e11cfc09f1e205f649f9897207305920",
+      "qa_manifest": "assets/qa/fabrication_modules_117_manifest.json",
+      "manifest_git_blob_sha1": "f6e513ab969be93e6a1518fd94669c64de717009",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Applied_Research_Laboratories_093.glb": {
+      "runtime_git_blob_sha1": "a2a2f9cfbaf846d12fbd19fadc2f76aa741a5a9a",
+      "qa_manifest": "assets/qa/applied_research_laboratories_093_manifest.json",
+      "manifest_git_blob_sha1": "0e1dd85549b957b3266298f638b9907a37cc42f0",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb": {
+      "runtime_git_blob_sha1": "179a8ce5811d953f0000dfd32ce9b9da15bc96e3",
+      "qa_manifest": "assets/qa/civic_coordination_hubs_115_manifest.json",
+      "manifest_git_blob_sha1": "7e91de8c75ac26813a6d67e90740c906ed3b934b",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Learning_Halls_088.glb": {
+      "runtime_git_blob_sha1": "46b818b96263c0485a29dea6a49f0732833425ea",
+      "qa_manifest": "assets/qa/learning_halls_088_manifest.json",
+      "manifest_git_blob_sha1": "444d380cc81b4afd2192ce2e3977c5ba785e0118",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Worker_Housing_099.glb": {
+      "runtime_git_blob_sha1": "fc304d3a06ddfa9f683bea3c184ad2e33f86f09a",
+      "qa_manifest": "assets/qa/worker_housing_099_manifest.json",
+      "manifest_git_blob_sha1": "197b549cd354b7413e332061cd7a141982d530e0",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Observation_Stations_091.glb": {
+      "runtime_git_blob_sha1": "ba40b749fc04a11d27caf595a2a0e164ed566394",
+      "qa_manifest": "assets/qa/observation_stations_091_manifest.json",
+      "manifest_git_blob_sha1": "198eab37ebf59c1f48ffce45c6a9d10a933bbf97",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Research_Modules_118.glb": {
+      "runtime_git_blob_sha1": "4ada4c2f844a3672c3c34054698d91c2cc5d141b",
+      "qa_manifest": "assets/qa/research_modules_118_manifest.json",
+      "manifest_git_blob_sha1": "f3b6b4ac39d7cdf7c7a8b83e575ebabc4e22885d",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Technical_Schools_089.glb": {
+      "runtime_git_blob_sha1": "ee7579afa7333e9c00a254fa9ef381d81ba9f697",
+      "qa_manifest": "assets/qa/technical_schools_089_manifest.json",
+      "manifest_git_blob_sha1": "9b713fd21af1bff44bc2bbce9caebc54ca464948",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Life_Support_Modules_119.glb": {
+      "runtime_git_blob_sha1": "4213174e3f197f83d693f6b3d7261c424426d13e",
+      "qa_manifest": "assets/qa/life_support_modules_119_manifest.json",
+      "manifest_git_blob_sha1": "4a8407a2a91fec9f2b34b0048e298fd46708d91b",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Inspection_Offices_114.glb": {
+      "runtime_git_blob_sha1": "a7f9078c85cfa0c16fe1ca0674edcd26a725e5cb",
+      "qa_manifest": "assets/qa/inspection_offices_114_manifest.json",
+      "manifest_git_blob_sha1": "620c5611992509278813a46e894cc4d2282ea1ef",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Family_Residences_097.glb": {
+      "runtime_git_blob_sha1": "507aa53eba56da85684d86ebc73534b505f0f9a1",
+      "qa_manifest": "assets/qa/family_residences_097_manifest.json",
+      "manifest_git_blob_sha1": "acecd91bc5fd5b558ab41841deebe78d4b4756cc",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Teaching_Shelters_086.glb": {
+      "runtime_git_blob_sha1": "ee786cc409f34aa40a890860fe833926392cab20",
+      "qa_manifest": "assets/qa/teaching_shelters_086_manifest.json",
+      "manifest_git_blob_sha1": "4af9d794676fd3222fc9ca3b0eb81203a96f8e1e",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Apprenticeship_Workshops_087.glb": {
+      "runtime_git_blob_sha1": "a5efd57c1a84bc60505b3b4c62f07b24b9aa7416",
+      "qa_manifest": "assets/qa/apprenticeship_workshops_087_manifest.json",
+      "manifest_git_blob_sha1": "7b39eca8062c92c3cb9f3a05541ddeafb510c68b",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Knowledge_Archives_090.glb": {
+      "runtime_git_blob_sha1": "29ebf3b2d7754009ee5e0069fd9e984078929fa9",
+      "qa_manifest": "assets/qa/knowledge_archives_090_manifest.json",
+      "manifest_git_blob_sha1": "a6386f5f73f7b4b2fc8abccb65f346ec47873de1",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Communal_Residences_098.glb": {
+      "runtime_git_blob_sha1": "19e801ba208deeb20f66c9d59610f3b2bb20fba9",
+      "qa_manifest": "assets/qa/communal_residences_098_manifest.json",
+      "manifest_git_blob_sha1": "0dce860e41f444a39260f384d3ee87301b3a2dbb",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Experimental_Workshops_092.glb": {
+      "runtime_git_blob_sha1": "2f8264458bce3772d97bfb40df56c0c3b0789b03",
+      "qa_manifest": "assets/qa/experimental_workshops_092_manifest.json",
+      "manifest_git_blob_sha1": "d82162b59d851cfae3d0eb5ef8d08096d7452d2b",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Materials_Preparation_Units_116.glb": {
+      "runtime_git_blob_sha1": "6384fdc724d4cfe3b9ff4c81bed4486f6de1aa2d",
+      "qa_manifest": "assets/qa/materials_preparation_units_116_manifest.json",
+      "manifest_git_blob_sha1": "a9416f5f4fbbd2e85f4a2a292bda32997771adc0",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Prototype_Testing_Facilities_094.glb": {
+      "runtime_git_blob_sha1": "f37990cfc6a0eee8c097aae2aae3c1464ed184e6",
+      "qa_manifest": "assets/qa/prototype_testing_facilities_094_manifest.json",
+      "manifest_git_blob_sha1": "64a5d53d0b1495c4f5cc9bb52d5db6f262d06e15",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Community_Offices_111.glb": {
+      "runtime_git_blob_sha1": "4ec236fdb97cd97ea0c20cadec1474c9b9173888",
+      "qa_manifest": "assets/qa/community_offices_111_manifest.json",
+      "manifest_git_blob_sha1": "02edb49821441bcb8cce565954b1b9b85b9f478a",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Records_Halls_112.glb": {
+      "runtime_git_blob_sha1": "88fa8ecd1210706995931234ce4cfede98d5ed72",
+      "qa_manifest": "assets/qa/records_halls_112_manifest.json",
+      "manifest_git_blob_sha1": "42f2bef14331f03349554affb06a5f6b58e87f2a",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Research_Archives_095.glb": {
+      "runtime_git_blob_sha1": "f8dbb38ec8f25d83ac57d22aa09e2aa0ca26f920",
+      "qa_manifest": "assets/qa/research_archives_095_manifest.json",
+      "manifest_git_blob_sha1": "68dff45507c3c74329935f4801b18f2426b477bc",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Maintenance_Bays_120.glb": {
+      "runtime_git_blob_sha1": "31e343d923cb69375a492909efc414493345c4f1",
+      "qa_manifest": "assets/qa/maintenance_bays_120_manifest.json",
+      "manifest_git_blob_sha1": "71f26974227a79b9da11b65ef34f161fb9402d99",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    },
+    "assets/runtime/buildings/Multiunit_Residences_100.glb": {
+      "runtime_git_blob_sha1": "d826b4442ffac8870f82c87b8bbe5ea5d9d6d7e3",
+      "qa_manifest": "assets/qa/multiunit_residences_100_manifest.json",
+      "manifest_git_blob_sha1": "214680bbf26537d82a3520eafca79c44bd3130b5",
+      "manifest_sha_note": "Exact original Git bytes recovered from local fetched fixture by removing trailing transport newline; runtime path/sha metadata only, not current binary reread."
+    }
+  },
+  "changed_shards": {
+    "world_generation/game/data/asset_profiles/BLD_6.json": 45,
+    "world_generation/game/data/asset_profiles/BLD_7.json": 105,
+    "world_generation/game/data/asset_profiles/BLD_8.json": 51,
+    "world_generation/game/data/asset_profiles/BLD_9.json": 49
+  },
+  "status_counts": {
+    "art_only": 244,
+    "construction_only_operation_blocked": 2,
+    "future_unplaceable_station": 4
+  },
+  "family_counts": {
+    "education": 50,
+    "research": 50,
+    "housing": 50,
+    "civic": 50,
+    "speculative_advanced": 50
+  },
+  "existing_recipe_record_count": 11,
+  "recipe_counts": {
+    "BLD-000928": 4,
+    "BLD-000929": 3,
+    "BLD-001161": 1,
+    "BLD-001181": 1,
+    "BLD-001167": 1,
+    "BLD-001170": 1
+  },
+  "primary_count_change": 0,
+  "identity_search_unchanged": true,
+  "physical_android_fps": "not measured",
+  "unchanged_neighboring_records": 262,
+  "actual_godot_regressions": {
+    "verify_common_advanced_building_profiles": "2034 checks; 0 failures",
+    "verify_priority_building_asset_profiles": "1564 checks; 0 failures",
+    "verify_station_expansion": "209 checks; 0 failures",
+    "verify_construction": "599 checks; 0 failures",
+    "verify_building_view_boundary": "46 checks; 0 failures",
+    "verify_asset_profiles": "8259 checks, 0 failures, 4082 rows, 760 visible candidates, 3 cached namespaces",
+    "verify_food_profiles": "531 profiles, pass",
+    "verify_utility_asset_profiles": "1946 checks; 0 failures",
+    "verify_geology_asset_profiles": "1100 checks; 0 failures",
+    "verify_animal_asset_profiles": "2331 checks; 0 failures",
+    "verify_civilian_profiles": "338 profiles, pass",
+    "verify_new_civilian_art_profiles": "190 checks; 0 failures",
+    "verify_early_stock_profiles": "100 checks; 0 failures"
+  }
+}

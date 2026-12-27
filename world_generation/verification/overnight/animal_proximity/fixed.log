@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BOUNDARY point_tile=(2736812, 5473624) actor_tile=(2736814, 5473624) distance=568.319999902181 visible=1
+SPHERICAL CAP seeded queries=1800 max_tiles=34
+LOCATION 0 actor_count=136 patches=14 query_hash=a1eb4eead704ef35b0f41e34735caf87fcfd1c9c2203ceaa03fb54d873602c03
+LOCATION 1 actor_count=136 patches=12 query_hash=29d57bef857a5898bc7b18eacfdcf50523f5b3732fd7d537e2810f7883c57cbe
+LOCATION 2 actor_count=136 patches=14 query_hash=aba5b3ff6b56193bf0e9261af2dc056d6ad5cd53b1e4a041474fa297cc3ec220
+LOCATION 3 actor_count=136 patches=13 query_hash=35aef6735c7fb9c3c04cadca863c5e9631b75a9ee6d772a4534beea61b6cc416
+LOCATION 4 actor_count=136 patches=13 query_hash=4d8ef31702720dedd73b8eca3853104ac0bb7d622290e6b84820c34aab94b716
+LOCATION 5 actor_count=136 patches=15 query_hash=a39b0a2739a70e307c39d4ae914891d57167c394081e42f9576fdf76680bdaf5
+LOCATION 6 actor_count=136 patches=17 query_hash=a6c6830df50302d5c654b8dfb7e949f83b3373496cfc7057a451961b6962e4d5
+LOCATION 7 actor_count=136 patches=12 query_hash=4af33749173c671f759098f60e6a5b327a59a64bfc2cae06babb3035c20b3bf2
+LOCATION 8 actor_count=136 patches=7 query_hash=d61b56f196467c59ef381fde241312d86b59c3a1dedd0f7ad1d738c98941b570
+LOCATION 9 actor_count=136 patches=6 query_hash=965214ec5e91fdb03b16118e389f07e4156498cbeb74ce04dd87586769cffea6
+POLAR PREDATION distance=2.000000192559 attacks=1 deaths=1 feeding=1
+ANIMAL PROXIMITY actors=1360 checks=24948 FAILURES=0
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}

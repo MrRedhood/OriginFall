@@ -7,18 +7,23 @@ const MAX_VISIBLE:=48
 const MAX_DISTANCE_M:=2000.0
 var _world_ref:WeakRef
 var _owner_ref:WeakRef
+var _owner_revision:=-1
 
 func configure(world,authority)->bool:
-	_world_ref=null;_owner_ref=null
+	_world_ref=null;_owner_ref=null;_owner_revision=-1
 	if world==null or authority==null or not world is RefCounted or not authority is RefCounted:return false
-	if not world.has_method("local_xy") or not world.has_method("distance_m") or not authority.has_method("building_view_rows") or not authority.has_method("definitions"):return false
-	_world_ref=weakref(world);_owner_ref=weakref(authority)
+	if not world.has_method("local_xy") or not world.has_method("distance_m") or not authority.has_method("building_view_rows") or not authority.has_method("definitions") or not authority.has_method("matches_view_world") or not authority.has_method("view_binding_revision"):return false
+	if not authority.matches_view_world(world):return false
+	_world_ref=weakref(world);_owner_ref=weakref(authority);_owner_revision=int(authority.view_binding_revision())
 	return true
+
+func _binding_matches(world,owner)->bool:
+	return world!=null and owner!=null and owner.matches_view_world(world) and int(owner.view_binding_revision())==_owner_revision
 
 func visual_catalog()->Dictionary:
 	var world=_world_ref.get_ref() if _world_ref!=null else null
 	var owner=_owner_ref.get_ref() if _owner_ref!=null else null
-	if world==null or owner==null:return {"ok":false}
+	if not _binding_matches(world,owner):return {"ok":false}
 	var defs:Array=[]
 	for d in owner.definitions():
 		var roles:Dictionary={}
@@ -30,7 +35,7 @@ func visual_catalog()->Dictionary:
 func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictionary:
 	var world=_world_ref.get_ref() if _world_ref!=null else null
 	var owner=_owner_ref.get_ref() if _owner_ref!=null else null
-	if world==null or owner==null or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI or not is_finite(max_distance_m) or max_distance_m<1 or max_distance_m>MAX_DISTANCE_M or limit<0 or limit>MAX_VISIBLE:return {"ok":false}
+	if not _binding_matches(world,owner) or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI or not is_finite(max_distance_m) or max_distance_m<1 or max_distance_m>MAX_DISTANCE_M or limit<0 or limit>MAX_VISIBLE:return {"ok":false}
 	var candidates:Array=[]
 	for r in owner.building_view_rows():
 		var dist:=float(world.distance_m(lat,lon,float(r.lat),float(r.lon)))

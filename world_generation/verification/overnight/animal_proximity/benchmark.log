@@ -1,0 +1,15 @@
+ERROR: Could not create directory: '/home/agent/.local/share/godot/app_userdata/OriginFall Planet'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: /home/agent/.local/share/godot/app_userdata/OriginFall Planet.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Could not create directory: 'user://logs'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+TILE COVER radius=55.0 samples=10000 repeats=3 previous_median_us=49.8612 new_median_us=8.3552 old_mean_keys=8.9905 new_mean_keys=1.4772 new_max_keys=4
+TILE COVER radius=180.0 samples=10000 repeats=3 previous_median_us=48.6673 new_median_us=9.0465 old_mean_keys=8.9905 new_mean_keys=2.8974 new_max_keys=6
+TILE COVER radius=450.0 samples=10000 repeats=3 previous_median_us=46.7674 new_median_us=19.8889 old_mean_keys=8.9905 new_mean_keys=7.623 new_max_keys=17
+TILE COVER radius=650.0 samples=10000 repeats=3 previous_median_us=37.8093 new_median_us=24.5573 old_mean_keys=8.9905 new_mean_keys=12.5528 new_max_keys=34
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}

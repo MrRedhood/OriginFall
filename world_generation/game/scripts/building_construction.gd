@@ -31,6 +31,8 @@ var _day := 0
 var _pending: Dictionary = {}
 var _crew_total := 2
 var _world_seed := 0
+# Presentation binding epoch only; not part of simulation or save state.
+var _view_binding_revision:=0
 var _utility_service:WeakRef
 var _calendar_enabled:=false
 var _calendar_offset:=0
@@ -62,6 +64,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	_site_clearance_required=false
 	_site_clearance=Callable()
 	_calendar_offset=int(production.get("clock"))-initial_day*24 if production.get("clock")!=null else 0
+	_view_binding_revision+=1
 	return true
 
 ## Enable mandatory site clearance for the actual independent-world owner.
@@ -321,6 +324,17 @@ func list_instances(include_cancelled:bool=false)->Array:
 	for k in _records:
 		if include_cancelled or _records[k].status!="cancelled":out.append(_records[k].duplicate(true))
 	return out
+
+## Local view bindings must refer to the exact configured owners, not merely
+## equal seeds or another ledger with the same catalog. This exposes only
+## identity predicates and an ephemeral epoch, never a mutable owner handle.
+func view_binding_revision()->int:return _view_binding_revision
+
+func matches_view_world(world)->bool:
+	return world!=null and _world==world and _world_seed==int(world.world_seed) and not _defs.is_empty()
+
+func matches_view_production(production)->bool:
+	return production!=null and _stock==production and matches_view_world(_world)
 
 ## Read-only scalar projection of current noncancelled construction records.
 ## No stock receipts, stage requirements, history, mutable dictionaries or owner handles.

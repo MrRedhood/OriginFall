@@ -10,21 +10,26 @@ const WaterVisual=preload("res://game/scripts/animal_water_visual.gd")
 var _world_ref:WeakRef
 var _ecology_ref:WeakRef
 var _plants_ref:WeakRef
+var _seed:=""
 
 func configure(world,ecology,plants)->bool:
-	_world_ref=null;_ecology_ref=null;_plants_ref=null
+	_world_ref=null;_ecology_ref=null;_plants_ref=null;_seed=""
 	if world==null or ecology==null or plants==null or not world is RefCounted or not ecology is RefCounted or not plants is RefCounted:return false
 	if not world.has_method("sample") or not world.has_method("local_xy") or not ecology.has_method("visible_snapshots") or not plants.has_method("inspect_stock"):return false
 	if ecology.world!=world or ecology.plants!=plants:return false
-	_world_ref=weakref(world);_ecology_ref=weakref(ecology);_plants_ref=weakref(plants)
+	_world_ref=weakref(world);_ecology_ref=weakref(ecology);_plants_ref=weakref(plants);_seed=str(world.world_seed)
 	return true
+
+func _binding_matches(world,ecology,plants)->bool:
+	return world!=null and ecology!=null and plants!=null and ecology.world==world and ecology.plants==plants and str(world.world_seed)==_seed
 
 ## The local caller invokes this only when it exclusively owns the ecology
 ## (no materialization worker). Returned rows contain value types only.
 func wildlife_snapshot(lat:float,lon:float,radius_m:float=450.0,limit:int=24)->Dictionary:
 	var world=_world_ref.get_ref() if _world_ref!=null else null
 	var ecology=_ecology_ref.get_ref() if _ecology_ref!=null else null
-	if world==null or ecology==null or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI or not is_finite(radius_m) or radius_m<0 or radius_m>MAX_RADIUS_M or limit<0 or limit>MAX_VISIBLE_ACTORS:return {"ok":false}
+	var plants=_plants_ref.get_ref() if _plants_ref!=null else null
+	if not _binding_matches(world,ecology,plants) or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI or not is_finite(radius_m) or radius_m<0 or radius_m>MAX_RADIUS_M or limit<0 or limit>MAX_VISIBLE_ACTORS:return {"ok":false}
 	var rows:Array[Dictionary]=[]
 	if limit>0:
 		rows=ecology.visible_snapshots(lat,lon,radius_m,limit,true)
@@ -53,7 +58,8 @@ func wildlife_snapshot(lat:float,lon:float,radius_m:float=450.0,limit:int=24)->D
 func plant_observed(id:String)->Dictionary:
 	var plants=_plants_ref.get_ref() if _plants_ref!=null else null
 	var ecology=_ecology_ref.get_ref() if _ecology_ref!=null else null
-	if ecology==null or plants==null or ecology.plants!=plants or not id.begins_with("PLANT:") or id.length()>160:return {}
+	var world=_world_ref.get_ref() if _world_ref!=null else null
+	if not _binding_matches(world,ecology,plants) or not id.begins_with("PLANT:") or id.length()>160:return {}
 	var row:Dictionary=plants.inspect_stock(id)
 	if row.is_empty():return {}
 	return {"Current growth stage":row.stage,"Remaining edible units":row.edible,"Remaining wood units":row.wood}

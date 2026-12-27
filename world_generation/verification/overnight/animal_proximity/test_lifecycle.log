@@ -1,0 +1,60 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS configure all 144 species and 156 checked models
+PASS no human reproduction map
+PASS real chicken incubation, maturation and age
+PASS real cattle gestation, maturation and age
+PASS real elephant life history
+PASS sea turtle maturity measured in decades
+PASS all species explicitly classified, no compressed calendar
+PASS test fixture config
+PASS hen initial model and adult state
+PASS same-species managed pair eligible
+PASS different managed herds cannot breed
+PASS nutrition gates pair
+PASS start egg-incubation proposal
+PASS due day precisely scheduled
+PASS no premature hatch; gestation feeding cost
+PASS hatch proposal on due day
+PASS bounded chicken clutch
+PASS real chick visual mapping
+PASS saved pending proposal same ID, no repeated food charge
+PASS accepted birth atomically clears pending
+PASS acknowledged birth never repeated
+PASS idempotent repeated acknowledgement
+PASS new chick lifecycle
+PASS juvenile cannot breed
+PASS chick matures to correct adult model
+PASS calf fallback honest, not fake baby art
+PASS mule sterile
+PASS no cross-species pairing
+PASS verified juvenile wild boar model
+PASS unverified juvenile override rejected
+PASS no partner no breeding
+PASS deterministic catch-up and day-by-day replay
+PASS human key rejected
+PASS fixture covers live birth, male brood and cohort
+PASS larger mammal live birth and longer gestation
+PASS bounded cow birth exactly one calf
+PASS cattle newborn fallback explicitly unverified
+PASS elephant gestation spans 669 actual days
+PASS no elephant birth on day before multi-year due date
+PASS elephant birth survives save replay on real due day
+PASS sustained poor condition aborts reproduction with cooldown
+PASS real caller-provided food availability gate
+PASS male-brooding fish uses male carrier role
+PASS male-brooding mode begins
+PASS school is bounded cohort representative
+PASS one bounded cohort baby group, no uncontrolled per-egg spawning
+PASS single cohort representative cannot clone
+PASS single female model does not erase biological male or mislabel art
+PASS malformed saved pending offspring rejected
+PASS population admission can reject event with zero births
+PASS backward time rejected without mutating state
+PASS old age death proposal only, no registry mutation
+PASS old-age event idempotent until root handles
+PASS juvenile survival risk tracked without silent death
+PASS every checked model can initialize and update one day
+PASS public save validator accepts valid and rejects corrupt actor
+ALL 56 lifecycle checks passed
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}

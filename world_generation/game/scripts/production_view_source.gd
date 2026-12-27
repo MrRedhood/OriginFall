@@ -13,6 +13,11 @@ func configure(owner)->bool:
 	_owner_ref=weakref(owner)
 	return true
 
+## Optional local identity predicate; copy-only external providers need not
+## expose an owner or implement this method.
+func matches_local_production_owner(owner)->bool:
+	return owner!=null and _owner_ref!=null and _owner_ref.get_ref()==owner
+
 func stock_snapshot(query:String,limit:int=MAX_STOCK)->Dictionary:
 	var owner=_owner_ref.get_ref() if _owner_ref!=null else null
 	if owner==null or limit<0 or limit>MAX_STOCK:return {"ok":false}

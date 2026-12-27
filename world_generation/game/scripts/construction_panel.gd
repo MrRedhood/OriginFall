@@ -6,6 +6,7 @@ const UITheme=preload("res://game/ui/workbench_theme.gd")
 var _authority
 var _production
 var _production_view
+var _binding_revision:=-1
 const ProductionViewSource=preload("res://game/scripts/production_view_source.gd")
 var _context:Callable
 var _dispatch:Callable
@@ -59,19 +60,56 @@ var _current_recipe:=""
 var _current_job:=""
 
 func bind(authority,production,context_provider:Callable,command_dispatch:Callable=Callable(),production_view=null)->bool:
-	if authority==null or production==null or not context_provider.is_valid():return false
+	if not is_instance_valid(authority) or not is_instance_valid(production) or not context_provider.is_valid():return _reject_binding()
+	if authority.has_method("matches_view_production") and not authority.matches_view_production(production):return _reject_binding()
 	if production_view==null:
 		production_view=ProductionViewSource.new()
-		if not production_view.configure(production):return false
-	if not production_view.has_method("stock_snapshot") or not production_view.has_method("jobs_snapshot") or not production_view.has_method("job_snapshot"):return false
+		if not production_view.configure(production):return _reject_binding()
+	if not is_instance_valid(production_view) or not production_view.has_method("stock_snapshot") or not production_view.has_method("jobs_snapshot") or not production_view.has_method("job_snapshot"):return _reject_binding()
+	if production_view.has_method("matches_local_production_owner") and not production_view.matches_local_production_owner(production):return _reject_binding()
+	if _authority==null and not _last_ok:_last_ok=true;_last_message=""
 	_authority=authority;_production=production;_context=context_provider;_production_view=production_view
+	_binding_revision=int(authority.view_binding_revision()) if authority.has_method("view_binding_revision") else -1
 	_dispatch=command_dispatch if command_dispatch.is_valid() else Callable(authority,"execute_command")
 	if not _ready_ui:_build_ui()
 	refresh()
 	return true
 
+## A stale local owner must not retain another world's stock labels or dispatch
+## commands after the construction instance has been reconfigured. Optional
+## identity predicates apply only to local adapters; external copy-only view
+## providers retain the original duck-typed presentation contract.
+func _binding_current()->bool:
+	if not is_instance_valid(_authority) or not is_instance_valid(_production) or not is_instance_valid(_production_view):return false
+	if _authority.has_method("matches_view_production") and not _authority.matches_view_production(_production):return false
+	if _binding_revision>=0 and int(_authority.view_binding_revision())!=_binding_revision:return false
+	if _production_view.has_method("matches_local_production_owner") and not _production_view.matches_local_production_owner(_production):return false
+	return true
+
+func _guard_binding()->bool:
+	if _binding_current():return true
+	if _authority!=null or _production_view!=null:_reject_binding()
+	return false
+
+func _reject_binding()->bool:
+	_authority=null;_production=null;_production_view=null;_context=Callable();_dispatch=Callable();_binding_revision=-1
+	_defs=[];_instances=[];_recipes=[];_jobs=[];_stock_rows=[];_clearance_rows=[]
+	_current_def="";_current_instance="";_current_recipe="";_current_job="";_selected_stock_id="";_selected_clearance="";_site_boundary_wait=false
+	_last_ok=false;_last_message="Workshop owner changed; reconnect the current world."
+	if not _ready_ui:return false
+	for picker in [_def_picker,_instance_picker,_recipe_picker,_job_picker,_stock_picker,_clearance_picker]:
+		_fill(picker,[],"",func(_r):return "","Workshop unavailable")
+	for button in [_place,_set_crew,_cancel,_repair,_start,_cancel_recipe,_stock_reference,_collect_water,_clearance_button]:
+		button.disabled=true
+	for control in [_clearance_picker,_clearance_detail,_clearance_button,_water_label,_collect_water]:control.hide()
+	for label in [_site_label,_work_label,_recipe_label,_job_detail,_stock_label]:label.text="Workshop unavailable"
+	_message.text=_last_message;_message.add_theme_color_override("font_color",UITheme.WARNING)
+	site_preview_changed.emit({})
+	return false
+
 func _ready()->void:
 	if not _ready_ui:_build_ui()
+	if _authority==null and not _last_ok:_reject_binding()
 
 func _heading(parent:Container,text_value:String)->void:
 	var l:=Label.new();l.text=text_value;l.add_theme_font_size_override("font_size",18);parent.add_child(l)
@@ -141,7 +179,7 @@ func _build_ui()->void:
 	_message=Label.new();_message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(_message)
 
 func _ctx()->Dictionary:
-	if not _context.is_valid():return {}
+	if not _guard_binding() or not _context.is_valid():return {}
 	var c=_context.call()
 	return c if c is Dictionary else {}
 
@@ -169,7 +207,7 @@ func _resources(req:Dictionary,include_available:bool=false)->String:
 	return ", ".join(labels) if not labels.is_empty() else "none"
 
 func refresh()->void:
-	if not _ready_ui or _authority==null:return
+	if not _ready_ui or not _guard_binding():return
 	var current:=_ctx()
 	_defs=_authority.definitions()
 	var di:=_fill(_def_picker,_defs,_current_def,func(d):return str(d.name)+" • "+str(d.era),"No building definitions")
@@ -188,7 +226,7 @@ func refresh()->void:
 	_place.disabled=_place.disabled or _current_def.is_empty() or _authority.pending_work() or not current.has("lat") or not current.has("lon")
 
 func _refresh_stock()->void:
-	if _production_view==null:return
+	if not _guard_binding():return
 	var stock:Variant=_production_view.stock_snapshot(_stock_search.text,ProductionViewSource.MAX_STOCK)
 	_stock_rows=[]
 	if not ProductionViewSource.valid_stock(stock):
@@ -203,15 +241,18 @@ func _refresh_stock()->void:
 	_select_stock(i)
 
 func _select_stock(i:int)->void:
+	if not _guard_binding():return
 	_selected_stock_id=str(_stock_rows[i].id) if i>=0 and i<_stock_rows.size() else ""
 	_stock_reference.disabled=_selected_stock_id.is_empty() or _production.resource(_selected_stock_id).is_empty()
 
 func select_stock(id:String)->bool:
+	if not _guard_binding():return false
 	for i in _stock_rows.size():
 		if _stock_rows[i].id==id:_stock_picker.select(i);_select_stock(i);return true
 	return false
 
 func _open_stock_reference()->void:
+	if not _guard_binding():return
 	if not _stock_reference.disabled and not _selected_stock_id.is_empty():stock_reference_requested.emit(_selected_stock_id)
 
 func waiting_for_site_boundary()->bool:
@@ -221,6 +262,7 @@ func refresh_pending_site()->void:
 	if waiting_for_site_boundary():_refresh_site()
 
 func _refresh_site()->void:
+	if not _guard_binding():return
 	_site_boundary_wait=false
 	_clearance_rows=[]
 	_clearance_picker.hide()
@@ -268,6 +310,7 @@ func _refresh_site()->void:
 	_place.disabled=not bool(a.ok) or _authority.pending_work()
 
 func _refresh_instance()->void:
+	if not _guard_binding():return
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
 	if _current_instance.is_empty():
 		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_repair.disabled=true;return
@@ -296,6 +339,7 @@ func _refresh_instance()->void:
 
 
 func _refresh_recipe_list()->void:
+	if not _guard_binding():return
 	_recipes=[]
 	if not _current_instance.is_empty():
 		var b:Dictionary=_authority.get_instance(_current_instance)
@@ -305,6 +349,7 @@ func _refresh_recipe_list()->void:
 	_refresh_recipe()
 
 func _refresh_recipe()->void:
+	if not _guard_binding():return
 	_start.disabled=true
 	if _current_recipe.is_empty():_recipe_label.text="Select a building with a matching recipe. Construction must finish first.";return
 	var r:Dictionary=_production.recipe(_current_recipe)
@@ -319,6 +364,7 @@ func _refresh_recipe()->void:
 	_start.disabled=not bool(q.ready)
 
 func _refresh_jobs()->void:
+	if not _guard_binding():return
 	_jobs=[]
 	var jobs:Variant=_production_view.jobs_snapshot(ProductionViewSource.MAX_JOBS)
 	if ProductionViewSource.valid_jobs(jobs):_jobs=jobs.rows
@@ -327,6 +373,7 @@ func _refresh_jobs()->void:
 	_refresh_job_detail()
 
 func _refresh_job_detail()->void:
+	if not _guard_binding():return
 	_cancel_recipe.disabled=true
 	if _current_job.is_empty():_job_detail.text="No selected production job.";return
 	var view:Variant=_production_view.job_snapshot(_current_job)
@@ -338,6 +385,7 @@ func _refresh_job_detail()->void:
 	_cancel_recipe.disabled=job.status not in ["running","blocked_output"] or _authority.pending_work()
 
 func _select_clearance(i:int)->void:
+	if not _guard_binding():return
 	_clearance_button.disabled=true
 	if i<0 or i>=_clearance_rows.size():return
 	var row:Dictionary=_clearance_rows[i]
@@ -366,6 +414,7 @@ func _select_job(i:int)->void:
 	if i>=0 and i<_jobs.size():_current_job=str(_jobs[i].id);_refresh_job_detail()
 
 func _send(action:Dictionary)->void:
+	if not _guard_binding():return
 	action["api"]=1
 	if not _dispatch.is_valid():return
 	var r=_dispatch.call(action)

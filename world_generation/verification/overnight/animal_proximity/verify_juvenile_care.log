@@ -1,0 +1,109 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+PASS actual configured ecology
+PASS only dedicated 12 mother-linked real-mammal variants
+PASS real goat habitat
+PASS actual synthetic parent fixture
+PASS actual lifecycle proposal and committed birth
+PASS actual child born with birth receipt
+PASS verified exact juvenile art and mother lineage
+PASS actual detailed actor update selects nursing and relieves child
+PASS existing parent reserve charged with overhead
+PASS exact aggregate receipt
+PASS same epoch idempotence
+PASS second bounded daily nursing opportunity
+PASS exact child daily cap
+PASS second actual sibling uses only parent remaining cap
+PASS shared per-mother cap
+PASS parent own reserve protected
+PASS forged maternity never transfers resources
+PASS weaning-window exclusion
+PASS distant mother cannot transfer reserve
+PASS actual play opportunity costs energy and water
+PASS play event once per day
+PASS actual care counters save/restore
+PASS malformed child cap rejected atomically
+PASS forged global reserve receipt rejected atomically
+PASS actual disk save/load care exact
+PASS coarse replay setup
+PASS coarse replay setup
+PASS actual daily aggregate nursing deterministic across budgets
+PASS actual daily aggregate entry point performs finite parental care
+PASS archive care setup
+PASS actual terminal mother packed into archive
+PASS archived mother lineage and care receipts retained
+PASS archived deceased mother cannot nurse
+PASS JUV-FAU-000009 actual nurse loaded 
+PASS JUV-FAU-000009 exact native nurse binding
+PASS JUV-FAU-000009 actual evaluated bone motion nurse
+PASS JUV-FAU-000009 actual play loaded 
+PASS JUV-FAU-000009 exact native juvenile_play binding
+PASS JUV-FAU-000009 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000010 actual nurse loaded 
+PASS JUV-FAU-000010 exact native nurse binding
+PASS JUV-FAU-000010 actual evaluated bone motion nurse
+PASS JUV-FAU-000010 actual play loaded 
+PASS JUV-FAU-000010 exact native juvenile_play binding
+PASS JUV-FAU-000010 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000016 actual nurse loaded 
+PASS JUV-FAU-000016 exact native nurse binding
+PASS JUV-FAU-000016 actual evaluated bone motion nurse
+PASS JUV-FAU-000016 actual play loaded 
+PASS JUV-FAU-000016 exact native juvenile_play binding
+PASS JUV-FAU-000016 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000017 actual nurse loaded 
+PASS JUV-FAU-000017 exact native nurse binding
+PASS JUV-FAU-000017 actual evaluated bone motion nurse
+PASS JUV-FAU-000017 actual play loaded 
+PASS JUV-FAU-000017 exact native juvenile_play binding
+PASS JUV-FAU-000017 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000018 actual nurse loaded 
+PASS JUV-FAU-000018 exact native nurse binding
+PASS JUV-FAU-000018 actual evaluated bone motion nurse
+PASS JUV-FAU-000018 actual play loaded 
+PASS JUV-FAU-000018 exact native juvenile_play binding
+PASS JUV-FAU-000018 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000019 actual nurse loaded 
+PASS JUV-FAU-000019 exact native nurse binding
+PASS JUV-FAU-000019 actual evaluated bone motion nurse
+PASS JUV-FAU-000019 actual play loaded 
+PASS JUV-FAU-000019 exact native juvenile_play binding
+PASS JUV-FAU-000019 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000020 actual nurse loaded 
+PASS JUV-FAU-000020 exact native nurse binding
+PASS JUV-FAU-000020 actual evaluated bone motion nurse
+PASS JUV-FAU-000020 actual play loaded 
+PASS JUV-FAU-000020 exact native juvenile_play binding
+PASS JUV-FAU-000020 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000021 actual nurse loaded 
+PASS JUV-FAU-000021 exact native nurse binding
+PASS JUV-FAU-000021 actual evaluated bone motion nurse
+PASS JUV-FAU-000021 actual play loaded 
+PASS JUV-FAU-000021 exact native juvenile_play binding
+PASS JUV-FAU-000021 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000022 actual nurse loaded 
+PASS JUV-FAU-000022 exact native nurse binding
+PASS JUV-FAU-000022 actual evaluated bone motion nurse
+PASS JUV-FAU-000022 actual play loaded 
+PASS JUV-FAU-000022 exact native juvenile_play binding
+PASS JUV-FAU-000022 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000023 actual nurse loaded 
+PASS JUV-FAU-000023 exact native nurse binding
+PASS JUV-FAU-000023 actual evaluated bone motion nurse
+PASS JUV-FAU-000023 actual play loaded 
+PASS JUV-FAU-000023 exact native juvenile_play binding
+PASS JUV-FAU-000023 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000024 actual nurse loaded 
+PASS JUV-FAU-000024 exact native nurse binding
+PASS JUV-FAU-000024 actual evaluated bone motion nurse
+PASS JUV-FAU-000024 actual play loaded 
+PASS JUV-FAU-000024 exact native juvenile_play binding
+PASS JUV-FAU-000024 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000027 actual nurse loaded 
+PASS JUV-FAU-000027 exact native nurse binding
+PASS JUV-FAU-000027 actual evaluated bone motion nurse
+PASS JUV-FAU-000027 actual play loaded 
+PASS JUV-FAU-000027 exact native juvenile_play binding
+PASS JUV-FAU-000027 actual evaluated bone motion juvenile_play
+JUVENILE_CARE tests=105 failures=0 births=2 totals={ "food_relief": 120, "water_relief": 88, "food_cost": 144, "water_cost": 108, "nursing_events": 3, "play_events": 1 }

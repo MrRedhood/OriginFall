@@ -110,24 +110,26 @@ static func profile_text(profile:Dictionary)->String:
 	_line(lines,"Uses",profile.get("use",""))
 	_line(lines,"Where to find",profile.get("find",""))
 	_line(lines,"How to obtain",profile.get("acquire",""))
-	_line(lines,"Era / technology",profile.get("era",""))
+	_line(lines,"Catalog resource era" if profile.has("plant") else "Era / technology",profile.get("era",""))
 	_line(lines,"Availability",profile.get("status",""))
 	if profile.has("lifecycle"):
 		var l:Dictionary=profile.lifecycle
 		lines.append("Life cycle (game days)\nMaturity: %d • lifespan: %d • development: %d\n%s | %s"%[int(l.maturity_days),int(l.lifespan_days),int(l.development_days),l.diet,l.timing_status.replace("_"," ")])
 	if profile.has("plant"):
 		var p:Dictionary=profile.plant
-		lines.append("Growth (game days)\nGermination: %d • maturity: %d • lifespan: %d\nPotential yields: edible %d, wood %d, nectar %d (game units)"%[int(p.germination_days),int(p.growth_days),int(p.lifespan_days),int(p.edible),int(p.wood),int(p.nectar)])
+		lines.append("Growth (game days)\nGermination: %d • maturity: %d • lifespan: %d\nBiological capacity (not player inventory): edible %d, wood %d, nectar %d (game units)"%[int(p.germination_days),int(p.growth_days),int(p.lifespan_days),int(p.edible),int(p.wood),int(p.nectar)])
 	var observed:Dictionary=profile.get("observed",{})
 	for key in observed:
-		_line(lines,str(key),observed[key])
+		var caption:=str(key)
+		if profile.has("plant") and caption in ["Remaining edible units","Remaining wood units"]:caption+=" (observed biology, not inventory)"
+		_line(lines,caption,observed[key])
 	if not profile.get("linked_resources",[]).is_empty():
-		lines.append("Canonical resource stock\n"+", ".join(profile.linked_resources))
+		lines.append(("Catalog-linked resources (not availability or inventory)" if profile.has("plant") else "Canonical resource stock")+"\n"+", ".join(profile.linked_resources))
 	if not profile.get("used_in",[]).is_empty():
 		lines.append("Used in verified game recipes\n"+", ".join(profile.used_in))
 	var recipes:Array=profile.get("recipes",[])
 	if not recipes.is_empty():
-		lines.append("Available catalog recipes\n"+ "\n\n".join(recipes))
+		lines.append(("Catalog recipes (actual prerequisites apply)" if profile.has("plant") else "Available catalog recipes")+"\n"+ "\n\n".join(recipes))
 	elif profile.has("resource_id"):
 		lines.append("Recipe\nNo implemented production recipe for this resource yet.")
 	lines.append("Asset ID: "+str(profile.asset_id))

@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BASELINE same-seed foreign world object accepted=true worldA=-9223372003552000510 worldB=-9223372003468114424 foreign view={ "ok": true, "version": 1, "world_seed": "20261227", "rows": [{ "id": "BUILD-00000001", "definition_id": "BLD-000001", "status": "planned", "condition": 10000, "orientation_deg": 0, "distance_m": 0.0, "position": [-39.9999982011006, 2.1000545557014, 30.000002352509], "labor_progress_bp": 0 }] }
+BASELINE wrong production owner bind=true displayed=Oak log 23 actual construction stock=0
+BASELINE wrong local injected stock source accepted=true displayed=Oak log 23
+BASELINE old building provider after owner reconfigure accepted=true rows=1
+BASELINE stale life source after genuine owner reinitialization accepted=true

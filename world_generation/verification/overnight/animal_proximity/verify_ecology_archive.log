@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+ARCHIVE_QA actual reference atlas
+ARCHIVE_QA tested=600 failures=0 native_cold=5 retired=2 raw_bytes=6233 packed_ascii_bytes=3816 deferred_cohort=3 resident=4094 archived=5 actual_plants=56 empty_patch_slots_reclaimed=8 archive_actor_json_bytes=4512 precision_json_bytes=670445

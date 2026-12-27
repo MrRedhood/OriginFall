@@ -1,0 +1,77 @@
+extends SceneTree
+## Every exact PLT/CRP reference distinguishes static catalog from actual plant
+## generation, player action mappings, era access and observed biology.
+const Profiles=preload("res://game/scripts/asset_profiles.gd")
+const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
+const Catalog=preload("res://production_catalog.gd")
+const Habitat=preload("res://habitats.gd")
+const Loose=preload("res://game/scripts/loose_sources.gd")
+const Session=preload("res://game/scripts/independent_session.gd")
+var checks:=0
+var failures:=0
+func ck(ok:bool,label:String)->void:
+	checks+=1
+	if not ok:failures+=1;push_error(label)
+func _initialize()->void:call_deferred("run")
+func j(path:String)->Variant:return JSON.parse_string(FileAccess.get_file_as_string(path))
+func run()->void:
+	var catalog=Catalog.new();var profiles=Profiles.new(catalog)
+	ck(catalog.valid,"Actual production compatibility catalog")
+	var env:Array=j("res://data/environment_profiles.json")
+	var models:Dictionary=j("res://data/plant_ecology_profiles.json")
+	var gather:Dictionary=j("res://data/gather_bindings.json").profiles
+	var legacy:Dictionary={};var supplemental:Dictionary={};var pool:Dictionary={}
+	for row in env:
+		for n in row.flora:pool[int(n)]=true
+	for rule in Habitat.FLORA_RULES:
+		for n in rule[0]:
+			if pool.has(int(n)):legacy[int(n)]=true
+	for rule in Habitat.SUPPLEMENTAL_FLORA_RULES:supplemental[int(rule[0])]=true
+	var totals:Dictionary={};var accessible_plants:=0;var active_actions:=0;var locked_actions:=0
+	for group in ["PLT","CRP"]:
+		var raw:Dictionary=j("res://game/data/asset_profiles/"+group+".json").records
+		for aid in raw:
+			var p:Dictionary=profiles.inspect(aid);var s:Dictionary=models[aid];var n:=int(aid.substr(4))
+			var generation:="crop_catalog" if group=="CRP" else ("supplemental_revision_1" if supplemental.has(n) else ("terrestrial_legacy" if legacy.has(n) else ("marine_candidate_only" if n in [256,288] else "catalog_only")))
+			totals[generation]=int(totals.get(generation,0))+1
+			ck(p.name==raw[aid].name and p.plant_access.generation==generation,"Exact asset and generation classification "+aid)
+			ck(p.plant=={"growth_days":s.growth_ticks,"germination_days":s.germination_days,"lifespan_days":s.lifespan_days,"edible":s.edible_capacity,"wood":s.wood_capacity,"nectar":s.nectar_capacity},"Biological timing/capacity unchanged "+aid)
+			var natural:bool=generation in ["terrestrial_legacy","supplemental_revision_1"]
+			var current:Array=[];var later:Array=[]
+			if natural:
+				for lane in gather.get(aid,{}).get("lanes",{}):
+					var rid:String=gather[aid].lanes[lane]
+					var resource:Dictionary=catalog.resource(rid)
+					if lane!="seed" and int(s.get(lane+"_capacity",0))==0:continue
+					var entry={"kind":lane,"resource_id":rid,"era":resource.era}
+					if catalog.era_allows(Session.ERA,resource.era):current.append(entry)
+					else:later.append(entry)
+				for rid in Loose.plant_resource_ids(aid):
+					var meta:Dictionary=catalog.resource(rid)
+					current.append({"kind":"loose","resource_id":rid,"era":meta.era})
+			ck(current==p.plant_access.current_actions and later==p.plant_access.later_era_actions,"Exact mapped and era-locked player action projections "+aid)
+			if not current.is_empty():accessible_plants+=1
+			active_actions+=current.size();locked_actions+=later.size()
+			var panel_text:=ProfilePanel.profile_text(p)
+			ck(panel_text.contains("Biological capacity (not player inventory)") and p.observed.is_empty() and p.acquire.contains("No player planting command"),"Static profile never claims owned stock or planting "+aid)
+			if not p.linked_resources.is_empty():ck(panel_text.contains("Catalog-linked resources (not availability or inventory)"),"Catalog links do not imply access "+aid)
+			if not natural:ck(p.acquire.contains("No playable source") and current.is_empty(),"Unspawnable plant has no action claim "+aid)
+			if generation=="supplemental_revision_1":ck(p.find.contains("revision 1") and p.find.contains("Historical and reference worlds"),"Exact conditional revision "+aid)
+			if not later.is_empty():ck(p.acquire.contains("locked in current workshop"),"Later-era action explicit "+aid)
+			if natural and current.is_empty():ck(p.acquire.contains("No enabled Stone Age"),"Visible but not collectible "+aid)
+			ck(not p.description.is_empty() and p.use.contains("Catalog potential") and p.find.length()>15 and p.status.length()>15,"Readable source-backed reference "+aid)
+			var observed={"Current growth stage":"mature","Remaining edible units":3,"Remaining wood units":0}
+			var live:Dictionary=profiles.inspect(aid,"QA_OBSERVED",observed)
+			var live_text:=ProfilePanel.profile_text(live)
+			ck(live.observed==observed and live_text.contains("Remaining edible units (observed biology, not inventory)\n3") and profiles.inspect(aid).observed.is_empty(),"Observed scalar provenance preserved, not static capacity substituted "+aid)
+			ck(profiles.cache_count()<=3,"Bounded three-shard lazy profile cache "+aid)
+	ck(totals=={"terrestrial_legacy":50,"supplemental_revision_1":8,"marine_candidate_only":2,"catalog_only":211,"crop_catalog":22},"All exact 271 PLT +22 CRP coverage")
+	ck(accessible_plants==25 and active_actions==31 and locked_actions==2,"Actual mapped action counts")
+	var oak:Dictionary=profiles.inspect("PLT-000026")
+	ck(oak.acquire.contains("Fell for Oak log") and not oak.acquire.contains("Collect Acorn"),"Acorn-named oak art does not promise unmapped acorn stock")
+	ck(profiles.inspect("PLT-000163").acquire.contains("60 in-game days") and profiles.inspect("PLT-000163").acquire.contains("healthy growth at the scheduled check") and profiles.inspect("PLT-000171").acquire.contains("share one finite"),"Finite bamboo and reed owner specifics retained")
+	ck(profiles.inspect("PLT-000025").acquire.contains("No enabled Stone Age"),"Natural prickly pear art cannot produce invented fruit")
+	ck(profiles.inspect("PLT-000256").find.contains("no actual underwater plant materialization"),"Marine lookup is not an instantiated source")
+	ck(profiles.inspect("PLT-000283").acquire.contains("Far Future") and profiles.inspect("PLT-000123").acquire.contains("Neolithic"),"Actual era locks distinguished")
+	print("FLORA_PROFILE_TRUTH checks=",checks," failures=",failures," totals=",totals," actionable=",accessible_plants," actions=",active_actions," later=",locked_actions)
+	quit(1 if failures else 0)

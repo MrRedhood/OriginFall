@@ -1,0 +1,74 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FAIL 650m visible projection includes actor across two tile boundaries
+BOUNDARY point_tile=(2736812, 5473624) actor_tile=(2736814, 5473624) distance=568.319999902181 visible=0
+FAIL loc0 650.0 expected=111 actual=105 missing=[{ "id": "T:20261227:86", "distance": 600.0 }, { "id": "T:20261227:87", "distance": 600.000000077658 }, { "id": "T:20261227:97", "distance": 600.000000077658 }]
+FAIL restored loc0 650.0 expected=111 actual=105 missing=[{ "id": "T:20261227:86", "distance": 600.0 }, { "id": "T:20261227:87", "distance": 600.000000077658 }, { "id": "T:20261227:97", "distance": 600.000000077658 }]
+LOCATION 0 actor_count=136 patches=14 query_hash=a1eb4eead704ef35b0f41e34735caf87fcfd1c9c2203ceaa03fb54d873602c03
+FAIL loc1 650.0 expected=111 actual=107 missing=[{ "id": "T:20261227:89", "distance": 599.999999737133 }, { "id": "T:20261227:92", "distance": 600.0 }, { "id": "T:20261227:104", "distance": 649.0 }]
+FAIL restored loc1 650.0 expected=111 actual=107 missing=[{ "id": "T:20261227:89", "distance": 599.999999737133 }, { "id": "T:20261227:92", "distance": 600.0 }, { "id": "T:20261227:104", "distance": 649.0 }]
+LOCATION 1 actor_count=136 patches=12 query_hash=29d57bef857a5898bc7b18eacfdcf50523f5b3732fd7d537e2810f7883c57cbe
+FAIL loc2 650.0 expected=111 actual=107 missing=[{ "id": "T:20261227:92", "distance": 599.999999320563 }, { "id": "T:20261227:102", "distance": 648.999999836454 }, { "id": "T:20261227:101", "distance": 648.999999998898 }]
+FAIL restored loc2 650.0 expected=111 actual=107 missing=[{ "id": "T:20261227:92", "distance": 599.999999320563 }, { "id": "T:20261227:102", "distance": 648.999999836454 }, { "id": "T:20261227:101", "distance": 648.999999998898 }]
+LOCATION 2 actor_count=136 patches=14 query_hash=aba5b3ff6b56193bf0e9261af2dc056d6ad5cd53b1e4a041474fa297cc3ec220
+FAIL loc3 650.0 expected=111 actual=106 missing=[{ "id": "T:20261227:95", "distance": 599.999999972279 }, { "id": "T:20261227:92", "distance": 600.000000905184 }, { "id": "T:20261227:104", "distance": 648.999999664202 }]
+FAIL restored loc3 650.0 expected=111 actual=106 missing=[{ "id": "T:20261227:95", "distance": 599.999999972279 }, { "id": "T:20261227:92", "distance": 600.000000905184 }, { "id": "T:20261227:104", "distance": 648.999999664202 }]
+LOCATION 3 actor_count=136 patches=13 query_hash=35aef6735c7fb9c3c04cadca863c5e9631b75a9ee6d772a4534beea61b6cc416
+FAIL loc4 180.0 expected=51 actual=50 missing=[{ "id": "T:20261227:38", "distance": 179.66132286955 }]
+FAIL loc4 180.0 renderer exact sorted limit
+FAIL loc4 450.0 expected=75 actual=73 missing=[{ "id": "T:20261227:38", "distance": 179.66132286955 }, { "id": "T:20261227:50", "distance": 180.928790322309 }]
+FAIL loc4 450.0 renderer exact sorted limit
+FAIL loc4 650.0 expected=111 actual=105 missing=[{ "id": "T:20261227:38", "distance": 179.66132286955 }, { "id": "T:20261227:50", "distance": 180.928790322309 }, { "id": "T:20261227:89", "distance": 599.916124133084 }]
+FAIL loc4 650.0 renderer exact sorted limit
+FAIL restored loc4 650.0 expected=111 actual=105 missing=[{ "id": "T:20261227:38", "distance": 179.66132286955 }, { "id": "T:20261227:50", "distance": 180.928790322309 }, { "id": "T:20261227:89", "distance": 599.916124133084 }]
+LOCATION 4 actor_count=136 patches=13 query_hash=4d8ef31702720dedd73b8eca3853104ac0bb7d622290e6b84820c34aab94b716
+FAIL loc5 180.0 expected=51 actual=47 missing=[{ "id": "T:20261227:46", "distance": 178.821919633215 }, { "id": "T:20261227:47", "distance": 178.896235019404 }, { "id": "T:20261227:48", "distance": 178.914628045637 }]
+FAIL loc5 180.0 renderer exact sorted limit
+FAIL loc5 450.0 expected=75 actual=65 missing=[{ "id": "T:20261227:46", "distance": 178.821919633215 }, { "id": "T:20261227:47", "distance": 178.896235019404 }, { "id": "T:20261227:48", "distance": 178.914628045637 }]
+FAIL loc5 450.0 renderer exact sorted limit
+FAIL loc5 650.0 expected=111 actual=97 missing=[{ "id": "T:20261227:46", "distance": 178.821919633215 }, { "id": "T:20261227:47", "distance": 178.896235019404 }, { "id": "T:20261227:48", "distance": 178.914628045637 }]
+FAIL loc5 650.0 renderer exact sorted limit
+FAIL restored loc5 650.0 expected=111 actual=97 missing=[{ "id": "T:20261227:46", "distance": 178.821919633215 }, { "id": "T:20261227:47", "distance": 178.896235019404 }, { "id": "T:20261227:48", "distance": 178.914628045637 }]
+LOCATION 5 actor_count=136 patches=15 query_hash=a39b0a2739a70e307c39d4ae914891d57167c394081e42f9576fdf76680bdaf5
+FAIL loc6 180.0 expected=51 actual=48 missing=[{ "id": "T:20261227:41", "distance": 178.61610592387 }, { "id": "T:20261227:42", "distance": 178.721122395932 }, { "id": "T:20261227:43", "distance": 179.014934827558 }]
+FAIL loc6 180.0 renderer exact sorted limit
+FAIL loc6 450.0 expected=75 actual=67 missing=[{ "id": "T:20261227:41", "distance": 178.61610592387 }, { "id": "T:20261227:42", "distance": 178.721122395932 }, { "id": "T:20261227:43", "distance": 179.014934827558 }]
+FAIL loc6 450.0 renderer exact sorted limit
+FAIL loc6 650.0 expected=111 actual=94 missing=[{ "id": "T:20261227:41", "distance": 178.61610592387 }, { "id": "T:20261227:42", "distance": 178.721122395932 }, { "id": "T:20261227:43", "distance": 179.014934827558 }]
+FAIL loc6 650.0 renderer exact sorted limit
+FAIL restored loc6 650.0 expected=111 actual=94 missing=[{ "id": "T:20261227:41", "distance": 178.61610592387 }, { "id": "T:20261227:42", "distance": 178.721122395932 }, { "id": "T:20261227:43", "distance": 179.014934827558 }]
+LOCATION 6 actor_count=136 patches=17 query_hash=a6c6830df50302d5c654b8dfb7e949f83b3373496cfc7057a451961b6962e4d5
+FAIL loc7 55.0 expected=24 actual=21 missing=[{ "id": "T:20261227:22", "distance": 54.0561492949809 }, { "id": "T:20261227:23", "distance": 54.2515202954591 }, { "id": "T:20261227:24", "distance": 54.8803384238336 }]
+FAIL loc7 55.0 renderer exact sorted limit
+FAIL loc7 60.0 expected=35 actual=27 missing=[{ "id": "T:20261227:22", "distance": 54.0561492949809 }, { "id": "T:20261227:23", "distance": 54.2515202954591 }, { "id": "T:20261227:24", "distance": 54.8803384238336 }]
+FAIL loc7 60.0 renderer exact sorted limit
+FAIL loc7 180.0 expected=51 actual=39 missing=[{ "id": "T:20261227:22", "distance": 54.0561492949809 }, { "id": "T:20261227:23", "distance": 54.2515202954591 }, { "id": "T:20261227:24", "distance": 54.8803384238336 }]
+FAIL loc7 180.0 renderer exact sorted limit
+FAIL loc7 450.0 expected=75 actual=55 missing=[{ "id": "T:20261227:22", "distance": 54.0561492949809 }, { "id": "T:20261227:23", "distance": 54.2515202954591 }, { "id": "T:20261227:24", "distance": 54.8803384238336 }]
+FAIL loc7 450.0 renderer exact sorted limit
+FAIL loc7 650.0 expected=111 actual=83 missing=[{ "id": "T:20261227:22", "distance": 54.0561492949809 }, { "id": "T:20261227:23", "distance": 54.2515202954591 }, { "id": "T:20261227:24", "distance": 54.8803384238336 }]
+FAIL loc7 650.0 renderer exact sorted limit
+FAIL restored loc7 650.0 expected=111 actual=83 missing=[{ "id": "T:20261227:22", "distance": 54.0561492949809 }, { "id": "T:20261227:23", "distance": 54.2515202954591 }, { "id": "T:20261227:24", "distance": 54.8803384238336 }]
+LOCATION 7 actor_count=136 patches=12 query_hash=4af33749173c671f759098f60e6a5b327a59a64bfc2cae06babb3035c20b3bf2
+FAIL loc8 650.0 expected=111 actual=110 missing=[{ "id": "T:20261227:98", "distance": 649.035282428947 }]
+FAIL restored loc8 650.0 expected=111 actual=110 missing=[{ "id": "T:20261227:98", "distance": 649.035282428947 }]
+LOCATION 8 actor_count=136 patches=7 query_hash=d61b56f196467c59ef381fde241312d86b59c3a1dedd0f7ad1d738c98941b570
+FAIL loc9 55.0 expected=27 actual=5 missing=[{ "id": "T:20261227:10", "distance": 13.2927605769348 }, { "id": "T:20261227:11", "distance": 13.2927605769348 }, { "id": "T:20261227:12", "distance": 13.2927605769348 }]
+FAIL loc9 55.0 renderer exact sorted limit
+FAIL loc9 60.0 expected=39 actual=6 missing=[{ "id": "T:20261227:10", "distance": 13.2927605769348 }, { "id": "T:20261227:11", "distance": 13.2927605769348 }, { "id": "T:20261227:12", "distance": 13.2927605769348 }]
+FAIL loc9 60.0 renderer exact sorted limit
+FAIL loc9 180.0 expected=51 actual=7 missing=[{ "id": "T:20261227:10", "distance": 13.2927605769348 }, { "id": "T:20261227:11", "distance": 13.2927605769348 }, { "id": "T:20261227:12", "distance": 13.2927605769348 }]
+FAIL loc9 180.0 renderer exact sorted limit
+FAIL loc9 450.0 expected=75 actual=9 missing=[{ "id": "T:20261227:10", "distance": 13.2927605769348 }, { "id": "T:20261227:11", "distance": 13.2927605769348 }, { "id": "T:20261227:12", "distance": 13.2927605769348 }]
+FAIL loc9 450.0 renderer exact sorted limit
+FAIL loc9 650.0 expected=111 actual=34 missing=[{ "id": "T:20261227:10", "distance": 13.2927605769348 }, { "id": "T:20261227:11", "distance": 13.2927605769348 }, { "id": "T:20261227:12", "distance": 13.2927605769348 }]
+FAIL loc9 650.0 renderer exact sorted limit
+FAIL restored loc9 650.0 expected=111 actual=34 missing=[{ "id": "T:20261227:10", "distance": 13.2927605769348 }, { "id": "T:20261227:11", "distance": 13.2927605769348 }, { "id": "T:20261227:12", "distance": 13.2927605769348 }]
+FAIL disk restored pole 650.0 expected=111 actual=34 missing=[{ "id": "T:20261227:10", "distance": 13.2927605769348 }, { "id": "T:20261227:11", "distance": 13.2927605769348 }, { "id": "T:20261227:12", "distance": 13.2927605769348 }]
+LOCATION 9 actor_count=136 patches=6 query_hash=965214ec5e91fdb03b16118e389f07e4156498cbeb74ce04dd87586769cffea6
+FAIL actual owner successful predation
+FAIL actual death and attack recorded once
+FAIL actual subsequent carcass meal conserves stock
+POLAR PREDATION distance=2.000000192559 attacks=0 deaths=0 feeding=0
+ANIMAL PROXIMITY actors=1360 checks=1546 FAILURES=58
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}

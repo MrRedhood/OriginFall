@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FLORA_PROFILE_TRUTH checks=2510 failures=0 totals={ "terrestrial_legacy": 50, "supplemental_revision_1": 8, "catalog_only": 211, "marine_candidate_only": 2, "crop_catalog": 22 } actionable=25 actions=31 later=2
