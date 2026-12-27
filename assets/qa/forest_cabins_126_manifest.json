@@ -1,0 +1,1573 @@
+{
+  "pack": "Forest Cabins 126",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001251",
+      "name": "Temperate Deciduous Forest Cabin",
+      "geometry_signature": "Log courses and cross gable portico",
+      "material": "shared forest cabin natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001251 Temperate Deciduous Forest Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001251_MASTER",
+          "triangles": 762,
+          "vertices": 1524
+        },
+        "R0": {
+          "object": "BLD-001251_R0",
+          "triangles": 666,
+          "vertices": 1332
+        },
+        "R1": {
+          "object": "BLD-001251_R1",
+          "triangles": 266,
+          "vertices": 532
+        },
+        "R2": {
+          "object": "BLD-001251_R2",
+          "triangles": 138,
+          "vertices": 276
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001251_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001251_damaged",
+          "triangles": 258
+        },
+        "ruined": {
+          "object": "BLD-001251_ruined",
+          "triangles": 96
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 666,
+          "vertices": 1332,
+          "materials": 1,
+          "min_meters": [
+            -3.180000066757202,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.180000066757202,
+            5.425000190734863,
+            3.9049999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fd363c2ba2d6b191e7b72f635a79fbb3da4ed2e966a37f6d49b4a1e914eb09b4"
+        },
+        "R1": {
+          "triangles": 266,
+          "vertices": 532,
+          "materials": 1,
+          "min_meters": [
+            -3.180000066757202,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.180000066757202,
+            5.425000190734863,
+            3.9049999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "33673c9e4f19e66441ea3731393ed6323271aa5c68717b55e3b1374f186ee3ad"
+        },
+        "R2": {
+          "triangles": 138,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -3.180000066757202,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.180000066757202,
+            5.329999923706055,
+            3.9049999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36670a309251dd98eb4df6b60e4aa12685ffaa227f257bf5588592f8cf55765e"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -3.180000066757202,
+            0.0,
+            -2.437999963760376
+          ],
+          "max_meters": [
+            3.180000066757202,
+            3.1112184524536133,
+            3.625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "778b04c05e4342d656cbcfe4209283a1831737bcb76421cb4d59ed2365f0f121"
+        },
+        "damaged": {
+          "triangles": 258,
+          "vertices": 520,
+          "materials": 1,
+          "min_meters": [
+            -3.180000066757202,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.180000066757202,
+            5.425000190734863,
+            3.9049999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1404149cbf1606695c4c0cf78d0b673c3c9ad748cb61494bc929139abb1a9d92"
+        },
+        "ruined": {
+          "triangles": 96,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -3.1649999618530273,
+            0.0,
+            -2.426500082015991
+          ],
+          "max_meters": [
+            3.1649999618530273,
+            1.0399999618530273,
+            2.426500082015991
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d469bf4962a18913babb6478ee0e7d4d4ece5702dad177fd559c7010c8863e0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001252",
+      "name": "Boreal Conifer Forest Cabin",
+      "geometry_signature": "High boreal ridge and west wing",
+      "material": "shared forest cabin natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001252 Boreal Conifer Forest Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001252_MASTER",
+          "triangles": 900,
+          "vertices": 1800
+        },
+        "R0": {
+          "object": "BLD-001252_R0",
+          "triangles": 804,
+          "vertices": 1608
+        },
+        "R1": {
+          "object": "BLD-001252_R1",
+          "triangles": 376,
+          "vertices": 752
+        },
+        "R2": {
+          "object": "BLD-001252_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001252_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001252_damaged",
+          "triangles": 392
+        },
+        "ruined": {
+          "object": "BLD-001252_ruined",
+          "triangles": 96
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 804,
+          "vertices": 1608,
+          "materials": 1,
+          "min_meters": [
+            -4.601600170135498,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            2.4800000190734863,
+            6.485000133514404,
+            3.6700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8011c6814d361f5e69851d61aca2b1841d47b483844d4c6947b2a9200926688a"
+        },
+        "R1": {
+          "triangles": 376,
+          "vertices": 752,
+          "materials": 1,
+          "min_meters": [
+            -4.591599941253662,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            2.4800000190734863,
+            6.485000133514404,
+            3.6700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31adbbb5013b27d3b0c3795955f62fe68b715b688e96418364b9d9bb61cac690"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -4.53000020980835,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            2.4800000190734863,
+            6.389999866485596,
+            3.6700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f9446b6de3c70a44039c5273dd238c6514c5c6c8b3e606f1eed217c10a71ee61"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -4.449364185333252,
+            0.0,
+            -2.703000068664551
+          ],
+          "max_meters": [
+            2.437999963760376,
+            3.071218490600586,
+            2.703000068664551
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a4b3392a0a5e2363909cc9ad070dd4916c61c75dfe425a9411f140fb138d062f"
+        },
+        "damaged": {
+          "triangles": 392,
+          "vertices": 788,
+          "materials": 1,
+          "min_meters": [
+            -4.591599941253662,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            2.4800000190734863,
+            6.485000133514404,
+            3.6700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6238757758888eef91a19cbf2156585b16cf01027f5a6387f4493f6c78c8b63c"
+        },
+        "ruined": {
+          "triangles": 96,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -2.426500082015991,
+            0.0,
+            -2.6902499198913574
+          ],
+          "max_meters": [
+            2.426500082015991,
+            1.149999976158142,
+            2.6902499198913574
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f025edd0c6e5ca9792d869e7ab6c9a8de9c2016ef597c187451b98489393975a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001253",
+      "name": "Tropical Rainforest Forest Cabin",
+      "geometry_signature": "Raised palm hip with open landing",
+      "material": "shared forest cabin natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001253 Tropical Rainforest Forest Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001253_MASTER",
+          "triangles": 552,
+          "vertices": 1106
+        },
+        "R0": {
+          "object": "BLD-001253_R0",
+          "triangles": 552,
+          "vertices": 1106
+        },
+        "R1": {
+          "object": "BLD-001253_R1",
+          "triangles": 232,
+          "vertices": 466
+        },
+        "R2": {
+          "object": "BLD-001253_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001253_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001253_damaged",
+          "triangles": 239
+        },
+        "ruined": {
+          "object": "BLD-001253_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 552,
+          "vertices": 1106,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.25
+          ],
+          "max_meters": [
+            3.190000057220459,
+            5.659253120422363,
+            4.480000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7f7e0bf971b31f50d97e60e2d601fe85fde8f46154c5a9c70103baa0f1a51428"
+        },
+        "R1": {
+          "triangles": 232,
+          "vertices": 466,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.25
+          ],
+          "max_meters": [
+            3.190000057220459,
+            5.659253120422363,
+            4.21999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b7f56f78c5c8906d84bdb42d12bc04db53631a6c44b5380c424f046bed829dba"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.25
+          ],
+          "max_meters": [
+            3.190000057220459,
+            5.659253120422363,
+            4.119999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd9d40fc0104b72e0b1bb5ea065107e41a8a78c44233fc6b7803ba62f71c15ca"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.9993643760681152,
+            0.0,
+            -2.1947455406188965
+          ],
+          "max_meters": [
+            2.9939303398132324,
+            3.891218423843384,
+            2.2023940086364746
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f443e309d522f80e25d9b6bee29b55c796c1274a03f45ae6444fc85a40b8e127"
+        },
+        "damaged": {
+          "triangles": 239,
+          "vertices": 479,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.25
+          ],
+          "max_meters": [
+            3.190000057220459,
+            5.659253120422363,
+            4.21999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5a59ea7581dd75967102f4270a999be520bc40dd4c44eb28d2f19137e9345ef"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.7829999923706055,
+            0.0,
+            -1.878999948501587
+          ],
+          "max_meters": [
+            2.6679999828338623,
+            0.6200000047683716,
+            1.8279999494552612
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c3329233d0e6cf8b12e096d47992aaa1fa4195748abab7347d10e1df8b684a71"
+        }
+      }
+    },
+    {
+      "id": "BLD-001254",
+      "name": "Monsoon Forest Forest Cabin",
+      "geometry_signature": "Wide tiled hip and full veranda",
+      "material": "shared forest cabin natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001254 Monsoon Forest Forest Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001254_MASTER",
+          "triangles": 304,
+          "vertices": 610
+        },
+        "R0": {
+          "object": "BLD-001254_R0",
+          "triangles": 304,
+          "vertices": 610
+        },
+        "R1": {
+          "object": "BLD-001254_R1",
+          "triangles": 192,
+          "vertices": 386
+        },
+        "R2": {
+          "object": "BLD-001254_R2",
+          "triangles": 104,
+          "vertices": 210
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001254_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001254_damaged",
+          "triangles": 211
+        },
+        "ruined": {
+          "object": "BLD-001254_ruined",
+          "triangles": 96
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 304,
+          "vertices": 610,
+          "materials": 1,
+          "min_meters": [
+            -3.3919999599456787,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            3.3919999599456787,
+            5.5723419189453125,
+            3.7699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4acf42ab5e47ae46bdbb95d4858b3be3b457bb5faf05fea2c33aea5733e08295"
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 386,
+          "materials": 1,
+          "min_meters": [
+            -3.3919999599456787,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            3.3919999599456787,
+            5.5723419189453125,
+            3.7699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65f7dfc83e94094e49ae558234b16b058745d97606fa9e4d225ec5ba15e18a18"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 210,
+          "materials": 1,
+          "min_meters": [
+            -3.3919999599456787,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            3.3919999599456787,
+            5.559999942779541,
+            3.7699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "296bc502693b7228e9c867eaac967149ea12c95a676d952bb639309868bdafbb"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -3.3919999599456787,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            3.3919999599456787,
+            3.4012184143066406,
+            3.575000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8837d9c3ecfc7bf5f5afeb9f7ac3705c9c6208cbd23097ad9f01e39329a10879"
+        },
+        "damaged": {
+          "triangles": 211,
+          "vertices": 423,
+          "materials": 1,
+          "min_meters": [
+            -3.3919999599456787,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            3.3919999599456787,
+            5.559999942779541,
+            3.7699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3fef05e68f23be8dcdbed991cfa3eb3dec7adc780dd851fdec17240b4a5110fb"
+        },
+        "ruined": {
+          "triangles": 96,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -3.375999927520752,
+            0.0,
+            -2.3737499713897705
+          ],
+          "max_meters": [
+            3.375999927520752,
+            1.2799999713897705,
+            2.3737499713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f85619ae6576fc1be776b5f74881f5841ff323e9616c7c0064d0f0fd86f1fc6b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001255",
+      "name": "Bamboo Grove Forest Cabin",
+      "geometry_signature": "Slatted gable on short piers",
+      "material": "shared forest cabin natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001255 Bamboo Grove Forest Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001255_MASTER",
+          "triangles": 764,
+          "vertices": 1528
+        },
+        "R0": {
+          "object": "BLD-001255_R0",
+          "triangles": 764,
+          "vertices": 1528
+        },
+        "R1": {
+          "object": "BLD-001255_R1",
+          "triangles": 264,
+          "vertices": 528
+        },
+        "R2": {
+          "object": "BLD-001255_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001255_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001255_damaged",
+          "triangles": 260
+        },
+        "ruined": {
+          "object": "BLD-001255_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 764,
+          "vertices": 1528,
+          "materials": 1,
+          "min_meters": [
+            -2.640000104904175,
+            0.0,
+            -2.0299999713897705
+          ],
+          "max_meters": [
+            2.640000104904175,
+            4.730983734130859,
+            4.230000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b4058fbd3b8c9c60b1866a74214ed3897a4dccf56d459ad2a5d4b6017e816c4"
+        },
+        "R1": {
+          "triangles": 264,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -2.640000104904175,
+            0.0,
+            -2.0299999713897705
+          ],
+          "max_meters": [
+            2.640000104904175,
+            4.724052906036377,
+            3.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc58b5a0ec9cd5c626883bf4df9be2fcdc4d9dfd84f6e78163d7ef4ec9cc6e9c"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -2.640000104904175,
+            0.0,
+            -2.0299999713897705
+          ],
+          "max_meters": [
+            2.640000104904175,
+            4.740744113922119,
+            3.869999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "082581645c9fa4a9487895c0c60b8068a1cefedc1e1ec84f004778ceb6a8a7b0"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.4993643760681152,
+            0.0,
+            -1.9447455406188965
+          ],
+          "max_meters": [
+            2.4939303398132324,
+            3.3412184715270996,
+            1.9523941278457642
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56e00ed0af28a2ef46e969fe3d6c04f9b6fe3652cbd3dd61c6507664a0dfa3cb"
+        },
+        "damaged": {
+          "triangles": 260,
+          "vertices": 522,
+          "materials": 1,
+          "min_meters": [
+            -2.640000104904175,
+            0.0,
+            -2.0299999713897705
+          ],
+          "max_meters": [
+            2.640000104904175,
+            4.6299943923950195,
+            3.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "19ed06a83434ae9e71c269d175888ac0210e9186ff4734d174e7a299a4ff06f5"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.322999954223633,
+            0.0,
+            -1.6690000295639038
+          ],
+          "max_meters": [
+            2.3005778789520264,
+            0.6200000047683716,
+            1.6330000162124634
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fe4d272688371c6ee4327c4b65a7eee37e120e8cc87a0c0f3efd972fceccac97"
+        }
+      }
+    },
+    {
+      "id": "BLD-001256",
+      "name": "Cloud Forest Forest Cabin",
+      "geometry_signature": "Tall hip with stepped east annex",
+      "material": "shared forest cabin natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001256 Cloud Forest Forest Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001256_MASTER",
+          "triangles": 536,
+          "vertices": 1076
+        },
+        "R0": {
+          "object": "BLD-001256_R0",
+          "triangles": 536,
+          "vertices": 1076
+        },
+        "R1": {
+          "object": "BLD-001256_R1",
+          "triangles": 312,
+          "vertices": 628
+        },
+        "R2": {
+          "object": "BLD-001256_R2",
+          "triangles": 124,
+          "vertices": 252
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001256_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001256_damaged",
+          "triangles": 350
+        },
+        "ruined": {
+          "object": "BLD-001256_ruined",
+          "triangles": 96
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 536,
+          "vertices": 1076,
+          "materials": 1,
+          "min_meters": [
+            -2.703000068664551,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            4.851600170135498,
+            6.34499979019165,
+            3.2699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f282ef2070452297d1f079e457bde9e716ceec8529a10681fe7cb6524cf6bc6d"
+        },
+        "R1": {
+          "triangles": 312,
+          "vertices": 628,
+          "materials": 1,
+          "min_meters": [
+            -2.703000068664551,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            4.841599941253662,
+            6.34499979019165,
+            3.2699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d78642e808f75aaa7aeb351fb7303b3e73726c49f71be82191e3ebebea859f3"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -2.703000068664551,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            4.75,
+            6.25,
+            3.2699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e2780e4541a08c73592c99c1361ecf949da0512d3228189fd8e5d657c912ebc4"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -2.703000068664551,
+            0.0,
+            -2.2790000438690186
+          ],
+          "max_meters": [
+            4.693930149078369,
+            3.631218433380127,
+            2.2790000438690186
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d58528cf80f433f2780f50ac82a7f40214434425730f502ac233d0adc255c24b"
+        },
+        "damaged": {
+          "triangles": 350,
+          "vertices": 702,
+          "materials": 1,
+          "min_meters": [
+            -2.703000068664551,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            4.841599941253662,
+            6.34499979019165,
+            3.2699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fe82511b86aa082093cbe3af2a26eb9b5f1e3b2b521719620617857ddd0c2f43"
+        },
+        "ruined": {
+          "triangles": 96,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -2.6902499198913574,
+            0.0,
+            -2.268249988555908
+          ],
+          "max_meters": [
+            2.6902499198913574,
+            1.3600000143051147,
+            2.268249988555908
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07e3f6e443a16b0f63b59a24ae0dffee3cfa7e5c8a9307a95752dd44e78b2f68"
+        }
+      }
+    },
+    {
+      "id": "BLD-001257",
+      "name": "Dry Woodland Forest Cabin",
+      "geometry_signature": "Low earthen walls and sun canopy",
+      "material": "shared forest cabin natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001257 Dry Woodland Forest Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001257_MASTER",
+          "triangles": 238,
+          "vertices": 478
+        },
+        "R0": {
+          "object": "BLD-001257_R0",
+          "triangles": 238,
+          "vertices": 478
+        },
+        "R1": {
+          "object": "BLD-001257_R1",
+          "triangles": 180,
+          "vertices": 362
+        },
+        "R2": {
+          "object": "BLD-001257_R2",
+          "triangles": 92,
+          "vertices": 186
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001257_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001257_damaged",
+          "triangles": 199
+        },
+        "ruined": {
+          "object": "BLD-001257_ruined",
+          "triangles": 96
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 238,
+          "vertices": 478,
+          "materials": 1,
+          "min_meters": [
+            -3.6040000915527344,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            3.6040000915527344,
+            3.6242213249206543,
+            3.4700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8cb1dd39f15eba0c6312b7a6fef88f3bf9f8af683cd496d03daf92549437942d"
+        },
+        "R1": {
+          "triangles": 180,
+          "vertices": 362,
+          "materials": 1,
+          "min_meters": [
+            -3.6040000915527344,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            3.6040000915527344,
+            3.621497869491577,
+            3.4700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "231552e19655d0c84ac86d922ea469f356746a5901b1a03ac40651cc4e88bc30"
+        },
+        "R2": {
+          "triangles": 92,
+          "vertices": 186,
+          "materials": 1,
+          "min_meters": [
+            -3.6040000915527344,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            3.6040000915527344,
+            3.619290351867676,
+            3.4700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fe27c84bd6797764f85816fd9a52f79b0a755cf45061584a988cdef0802df8ed"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -3.6040000915527344,
+            0.0,
+            -2.066999912261963
+          ],
+          "max_meters": [
+            3.6040000915527344,
+            2.761218547821045,
+            3.2750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f10b9e78b00e76e714cd759ff14c1454fc71dea10c422b4835a299226fb8664f"
+        },
+        "damaged": {
+          "triangles": 199,
+          "vertices": 399,
+          "materials": 1,
+          "min_meters": [
+            -3.6040000915527344,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            3.6040000915527344,
+            3.619290351867676,
+            3.4700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b2a20a4ab0be61e2e5f0d3a9164cd688e6242e1df2d5952177b1a5303aaa3b6b"
+        },
+        "ruined": {
+          "triangles": 96,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -3.5869998931884766,
+            0.0,
+            -2.0572500228881836
+          ],
+          "max_meters": [
+            3.5869998931884766,
+            0.9399999976158142,
+            2.0572500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac33831056c521322788ebd35537e38688f62753c8ea954f805e2760c727c75a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001258",
+      "name": "Flooded Forest Forest Cabin",
+      "geometry_signature": "High flood piles and deep thatch ridge",
+      "material": "shared forest cabin natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001258 Flooded Forest Forest Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001258_MASTER",
+          "triangles": 632,
+          "vertices": 1264
+        },
+        "R0": {
+          "object": "BLD-001258_R0",
+          "triangles": 632,
+          "vertices": 1264
+        },
+        "R1": {
+          "object": "BLD-001258_R1",
+          "triangles": 264,
+          "vertices": 528
+        },
+        "R2": {
+          "object": "BLD-001258_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001258_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001258_damaged",
+          "triangles": 260
+        },
+        "ruined": {
+          "object": "BLD-001258_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 632,
+          "vertices": 1264,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -2.880000114440918
+          ],
+          "max_meters": [
+            2.694999933242798,
+            6.480983734130859,
+            5.079999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8bf627c9de64607d241f201ec590ddaf1ce7d9c97cf202f9993f143cdb434194"
+        },
+        "R1": {
+          "triangles": 264,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -2.880000114440918
+          ],
+          "max_meters": [
+            2.694999933242798,
+            6.474052906036377,
+            4.820000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d665eeec04ec1de24e464bb1034fecb563172c430a0d2d472aa9617606fb01a"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -2.880000114440918
+          ],
+          "max_meters": [
+            2.694999933242798,
+            6.490744113922119,
+            4.71999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8544a4bd3aa22b21e74cea698eb01f3a45f53b5ea8228ff96f1e2ffc37bc1b3e"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.5493643283843994,
+            0.0,
+            -2.794745683670044
+          ],
+          "max_meters": [
+            2.5439302921295166,
+            4.491218566894531,
+            2.802394151687622
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b350872946d67eda668a2e2014402cea709b15727a170a7f3a2c2190fb26bc2"
+        },
+        "damaged": {
+          "triangles": 260,
+          "vertices": 522,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -2.880000114440918
+          ],
+          "max_meters": [
+            2.694999933242798,
+            6.3799943923950195,
+            4.820000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06d3d8fa7a1bc20e6d98b464f668bad5731e358989f37c327237d607a52061ef"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.36899995803833,
+            0.0,
+            -2.382999897003174
+          ],
+          "max_meters": [
+            2.330577850341797,
+            0.6200000047683716,
+            2.2960000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "50a87f155bc709f3a7294124b85fac267564cd71530d7f422b1ede9e84b6ad5f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001259",
+      "name": "Mountain Forest Forest Cabin",
+      "geometry_signature": "Stone podium with cross gable and stack",
+      "material": "shared forest cabin natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001259 Mountain Forest Forest Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001259_MASTER",
+          "triangles": 774,
+          "vertices": 1548
+        },
+        "R0": {
+          "object": "BLD-001259_R0",
+          "triangles": 678,
+          "vertices": 1356
+        },
+        "R1": {
+          "object": "BLD-001259_R1",
+          "triangles": 278,
+          "vertices": 556
+        },
+        "R2": {
+          "object": "BLD-001259_R2",
+          "triangles": 150,
+          "vertices": 300
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001259_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001259_damaged",
+          "triangles": 270
+        },
+        "ruined": {
+          "object": "BLD-001259_ruined",
+          "triangles": 96
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 678,
+          "vertices": 1356,
+          "materials": 1,
+          "min_meters": [
+            -2.930000066757202,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            2.930000066757202,
+            6.795000076293945,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "37b01fd894ced8440f3e0b97ebc79689e2f79ea79f4bde9e9d935114cb7389ae"
+        },
+        "R1": {
+          "triangles": 278,
+          "vertices": 556,
+          "materials": 1,
+          "min_meters": [
+            -2.930000066757202,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            2.930000066757202,
+            6.795000076293945,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "160ff7ce98d96ee9795245e8ac65250b87d5487f7cd3f242026dbe95bc3f775f"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 300,
+          "materials": 1,
+          "min_meters": [
+            -2.930000066757202,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            2.930000066757202,
+            6.699999809265137,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1256b2de7430708bc7e1560040686531bf2bbb218b60201bb02248ab7d31b1df"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -2.9149999618530273,
+            0.0,
+            -2.5439999103546143
+          ],
+          "max_meters": [
+            2.9149999618530273,
+            3.5312185287475586,
+            3.7249999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "14abc1aaf796e22ac515f1da5a06ef4db118ef4e6f65488e6ee3550f6255f256"
+        },
+        "damaged": {
+          "triangles": 270,
+          "vertices": 544,
+          "materials": 1,
+          "min_meters": [
+            -2.930000066757202,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            2.930000066757202,
+            6.795000076293945,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4dfd1b1ff526a3a99ce25ffa07635bd5f2addc816b5c11a91fbfb853ab679769"
+        },
+        "ruined": {
+          "triangles": 96,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -2.901249885559082,
+            0.0,
+            -2.5320000648498535
+          ],
+          "max_meters": [
+            2.901249885559082,
+            1.5099999904632568,
+            2.5320000648498535
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c1ef9b2a1bf355444b1adedbc32602cfe0901876ce02edfb1ae8ce33adcaea5b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001260",
+      "name": "Fire-Adapted Woodland Forest Cabin",
+      "geometry_signature": "Masonry shell and metal roof annex",
+      "material": "shared forest cabin natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001260 Fire-Adapted Woodland Forest Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001260_MASTER",
+          "triangles": 576,
+          "vertices": 1152
+        },
+        "R0": {
+          "object": "BLD-001260_R0",
+          "triangles": 576,
+          "vertices": 1152
+        },
+        "R1": {
+          "object": "BLD-001260_R1",
+          "triangles": 364,
+          "vertices": 728
+        },
+        "R2": {
+          "object": "BLD-001260_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001260_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001260_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-001260_ruined",
+          "triangles": 96
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 576,
+          "vertices": 1152,
+          "materials": 1,
+          "min_meters": [
+            -3.130000114440918,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            5.2515997886657715,
+            5.135000228881836,
+            2.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e1baa703645cbbfe456179f4f58b40dcf8c3c7012237c840ca48ad2eebf5ed02"
+        },
+        "R1": {
+          "triangles": 364,
+          "vertices": 728,
+          "materials": 1,
+          "min_meters": [
+            -3.130000114440918,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            5.241600036621094,
+            5.135000228881836,
+            2.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a038a83183f1a7eac7d9b8e6366fe4fa11f18dd2a7a27decc4b45836f9bc9f58"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.130000114440918,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            5.179999828338623,
+            5.039999961853027,
+            2.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "30036a9d31a597e96aed118f3968debfd871df03e4c51c5cc358cfabed2053ad"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -3.127000093460083,
+            0.0,
+            -2.1730000972747803
+          ],
+          "max_meters": [
+            5.093930244445801,
+            3.2212185859680176,
+            2.1730000972747803
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce2652006fa6cc26a00a13d73541d93d4050137e27c4bb42a57ef129965fcee4"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 764,
+          "materials": 1,
+          "min_meters": [
+            -3.130000114440918,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            5.241600036621094,
+            5.135000228881836,
+            2.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "13bd5ee378abf515c0d175e257fea00bd4551a527a252a39eda036f1fdfc5747"
+        },
+        "ruined": {
+          "triangles": 96,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -3.1122500896453857,
+            0.0,
+            -2.162750005722046
+          ],
+          "max_meters": [
+            3.1122500896453857,
+            1.100000023841858,
+            2.162750005722046
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "243969a2cdbef54139e0a60b9cacb69c32f2a663a163ea8fd25de2a403199b5e"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "GALLERY_NON_OVERLAP 10 70 meshes reopened with packed atlas",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 20 x 18 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "a4d9a5cba6136533f8f3c95ed618ff592c264c1d",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": "BLD-001251\u2013001260",
+    "design_scope": "Exterior art only; biome-specific forest cabins, ground-contact pivot, no attached terrain or vegetation, varied material and silhouette. No real structural or hazard resistance certification, interiors, occupancy, or game implementation."
+  },
+  "map_atlas": {
+    "file": "Forest_Cabins_126_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001251": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001252": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001253": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001254": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001255": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001256": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001257": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001258": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001259": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001260": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
