@@ -1,0 +1,1573 @@
+{
+  "pack": "Oasis Family Houses 132",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001311",
+      "name": "Hot Sand Desert Oasis Family House",
+      "geometry_signature": "Oasis Family Houses \u2014 Hot Sand Desert / east lookout",
+      "material": "shared oasis family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001311 Hot Sand Desert Oasis Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001311_MASTER",
+          "triangles": 1670,
+          "vertices": 3342
+        },
+        "R0": {
+          "object": "BLD-001311_R0",
+          "triangles": 1178,
+          "vertices": 2358
+        },
+        "R1": {
+          "object": "BLD-001311_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001311_R2",
+          "triangles": 132,
+          "vertices": 264
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001311_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001311_damaged",
+          "triangles": 293
+        },
+        "ruined": {
+          "object": "BLD-001311_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1178,
+          "vertices": 2358,
+          "materials": 1,
+          "min_meters": [
+            -4.195000171661377,
+            0.0,
+            -3.200000047683716
+          ],
+          "max_meters": [
+            4.25,
+            6.581820487976074,
+            3.9049999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06a53695fb70ba15581920170f4400cb87c254517ed94f1270a70f165029a839"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -4.195000171661377,
+            0.0,
+            -3.200000047683716
+          ],
+          "max_meters": [
+            4.195000171661377,
+            6.581820487976074,
+            3.759999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a933ceffd9f7ffe60cc31f42f1f223120e180687684df94a327ffd6e7f57b003"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -4.126999855041504,
+            0.0,
+            -3.1050000190734863
+          ],
+          "max_meters": [
+            4.126999855041504,
+            5.590000152587891,
+            3.7200000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6069352185748ee21de583f6923b456eaa4754157f414d0d3ef28fecad00ac4"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -4.099999904632568,
+            0.0,
+            -3.1050000190734863
+          ],
+          "max_meters": [
+            4.099999904632568,
+            5.590000152587891,
+            3.680000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e7fb683cf22d012633b7b67830b8e637d627c93ab59b1a9d36bc87b3fae6a7f0"
+        },
+        "damaged": {
+          "triangles": 293,
+          "vertices": 587,
+          "materials": 1,
+          "min_meters": [
+            -4.195000171661377,
+            0.0,
+            -3.200000047683716
+          ],
+          "max_meters": [
+            4.195000171661377,
+            6.576293468475342,
+            3.759999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd981bb311196bdbe8aee3e50e2bd56add8ebfc93737b83507bd7cced17c6d29"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.099999904632568,
+            0.0,
+            -3.1050000190734863
+          ],
+          "max_meters": [
+            4.099999904632568,
+            0.8550000190734863,
+            2.9567174911499023
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f3c856ff3f1569af4c4181aa81ffaca883c8e9fa1d1efd3dff802c2ccf6779a9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001312",
+      "name": "Rocky Desert Oasis Family House",
+      "geometry_signature": "Oasis Family Houses \u2014 Rocky Desert / west stepped wing",
+      "material": "shared oasis family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001312 Rocky Desert Oasis Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001312_MASTER",
+          "triangles": 1670,
+          "vertices": 3342
+        },
+        "R0": {
+          "object": "BLD-001312_R0",
+          "triangles": 1178,
+          "vertices": 2358
+        },
+        "R1": {
+          "object": "BLD-001312_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001312_R2",
+          "triangles": 132,
+          "vertices": 264
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001312_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001312_damaged",
+          "triangles": 293
+        },
+        "ruined": {
+          "object": "BLD-001312_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1178,
+          "vertices": 2358,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -3.450000047683716
+          ],
+          "max_meters": [
+            3.950000047683716,
+            6.926611423492432,
+            4.15500020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ca84a05775f689e5adff4021ba865e960f61c4834aa1bd469472b1dd503166f2"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -3.450000047683716
+          ],
+          "max_meters": [
+            3.8949999809265137,
+            6.923502445220947,
+            4.010000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f6f13bc4300eb97c047c409fa8473501b520c9e0b78fb31e4867319d8cb6f30"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -3.3550000190734863
+          ],
+          "max_meters": [
+            3.799999952316284,
+            5.940000057220459,
+            3.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8af9112e99ffd01eba6c270722b3bb5efc0965cb821b1b048944d36d885a83a"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -3.3550000190734863
+          ],
+          "max_meters": [
+            3.799999952316284,
+            5.940000057220459,
+            3.930000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5ee3b5931f0640265effd51b31905ed8aa48e2a6cc8a4387aceaaecc0f4e48a0"
+        },
+        "damaged": {
+          "triangles": 293,
+          "vertices": 587,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -3.450000047683716
+          ],
+          "max_meters": [
+            3.8949999809265137,
+            6.923502445220947,
+            4.010000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6843ee9532b0165ac5083024e3ef41e954ad63e7cf3bb85e1503110a65e165a0"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -3.3550000190734863
+          ],
+          "max_meters": [
+            3.799999952316284,
+            0.8550000190734863,
+            3.2067174911499023
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb4a4bbd6045aa2c146c6a98c31ddf5e83108caeb720e8a2003eb0f524dd27b6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001313",
+      "name": "Cold Desert Oasis Family House",
+      "geometry_signature": "Oasis Family Houses \u2014 Cold Desert / paired pitches",
+      "material": "shared oasis family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001313 Cold Desert Oasis Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001313_MASTER",
+          "triangles": 1766,
+          "vertices": 3534
+        },
+        "R0": {
+          "object": "BLD-001313_R0",
+          "triangles": 1226,
+          "vertices": 2454
+        },
+        "R1": {
+          "object": "BLD-001313_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001313_R2",
+          "triangles": 132,
+          "vertices": 264
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001313_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001313_damaged",
+          "triangles": 293
+        },
+        "ruined": {
+          "object": "BLD-001313_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1226,
+          "vertices": 2454,
+          "materials": 1,
+          "min_meters": [
+            -4.494999885559082,
+            0.0,
+            -3.299999952316284
+          ],
+          "max_meters": [
+            4.550000190734863,
+            6.6294026374816895,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c4622f868dee62927cd48fe7b8265595a311a0910fbce58265ff7d37662decd8"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -4.494999885559082,
+            0.0,
+            -3.299999952316284
+          ],
+          "max_meters": [
+            4.494999885559082,
+            6.6294026374816895,
+            3.859999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ecf443871641e35c6ff3a60fc3420da48796be0ba30807b0ac26521906b75f5"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -4.400000095367432,
+            0.0,
+            -3.2049999237060547
+          ],
+          "max_meters": [
+            4.400000095367432,
+            5.639999866485596,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60ca7d8278a188b2b762dccefdff9540696b5c814d1b574deb5efe0157dbf577"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -4.400000095367432,
+            0.0,
+            -3.2049999237060547
+          ],
+          "max_meters": [
+            4.400000095367432,
+            5.639999866485596,
+            3.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02ab0a2d6de65af973a4b2359227151e494db54404a696a2097738e2333c5f8c"
+        },
+        "damaged": {
+          "triangles": 293,
+          "vertices": 587,
+          "materials": 1,
+          "min_meters": [
+            -4.494999885559082,
+            0.0,
+            -3.299999952316284
+          ],
+          "max_meters": [
+            4.494999885559082,
+            6.6294026374816895,
+            3.859999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0919dbefa2fface58fb17cf834927f6e072005a0709eba686c606e4246e10c86"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.400000095367432,
+            0.0,
+            -3.2049999237060547
+          ],
+          "max_meters": [
+            4.400000095367432,
+            0.8550000190734863,
+            3.0567173957824707
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d31d5f40b5b3fac56e782629fc881d19c5f81909d69471894d1669475291cd42"
+        }
+      }
+    },
+    {
+      "id": "BLD-001314",
+      "name": "Salt Desert Oasis Family House",
+      "geometry_signature": "Oasis Family Houses \u2014 Salt Desert / lime parapet",
+      "material": "shared oasis family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001314 Salt Desert Oasis Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001314_MASTER",
+          "triangles": 1728,
+          "vertices": 3456
+        },
+        "R0": {
+          "object": "BLD-001314_R0",
+          "triangles": 1200,
+          "vertices": 2400
+        },
+        "R1": {
+          "object": "BLD-001314_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001314_R2",
+          "triangles": 132,
+          "vertices": 264
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001314_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001314_damaged",
+          "triangles": 288
+        },
+        "ruined": {
+          "object": "BLD-001314_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1200,
+          "vertices": 2400,
+          "materials": 1,
+          "min_meters": [
+            -4.795000076293945,
+            0.0,
+            -3.1500000953674316
+          ],
+          "max_meters": [
+            4.849999904632568,
+            5.369999885559082,
+            3.8550000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6612d87f6e18eedab2e1cad74520d2b8825c9df46559db85e9bf5fb639043c9"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -4.795000076293945,
+            0.0,
+            -3.1500000953674316
+          ],
+          "max_meters": [
+            4.795000076293945,
+            5.369999885559082,
+            3.7100000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5850fec0d2856353f58c7da5f9adf5142f07e0f3e72bc8214d3408559bbdc96"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -4.699999809265137,
+            0.0,
+            -3.055000066757202
+          ],
+          "max_meters": [
+            4.699999809265137,
+            5.340000152587891,
+            3.6700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2591068e223912130ff661221b4f7044f1b24dc4992c05621b8ae09eac605049"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -4.699999809265137,
+            0.0,
+            -3.055000066757202
+          ],
+          "max_meters": [
+            4.699999809265137,
+            5.340000152587891,
+            3.630000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fdcd3f7fd37fa656b0d35ea5f2ab2c6ce56746508bcb59539cf74be025806c92"
+        },
+        "damaged": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -4.795000076293945,
+            0.0,
+            -3.1500000953674316
+          ],
+          "max_meters": [
+            4.795000076293945,
+            5.369999885559082,
+            3.7100000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ba8d22b89cb5ac4da31c4a7d9bf1f5daef59461ccac87c9571e9c20202534b7"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.699999809265137,
+            0.0,
+            -3.055000066757202
+          ],
+          "max_meters": [
+            4.699999809265137,
+            0.8550000190734863,
+            2.906717300415039
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07505ceeed4046a44b70f9872c70a9b6867a4ddc82e15f78034f37f461b2fd79"
+        }
+      }
+    },
+    {
+      "id": "BLD-001315",
+      "name": "Oasis Margin Oasis Family House",
+      "geometry_signature": "Oasis Family Houses \u2014 Oasis Margin / shaded arcade",
+      "material": "shared oasis family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001315 Oasis Margin Oasis Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001315_MASTER",
+          "triangles": 1718,
+          "vertices": 3438
+        },
+        "R0": {
+          "object": "BLD-001315_R0",
+          "triangles": 1202,
+          "vertices": 2406
+        },
+        "R1": {
+          "object": "BLD-001315_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001315_R2",
+          "triangles": 132,
+          "vertices": 264
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001315_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001315_damaged",
+          "triangles": 293
+        },
+        "ruined": {
+          "object": "BLD-001315_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1202,
+          "vertices": 2406,
+          "materials": 1,
+          "min_meters": [
+            -4.34499979019165,
+            0.0,
+            -3.5
+          ],
+          "max_meters": [
+            4.400000095367432,
+            6.833147048950195,
+            4.204999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "841fba85966e787fb491f12aae3e276f4e84bf24c75e480f0ff8c99474c22823"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -4.34499979019165,
+            0.0,
+            -3.5
+          ],
+          "max_meters": [
+            4.34499979019165,
+            6.833147048950195,
+            4.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d0ce97122fd37f32f73539ecadc5a6bc46685ff6b31ec2d628044094350fba4"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -4.272500038146973,
+            0.0,
+            -3.4049999713897705
+          ],
+          "max_meters": [
+            4.272500038146973,
+            5.840000152587891,
+            4.019999980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c5966fb222ff1530ba35ddf560ce2a1b66ca66d2ea3d72d46220311a6993a401"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -4.25,
+            0.0,
+            -3.4049999713897705
+          ],
+          "max_meters": [
+            4.25,
+            5.840000152587891,
+            3.9800000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "acdb7bd627591616906b935cd17e2e97c4ac75ff3bb8b9eebde23e9525ee276d"
+        },
+        "damaged": {
+          "triangles": 293,
+          "vertices": 587,
+          "materials": 1,
+          "min_meters": [
+            -4.34499979019165,
+            0.0,
+            -3.5
+          ],
+          "max_meters": [
+            4.34499979019165,
+            6.831291675567627,
+            4.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a4eb3dffa43490782028d17b5dd4ac8da99212a45b12829a07d1e2f3bcf409fc"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.25,
+            0.0,
+            -3.4049999713897705
+          ],
+          "max_meters": [
+            4.25,
+            0.8550000190734863,
+            3.2567174434661865
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a666a7c2d10598485f68bff743058132231b3b407010c61e63041df1da67785"
+        }
+      }
+    },
+    {
+      "id": "BLD-001316",
+      "name": "Wadi Terrace Oasis Family House",
+      "geometry_signature": "Oasis Family Houses \u2014 Wadi Terrace / terrace tower",
+      "material": "shared oasis family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001316 Wadi Terrace Oasis Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001316_MASTER",
+          "triangles": 1776,
+          "vertices": 3552
+        },
+        "R0": {
+          "object": "BLD-001316_R0",
+          "triangles": 1224,
+          "vertices": 2448
+        },
+        "R1": {
+          "object": "BLD-001316_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001316_R2",
+          "triangles": 132,
+          "vertices": 264
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001316_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001316_damaged",
+          "triangles": 288
+        },
+        "ruined": {
+          "object": "BLD-001316_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1224,
+          "vertices": 2448,
+          "materials": 1,
+          "min_meters": [
+            -4.644999980926514,
+            0.0,
+            -3.3499999046325684
+          ],
+          "max_meters": [
+            4.699999809265137,
+            5.619999885559082,
+            4.054999828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5c2bb2e89e225608bccb6b7180dd52d7da615278f1b738830bc61592bbde410"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -4.644999980926514,
+            0.0,
+            -3.3499999046325684
+          ],
+          "max_meters": [
+            4.644999980926514,
+            5.619999885559082,
+            3.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8b35a481d1e54edfdc7e7e73d930da164df15fca7f96b93bbced139c79fbd81e"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -4.550000190734863,
+            0.0,
+            -3.255000114440918
+          ],
+          "max_meters": [
+            4.550000190734863,
+            5.590000152587891,
+            3.869999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39522661e2046be9d4e0cb0163dacb601929fe7532916de5605f5b60c02c7e16"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -4.550000190734863,
+            0.0,
+            -3.255000114440918
+          ],
+          "max_meters": [
+            4.550000190734863,
+            5.590000152587891,
+            3.8299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6dc46529f659b5a5481947676c924015d2d58f14f6b85c15ff182a06674f9d02"
+        },
+        "damaged": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -4.644999980926514,
+            0.0,
+            -3.3499999046325684
+          ],
+          "max_meters": [
+            4.644999980926514,
+            5.619999885559082,
+            3.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dbd0ff90196df7dc0846a2e678d77acc2efb1300006826703e95b4ebcdc4a877"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.550000190734863,
+            0.0,
+            -3.255000114440918
+          ],
+          "max_meters": [
+            4.550000190734863,
+            0.8550000190734863,
+            3.106717348098755
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "169324e1cf9b6f6878e2c4a97305a75c55edff55c93949043c2fb0b58b160101"
+        }
+      }
+    },
+    {
+      "id": "BLD-001317",
+      "name": "Semi-Arid Steppe Oasis Family House",
+      "geometry_signature": "Oasis Family Houses \u2014 Semi-Arid Steppe / low spread",
+      "material": "shared oasis family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001317 Semi-Arid Steppe Oasis Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001317_MASTER",
+          "triangles": 1790,
+          "vertices": 3582
+        },
+        "R0": {
+          "object": "BLD-001317_R0",
+          "triangles": 1238,
+          "vertices": 2478
+        },
+        "R1": {
+          "object": "BLD-001317_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001317_R2",
+          "triangles": 132,
+          "vertices": 264
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001317_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001317_damaged",
+          "triangles": 293
+        },
+        "ruined": {
+          "object": "BLD-001317_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1238,
+          "vertices": 2478,
+          "materials": 1,
+          "min_meters": [
+            -5.195000171661377,
+            0.0,
+            -3.049999952316284
+          ],
+          "max_meters": [
+            5.25,
+            6.1946611404418945,
+            3.755000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0cef54cf4ed45b85cb2426c4d5b7e66e722d8550ccc730bf355faa2b0cb8927b"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -5.195000171661377,
+            0.0,
+            -3.049999952316284
+          ],
+          "max_meters": [
+            5.195000171661377,
+            6.194661617279053,
+            3.609999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3c96037402ceda1b577d34583027dfc7428779f0417bf1c719be0777a769d8f"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -5.099999904632568,
+            0.0,
+            -2.9549999237060547
+          ],
+          "max_meters": [
+            5.099999904632568,
+            5.199999809265137,
+            3.569999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85f34f7b64918bd8aa89476eb77a8ee583f98ead07bfdcb0990d50f298a32393"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -5.099999904632568,
+            0.0,
+            -2.9549999237060547
+          ],
+          "max_meters": [
+            5.099999904632568,
+            5.199999809265137,
+            3.5299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48a10a85b9296e81c3cd5cc73bb832d6eef056838a7b30e23d9c004fd4211cfe"
+        },
+        "damaged": {
+          "triangles": 293,
+          "vertices": 587,
+          "materials": 1,
+          "min_meters": [
+            -5.195000171661377,
+            0.0,
+            -3.049999952316284
+          ],
+          "max_meters": [
+            5.195000171661377,
+            6.194661617279053,
+            3.609999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ffc51481d8f13f7833117705aef6a8a30c2aace8162bd8c3c0f212c3341ae938"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -5.099999904632568,
+            0.0,
+            -2.9549999237060547
+          ],
+          "max_meters": [
+            5.099999904632568,
+            0.8550000190734863,
+            2.8067173957824707
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c06ade2926a045291ec5da18cd1d349ca7483611c0d445bae288af3fc91c123"
+        }
+      }
+    },
+    {
+      "id": "BLD-001318",
+      "name": "High Plateau Oasis Family House",
+      "geometry_signature": "Oasis Family Houses \u2014 High Plateau / high ridge",
+      "material": "shared oasis family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001318 High Plateau Oasis Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001318_MASTER",
+          "triangles": 1682,
+          "vertices": 3366
+        },
+        "R0": {
+          "object": "BLD-001318_R0",
+          "triangles": 1190,
+          "vertices": 2382
+        },
+        "R1": {
+          "object": "BLD-001318_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001318_R2",
+          "triangles": 132,
+          "vertices": 264
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001318_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001318_damaged",
+          "triangles": 293
+        },
+        "ruined": {
+          "object": "BLD-001318_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1190,
+          "vertices": 2382,
+          "materials": 1,
+          "min_meters": [
+            -3.944999933242798,
+            0.0,
+            -3.4000000953674316
+          ],
+          "max_meters": [
+            4.0,
+            7.101617336273193,
+            4.105000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40333a886cdff655965b3dc9f17383557367979a605fea844a6c3fd1e5b529ce"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -3.944999933242798,
+            0.0,
+            -3.4000000953674316
+          ],
+          "max_meters": [
+            3.944999933242798,
+            7.101617336273193,
+            3.9600000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "52c8c475fbc7ffbe8ca1588914a677f59beaa133a8c893dc6ee8028f5bb4dfee"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.8499999046325684,
+            0.0,
+            -3.305000066757202
+          ],
+          "max_meters": [
+            3.8499999046325684,
+            6.110000133514404,
+            3.9200000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf6dee2df27235ca9b7418c6a9add3d27ce7a7fb42fc3f2732ed0cfa7782f300"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.8499999046325684,
+            0.0,
+            -3.305000066757202
+          ],
+          "max_meters": [
+            3.8499999046325684,
+            6.110000133514404,
+            3.880000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fe2271c6d74a3a0a45a626b3e50c213138213ab066e31d5be3c423ca31e38f77"
+        },
+        "damaged": {
+          "triangles": 293,
+          "vertices": 587,
+          "materials": 1,
+          "min_meters": [
+            -3.944999933242798,
+            0.0,
+            -3.4000000953674316
+          ],
+          "max_meters": [
+            3.944999933242798,
+            7.101617336273193,
+            3.9600000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eba602e57db229e042e05b441859539d2bf408ced0f619eb3c673c4683ccd3f5"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.8499999046325684,
+            0.0,
+            -3.305000066757202
+          ],
+          "max_meters": [
+            3.8499999046325684,
+            0.8550000190734863,
+            3.156717300415039
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4486f28ed1ab76c905a7464e0d739c29b74c2d36c1c5fdacd8af755bfb606c2b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001319",
+      "name": "Coastal Arid Oasis Family House",
+      "geometry_signature": "Oasis Family Houses \u2014 Coastal Arid / coastal gallery",
+      "material": "shared oasis family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001319 Coastal Arid Oasis Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001319_MASTER",
+          "triangles": 1778,
+          "vertices": 3558
+        },
+        "R0": {
+          "object": "BLD-001319_R0",
+          "triangles": 1238,
+          "vertices": 2478
+        },
+        "R1": {
+          "object": "BLD-001319_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001319_R2",
+          "triangles": 132,
+          "vertices": 264
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001319_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001319_damaged",
+          "triangles": 293
+        },
+        "ruined": {
+          "object": "BLD-001319_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1238,
+          "vertices": 2478,
+          "materials": 1,
+          "min_meters": [
+            -4.545000076293945,
+            0.0,
+            -3.25
+          ],
+          "max_meters": [
+            4.599999904632568,
+            6.513304710388184,
+            3.9549999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d54ff5fb61d13155708f14a546ce6fb1e657103afd12f3b35d5a80abc740cd7"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -4.545000076293945,
+            0.0,
+            -3.25
+          ],
+          "max_meters": [
+            4.545000076293945,
+            6.513304710388184,
+            3.809999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a07bd044e8cd5f7b30b894f55484e22bf359bc17aa57f8390a5dbca5d7c39559"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -4.4664998054504395,
+            0.0,
+            -3.1549999713897705
+          ],
+          "max_meters": [
+            4.4664998054504395,
+            5.519999980926514,
+            3.7699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "66dfcd0b45559f6f8ed1dfdcd463e448e192c5d951fb6134dbba59d393135b23"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -4.449999809265137,
+            0.0,
+            -3.1549999713897705
+          ],
+          "max_meters": [
+            4.449999809265137,
+            5.519999980926514,
+            3.7300000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02e494d1ef22eb81450f6a75bfd2da79518e2a71af2cd525e9626d4409725f16"
+        },
+        "damaged": {
+          "triangles": 293,
+          "vertices": 587,
+          "materials": 1,
+          "min_meters": [
+            -4.545000076293945,
+            0.0,
+            -3.25
+          ],
+          "max_meters": [
+            4.545000076293945,
+            6.511880874633789,
+            3.809999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc61191c22fe32a58bb646058c1954f0217f21ba1297585c23b42e078007a44b"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.449999809265137,
+            0.0,
+            -3.1549999713897705
+          ],
+          "max_meters": [
+            4.449999809265137,
+            0.8550000190734863,
+            3.0067174434661865
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f87353d0bbd4a715f7731418895823531889ae755a2bd6ca80e3f24370660231"
+        }
+      }
+    },
+    {
+      "id": "BLD-001320",
+      "name": "Desert Mountain Oasis Family House",
+      "geometry_signature": "Oasis Family Houses \u2014 Desert Mountain / mountain end block",
+      "material": "shared oasis family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001320 Desert Mountain Oasis Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001320_MASTER",
+          "triangles": 1670,
+          "vertices": 3342
+        },
+        "R0": {
+          "object": "BLD-001320_R0",
+          "triangles": 1178,
+          "vertices": 2358
+        },
+        "R1": {
+          "object": "BLD-001320_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001320_R2",
+          "triangles": 132,
+          "vertices": 264
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001320_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001320_damaged",
+          "triangles": 293
+        },
+        "ruined": {
+          "object": "BLD-001320_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1178,
+          "vertices": 2358,
+          "materials": 1,
+          "min_meters": [
+            -4.144999980926514,
+            0.0,
+            -3.549999952316284
+          ],
+          "max_meters": [
+            4.199999809265137,
+            7.164367198944092,
+            4.255000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "99ce9da02ac062dd8df036b3754aef42a8251b04e00547cb5dfab222468da650"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -4.144999980926514,
+            0.0,
+            -3.549999952316284
+          ],
+          "max_meters": [
+            4.144999980926514,
+            7.164367198944092,
+            4.110000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b46180ccd9951985073c9ca4a0aaab9371ef9ae6b7a0b3fce4ee2912ca16a680"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -4.050000190734863,
+            0.0,
+            -3.4549999237060547
+          ],
+          "max_meters": [
+            4.050000190734863,
+            6.170000076293945,
+            4.070000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "236e09230300a76997b35b9b8a1ac9b84b18ac2a6f20e0f387e54821d3270260"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -4.050000190734863,
+            0.0,
+            -3.4549999237060547
+          ],
+          "max_meters": [
+            4.050000190734863,
+            6.170000076293945,
+            4.03000020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d6f16f14a01a70367ee1dd4ba16bf8c0f2975e505125ef69dcce9141453bca3e"
+        },
+        "damaged": {
+          "triangles": 293,
+          "vertices": 587,
+          "materials": 1,
+          "min_meters": [
+            -4.144999980926514,
+            0.0,
+            -3.549999952316284
+          ],
+          "max_meters": [
+            4.144999980926514,
+            7.164367198944092,
+            4.110000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf758c52b687448b2c2b0996c2752770dae90bdc201474b11896fc594fec7aad"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.050000190734863,
+            0.0,
+            -3.4549999237060547
+          ],
+          "max_meters": [
+            4.050000190734863,
+            0.8550000190734863,
+            3.3067173957824707
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c0d9b90b7b85785951995135cee87f5a9827676314f20eb82c3c97ea1cab60d"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "GALLERY_NON_OVERLAP 10 70 meshes reopened with packed atlas",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 20 x 18 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ea3ceec5afccd792b30af7e7ffa3783014699558",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": "BLD-001311\u2013001320",
+    "design_scope": "Exterior art only; biome-specific oasis family houses, ground-contact pivot, no attached terrain or vegetation, varied material and silhouette. No real structural or hazard resistance certification, interiors, occupancy, or game implementation."
+  },
+  "map_atlas": {
+    "file": "Oasis_Family_Houses_132_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001311": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001312": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001313": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001314": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001315": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001316": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001317": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001318": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001319": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001320": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

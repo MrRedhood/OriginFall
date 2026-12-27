@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 1300.** 7800 named runtime meshes, plus 1300 transparent map icons (all 1300 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 1330.** 7980 named runtime meshes, plus 1330 transparent map icons (all 1330 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 35. Combined primary asset count: 1953.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 35. Combined primary asset count: 1983.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -2499,6 +2499,57 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Forest_Edge_Lodges_130.blend) · [Runtime GLB](../../assets/runtime/buildings/Forest_Edge_Lodges_130.glb) · [Actual intact sheet](../../assets/qa/forest_edge_lodges_130_contact.jpg) · [Condition sheet](../../assets/qa/forest_edge_lodges_130_states.jpg) · [Distance LOD sheet](../../assets/qa/forest_edge_lodges_130_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Forest_Edge_Lodges_130_map.png) · [QA manifest](../../assets/qa/forest_edge_lodges_130_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Forest lodges with attached wings, covered entries and chimneys. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
 
+## ✅ Created primary exterior shells (Batch 131: Adobe Courtyard Homes)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001301 | Hot Sand Desert Adobe Courtyard Home | 1092 | 276 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001302 | Rocky Desert Adobe Courtyard Home | 1190 | 310 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001303 | Cold Desert Adobe Courtyard Home | 914 | 238 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001304 | Salt Desert Adobe Courtyard Home | 1128 | 276 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001305 | Oasis Margin Adobe Courtyard Home | 1008 | 276 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001306 | Wadi Terrace Adobe Courtyard Home | 1236 | 300 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001307 | Semi-Arid Steppe Adobe Courtyard Home | 950 | 238 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001308 | High Plateau Adobe Courtyard Home | 1106 | 286 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001309 | Coastal Arid Adobe Courtyard Home | 1008 | 276 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001310 | Desert Mountain Adobe Courtyard Home | 1190 | 310 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Adobe_Courtyard_Homes_131.blend) · [Runtime GLB](../../assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb) · [Actual intact sheet](../../assets/qa/adobe_courtyard_homes_131_contact.jpg) · [Condition sheet](../../assets/qa/adobe_courtyard_homes_131_states.jpg) · [Distance LOD sheet](../../assets/qa/adobe_courtyard_homes_131_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Adobe_Courtyard_Homes_131_map.png) · [QA manifest](../../assets/qa/adobe_courtyard_homes_131_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Enclosed adobe courts with timber gates, wing walls and terrace rooms. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 132: Oasis Family Houses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001311 | Hot Sand Desert Oasis Family House | 1178 | 298 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001312 | Rocky Desert Oasis Family House | 1178 | 298 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001313 | Cold Desert Oasis Family House | 1226 | 298 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001314 | Salt Desert Oasis Family House | 1200 | 288 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001315 | Oasis Margin Oasis Family House | 1202 | 298 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001316 | Wadi Terrace Oasis Family House | 1224 | 288 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001317 | Semi-Arid Steppe Oasis Family House | 1238 | 298 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001318 | High Plateau Oasis Family House | 1190 | 298 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001319 | Coastal Arid Oasis Family House | 1238 | 298 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001320 | Desert Mountain Oasis Family House | 1178 | 298 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Oasis_Family_Houses_132.blend) · [Runtime GLB](../../assets/runtime/buildings/Oasis_Family_Houses_132.glb) · [Actual intact sheet](../../assets/qa/oasis_family_houses_132_contact.jpg) · [Condition sheet](../../assets/qa/oasis_family_houses_132_states.jpg) · [Distance LOD sheet](../../assets/qa/oasis_family_houses_132_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Oasis_Family_Houses_132_map.png) · [QA manifest](../../assets/qa/oasis_family_houses_132_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Oasis homes with slatted entrance canopies and raised roof rooms. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 133: Stone Desert Dwellings)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001321 | Hot Sand Desert Stone Desert Dwelling | 1140 | 216 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001322 | Rocky Desert Stone Desert Dwelling | 1154 | 226 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001323 | Cold Desert Stone Desert Dwelling | 974 | 178 | 78 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001324 | Salt Desert Stone Desert Dwelling | 1188 | 216 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001325 | Oasis Margin Stone Desert Dwelling | 972 | 192 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001326 | Wadi Terrace Stone Desert Dwelling | 1212 | 216 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001327 | Semi-Arid Steppe Stone Desert Dwelling | 1010 | 178 | 78 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001328 | High Plateau Stone Desert Dwelling | 1178 | 226 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001329 | Coastal Arid Stone Desert Dwelling | 984 | 192 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001330 | Desert Mountain Stone Desert Dwelling | 1166 | 226 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Stone_Desert_Dwellings_133.blend) · [Runtime GLB](../../assets/runtime/buildings/Stone_Desert_Dwellings_133.glb) · [Actual intact sheet](../../assets/qa/stone_desert_dwellings_133_contact.jpg) · [Condition sheet](../../assets/qa/stone_desert_dwellings_133_states.jpg) · [Distance LOD sheet](../../assets/qa/stone_desert_dwellings_133_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Stone_Desert_Dwellings_133_map.png) · [QA manifest](../../assets/qa/stone_desert_dwellings_133_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Stone homes with offset side chambers and contrasting lintels. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001301 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001331 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

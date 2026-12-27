@@ -1,0 +1,1573 @@
+{
+  "pack": "Adobe Courtyard Homes 131",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001301",
+      "name": "Hot Sand Desert Adobe Courtyard Home",
+      "geometry_signature": "Adobe Courtyard Homes \u2014 Hot Sand Desert / east lookout",
+      "material": "shared adobe courtyard home natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001301 Hot Sand Desert Adobe Courtyard Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001301_MASTER",
+          "triangles": 1596,
+          "vertices": 3192
+        },
+        "R0": {
+          "object": "BLD-001301_R0",
+          "triangles": 1092,
+          "vertices": 2184
+        },
+        "R1": {
+          "object": "BLD-001301_R1",
+          "triangles": 276,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001301_R2",
+          "triangles": 156,
+          "vertices": 312
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001301_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001301_damaged",
+          "triangles": 276
+        },
+        "ruined": {
+          "object": "BLD-001301_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1092,
+          "vertices": 2184,
+          "materials": 1,
+          "min_meters": [
+            -4.394999980926514,
+            0.0,
+            -4.175000190734863
+          ],
+          "max_meters": [
+            4.449999809265137,
+            4.480000019073486,
+            4.210000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6c3d6bffa87d158d37a386d78b83ba7d46eeaf3a6be35e8e5a1007f75683b3a"
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -4.394999980926514,
+            0.0,
+            -4.175000190734863
+          ],
+          "max_meters": [
+            4.394999980926514,
+            4.480000019073486,
+            4.085000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a8e4296db47605fb2583644e4754c5182988cd8ca9e98ac5421ab1eb72269d5"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -4.300000190734863,
+            0.0,
+            -4.079999923706055
+          ],
+          "max_meters": [
+            4.300000190734863,
+            4.449999809265137,
+            4.085000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3c2aff34aea91226198ded649344cf76b0920d8877fe8db9bd135207f1b6d710"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -4.300000190734863,
+            0.0,
+            -4.079999923706055
+          ],
+          "max_meters": [
+            4.300000190734863,
+            4.449999809265137,
+            4.019999980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b45c495553d5216c98b74f817b731462c745963d4a46e0d391ba002246323d7e"
+        },
+        "damaged": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -4.394999980926514,
+            0.0,
+            -4.175000190734863
+          ],
+          "max_meters": [
+            4.394999980926514,
+            4.480000019073486,
+            4.085000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ac859473db44c9ef8604bcb8521d0156d46e4a6a0344681ff1ed2cbcd352fec"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.300000190734863,
+            0.0,
+            -4.079999923706055
+          ],
+          "max_meters": [
+            4.300000190734863,
+            0.8550000190734863,
+            1.3317173719406128
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "115573279eb713c03a127a26d3629085694f2935a85913562988018d933cc3ac"
+        }
+      }
+    },
+    {
+      "id": "BLD-001302",
+      "name": "Rocky Desert Adobe Courtyard Home",
+      "geometry_signature": "Adobe Courtyard Homes \u2014 Rocky Desert / west stepped wing",
+      "material": "shared adobe courtyard home natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001302 Rocky Desert Adobe Courtyard Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001302_MASTER",
+          "triangles": 1730,
+          "vertices": 3462
+        },
+        "R0": {
+          "object": "BLD-001302_R0",
+          "triangles": 1190,
+          "vertices": 2382
+        },
+        "R1": {
+          "object": "BLD-001302_R1",
+          "triangles": 310,
+          "vertices": 622
+        },
+        "R2": {
+          "object": "BLD-001302_R2",
+          "triangles": 156,
+          "vertices": 312
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001302_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-001302_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001302_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1190,
+          "vertices": 2382,
+          "materials": 1,
+          "min_meters": [
+            -4.09499979019165,
+            0.0,
+            -4.425000190734863
+          ],
+          "max_meters": [
+            4.150000095367432,
+            6.075012683868408,
+            4.552000045776367
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "69eae88778710b8b456fa2849d3813a2a318f7e5f6fddc1340a8bd3af7e39931"
+        },
+        "R1": {
+          "triangles": 310,
+          "vertices": 622,
+          "materials": 1,
+          "min_meters": [
+            -4.09499979019165,
+            0.0,
+            -4.425000190734863
+          ],
+          "max_meters": [
+            4.09499979019165,
+            6.07501220703125,
+            4.427000045776367
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b3285138c8b9b987348bb0e8890afe825b5bf7a89d1c7ac277b209b6ae7c4c8"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -4.0,
+            0.0,
+            -4.329999923706055
+          ],
+          "max_meters": [
+            4.0,
+            5.090000152587891,
+            4.427000045776367
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee3e5404bf61f02262009ba3d3b2760fdd783fdbc711d03f5d6478492c5c8987"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -4.034200191497803,
+            0.0,
+            -4.329999923706055
+          ],
+          "max_meters": [
+            4.0,
+            5.090000152587891,
+            4.361999988555908
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "242c05d0fd50a187740ac35c17bd98e952b6745af9177c0277fd7e6100c63967"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 611,
+          "materials": 1,
+          "min_meters": [
+            -4.09499979019165,
+            0.0,
+            -4.425000190734863
+          ],
+          "max_meters": [
+            4.09499979019165,
+            6.071055889129639,
+            4.427000045776367
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e958ab0955f609b89a29163fd7cbc74d69ccd2667b84c64d224b9e310fcd3bbb"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.0,
+            0.0,
+            -4.329999923706055
+          ],
+          "max_meters": [
+            4.0,
+            0.8550000190734863,
+            1.5817173719406128
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64773e36eee8868c6965c73d73ed8a38cfdde8ea4b5e1b9abcae00a3b7999f11"
+        }
+      }
+    },
+    {
+      "id": "BLD-001303",
+      "name": "Cold Desert Adobe Courtyard Home",
+      "geometry_signature": "Adobe Courtyard Homes \u2014 Cold Desert / paired pitches",
+      "material": "shared adobe courtyard home natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001303 Cold Desert Adobe Courtyard Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001303_MASTER",
+          "triangles": 1310,
+          "vertices": 2622
+        },
+        "R0": {
+          "object": "BLD-001303_R0",
+          "triangles": 914,
+          "vertices": 1830
+        },
+        "R1": {
+          "object": "BLD-001303_R1",
+          "triangles": 238,
+          "vertices": 478
+        },
+        "R2": {
+          "object": "BLD-001303_R2",
+          "triangles": 150,
+          "vertices": 302
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001303_frame",
+          "triangles": 156
+        },
+        "damaged": {
+          "object": "BLD-001303_damaged",
+          "triangles": 233
+        },
+        "ruined": {
+          "object": "BLD-001303_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 914,
+          "vertices": 1830,
+          "materials": 1,
+          "min_meters": [
+            -4.775000095367432,
+            0.0,
+            -4.335000038146973
+          ],
+          "max_meters": [
+            4.775000095367432,
+            4.98239278793335,
+            4.49399995803833
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8316dcffaf75e5da2f25866b9fbfa24c71127ef4d11fbf7f408c8ef10d5a87a"
+        },
+        "R1": {
+          "triangles": 238,
+          "vertices": 478,
+          "materials": 1,
+          "min_meters": [
+            -4.775000095367432,
+            0.0,
+            -4.335000038146973
+          ],
+          "max_meters": [
+            4.775000095367432,
+            4.98239278793335,
+            4.36899995803833
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4595a86aee291a37f5d85859f1027218bc52d548674d75fca8093fcc7d83f489"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -4.775000095367432,
+            0.0,
+            -4.335000038146973
+          ],
+          "max_meters": [
+            4.775000095367432,
+            4.98239278793335,
+            4.36899995803833
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "da711ecc6271921fcc2c7f7911d7126c8a01cb84cb1cb6418fa774f42fbce670"
+        },
+        "frame": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -4.599999904632568,
+            0.0,
+            -4.179999828338623
+          ],
+          "max_meters": [
+            4.599999904632568,
+            3.200000047683716,
+            4.303999900817871
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "948cbc6590d7aa415d2d7d85ff681c73d19d3b21aa31255046ac2a1078f65714"
+        },
+        "damaged": {
+          "triangles": 233,
+          "vertices": 467,
+          "materials": 1,
+          "min_meters": [
+            -4.775000095367432,
+            0.0,
+            -4.335000038146973
+          ],
+          "max_meters": [
+            4.775000095367432,
+            4.98239278793335,
+            4.36899995803833
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de0d26251dc907c3e5470bd089042fa18111b723d32ae00b5ce514407002e09f"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.599999904632568,
+            0.0,
+            -4.179999828338623
+          ],
+          "max_meters": [
+            4.599999904632568,
+            0.8550000190734863,
+            1.4317173957824707
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8dc11e8dd1803374b4c0bbf539ab1bd7c410afcb8403180d2d3fe33551a3a8a8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001304",
+      "name": "Salt Desert Adobe Courtyard Home",
+      "geometry_signature": "Adobe Courtyard Homes \u2014 Salt Desert / lime parapet",
+      "material": "shared adobe courtyard home natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001304 Salt Desert Adobe Courtyard Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001304_MASTER",
+          "triangles": 1668,
+          "vertices": 3336
+        },
+        "R0": {
+          "object": "BLD-001304_R0",
+          "triangles": 1128,
+          "vertices": 2256
+        },
+        "R1": {
+          "object": "BLD-001304_R1",
+          "triangles": 276,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001304_R2",
+          "triangles": 156,
+          "vertices": 312
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001304_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001304_damaged",
+          "triangles": 276
+        },
+        "ruined": {
+          "object": "BLD-001304_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1128,
+          "vertices": 2256,
+          "materials": 1,
+          "min_meters": [
+            -4.994999885559082,
+            0.0,
+            -4.125
+          ],
+          "max_meters": [
+            5.050000190734863,
+            5.099999904632568,
+            4.435999870300293
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d767b274ea4e735b6abb4f47229b374c1f2cf594426eeab33c34b573079d8e1"
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -4.994999885559082,
+            0.0,
+            -4.125
+          ],
+          "max_meters": [
+            4.994999885559082,
+            5.099999904632568,
+            4.310999870300293
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb7274a1f43a17b8fdcc9848a40eb7c92a4852399eebc20fad567bc589ebe1a6"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -4.900000095367432,
+            0.0,
+            -4.03000020980835
+          ],
+          "max_meters": [
+            4.900000095367432,
+            5.070000171661377,
+            4.310999870300293
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d6cdcac5274ce7dc76bf0d84c2994541e8d0110a95f92139a9ecaddc476846c"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -4.900000095367432,
+            0.0,
+            -4.03000020980835
+          ],
+          "max_meters": [
+            4.900000095367432,
+            5.070000171661377,
+            4.245999813079834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cba15665238776e37cd1581b5f77412afd3563cb356a739a63aef9c76e115bb9"
+        },
+        "damaged": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -4.994999885559082,
+            0.0,
+            -4.125
+          ],
+          "max_meters": [
+            4.994999885559082,
+            5.099999904632568,
+            4.310999870300293
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56b00df6c299ffde396e021b345278557f0b7b1b163f87d2c47643810f926067"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.900000095367432,
+            0.0,
+            -4.03000020980835
+          ],
+          "max_meters": [
+            4.900000095367432,
+            0.8550000190734863,
+            1.2817174196243286
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "755cd810f4d2918776d4413a54955b79efbfc84ee6ac20e9574b6d37cb32b067"
+        }
+      }
+    },
+    {
+      "id": "BLD-001305",
+      "name": "Oasis Margin Adobe Courtyard Home",
+      "geometry_signature": "Adobe Courtyard Homes \u2014 Oasis Margin / shaded arcade",
+      "material": "shared adobe courtyard home natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001305 Oasis Margin Adobe Courtyard Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001305_MASTER",
+          "triangles": 1428,
+          "vertices": 2856
+        },
+        "R0": {
+          "object": "BLD-001305_R0",
+          "triangles": 1008,
+          "vertices": 2016
+        },
+        "R1": {
+          "object": "BLD-001305_R1",
+          "triangles": 276,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001305_R2",
+          "triangles": 168,
+          "vertices": 336
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001305_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001305_damaged",
+          "triangles": 276
+        },
+        "ruined": {
+          "object": "BLD-001305_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1008,
+          "vertices": 2016,
+          "materials": 1,
+          "min_meters": [
+            -4.545000076293945,
+            0.0,
+            -4.474999904632568
+          ],
+          "max_meters": [
+            4.599999904632568,
+            4.420000076293945,
+            4.877999782562256
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b743c2d0455ef2b8a897b5f3a01fa84fcf0d7c1f2c668c7d45cc09ca444e99e0"
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -4.545000076293945,
+            0.0,
+            -4.474999904632568
+          ],
+          "max_meters": [
+            4.545000076293945,
+            4.420000076293945,
+            4.752999782562256
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d4ba1b6d5193c6f668ecd2f8c0fb14a3252071483254efbbe8e5f88692a088f"
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -4.449999809265137,
+            0.0,
+            -4.380000114440918
+          ],
+          "max_meters": [
+            4.449999809265137,
+            4.420000076293945,
+            4.752999782562256
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6019150162f22cd040fbe0989d51bdd806b463a9a8a9a9629a3704cfae954fc"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -4.449999809265137,
+            0.0,
+            -4.380000114440918
+          ],
+          "max_meters": [
+            4.4842000007629395,
+            3.4000000953674316,
+            4.688000202178955
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f536c29fabd08acdd5d5d63cdc8d0f1542ccc3dd2bbbaaa4b558519d37f3873"
+        },
+        "damaged": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -4.545000076293945,
+            0.0,
+            -4.474999904632568
+          ],
+          "max_meters": [
+            4.545000076293945,
+            4.420000076293945,
+            4.752999782562256
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f9bbd9beb1c6ef26e2a6084d6130677a5d53323789965b10d793c5b7c2e1de68"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.449999809265137,
+            0.0,
+            -4.380000114440918
+          ],
+          "max_meters": [
+            4.449999809265137,
+            0.8550000190734863,
+            1.631717324256897
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fea8a3ff41638d99b5d462162a8991c83e5acfaeaeca78ea818db3be11e002c2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001306",
+      "name": "Wadi Terrace Adobe Courtyard Home",
+      "geometry_signature": "Adobe Courtyard Homes \u2014 Wadi Terrace / terrace tower",
+      "material": "shared adobe courtyard home natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001306 Wadi Terrace Adobe Courtyard Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001306_MASTER",
+          "triangles": 1848,
+          "vertices": 3696
+        },
+        "R0": {
+          "object": "BLD-001306_R0",
+          "triangles": 1236,
+          "vertices": 2472
+        },
+        "R1": {
+          "object": "BLD-001306_R1",
+          "triangles": 300,
+          "vertices": 600
+        },
+        "R2": {
+          "object": "BLD-001306_R2",
+          "triangles": 156,
+          "vertices": 312
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001306_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-001306_damaged",
+          "triangles": 300
+        },
+        "ruined": {
+          "object": "BLD-001306_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1236,
+          "vertices": 2472,
+          "materials": 1,
+          "min_meters": [
+            -4.84499979019165,
+            0.0,
+            -4.324999809265137
+          ],
+          "max_meters": [
+            4.900000095367432,
+            4.769999980926514,
+            4.820000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "32364e08249726ddc476de4a1c61013a1146cae46a2ff8cca03015fa4d44f7d5"
+        },
+        "R1": {
+          "triangles": 300,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -4.84499979019165,
+            0.0,
+            -4.324999809265137
+          ],
+          "max_meters": [
+            4.84499979019165,
+            4.769999980926514,
+            4.695000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b9303d62ce261886a44872b273010a232256e42ba9be819412a441bf19dd444"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -4.75,
+            0.0,
+            -4.230000019073486
+          ],
+          "max_meters": [
+            4.75,
+            4.739999771118164,
+            4.695000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c16fafa5fd8fae20fde860c2f50135b53befc20efd4e2e089c08743709ec53d0"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -4.784200191497803,
+            0.0,
+            -4.230000019073486
+          ],
+          "max_meters": [
+            4.75,
+            4.739999771118164,
+            4.630000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "91322b0b65ee652cfed7fba04c9ac90fb5d96a15eef946658a708c1c322f2b01"
+        },
+        "damaged": {
+          "triangles": 300,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -4.84499979019165,
+            0.0,
+            -4.324999809265137
+          ],
+          "max_meters": [
+            4.84499979019165,
+            4.769999980926514,
+            4.695000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0cc8250f8b27f43954893c264244bc32b2e611712bb386edc03b12076603a443"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.75,
+            0.0,
+            -4.230000019073486
+          ],
+          "max_meters": [
+            4.75,
+            0.8550000190734863,
+            1.4817173480987549
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c4c8e8e5171c9aa91658fb1dea109929c2f1f97c34ff1aabdfb36f71601ffaa"
+        }
+      }
+    },
+    {
+      "id": "BLD-001307",
+      "name": "Semi-Arid Steppe Adobe Courtyard Home",
+      "geometry_signature": "Adobe Courtyard Homes \u2014 Semi-Arid Steppe / low spread",
+      "material": "shared adobe courtyard home natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001307 Semi-Arid Steppe Adobe Courtyard Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001307_MASTER",
+          "triangles": 1382,
+          "vertices": 2766
+        },
+        "R0": {
+          "object": "BLD-001307_R0",
+          "triangles": 950,
+          "vertices": 1902
+        },
+        "R1": {
+          "object": "BLD-001307_R1",
+          "triangles": 238,
+          "vertices": 478
+        },
+        "R2": {
+          "object": "BLD-001307_R2",
+          "triangles": 150,
+          "vertices": 302
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001307_frame",
+          "triangles": 156
+        },
+        "damaged": {
+          "object": "BLD-001307_damaged",
+          "triangles": 233
+        },
+        "ruined": {
+          "object": "BLD-001307_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 950,
+          "vertices": 1902,
+          "materials": 1,
+          "min_meters": [
+            -5.474999904632568,
+            0.0,
+            -4.085000038146973
+          ],
+          "max_meters": [
+            5.474999904632568,
+            3.7901928424835205,
+            4.611999988555908
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb09ff41327db39e3f28152e3d850f90f619b203bfaa4ae5492da54e70b1e04e"
+        },
+        "R1": {
+          "triangles": 238,
+          "vertices": 478,
+          "materials": 1,
+          "min_meters": [
+            -5.474999904632568,
+            0.0,
+            -4.085000038146973
+          ],
+          "max_meters": [
+            5.474999904632568,
+            3.7901930809020996,
+            4.486999988555908
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6454579b20eacf20c5493959c1700e88bab970f22fea0f4b19297c6036e48d7d"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -5.474999904632568,
+            0.0,
+            -4.085000038146973
+          ],
+          "max_meters": [
+            5.474999904632568,
+            3.7901930809020996,
+            4.486999988555908
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de446adb9bb4236e38ea08d1d3385eabdd290ca1ed598b0b2d9add3981035e79"
+        },
+        "frame": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -5.300000190734863,
+            0.0,
+            -3.930000066757202
+          ],
+          "max_meters": [
+            5.300000190734863,
+            2.759999990463257,
+            4.421999931335449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42be1dd69864c25fa039b88690e06872d06c2073477b1e12212b086f748da54f"
+        },
+        "damaged": {
+          "triangles": 233,
+          "vertices": 467,
+          "materials": 1,
+          "min_meters": [
+            -5.474999904632568,
+            0.0,
+            -4.085000038146973
+          ],
+          "max_meters": [
+            5.474999904632568,
+            3.7901930809020996,
+            4.486999988555908
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cca5b86bb7a20ea3a6fbdae3b80ac829cee2723aeb2fda21ab9f4d4aaef64b8d"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -5.300000190734863,
+            0.0,
+            -3.930000066757202
+          ],
+          "max_meters": [
+            5.300000190734863,
+            0.8550000190734863,
+            1.1817173957824707
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a482cf6bad93b25806276fcaea81f3fdcf46031c4ce1b1e2a0f9641944f2d4bd"
+        }
+      }
+    },
+    {
+      "id": "BLD-001308",
+      "name": "High Plateau Adobe Courtyard Home",
+      "geometry_signature": "Adobe Courtyard Homes \u2014 High Plateau / high ridge",
+      "material": "shared adobe courtyard home natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001308 High Plateau Adobe Courtyard Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001308_MASTER",
+          "triangles": 1610,
+          "vertices": 3222
+        },
+        "R0": {
+          "object": "BLD-001308_R0",
+          "triangles": 1106,
+          "vertices": 2214
+        },
+        "R1": {
+          "object": "BLD-001308_R1",
+          "triangles": 286,
+          "vertices": 574
+        },
+        "R2": {
+          "object": "BLD-001308_R2",
+          "triangles": 156,
+          "vertices": 312
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001308_frame",
+          "triangles": 216
+        },
+        "damaged": {
+          "object": "BLD-001308_damaged",
+          "triangles": 281
+        },
+        "ruined": {
+          "object": "BLD-001308_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1106,
+          "vertices": 2214,
+          "materials": 1,
+          "min_meters": [
+            -4.144999980926514,
+            0.0,
+            -4.375
+          ],
+          "max_meters": [
+            4.199999809265137,
+            6.8348541259765625,
+            5.053999900817871
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38f9172e8f8bd546d06020642466b129ababc7f9294f14af72aa8ee00f244947"
+        },
+        "R1": {
+          "triangles": 286,
+          "vertices": 574,
+          "materials": 1,
+          "min_meters": [
+            -4.144999980926514,
+            0.0,
+            -4.375
+          ],
+          "max_meters": [
+            4.144999980926514,
+            6.8348541259765625,
+            4.928999900817871
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d85a77b6250d3b13bb9c7e19d855640eb35ee9244a2530f671e489ff48b531b"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -4.050000190734863,
+            0.0,
+            -4.28000020980835
+          ],
+          "max_meters": [
+            4.050000190734863,
+            5.840000152587891,
+            4.928999900817871
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "11f3f79887d5631f8bae792f5767e9f090722b469ac7b1f420fadbb2c31d6ee4"
+        },
+        "frame": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -4.050000190734863,
+            0.0,
+            -4.28000020980835
+          ],
+          "max_meters": [
+            4.050000190734863,
+            5.840000152587891,
+            4.863999843597412
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6750688ba55241195ee657c99379fa85574be2493634a4d60ca22aba66e698b5"
+        },
+        "damaged": {
+          "triangles": 281,
+          "vertices": 563,
+          "materials": 1,
+          "min_meters": [
+            -4.144999980926514,
+            0.0,
+            -4.375
+          ],
+          "max_meters": [
+            4.144999980926514,
+            6.8348541259765625,
+            4.928999900817871
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c2aa560fd3a5afbcf99c66544acf20aabbda83c47d83c87f5547d72e7535e8f7"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.050000190734863,
+            0.0,
+            -4.28000020980835
+          ],
+          "max_meters": [
+            4.050000190734863,
+            0.8550000190734863,
+            1.5317174196243286
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c3f86791cf321c91cb7df0d1677cabc23b6f97eb37a29bc69e30ca596840a579"
+        }
+      }
+    },
+    {
+      "id": "BLD-001309",
+      "name": "Coastal Arid Adobe Courtyard Home",
+      "geometry_signature": "Adobe Courtyard Homes \u2014 Coastal Arid / coastal gallery",
+      "material": "shared adobe courtyard home natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001309 Coastal Arid Adobe Courtyard Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001309_MASTER",
+          "triangles": 1440,
+          "vertices": 2880
+        },
+        "R0": {
+          "object": "BLD-001309_R0",
+          "triangles": 1008,
+          "vertices": 2016
+        },
+        "R1": {
+          "object": "BLD-001309_R1",
+          "triangles": 276,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001309_R2",
+          "triangles": 168,
+          "vertices": 336
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001309_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001309_damaged",
+          "triangles": 276
+        },
+        "ruined": {
+          "object": "BLD-001309_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1008,
+          "vertices": 2016,
+          "materials": 1,
+          "min_meters": [
+            -4.744999885559082,
+            0.0,
+            -4.224999904632568
+          ],
+          "max_meters": [
+            4.800000190734863,
+            4.099999904632568,
+            4.995999813079834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c447b8a7edd38fd95cbbb272727abd979ba6b402807eb13c1bd0fc508998e1f7"
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -4.744999885559082,
+            0.0,
+            -4.224999904632568
+          ],
+          "max_meters": [
+            4.744999885559082,
+            4.099999904632568,
+            4.870999813079834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "304a6123ad19c275cdcb76ca69dff6fcdbb7a7b2d1dad074619be258953955c8"
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -4.650000095367432,
+            0.0,
+            -4.130000114440918
+          ],
+          "max_meters": [
+            4.650000095367432,
+            4.099999904632568,
+            4.870999813079834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b3c251e3ee51fa487ce6abdec663bf8ca28ce497e35f1ee372e30559101f8f92"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -4.684199810028076,
+            0.0,
+            -4.130000114440918
+          ],
+          "max_meters": [
+            4.650000095367432,
+            3.0799999237060547,
+            4.806000232696533
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01498eef5eaa0b2729ae5d3bcb4acf634adef04e2a74923590fe18d7c0b9a302"
+        },
+        "damaged": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -4.744999885559082,
+            0.0,
+            -4.224999904632568
+          ],
+          "max_meters": [
+            4.744999885559082,
+            4.099999904632568,
+            4.870999813079834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e19f3c5b6c0a22bae90603db0e2ab0677e2fdb1d6e6ad764882938511fa5c84d"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.650000095367432,
+            0.0,
+            -4.130000114440918
+          ],
+          "max_meters": [
+            4.650000095367432,
+            0.8550000190734863,
+            1.381717324256897
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8aa9dc56da04cab802d502fb3176d6f14f17e9928874363e2a4540617feac05f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001310",
+      "name": "Desert Mountain Adobe Courtyard Home",
+      "geometry_signature": "Adobe Courtyard Homes \u2014 Desert Mountain / mountain end block",
+      "material": "shared adobe courtyard home natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001310 Desert Mountain Adobe Courtyard Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001310_MASTER",
+          "triangles": 1730,
+          "vertices": 3462
+        },
+        "R0": {
+          "object": "BLD-001310_R0",
+          "triangles": 1190,
+          "vertices": 2382
+        },
+        "R1": {
+          "object": "BLD-001310_R1",
+          "triangles": 310,
+          "vertices": 622
+        },
+        "R2": {
+          "object": "BLD-001310_R2",
+          "triangles": 156,
+          "vertices": 312
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001310_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-001310_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001310_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1190,
+          "vertices": 2382,
+          "materials": 1,
+          "min_meters": [
+            -4.34499979019165,
+            0.0,
+            -4.525000095367432
+          ],
+          "max_meters": [
+            4.400000095367432,
+            6.313801288604736,
+            5.388000011444092
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b242211b5b98609055ad0a19d24756f8bc746a7734e06638b660bc316037c00f"
+        },
+        "R1": {
+          "triangles": 310,
+          "vertices": 622,
+          "materials": 1,
+          "min_meters": [
+            -4.34499979019165,
+            0.0,
+            -4.525000095367432
+          ],
+          "max_meters": [
+            4.34499979019165,
+            6.313801288604736,
+            5.263000011444092
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "546f3582a499ce1dc00c70fec68464d3f3085ebf1616b22a3753e3cce79b7521"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -4.25,
+            0.0,
+            -4.429999828338623
+          ],
+          "max_meters": [
+            4.25,
+            5.320000171661377,
+            5.263000011444092
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5ca2a1d2ab41af642b89876b7a7ef7378302d82f6e8623d6cf2d0f6dd8b9d12"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -4.25,
+            0.0,
+            -4.429999828338623
+          ],
+          "max_meters": [
+            4.284200191497803,
+            5.320000171661377,
+            5.197999954223633
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8775336f199be9762edf5d0bf6346c3c88e1fa086994abaa783f4a93ca4f58d5"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 611,
+          "materials": 1,
+          "min_meters": [
+            -4.34499979019165,
+            0.0,
+            -4.525000095367432
+          ],
+          "max_meters": [
+            4.34499979019165,
+            6.313801288604736,
+            5.263000011444092
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29801643211d81d33b7773285e090959f973768c084b67cf302f72b3a711acee"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.25,
+            0.0,
+            -4.429999828338623
+          ],
+          "max_meters": [
+            4.25,
+            0.8550000190734863,
+            1.6817173957824707
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb6bc8ff27c18ecf0ff1e14a75dee34e8649ff92ff03ffae4808e1ce6f1d44e2"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "GALLERY_NON_OVERLAP 10 70 meshes reopened with packed atlas",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 20 x 18 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ea3ceec5afccd792b30af7e7ffa3783014699558",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": "BLD-001301\u2013001310",
+    "design_scope": "Exterior art only; biome-specific adobe courtyard homes, ground-contact pivot, no attached terrain or vegetation, varied material and silhouette. No real structural or hazard resistance certification, interiors, occupancy, or game implementation."
+  },
+  "map_atlas": {
+    "file": "Adobe_Courtyard_Homes_131_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001301": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001302": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001303": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001304": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001305": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001306": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001307": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001308": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001309": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001310": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

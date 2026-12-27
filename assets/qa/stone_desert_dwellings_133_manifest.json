@@ -1,0 +1,1573 @@
+{
+  "pack": "Stone Desert Dwellings 133",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001321",
+      "name": "Hot Sand Desert Stone Desert Dwelling",
+      "geometry_signature": "Stone Desert Dwellings \u2014 Hot Sand Desert / east lookout",
+      "material": "shared stone desert dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001321 Hot Sand Desert Stone Desert Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001321_MASTER",
+          "triangles": 1728,
+          "vertices": 3456
+        },
+        "R0": {
+          "object": "BLD-001321_R0",
+          "triangles": 1140,
+          "vertices": 2280
+        },
+        "R1": {
+          "object": "BLD-001321_R1",
+          "triangles": 216,
+          "vertices": 432
+        },
+        "R2": {
+          "object": "BLD-001321_R2",
+          "triangles": 84,
+          "vertices": 168
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001321_frame",
+          "triangles": 180
+        },
+        "damaged": {
+          "object": "BLD-001321_damaged",
+          "triangles": 216
+        },
+        "ruined": {
+          "object": "BLD-001321_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1140,
+          "vertices": 2280,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -2.4549999237060547
+          ],
+          "max_meters": [
+            6.244999885559082,
+            4.699999809265137,
+            2.5759999752044678
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d5aad5f092f0590e24cbe547d78a9819513f13c8d1006e36960ebf81205d519"
+        },
+        "R1": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -2.4549999237060547
+          ],
+          "max_meters": [
+            6.244999885559082,
+            4.699999809265137,
+            2.3959999084472656
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21e4a65911b9983d8e14f9e3eee428017a8cba5341c8673b6d8dbdf4a69049a6"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 168,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -2.359999895095825
+          ],
+          "max_meters": [
+            6.150000095367432,
+            4.670000076293945,
+            2.390000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea42c97afe0ff3503777856735416f665de81e9f12754f33dd43cbe85a5ba7d8"
+        },
+        "frame": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -2.359999895095825
+          ],
+          "max_meters": [
+            6.179500102996826,
+            4.670000076293945,
+            2.3010001182556152
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9b2340233b6d29716caa1c2137d89d05636563363f00b2db81d8cf8c5ec7804"
+        },
+        "damaged": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -2.4549999237060547
+          ],
+          "max_meters": [
+            6.244999885559082,
+            4.699999809265137,
+            2.781331777572632
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51a95320d0f1f46573b7a624099e89161fbd6e8432ed1680d34d74612bf327c8"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -2.359999895095825
+          ],
+          "max_meters": [
+            3.799999952316284,
+            0.8550000190734863,
+            3.0517172813415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7241dba1cd77bd31a8a42a918bb1a02b255df3981bc39059c983df0b8a4aa49a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001322",
+      "name": "Rocky Desert Stone Desert Dwelling",
+      "geometry_signature": "Stone Desert Dwellings \u2014 Rocky Desert / west stepped wing",
+      "material": "shared stone desert dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001322 Rocky Desert Stone Desert Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001322_MASTER",
+          "triangles": 1742,
+          "vertices": 3486
+        },
+        "R0": {
+          "object": "BLD-001322_R0",
+          "triangles": 1154,
+          "vertices": 2310
+        },
+        "R1": {
+          "object": "BLD-001322_R1",
+          "triangles": 226,
+          "vertices": 454
+        },
+        "R2": {
+          "object": "BLD-001322_R2",
+          "triangles": 84,
+          "vertices": 168
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001322_frame",
+          "triangles": 180
+        },
+        "damaged": {
+          "object": "BLD-001322_damaged",
+          "triangles": 221
+        },
+        "ruined": {
+          "object": "BLD-001322_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1154,
+          "vertices": 2310,
+          "materials": 1,
+          "min_meters": [
+            -6.15500020980835,
+            0.0,
+            -2.7049999237060547
+          ],
+          "max_meters": [
+            3.6500000953674316,
+            6.303724765777588,
+            2.803499937057495
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "094d0c3595ef5c50b4c58bf43b81819b2603f5c83ab79fbfd5b340664df67b06"
+        },
+        "R1": {
+          "triangles": 226,
+          "vertices": 454,
+          "materials": 1,
+          "min_meters": [
+            -6.15500020980835,
+            0.0,
+            -2.7049999237060547
+          ],
+          "max_meters": [
+            3.5950000286102295,
+            6.303724765777588,
+            2.640000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "35c0ae5b55513a0fd22caa9db47789a4ac846af4a71061cca887f539cd12fb81"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 168,
+          "materials": 1,
+          "min_meters": [
+            -6.059999942779541,
+            0.0,
+            -2.609999895095825
+          ],
+          "max_meters": [
+            3.5,
+            5.309999942779541,
+            2.640000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7be109ee694a0125a4d78a36856b6f8258e4592bb63d82f43e222c3aaba6d9a8"
+        },
+        "frame": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -6.083199977874756,
+            0.0,
+            -2.609999895095825
+          ],
+          "max_meters": [
+            3.5,
+            5.309999942779541,
+            2.5285000801086426
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "79b9400a702c3e228a0d2e3f21c33c8231f0aa9f786e21507bf63cae35fec581"
+        },
+        "damaged": {
+          "triangles": 221,
+          "vertices": 443,
+          "materials": 1,
+          "min_meters": [
+            -6.15500020980835,
+            0.0,
+            -2.7049999237060547
+          ],
+          "max_meters": [
+            3.5950000286102295,
+            6.295732498168945,
+            3.031331777572632
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0fefd5d63f5d7d663b46ad0fc0fa58aa2b7907c47a1f31ed1996e04098738ac3"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.5,
+            0.0,
+            -2.609999895095825
+          ],
+          "max_meters": [
+            3.5,
+            0.8550000190734863,
+            3.3017172813415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fbee3c310db5521d703173252d11a0f1396f93ccdd0d1c91e76db307bfcb0d2f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001323",
+      "name": "Cold Desert Stone Desert Dwelling",
+      "geometry_signature": "Stone Desert Dwellings \u2014 Cold Desert / paired pitches",
+      "material": "shared stone desert dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001323 Cold Desert Stone Desert Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001323_MASTER",
+          "triangles": 1466,
+          "vertices": 2934
+        },
+        "R0": {
+          "object": "BLD-001323_R0",
+          "triangles": 974,
+          "vertices": 1950
+        },
+        "R1": {
+          "object": "BLD-001323_R1",
+          "triangles": 178,
+          "vertices": 358
+        },
+        "R2": {
+          "object": "BLD-001323_R2",
+          "triangles": 78,
+          "vertices": 158
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001323_frame",
+          "triangles": 120
+        },
+        "damaged": {
+          "object": "BLD-001323_damaged",
+          "triangles": 173
+        },
+        "ruined": {
+          "object": "BLD-001323_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 974,
+          "vertices": 1950,
+          "materials": 1,
+          "min_meters": [
+            -4.275000095367432,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            6.965000152587891,
+            5.202847003936768,
+            2.6670000553131104
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "30f5cf2882db8e15e1f3edfb60b2ee5a3650b0f4ed60bdee81f2db78bf52dd15"
+        },
+        "R1": {
+          "triangles": 178,
+          "vertices": 358,
+          "materials": 1,
+          "min_meters": [
+            -4.275000095367432,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            6.965000152587891,
+            5.202847003936768,
+            2.490000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f594d0dbfe58fe322b4de70dfdb00325c678054fc81bb2062e966050e1e4757"
+        },
+        "R2": {
+          "triangles": 78,
+          "vertices": 158,
+          "materials": 1,
+          "min_meters": [
+            -4.275000095367432,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            6.869999885559082,
+            5.202847003936768,
+            2.490000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "101be5e5995cd3e3b30c5c649ea492ee7ee5b4eb0790930a0cc9011a3816dbd3"
+        },
+        "frame": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.099999904632568,
+            0.0,
+            -2.4600000381469727
+          ],
+          "max_meters": [
+            6.886899948120117,
+            3.4200000762939453,
+            2.3919999599456787
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "231864e4a3f152b0606e7e2f39e6aca119ededc9688379e150d4d6626f0e3f11"
+        },
+        "damaged": {
+          "triangles": 173,
+          "vertices": 347,
+          "materials": 1,
+          "min_meters": [
+            -4.275000095367432,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            6.965000152587891,
+            5.202847003936768,
+            2.8813319206237793
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00d782455b900d5013120ee8fa5c41b4c5200eddaf420239b382703649f18949"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.099999904632568,
+            0.0,
+            -2.4600000381469727
+          ],
+          "max_meters": [
+            4.099999904632568,
+            0.8550000190734863,
+            3.1517174243927
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8c68ebd4f776f0acde0c704624fae1b0401c92272a0b942422bc2485e9db9ac3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001324",
+      "name": "Salt Desert Stone Desert Dwelling",
+      "geometry_signature": "Stone Desert Dwellings \u2014 Salt Desert / lime parapet",
+      "material": "shared stone desert dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001324 Salt Desert Stone Desert Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001324_MASTER",
+          "triangles": 1812,
+          "vertices": 3624
+        },
+        "R0": {
+          "object": "BLD-001324_R0",
+          "triangles": 1188,
+          "vertices": 2376
+        },
+        "R1": {
+          "object": "BLD-001324_R1",
+          "triangles": 216,
+          "vertices": 432
+        },
+        "R2": {
+          "object": "BLD-001324_R2",
+          "triangles": 84,
+          "vertices": 168
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001324_frame",
+          "triangles": 180
+        },
+        "damaged": {
+          "object": "BLD-001324_damaged",
+          "triangles": 216
+        },
+        "ruined": {
+          "object": "BLD-001324_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1188,
+          "vertices": 2376,
+          "materials": 1,
+          "min_meters": [
+            -7.474999904632568,
+            0.0,
+            -2.4049999713897705
+          ],
+          "max_meters": [
+            4.550000190734863,
+            5.320000171661377,
+            2.5304999351501465
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d35e614d1550a48ffd3961e72f61116df6b6ff88ac6cb6693bec25c956af174a"
+        },
+        "R1": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -7.474999904632568,
+            0.0,
+            -2.4049999713897705
+          ],
+          "max_meters": [
+            4.494999885559082,
+            5.320000171661377,
+            2.3505001068115234
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c9dadb0e10fe557c95edb08bd411c0cd960d1b54465e3a64a0008dec14a80f2"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 168,
+          "materials": 1,
+          "min_meters": [
+            -7.380000114440918,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            4.400000095367432,
+            5.289999961853027,
+            2.3399999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4aa6f6d304988aa8544a37fa2eeae8807eca1f7155b44edae2185123b9951456"
+        },
+        "frame": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -7.390600204467773,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            4.400000095367432,
+            5.289999961853027,
+            2.255500078201294
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd5cdbf618cdce3369103114adab48189f035d24d42e5c0218a3da47c2584e49"
+        },
+        "damaged": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -7.474999904632568,
+            0.0,
+            -2.4049999713897705
+          ],
+          "max_meters": [
+            4.494999885559082,
+            5.320000171661377,
+            2.7313318252563477
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40d774c6527523ba5e955526cb2fcb874690c6a5d4881985686570275175cde4"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.400000095367432,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            4.400000095367432,
+            0.8550000190734863,
+            3.0017173290252686
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84ebf7e120ac8d801d8e91288ee329ead894922459fb1f1d9f7c5e2255ae1d70"
+        }
+      }
+    },
+    {
+      "id": "BLD-001325",
+      "name": "Oasis Margin Stone Desert Dwelling",
+      "geometry_signature": "Stone Desert Dwellings \u2014 Oasis Margin / shaded arcade",
+      "material": "shared stone desert dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001325 Oasis Margin Stone Desert Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001325_MASTER",
+          "triangles": 1440,
+          "vertices": 2880
+        },
+        "R0": {
+          "object": "BLD-001325_R0",
+          "triangles": 972,
+          "vertices": 1944
+        },
+        "R1": {
+          "object": "BLD-001325_R1",
+          "triangles": 192,
+          "vertices": 384
+        },
+        "R2": {
+          "object": "BLD-001325_R2",
+          "triangles": 96,
+          "vertices": 192
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001325_frame",
+          "triangles": 120
+        },
+        "damaged": {
+          "object": "BLD-001325_damaged",
+          "triangles": 192
+        },
+        "ruined": {
+          "object": "BLD-001325_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 972,
+          "vertices": 1944,
+          "materials": 1,
+          "min_meters": [
+            -4.045000076293945,
+            0.0,
+            -2.755000114440918
+          ],
+          "max_meters": [
+            6.394999980926514,
+            4.639999866485596,
+            2.8489999771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f42b8cd45e9a920f338848d0b668bdfbbf8ce8997aed03b6d462be4890d4cac8"
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -4.045000076293945,
+            0.0,
+            -2.755000114440918
+          ],
+          "max_meters": [
+            6.394999980926514,
+            4.639999866485596,
+            2.690000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f75d3805e4bf910fa7810c4eb220258207a71c606212c29bb2ff9dcf829b83d"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -3.950000047683716,
+            0.0,
+            -2.6600000858306885
+          ],
+          "max_meters": [
+            6.300000190734863,
+            4.639999866485596,
+            2.690000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1b679e39c87b934e96f051983671e9af870775781664fd2be8add60a8fe187fb"
+        },
+        "frame": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.950000047683716,
+            0.0,
+            -2.6600000858306885
+          ],
+          "max_meters": [
+            6.329500198364258,
+            3.619999885559082,
+            2.5739998817443848
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f5ef3c8e7c7bd0cfb1e8442b93f5713f6236b4c1ee7230b51ffc4583e9707cc"
+        },
+        "damaged": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -4.045000076293945,
+            0.0,
+            -2.755000114440918
+          ],
+          "max_meters": [
+            6.394999980926514,
+            4.639999866485596,
+            3.081331729888916
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "507cdf09445a532e59f8c6921db0ce950567dcfe8be492f17b22d5ce0d160a26"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.950000047683716,
+            0.0,
+            -2.6600000858306885
+          ],
+          "max_meters": [
+            3.950000047683716,
+            0.8550000190734863,
+            3.351717472076416
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "81d6bcc97af0dd9ea38b869589f17a81627d0a07f2d21cb226f6dc2fe4a1b2a6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001326",
+      "name": "Wadi Terrace Stone Desert Dwelling",
+      "geometry_signature": "Stone Desert Dwellings \u2014 Wadi Terrace / terrace tower",
+      "material": "shared stone desert dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001326 Wadi Terrace Stone Desert Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001326_MASTER",
+          "triangles": 1872,
+          "vertices": 3744
+        },
+        "R0": {
+          "object": "BLD-001326_R0",
+          "triangles": 1212,
+          "vertices": 2424
+        },
+        "R1": {
+          "object": "BLD-001326_R1",
+          "triangles": 216,
+          "vertices": 432
+        },
+        "R2": {
+          "object": "BLD-001326_R2",
+          "triangles": 84,
+          "vertices": 168
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001326_frame",
+          "triangles": 180
+        },
+        "damaged": {
+          "object": "BLD-001326_damaged",
+          "triangles": 216
+        },
+        "ruined": {
+          "object": "BLD-001326_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1212,
+          "vertices": 2424,
+          "materials": 1,
+          "min_meters": [
+            -6.90500020980835,
+            0.0,
+            -2.6050000190734863
+          ],
+          "max_meters": [
+            4.400000095367432,
+            4.989999771118164,
+            2.7125000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f0cd0521687f5467cf3ccb183d540d0652a72cc0e4c56bb99cae73833c06218e"
+        },
+        "R1": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -6.90500020980835,
+            0.0,
+            -2.6050000190734863
+          ],
+          "max_meters": [
+            4.34499979019165,
+            4.989999771118164,
+            2.5399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d808223f1243306a9b82ae1259fed23270685982bbde8fa75aa4565d341080ed"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 168,
+          "materials": 1,
+          "min_meters": [
+            -6.809999942779541,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            4.25,
+            4.960000038146973,
+            2.5399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "465ef353049e73033da4282c0551ba3b25753e0407b8048b5094f5379e1f612b"
+        },
+        "frame": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -6.833199977874756,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            4.25,
+            4.960000038146973,
+            2.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f8196c1e213855ebe46af8d944b2a817f87c615d89b5fe4309f529b85cb214d"
+        },
+        "damaged": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -6.90500020980835,
+            0.0,
+            -2.6050000190734863
+          ],
+          "max_meters": [
+            4.34499979019165,
+            4.989999771118164,
+            2.9313318729400635
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "432cd7e723b6f8e00d2ef49f682bea993d9bc93b6d99add8c9bd330073f4bb07"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.25,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            4.25,
+            0.8550000190734863,
+            3.2017173767089844
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d8f41960bd17af0b46f4fdb69b02699f10e327825f55dae68d5c7ac9e5e55fe"
+        }
+      }
+    },
+    {
+      "id": "BLD-001327",
+      "name": "Semi-Arid Steppe Stone Desert Dwelling",
+      "geometry_signature": "Stone Desert Dwellings \u2014 Semi-Arid Steppe / low spread",
+      "material": "shared stone desert dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001327 Semi-Arid Steppe Stone Desert Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001327_MASTER",
+          "triangles": 1538,
+          "vertices": 3078
+        },
+        "R0": {
+          "object": "BLD-001327_R0",
+          "triangles": 1010,
+          "vertices": 2022
+        },
+        "R1": {
+          "object": "BLD-001327_R1",
+          "triangles": 178,
+          "vertices": 358
+        },
+        "R2": {
+          "object": "BLD-001327_R2",
+          "triangles": 78,
+          "vertices": 158
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001327_frame",
+          "triangles": 120
+        },
+        "damaged": {
+          "object": "BLD-001327_damaged",
+          "triangles": 173
+        },
+        "ruined": {
+          "object": "BLD-001327_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1010,
+          "vertices": 2022,
+          "materials": 1,
+          "min_meters": [
+            -4.974999904632568,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            7.664999961853027,
+            4.013212203979492,
+            2.439500093460083
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "afce126f8b25e3a0a98dd3a124cd45a6b7b3066b6390c777666d47c0dc7a19ca"
+        },
+        "R1": {
+          "triangles": 178,
+          "vertices": 358,
+          "materials": 1,
+          "min_meters": [
+            -4.974999904632568,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            7.664999961853027,
+            4.009310722351074,
+            2.259500026702881
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6378fc95373877464acf9ceac73045cda9c74a4b60a3e90063ff54ed3298b8ec"
+        },
+        "R2": {
+          "triangles": 78,
+          "vertices": 158,
+          "materials": 1,
+          "min_meters": [
+            -4.974999904632568,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            7.570000171661377,
+            4.004614353179932,
+            2.240000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b4ffa66635d83d6e4359c6a994aeb54dbbc38e31588f4650e42d9703b5597dd3"
+        },
+        "frame": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.800000190734863,
+            0.0,
+            -2.2100000381469727
+          ],
+          "max_meters": [
+            7.586900234222412,
+            2.9800000190734863,
+            2.1644999980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c65a340e38b82682774143304317c2f79360521560272cc48362ebdce061d6e4"
+        },
+        "damaged": {
+          "triangles": 173,
+          "vertices": 347,
+          "materials": 1,
+          "min_meters": [
+            -4.974999904632568,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            7.664999961853027,
+            4.004614353179932,
+            2.6313319206237793
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "13927762e77ed25cf2fe807b4169c8c895b3fd926c1f7dedccc83c73f5e42790"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.800000190734863,
+            0.0,
+            -2.2100000381469727
+          ],
+          "max_meters": [
+            4.800000190734863,
+            0.8550000190734863,
+            2.9017174243927
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a945d27e85c9dc21e7d61ea3f82107a033ddc16d11977e85a381924af16ffcbf"
+        }
+      }
+    },
+    {
+      "id": "BLD-001328",
+      "name": "High Plateau Stone Desert Dwelling",
+      "geometry_signature": "Stone Desert Dwellings \u2014 High Plateau / high ridge",
+      "material": "shared stone desert dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001328 High Plateau Stone Desert Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001328_MASTER",
+          "triangles": 1766,
+          "vertices": 3534
+        },
+        "R0": {
+          "object": "BLD-001328_R0",
+          "triangles": 1178,
+          "vertices": 2358
+        },
+        "R1": {
+          "object": "BLD-001328_R1",
+          "triangles": 226,
+          "vertices": 454
+        },
+        "R2": {
+          "object": "BLD-001328_R2",
+          "triangles": 84,
+          "vertices": 168
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001328_frame",
+          "triangles": 180
+        },
+        "damaged": {
+          "object": "BLD-001328_damaged",
+          "triangles": 221
+        },
+        "ruined": {
+          "object": "BLD-001328_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1178,
+          "vertices": 2358,
+          "materials": 1,
+          "min_meters": [
+            -6.625,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            3.700000047683716,
+            7.054574966430664,
+            2.757999897003174
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "218e4d52a6b5c96019ba15e4697fae7f211b7e673d5777932e4e16e6ad64b503"
+        },
+        "R1": {
+          "triangles": 226,
+          "vertices": 454,
+          "materials": 1,
+          "min_meters": [
+            -6.625,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            3.6449999809265137,
+            7.051941871643066,
+            2.5899999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5cac8d195af9cd7056d55e752ecc5f8abe46e08be45e92715754df9bc92c1aec"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 168,
+          "materials": 1,
+          "min_meters": [
+            -6.53000020980835,
+            0.0,
+            -2.559999942779541
+          ],
+          "max_meters": [
+            3.549999952316284,
+            6.059999942779541,
+            2.5899999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d5f83e8b8a8b08d9de85a491d586f464c333bd5953050a450fa234aa4f8f167f"
+        },
+        "frame": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -6.540599822998047,
+            0.0,
+            -2.559999942779541
+          ],
+          "max_meters": [
+            3.549999952316284,
+            6.059999942779541,
+            2.4830000400543213
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f2342b579b4591a73bc92da4be878bb4d618e41527229c32a95636fdc4378bfe"
+        },
+        "damaged": {
+          "triangles": 221,
+          "vertices": 443,
+          "materials": 1,
+          "min_meters": [
+            -6.625,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            3.6449999809265137,
+            7.050962924957275,
+            2.9813318252563477
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "019736ccaf46ef3b18b6a00894151fa56d11577779f2756b96eb73eab3b33a98"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.549999952316284,
+            0.0,
+            -2.559999942779541
+          ],
+          "max_meters": [
+            3.549999952316284,
+            0.8550000190734863,
+            3.2517173290252686
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1466fd736d72b8822b2bdaf93f1cf493d5a56e2ab77fafe863969909dfa1be44"
+        }
+      }
+    },
+    {
+      "id": "BLD-001329",
+      "name": "Coastal Arid Stone Desert Dwelling",
+      "geometry_signature": "Stone Desert Dwellings \u2014 Coastal Arid / coastal gallery",
+      "material": "shared stone desert dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001329 Coastal Arid Stone Desert Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001329_MASTER",
+          "triangles": 1464,
+          "vertices": 2928
+        },
+        "R0": {
+          "object": "BLD-001329_R0",
+          "triangles": 984,
+          "vertices": 1968
+        },
+        "R1": {
+          "object": "BLD-001329_R1",
+          "triangles": 192,
+          "vertices": 384
+        },
+        "R2": {
+          "object": "BLD-001329_R2",
+          "triangles": 96,
+          "vertices": 192
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001329_frame",
+          "triangles": 120
+        },
+        "damaged": {
+          "object": "BLD-001329_damaged",
+          "triangles": 192
+        },
+        "ruined": {
+          "object": "BLD-001329_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 984,
+          "vertices": 1968,
+          "materials": 1,
+          "min_meters": [
+            -6.59499979019165,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            4.300000190734863,
+            4.320000171661377,
+            2.621500015258789
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fed80e308d43352a5577f7d746dedc607c1ea3824c241b4303feddcebda71a98"
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -6.59499979019165,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            4.244999885559082,
+            4.320000171661377,
+            2.441499948501587
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9cd84a5ee6ab5456933636deebb236e30509590f82f1cc6b85678963fc1b1a2e"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 192,
+          "materials": 1,
+          "min_meters": [
+            -6.5,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            4.150000095367432,
+            4.320000171661377,
+            2.440000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c119dbd209442d731e22f03daebb423b7204ae6953a0d8c3707359d71108277d"
+        },
+        "frame": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -6.5295000076293945,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            4.150000095367432,
+            3.299999952316284,
+            2.3464999198913574
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "234a1d75e649f0777379f56d4dc2a7f74f205cb568cea7e70d1c016843dcb457"
+        },
+        "damaged": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -6.59499979019165,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            4.244999885559082,
+            4.320000171661377,
+            2.831331729888916
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9a21172e1dc31ad57fb071e360d8762c75815cba7f20a84ba61be168610fbd4a"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.150000095367432,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            4.150000095367432,
+            0.8550000190734863,
+            3.101717472076416
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3160bb4c6314321c8ea7385c80445c72ef6e36a2f0e2e70a7f780e8a2d0f48c5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001330",
+      "name": "Desert Mountain Stone Desert Dwelling",
+      "geometry_signature": "Stone Desert Dwellings \u2014 Desert Mountain / mountain end block",
+      "material": "shared stone desert dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001330 Desert Mountain Stone Desert Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001330_MASTER",
+          "triangles": 1754,
+          "vertices": 3510
+        },
+        "R0": {
+          "object": "BLD-001330_R0",
+          "triangles": 1166,
+          "vertices": 2334
+        },
+        "R1": {
+          "object": "BLD-001330_R1",
+          "triangles": 226,
+          "vertices": 454
+        },
+        "R2": {
+          "object": "BLD-001330_R2",
+          "triangles": 84,
+          "vertices": 168
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001330_frame",
+          "triangles": 180
+        },
+        "damaged": {
+          "object": "BLD-001330_damaged",
+          "triangles": 221
+        },
+        "ruined": {
+          "object": "BLD-001330_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1166,
+          "vertices": 2334,
+          "materials": 1,
+          "min_meters": [
+            -3.8450000286102295,
+            0.0,
+            -2.805000066757202
+          ],
+          "max_meters": [
+            6.40500020980835,
+            6.532397270202637,
+            2.8945000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7bb7699f1f1d306f8f9f07ddbb4780379f99b2e158491ded5d01837e9b9bd264"
+        },
+        "R1": {
+          "triangles": 226,
+          "vertices": 454,
+          "materials": 1,
+          "min_meters": [
+            -3.8450000286102295,
+            0.0,
+            -2.805000066757202
+          ],
+          "max_meters": [
+            6.40500020980835,
+            6.532397270202637,
+            2.740000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f8fcffebfd518f4c5ab256e4fcc4eaf50c21aae570920802c5f441283fd4329"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 168,
+          "materials": 1,
+          "min_meters": [
+            -3.75,
+            0.0,
+            -2.7100000381469727
+          ],
+          "max_meters": [
+            6.309999942779541,
+            5.539999961853027,
+            2.740000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8f1409b885f93b5bc1e380da185dabb18c68523e90f03435a5ed3da9b39cafe"
+        },
+        "frame": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -3.75,
+            0.0,
+            -2.7100000381469727
+          ],
+          "max_meters": [
+            6.333199977874756,
+            5.539999961853027,
+            2.619499921798706
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "41fb18d1e59bf8de41d426ca7402a6b3d0c99e63e3ba091d4eac4e0f2603da3f"
+        },
+        "damaged": {
+          "triangles": 221,
+          "vertices": 443,
+          "materials": 1,
+          "min_meters": [
+            -3.8450000286102295,
+            0.0,
+            -2.805000066757202
+          ],
+          "max_meters": [
+            6.40500020980835,
+            6.519999980926514,
+            3.1313319206237793
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6530e9749872e128227d52129528e94a736086e8a4ca1328134a4c7769765262"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.75,
+            0.0,
+            -2.7100000381469727
+          ],
+          "max_meters": [
+            3.75,
+            0.8550000190734863,
+            3.4017174243927
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6cbf8eb4400956a64a7762022e3eac282281e604494ed90332fea8e631808d8b"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "GALLERY_NON_OVERLAP 10 70 meshes reopened with packed atlas",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 20 x 18 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "ea3ceec5afccd792b30af7e7ffa3783014699558",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": "BLD-001321\u2013001330",
+    "design_scope": "Exterior art only; biome-specific stone desert dwellings, ground-contact pivot, no attached terrain or vegetation, varied material and silhouette. No real structural or hazard resistance certification, interiors, occupancy, or game implementation."
+  },
+  "map_atlas": {
+    "file": "Stone_Desert_Dwellings_133_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001321": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001322": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001323": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001324": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001325": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001326": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001327": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001328": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001329": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001330": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
