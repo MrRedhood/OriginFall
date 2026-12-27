@@ -1,0 +1,17 @@
+{
+  "godot": "4.8 stable Compatibility headless",
+  "matches": 9,
+  "triangles_by_mesh": {
+    "PMC-000135_R0": 236,
+    "PMC-000135_R1": 172,
+    "PMC-000135_R2": 140,
+    "PMC-000136_R0": 1932,
+    "PMC-000136_R1": 192,
+    "PMC-000136_R2": 192,
+    "PMC-000137_R0": 884,
+    "PMC-000137_R1": 332,
+    "PMC-000137_R2": 268
+  },
+  "vertex_colors": true,
+  "physical_android_fps": "not measured"
+}

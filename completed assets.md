@@ -25,14 +25,14 @@
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
-| Machinery and tools | 83 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| Machinery and tools | 86 | [Priority machinery supplement 007](docs/assets/priority_machinery_status_007.md) |
 | Apparel and components | 45 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 99 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
 | Animals and wildlife – priority additions | 22 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
-| **TOTAL** | **2998** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3001** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3215,3 +3215,12 @@
 | ✅ | PRS-000080 | Duskium volcanic mining platform | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | ✅ | PRS-000081 | Tidelith coastal nodule dock | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | ✅ | PRS-000082 | Solarium salt-flat crystal farm | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+
+
+### Priority machinery supplement 007 — 3 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PMC-000135 | Embernickel welding clamp | [Priority machinery supplement 007](docs/assets/priority_machinery_status_007.md) |
+| ✅ | PMC-000136 | Mineral exploration drill rig | [Priority machinery supplement 007](docs/assets/priority_machinery_status_007.md) |
+| ✅ | PMC-000137 | Mine ventilation fan and duct exterior | [Priority machinery supplement 007](docs/assets/priority_machinery_status_007.md) |

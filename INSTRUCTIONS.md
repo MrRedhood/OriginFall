@@ -910,3 +910,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority mining-site exterior modules 004: [docs/assets/priority_resources_status_004.md](docs/assets/priority_resources_status_004.md) (new priority queue, 14 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority machinery supplement 007: [docs/assets/priority_machinery_status_007.md](docs/assets/priority_machinery_status_007.md) (new priority queue, 3 verified primaries). Use named IDs independently and load only the required LOD.

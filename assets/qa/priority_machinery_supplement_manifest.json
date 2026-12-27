@@ -1,0 +1,128 @@
+{
+  "tag": "supplement",
+  "assets": [
+    {
+      "id": "PMC-000135",
+      "name": "Embernickel welding clamp",
+      "queue_row": "| 12 | \u2b1c Review/create | Embernickel welding clamp | Holds hot metal components | Embernickel | Industrial repair |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 364,
+          "dimensions_m": [
+            0.658,
+            0.263,
+            0.252
+          ]
+        },
+        "R0": {
+          "triangles": 236,
+          "dimensions_m": [
+            0.658,
+            0.263,
+            0.252
+          ]
+        },
+        "R1": {
+          "triangles": 172,
+          "dimensions_m": [
+            0.658,
+            0.263,
+            0.252
+          ]
+        },
+        "R2": {
+          "triangles": 140,
+          "dimensions_m": [
+            0.657,
+            0.263,
+            0.247
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000136",
+      "name": "Mineral exploration drill rig",
+      "queue_row": "| 21 | \u2b1c Missing visual not confirmed \u2014 check then create | Mineral deposits and mining | Mineral exploration drill rig | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+      "category": "Mineral deposits and mining",
+      "lods": {
+        "MASTER": {
+          "triangles": 3612,
+          "dimensions_m": [
+            2.059,
+            1.55,
+            2.825
+          ]
+        },
+        "R0": {
+          "triangles": 1932,
+          "dimensions_m": [
+            2.059,
+            1.55,
+            2.825
+          ]
+        },
+        "R1": {
+          "triangles": 192,
+          "dimensions_m": [
+            2.059,
+            1.55,
+            2.825
+          ]
+        },
+        "R2": {
+          "triangles": 192,
+          "dimensions_m": [
+            2.059,
+            1.55,
+            2.825
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000137",
+      "name": "Mine ventilation fan and duct exterior",
+      "queue_row": "| 22 | \u2b1c Missing visual not confirmed \u2014 check then create | Mineral deposits and mining | Mine ventilation fan and duct exterior | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+      "category": "Mineral deposits and mining",
+      "lods": {
+        "MASTER": {
+          "triangles": 1860,
+          "dimensions_m": [
+            2.055,
+            0.952,
+            1.545
+          ]
+        },
+        "R0": {
+          "triangles": 884,
+          "dimensions_m": [
+            2.055,
+            0.952,
+            1.545
+          ]
+        },
+        "R1": {
+          "triangles": 332,
+          "dimensions_m": [
+            2.055,
+            0.942,
+            1.545
+          ]
+        },
+        "R2": {
+          "triangles": 268,
+          "dimensions_m": [
+            2.055,
+            0.942,
+            1.545
+          ]
+        }
+      }
+    }
+  ],
+  "blender_version": "4.3.2",
+  "material": "One shared vertex tint palette, zero external textures",
+  "proof": "Static exterior art; no operational mechanism, engineering dimensions, physics or gameplay"
+}

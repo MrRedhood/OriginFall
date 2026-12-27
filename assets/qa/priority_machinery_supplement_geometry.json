@@ -1,0 +1,74 @@
+{
+  "mesh_count": 9,
+  "unique_mesh_hashes": 8,
+  "unique_r0_primary": 3,
+  "material_count": 1,
+  "images": 0,
+  "glb_bytes": 322400,
+  "glb_sha256": "472dfd02145afc91626e467532d3ddb567a14bbba8d64d1ad0f4759181bb1cd9",
+  "records": [
+    {
+      "node": "PMC-000135_R0",
+      "triangles": 236,
+      "vertices": 408,
+      "degenerate": 0,
+      "sha256": "ae4941ab74170e6c91a0c8edb64407d8216c9d752710d3ee998f49e70f0ba0f0"
+    },
+    {
+      "node": "PMC-000135_R1",
+      "triangles": 172,
+      "vertices": 312,
+      "degenerate": 0,
+      "sha256": "e92fb79f00750cb56e5719b933a81dffd320599d4abe361258603106e9c351c0"
+    },
+    {
+      "node": "PMC-000135_R2",
+      "triangles": 140,
+      "vertices": 264,
+      "degenerate": 0,
+      "sha256": "32e3eb1779414a46db838e31426154717f231d53c8649e425f7e8bf154437eb3"
+    },
+    {
+      "node": "PMC-000136_R0",
+      "triangles": 1932,
+      "vertices": 3456,
+      "degenerate": 0,
+      "sha256": "501643042d45b86a2e8a1b1962e59450b5ce152df125779121de043e96802ddd"
+    },
+    {
+      "node": "PMC-000136_R1",
+      "triangles": 192,
+      "vertices": 384,
+      "degenerate": 0,
+      "sha256": "d656b21efb2905393d09c4ab74f572c86f82e3cff38139f842295bbad3d150f9"
+    },
+    {
+      "node": "PMC-000136_R2",
+      "triangles": 192,
+      "vertices": 384,
+      "degenerate": 0,
+      "sha256": "d656b21efb2905393d09c4ab74f572c86f82e3cff38139f842295bbad3d150f9"
+    },
+    {
+      "node": "PMC-000137_R0",
+      "triangles": 884,
+      "vertices": 1712,
+      "degenerate": 0,
+      "sha256": "380fedde964dcfd7c6feef1dbe512300ab1717f2bdbd513e45251132e7f32901"
+    },
+    {
+      "node": "PMC-000137_R1",
+      "triangles": 332,
+      "vertices": 596,
+      "degenerate": 0,
+      "sha256": "8acaac24b6195a3e94b0ef1a8e848b8ddfc6a7440c7e690c729cdf56dfcbbfbc"
+    },
+    {
+      "node": "PMC-000137_R2",
+      "triangles": 268,
+      "vertices": 496,
+      "degenerate": 0,
+      "sha256": "2035d41881af4dd5598f8f4950246b63219ef0278c3307927344c15a05e89ad9"
+    }
+  ]
+}

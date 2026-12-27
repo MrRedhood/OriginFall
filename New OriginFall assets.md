@@ -718,8 +718,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 4 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Coal washing and grading plant | Stone / agricultural age onward (where suitable) | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 14 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Rare-earth mineral separation plant | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 16 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Gemstone cutting and grading workshop | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 21 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Mineral exploration drill rig | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 22 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Mine ventilation fan and duct exterior | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 24 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Barter trading stall | Stone / agricultural age onward (where suitable) | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 30 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Blacksmith tool shop | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 31 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Carpenter and timber merchant | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
@@ -1268,7 +1266,6 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 | # | Status | Tool | Work action | Materials | Gameplay skill |
 |---:|---|---|---|---|---|
-| 12 | ⬜ Review/create | Embernickel welding clamp | Holds hot metal components | Embernickel | Industrial repair |
 
 ### Fictional support structures — extraction and husbandry
 
@@ -2230,3 +2227,14 @@ Latest checked primary count: **2984**. These checked rows are no longer in the 
 | ✅ Reuse | Graphite extraction site | BLD-000188 | Existing verified BLD-000188; docs/assets/asset_status.md Mining Exteriors or Quarry Exteriors and original source script. Reuse matching generic exterior facility shape for resource-specific role; mineral/material identity, actual production and integration remain separate, no new primary counted. |
 
 Latest checked primary count: **2998**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority machinery supplement 007
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Embernickel welding clamp | PMC-000135 | [Priority machinery supplement 007](docs/assets/priority_machinery_status_007.md) |
+| ✅ | Mineral exploration drill rig | PMC-000136 | [Priority machinery supplement 007](docs/assets/priority_machinery_status_007.md) |
+| ✅ | Mine ventilation fan and duct exterior | PMC-000137 | [Priority machinery supplement 007](docs/assets/priority_machinery_status_007.md) |
+
+Latest checked primary count: **3001**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
