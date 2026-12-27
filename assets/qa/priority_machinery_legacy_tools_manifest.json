@@ -1,0 +1,1008 @@
+{
+  "tag": "legacy_tools",
+  "assets": [
+    {
+      "id": "PMC-000162",
+      "name": "Stone hand axe (unhafted)",
+      "queue_row": "| 1 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Stone hand axe (unhafted) | tool.stone.hand_axe | plan.md \u2014 Crafting example: Stone hand axe | Early gathering and general craft inventory; selected worker prop | Core stable item blueprint has no checked standalone tool; distinct unhafted stone from hafted axe. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 40,
+          "dimensions_m": [
+            0.32,
+            0.178,
+            0.083
+          ]
+        },
+        "R0": {
+          "triangles": 40,
+          "dimensions_m": [
+            0.32,
+            0.178,
+            0.083
+          ]
+        },
+        "R1": {
+          "triangles": 40,
+          "dimensions_m": [
+            0.32,
+            0.178,
+            0.083
+          ]
+        },
+        "R2": {
+          "triangles": 40,
+          "dimensions_m": [
+            0.32,
+            0.178,
+            0.083
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000163",
+      "name": "Hafted stone axe",
+      "queue_row": "| 2 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Hafted stone axe | tool.stone.axe | plan.md \u2014 Crafting example: Stone axe | Early wood gathering visual | No checked standalone axe; ordinary agricultural/woodworking art only. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 544,
+          "dimensions_m": [
+            0.681,
+            0.22,
+            0.119
+          ]
+        },
+        "R0": {
+          "triangles": 320,
+          "dimensions_m": [
+            0.681,
+            0.22,
+            0.119
+          ]
+        },
+        "R1": {
+          "triangles": 96,
+          "dimensions_m": [
+            0.681,
+            0.22,
+            0.116
+          ]
+        },
+        "R2": {
+          "triangles": 72,
+          "dimensions_m": [
+            0.681,
+            0.22,
+            0.105
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000164",
+      "name": "Stone pickaxe",
+      "queue_row": "| 3 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Stone pickaxe | tool.stone.pickaxe | plan.md \u2014 Crafting example: Stone pickaxe | Early mineral or soft-rock worker prop | No checked standalone pickaxe; existing exploration drill rig is later machine. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 620,
+          "dimensions_m": [
+            0.749,
+            0.467,
+            0.139
+          ]
+        },
+        "R0": {
+          "triangles": 372,
+          "dimensions_m": [
+            0.749,
+            0.449,
+            0.139
+          ]
+        },
+        "R1": {
+          "triangles": 132,
+          "dimensions_m": [
+            0.749,
+            0.441,
+            0.136
+          ]
+        },
+        "R2": {
+          "triangles": 100,
+          "dimensions_m": [
+            0.749,
+            0.449,
+            0.123
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000165",
+      "name": "Bronze woodworking axe",
+      "queue_row": "| 4 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Bronze woodworking axe | unnumbered plan progression, Bronze/Iron | plan.md \u2014 Tool and machinery progression: Bronze axe | Bronze woodworking technology visual | No checked historic bronze tool; different metal socket/shape from stone axe; no weapon function. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 600,
+          "dimensions_m": [
+            0.767,
+            0.3,
+            0.153
+          ]
+        },
+        "R0": {
+          "triangles": 264,
+          "dimensions_m": [
+            0.767,
+            0.3,
+            0.153
+          ]
+        },
+        "R1": {
+          "triangles": 144,
+          "dimensions_m": [
+            0.767,
+            0.3,
+            0.153
+          ]
+        },
+        "R2": {
+          "triangles": 96,
+          "dimensions_m": [
+            0.767,
+            0.3,
+            0.144
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000166",
+      "name": "Iron mining pickaxe",
+      "queue_row": "| 5 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Iron mining pickaxe | unnumbered plan progression, Bronze/Iron | plan.md \u2014 Tool and machinery progression: Iron pickaxe | Iron Age quarry/mining tool | Meaningful iron-era upgrade to stone tool, not merely recolor; no weapon function. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 568,
+          "dimensions_m": [
+            0.717,
+            0.49,
+            0.128
+          ]
+        },
+        "R0": {
+          "triangles": 344,
+          "dimensions_m": [
+            0.717,
+            0.49,
+            0.128
+          ]
+        },
+        "R1": {
+          "triangles": 120,
+          "dimensions_m": [
+            0.717,
+            0.49,
+            0.128
+          ]
+        },
+        "R2": {
+          "triangles": 96,
+          "dimensions_m": [
+            0.717,
+            0.49,
+            0.123
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000167",
+      "name": "Stone hide scraper",
+      "queue_row": "| 6 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Stone hide scraper | unnumbered plan progression, Primitive | plan.md \u2014 Tool and machinery progression: scraper | Exterior hide/wood craft prop | Existing BLD-000091 Hide Scraping Shelter is facility, not standalone tool. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 32,
+          "dimensions_m": [
+            0.25,
+            0.142,
+            0.06
+          ]
+        },
+        "R0": {
+          "triangles": 32,
+          "dimensions_m": [
+            0.25,
+            0.142,
+            0.06
+          ]
+        },
+        "R1": {
+          "triangles": 32,
+          "dimensions_m": [
+            0.25,
+            0.142,
+            0.06
+          ]
+        },
+        "R2": {
+          "triangles": 32,
+          "dimensions_m": [
+            0.25,
+            0.142,
+            0.06
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000168",
+      "name": "Stone craft chisel",
+      "queue_row": "| 7 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Stone craft chisel | provisional extraction row 7104 | docs/originfall_extraction_instructions.md \u2014 Granite stone chisels | Visible stone shaping tool family | Material variants share one model; no checked standalone chisel. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 56,
+          "dimensions_m": [
+            0.338,
+            0.086,
+            0.057
+          ]
+        },
+        "R0": {
+          "triangles": 44,
+          "dimensions_m": [
+            0.323,
+            0.079,
+            0.057
+          ]
+        },
+        "R1": {
+          "triangles": 36,
+          "dimensions_m": [
+            0.312,
+            0.078,
+            0.057
+          ]
+        },
+        "R2": {
+          "triangles": 32,
+          "dimensions_m": [
+            0.323,
+            0.074,
+            0.057
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000169",
+      "name": "Stone craft hammer",
+      "queue_row": "| 8 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Stone craft hammer | provisional extraction row 7105 | docs/originfall_extraction_instructions.md \u2014 Granite stone hammerheads | Visible early knapping/craft impact tool | No generic early hammer; fictional Aetherite survey hammer is specialized advanced art. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 576,
+          "dimensions_m": [
+            0.653,
+            0.222,
+            0.149
+          ]
+        },
+        "R0": {
+          "triangles": 340,
+          "dimensions_m": [
+            0.653,
+            0.213,
+            0.149
+          ]
+        },
+        "R1": {
+          "triangles": 108,
+          "dimensions_m": [
+            0.653,
+            0.212,
+            0.149
+          ]
+        },
+        "R2": {
+          "triangles": 80,
+          "dimensions_m": [
+            0.653,
+            0.194,
+            0.145
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000170",
+      "name": "Tool-honing stone grindstone",
+      "queue_row": "| 9 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Tool-honing stone grindstone | provisional extraction row 7101 | docs/originfall_extraction_instructions.md \u2014 Granite stone grindstones | Visible craft-maintenance grinding stone | Distinct purpose and mounted round profile vs food grinding slab FOD-000006. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 444,
+          "dimensions_m": [
+            0.77,
+            0.765,
+            1.09
+          ]
+        },
+        "R0": {
+          "triangles": 300,
+          "dimensions_m": [
+            0.77,
+            0.765,
+            1.09
+          ]
+        },
+        "R1": {
+          "triangles": 228,
+          "dimensions_m": [
+            0.77,
+            0.765,
+            1.09
+          ]
+        },
+        "R2": {
+          "triangles": 180,
+          "dimensions_m": [
+            0.77,
+            0.765,
+            1.046
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000171",
+      "name": "Stone drill-bit/tool-head set",
+      "queue_row": "| 10 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Stone drill-bit/tool-head set | provisional extraction row 7110 | docs/originfall_extraction_instructions.md \u2014 Granite stone drill bits | Visible toolmaking prototype/tool stock | No standalone early drilling tool-head; generic material group, no sharp/functional details. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 228,
+          "dimensions_m": [
+            0.42,
+            0.3,
+            0.118
+          ]
+        },
+        "R0": {
+          "triangles": 192,
+          "dimensions_m": [
+            0.42,
+            0.3,
+            0.118
+          ]
+        },
+        "R1": {
+          "triangles": 132,
+          "dimensions_m": [
+            0.42,
+            0.3,
+            0.109
+          ]
+        },
+        "R2": {
+          "triangles": 120,
+          "dimensions_m": [
+            0.42,
+            0.3,
+            0.109
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000172",
+      "name": "Miner shovel",
+      "queue_row": "| 11 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Miner shovel | unnumbered plan worker visual roles, Industrial | plan.md \u2014 Industrial worker visual equipment: lantern, shovel, wrench, cart | Visible ordinary excavation tool | No shovel primary; no vehicle or mine shell duplication. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 656,
+          "dimensions_m": [
+            1.113,
+            0.22,
+            0.105
+          ]
+        },
+        "R0": {
+          "triangles": 304,
+          "dimensions_m": [
+            1.113,
+            0.22,
+            0.105
+          ]
+        },
+        "R1": {
+          "triangles": 176,
+          "dimensions_m": [
+            1.113,
+            0.22,
+            0.105
+          ]
+        },
+        "R2": {
+          "triangles": 112,
+          "dimensions_m": [
+            1.1,
+            0.22,
+            0.099
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000173",
+      "name": "Industrial maintenance wrench",
+      "queue_row": "| 12 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Industrial maintenance wrench | unnumbered plan worker visual roles, Industrial | plan.md \u2014 Industrial worker visual equipment: lantern, shovel, wrench, cart | Ordinary maintenance prop | PMC-000123 Tidelith marine wrench is fictional/specialty; common mechanic wrench serves normal era. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 368,
+          "dimensions_m": [
+            0.563,
+            0.238,
+            0.077
+          ]
+        },
+        "R0": {
+          "triangles": 240,
+          "dimensions_m": [
+            0.563,
+            0.238,
+            0.077
+          ]
+        },
+        "R1": {
+          "triangles": 160,
+          "dimensions_m": [
+            0.563,
+            0.233,
+            0.077
+          ]
+        },
+        "R2": {
+          "triangles": 128,
+          "dimensions_m": [
+            0.563,
+            0.238,
+            0.068
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000174",
+      "name": "Industrial mechanical saw",
+      "queue_row": "| 13 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Industrial mechanical saw | unnumbered plan progression, Industrial | plan.md \u2014 Tool and machinery progression: mechanical saw | Stationary exterior timber-processing prop | Checked sawmill buildings are host shells; standalone modern machine supports multiple yard types. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1692,
+          "dimensions_m": [
+            1.283,
+            0.929,
+            1.015
+          ]
+        },
+        "R0": {
+          "triangles": 780,
+          "dimensions_m": [
+            1.283,
+            0.929,
+            1.015
+          ]
+        },
+        "R1": {
+          "triangles": 204,
+          "dimensions_m": [
+            1.283,
+            0.909,
+            1.015
+          ]
+        },
+        "R2": {
+          "triangles": 180,
+          "dimensions_m": [
+            1.283,
+            0.909,
+            1.015
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000175",
+      "name": "Forestry chainsaw",
+      "queue_row": "| 14 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Forestry chainsaw | unnumbered plan progression, Modern | plan.md \u2014 Tool and machinery progression: chainsaw | Forestry worker inventory/visual prop | No chainsaw primary; inert rounded tool silhouette only. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 660,
+          "dimensions_m": [
+            0.865,
+            0.289,
+            0.334
+          ]
+        },
+        "R0": {
+          "triangles": 324,
+          "dimensions_m": [
+            0.865,
+            0.289,
+            0.334
+          ]
+        },
+        "R1": {
+          "triangles": 204,
+          "dimensions_m": [
+            0.865,
+            0.289,
+            0.331
+          ]
+        },
+        "R2": {
+          "triangles": 132,
+          "dimensions_m": [
+            0.858,
+            0.289,
+            0.334
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000176",
+      "name": "Historic blacksmith anvil",
+      "queue_row": "| 15 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Historic blacksmith anvil | unnumbered plan progression, Bronze/Iron | plan.md \u2014 Tool and machinery progression: anvil | Outdoor forge/tool-maintenance prop | Forge shells exist; independent reusable anvil not checked. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 484,
+          "dimensions_m": [
+            0.815,
+            0.48,
+            0.6
+          ]
+        },
+        "R0": {
+          "triangles": 212,
+          "dimensions_m": [
+            0.815,
+            0.48,
+            0.6
+          ]
+        },
+        "R1": {
+          "triangles": 124,
+          "dimensions_m": [
+            0.815,
+            0.48,
+            0.6
+          ]
+        },
+        "R2": {
+          "triangles": 92,
+          "dimensions_m": [
+            0.794,
+            0.416,
+            0.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000177",
+      "name": "Medieval timber lifting crane",
+      "queue_row": "| 16 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Medieval timber lifting crane | unnumbered plan progression, Medieval | plan.md \u2014 Tool and machinery progression: crane | Early construction/loading yard prop | Fictional PMC-000096 gravity crane is futuristic, not medieval timber design. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 896,
+          "dimensions_m": [
+            2.68,
+            1.21,
+            1.897
+          ]
+        },
+        "R0": {
+          "triangles": 536,
+          "dimensions_m": [
+            2.68,
+            1.21,
+            1.897
+          ]
+        },
+        "R1": {
+          "triangles": 280,
+          "dimensions_m": [
+            2.68,
+            1.21,
+            1.897
+          ]
+        },
+        "R2": {
+          "triangles": 216,
+          "dimensions_m": [
+            2.68,
+            1.21,
+            1.897
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000178",
+      "name": "Stationary steam engine exterior",
+      "queue_row": "| 17 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Stationary steam engine exterior | unnumbered plan progression, Industrial | plan.md \u2014 Tool and machinery progression: steam engine | Historic industrial yard engine silhouette | Existing steam engine houses are checked/composite building visuals; distinct closed external stationary machine. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 716,
+          "dimensions_m": [
+            1.9,
+            0.771,
+            1.22
+          ]
+        },
+        "R0": {
+          "triangles": 404,
+          "dimensions_m": [
+            1.9,
+            0.771,
+            1.22
+          ]
+        },
+        "R1": {
+          "triangles": 172,
+          "dimensions_m": [
+            1.9,
+            0.76,
+            1.22
+          ]
+        },
+        "R2": {
+          "triangles": 140,
+          "dimensions_m": [
+            1.9,
+            0.76,
+            1.146
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000179",
+      "name": "Industrial workshop drill press",
+      "queue_row": "| 18 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Industrial workshop drill press | unnumbered plan progression, Industrial | plan.md \u2014 Tool and machinery progression: drill | Bench/site tool research and manufacturing visual | PMC-000136 is mineral exploration drill rig, distinct outdoor field equipment. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1304,
+          "dimensions_m": [
+            0.67,
+            0.6,
+            1.47
+          ]
+        },
+        "R0": {
+          "triangles": 520,
+          "dimensions_m": [
+            0.67,
+            0.6,
+            1.47
+          ]
+        },
+        "R1": {
+          "triangles": 128,
+          "dimensions_m": [
+            0.67,
+            0.6,
+            1.47
+          ]
+        },
+        "R2": {
+          "triangles": 112,
+          "dimensions_m": [
+            0.67,
+            0.6,
+            1.47
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000180",
+      "name": "Historic market balance scales",
+      "queue_row": "| 19 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Historic market balance scales | unnumbered plan worker visual roles, Bronze/Iron | plan.md \u2014 Bronze/Iron worker props: furnace tools, shield, cart, scales | Market/vendor trade-measuring prop | PTE-000012 cargo scale and PMC-000069 poultry weighing scale are larger and different design. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 736,
+          "dimensions_m": [
+            0.74,
+            0.32,
+            0.68
+          ]
+        },
+        "R0": {
+          "triangles": 480,
+          "dimensions_m": [
+            0.74,
+            0.32,
+            0.68
+          ]
+        },
+        "R1": {
+          "triangles": 320,
+          "dimensions_m": [
+            0.74,
+            0.32,
+            0.68
+          ]
+        },
+        "R2": {
+          "triangles": 240,
+          "dimensions_m": [
+            0.74,
+            0.32,
+            0.68
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000181",
+      "name": "Orchard pruning hand-tool set",
+      "queue_row": "| 20 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Orchard pruning hand-tool set | provisional extraction row 3722 | docs/originfall_extraction_instructions.md \u2014 Apple fresh fruit \u2014 Tools: Basket; pruning and food-processing tools | Orchard maintenance worker prop | No generic pruning prop; old extraction explicit pruning tools, avoid cosmetic variants. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 400,
+          "dimensions_m": [
+            0.49,
+            0.28,
+            0.13
+          ]
+        },
+        "R0": {
+          "triangles": 272,
+          "dimensions_m": [
+            0.49,
+            0.28,
+            0.13
+          ]
+        },
+        "R1": {
+          "triangles": 208,
+          "dimensions_m": [
+            0.49,
+            0.28,
+            0.13
+          ]
+        },
+        "R2": {
+          "triangles": 176,
+          "dimensions_m": [
+            0.49,
+            0.28,
+            0.13
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000182",
+      "name": "Hand sediment sieve",
+      "queue_row": "| 21 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Hand sediment sieve | provisional extraction row 2278 | docs/originfall_extraction_instructions.md \u2014 Cave silica sand \u2014 Method: Sieve cave sediments | Manual sorting/prospecting tool | No checked portable sieve; distinct hand prop from industrial screening. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 588,
+          "dimensions_m": [
+            0.685,
+            0.58,
+            0.11
+          ]
+        },
+        "R0": {
+          "triangles": 380,
+          "dimensions_m": [
+            0.685,
+            0.58,
+            0.11
+          ]
+        },
+        "R1": {
+          "triangles": 120,
+          "dimensions_m": [
+            0.685,
+            0.552,
+            0.11
+          ]
+        },
+        "R2": {
+          "triangles": 96,
+          "dimensions_m": [
+            0.685,
+            0.58,
+            0.11
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000183",
+      "name": "Folded fishing net",
+      "queue_row": "| 22 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Folded fishing net | provisional extraction row 7952 | docs/originfall_extraction_instructions.md \u2014 Hemp fishing net | Carryable fishing gear prop; one shared material family | Prior net-drying building frame not a separate usable net; consolidate cotton/hemp/flax variants. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 2396,
+          "dimensions_m": [
+            0.472,
+            0.363,
+            0.147
+          ]
+        },
+        "R0": {
+          "triangles": 1284,
+          "dimensions_m": [
+            0.472,
+            0.363,
+            0.147
+          ]
+        },
+        "R1": {
+          "triangles": 648,
+          "dimensions_m": [
+            0.472,
+            0.363,
+            0.146
+          ]
+        },
+        "R2": {
+          "triangles": 372,
+          "dimensions_m": [
+            0.472,
+            0.363,
+            0.147
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000184",
+      "name": "Fishing line spool kit",
+      "queue_row": "| 23 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Fishing line spool kit | provisional extraction row 5735 | docs/originfall_extraction_instructions.md \u2014 Atlantic cod whole catch \u2014 Tools: Net, trap, line, boat, processing tools | Compact fishery gear visual | No line-specific fishing kit; no functional hook or trapping instructions. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 372,
+          "dimensions_m": [
+            0.514,
+            0.288,
+            0.204
+          ]
+        },
+        "R0": {
+          "triangles": 228,
+          "dimensions_m": [
+            0.514,
+            0.288,
+            0.204
+          ]
+        },
+        "R1": {
+          "triangles": 156,
+          "dimensions_m": [
+            0.514,
+            0.288,
+            0.204
+          ]
+        },
+        "R2": {
+          "triangles": 108,
+          "dimensions_m": [
+            0.514,
+            0.249,
+            0.204
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000185",
+      "name": "Metalworking crucible vessel",
+      "queue_row": "| 24 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Metalworking crucible vessel | provisional extraction row 6406 | docs/originfall_extraction_instructions.md \u2014 Iron ore concentrate \u2014 Tools: Mining tools, furnace, crucible, rolling equipment | Symbolic refractory craft vessel | No checked portable industrial crucible; do not specify actual furnace operation. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 336,
+          "dimensions_m": [
+            0.484,
+            0.38,
+            0.251
+          ]
+        },
+        "R0": {
+          "triangles": 224,
+          "dimensions_m": [
+            0.484,
+            0.38,
+            0.251
+          ]
+        },
+        "R1": {
+          "triangles": 152,
+          "dimensions_m": [
+            0.484,
+            0.361,
+            0.251
+          ]
+        },
+        "R2": {
+          "triangles": 112,
+          "dimensions_m": [
+            0.484,
+            0.38,
+            0.251
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000186",
+      "name": "Conventional metal rolling equipment",
+      "queue_row": "| 25 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Conventional metal rolling equipment | provisional extraction row 6406 | docs/originfall_extraction_instructions.md \u2014 Iron ore concentrate \u2014 Tools: Mining tools, furnace, crucible, rolling equipment | Ordinary industrial metalworks exterior module | PMC-000111 is fictional Bastionium roll mill; this ordinary mill is a standard industrial silhouette, no functional engineering. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1364,
+          "dimensions_m": [
+            1.68,
+            1.02,
+            1.665
+          ]
+        },
+        "R0": {
+          "triangles": 580,
+          "dimensions_m": [
+            1.68,
+            1.02,
+            1.665
+          ]
+        },
+        "R1": {
+          "triangles": 188,
+          "dimensions_m": [
+            1.68,
+            1.02,
+            1.665
+          ]
+        },
+        "R2": {
+          "triangles": 172,
+          "dimensions_m": [
+            1.68,
+            1.02,
+            1.665
+          ]
+        }
+      }
+    }
+  ],
+  "blender_version": "4.3.2",
+  "material": "One shared vertex tint palette, zero external textures",
+  "proof": "Static exterior art; no operational mechanism, engineering dimensions, physics or gameplay"
+}

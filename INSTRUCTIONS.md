@@ -997,3 +997,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Legacy priority edible harvest and processed stock visuals: [docs/assets/priority_food_stocks_status.md](docs/assets/priority_food_stocks_status.md) (new priority queue, 103 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Legacy priority historical tools and productive equipment: [docs/assets/legacy_priority_tools_equipment_status.md](docs/assets/legacy_priority_tools_equipment_status.md) (new priority queue, 59 verified primaries). Use named IDs independently and load only the required LOD.

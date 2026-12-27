@@ -1,0 +1,688 @@
+{
+  "tag": "legacy_textile",
+  "assets": [
+    {
+      "id": "PMC-000187",
+      "name": "Primitive weaving frame",
+      "queue_row": "| 26 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Primitive weaving frame | CLT-000012 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Primitive weaving frame | Early upright portable textile worksite prop | No primitive weaving frame; treadle/powered looms are later machines. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 692,
+          "dimensions_m": [
+            0.788,
+            0.355,
+            1.61
+          ]
+        },
+        "R0": {
+          "triangles": 372,
+          "dimensions_m": [
+            0.788,
+            0.355,
+            1.61
+          ]
+        },
+        "R1": {
+          "triangles": 220,
+          "dimensions_m": [
+            0.788,
+            0.355,
+            1.61
+          ]
+        },
+        "R2": {
+          "triangles": 156,
+          "dimensions_m": [
+            0.788,
+            0.355,
+            1.61
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000188",
+      "name": "Flax breaking tool",
+      "queue_row": "| 27 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Flax breaking tool | CLT-000018 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Flax breaking tool | Fiber cultivation processing worksite prop | Prior jute stripper/decorticators do different operations; no flax breaker. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 272,
+          "dimensions_m": [
+            1.049,
+            0.39,
+            1.145
+          ]
+        },
+        "R0": {
+          "triangles": 208,
+          "dimensions_m": [
+            1.049,
+            0.39,
+            1.145
+          ]
+        },
+        "R1": {
+          "triangles": 176,
+          "dimensions_m": [
+            1.049,
+            0.39,
+            1.145
+          ]
+        },
+        "R2": {
+          "triangles": 148,
+          "dimensions_m": [
+            1.048,
+            0.39,
+            1.14
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000189",
+      "name": "Cotton gin hand tool",
+      "queue_row": "| 28 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Cotton gin hand tool | CLT-000021 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Cotton gin hand tool | Early manual seed/lint tool | Prior PMC-000042 is powered roller machine, not old manual tool. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 816,
+          "dimensions_m": [
+            0.69,
+            0.57,
+            0.58
+          ]
+        },
+        "R0": {
+          "triangles": 432,
+          "dimensions_m": [
+            0.69,
+            0.57,
+            0.58
+          ]
+        },
+        "R1": {
+          "triangles": 288,
+          "dimensions_m": [
+            0.69,
+            0.57,
+            0.58
+          ]
+        },
+        "R2": {
+          "triangles": 216,
+          "dimensions_m": [
+            0.69,
+            0.57,
+            0.58
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000190",
+      "name": "Wool washing vat",
+      "queue_row": "| 29 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Wool washing vat | CLT-000023 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Wool washing vat | Outdoor textile preparation vessel visual | BLD-000097 is washing station shell; standalone vat supports outdoor processing. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 364,
+          "dimensions_m": [
+            0.94,
+            0.94,
+            0.65
+          ]
+        },
+        "R0": {
+          "triangles": 268,
+          "dimensions_m": [
+            0.94,
+            0.94,
+            0.65
+          ]
+        },
+        "R1": {
+          "triangles": 204,
+          "dimensions_m": [
+            0.94,
+            0.894,
+            0.65
+          ]
+        },
+        "R2": {
+          "triangles": 180,
+          "dimensions_m": [
+            0.94,
+            0.94,
+            0.65
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000191",
+      "name": "Fiber bale press",
+      "queue_row": "| 30 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Fiber bale press | CLT-000030 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Fiber bale press | Stationary textile stock pressing worksite prop | PMC-000024 is wheeled hay baler; fixed fiber bale press is distinct and nonvehicle. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1300,
+          "dimensions_m": [
+            1.02,
+            0.697,
+            1.715
+          ]
+        },
+        "R0": {
+          "triangles": 548,
+          "dimensions_m": [
+            1.02,
+            0.697,
+            1.715
+          ]
+        },
+        "R1": {
+          "triangles": 172,
+          "dimensions_m": [
+            1.02,
+            0.685,
+            1.715
+          ]
+        },
+        "R2": {
+          "triangles": 164,
+          "dimensions_m": [
+            1.02,
+            0.685,
+            1.715
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000192",
+      "name": "Industrial spinning frame",
+      "queue_row": "| 31 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Industrial spinning frame | CLT-000032 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Industrial spinning frame | Large-scale yarn production exterior module | PMC-000047 winding/warping frame handles already produced yarn; spinning frame distinct. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 3324,
+          "dimensions_m": [
+            1.834,
+            0.827,
+            1.52
+          ]
+        },
+        "R0": {
+          "triangles": 1740,
+          "dimensions_m": [
+            1.834,
+            0.827,
+            1.52
+          ]
+        },
+        "R1": {
+          "triangles": 456,
+          "dimensions_m": [
+            1.834,
+            0.817,
+            1.52
+          ]
+        },
+        "R2": {
+          "triangles": 360,
+          "dimensions_m": [
+            1.834,
+            0.817,
+            1.52
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000193",
+      "name": "Ground loom",
+      "queue_row": "| 32 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Ground loom | CLT-000033 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Ground loom | Horizontal ground-level weaving worksite prop | Distinct low profile vs primitive upright frame, treadle and industrial looms. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 732,
+          "dimensions_m": [
+            1.355,
+            0.8,
+            0.247
+          ]
+        },
+        "R0": {
+          "triangles": 380,
+          "dimensions_m": [
+            1.355,
+            0.8,
+            0.247
+          ]
+        },
+        "R1": {
+          "triangles": 212,
+          "dimensions_m": [
+            1.355,
+            0.8,
+            0.247
+          ]
+        },
+        "R2": {
+          "triangles": 120,
+          "dimensions_m": [
+            1.355,
+            0.8,
+            0.247
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000194",
+      "name": "Backstrap loom",
+      "queue_row": "| 33 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Backstrap loom | CLT-000034 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Backstrap loom | Portable/backstrap weaving kit visual | Distinct portable strap and short warp layout vs fixed ground/treadle frame. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 248,
+          "dimensions_m": [
+            1.199,
+            0.57,
+            0.152
+          ]
+        },
+        "R0": {
+          "triangles": 184,
+          "dimensions_m": [
+            1.199,
+            0.57,
+            0.152
+          ]
+        },
+        "R1": {
+          "triangles": 152,
+          "dimensions_m": [
+            1.199,
+            0.57,
+            0.149
+          ]
+        },
+        "R2": {
+          "triangles": 120,
+          "dimensions_m": [
+            1.199,
+            0.57,
+            0.152
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000195",
+      "name": "Vertical warp-weighted loom",
+      "queue_row": "| 34 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Vertical warp-weighted loom | CLT-000035 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Vertical warp-weighted loom | Standing weighted textile craft prop | Exposed hanging weights identify unique historical geometry and technology. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 752,
+          "dimensions_m": [
+            1.07,
+            0.43,
+            1.895
+          ]
+        },
+        "R0": {
+          "triangles": 488,
+          "dimensions_m": [
+            1.07,
+            0.43,
+            1.895
+          ]
+        },
+        "R1": {
+          "triangles": 336,
+          "dimensions_m": [
+            1.07,
+            0.43,
+            1.895
+          ]
+        },
+        "R2": {
+          "triangles": 216,
+          "dimensions_m": [
+            1.07,
+            0.43,
+            1.895
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000196",
+      "name": "Felt fulling mat",
+      "queue_row": "| 35 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Felt fulling mat | CLT-000040 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Felt fulling mat | Outdoor fiber fulling work mat prop | No standalone fulling mat; existing textile material rolls are products. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 312,
+          "dimensions_m": [
+            0.855,
+            0.52,
+            0.164
+          ]
+        },
+        "R0": {
+          "triangles": 216,
+          "dimensions_m": [
+            0.855,
+            0.52,
+            0.164
+          ]
+        },
+        "R1": {
+          "triangles": 144,
+          "dimensions_m": [
+            0.855,
+            0.52,
+            0.164
+          ]
+        },
+        "R2": {
+          "triangles": 120,
+          "dimensions_m": [
+            0.855,
+            0.52,
+            0.158
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000197",
+      "name": "Historic fulling mill equipment",
+      "queue_row": "| 36 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Historic fulling mill equipment | CLT-000041 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Fulling mill | Historic fulling equipment visual (not mill building) | Distinct reciprocating-looking closed wooden fulling worksite artifact; no mechanical operation. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 796,
+          "dimensions_m": [
+            1.345,
+            0.75,
+            1.595
+          ]
+        },
+        "R0": {
+          "triangles": 516,
+          "dimensions_m": [
+            1.345,
+            0.75,
+            1.595
+          ]
+        },
+        "R1": {
+          "triangles": 300,
+          "dimensions_m": [
+            1.345,
+            0.75,
+            1.595
+          ]
+        },
+        "R2": {
+          "triangles": 276,
+          "dimensions_m": [
+            1.345,
+            0.75,
+            1.595
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000198",
+      "name": "Cloth drying tenter frame",
+      "queue_row": "| 37 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Cloth drying tenter frame | CLT-000044 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Cloth drying tenter frame | Outdoor stretched cloth drying/finishing prop | Distinct stretched panel frame from HUT-000033 clothesline and herb racks. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 372,
+          "dimensions_m": [
+            1.65,
+            0.857,
+            1.55
+          ]
+        },
+        "R0": {
+          "triangles": 300,
+          "dimensions_m": [
+            1.65,
+            0.857,
+            1.55
+          ]
+        },
+        "R1": {
+          "triangles": 228,
+          "dimensions_m": [
+            1.65,
+            0.857,
+            1.55
+          ]
+        },
+        "R2": {
+          "triangles": 204,
+          "dimensions_m": [
+            1.65,
+            0.857,
+            1.55
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000199",
+      "name": "Jacquard-style programmable loom",
+      "queue_row": "| 38 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Jacquard-style programmable loom | CLT-000045 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Jacquard-style programmable loom | Historical programmable textile production prop | Distinct overhead pattern-card silhouette vs ordinary power loom; no actual mechanism. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 4052,
+          "dimensions_m": [
+            2.67,
+            1.06,
+            2.36
+          ]
+        },
+        "R0": {
+          "triangles": 1740,
+          "dimensions_m": [
+            2.67,
+            1.06,
+            2.36
+          ]
+        },
+        "R1": {
+          "triangles": 416,
+          "dimensions_m": [
+            2.67,
+            1.06,
+            2.36
+          ]
+        },
+        "R2": {
+          "triangles": 376,
+          "dimensions_m": [
+            2.67,
+            1.06,
+            2.36
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000200",
+      "name": "Digital textile printer",
+      "queue_row": "| 39 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Digital textile printer | CLT-000048 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Digital textile printer | Modern textile printing exterior module | PMC-000051 is roller printing machine; digital enclosed print carriage different. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1236,
+          "dimensions_m": [
+            1.57,
+            0.884,
+            1.425
+          ]
+        },
+        "R0": {
+          "triangles": 516,
+          "dimensions_m": [
+            1.57,
+            0.884,
+            1.425
+          ]
+        },
+        "R1": {
+          "triangles": 156,
+          "dimensions_m": [
+            1.57,
+            0.884,
+            1.425
+          ]
+        },
+        "R2": {
+          "triangles": 156,
+          "dimensions_m": [
+            1.57,
+            0.884,
+            1.425
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000201",
+      "name": "Manual sewing machine",
+      "queue_row": "| 40 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Manual sewing machine | CLT-000110 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Manual sewing machine | Historic hand-operated garment repair machine | Existing sewing machines are industrial electric or purpose-specific shoe sewing, not manual historical silhouette. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1076,
+          "dimensions_m": [
+            0.855,
+            0.59,
+            0.593
+          ]
+        },
+        "R0": {
+          "triangles": 620,
+          "dimensions_m": [
+            0.855,
+            0.59,
+            0.593
+          ]
+        },
+        "R1": {
+          "triangles": 316,
+          "dimensions_m": [
+            0.855,
+            0.59,
+            0.593
+          ]
+        },
+        "R2": {
+          "triangles": 236,
+          "dimensions_m": [
+            0.855,
+            0.59,
+            0.593
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000202",
+      "name": "Steam pressing station",
+      "queue_row": "| 41 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Steam pressing station | CLT-000115 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Steam pressing station | Garment finishing exterior worksite cabinet | Different from footwear bonding/press assets; no steam or engineering specification. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1200,
+          "dimensions_m": [
+            1.0,
+            0.732,
+            1.375
+          ]
+        },
+        "R0": {
+          "triangles": 480,
+          "dimensions_m": [
+            1.0,
+            0.732,
+            1.375
+          ]
+        },
+        "R1": {
+          "triangles": 120,
+          "dimensions_m": [
+            1.0,
+            0.732,
+            1.375
+          ]
+        },
+        "R2": {
+          "triangles": 120,
+          "dimensions_m": [
+            1.0,
+            0.732,
+            1.375
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000203",
+      "name": "Recycled fiber extruder",
+      "queue_row": "| 42 | \u2b1c Review/create | Historical hand tools and productive worksite equipment | Recycled fiber extruder | CLT-000123 | docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz \u2014 Recycled fiber extruder | Visible modern recycling equipment shell | PMC-000095 footwear shredder cuts stock whereas fiber extruder is distinct; no hazardous process details. |",
+      "category": "Legacy productive tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1820,
+          "dimensions_m": [
+            1.522,
+            0.922,
+            1.05
+          ]
+        },
+        "R0": {
+          "triangles": 908,
+          "dimensions_m": [
+            1.522,
+            0.922,
+            1.05
+          ]
+        },
+        "R1": {
+          "triangles": 308,
+          "dimensions_m": [
+            1.522,
+            0.912,
+            1.05
+          ]
+        },
+        "R2": {
+          "triangles": 284,
+          "dimensions_m": [
+            1.522,
+            0.912,
+            1.05
+          ]
+        }
+      }
+    }
+  ],
+  "blender_version": "4.3.2",
+  "material": "One shared vertex tint palette, zero external textures",
+  "proof": "Static exterior art; no operational mechanism, engineering dimensions, physics or gameplay"
+}

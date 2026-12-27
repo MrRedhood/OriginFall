@@ -25,7 +25,7 @@
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
-| Machinery and tools | 109 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| Machinery and tools | 168 | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
 | Apparel and components | 55 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
@@ -35,7 +35,7 @@
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
 | Edible resource stocks | 103 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
-| **TOTAL** | **3653** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3712** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4051,3 +4051,68 @@
 | ✅ | PFS-000101 | Squid ring food stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
 | ✅ | PFS-000102 | Crab meat food stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
 | ✅ | PFS-000103 | Clam food stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+
+
+### Legacy priority historical tools and productive equipment — 59 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PMC-000162 | Stone hand axe (unhafted) | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000163 | Hafted stone axe | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000164 | Stone pickaxe | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000165 | Bronze woodworking axe | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000166 | Iron mining pickaxe | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000167 | Stone hide scraper | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000168 | Stone craft chisel | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000169 | Stone craft hammer | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000170 | Tool-honing stone grindstone | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000171 | Stone drill-bit/tool-head set | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000172 | Miner shovel | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000173 | Industrial maintenance wrench | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000174 | Industrial mechanical saw | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000175 | Forestry chainsaw | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000176 | Historic blacksmith anvil | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000177 | Medieval timber lifting crane | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000178 | Stationary steam engine exterior | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000179 | Industrial workshop drill press | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000180 | Historic market balance scales | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000181 | Orchard pruning hand-tool set | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000182 | Hand sediment sieve | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000183 | Folded fishing net | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000184 | Fishing line spool kit | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000185 | Metalworking crucible vessel | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000186 | Conventional metal rolling equipment | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000187 | Primitive weaving frame | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000188 | Flax breaking tool | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000189 | Cotton gin hand tool | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000190 | Wool washing vat | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000191 | Fiber bale press | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000192 | Industrial spinning frame | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000193 | Ground loom | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000194 | Backstrap loom | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000195 | Vertical warp-weighted loom | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000196 | Felt fulling mat | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000197 | Historic fulling mill equipment | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000198 | Cloth drying tenter frame | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000199 | Jacquard-style programmable loom | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000200 | Digital textile printer | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000201 | Manual sewing machine | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000202 | Steam pressing station | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000203 | Recycled fiber extruder | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000204 | Timber hand saw | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000205 | Wood chipper exterior | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000206 | Wood-pellet press exterior | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000207 | Wood-fiber dryer exterior | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000208 | Plywood and veneer press exterior | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000209 | Gold panning basin | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000210 | Mineral washing trough | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000211 | Mine exterior hoist unit | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000212 | Mineral sorting table | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000213 | Standalone ore crusher exterior | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000214 | Gravel screening equipment | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000215 | Mineral assay glassware kit | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000216 | Butter churn | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000217 | Milk collection can and strainer set | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000218 | Cheesemaking vat and molds | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000219 | Cream separator exterior | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+| ✅ | PMC-000220 | Honey strainer worksite kit | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
