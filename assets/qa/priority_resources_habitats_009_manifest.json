@@ -1,0 +1,178 @@
+{
+  "asset_count": 7,
+  "assets": [
+    {
+      "id": "PRS-000110",
+      "name": "Wildlife migration corridor crossing",
+      "number": 0,
+      "queue_row": "| 17 | \u2b1c Review \u2192 create only if genuinely missing | Ecology and conservation | Wildlife migration corridor crossing | Modern onward | Preserves animal movement across transport routes |",
+      "lod_triangles": {
+        "MASTER": 2780,
+        "R0": 632,
+        "R1": 432,
+        "R2": 236
+      },
+      "material_count": 1,
+      "placement": "exterior habitat-only module, art scale; functional ecology, hydrology, safety, navigation and collision deferred"
+    },
+    {
+      "id": "PRS-000111",
+      "name": "Soil erosion monitoring plot",
+      "number": 1,
+      "queue_row": "| 19 | \u2b1c Review \u2192 create only if genuinely missing | Ecology and conservation | Soil erosion monitoring plot | Modern onward | Measures land degradation after farming and logging |",
+      "lod_triangles": {
+        "MASTER": 860,
+        "R0": 548,
+        "R1": 420,
+        "R2": 344
+      },
+      "material_count": 1,
+      "placement": "exterior habitat-only module, art scale; functional ecology, hydrology, safety, navigation and collision deferred"
+    },
+    {
+      "id": "PRS-000112",
+      "name": "Pollinator nesting habitat module",
+      "number": 2,
+      "queue_row": "| 21 | \u2b1c Review \u2192 create only if genuinely missing | Ecology and conservation | Pollinator nesting habitat module | Agricultural onward | Supports wild pollinators without inventing unlimited bee stocks |",
+      "lod_triangles": {
+        "MASTER": 5052,
+        "R0": 1396,
+        "R1": 644,
+        "R2": 352
+      },
+      "material_count": 1,
+      "placement": "exterior habitat-only module, art scale; functional ecology, hydrology, safety, navigation and collision deferred"
+    },
+    {
+      "id": "PRS-000113",
+      "name": "Coastal mangrove restoration nursery",
+      "number": 3,
+      "queue_row": "| 22 | \u2b1c Review \u2192 create only if genuinely missing | Ecology and conservation | Coastal mangrove restoration nursery | Modern onward | Restores coastal habitat and mitigates storm damage |",
+      "lod_triangles": {
+        "MASTER": 10748,
+        "R0": 1724,
+        "R1": 684,
+        "R2": 224
+      },
+      "material_count": 1,
+      "placement": "exterior habitat-only module, art scale; functional ecology, hydrology, safety, navigation and collision deferred"
+    },
+    {
+      "id": "PRS-000114",
+      "name": "Fish ladder and river passage module",
+      "number": 4,
+      "queue_row": "| 23 | \u2b1c Review \u2192 create only if genuinely missing | Ecology and conservation | Fish ladder and river passage module | Industrial onward | Allows migrating fish to bypass water-control barriers |",
+      "lod_triangles": {
+        "MASTER": 860,
+        "R0": 548,
+        "R1": 420,
+        "R2": 260
+      },
+      "material_count": 1,
+      "placement": "exterior habitat-only module, art scale; functional ecology, hydrology, safety, navigation and collision deferred"
+    },
+    {
+      "id": "PRS-000115",
+      "name": "Water-quality sampling station",
+      "number": 5,
+      "queue_row": "| 24 | \u2b1c Review \u2192 create only if genuinely missing | Ecology and conservation | Water-quality sampling station | Modern onward | Monitors contamination affecting people, farms and aquatic ecology |",
+      "lod_triangles": {
+        "MASTER": 1392,
+        "R0": 680,
+        "R1": 312,
+        "R2": 140
+      },
+      "material_count": 1,
+      "placement": "exterior habitat-only module, art scale; functional ecology, hydrology, safety, navigation and collision deferred"
+    },
+    {
+      "id": "PRS-000116",
+      "name": "Beehive and apiary module",
+      "number": 6,
+      "queue_row": "| 23 | \u2b1c | Beehive and apiary module | Agricultural onward | Supports pollination and honey/wax production |",
+      "lod_triangles": {
+        "MASTER": 3716,
+        "R0": 1280,
+        "R1": 708,
+        "R2": 276
+      },
+      "material_count": 1,
+      "placement": "exterior habitat-only module, art scale; functional ecology, hydrology, safety, navigation and collision deferred"
+    }
+  ],
+  "shared_material": "vertex palette; no runtime textures",
+  "blender": "4.3.2",
+  "godot_version": "4.8.stable Compatibility headless",
+  "actual_godot_import_meshes": {
+    "PRS-000110_R0": 632,
+    "PRS-000110_R1": 432,
+    "PRS-000110_R2": 236,
+    "PRS-000111_R0": 548,
+    "PRS-000111_R1": 420,
+    "PRS-000111_R2": 344,
+    "PRS-000112_R0": 1396,
+    "PRS-000112_R1": 644,
+    "PRS-000112_R2": 352,
+    "PRS-000113_R0": 1724,
+    "PRS-000113_R1": 684,
+    "PRS-000113_R2": 224,
+    "PRS-000114_R0": 548,
+    "PRS-000114_R1": 420,
+    "PRS-000114_R2": 260,
+    "PRS-000115_R0": 680,
+    "PRS-000115_R1": 312,
+    "PRS-000115_R2": 140,
+    "PRS-000116_R0": 1280,
+    "PRS-000116_R1": 708,
+    "PRS-000116_R2": 276
+  },
+  "source_meshes": 28,
+  "visual_review": "All seven actual R0 exterior habitat renders inspected. Near vegetation budget reduced from R0 peak 8384 to 1724 and mangrove R1/R2 further simplified to 684/224; no living bee visual; separate honeybee colony row remains pending.",
+  "geometry_report": "geometry.json; 1e-16 m^4 squared-cross tolerance for small resource geometry",
+  "icons_atlas": {
+    "PRS-000110": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "PRS-000111": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "PRS-000112": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "PRS-000113": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "PRS-000114": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "PRS-000115": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "PRS-000116": [
+      128,
+      128,
+      128,
+      128
+    ]
+  },
+  "physical_android_fps": "not measured",
+  "limitations": "No ecological operation, engineering validation, animal simulation, navigation, collision, live bee colony, or physical Android testing. BLD-000107 existing Honey Extraction Hut is jars and conical shelter, not actual hive boxes."
+}

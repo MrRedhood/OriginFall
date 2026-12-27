@@ -1,0 +1,32 @@
+[
+  {
+    "id": "PRS-000102",
+    "name": "Ferracite",
+    "queue_row": "| 2 | ⬜ Review/create | Ferracite | Magnetic basalt seams | High-efficiency magnetic bearings | Iron-rich mountains | Ferracite seam → magnetic separator → rotor forge |",
+    "number": 0
+  },
+  {
+    "id": "PRS-000103",
+    "name": "Gravemica",
+    "queue_row": "| 9 | ⬜ Review/create | Gravemica | Deep cave layered crystal | Vibration-damping composite | Deep caves | Gravemica → cleaver → damping laminate |",
+    "number": 1
+  },
+  {
+    "id": "PRS-000104",
+    "name": "Solarium crystal",
+    "queue_row": "| 10 | ⬜ Review/create | Solarium crystal | Sun-baked salt flats | Solar thermal concentrator components | Hot deserts | Solarium crystal → optical grinder → concentrator |",
+    "number": 2
+  },
+  {
+    "id": "PRS-000105",
+    "name": "Frostopal",
+    "queue_row": "| 13 | ⬜ Review/create | Frostopal | Glacial geode | Passive cooling panel filler | Glaciers | Frostopal → cutter → cold panel |",
+    "number": 3
+  },
+  {
+    "id": "PRS-000106",
+    "name": "Starshard titanium",
+    "queue_row": "| 18 | ⬜ Review/create | Starshard titanium | Meteoric titanium analog | Light aerospace framing | Impact sites | Starshard → extraction → titanium alloy |",
+    "number": 4
+  }
+]

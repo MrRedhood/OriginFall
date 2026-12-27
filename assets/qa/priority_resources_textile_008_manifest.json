@@ -1,0 +1,85 @@
+{
+  "asset_count": 3,
+  "assets": [
+    {
+      "id": "PRS-000107",
+      "name": "Sisal rope coil",
+      "number": 0,
+      "queue_row": "| 81 | \u2b1c Check completed mesh/ID; create only if missing | Textile products and markets | Sisal rope coil | Transport and construction |",
+      "lod_triangles": {
+        "MASTER": 3600,
+        "R0": 1150,
+        "R1": 312,
+        "R2": 126
+      },
+      "material_count": 1,
+      "placement": "representative stock, independent of gameplay quantity; no safety or engineering certification"
+    },
+    {
+      "id": "PRS-000108",
+      "name": "Protective aramid vest textile panel",
+      "number": 1,
+      "queue_row": "| 85 | \u2b1c Check completed mesh/ID; create only if missing | Textile products and markets | Protective aramid vest textile panel | Advanced safety gear |",
+      "lod_triangles": {
+        "MASTER": 920,
+        "R0": 648,
+        "R1": 440,
+        "R2": 104
+      },
+      "material_count": 1,
+      "placement": "representative stock, independent of gameplay quantity; no safety or engineering certification"
+    },
+    {
+      "id": "PRS-000109",
+      "name": "Geotextile erosion-control roll",
+      "number": 2,
+      "queue_row": "| 86 | \u2b1c Check completed mesh/ID; create only if missing | Textile products and markets | Geotextile erosion-control roll | Road and embankment engineering |",
+      "lod_triangles": {
+        "MASTER": 974,
+        "R0": 482,
+        "R1": 188,
+        "R2": 74
+      },
+      "material_count": 1,
+      "placement": "representative stock, independent of gameplay quantity; no safety or engineering certification"
+    }
+  ],
+  "shared_material": "vertex palette; no runtime textures",
+  "blender": "4.3.2",
+  "godot_version": "4.8.stable Compatibility headless",
+  "actual_godot_import_meshes": {
+    "PRS-000107_R0": 1150,
+    "PRS-000107_R1": 312,
+    "PRS-000107_R2": 126,
+    "PRS-000108_R0": 648,
+    "PRS-000108_R1": 440,
+    "PRS-000108_R2": 104,
+    "PRS-000109_R0": 482,
+    "PRS-000109_R1": 188,
+    "PRS-000109_R2": 74
+  },
+  "source_meshes": 12,
+  "visual_review": "All 3 actual R0 contact render tiles inspected: laid rope spiral with loose end, stacked cut gold textile sheet panels, partially unfurled dark reinforced geotextile roll.",
+  "geometry_report": "geometry.json; 1e-16 m^4 squared-cross tolerance for small resource geometry",
+  "icons_atlas": {
+    "PRS-000107": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "PRS-000108": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "PRS-000109": [
+      256,
+      0,
+      128,
+      128
+    ]
+  },
+  "physical_android_fps": "not measured"
+}

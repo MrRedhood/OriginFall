@@ -530,7 +530,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 10 | ⬜ | Granary with pest-proof exterior | Agricultural onward | Stores grain and reduces spoilage and pest losses |
 | 16 | ⬜ | Community food preservation house | Agricultural onward | Dries, smokes or ferments surplus food to prevent waste |
 | 18 | ⬜ | Livestock watering station | Agricultural onward | Supplies animals without consuming fictitious water |
-| 23 | ⬜ | Beehive and apiary module | Agricultural onward | Supports pollination and honey/wax production |
 | 26 | ⬜ | Public bath and washing point | Classical onward | Improves hygiene where clean water and fuel exist |
 | 30 | ⬜ | Fire watch and response station | Classical onward | Detects fires and dispatches available responders |
 | 34 | ⬜ | Brick drying and kiln yard | Bronze onward | Turns clay into durable masonry products using fuel |
@@ -813,13 +812,7 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 13 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Fishing harbor ice house | Industrial onward | Preserves catch between unloading and sale |
 | 14 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Cold storage refrigerated truck | Modern onward | Moves perishable food and medicines while consuming fuel/power |
 | 16 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Construction equipment rental yard | Industrial onward | Lets builders share expensive tools and machines |
-| 17 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Wildlife migration corridor crossing | Modern onward | Preserves animal movement across transport routes |
 | 18 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Forest ranger patrol outpost | Industrial onward | Supports fire prevention, habitat protection and anti-poaching patrols |
-| 19 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Soil erosion monitoring plot | Modern onward | Measures land degradation after farming and logging |
-| 21 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Pollinator nesting habitat module | Agricultural onward | Supports wild pollinators without inventing unlimited bee stocks |
-| 22 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Coastal mangrove restoration nursery | Modern onward | Restores coastal habitat and mitigates storm damage |
-| 23 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Fish ladder and river passage module | Industrial onward | Allows migrating fish to bypass water-control barriers |
-| 24 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Water-quality sampling station | Modern onward | Monitors contamination affecting people, farms and aquatic ecology |
 | 26 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Water pipe repair trench and valve access module | Industrial onward | Allows isolation and repair of damaged distribution lines |
 | 27 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Electric utility line repair truck | Modern onward | Restores power networks after storms and faults |
 | 28 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Telecom maintenance van | Digital onward | Repairs communication infrastructure and outages |
@@ -975,11 +968,6 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 | # | Status | Material | Geological source | Practical use | Environment | Processing chain |
 |---:|---|---|---|---|---|---|
-| 2 | ⬜ Review/create | Ferracite | Magnetic basalt seams | High-efficiency magnetic bearings | Iron-rich mountains | Ferracite seam → magnetic separator → rotor forge |
-| 9 | ⬜ Review/create | Gravemica | Deep cave layered crystal | Vibration-damping composite | Deep caves | Gravemica → cleaver → damping laminate |
-| 10 | ⬜ Review/create | Solarium crystal | Sun-baked salt flats | Solar thermal concentrator components | Hot deserts | Solarium crystal → optical grinder → concentrator |
-| 13 | ⬜ Review/create | Frostopal | Glacial geode | Passive cooling panel filler | Glaciers | Frostopal → cutter → cold panel |
-| 18 | ⬜ Review/create | Starshard titanium | Meteoric titanium analog | Light aerospace framing | Impact sites | Starshard → extraction → titanium alloy |
 
 ### Fictional machinery — functional equipment
 
@@ -1054,12 +1042,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | 46 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Angora goat husbandry pen | Mohair collection |
 | 47 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Alpaca husbandry paddock | Alpaca fibre collection |
 | 48 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Silkworm breeding and cocoon rearing house | Cocoon production with feed and disease management |
-| 77 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Linen fabric roll | Lightweight textile input |
-| 81 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Sisal rope coil | Transport and construction |
-| 82 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Canvas tent fabric roll | Shelters and caravans |
-| 83 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Sailcloth fabric roll | Watercraft rigging |
-| 85 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Protective aramid vest textile panel | Advanced safety gear |
-| 86 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Geotextile erosion-control roll | Road and embankment engineering |
 | 91 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Textile wholesale warehouse | Bulk storage and shipping |
 | 92 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Clothing repair and mending kiosk | Repairs used garments |
 | 93 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Textile recycling collection point | Collects used fabric for reuse |
@@ -2310,3 +2292,29 @@ Latest checked primary count: **3289**. These checked rows are no longer in the 
 | ✅ Reuse | Chemical-resistant industrial boots | WEA-000011 | Existing sealed tall rubber boot silhouette; material-specific protection and safety unverified. |
 
 Latest checked primary count: **3299**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority resources and habitat supplements 007–009
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Ferracite | PRS-000102 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Gravemica | PRS-000103 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Solarium crystal | PRS-000104 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Frostopal | PRS-000105 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Starshard titanium | PRS-000106 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Sisal rope coil | PRS-000107 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Protective aramid vest textile panel | PRS-000108 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Geotextile erosion-control roll | PRS-000109 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Wildlife migration corridor crossing | PRS-000110 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Soil erosion monitoring plot | PRS-000111 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Pollinator nesting habitat module | PRS-000112 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Coastal mangrove restoration nursery | PRS-000113 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Fish ladder and river passage module | PRS-000114 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Water-quality sampling station | PRS-000115 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | Beehive and apiary module | PRS-000116 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ Reuse | Linen fabric roll | WEA-000076 | WEA-000076 Cotton canvas roll checked in completed assets.md and docs/assets/priority_wearables_status_005_009.md; same fabric roll silhouette can represent linen, canvas tent and sailcloth stock with material metadata or optional color variant, no extra unique primary. |
+| ✅ Reuse | Canvas tent fabric roll | WEA-000076 | WEA-000076 Cotton canvas roll checked in completed assets.md and docs/assets/priority_wearables_status_005_009.md; same fabric roll silhouette can represent linen, canvas tent and sailcloth stock with material metadata or optional color variant, no extra unique primary. |
+| ✅ Reuse | Sailcloth fabric roll | WEA-000076 | WEA-000076 Cotton canvas roll checked in completed assets.md and docs/assets/priority_wearables_status_005_009.md; same fabric roll silhouette can represent linen, canvas tent and sailcloth stock with material metadata or optional color variant, no extra unique primary. |
+
+Latest checked primary count: **3314**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

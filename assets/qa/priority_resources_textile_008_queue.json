@@ -1,0 +1,20 @@
+[
+  {
+    "id": "PRS-000107",
+    "name": "Sisal rope coil",
+    "number": 0,
+    "queue_row": "| 81 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Sisal rope coil | Transport and construction |"
+  },
+  {
+    "id": "PRS-000108",
+    "name": "Protective aramid vest textile panel",
+    "number": 1,
+    "queue_row": "| 85 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Protective aramid vest textile panel | Advanced safety gear |"
+  },
+  {
+    "id": "PRS-000109",
+    "name": "Geotextile erosion-control roll",
+    "number": 2,
+    "queue_row": "| 86 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Geotextile erosion-control roll | Road and embankment engineering |"
+  }
+]

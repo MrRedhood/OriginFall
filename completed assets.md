@@ -33,7 +33,8 @@
 | Animals and wildlife – priority additions | 42 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
-| **TOTAL** | **3299** | **Unique primary IDs; LODs/aliases excluded** |
+| Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| **TOTAL** | **3314** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3577,3 +3578,24 @@
 | ✅ | WEA-000105 | Jute sack bundle | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
 | ✅ | WEA-000106 | Coir floor mat | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
 | ✅ | WEA-000107 | Medical gauze roll | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+
+
+### Priority resources and habitat supplements 007–009 — 15 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PRS-000102 | Ferracite | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000103 | Gravemica | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000104 | Solarium crystal | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000105 | Frostopal | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000106 | Starshard titanium | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000107 | Sisal rope coil | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000108 | Protective aramid vest textile panel | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000109 | Geotextile erosion-control roll | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000110 | Wildlife migration corridor crossing | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000111 | Soil erosion monitoring plot | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000112 | Pollinator nesting habitat module | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000113 | Coastal mangrove restoration nursery | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000114 | Fish ladder and river passage module | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000115 | Water-quality sampling station | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+| ✅ | PRS-000116 | Beehive and apiary module | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |

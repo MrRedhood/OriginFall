@@ -940,3 +940,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority wearable and packing supplements 010: [docs/assets/priority_wearables_status_010.md](docs/assets/priority_wearables_status_010.md) (new priority queue, 10 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority resources and habitat supplements 007–009: [docs/assets/priority_resources_status_007_009.md](docs/assets/priority_resources_status_007_009.md) (new priority queue, 15 verified primaries). Use named IDs independently and load only the required LOD.

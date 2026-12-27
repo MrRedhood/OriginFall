@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Linen fabric roll",
+    "id": "WEA-000076",
+    "queue_row": "| 77 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Linen fabric roll | Lightweight textile input |",
+    "proof": "WEA-000076 Cotton canvas roll checked in completed assets.md and docs/assets/priority_wearables_status_005_009.md; same fabric roll silhouette can represent linen, canvas tent and sailcloth stock with material metadata or optional color variant, no extra unique primary."
+  },
+  {
+    "name": "Canvas tent fabric roll",
+    "id": "WEA-000076",
+    "queue_row": "| 82 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Canvas tent fabric roll | Shelters and caravans |",
+    "proof": "WEA-000076 Cotton canvas roll checked in completed assets.md and docs/assets/priority_wearables_status_005_009.md; same fabric roll silhouette can represent linen, canvas tent and sailcloth stock with material metadata or optional color variant, no extra unique primary."
+  },
+  {
+    "name": "Sailcloth fabric roll",
+    "id": "WEA-000076",
+    "queue_row": "| 83 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Sailcloth fabric roll | Watercraft rigging |",
+    "proof": "WEA-000076 Cotton canvas roll checked in completed assets.md and docs/assets/priority_wearables_status_005_009.md; same fabric roll silhouette can represent linen, canvas tent and sailcloth stock with material metadata or optional color variant, no extra unique primary."
+  }
+]

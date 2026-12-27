@@ -1,0 +1,72 @@
+{
+  "meshes": [
+    {
+      "node": "PRS-000107_R0",
+      "triangles": 1150,
+      "vertices": 581,
+      "degenerate": 0,
+      "geometry_sha256": "2b6c684d13dc514a73306abc64d3d29cadf9ad58d64804eac6a050398bcb2be9"
+    },
+    {
+      "node": "PRS-000107_R1",
+      "triangles": 312,
+      "vertices": 158,
+      "degenerate": 0,
+      "geometry_sha256": "e4212a110a66a1a1a64e856f53184c6f031e0f2087ed79df141e6aaed0fd3c32"
+    },
+    {
+      "node": "PRS-000107_R2",
+      "triangles": 126,
+      "vertices": 65,
+      "degenerate": 0,
+      "geometry_sha256": "5e83387e0362e96b7738050c7a5062556095273bf748551811478bf39a40f4d4"
+    },
+    {
+      "node": "PRS-000108_R0",
+      "triangles": 648,
+      "vertices": 362,
+      "degenerate": 0,
+      "geometry_sha256": "1677edcca9dfefa1fb6d628d5a5dbe76bf5821c712788f78c3e7b3a2c0fc3c9b"
+    },
+    {
+      "node": "PRS-000108_R1",
+      "triangles": 440,
+      "vertices": 252,
+      "degenerate": 0,
+      "geometry_sha256": "dc158ce3959f87d63472ab07a6145cecd07e194484a0e70c281e910fc99e6252"
+    },
+    {
+      "node": "PRS-000108_R2",
+      "triangles": 104,
+      "vertices": 56,
+      "degenerate": 0,
+      "geometry_sha256": "b3683d054513092712977879f9244006e462387d6c30484bf44e2cf0ddcd368a"
+    },
+    {
+      "node": "PRS-000109_R0",
+      "triangles": 482,
+      "vertices": 280,
+      "degenerate": 0,
+      "geometry_sha256": "00d8649b428d0f5d4f6baa22dc638ccd8f3065a3a786a3adc3a5206e1da3f555"
+    },
+    {
+      "node": "PRS-000109_R1",
+      "triangles": 188,
+      "vertices": 114,
+      "degenerate": 0,
+      "geometry_sha256": "2f253d2ee40c981b9ea8709cca233f0e5f7abd254dfc1f265f70ef3136efec0c"
+    },
+    {
+      "node": "PRS-000109_R2",
+      "triangles": 74,
+      "vertices": 47,
+      "degenerate": 0,
+      "geometry_sha256": "f4e0b9bc75bb263683db1270ff2e1c09086c2536107601bcaeb12f6c41e53a31"
+    }
+  ],
+  "unique_geometry": 9,
+  "materials": 1,
+  "texture_bytes": 0,
+  "bytes": 98728,
+  "sha256": "38bbca0c073c10d342a3ab8d7edc7f267520d685098a15017a95f699de3112b7"
+}

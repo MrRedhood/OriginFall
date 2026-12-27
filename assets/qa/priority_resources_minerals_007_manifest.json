@@ -1,0 +1,131 @@
+{
+  "asset_count": 5,
+  "assets": [
+    {
+      "id": "PRS-000102",
+      "name": "Ferracite",
+      "queue_row": "| 2 | \u2b1c Review/create | Ferracite | Magnetic basalt seams | High-efficiency magnetic bearings | Iron-rich mountains | Ferracite seam \u2192 magnetic separator \u2192 rotor forge |",
+      "number": 0,
+      "lod_triangles": {
+        "MASTER": 3660,
+        "R0": 940,
+        "R1": 252,
+        "R2": 112
+      },
+      "material_count": 1,
+      "placement": "fictional ground specimen, independently addressable LOD nodes; no extraction/physics or material-property claims"
+    },
+    {
+      "id": "PRS-000103",
+      "name": "Gravemica",
+      "queue_row": "| 9 | \u2b1c Review/create | Gravemica | Deep cave layered crystal | Vibration-damping composite | Deep caves | Gravemica \u2192 cleaver \u2192 damping laminate |",
+      "number": 1,
+      "lod_triangles": {
+        "MASTER": 2944,
+        "R0": 768,
+        "R1": 224,
+        "R2": 88
+      },
+      "material_count": 1,
+      "placement": "fictional ground specimen, independently addressable LOD nodes; no extraction/physics or material-property claims"
+    },
+    {
+      "id": "PRS-000104",
+      "name": "Solarium crystal",
+      "queue_row": "| 10 | \u2b1c Review/create | Solarium crystal | Sun-baked salt flats | Solar thermal concentrator components | Hot deserts | Solarium crystal \u2192 optical grinder \u2192 concentrator |",
+      "number": 2,
+      "lod_triangles": {
+        "MASTER": 3096,
+        "R0": 864,
+        "R1": 288,
+        "R2": 144
+      },
+      "material_count": 1,
+      "placement": "fictional ground specimen, independently addressable LOD nodes; no extraction/physics or material-property claims"
+    },
+    {
+      "id": "PRS-000105",
+      "name": "Frostopal",
+      "queue_row": "| 13 | \u2b1c Review/create | Frostopal | Glacial geode | Passive cooling panel filler | Glaciers | Frostopal \u2192 cutter \u2192 cold panel |",
+      "number": 3,
+      "lod_triangles": {
+        "MASTER": 7504,
+        "R0": 1920,
+        "R1": 528,
+        "R2": 160
+      },
+      "material_count": 1,
+      "placement": "fictional ground specimen, independently addressable LOD nodes; no extraction/physics or material-property claims"
+    },
+    {
+      "id": "PRS-000106",
+      "name": "Starshard titanium",
+      "queue_row": "| 18 | \u2b1c Review/create | Starshard titanium | Meteoric titanium analog | Light aerospace framing | Impact sites | Starshard \u2192 extraction \u2192 titanium alloy |",
+      "number": 4,
+      "lod_triangles": {
+        "MASTER": 5760,
+        "R0": 1440,
+        "R1": 336,
+        "R2": 96
+      },
+      "material_count": 1,
+      "placement": "fictional ground specimen, independently addressable LOD nodes; no extraction/physics or material-property claims"
+    }
+  ],
+  "shared_material": "vertex palette; no runtime textures",
+  "blender": "4.3.2",
+  "godot_version": "4.8.stable Compatibility headless",
+  "actual_godot_import_meshes": {
+    "PRS-000102_R0": 940,
+    "PRS-000102_R1": 252,
+    "PRS-000102_R2": 112,
+    "PRS-000103_R0": 768,
+    "PRS-000103_R1": 224,
+    "PRS-000103_R2": 88,
+    "PRS-000104_R0": 864,
+    "PRS-000104_R1": 288,
+    "PRS-000104_R2": 144,
+    "PRS-000105_R0": 1920,
+    "PRS-000105_R1": 528,
+    "PRS-000105_R2": 160,
+    "PRS-000106_R0": 1440,
+    "PRS-000106_R1": 336,
+    "PRS-000106_R2": 96
+  },
+  "source_meshes": 20,
+  "visual_review": "All 5 actual R0 contact render tiles inspected: basalt magnetic strata, split mica plates, golden optical prism, opened frostopal geode, and dense fractured titanium analogue; no material property claims.",
+  "geometry_report": "geometry.json; 1e-16 m^4 squared-cross tolerance for small resource geometry",
+  "icons_atlas": {
+    "PRS-000102": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "PRS-000103": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "PRS-000104": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "PRS-000105": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "PRS-000106": [
+      512,
+      0,
+      128,
+      128
+    ]
+  },
+  "physical_android_fps": "not measured"
+}
