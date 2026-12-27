@@ -1012,3 +1012,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Legacy priority real wildlife 60 primaries: [docs/assets/legacy_priority_real_wildlife_status.md](docs/assets/legacy_priority_real_wildlife_status.md) (new priority queue, 60 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Legacy priority civilian watercraft 003: [docs/assets/legacy_priority_watercraft_003.md](docs/assets/legacy_priority_watercraft_003.md) (new priority queue, 11 verified primaries). Use named IDs independently and load only the required LOD.

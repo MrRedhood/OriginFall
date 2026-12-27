@@ -1,0 +1,178 @@
+[
+  {
+    "id": "VEH-000177",
+    "name": "Coracle river skiff",
+    "runtime_triangles": {
+      "MASTER": 1368,
+      "R0": 488,
+      "R1": 248,
+      "R2": 176
+    },
+    "bounds_m_visual_only": [
+      2.2899999618530273,
+      1.9100000858306885,
+      0.5730828642845154
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "VEH-000178",
+    "name": "Fishing catamaran",
+    "runtime_triangles": {
+      "MASTER": 1080,
+      "R0": 680,
+      "R1": 424,
+      "R2": 304
+    },
+    "bounds_m_visual_only": [
+      3.0799999237060547,
+      6.533999919891357,
+      2.202500104904175
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "VEH-000179",
+    "name": "Car ferry",
+    "runtime_triangles": {
+      "MASTER": 692,
+      "R0": 492,
+      "R1": 316,
+      "R2": 256
+    },
+    "bounds_m_visual_only": [
+      6.300000190734863,
+      18.630001068115234,
+      3.6605000495910645
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "VEH-000180",
+    "name": "Harbor tugboat",
+    "runtime_triangles": {
+      "MASTER": 744,
+      "R0": 504,
+      "R1": 312,
+      "R2": 248
+    },
+    "bounds_m_visual_only": [
+      3.0999999046325684,
+      7.7220001220703125,
+      2.682500123977661
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "VEH-000181",
+    "name": "Dredging vessel",
+    "runtime_triangles": {
+      "MASTER": 768,
+      "R0": 528,
+      "R1": 336,
+      "R2": 264
+    },
+    "bounds_m_visual_only": [
+      4.300000190734863,
+      11.08799934387207,
+      3.8183400630950928
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "VEH-000182",
+    "name": "Firefighting vessel",
+    "runtime_triangles": {
+      "MASTER": 792,
+      "R0": 552,
+      "R1": 360,
+      "R2": 288
+    },
+    "bounds_m_visual_only": [
+      3.5,
+      10.295999526977539,
+      2.6449999809265137
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "VEH-000183",
+    "name": "Icebreaker ship",
+    "runtime_triangles": {
+      "MASTER": 992,
+      "R0": 752,
+      "R1": 464,
+      "R2": 392
+    },
+    "bounds_m_visual_only": [
+      5.5,
+      16.829999923706055,
+      5.400500297546387
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "VEH-000184",
+    "name": "Research oceanographic ship",
+    "runtime_triangles": {
+      "MASTER": 1080,
+      "R0": 720,
+      "R1": 432,
+      "R2": 324
+    },
+    "bounds_m_visual_only": [
+      4.599999904632568,
+      14.850000381469727,
+      4.684000015258789
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "VEH-000185",
+    "name": "Sail-powered cargo clipper",
+    "runtime_triangles": {
+      "MASTER": 761,
+      "R0": 561,
+      "R1": 433,
+      "R2": 373
+    },
+    "bounds_m_visual_only": [
+      5.62224006652832,
+      21.779998779296875,
+      8.968000411987305
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "VEH-000186",
+    "name": "Floating river ambulance",
+    "runtime_triangles": {
+      "MASTER": 704,
+      "R0": 504,
+      "R1": 328,
+      "R2": 268
+    },
+    "bounds_m_visual_only": [
+      3.0,
+      8.315999984741211,
+      2.4025001525878906
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "VEH-000187",
+    "name": "Tourist observation submarine",
+    "runtime_triangles": {
+      "MASTER": 1092,
+      "R0": 532,
+      "R1": 308,
+      "R2": 236
+    },
+    "bounds_m_visual_only": [
+      2.5,
+      7.128000259399414,
+      2.440000057220459
+    ],
+    "independent_nodes": true
+  }
+]

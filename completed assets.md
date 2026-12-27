@@ -17,7 +17,7 @@
 | Household | 30 | [household_status.md](docs/assets/household_status.md) |
 | Infrastructure | 44 | [infrastructure_status.md](docs/assets/infrastructure_status.md) |
 | Lighting | 62 | [lighting_status.md](docs/assets/lighting_status.md) |
-| Vehicles | 128 | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| Vehicles | 139 | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 20 | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
 | Transport equipment | 26 | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
@@ -36,7 +36,7 @@
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
 | Edible resource stocks | 103 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
 | Raw minerals and construction stocks | 83 | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
-| **TOTAL** | **3923** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3934** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4352,3 +4352,20 @@
 | ✅ | FAU-000071 | Pelican — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
 | ✅ | FAU-000072 | Seagull — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
 | ✅ | FAU-000074 | Penguin — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+
+
+### Legacy priority civilian watercraft 003 — 11 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | VEH-000177 | Coracle river skiff | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
+| ✅ | VEH-000178 | Fishing catamaran | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
+| ✅ | VEH-000179 | Car ferry | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
+| ✅ | VEH-000180 | Harbor tugboat | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
+| ✅ | VEH-000181 | Dredging vessel | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
+| ✅ | VEH-000182 | Firefighting vessel | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
+| ✅ | VEH-000183 | Icebreaker ship | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
+| ✅ | VEH-000184 | Research oceanographic ship | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
+| ✅ | VEH-000185 | Sail-powered cargo clipper | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
+| ✅ | VEH-000186 | Floating river ambulance | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
+| ✅ | VEH-000187 | Tourist observation submarine | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
