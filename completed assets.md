@@ -25,7 +25,7 @@
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
-| Machinery and tools | 97 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| Machinery and tools | 109 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
 | Apparel and components | 55 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
@@ -34,7 +34,7 @@
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3368** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3380** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3671,3 +3671,21 @@
 | ✅ | PAN-000046 | Ironhide pangolin | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
 | ✅ | PAN-000047 | Ashburrow mole | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
 | ✅ | PAN-000048 | Echoowl | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+
+
+### Priority livestock and food equipment 009 — 12 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PMC-000149 | Livestock fodder feeder | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | PMC-000150 | Veterinary treatment crate and handling gate | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | PMC-000151 | Milking parlour equipment | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | PMC-000153 | Mobile livestock transport ramp | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | PMC-000154 | Turkey handling and veterinary chute | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | PMC-000155 | Poultry byproduct feather cleaning line | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | PMC-000156 | Egg powder dehydration equipment | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | PMC-000157 | Rice hulling and polishing mill | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | PMC-000158 | Wheat flour roller mill | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | PMC-000159 | Pulse cleaning and dal mill | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | PMC-000160 | Oilseed crushing and edible oil mill | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | PMC-000161 | Bread bakery and dough mixing line | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |

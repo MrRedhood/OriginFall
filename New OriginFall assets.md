@@ -681,9 +681,7 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 64 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Honeybee colony and hive visual | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 65 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Wild river fish school visual | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 67 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Wild boar juvenile variant | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 68 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Livestock fodder feeder | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 69 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Animal harness and pack saddle kit | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 70 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Veterinary treatment crate and handling gate | Classical onward | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 76 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Industrial chemical storage tank farm | Industrial onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
 | 79 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Brick kiln and clay mixer | Bronze / classical onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
 
@@ -811,21 +809,12 @@ Removed from active curated creation queue after confirming completed functional
 
 | # | Category | Candidate | Function and dependency | Status |
 |---:|---|---|---|---|
-| 66 | Food processing and factories | Sugarcane crushing roller mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 70 | Food processing and factories | Molasses storage tank | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 71 | Food processing and factories | Sugarcane bagasse fuel and power plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 74 | Food processing and factories | Rice hulling and polishing mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 75 | Food processing and factories | Wheat flour roller mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 77 | Food processing and factories | Pulse cleaning and dal mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 78 | Food processing and factories | Oilseed crushing and edible oil mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 84 | Food processing and factories | Bread bakery and dough mixing line | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 119 | Food shops and food service | African and regional food restaurant | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 139 | Farm and processing machinery | Tractor with agricultural hitch | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 156 | Livestock and barn support | Cattle barn with feed lane | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 160 | Livestock and barn support | Goat shed and climbing enrichment | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 166 | Livestock and barn support | Buffalo shade and bathing pond | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 171 | Livestock and barn support | Milking parlour equipment | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 176 | Livestock and barn support | Mobile livestock transport ramp | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 
 ### Sugarcane chain — complete example
 
@@ -965,10 +954,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 
 | # | Status | Category | Proposed item | Usage |
 |---:|---|---|---|---|
-| 62 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Turkey handling and veterinary chute | Humane bird handling |
-| 91 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry cold-chain delivery crate | Refrigerated poultry distribution |
-| 92 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry byproduct feather cleaning line | Cleans feathers for insulation |
-| 93 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Egg powder dehydration equipment | Shelf-stable food processing |
 
 ### Poultry production and husbandry chains
 
@@ -2351,3 +2336,26 @@ Latest checked primary count: **3362**. These checked rows are no longer in the 
 | ✅ | Echoowl | PAN-000048 | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
 
 Latest checked primary count: **3368**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority livestock and food equipment 009
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Livestock fodder feeder | PMC-000149 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | Veterinary treatment crate and handling gate | PMC-000150 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | Milking parlour equipment | PMC-000151 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | Mobile livestock transport ramp | PMC-000153 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | Turkey handling and veterinary chute | PMC-000154 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | Poultry byproduct feather cleaning line | PMC-000155 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | Egg powder dehydration equipment | PMC-000156 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | Rice hulling and polishing mill | PMC-000157 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | Wheat flour roller mill | PMC-000158 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | Pulse cleaning and dal mill | PMC-000159 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | Oilseed crushing and edible oil mill | PMC-000160 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ | Bread bakery and dough mixing line | PMC-000161 | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+| ✅ Reuse | Sugarcane crushing roller mill | FOD-000027 | Existing checked sugarcane crusher explicitly has paired exposed grooved rollers, timber support, side crank and catch trough; visual mill reuse. |
+| ✅ Reuse | Poultry cold-chain delivery crate | FOD-000082 | Existing refrigerated transport container has closed corrugated insulated cargo box, cold-unit grille, door and corner hardware; use for cold-chain poultry cargo without new primary. |
+| ✅ Reuse | Molasses storage tank | WTR-000027 | Checked generic low segmented closed tank; visual-only reuse candidate, no food-grade storage or gameplay claims. |
+
+Latest checked primary count: **3380**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

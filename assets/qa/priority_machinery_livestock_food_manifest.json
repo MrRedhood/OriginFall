@@ -1,0 +1,488 @@
+{
+  "tag": "livestock_food",
+  "assets": [
+    {
+      "id": "PMC-000149",
+      "name": "Livestock fodder feeder",
+      "queue_row": "| 68 | \u2b1c Missing visual not confirmed \u2014 check then create | Animals and husbandry | Livestock fodder feeder | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |",
+      "category": "Livestock and welfare equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 792,
+          "dimensions_m": [
+            1.495,
+            0.73,
+            0.765
+          ]
+        },
+        "R0": {
+          "triangles": 600,
+          "dimensions_m": [
+            1.495,
+            0.73,
+            0.765
+          ]
+        },
+        "R1": {
+          "triangles": 336,
+          "dimensions_m": [
+            1.495,
+            0.73,
+            0.765
+          ]
+        },
+        "R2": {
+          "triangles": 288,
+          "dimensions_m": [
+            1.495,
+            0.73,
+            0.765
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000150",
+      "name": "Veterinary treatment crate and handling gate",
+      "queue_row": "| 70 | \u2b1c Missing visual not confirmed \u2014 check then create | Animals and husbandry | Veterinary treatment crate and handling gate | Classical onward | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |",
+      "category": "Livestock and welfare equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 240,
+          "dimensions_m": [
+            1.905,
+            0.975,
+            1.46
+          ]
+        },
+        "R0": {
+          "triangles": 240,
+          "dimensions_m": [
+            1.905,
+            0.975,
+            1.46
+          ]
+        },
+        "R1": {
+          "triangles": 240,
+          "dimensions_m": [
+            1.905,
+            0.975,
+            1.46
+          ]
+        },
+        "R2": {
+          "triangles": 240,
+          "dimensions_m": [
+            1.905,
+            0.975,
+            1.46
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000151",
+      "name": "Milking parlour equipment",
+      "queue_row": "| 171 | Livestock and barn support | Milking parlour equipment | Houses or handles animals with food, water, space, health and welfare requirements | \u2b1c Check existing \u2192 create only if missing |",
+      "category": "Livestock and welfare equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1624,
+          "dimensions_m": [
+            2.125,
+            0.85,
+            1.215
+          ]
+        },
+        "R0": {
+          "triangles": 776,
+          "dimensions_m": [
+            2.125,
+            0.85,
+            1.215
+          ]
+        },
+        "R1": {
+          "triangles": 352,
+          "dimensions_m": [
+            2.125,
+            0.85,
+            1.215
+          ]
+        },
+        "R2": {
+          "triangles": 320,
+          "dimensions_m": [
+            2.125,
+            0.85,
+            1.215
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000153",
+      "name": "Mobile livestock transport ramp",
+      "queue_row": "| 176 | Livestock and barn support | Mobile livestock transport ramp | Houses or handles animals with food, water, space, health and welfare requirements | \u2b1c Check existing \u2192 create only if missing |",
+      "category": "Livestock and welfare equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1164,
+          "dimensions_m": [
+            2.803,
+            1.034,
+            2.091
+          ]
+        },
+        "R0": {
+          "triangles": 780,
+          "dimensions_m": [
+            2.803,
+            1.034,
+            2.091
+          ]
+        },
+        "R1": {
+          "triangles": 516,
+          "dimensions_m": [
+            2.803,
+            1.034,
+            2.091
+          ]
+        },
+        "R2": {
+          "triangles": 420,
+          "dimensions_m": [
+            2.803,
+            1.034,
+            2.049
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000154",
+      "name": "Turkey handling and veterinary chute",
+      "queue_row": "| 62 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Distinct housing and welfare facilities | Turkey handling and veterinary chute | Humane bird handling |",
+      "category": "Livestock and welfare equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 240,
+          "dimensions_m": [
+            1.299,
+            0.67,
+            0.722
+          ]
+        },
+        "R0": {
+          "triangles": 240,
+          "dimensions_m": [
+            1.299,
+            0.67,
+            0.722
+          ]
+        },
+        "R1": {
+          "triangles": 240,
+          "dimensions_m": [
+            1.299,
+            0.67,
+            0.722
+          ]
+        },
+        "R2": {
+          "triangles": 240,
+          "dimensions_m": [
+            1.299,
+            0.67,
+            0.722
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000155",
+      "name": "Poultry byproduct feather cleaning line",
+      "queue_row": "| 92 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Food processing, shops and trade | Poultry byproduct feather cleaning line | Cleans feathers for insulation |",
+      "category": "Food processing equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1796,
+          "dimensions_m": [
+            2.46,
+            0.89,
+            1.61
+          ]
+        },
+        "R0": {
+          "triangles": 784,
+          "dimensions_m": [
+            2.46,
+            0.89,
+            1.61
+          ]
+        },
+        "R1": {
+          "triangles": 392,
+          "dimensions_m": [
+            2.46,
+            0.882,
+            1.61
+          ]
+        },
+        "R2": {
+          "triangles": 376,
+          "dimensions_m": [
+            2.46,
+            0.882,
+            1.61
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000156",
+      "name": "Egg powder dehydration equipment",
+      "queue_row": "| 93 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Food processing, shops and trade | Egg powder dehydration equipment | Shelf-stable food processing |",
+      "category": "Food processing equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1476,
+          "dimensions_m": [
+            1.52,
+            0.86,
+            2.03
+          ]
+        },
+        "R0": {
+          "triangles": 660,
+          "dimensions_m": [
+            1.52,
+            0.86,
+            2.03
+          ]
+        },
+        "R1": {
+          "triangles": 216,
+          "dimensions_m": [
+            1.52,
+            0.86,
+            2.03
+          ]
+        },
+        "R2": {
+          "triangles": 192,
+          "dimensions_m": [
+            1.52,
+            0.86,
+            2.03
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000157",
+      "name": "Rice hulling and polishing mill",
+      "queue_row": "| 74 | Food processing and factories | Rice hulling and polishing mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | \u2b1c Check existing \u2192 create only if missing |",
+      "category": "Food processing equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1340,
+          "dimensions_m": [
+            1.78,
+            1.07,
+            1.59
+          ]
+        },
+        "R0": {
+          "triangles": 620,
+          "dimensions_m": [
+            1.78,
+            1.07,
+            1.59
+          ]
+        },
+        "R1": {
+          "triangles": 260,
+          "dimensions_m": [
+            1.78,
+            1.07,
+            1.59
+          ]
+        },
+        "R2": {
+          "triangles": 260,
+          "dimensions_m": [
+            1.78,
+            1.07,
+            1.59
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000158",
+      "name": "Wheat flour roller mill",
+      "queue_row": "| 75 | Food processing and factories | Wheat flour roller mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | \u2b1c Check existing \u2192 create only if missing |",
+      "category": "Food processing equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1320,
+          "dimensions_m": [
+            1.39,
+            0.892,
+            1.87
+          ]
+        },
+        "R0": {
+          "triangles": 600,
+          "dimensions_m": [
+            1.39,
+            0.892,
+            1.87
+          ]
+        },
+        "R1": {
+          "triangles": 216,
+          "dimensions_m": [
+            1.39,
+            0.882,
+            1.87
+          ]
+        },
+        "R2": {
+          "triangles": 216,
+          "dimensions_m": [
+            1.39,
+            0.882,
+            1.87
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000159",
+      "name": "Pulse cleaning and dal mill",
+      "queue_row": "| 77 | Food processing and factories | Pulse cleaning and dal mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | \u2b1c Check existing \u2192 create only if missing |",
+      "category": "Food processing equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1352,
+          "dimensions_m": [
+            1.78,
+            0.89,
+            1.5
+          ]
+        },
+        "R0": {
+          "triangles": 632,
+          "dimensions_m": [
+            1.78,
+            0.89,
+            1.5
+          ]
+        },
+        "R1": {
+          "triangles": 272,
+          "dimensions_m": [
+            1.78,
+            0.89,
+            1.5
+          ]
+        },
+        "R2": {
+          "triangles": 272,
+          "dimensions_m": [
+            1.78,
+            0.89,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000160",
+      "name": "Oilseed crushing and edible oil mill",
+      "queue_row": "| 78 | Food processing and factories | Oilseed crushing and edible oil mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | \u2b1c Check existing \u2192 create only if missing |",
+      "category": "Food processing equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1292,
+          "dimensions_m": [
+            1.69,
+            0.847,
+            1.365
+          ]
+        },
+        "R0": {
+          "triangles": 572,
+          "dimensions_m": [
+            1.69,
+            0.847,
+            1.365
+          ]
+        },
+        "R1": {
+          "triangles": 212,
+          "dimensions_m": [
+            1.69,
+            0.847,
+            1.365
+          ]
+        },
+        "R2": {
+          "triangles": 212,
+          "dimensions_m": [
+            1.69,
+            0.847,
+            1.365
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000161",
+      "name": "Bread bakery and dough mixing line",
+      "queue_row": "| 84 | Food processing and factories | Bread bakery and dough mixing line | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | \u2b1c Check existing \u2192 create only if missing |",
+      "category": "Food processing equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1956,
+          "dimensions_m": [
+            2.42,
+            0.792,
+            1.45
+          ]
+        },
+        "R0": {
+          "triangles": 880,
+          "dimensions_m": [
+            2.42,
+            0.792,
+            1.45
+          ]
+        },
+        "R1": {
+          "triangles": 424,
+          "dimensions_m": [
+            2.42,
+            0.782,
+            1.45
+          ]
+        },
+        "R2": {
+          "triangles": 392,
+          "dimensions_m": [
+            2.42,
+            0.782,
+            1.45
+          ]
+        }
+      }
+    }
+  ],
+  "blender_version": "4.3.2",
+  "material": "One shared vertex tint palette, zero external textures",
+  "proof": "Static exterior art; no operational mechanism, engineering dimensions, physics or gameplay"
+}
