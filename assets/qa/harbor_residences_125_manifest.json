@@ -1,0 +1,1572 @@
+{
+  "pack": "Harbor Residences 125",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001241",
+      "name": "Tropical Palm Harbor Residence",
+      "geometry_signature": "Palm canopy and side berth",
+      "material": "shared harbor residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001241 Tropical Palm Harbor Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001241_MASTER",
+          "triangles": 540,
+          "vertices": 1074
+        },
+        "R0": {
+          "object": "BLD-001241_R0",
+          "triangles": 540,
+          "vertices": 1074
+        },
+        "R1": {
+          "object": "BLD-001241_R1",
+          "triangles": 356,
+          "vertices": 710
+        },
+        "R2": {
+          "object": "BLD-001241_R2",
+          "triangles": 108,
+          "vertices": 220
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001241_frame",
+          "triangles": 418
+        },
+        "damaged": {
+          "object": "BLD-001241_damaged",
+          "triangles": 370
+        },
+        "ruined": {
+          "object": "BLD-001241_ruined",
+          "triangles": 250
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 540,
+          "vertices": 1074,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            5.099786281585693,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "04494a5e6443b96ba3a194432a83a8dca081d15ed5a7175f845922a76a5e256f"
+        },
+        "R1": {
+          "triangles": 356,
+          "vertices": 710,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            5.099786281585693,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "092620dfaeb4f54158322f41433760724b742681cca16c49db91d82900468e69"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 220,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            5.097036361694336,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f2e12dd255e7ef7d745df22cbd5023cfdbe1b926599693b04fafd6cb4f05b64b"
+        },
+        "frame": {
+          "triangles": 418,
+          "vertices": 818,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            3.3031437397003174,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "66d22f56ab3b3683afaf4afb956ed8d9f2a5493bc7f56e9b9a1d4ef154de6c64"
+        },
+        "damaged": {
+          "triangles": 370,
+          "vertices": 736,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            5.097036361694336,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98df52f995c44d10493f24bba9a3564ed06e585e6225f9c9a0af66048e07f626"
+        },
+        "ruined": {
+          "triangles": 250,
+          "vertices": 482,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            3.3031437397003174,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc929422183e251247e89d6a29acde3aac2b252b592c8ce238861c6fa948a048"
+        }
+      }
+    },
+    {
+      "id": "BLD-001242",
+      "name": "Temperate Timber Harbor Residence",
+      "geometry_signature": "Timber balcony and tiled annex",
+      "material": "shared harbor residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001242 Temperate Timber Harbor Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001242_MASTER",
+          "triangles": 870,
+          "vertices": 1734
+        },
+        "R0": {
+          "object": "BLD-001242_R0",
+          "triangles": 870,
+          "vertices": 1734
+        },
+        "R1": {
+          "object": "BLD-001242_R1",
+          "triangles": 582,
+          "vertices": 1162
+        },
+        "R2": {
+          "object": "BLD-001242_R2",
+          "triangles": 160,
+          "vertices": 322
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001242_frame",
+          "triangles": 704
+        },
+        "damaged": {
+          "object": "BLD-001242_damaged",
+          "triangles": 621
+        },
+        "ruined": {
+          "object": "BLD-001242_ruined",
+          "triangles": 224
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 870,
+          "vertices": 1734,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            7.2909836769104,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49685c0b59d03299f6f0fb6219725338fce3ca4df0afae41e5fa1a641f800707"
+        },
+        "R1": {
+          "triangles": 582,
+          "vertices": 1162,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            7.284052848815918,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "646df931670470f0131d882b0f9d9e2a7010215f5748d092bb0a4348c27aa1b2"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 322,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            7.30074405670166,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "440a0d25eeba0b93a0bb5966d63693283a0a8f5979ee48064f5a3123b7f03c8e"
+        },
+        "frame": {
+          "triangles": 704,
+          "vertices": 1368,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.3512187004089355,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f2cf35da934485dfc72505d92efe95b23776bb6f1406af74660cb03c56fabda3"
+        },
+        "damaged": {
+          "triangles": 621,
+          "vertices": 1241,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            7.1899943351745605,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d131f52a1c52ad3e827a781690e887b0dac86eb7d4a5e59eae6322e858343ded"
+        },
+        "ruined": {
+          "triangles": 224,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.8450000286102295,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60dbc95c196c8a6992491db05f37c47ff74f145f1265c46a72757f0aac42d5b7"
+        }
+      }
+    },
+    {
+      "id": "BLD-001243",
+      "name": "Coral-Lime Masonry Harbor Residence",
+      "geometry_signature": "Stepped lime terrace with colonnade",
+      "material": "shared harbor residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001243 Coral-Lime Masonry Harbor Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001243_MASTER",
+          "triangles": 664,
+          "vertices": 1320
+        },
+        "R0": {
+          "object": "BLD-001243_R0",
+          "triangles": 664,
+          "vertices": 1320
+        },
+        "R1": {
+          "object": "BLD-001243_R1",
+          "triangles": 540,
+          "vertices": 1076
+        },
+        "R2": {
+          "object": "BLD-001243_R2",
+          "triangles": 146,
+          "vertices": 292
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001243_frame",
+          "triangles": 548
+        },
+        "damaged": {
+          "object": "BLD-001243_damaged",
+          "triangles": 576
+        },
+        "ruined": {
+          "object": "BLD-001243_ruined",
+          "triangles": 224
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 664,
+          "vertices": 1320,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.934999942779541,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eecb5a51f54230fc9d9c16799c532dc87c607aa3662f28f14e96edea8cf07586"
+        },
+        "R1": {
+          "triangles": 540,
+          "vertices": 1076,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.934999942779541,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eee986be489cbbe01764085559461c20a02eb8529310d8daa2f33e8a9f906524"
+        },
+        "R2": {
+          "triangles": 146,
+          "vertices": 292,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.789999961853027,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f4a87809d7ee38a9d1d2fadfe8f7f418a970cbd84c992f574620b6e220f02c3"
+        },
+        "frame": {
+          "triangles": 548,
+          "vertices": 1068,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.701218605041504,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b31024c32a406a4c809680d16244071726874b98349e137ce4e7f6392f0a94f"
+        },
+        "damaged": {
+          "triangles": 576,
+          "vertices": 1148,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.934999942779541,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "353c7bf1a9c8cd20e85c5d8097979d3377895620a011e5e781c8958152b3ff6c"
+        },
+        "ruined": {
+          "triangles": 224,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.8450000286102295,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc533076cfd23405620de225d14ebdb2fb9d2c076ac0a178499cb7d30110becb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001244",
+      "name": "Volcanic Basalt Harbor Residence",
+      "geometry_signature": "Basalt paired roofs with chimney",
+      "material": "shared harbor residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001244 Volcanic Basalt Harbor Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001244_MASTER",
+          "triangles": 658,
+          "vertices": 1300
+        },
+        "R0": {
+          "object": "BLD-001244_R0",
+          "triangles": 658,
+          "vertices": 1300
+        },
+        "R1": {
+          "object": "BLD-001244_R1",
+          "triangles": 452,
+          "vertices": 896
+        },
+        "R2": {
+          "object": "BLD-001244_R2",
+          "triangles": 154,
+          "vertices": 308
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001244_frame",
+          "triangles": 544
+        },
+        "damaged": {
+          "object": "BLD-001244_damaged",
+          "triangles": 468
+        },
+        "ruined": {
+          "object": "BLD-001244_ruined",
+          "triangles": 256
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 658,
+          "vertices": 1300,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.5,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "91b8b5c34827e03aedc202d96964328f1d54e5d46305129b4b6acf8494ebef1c"
+        },
+        "R1": {
+          "triangles": 452,
+          "vertices": 896,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.5,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c54de67bda9d1378c484cdc1699a4ccb54a72db961fe4156e33be35dff53fc30"
+        },
+        "R2": {
+          "triangles": 154,
+          "vertices": 308,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.5,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "20f39701b331b58196163af671f750a4ab0b3e30b0c448fbf97d871dce46375f"
+        },
+        "frame": {
+          "triangles": 544,
+          "vertices": 1056,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            3.381218433380127,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aebb3c0dfc12f040305b66c8db8f771d3421af4b906152fb803ed6f00a2a60a6"
+        },
+        "damaged": {
+          "triangles": 468,
+          "vertices": 932,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.5,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "89add47e0a11f086295ac5190034d3eccead677f8edfab9d0c0a7644ede27940"
+        },
+        "ruined": {
+          "triangles": 256,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            0.8450000286102295,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "08ed54857f59ea87c8cb7128f2c7115c2415bb960e125a39f22a813e3f95b0c9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001245",
+      "name": "Mangrove Pile Harbor Residence",
+      "geometry_signature": "Elevated mangrove hall with quay wing",
+      "material": "shared harbor residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001245 Mangrove Pile Harbor Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001245_MASTER",
+          "triangles": 878,
+          "vertices": 1748
+        },
+        "R0": {
+          "object": "BLD-001245_R0",
+          "triangles": 878,
+          "vertices": 1748
+        },
+        "R1": {
+          "object": "BLD-001245_R1",
+          "triangles": 514,
+          "vertices": 1024
+        },
+        "R2": {
+          "object": "BLD-001245_R2",
+          "triangles": 174,
+          "vertices": 350
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001245_frame",
+          "triangles": 622
+        },
+        "damaged": {
+          "object": "BLD-001245_damaged",
+          "triangles": 529
+        },
+        "ruined": {
+          "object": "BLD-001245_ruined",
+          "triangles": 262
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 878,
+          "vertices": 1748,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.013199999928474426,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            5.679851531982422,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b8ab33be981e1a74de9a56b271b3a2c1a2f1e8eeeabafac148da89eb8f49e385"
+        },
+        "R1": {
+          "triangles": 514,
+          "vertices": 1024,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.013199999928474426,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            5.679851531982422,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d076de3d1f482f47085918ddc630c9b4baa3f48b6bfb2d1f8275abfa76c9d4b"
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 350,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            5.675190448760986,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2827f6db10dfb5272a63b00f90252d948e6c324e1e9c06ee7e09a5321a0ab6f4"
+        },
+        "frame": {
+          "triangles": 622,
+          "vertices": 1214,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            3.9112184047698975,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1763ce779e24cfdd83cfdc52c42dc1405a56d5e78f6e58d7f9919c2c21cc55dc"
+        },
+        "damaged": {
+          "triangles": 529,
+          "vertices": 1055,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.013199999928474426,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            5.675190448760986,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0407d9e8637936cf5d86bee03a10503f4ca5020b993e49ce8f1dd1d5a7d66067"
+        },
+        "ruined": {
+          "triangles": 262,
+          "vertices": 506,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            2.804318428039551,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40ec39c4136c304d0e7ffcd50d4367f22f58f9b44e9b9df7830a97d451d4d99e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001246",
+      "name": "Windward Island Harbor Residence",
+      "geometry_signature": "Low tiled double hip arcade",
+      "material": "shared harbor residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001246 Windward Island Harbor Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001246_MASTER",
+          "triangles": 524,
+          "vertices": 1036
+        },
+        "R0": {
+          "object": "BLD-001246_R0",
+          "triangles": 524,
+          "vertices": 1036
+        },
+        "R1": {
+          "object": "BLD-001246_R1",
+          "triangles": 362,
+          "vertices": 720
+        },
+        "R2": {
+          "object": "BLD-001246_R2",
+          "triangles": 108,
+          "vertices": 220
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001246_frame",
+          "triangles": 424
+        },
+        "damaged": {
+          "object": "BLD-001246_damaged",
+          "triangles": 376
+        },
+        "ruined": {
+          "object": "BLD-001246_ruined",
+          "triangles": 256
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 524,
+          "vertices": 1036,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.202947616577148,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92a877318b681e416a75075707fd8a3984e9181c8a726c48aa331b5f776d0851"
+        },
+        "R1": {
+          "triangles": 362,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.201690196990967,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa966d8854d2fa65365e2d715f24673e26cf4007a3091ca0fbe8a4dbb46672de"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 220,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.198739051818848,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "09379dac813dc86ae6b7c37a01ce9e58a79527fb664d2e8b25947724886d353d"
+        },
+        "frame": {
+          "triangles": 424,
+          "vertices": 828,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            2.9812185764312744,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2645bd7885c4d5c6068795b4d5fb766904d2a5fe248f8eec9cf9cd0e44ede033"
+        },
+        "damaged": {
+          "triangles": 376,
+          "vertices": 746,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.198739051818848,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7638b157f6dd88fe9a41b1c29501dc9c5e7105ecbd43a8ca27dfc00445ddad3"
+        },
+        "ruined": {
+          "triangles": 256,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            0.8450000286102295,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d7d56871e8387ffbf586c49d0ab3514848d2be330f7e8e72f4e94c25b997328"
+        }
+      }
+    },
+    {
+      "id": "BLD-001247",
+      "name": "Cyclone-Resistant Harbor Residence",
+      "geometry_signature": "Compact hipped upper gallery",
+      "material": "shared harbor residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001247 Cyclone-Resistant Harbor Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001247_MASTER",
+          "triangles": 670,
+          "vertices": 1334
+        },
+        "R0": {
+          "object": "BLD-001247_R0",
+          "triangles": 670,
+          "vertices": 1334
+        },
+        "R1": {
+          "object": "BLD-001247_R1",
+          "triangles": 430,
+          "vertices": 858
+        },
+        "R2": {
+          "object": "BLD-001247_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001247_frame",
+          "triangles": 500
+        },
+        "damaged": {
+          "object": "BLD-001247_damaged",
+          "triangles": 461
+        },
+        "ruined": {
+          "object": "BLD-001247_ruined",
+          "triangles": 224
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 670,
+          "vertices": 1334,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            6.973169803619385,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d64f0f65b4d1baee2240bb8cdac5e8356095fb8e841c8299fe05e608f36eaf3"
+        },
+        "R1": {
+          "triangles": 430,
+          "vertices": 858,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            6.973169803619385,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb4441a42ac17b71fcc06662eed6f869610ec88ed76e0d6a57b8d88954bb0640"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            6.969307899475098,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "102c24661e4bfb127f3a0ea843e6bc7824ceceb36bd380521415883684368533"
+        },
+        "frame": {
+          "triangles": 500,
+          "vertices": 972,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.401218414306641,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a07e567eb6ae29cc0afc0f8f2dfb66e378231c427d8b25992e32985d2e93c243"
+        },
+        "damaged": {
+          "triangles": 461,
+          "vertices": 919,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            6.969307899475098,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d54d652e572419b4f2f401f5ea48eb0ab3d3e90d5f3fc3d767f36f01aa52f501"
+        },
+        "ruined": {
+          "triangles": 224,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.8450000286102295,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "17e848e5fc8f81df3b7cc0f9962d4c305823983de44c343793ce555a9fad1718"
+        }
+      }
+    },
+    {
+      "id": "BLD-001248",
+      "name": "Tidal Lagoon Harbor Residence",
+      "geometry_signature": "Tidal raised gable and low annex",
+      "material": "shared harbor residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001248 Tidal Lagoon Harbor Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001248_MASTER",
+          "triangles": 900,
+          "vertices": 1794
+        },
+        "R0": {
+          "object": "BLD-001248_R0",
+          "triangles": 900,
+          "vertices": 1794
+        },
+        "R1": {
+          "object": "BLD-001248_R1",
+          "triangles": 488,
+          "vertices": 974
+        },
+        "R2": {
+          "object": "BLD-001248_R2",
+          "triangles": 174,
+          "vertices": 350
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001248_frame",
+          "triangles": 596
+        },
+        "damaged": {
+          "object": "BLD-001248_damaged",
+          "triangles": 503
+        },
+        "ruined": {
+          "object": "BLD-001248_ruined",
+          "triangles": 236
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 900,
+          "vertices": 1794,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.013199999928474426,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            5.350983619689941,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a9a995c85bb3c74db0c2e61d8a63b6e842f85f96ef7f3d3ab6573e44ad776ab"
+        },
+        "R1": {
+          "triangles": 488,
+          "vertices": 974,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.013199999928474426,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            5.344052791595459,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "477516ce6a2a8d90a7e54f6831a07ee95cefb805247c4b2f66a102df8dc9e2ae"
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 350,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            5.360743999481201,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68f2918649b23760247225ae8ea6867ab121090c2bdf8b4ca7d6012aa5689b2e"
+        },
+        "frame": {
+          "triangles": 596,
+          "vertices": 1164,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            3.811218500137329,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "799a00aef81ac7e80a2c1ccb8ae8e252257cff2a580b932d6e38b7d7a524c462"
+        },
+        "damaged": {
+          "triangles": 503,
+          "vertices": 1005,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.013199999928474426,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            5.249994277954102,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12b0e749df4ce5a4967d76aa2774b346fe0968565f6f13b670c61e52b72017c8"
+        },
+        "ruined": {
+          "triangles": 236,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            0.8450000286102295,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "274354d3ab9131ba34abb2a51697e47eedab164def9eaa18872009172cc433cf"
+        }
+      }
+    },
+    {
+      "id": "BLD-001249",
+      "name": "Cold Maritime Harbor Residence",
+      "geometry_signature": "Cold maritime balcony, side lodge and stack",
+      "material": "shared harbor residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001249 Cold Maritime Harbor Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001249_MASTER",
+          "triangles": 946,
+          "vertices": 1878
+        },
+        "R0": {
+          "object": "BLD-001249_R0",
+          "triangles": 946,
+          "vertices": 1878
+        },
+        "R1": {
+          "object": "BLD-001249_R1",
+          "triangles": 626,
+          "vertices": 1246
+        },
+        "R2": {
+          "object": "BLD-001249_R2",
+          "triangles": 172,
+          "vertices": 346
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001249_frame",
+          "triangles": 736
+        },
+        "damaged": {
+          "object": "BLD-001249_damaged",
+          "triangles": 665
+        },
+        "ruined": {
+          "object": "BLD-001249_ruined",
+          "triangles": 256
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 946,
+          "vertices": 1878,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            7.890983581542969,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a52e6c09631793de38d8360a282d4e00d27ca139da6392b699c2488c05a67b5c"
+        },
+        "R1": {
+          "triangles": 626,
+          "vertices": 1246,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            7.884052753448486,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56a03bc2dcea6d64919134a07d4c3ebe1b80fe8ed7d6c927d0ed219b428e3095"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 346,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            7.9007439613342285,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2fd9fa311b30a9d6808ccfb7044010c2689ae06d2e6b9a653feed48c127040d6"
+        },
+        "frame": {
+          "triangles": 736,
+          "vertices": 1428,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.551218509674072,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36d11d5f27109b14ae30f10888ec0273e076d26937dc0cf144285cd0fa83ec18"
+        },
+        "damaged": {
+          "triangles": 665,
+          "vertices": 1325,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            7.789994716644287,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61fd34902f0f0e68ddcde120cb0e1051937fc4cb874fbed9605eda2548829fe8"
+        },
+        "ruined": {
+          "triangles": 256,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.8450000286102295,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "206833861f3f75dcea33f881e0158c4b8255d45460c010f84865d78466394628"
+        }
+      }
+    },
+    {
+      "id": "BLD-001250",
+      "name": "Salt-Resistant Modern Harbor Residence",
+      "geometry_signature": "Asymmetric flat tower and arcade",
+      "material": "shared harbor residence natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001250 Salt-Resistant Modern Harbor Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001250_MASTER",
+          "triangles": 664,
+          "vertices": 1320
+        },
+        "R0": {
+          "object": "BLD-001250_R0",
+          "triangles": 664,
+          "vertices": 1320
+        },
+        "R1": {
+          "object": "BLD-001250_R1",
+          "triangles": 540,
+          "vertices": 1076
+        },
+        "R2": {
+          "object": "BLD-001250_R2",
+          "triangles": 146,
+          "vertices": 292
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001250_frame",
+          "triangles": 548
+        },
+        "damaged": {
+          "object": "BLD-001250_damaged",
+          "triangles": 576
+        },
+        "ruined": {
+          "object": "BLD-001250_ruined",
+          "triangles": 224
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 664,
+          "vertices": 1320,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            5.735000133514404,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5788133cc0c60d484b050574566028fbba2acdca76157a332ee01ddc8b43cd4d"
+        },
+        "R1": {
+          "triangles": 540,
+          "vertices": 1076,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            5.735000133514404,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b056010fd66b0f237ca3a365d001a0709f083a086f25e45a286f39ce42804a3"
+        },
+        "R2": {
+          "triangles": 146,
+          "vertices": 292,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            5.590000152587891,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d2e1ca99eaacbbdd2df21463ba3f59e491e7a41a3f58953abd01f7fb204d9435"
+        },
+        "frame": {
+          "triangles": 548,
+          "vertices": 1068,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            5.501218318939209,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39b7380b5b9514df34820a5793afabeb531ffc6ec8b885830cbb35c98fb8ce76"
+        },
+        "damaged": {
+          "triangles": 576,
+          "vertices": 1148,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            5.735000133514404,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36101291a992d4209e7e4aa9eb87fedb4143b89e4aaa4253df8f726052f69031"
+        },
+        "ruined": {
+          "triangles": 224,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            0.8450000286102295,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "91ea3040ffde465dd230e3628ab70bfa1fb49199c61522abf6730eb9c4307703"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "GALLERY_NON_OVERLAP 10 70 meshes reopened with packed atlas",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 20 x 18 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "e5388d38c36647d48dd509a1ba27da0cd7538875",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": "BLD-001241\u2013001250",
+    "design_scope": "Exterior art only; biome-specific harbor residences, static contextual shoreline, varied material and silhouette. No real structural or hazard resistance certification, interiors, occupancy, or game implementation."
+  },
+  "map_atlas": {
+    "file": "Harbor_Residences_125_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001241": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001242": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001243": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001244": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001245": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001246": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001247": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001248": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001249": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001250": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
