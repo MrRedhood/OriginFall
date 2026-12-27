@@ -1,0 +1,489 @@
+{
+  "batch": "041_050",
+  "asset_count": 9,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000041",
+      "row": 41,
+      "name": "Cotton socks",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 648,
+            "verts": 362,
+            "preview_offset_x_m": -0.05229
+          },
+          "R": {
+            "triangles": 648,
+            "verts": 362,
+            "preview_offset_x_m": 0.05229
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 288,
+            "verts": 162,
+            "preview_offset_x_m": -0.05229
+          },
+          "R": {
+            "triangles": 288,
+            "verts": 162,
+            "preview_offset_x_m": 0.05229
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.05229
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.05229
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.05229
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.05229
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000042",
+      "row": 42,
+      "name": "Wool thermal socks",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 648,
+            "verts": 362,
+            "preview_offset_x_m": -0.05796
+          },
+          "R": {
+            "triangles": 648,
+            "verts": 362,
+            "preview_offset_x_m": 0.05796
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 288,
+            "verts": 162,
+            "preview_offset_x_m": -0.05796
+          },
+          "R": {
+            "triangles": 288,
+            "verts": 162,
+            "preview_offset_x_m": 0.05796
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.05796
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.05796
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.05796
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.05796
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000043",
+      "row": 43,
+      "name": "Silk stockings",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 648,
+            "verts": 362,
+            "preview_offset_x_m": -0.0504
+          },
+          "R": {
+            "triangles": 648,
+            "verts": 362,
+            "preview_offset_x_m": 0.0504
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 288,
+            "verts": 162,
+            "preview_offset_x_m": -0.0504
+          },
+          "R": {
+            "triangles": 288,
+            "verts": 162,
+            "preview_offset_x_m": 0.0504
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.0504
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.0504
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.0504
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.0504
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000045",
+      "row": 45,
+      "name": "Leather belt",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 324,
+            "verts": 168,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 196,
+            "verts": 104,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 132,
+            "verts": 72,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 100,
+            "verts": 56,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000046",
+      "row": 46,
+      "name": "Canvas utility belt",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 384,
+            "verts": 208,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 256,
+            "verts": 144,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 180,
+            "verts": 104,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 148,
+            "verts": 88,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000047",
+      "row": 47,
+      "name": "Leather work gloves",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 1458,
+            "verts": 765,
+            "preview_offset_x_m": -0.078
+          },
+          "R": {
+            "triangles": 1458,
+            "verts": 765,
+            "preview_offset_x_m": 0.078
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 624,
+            "verts": 336,
+            "preview_offset_x_m": -0.078
+          },
+          "R": {
+            "triangles": 624,
+            "verts": 336,
+            "preview_offset_x_m": 0.078
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 320,
+            "verts": 180,
+            "preview_offset_x_m": -0.078
+          },
+          "R": {
+            "triangles": 320,
+            "verts": 180,
+            "preview_offset_x_m": 0.078
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 168,
+            "verts": 102,
+            "preview_offset_x_m": -0.078
+          },
+          "R": {
+            "triangles": 168,
+            "verts": 102,
+            "preview_offset_x_m": 0.078
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000048",
+      "row": 48,
+      "name": "Heat-resistant forge gloves",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 1458,
+            "verts": 765,
+            "preview_offset_x_m": -0.078
+          },
+          "R": {
+            "triangles": 1458,
+            "verts": 765,
+            "preview_offset_x_m": 0.078
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 624,
+            "verts": 336,
+            "preview_offset_x_m": -0.078
+          },
+          "R": {
+            "triangles": 624,
+            "verts": 336,
+            "preview_offset_x_m": 0.078
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 320,
+            "verts": 180,
+            "preview_offset_x_m": -0.078
+          },
+          "R": {
+            "triangles": 320,
+            "verts": 180,
+            "preview_offset_x_m": 0.078
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 168,
+            "verts": 102,
+            "preview_offset_x_m": -0.078
+          },
+          "R": {
+            "triangles": 168,
+            "verts": 102,
+            "preview_offset_x_m": 0.078
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000049",
+      "row": 49,
+      "name": "Cold-weather mittens",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 594,
+            "verts": 325,
+            "preview_offset_x_m": -0.078
+          },
+          "R": {
+            "triangles": 594,
+            "verts": 325,
+            "preview_offset_x_m": 0.078
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 240,
+            "verts": 136,
+            "preview_offset_x_m": -0.078
+          },
+          "R": {
+            "triangles": 240,
+            "verts": 136,
+            "preview_offset_x_m": 0.078
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 128,
+            "verts": 76,
+            "preview_offset_x_m": -0.078
+          },
+          "R": {
+            "triangles": 128,
+            "verts": 76,
+            "preview_offset_x_m": 0.078
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 72,
+            "verts": 46,
+            "preview_offset_x_m": -0.078
+          },
+          "R": {
+            "triangles": 72,
+            "verts": 46,
+            "preview_offset_x_m": 0.078
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000050",
+      "row": 50,
+      "name": "Waterproof raincoat",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1132,
+            "verts": 634,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 720,
+            "verts": 406,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 316,
+            "verts": 184,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 208,
+            "verts": 122,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "b8c561d197bc7f8c78d826b42e0926f41798aa4f7c0937d5cf1972feaffd9b72",
+  "glb_sha256": "6cd8080b714b1cb6496665ddd403aa7ba55fefff1d9cbdfcebb8a6dad3b3c15a"
+}

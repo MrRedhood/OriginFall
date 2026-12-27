@@ -880,3 +880,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority machinery 001–004: [docs/assets/priority_machinery_status_001_004.md](docs/assets/priority_machinery_status_001_004.md) (new priority queue, 83 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority apparel and components 005–009: [docs/assets/priority_wearables_status_005_009.md](docs/assets/priority_wearables_status_005_009.md) (new priority queue, 45 verified primaries). Use named IDs independently and load only the required LOD.

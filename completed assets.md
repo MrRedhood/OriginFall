@@ -26,7 +26,8 @@
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
 | Machinery and tools | 83 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
-| **TOTAL** | **2703** | **Unique primary IDs; LODs/aliases excluded** |
+| Apparel and components | 45 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| **TOTAL** | **2748** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2854,3 +2855,54 @@
 | ✅ | PMC-000027 | Farm sprayer and safety kit | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
 | ✅ | PMC-000028 | Cold-storage refrigeration unit | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
 | ✅ | PMC-000029 | Food-grade conveyor and sorting belt | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+
+
+### Priority apparel and components 005–009 — 45 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | WEA-000041 | Cotton socks | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000042 | Wool thermal socks | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000043 | Silk stockings | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000045 | Leather belt | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000046 | Canvas utility belt | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000047 | Leather work gloves | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000048 | Heat-resistant forge gloves | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000049 | Cold-weather mittens | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000050 | Waterproof raincoat | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000051 | Wool winter coat | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000052 | Cotton tunic | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000053 | Linen shirt | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000054 | Silk kurta | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000055 | Cotton saree | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000057 | Dhoti garment | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000058 | Salwar kameez set | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000059 | Headscarf and shawl | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000060 | Turban wrap | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000061 | Straw sunhat | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000062 | Leather brimmed hat | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000063 | Rain poncho | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000064 | Apron and tool pockets | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000065 | High-visibility vest | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000066 | Protective hard hat | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000067 | Protective goggles | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000068 | Respirator face mask | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000069 | Backpack and shoulder straps | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000070 | Leather satchel | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000071 | Tanned leather sheet | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000072 | Rawhide strip bundle | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000074 | Wool felt roll | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000075 | Fur lining bundle | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000076 | Cotton canvas roll | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000077 | Jute woven sheet | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000078 | Natural rubber latex stock | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000079 | Vulcanized rubber sole blank | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000080 | Wooden sole blank | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000082 | Leather insole blank | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000083 | Shoe lace spool | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000084 | Metal eyelet and hook set | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000085 | Shoe buckle and strap set | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000086 | Sewing thread spool | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000088 | Protective toe-cap insert | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000089 | Tread outsole mould | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | WEA-000090 | Shoe polish and wax tin | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |

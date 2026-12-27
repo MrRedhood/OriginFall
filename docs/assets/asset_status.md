@@ -4,7 +4,7 @@
 
 **Verified primary exterior models: 1830.** 10980 named runtime meshes, plus 1830 transparent map icons (all 1830 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 35. Combined primary asset count: 2703.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 35. Combined primary asset count: 2748.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -3429,3 +3429,6 @@ Each completed pack has its own recorded mesh counts, exact per-LOD triangle ran
 
 
 **Priority machinery 001–004: 83 checked unique primary visuals.** [Priority machinery 001–004 QA](priority_machinery_status_001_004.md). No game integration or physical Android claims.
+
+
+**Priority apparel and components 005–009: 45 checked unique primary visuals.** [Priority apparel and components 005–009 QA](priority_wearables_status_005_009.md). No game integration or physical Android claims.

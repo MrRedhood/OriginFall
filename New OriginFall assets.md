@@ -1731,56 +1731,11 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 |---:|---|---|---|---|
 | 23 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Combat boots | Combat and rough terrain |
 | 37 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Chemical-resistant industrial boots | Industrial spill protection |
-| 41 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Cotton socks | Comfort and hygiene |
-| 42 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Wool thermal socks | Cold protection |
-| 43 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Silk stockings | Luxury clothing |
 | 44 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Compression work socks | Long-shift comfort |
-| 45 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Leather belt | Clothing fastening |
-| 46 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Canvas utility belt | Tool carrying |
-| 47 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Leather work gloves | Hand protection |
-| 48 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Heat-resistant forge gloves | Industrial safety |
-| 49 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Cold-weather mittens | Winter protection |
-| 50 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Waterproof raincoat | Rain protection |
-| 51 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Wool winter coat | Cold protection |
-| 52 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Cotton tunic | Everyday clothing |
-| 53 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Linen shirt | Warm-climate clothing |
-| 54 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Silk kurta | Indian dress and trade |
-| 55 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Cotton saree | Indian dress and trade |
 | 56 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Silk saree wearable | Indian luxury dress |
-| 57 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Dhoti garment | Indian traditional clothing |
-| 58 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Salwar kameez set | Regional clothing |
-| 59 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Headscarf and shawl | Sun/cold protection |
-| 60 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Turban wrap | Head protection and culture |
-| 61 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Straw sunhat | Fieldwork shade |
-| 62 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Leather brimmed hat | Outdoor travel |
-| 63 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Rain poncho | Wet-weather protection |
-| 64 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Apron and tool pockets | Workshop safety |
-| 65 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | High-visibility vest | Roadwork safety |
-| 66 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Protective hard hat | Construction safety |
-| 67 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Protective goggles | Eye safety |
-| 68 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Respirator face mask | Dust protection |
-| 69 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Backpack and shoulder straps | Personal carrying |
-| 70 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Leather satchel | Merchant and courier carrying |
-| 71 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Tanned leather sheet | Boot uppers and belts |
-| 72 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Rawhide strip bundle | Early straps and ties |
 | 73 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Suede leather sheet | Soft footwear uppers |
-| 74 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Wool felt roll | Liners and slippers |
-| 75 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Fur lining bundle | Insulated boots |
-| 76 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Cotton canvas roll | Sneakers and work shoes |
-| 77 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Jute woven sheet | Footwear lining and packaging |
-| 78 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Natural rubber latex stock | Waterproof soles |
-| 79 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Vulcanized rubber sole blank | Durable soles |
-| 80 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Wooden sole blank | Clogs |
 | 81 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Cork footbed sheet | Light cushioning |
-| 82 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Leather insole blank | Comfort and repair |
-| 83 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Shoe lace spool | Fastening |
-| 84 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Metal eyelet and hook set | Boot fastening |
-| 85 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Shoe buckle and strap set | Closure and decoration |
-| 86 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Sewing thread spool | Garment and shoe assembly |
 | 87 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Industrial adhesive container | Bonding and repair |
-| 88 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Protective toe-cap insert | Safety boots |
-| 89 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Tread outsole mould | Traction patterns |
-| 90 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Shoe polish and wax tin | Care and waterproofing |
 | 111 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Village cobbler shop exterior | Makes and repairs shoes |
 | 112 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Footwear merchant stall | Sells sandals and shoes |
 | 113 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Modern shoe retail storefront | Sells modern footwear |
@@ -2137,3 +2092,56 @@ Latest checked primary count: **2620**. These checked rows are no longer in the 
 | ✅ Reuse | Grain winnower and separator | FOD-000018 | Winnowing station existing visual; separator operational simulation pending. |
 
 Latest checked primary count: **2703**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority apparel and components 005–009
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Cotton socks | WEA-000041 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Wool thermal socks | WEA-000042 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Silk stockings | WEA-000043 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Leather belt | WEA-000045 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Canvas utility belt | WEA-000046 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Leather work gloves | WEA-000047 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Heat-resistant forge gloves | WEA-000048 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Cold-weather mittens | WEA-000049 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Waterproof raincoat | WEA-000050 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Wool winter coat | WEA-000051 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Cotton tunic | WEA-000052 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Linen shirt | WEA-000053 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Silk kurta | WEA-000054 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Cotton saree | WEA-000055 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Dhoti garment | WEA-000057 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Salwar kameez set | WEA-000058 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Headscarf and shawl | WEA-000059 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Turban wrap | WEA-000060 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Straw sunhat | WEA-000061 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Leather brimmed hat | WEA-000062 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Rain poncho | WEA-000063 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Apron and tool pockets | WEA-000064 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | High-visibility vest | WEA-000065 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Protective hard hat | WEA-000066 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Protective goggles | WEA-000067 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Respirator face mask | WEA-000068 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Backpack and shoulder straps | WEA-000069 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Leather satchel | WEA-000070 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Tanned leather sheet | WEA-000071 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Rawhide strip bundle | WEA-000072 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Wool felt roll | WEA-000074 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Fur lining bundle | WEA-000075 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Cotton canvas roll | WEA-000076 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Jute woven sheet | WEA-000077 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Natural rubber latex stock | WEA-000078 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Vulcanized rubber sole blank | WEA-000079 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Wooden sole blank | WEA-000080 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Leather insole blank | WEA-000082 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Shoe lace spool | WEA-000083 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Metal eyelet and hook set | WEA-000084 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Shoe buckle and strap set | WEA-000085 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Sewing thread spool | WEA-000086 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Protective toe-cap insert | WEA-000088 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Tread outsole mould | WEA-000089 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| ✅ | Shoe polish and wax tin | WEA-000090 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+
+Latest checked primary count: **2748**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

@@ -1,0 +1,409 @@
+{
+  "batch": "061_070",
+  "asset_count": 10,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000061",
+      "row": 61,
+      "name": "Straw sunhat",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1284,
+            "verts": 703,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 864,
+            "verts": 475,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 113,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 90,
+            "verts": 71,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000062",
+      "row": 62,
+      "name": "Leather brimmed hat",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 396,
+            "verts": 253,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 264,
+            "verts": 169,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 113,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 90,
+            "verts": 71,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000063",
+      "row": 63,
+      "name": "Rain poncho",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 318,
+            "verts": 197,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 206,
+            "verts": 127,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 112,
+            "verts": 70,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 80,
+            "verts": 50,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000064",
+      "row": 64,
+      "name": "Apron and tool pockets",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 222,
+            "verts": 135,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 190,
+            "verts": 115,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 92,
+            "verts": 57,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 84,
+            "verts": 52,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000065",
+      "row": 65,
+      "name": "High-visibility vest",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 816,
+            "verts": 522,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 564,
+            "verts": 354,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 240,
+            "verts": 162,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 172,
+            "verts": 114,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000066",
+      "row": 66,
+      "name": "Protective hard hat",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 486,
+            "verts": 304,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 354,
+            "verts": 220,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 113,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 90,
+            "verts": 71,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000067",
+      "row": 67,
+      "name": "Protective goggles",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 234,
+            "verts": 147,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 186,
+            "verts": 115,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 150,
+            "verts": 91,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 138,
+            "verts": 83,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000068",
+      "row": 68,
+      "name": "Respirator face mask",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 696,
+            "verts": 358,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 488,
+            "verts": 254,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 200,
+            "verts": 108,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 172,
+            "verts": 94,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000069",
+      "row": 69,
+      "name": "Backpack and shoulder straps",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 636,
+            "verts": 328,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 456,
+            "verts": 238,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 300,
+            "verts": 160,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 244,
+            "verts": 132,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000070",
+      "row": 70,
+      "name": "Leather satchel",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 308,
+            "verts": 162,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 228,
+            "verts": 122,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 180,
+            "verts": 98,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 148,
+            "verts": 82,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "2f97b2dc4ddb73059da001e4e17d7e7038e2a825fda30e407c5887f740c52313",
+  "glb_sha256": "34baa0004fc22a3407d221361d8e78f3fd7ee39e7190b0b5a51dd26a6cae7fb9"
+}

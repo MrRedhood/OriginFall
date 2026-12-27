@@ -1,0 +1,369 @@
+{
+  "batch": "071_080",
+  "asset_count": 9,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000071",
+      "row": 71,
+      "name": "Tanned leather sheet",
+      "category": "Materials and components",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 258,
+            "verts": 137,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 186,
+            "verts": 101,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 56,
+            "verts": 30,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 40,
+            "verts": 22,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000072",
+      "row": 72,
+      "name": "Rawhide strip bundle",
+      "category": "Materials and components",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1550,
+            "verts": 789,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1070,
+            "verts": 549,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 490,
+            "verts": 255,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 410,
+            "verts": 215,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000074",
+      "row": 74,
+      "name": "Wool felt roll",
+      "category": "Materials and components",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 224,
+            "verts": 116,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 76,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 96,
+            "verts": 52,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 64,
+            "verts": 36,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000075",
+      "row": 75,
+      "name": "Fur lining bundle",
+      "category": "Materials and components",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 216,
+            "verts": 147,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 99,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 108,
+            "verts": 75,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 72,
+            "verts": 51,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000076",
+      "row": 76,
+      "name": "Cotton canvas roll",
+      "category": "Materials and components",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 184,
+            "verts": 100,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 80,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 60,
+            "verts": 34,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 44,
+            "verts": 26,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000077",
+      "row": 77,
+      "name": "Jute woven sheet",
+      "category": "Materials and components",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 206,
+            "verts": 138,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 194,
+            "verts": 126,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 18,
+            "verts": 20,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 14,
+            "verts": 16,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000078",
+      "row": 78,
+      "name": "Natural rubber latex stock",
+      "category": "Materials and components",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 442,
+            "verts": 227,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 302,
+            "verts": 157,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 168,
+            "verts": 88,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 112,
+            "verts": 60,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000079",
+      "row": 79,
+      "name": "Vulcanized rubber sole blank",
+      "category": "Materials and components",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 432,
+            "verts": 244,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 304,
+            "verts": 180,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 96,
+            "verts": 52,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 64,
+            "verts": 36,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000080",
+      "row": 80,
+      "name": "Wooden sole blank",
+      "category": "Materials and components",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 288,
+            "verts": 148,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 160,
+            "verts": 84,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 96,
+            "verts": 52,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 64,
+            "verts": 36,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "c973b1e2bfac2aca13f7c4604cd8d1261b989aa1b6754afc1f648f3867881a99",
+  "glb_sha256": "a371f855085e37d07ec9e79a2c8809440264d5eb45fd41392d25cf16a04b7a15"
+}

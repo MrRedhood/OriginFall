@@ -1,0 +1,369 @@
+{
+  "batch": "051_060",
+  "asset_count": 9,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000051",
+      "row": 51,
+      "name": "Wool winter coat",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 932,
+            "verts": 568,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 612,
+            "verts": 372,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 172,
+            "verts": 110,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 112,
+            "verts": 72,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000052",
+      "row": 52,
+      "name": "Cotton tunic",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 568,
+            "verts": 336,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 324,
+            "verts": 192,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 160,
+            "verts": 102,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 112,
+            "verts": 72,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000053",
+      "row": 53,
+      "name": "Linen shirt",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 844,
+            "verts": 488,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 552,
+            "verts": 320,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 172,
+            "verts": 110,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 112,
+            "verts": 72,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000054",
+      "row": 54,
+      "name": "Silk kurta",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 844,
+            "verts": 488,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 552,
+            "verts": 320,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 172,
+            "verts": 110,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 112,
+            "verts": 72,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000055",
+      "row": 55,
+      "name": "Cotton saree",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 900,
+            "verts": 550,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 528,
+            "verts": 326,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 228,
+            "verts": 186,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 164,
+            "verts": 136,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000057",
+      "row": 57,
+      "name": "Dhoti garment",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 336,
+            "verts": 240,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 224,
+            "verts": 160,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 140,
+            "verts": 100,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 112,
+            "verts": 80,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000058",
+      "row": 58,
+      "name": "Salwar kameez set",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1012,
+            "verts": 616,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 672,
+            "verts": 408,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 292,
+            "verts": 190,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 208,
+            "verts": 136,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000059",
+      "row": 59,
+      "name": "Headscarf and shawl",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 68,
+            "verts": 72,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 52,
+            "verts": 56,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 28,
+            "verts": 32,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 24,
+            "verts": 28,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000060",
+      "row": 60,
+      "name": "Turban wrap",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1580,
+            "verts": 817,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1064,
+            "verts": 553,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 112,
+            "verts": 65,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 70,
+            "verts": 41,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "a36f99c394c45f1d6340b2c5cbbbbd0823672d42c13d5f25c6a4bacc19aaae2c",
+  "glb_sha256": "7ee6fb063b77814b1348fde9313219107da8562b3477fad6dbae788775be6438"
+}
