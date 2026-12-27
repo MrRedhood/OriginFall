@@ -1,0 +1,233 @@
+[
+  {
+    "name": "River pebble collection pile",
+    "old_id": "river_pebble",
+    "source": "docs/resource_catalog.md",
+    "source_name": "River pebble",
+    "use": "Stone tools, building; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "rounded smooth water-worn hand-size pebbles; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 1 | ⬜ Review/create | Geology, raw materials & terrain | River pebble collection pile | river_pebble | docs/resource_catalog.md — River pebble | Stone tools, building; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | rounded smooth water-worn hand-size pebbles; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000118",
+    "number": 0
+  },
+  {
+    "name": "River gravel bulk stockpile",
+    "old_id": "river_gravel",
+    "source": "docs/resource_catalog.md",
+    "source_name": "River gravel",
+    "use": "Stone tools, building; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "mixed fine rounded gravel heap; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 2 | ⬜ Review/create | Geology, raw materials & terrain | River gravel bulk stockpile | river_gravel | docs/resource_catalog.md — River gravel | Stone tools, building; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | mixed fine rounded gravel heap; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000119",
+    "number": 1
+  },
+  {
+    "name": "River sand bulk stockpile",
+    "old_id": "river_sand",
+    "source": "docs/resource_catalog.md",
+    "source_name": "River sand",
+    "use": "Stone tools, building; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "fine low-profile loose granular sand pile; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 3 | ⬜ Review/create | Geology, raw materials & terrain | River sand bulk stockpile | river_sand | docs/resource_catalog.md — River sand | Stone tools, building; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | fine low-profile loose granular sand pile; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000120",
+    "number": 2
+  },
+  {
+    "name": "Alluvial clay clod stock",
+    "old_id": "alluvial_clay",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Alluvial clay",
+    "use": "Stone tools, building; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "moist sculpted clay clumps; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 4 | ⬜ Review/create | Geology, raw materials & terrain | Alluvial clay clod stock | alluvial_clay | docs/resource_catalog.md — Alluvial clay | Stone tools, building; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | moist sculpted clay clumps; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000121",
+    "number": 3
+  },
+  {
+    "name": "Limestone rubble stock",
+    "old_id": "limestone",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Limestone",
+    "use": "Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "pale rough carbonate blocks; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 5 | ⬜ Review/create | Geology, raw materials & terrain | Limestone rubble stock | limestone | docs/resource_catalog.md — Limestone | Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | pale rough carbonate blocks; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000122",
+    "number": 4
+  },
+  {
+    "name": "Sandstone rubble stock",
+    "old_id": "sandstone",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Sandstone",
+    "use": "Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "stratified angular sandstone blocks; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 6 | ⬜ Review/create | Geology, raw materials & terrain | Sandstone rubble stock | sandstone | docs/resource_catalog.md — Sandstone | Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | stratified angular sandstone blocks; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000123",
+    "number": 5
+  },
+  {
+    "name": "Shale flake stock",
+    "old_id": "shale",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Shale",
+    "use": "Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "thin layered dark fissile plates; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 7 | ⬜ Review/create | Geology, raw materials & terrain | Shale flake stock | shale | docs/resource_catalog.md — Shale | Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | thin layered dark fissile plates; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000124",
+    "number": 6
+  },
+  {
+    "name": "Chalk lump stock",
+    "old_id": "chalk",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Chalk",
+    "use": "Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "soft whitish irregular crumbly blocks; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 8 | ⬜ Review/create | Geology, raw materials & terrain | Chalk lump stock | chalk | docs/resource_catalog.md — Chalk | Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | soft whitish irregular crumbly blocks; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000125",
+    "number": 7
+  },
+  {
+    "name": "Gypsum rock stock",
+    "old_id": "gypsum_rock",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Gypsum rock",
+    "use": "Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "pale soft translucent layered chunks; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 9 | ⬜ Review/create | Geology, raw materials & terrain | Gypsum rock stock | gypsum_rock | docs/resource_catalog.md — Gypsum rock | Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | pale soft translucent layered chunks; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000126",
+    "number": 8
+  },
+  {
+    "name": "Flint nodule stock",
+    "old_id": "flint",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Flint",
+    "use": "Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "rounded weathered cortex and dark conchoidal fracture; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 10 | ⬜ Review/create | Geology, raw materials & terrain | Flint nodule stock | flint | docs/resource_catalog.md — Flint | Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | rounded weathered cortex and dark conchoidal fracture; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000127",
+    "number": 9
+  },
+  {
+    "name": "Conglomerate rock specimen",
+    "old_id": "conglomerate",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Conglomerate",
+    "use": "Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "cemented rounded pebbles forming exposed matrix; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 11 | ⬜ Review/create | Geology, raw materials & terrain | Conglomerate rock specimen | conglomerate | docs/resource_catalog.md — Conglomerate | Construction, ceramics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | cemented rounded pebbles forming exposed matrix; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000128",
+    "number": 10
+  },
+  {
+    "name": "Granite boulder stock",
+    "old_id": "granite",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Granite",
+    "use": "Construction, tools; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "coarse speckled irregular crystalline rubble; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 12 | ⬜ Review/create | Geology, raw materials & terrain | Granite boulder stock | granite | docs/resource_catalog.md — Granite | Construction, tools; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | coarse speckled irregular crystalline rubble; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000129",
+    "number": 11
+  },
+  {
+    "name": "Basalt column fragment stock",
+    "old_id": "basalt",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Basalt",
+    "use": "Construction, tools; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "angular columnar broken basalt geometry; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 13 | ⬜ Review/create | Geology, raw materials & terrain | Basalt column fragment stock | basalt | docs/resource_catalog.md — Basalt | Construction, tools; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | angular columnar broken basalt geometry; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000130",
+    "number": 12
+  },
+  {
+    "name": "Obsidian glass fragment stock",
+    "old_id": "obsidian",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Obsidian",
+    "use": "Construction, tools; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "dark broad shiny conchoidal fractured plates, purely mineral not weapon; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 14 | ⬜ Review/create | Geology, raw materials & terrain | Obsidian glass fragment stock | obsidian | docs/resource_catalog.md — Obsidian | Construction, tools; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | dark broad shiny conchoidal fractured plates, purely mineral not weapon; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000131",
+    "number": 13
+  },
+  {
+    "name": "Pumice porous volcanic rock stock",
+    "old_id": "pumice",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Pumice",
+    "use": "Construction, tools; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "light frothy vesicular fragments; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 15 | ⬜ Review/create | Geology, raw materials & terrain | Pumice porous volcanic rock stock | pumice | docs/resource_catalog.md — Pumice | Construction, tools; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | light frothy vesicular fragments; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000132",
+    "number": 14
+  },
+  {
+    "name": "Scoria vesicular rock stock",
+    "old_id": "scoria",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Scoria",
+    "use": "Construction, tools; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "coarser dark porous irregular volcanic fragments; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 16 | ⬜ Review/create | Geology, raw materials & terrain | Scoria vesicular rock stock | scoria | docs/resource_catalog.md — Scoria | Construction, tools; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | coarser dark porous irregular volcanic fragments; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000133",
+    "number": 15
+  },
+  {
+    "name": "Marble quarry rubble stock",
+    "old_id": "marble",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Marble",
+    "use": "Construction, carving; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "veined crystalline rock chunk before sawing; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 17 | ⬜ Review/create | Geology, raw materials & terrain | Marble quarry rubble stock | marble | docs/resource_catalog.md — Marble | Construction, carving; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | veined crystalline rock chunk before sawing; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000134",
+    "number": 16
+  },
+  {
+    "name": "Slate slab fragment stock",
+    "old_id": "slate",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Slate",
+    "use": "Construction, carving; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "flat cleaved narrow stacked shale-like metamorphic plates; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 18 | ⬜ Review/create | Geology, raw materials & terrain | Slate slab fragment stock | slate | docs/resource_catalog.md — Slate | Construction, carving; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | flat cleaved narrow stacked shale-like metamorphic plates; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000135",
+    "number": 17
+  },
+  {
+    "name": "Schist layered rock stock",
+    "old_id": "schist",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Schist",
+    "use": "Construction, carving; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "wavy crystalline foliation, narrower than slate; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 19 | ⬜ Review/create | Geology, raw materials & terrain | Schist layered rock stock | schist | docs/resource_catalog.md — Schist | Construction, carving; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | wavy crystalline foliation, narrower than slate; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000136",
+    "number": 18
+  },
+  {
+    "name": "Gneiss banded boulder",
+    "old_id": "gneiss",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Gneiss",
+    "use": "Construction, carving; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "alternating light and dark mineral banded strata; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 20 | ⬜ Review/create | Geology, raw materials & terrain | Gneiss banded boulder | gneiss | docs/resource_catalog.md — Gneiss | Construction, carving; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | alternating light and dark mineral banded strata; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000137",
+    "number": 19
+  },
+  {
+    "name": "Peat soil stock",
+    "old_id": "peat",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Peat",
+    "use": "Pottery, construction, farming; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+    "why_missing": "fibrous wet black-brown rough clumps; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+    "queue_row": "| 21 | ⬜ Review/create | Geology, raw materials & terrain | Peat soil stock | peat | docs/resource_catalog.md — Peat | Pottery, construction, farming; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | fibrous wet black-brown rough clumps; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+    "id": "PRS-000138",
+    "number": 20
+  }
+]

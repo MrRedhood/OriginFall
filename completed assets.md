@@ -35,7 +35,8 @@
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
 | Edible resource stocks | 103 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
-| **TOTAL** | **3712** | **Unique primary IDs; LODs/aliases excluded** |
+| Raw minerals and construction stocks | 83 | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| **TOTAL** | **3795** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4116,3 +4117,92 @@
 | ✅ | PMC-000218 | Cheesemaking vat and molds | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
 | ✅ | PMC-000219 | Cream separator exterior | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
 | ✅ | PMC-000220 | Honey strainer worksite kit | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
+
+
+### Legacy priority mineral, sediment and construction stocks 010–013 — 83 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PRS-000118 | River pebble collection pile | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000119 | River gravel bulk stockpile | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000120 | River sand bulk stockpile | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000121 | Alluvial clay clod stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000122 | Limestone rubble stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000123 | Sandstone rubble stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000124 | Shale flake stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000125 | Chalk lump stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000126 | Gypsum rock stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000127 | Flint nodule stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000128 | Conglomerate rock specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000129 | Granite boulder stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000130 | Basalt column fragment stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000131 | Obsidian glass fragment stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000132 | Pumice porous volcanic rock stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000133 | Scoria vesicular rock stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000134 | Marble quarry rubble stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000135 | Slate slab fragment stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000136 | Schist layered rock stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000137 | Gneiss banded boulder | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000138 | Peat soil stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000139 | Native copper specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000140 | Malachite banded ore stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000141 | Azurite crystal ore specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000142 | Chalcopyrite ore stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000143 | Cassiterite ore specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000144 | Hematite ore stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000145 | Magnetite ore stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000146 | Goethite ore stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000147 | Siderite ore specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000148 | Galena cubic ore specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000149 | Sphalerite ore specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000150 | Native gold nugget stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000151 | Native silver specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000152 | Bauxite ore stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000153 | Scheelite ore specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000154 | Molybdenite flake ore stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000155 | Rutile needle-crystal specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000156 | Spodumene mineral stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000157 | Lepidolite layered mineral stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000158 | Natural quartz crystal specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000159 | Calcite crystal specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000160 | Fluorite cubic specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000161 | Feldspar mineral stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000162 | Mica sheet mineral stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000163 | Halite salt crystal stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000164 | Native sulfur specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000165 | Graphite raw mineral stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000166 | Garnet rough crystal specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000167 | Rough diamond specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000168 | Rough ruby crystal specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000169 | Rough emerald crystal specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000170 | Rough opal mineral specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000171 | Rough turquoise nodule | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000172 | Rough tourmaline crystal specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000173 | Lapis lazuli rough block | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000174 | Jadeite rough mineral stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000175 | Barite bladed cluster | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000176 | Perlite expanded aggregate stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000177 | Vermiculite flaky aggregate stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000178 | Pyrite crystal specimen | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000179 | Peat fuel block stack | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000180 | Lignite brown coal stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000181 | Bituminous coal fuel stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000182 | Cast metal ingot stock (copper exemplar) | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000183 | Wrought iron bar stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000184 | Titanium sponge stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000185 | Fired brick stock stack | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000186 | Roof tile stock stack | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000187 | Ceramic pipe stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000188 | Cut limestone block stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000189 | Marble slab stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000190 | Glass pane stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000191 | Sawn plank stock (oak exemplar) | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000192 | Timber beam stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000193 | Cement bag stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000194 | Concrete mix stock tub | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000195 | Reinforced concrete beam stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000196 | Steel rebar stock bundle | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000197 | Structural steel beam stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000198 | Asphalt mix stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000199 | Plywood sheet stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000200 | Mineral wool insulation batt stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |

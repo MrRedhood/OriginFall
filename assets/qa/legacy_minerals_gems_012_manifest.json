@@ -1,0 +1,604 @@
+{
+  "asset_count": 21,
+  "assets": [
+    {
+      "name": "Natural quartz crystal specimen",
+      "old_id": "quartz_crystal",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Quartz crystal",
+      "use": "Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "real-world clear milky prismatic points, not fictional crystal; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 41 | \u2b1c Review/create | Geology, raw materials & terrain | Natural quartz crystal specimen | quartz_crystal | docs/resource_catalog.md \u2014 Quartz crystal | Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | real-world clear milky prismatic points, not fictional crystal; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000158",
+      "number": 0,
+      "lod_triangles": {
+        "MASTER": 560,
+        "R0": 288,
+        "R1": 144,
+        "R2": 96
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Calcite crystal specimen",
+      "old_id": "calcite",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Calcite",
+      "use": "Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "short layered rhombic crystal cluster; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 42 | \u2b1c Review/create | Geology, raw materials & terrain | Calcite crystal specimen | calcite | docs/resource_catalog.md \u2014 Calcite | Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | short layered rhombic crystal cluster; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000159",
+      "number": 1,
+      "lod_triangles": {
+        "MASTER": 480,
+        "R0": 216,
+        "R1": 112,
+        "R2": 56
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Fluorite cubic specimen",
+      "old_id": "fluorite",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Fluorite",
+      "use": "Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "translucent blocky cluster distinct from metallic galena; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 43 | \u2b1c Review/create | Geology, raw materials & terrain | Fluorite cubic specimen | fluorite | docs/resource_catalog.md \u2014 Fluorite | Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | translucent blocky cluster distinct from metallic galena; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000160",
+      "number": 2,
+      "lod_triangles": {
+        "MASTER": 428,
+        "R0": 192,
+        "R1": 96,
+        "R2": 48
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Feldspar mineral stock",
+      "old_id": "feldspar",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Feldspar",
+      "use": "Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "blocky platy cleavage fragments; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 44 | \u2b1c Review/create | Geology, raw materials & terrain | Feldspar mineral stock | feldspar | docs/resource_catalog.md \u2014 Feldspar | Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | blocky platy cleavage fragments; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000161",
+      "number": 3,
+      "lod_triangles": {
+        "MASTER": 120,
+        "R0": 72,
+        "R1": 48,
+        "R2": 24
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Mica sheet mineral stock",
+      "old_id": "mica",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Mica",
+      "use": "Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "very thin split reflective sheets; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 45 | \u2b1c Review/create | Geology, raw materials & terrain | Mica sheet mineral stock | mica | docs/resource_catalog.md \u2014 Mica | Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | very thin split reflective sheets; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000162",
+      "number": 4,
+      "lod_triangles": {
+        "MASTER": 476,
+        "R0": 280,
+        "R1": 168,
+        "R2": 112
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Halite salt crystal stock",
+      "old_id": "halite",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Halite",
+      "use": "Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "evaporite cube crust and grains; not artificial salt pan; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 46 | \u2b1c Review/create | Geology, raw materials & terrain | Halite salt crystal stock | halite | docs/resource_catalog.md \u2014 Halite | Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | evaporite cube crust and grains; not artificial salt pan; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000163",
+      "number": 5,
+      "lod_triangles": {
+        "MASTER": 488,
+        "R0": 228,
+        "R1": 108,
+        "R2": 60
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Native sulfur specimen",
+      "old_id": "sulfur",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Sulfur",
+      "use": "Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "compact yellow globular crystalline mineral cluster, art only; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 47 | \u2b1c Review/create | Geology, raw materials & terrain | Native sulfur specimen | sulfur | docs/resource_catalog.md \u2014 Sulfur | Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | compact yellow globular crystalline mineral cluster, art only; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000164",
+      "number": 6,
+      "lod_triangles": {
+        "MASTER": 408,
+        "R0": 184,
+        "R1": 88,
+        "R2": 48
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Graphite raw mineral stock",
+      "old_id": "graphite",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Graphite",
+      "use": "Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "dark platy flaky chunks, not processing; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 48 | \u2b1c Review/create | Geology, raw materials & terrain | Graphite raw mineral stock | graphite | docs/resource_catalog.md \u2014 Graphite | Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | dark platy flaky chunks, not processing; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000165",
+      "number": 7,
+      "lod_triangles": {
+        "MASTER": 2284,
+        "R0": 704,
+        "R1": 236,
+        "R2": 108
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Garnet rough crystal specimen",
+      "old_id": "garnet",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Garnet",
+      "use": "Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "distinct near-dodecahedral rough crystal cluster; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 49 | \u2b1c Review/create | Geology, raw materials & terrain | Garnet rough crystal specimen | garnet | docs/resource_catalog.md \u2014 Garnet | Crafts, jewelry, industry; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | distinct near-dodecahedral rough crystal cluster; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000166",
+      "number": 8,
+      "lod_triangles": {
+        "MASTER": 512,
+        "R0": 240,
+        "R1": 120,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Rough diamond specimen",
+      "old_id": "diamond",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Diamond",
+      "use": "Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "loose faceted octahedral rough gem independent from kimberlite outcrop; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 50 | \u2b1c Review/create | Geology, raw materials & terrain | Rough diamond specimen | diamond | docs/resource_catalog.md \u2014 Diamond | Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | loose faceted octahedral rough gem independent from kimberlite outcrop; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000167",
+      "number": 9,
+      "lod_triangles": {
+        "MASTER": 48,
+        "R0": 32,
+        "R1": 24,
+        "R2": 16
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Rough ruby crystal specimen",
+      "old_id": "ruby",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Ruby",
+      "use": "Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "stubby hexagonal corundum in host matrix; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 51 | \u2b1c Review/create | Geology, raw materials & terrain | Rough ruby crystal specimen | ruby | docs/resource_catalog.md \u2014 Ruby | Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | stubby hexagonal corundum in host matrix; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000168",
+      "number": 10,
+      "lod_triangles": {
+        "MASTER": 464,
+        "R0": 216,
+        "R1": 120,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Rough emerald crystal specimen",
+      "old_id": "emerald",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Emerald",
+      "use": "Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "long hexagonal beryl crystal in matrix; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 52 | \u2b1c Review/create | Geology, raw materials & terrain | Rough emerald crystal specimen | emerald | docs/resource_catalog.md \u2014 Emerald | Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | long hexagonal beryl crystal in matrix; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000169",
+      "number": 11,
+      "lod_triangles": {
+        "MASTER": 536,
+        "R0": 264,
+        "R1": 144,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Rough opal mineral specimen",
+      "old_id": "opal",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Opal",
+      "use": "Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "rounded opalescent nodule and fractured host; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 53 | \u2b1c Review/create | Geology, raw materials & terrain | Rough opal mineral specimen | opal | docs/resource_catalog.md \u2014 Opal | Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | rounded opalescent nodule and fractured host; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000170",
+      "number": 12,
+      "lod_triangles": {
+        "MASTER": 3344,
+        "R0": 960,
+        "R1": 288,
+        "R2": 112
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Rough turquoise nodule",
+      "old_id": "turquoise",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Turquoise",
+      "use": "Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "organic nodular blue-green rough stone with veins; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 54 | \u2b1c Review/create | Geology, raw materials & terrain | Rough turquoise nodule | turquoise | docs/resource_catalog.md \u2014 Turquoise | Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | organic nodular blue-green rough stone with veins; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000171",
+      "number": 13,
+      "lod_triangles": {
+        "MASTER": 2880,
+        "R0": 720,
+        "R1": 192,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Rough tourmaline crystal specimen",
+      "old_id": "tourmaline",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Tourmaline",
+      "use": "Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "striated long triangular-prism habit; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 55 | \u2b1c Review/create | Geology, raw materials & terrain | Rough tourmaline crystal specimen | tourmaline | docs/resource_catalog.md \u2014 Tourmaline | Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | striated long triangular-prism habit; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000172",
+      "number": 14,
+      "lod_triangles": {
+        "MASTER": 428,
+        "R0": 192,
+        "R1": 96,
+        "R2": 48
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Lapis lazuli rough block",
+      "old_id": "lapis_lazuli",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Lapis lazuli",
+      "use": "Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "massive speckled metamorphic rough ornamental stone; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 56 | \u2b1c Review/create | Geology, raw materials & terrain | Lapis lazuli rough block | lapis_lazuli | docs/resource_catalog.md \u2014 Lapis lazuli | Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | massive speckled metamorphic rough ornamental stone; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000173",
+      "number": 15,
+      "lod_triangles": {
+        "MASTER": 2560,
+        "R0": 600,
+        "R1": 144,
+        "R2": 48
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Jadeite rough mineral stock",
+      "old_id": "jadeite",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Jadeite",
+      "use": "Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "compact smooth waxy-looking nodules; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 57 | \u2b1c Review/create | Geology, raw materials & terrain | Jadeite rough mineral stock | jadeite | docs/resource_catalog.md \u2014 Jadeite | Luxury goods, optics; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | compact smooth waxy-looking nodules; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000174",
+      "number": 16,
+      "lod_triangles": {
+        "MASTER": 2560,
+        "R0": 600,
+        "R1": 144,
+        "R2": 48
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Barite bladed cluster",
+      "old_id": "barite",
+      "source": "docs/resource_catalog_batch_002.md",
+      "source_name": "Barite",
+      "use": "Drilling mud and fillers; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "tabular broad bladed sulfate crystal stock; standalone transferable mineral specimen/aggregate stock; facility and fictional crystal shapes do not supply this unique primary. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 58 | \u2b1c Review/create | Geology, raw materials & terrain | Barite bladed cluster | barite | docs/resource_catalog_batch_002.md \u2014 Barite | Drilling mud and fillers; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | tabular broad bladed sulfate crystal stock; standalone transferable mineral specimen/aggregate stock; facility and fictional crystal shapes do not supply this unique primary. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000175",
+      "number": 17,
+      "lod_triangles": {
+        "MASTER": 512,
+        "R0": 248,
+        "R1": 128,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Perlite expanded aggregate stock",
+      "old_id": "perlite",
+      "source": "docs/resource_catalog_batch_002.md",
+      "source_name": "Perlite",
+      "use": "Lightweight aggregate; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "tiny rounded glassy porous granules heap; standalone transferable mineral specimen/aggregate stock; facility and fictional crystal shapes do not supply this unique primary. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 59 | \u2b1c Review/create | Geology, raw materials & terrain | Perlite expanded aggregate stock | perlite | docs/resource_catalog_batch_002.md \u2014 Perlite | Lightweight aggregate; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | tiny rounded glassy porous granules heap; standalone transferable mineral specimen/aggregate stock; facility and fictional crystal shapes do not supply this unique primary. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000176",
+      "number": 18,
+      "lod_triangles": {
+        "MASTER": 6080,
+        "R0": 1320,
+        "R1": 336,
+        "R2": 168
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Vermiculite flaky aggregate stock",
+      "old_id": "vermiculite",
+      "source": "docs/resource_catalog_batch_002.md",
+      "source_name": "Vermiculite",
+      "use": "Insulation and horticulture; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "expanded lamellar lightweight flake stock; standalone transferable mineral specimen/aggregate stock; facility and fictional crystal shapes do not supply this unique primary. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 60 | \u2b1c Review/create | Geology, raw materials & terrain | Vermiculite flaky aggregate stock | vermiculite | docs/resource_catalog_batch_002.md \u2014 Vermiculite | Insulation and horticulture; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | expanded lamellar lightweight flake stock; standalone transferable mineral specimen/aggregate stock; facility and fictional crystal shapes do not supply this unique primary. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000177",
+      "number": 19,
+      "lod_triangles": {
+        "MASTER": 480,
+        "R0": 280,
+        "R1": 160,
+        "R2": 100
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Pyrite crystal specimen",
+      "old_id": "pyrite_crystal",
+      "source": "docs/resource_catalog_batch_002.md",
+      "source_name": "Pyrite crystal",
+      "use": "Sulfur feedstock and ornament; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "brassy angular clustered cubic pyrite facets; standalone transferable mineral specimen/aggregate stock; facility and fictional crystal shapes do not supply this unique primary. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 61 | \u2b1c Review/create | Geology, raw materials & terrain | Pyrite crystal specimen | pyrite_crystal | docs/resource_catalog_batch_002.md \u2014 Pyrite crystal | Sulfur feedstock and ornament; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | brassy angular clustered cubic pyrite facets; standalone transferable mineral specimen/aggregate stock; facility and fictional crystal shapes do not supply this unique primary. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000178",
+      "number": 20,
+      "lod_triangles": {
+        "MASTER": 628,
+        "R0": 316,
+        "R1": 160,
+        "R2": 48
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    }
+  ],
+  "shared_material": "vertex palette; no runtime textures",
+  "blender": "4.3.2",
+  "godot_version": "4.8.stable Compatibility headless",
+  "actual_godot_import_meshes": {
+    "PRS-000158_R0": 288,
+    "PRS-000158_R1": 144,
+    "PRS-000158_R2": 96,
+    "PRS-000159_R0": 216,
+    "PRS-000159_R1": 112,
+    "PRS-000159_R2": 56,
+    "PRS-000160_R0": 192,
+    "PRS-000160_R1": 96,
+    "PRS-000160_R2": 48,
+    "PRS-000161_R0": 72,
+    "PRS-000161_R1": 48,
+    "PRS-000161_R2": 24,
+    "PRS-000162_R0": 280,
+    "PRS-000162_R1": 168,
+    "PRS-000162_R2": 112,
+    "PRS-000163_R0": 228,
+    "PRS-000163_R1": 108,
+    "PRS-000163_R2": 60,
+    "PRS-000164_R0": 184,
+    "PRS-000164_R1": 88,
+    "PRS-000164_R2": 48,
+    "PRS-000165_R0": 704,
+    "PRS-000165_R1": 236,
+    "PRS-000165_R2": 108,
+    "PRS-000166_R0": 240,
+    "PRS-000166_R1": 120,
+    "PRS-000166_R2": 72,
+    "PRS-000167_R0": 32,
+    "PRS-000167_R1": 24,
+    "PRS-000167_R2": 16,
+    "PRS-000168_R0": 216,
+    "PRS-000168_R1": 120,
+    "PRS-000168_R2": 72,
+    "PRS-000169_R0": 264,
+    "PRS-000169_R1": 144,
+    "PRS-000169_R2": 72,
+    "PRS-000170_R0": 960,
+    "PRS-000170_R1": 288,
+    "PRS-000170_R2": 112,
+    "PRS-000171_R0": 720,
+    "PRS-000171_R1": 192,
+    "PRS-000171_R2": 72,
+    "PRS-000172_R0": 192,
+    "PRS-000172_R1": 96,
+    "PRS-000172_R2": 48,
+    "PRS-000173_R0": 600,
+    "PRS-000173_R1": 144,
+    "PRS-000173_R2": 48,
+    "PRS-000174_R0": 600,
+    "PRS-000174_R1": 144,
+    "PRS-000174_R2": 48,
+    "PRS-000175_R0": 248,
+    "PRS-000175_R1": 128,
+    "PRS-000175_R2": 72,
+    "PRS-000176_R0": 1320,
+    "PRS-000176_R1": 336,
+    "PRS-000176_R2": 168,
+    "PRS-000177_R0": 280,
+    "PRS-000177_R1": 160,
+    "PRS-000177_R2": 100,
+    "PRS-000178_R0": 316,
+    "PRS-000178_R1": 160,
+    "PRS-000178_R2": 48
+  },
+  "source_meshes": 84,
+  "visual_review": "All 21 actual R0 renders inspected after revised opal geode, turquoise host nodules, mica fan and perlite granules. Distinct geometric crystal habits and stock forms. No extraction gameplay or measured Android FPS.",
+  "geometry_report": "geometry.json; 1e-16 m^4 squared-cross tolerance for small resource geometry",
+  "icons_atlas": {
+    "PRS-000158": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "PRS-000159": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "PRS-000160": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "PRS-000161": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "PRS-000162": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "PRS-000163": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "PRS-000164": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "PRS-000165": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "PRS-000166": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "PRS-000167": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "PRS-000168": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "PRS-000169": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "PRS-000170": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "PRS-000171": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "PRS-000172": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "PRS-000173": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "PRS-000174": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "PRS-000175": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "PRS-000176": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "PRS-000177": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "PRS-000178": [
+      0,
+      512,
+      128,
+      128
+    ]
+  },
+  "physical_android_fps": "not measured"
+}

@@ -1,0 +1,632 @@
+{
+  "asset_count": 22,
+  "assets": [
+    {
+      "name": "Peat fuel block stack",
+      "old_id": "peat_block",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Peat block",
+      "use": "Heating, cooking; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "compact rectangular fibrous turf blocks as fuel stock; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 62 | \u2b1c Review/create | Geology, raw materials & terrain | Peat fuel block stack | peat_block | docs/resource_catalog.md \u2014 Peat block | Heating, cooking; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | compact rectangular fibrous turf blocks as fuel stock; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000179",
+      "number": 0,
+      "lod_triangles": {
+        "MASTER": 336,
+        "R0": 224,
+        "R1": 140,
+        "R2": 36
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Lignite brown coal stock",
+      "old_id": "lignite",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Lignite",
+      "use": "Heat, power, transport; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "fissured dull brown compact coal fragments; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 63 | \u2b1c Review/create | Geology, raw materials & terrain | Lignite brown coal stock | lignite | docs/resource_catalog.md \u2014 Lignite | Heat, power, transport; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | fissured dull brown compact coal fragments; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000180",
+      "number": 1,
+      "lod_triangles": {
+        "MASTER": 3200,
+        "R0": 720,
+        "R1": 192,
+        "R2": 48
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Bituminous coal fuel stock",
+      "old_id": "bituminous_coal",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Bituminous coal",
+      "use": "Heat, power, transport; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "irregular black lustrous coal chunks, portable stock distinct from mine and outcrop; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 64 | \u2b1c Review/create | Geology, raw materials & terrain | Bituminous coal fuel stock | bituminous_coal | docs/resource_catalog.md \u2014 Bituminous coal | Heat, power, transport; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | irregular black lustrous coal chunks, portable stock distinct from mine and outcrop; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000181",
+      "number": 2,
+      "lod_triangles": {
+        "MASTER": 280,
+        "R0": 180,
+        "R1": 100,
+        "R2": 60
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Cast metal ingot stock (copper exemplar)",
+      "old_id": "copper_ingot",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Copper ingot",
+      "use": "Tools, structures; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "stack of cast ingot trapezoids shared with other metal variants; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 65 | \u2b1c Review/create | Geology, raw materials & terrain | Cast metal ingot stock (copper exemplar) | copper_ingot | docs/resource_catalog.md \u2014 Copper ingot | Tools, structures; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | stack of cast ingot trapezoids shared with other metal variants; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000182",
+      "number": 3,
+      "lod_triangles": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Wrought iron bar stock",
+      "old_id": "wrought_iron",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Wrought iron",
+      "use": "Tools, construction; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "plain irregular worked bars bundle distinct from ingots; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 66 | \u2b1c Review/create | Geology, raw materials & terrain | Wrought iron bar stock | wrought_iron | docs/resource_catalog.md \u2014 Wrought iron | Tools, construction; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | plain irregular worked bars bundle distinct from ingots; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000183",
+      "number": 4,
+      "lod_triangles": {
+        "MASTER": 216,
+        "R0": 144,
+        "R1": 96,
+        "R2": 60
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Titanium sponge stock",
+      "old_id": "titanium_sponge",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Titanium sponge",
+      "use": "Construction, machinery; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "irregular porous metallic feedstock granules; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 67 | \u2b1c Review/create | Geology, raw materials & terrain | Titanium sponge stock | titanium_sponge | docs/resource_catalog.md \u2014 Titanium sponge | Construction, machinery; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | irregular porous metallic feedstock granules; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000184",
+      "number": 5,
+      "lod_triangles": {
+        "MASTER": 6008,
+        "R0": 1368,
+        "R1": 372,
+        "R2": 159
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Fired brick stock stack",
+      "old_id": "fired_brick",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Fired brick",
+      "use": "Housing, storage; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "stacked separate bricks for construction reservations; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 68 | \u2b1c Review/create | Geology, raw materials & terrain | Fired brick stock stack | fired_brick | docs/resource_catalog.md \u2014 Fired brick | Housing, storage; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | stacked separate bricks for construction reservations; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000185",
+      "number": 6,
+      "lod_triangles": {
+        "MASTER": 288,
+        "R0": 180,
+        "R1": 108,
+        "R2": 60
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Roof tile stock stack",
+      "old_id": "roof_tile",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Roof tile",
+      "use": "Housing, storage; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "curved interlocking tile stack, not generic bricks; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 69 | \u2b1c Review/create | Geology, raw materials & terrain | Roof tile stock stack | roof_tile | docs/resource_catalog.md \u2014 Roof tile | Housing, storage; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | curved interlocking tile stack, not generic bricks; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000186",
+      "number": 7,
+      "lod_triangles": {
+        "MASTER": 1404,
+        "R0": 544,
+        "R1": 220,
+        "R2": 84
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Ceramic pipe stock",
+      "old_id": "ceramic_pipe",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Ceramic pipe",
+      "use": "Housing, storage; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "loose pipe segments with hollow ends; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 70 | \u2b1c Review/create | Geology, raw materials & terrain | Ceramic pipe stock | ceramic_pipe | docs/resource_catalog.md \u2014 Ceramic pipe | Housing, storage; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | loose pipe segments with hollow ends; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000187",
+      "number": 8,
+      "lod_triangles": {
+        "MASTER": 2304,
+        "R0": 960,
+        "R1": 384,
+        "R2": 96
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Cut limestone block stock",
+      "old_id": "cut_limestone_block",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Cut limestone block",
+      "use": "Buildings; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "rough squared masonry block stack; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 71 | \u2b1c Review/create | Geology, raw materials & terrain | Cut limestone block stock | cut_limestone_block | docs/resource_catalog.md \u2014 Cut limestone block | Buildings; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | rough squared masonry block stack; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000188",
+      "number": 9,
+      "lod_triangles": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Marble slab stock",
+      "old_id": "marble_slab",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Marble slab",
+      "use": "Buildings; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "flat veined slabs on transport supports; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 72 | \u2b1c Review/create | Geology, raw materials & terrain | Marble slab stock | marble_slab | docs/resource_catalog.md \u2014 Marble slab | Buildings; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | flat veined slabs on transport supports; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000189",
+      "number": 10,
+      "lod_triangles": {
+        "MASTER": 528,
+        "R0": 352,
+        "R1": 140,
+        "R2": 36
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Glass pane stock",
+      "old_id": "glass_pane",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Glass pane",
+      "use": "Buildings; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "thin framed glass panels stacked upright; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 73 | \u2b1c Review/create | Geology, raw materials & terrain | Glass pane stock | glass_pane | docs/resource_catalog.md \u2014 Glass pane | Buildings; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | thin framed glass panels stacked upright; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000190",
+      "number": 11,
+      "lod_triangles": {
+        "MASTER": 492,
+        "R0": 312,
+        "R1": 192,
+        "R2": 36
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Sawn plank stock (oak exemplar)",
+      "old_id": "oak_plank",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Oak plank",
+      "use": "Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "bundle of planar sawn planks; pine can reuse material variant; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 74 | \u2b1c Review/create | Geology, raw materials & terrain | Sawn plank stock (oak exemplar) | oak_plank | docs/resource_catalog.md \u2014 Oak plank | Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | bundle of planar sawn planks; pine can reuse material variant; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000191",
+      "number": 12,
+      "lod_triangles": {
+        "MASTER": 1728,
+        "R0": 836,
+        "R1": 308,
+        "R2": 48
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Timber beam stock",
+      "old_id": "timber_beam",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Timber beam",
+      "use": "Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "thick squared timber beams, independent of plank boards; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 75 | \u2b1c Review/create | Geology, raw materials & terrain | Timber beam stock | timber_beam | docs/resource_catalog.md \u2014 Timber beam | Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | thick squared timber beams, independent of plank boards; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000192",
+      "number": 13,
+      "lod_triangles": {
+        "MASTER": 972,
+        "R0": 456,
+        "R1": 176,
+        "R2": 24
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Cement bag stock",
+      "old_id": "portland_cement",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Portland cement",
+      "use": "Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "folded closed paper bag stack of powdered binder; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 76 | \u2b1c Review/create | Geology, raw materials & terrain | Cement bag stock | portland_cement | docs/resource_catalog.md \u2014 Portland cement | Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | folded closed paper bag stack of powdered binder; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000193",
+      "number": 14,
+      "lod_triangles": {
+        "MASTER": 4032,
+        "R0": 1088,
+        "R1": 320,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Concrete mix stock tub",
+      "old_id": "concrete_mix",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Concrete mix",
+      "use": "Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "Shallow portable tub with visibly heterogeneous wet aggregate, distinct from dry sand or gravel pile; no mix proportions or engineering guidance. Existing storage/production structures do not provide an independent stock item.",
+      "queue_row": "| 77 | \u2b1c Review/create | Geology, raw materials & terrain | Concrete mix stock tub | concrete_mix | docs/resource_catalog.md \u2014 Concrete mix | Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | Shallow portable tub with visibly heterogeneous wet aggregate, distinct from dry sand or gravel pile; no mix proportions or engineering guidance. Existing storage/production structures do not provide an independent stock item. |",
+      "id": "PRS-000194",
+      "number": 15,
+      "lod_triangles": {
+        "MASTER": 8060,
+        "R0": 1980,
+        "R1": 492,
+        "R2": 180
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Reinforced concrete beam stock",
+      "old_id": "reinforced_concrete_beam",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Reinforced concrete beam",
+      "use": "Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "generic prefabricated concrete beam art; no structural design claims; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 78 | \u2b1c Review/create | Geology, raw materials & terrain | Reinforced concrete beam stock | reinforced_concrete_beam | docs/resource_catalog.md \u2014 Reinforced concrete beam | Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | generic prefabricated concrete beam art; no structural design claims; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000195",
+      "number": 16,
+      "lod_triangles": {
+        "MASTER": 132,
+        "R0": 96,
+        "R1": 36,
+        "R2": 24
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Steel rebar stock bundle",
+      "old_id": "steel_rebar",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Steel rebar",
+      "use": "Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "bundle of ribbed construction rods, visual only; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 79 | \u2b1c Review/create | Geology, raw materials & terrain | Steel rebar stock bundle | steel_rebar | docs/resource_catalog.md \u2014 Steel rebar | Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | bundle of ribbed construction rods, visual only; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000196",
+      "number": 17,
+      "lod_triangles": {
+        "MASTER": 936,
+        "R0": 608,
+        "R1": 168,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Structural steel beam stock",
+      "old_id": "structural_steel_beam",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Structural steel beam",
+      "use": "Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "stacked visible I-section beam stock, art only; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 80 | \u2b1c Review/create | Geology, raw materials & terrain | Structural steel beam stock | structural_steel_beam | docs/resource_catalog.md \u2014 Structural steel beam | Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | stacked visible I-section beam stock, art only; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000197",
+      "number": 18,
+      "lod_triangles": {
+        "MASTER": 288,
+        "R0": 180,
+        "R1": 108,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Asphalt mix stock",
+      "old_id": "asphalt_mix",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Asphalt mix",
+      "use": "Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "rough coarse dark paving aggregate heap; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 81 | \u2b1c Review/create | Geology, raw materials & terrain | Asphalt mix stock | asphalt_mix | docs/resource_catalog.md \u2014 Asphalt mix | Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | rough coarse dark paving aggregate heap; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000198",
+      "number": 19,
+      "lod_triangles": {
+        "MASTER": 5360,
+        "R0": 1176,
+        "R1": 288,
+        "R2": 144
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Plywood sheet stock",
+      "old_id": "plywood",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Plywood",
+      "use": "Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "stacked layered sheet edges and flat panels; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 82 | \u2b1c Review/create | Geology, raw materials & terrain | Plywood sheet stock | plywood | docs/resource_catalog.md \u2014 Plywood | Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | stacked layered sheet edges and flat panels; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000199",
+      "number": 20,
+      "lod_triangles": {
+        "MASTER": 336,
+        "R0": 192,
+        "R1": 120,
+        "R2": 36
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Mineral wool insulation batt stock",
+      "old_id": "mineral_wool",
+      "source": "docs/resource_catalog.md",
+      "source_name": "Mineral wool",
+      "use": "Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition.",
+      "why_missing": "soft layered bundled mineral fibre batt; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 83 | \u2b1c Review/create | Geology, raw materials & terrain | Mineral wool insulation batt stock | mineral_wool | docs/resource_catalog.md \u2014 Mineral wool | Buildings, roads; visible resource pickup/stockpile, extraction site or construction allocation follows this original resource definition. | soft layered bundled mineral fibre batt; standalone independently addressable stock or rough specimen, not the fused model of a quarry, manufacturing building or earlier fictional material. Existing completed register has no checked primary for this named stock form. |",
+      "id": "PRS-000200",
+      "number": 21,
+      "lod_triangles": {
+        "MASTER": 2968,
+        "R0": 864,
+        "R1": 216,
+        "R2": 48
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    }
+  ],
+  "shared_material": "vertex palette; no runtime textures",
+  "blender": "4.3.2",
+  "godot_version": "4.8.stable Compatibility headless",
+  "actual_godot_import_meshes": {
+    "PRS-000179_R0": 224,
+    "PRS-000179_R1": 140,
+    "PRS-000179_R2": 36,
+    "PRS-000180_R0": 720,
+    "PRS-000180_R1": 192,
+    "PRS-000180_R2": 48,
+    "PRS-000181_R0": 180,
+    "PRS-000181_R1": 100,
+    "PRS-000181_R2": 60,
+    "PRS-000182_R0": 96,
+    "PRS-000182_R1": 60,
+    "PRS-000182_R2": 36,
+    "PRS-000183_R0": 144,
+    "PRS-000183_R1": 96,
+    "PRS-000183_R2": 60,
+    "PRS-000184_R0": 1368,
+    "PRS-000184_R1": 372,
+    "PRS-000184_R2": 159,
+    "PRS-000185_R0": 180,
+    "PRS-000185_R1": 108,
+    "PRS-000185_R2": 60,
+    "PRS-000186_R0": 544,
+    "PRS-000186_R1": 220,
+    "PRS-000186_R2": 84,
+    "PRS-000187_R0": 960,
+    "PRS-000187_R1": 384,
+    "PRS-000187_R2": 96,
+    "PRS-000188_R0": 96,
+    "PRS-000188_R1": 60,
+    "PRS-000188_R2": 36,
+    "PRS-000189_R0": 352,
+    "PRS-000189_R1": 140,
+    "PRS-000189_R2": 36,
+    "PRS-000190_R0": 312,
+    "PRS-000190_R1": 192,
+    "PRS-000190_R2": 36,
+    "PRS-000191_R0": 836,
+    "PRS-000191_R1": 308,
+    "PRS-000191_R2": 48,
+    "PRS-000192_R0": 456,
+    "PRS-000192_R1": 176,
+    "PRS-000192_R2": 24,
+    "PRS-000193_R0": 1088,
+    "PRS-000193_R1": 320,
+    "PRS-000193_R2": 72,
+    "PRS-000194_R0": 1980,
+    "PRS-000194_R1": 492,
+    "PRS-000194_R2": 180,
+    "PRS-000195_R0": 96,
+    "PRS-000195_R1": 36,
+    "PRS-000195_R2": 24,
+    "PRS-000196_R0": 608,
+    "PRS-000196_R1": 168,
+    "PRS-000196_R2": 72,
+    "PRS-000197_R0": 180,
+    "PRS-000197_R1": 108,
+    "PRS-000197_R2": 72,
+    "PRS-000198_R0": 1176,
+    "PRS-000198_R1": 288,
+    "PRS-000198_R2": 144,
+    "PRS-000199_R0": 192,
+    "PRS-000199_R1": 120,
+    "PRS-000199_R2": 36,
+    "PRS-000200_R0": 864,
+    "PRS-000200_R1": 216,
+    "PRS-000200_R2": 48
+  },
+  "source_meshes": 88,
+  "visual_review": "All 22 actual R0 renders inspected. Distinct block, sheet, bar, tile, pipe, bound bundle and granular stock silhouettes. No extraction gameplay or measured Android FPS.",
+  "geometry_report": "geometry.json; 1e-16 m^4 squared-cross tolerance for small resource geometry",
+  "icons_atlas": {
+    "PRS-000179": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "PRS-000180": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "PRS-000181": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "PRS-000182": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "PRS-000183": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "PRS-000184": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "PRS-000185": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "PRS-000186": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "PRS-000187": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "PRS-000188": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "PRS-000189": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "PRS-000190": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "PRS-000191": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "PRS-000192": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "PRS-000193": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "PRS-000194": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "PRS-000195": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "PRS-000196": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "PRS-000197": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "PRS-000198": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "PRS-000199": [
+      0,
+      512,
+      128,
+      128
+    ],
+    "PRS-000200": [
+      128,
+      512,
+      128,
+      128
+    ]
+  },
+  "physical_android_fps": "not measured"
+}
