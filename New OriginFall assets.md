@@ -858,16 +858,10 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 | # | Status | Species concept | Habitat | Use and ecosystem role | Threat | Dependencies |
 |---:|---|---|---|---|---|---|
-| 2 | ⬜ Review/create | Mossback terrapin | Wetland | Slow freight and reed seed dispersal | Aquatic plants | Low | Wetland husbandry and conservation |
 | 3 | ⬜ Review/create | Embercrest fowl | Volcanic scrub | Heat-resistant eggs and insect control | Seeds and insects | Low | Coop and safe volcanic-range husbandry |
-| 10 | ⬜ Review/create | Sunsail lizard | Desert | Pest control and thermal adaptation research | Insects | Low | Dry terrarium and ecology study |
-| 14 | ⬜ Review/create | Ironhide pangolin | Savanna | Termite regulation and protective shed scale craft | Termites | Low | Protected habitat; no forced harvesting |
 | 15 | ⬜ Review/create | Nectarcrest drake | Tropical river | Seed dispersal and ceremonial plumage from natural molt | Fruit and aquatic insects | Low | Conservation breeding |
-| 16 | ⬜ Review/create | Ashburrow mole | Volcanic soils | Aerates soil and reveals mineral seams | Invertebrates | Low | Survey monitoring; not a mining machine |
 | 17 | ⬜ Review/create | Crystalhorn ibex | Mountain | Mineral-rich shed horns for artisan crafts | Shrubs and grasses | Medium | Cliff habitat and ranger care |
 | 18 | ⬜ Review/create | Dunewalker strider | Arid dunes | Light caravan freight and desert scouting | Hardy desert plants | Medium | Saddle, harness and water logistics |
-| 20 | ⬜ Review/create | Barkshield tortoise | Old forest | Seed distribution and slow terrain rehabilitation | Fruit and foliage | Low | Habitat corridors |
-| 21 | ⬜ Review/create | Echoowl | Night forest | Rodent control and acoustic surveying | Small rodents | Low | Perch habitat and acoustic monitoring |
 
 ### Fictional metals and minerals — material chains
 
@@ -2343,3 +2337,17 @@ Latest checked primary count: **3350**. These checked rows are no longer in the 
 | ✅ | Horse-drawn field freight hitch | PVT-000012 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
 
 Latest checked primary count: **3362**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority fictional wetland and forest fauna 006
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Mossback terrapin | PAN-000043 | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+| ✅ | Barkshield tortoise | PAN-000044 | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+| ✅ | Sunsail lizard | PAN-000045 | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+| ✅ | Ironhide pangolin | PAN-000046 | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+| ✅ | Ashburrow mole | PAN-000047 | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+| ✅ | Echoowl | PAN-000048 | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+
+Latest checked primary count: **3368**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

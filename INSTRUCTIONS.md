@@ -949,3 +949,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority vehicles and transport modules 002: [docs/assets/priority_transport_status_002.md](docs/assets/priority_transport_status_002.md) (new priority queue, 12 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority fictional wetland and forest fauna 006: [docs/assets/priority_fictional_fauna_006.md](docs/assets/priority_fictional_fauna_006.md) (new priority queue, 6 verified primaries). Use named IDs independently and load only the required LOD.

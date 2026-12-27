@@ -30,11 +30,11 @@
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 296 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
-| Animals and wildlife – priority additions | 42 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| Animals and wildlife – priority additions | 48 | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3362** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3368** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3659,3 +3659,15 @@
 | ✅ | PVT-000010 | Animal-drawn crop cart coupling | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
 | ✅ | PVT-000011 | Ox-drawn crop wagon loading attachment | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
 | ✅ | PVT-000012 | Horse-drawn field freight hitch | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+
+
+### Priority fictional wetland and forest fauna 006 — 6 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PAN-000043 | Mossback terrapin | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+| ✅ | PAN-000044 | Barkshield tortoise | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+| ✅ | PAN-000045 | Sunsail lizard | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+| ✅ | PAN-000046 | Ironhide pangolin | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+| ✅ | PAN-000047 | Ashburrow mole | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+| ✅ | PAN-000048 | Echoowl | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |

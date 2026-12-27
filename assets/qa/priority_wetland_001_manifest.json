@@ -1,0 +1,90 @@
+{
+  "primary_count": 6,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000043",
+      "name": "Mossback terrapin",
+      "kind": "terrapin",
+      "size_scale_m": 0.72,
+      "triangles": {
+        "MASTER": 5952,
+        "R0": 1370,
+        "R1": 486,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "PAN-000044",
+      "name": "Barkshield tortoise",
+      "kind": "tortoise",
+      "size_scale_m": 0.86,
+      "triangles": {
+        "MASTER": 5344,
+        "R0": 1242,
+        "R1": 472,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "PAN-000045",
+      "name": "Sunsail lizard",
+      "kind": "sail",
+      "size_scale_m": 0.58,
+      "triangles": {
+        "MASTER": 3112,
+        "R0": 1060,
+        "R1": 426,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "PAN-000046",
+      "name": "Ironhide pangolin",
+      "kind": "pangolin",
+      "size_scale_m": 0.84,
+      "triangles": {
+        "MASTER": 3560,
+        "R0": 1264,
+        "R1": 486,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "PAN-000047",
+      "name": "Ashburrow mole",
+      "kind": "mole",
+      "size_scale_m": 0.2,
+      "triangles": {
+        "MASTER": 2836,
+        "R0": 824,
+        "R1": 486,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "PAN-000048",
+      "name": "Echoowl",
+      "kind": "owl",
+      "size_scale_m": 0.49,
+      "triangles": {
+        "MASTER": 4572,
+        "R0": 1008,
+        "R1": 472,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    }
+  ]
+}
