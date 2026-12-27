@@ -1,0 +1,34 @@
+Isolated Godot --headless --editor --import: exit 0. Newly added early_timber_fiber_001_icons.png imported; the preimport test had missing texture and was interrupted, no production changes needed.
+=== verify_utility_asset_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+UTILITY_ASSET_PROFILE_CHECKS 1946 failures=0 updated=213 untouched_existing_appliances=10 lookup=4082 cache=3
+=== verify_geology_asset_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+GEOLOGY_ASSET_PROFILE_CHECKS 1100 failures=0 updated=137 active_natural_bindings=6 retained_resource_links=1 lookup=4082
+=== verify_food_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FOOD_STOCK_PROFILES_GODOT_PASS 531 profiles; 201 exact resource-backed; 330 explicit no canonical link; 248 exact input/output recipe relations; 4082 search rows; max three profile shards
+=== verify_civilian_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CIVILIAN_PROFILE_GODOT_PASS 338 source-specific profiles; 4 exact host-only station links with 44 catalog recipe references; zero item stock/recipe links; 4082 lookup rows; max 3 shards
+=== verify_new_civilian_art_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+NEW_CIVILIAN_ART_PROFILES checks=190 failures=0 primary=4050.0 variants=32.0 reference_rows=4082
+=== verify_early_stock_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+EARLY_STOCK_PROFILES checks=100 failures=0 primary=4050.0 variants=32.0
+=== verify_geographic_profile : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+GEOGRAPHIC_PROFILE checks=27 failures=0 selected=DEP-00002 seed=20261227
+=== verify_asset_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PROFILE_UI PLT-000026 Acorn visible_candidates=489
+PROFILE_CHECKS 8259 failures=0 total=4082 cache_namespaces=3

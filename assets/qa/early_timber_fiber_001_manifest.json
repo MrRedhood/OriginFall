@@ -1,0 +1,1189 @@
+{
+  "batch": "early_timber_fiber_001",
+  "asset_count": 8,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "EST-000001",
+      "resource_id": "oak_log",
+      "name": "Oak log — cut roundwood stock",
+      "shape": "oak",
+      "description": "Irregular roundwood section with rough fissured bark, visible growth rings and saw/cut ends. A branch stub differentiates raw log from prepared split fuel.",
+      "resource_metadata": {
+        "id": "oak_log",
+        "name": "Oak log",
+        "category": "Tree products",
+        "era": "Stone Age",
+        "source": "Temperate deciduous forest",
+        "acquisition": "Gather, prune, fell trees where appropriate",
+        "uses": "Woodcraft, construction, fuel",
+        "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+      },
+      "recipe_ids": [
+        "split_oak_log",
+        "plank_oak_log",
+        "beam_oak_log"
+      ],
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 4284,
+            "verts": 2146,
+            "bounds_m": [
+              1.1728485822677612,
+              0.41580066084861755,
+              0.47003740072250366
+            ]
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1322,
+            "verts": 665,
+            "bounds_m": [
+              1.1728485822677612,
+              0.41580066084861755,
+              0.47003740072250366
+            ]
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 128,
+            "verts": 66,
+            "bounds_m": [
+              1.1728485822677612,
+              0.41580066084861755,
+              0.47003740072250366
+            ]
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 80,
+            "verts": 42,
+            "bounds_m": [
+              1.1728485822677612,
+              0.41580066084861755,
+              0.47003740072250366
+            ]
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "resource_behavior": "No changes; canonical recipe references only. Quantity display does not create or consume stock."
+    },
+    {
+      "id": "EST-000002",
+      "resource_id": "green_firewood",
+      "name": "Green firewood — freshly split billets",
+      "shape": "green",
+      "description": "Loose unsorted stack of fresh split wedges, darker moist-looking bark, pale sapwood and angular freshly exposed fibres.",
+      "resource_metadata": {
+        "id": "green_firewood",
+        "name": "Green firewood",
+        "category": "Fuel",
+        "era": "Stone Age",
+        "source": "Forests and peat bogs",
+        "acquisition": "Gather deadwood; cut peat",
+        "uses": "Heating, cooking",
+        "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+      },
+      "recipe_ids": [
+        "split_oak_log",
+        "split_oak_branch",
+        "split_birch_log",
+        "split_beech_log",
+        "split_maple_log",
+        "split_ash_log",
+        "split_elm_log",
+        "split_willow_branch",
+        "split_pine_log",
+        "split_spruce_log",
+        "split_cedar_log",
+        "split_poplar_log",
+        "split_hazel_rod",
+        "split_bamboo_culm",
+        "dry_firewood",
+        "split_willow_twig"
+      ],
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 4200,
+            "verts": 4284,
+            "bounds_m": [
+              0.8637232780456543,
+              0.7426134347915649,
+              0.3680359125137329
+            ]
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1476,
+            "verts": 1620,
+            "bounds_m": [
+              0.8637232780456543,
+              0.7426134347915649,
+              0.3680359125137329
+            ]
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 100,
+            "verts": 180,
+            "bounds_m": [
+              0.8637232780456543,
+              0.7426134347915649,
+              0.3680359125137329
+            ]
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 64,
+            "verts": 120,
+            "bounds_m": [
+              0.8637232780456543,
+              0.7426134347915649,
+              0.3680359125137329
+            ]
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "resource_behavior": "No changes; canonical recipe references only. Quantity display does not create or consume stock."
+    },
+    {
+      "id": "EST-000003",
+      "resource_id": "dry_firewood",
+      "name": "Dry firewood — seasoned split stack",
+      "shape": "dry",
+      "description": "Broad stable stacked arrangement of thinner split sticks, greyer weathered bark, warm desaturated ends and subtle radial checking.",
+      "resource_metadata": {
+        "id": "dry_firewood",
+        "name": "Dry firewood",
+        "category": "Fuel",
+        "era": "Stone Age",
+        "source": "Forests and peat bogs",
+        "acquisition": "Gather deadwood; cut peat",
+        "uses": "Heating, cooking",
+        "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+      },
+      "recipe_ids": [
+        "dry_firewood",
+        "brick_from_clay",
+        "brick_from_ball_clay",
+        "roof_tile",
+        "clay_pot",
+        "ceramic_pipe",
+        "flatbread_wheat_flour",
+        "flatbread_barley_flour",
+        "flatbread_rye_flour",
+        "flatbread_emmer_wheat_flour",
+        "flatbread_einkorn_wheat_flour",
+        "flatbread_spelt_wheat_flour",
+        "flatbread_pearl_millet_flour",
+        "flatbread_finger_millet_flour",
+        "flatbread_buckwheat_flour",
+        "leavened_bread",
+        "porridge_barley",
+        "porridge_oats",
+        "porridge_rice",
+        "porridge_millet",
+        "porridge_sorghum",
+        "porridge_maize",
+        "porridge_bread_wheat",
+        "porridge_quinoa",
+        "jam_wild_apple",
+        "jam_wild_pear",
+        "jam_blackberry",
+        "jam_raspberry",
+        "jam_blueberry",
+        "jam_wild_strawberry",
+        "preserve_deer_meat",
+        "preserve_boar_meat",
+        "preserve_beef",
+        "preserve_mutton",
+        "preserve_goat_meat",
+        "preserve_chicken_meat",
+        "roast_arabica_coffee_bean",
+        "roast_robusta_coffee_bean",
+        "industrial_jam_wild_apple",
+        "industrial_jam_wild_pear",
+        "industrial_jam_blackberry",
+        "industrial_jam_raspberry",
+        "industrial_jam_blueberry",
+        "industrial_jam_wild_strawberry",
+        "industrial_roast_arabica_coffee_bean",
+        "industrial_roast_robusta_coffee_bean",
+        "camp_preserve_deer_meat",
+        "camp_preserve_boar_meat",
+        "camp_preserve_bison_meat",
+        "camp_preserve_reindeer_meat",
+        "camp_preserve_rabbit_meat",
+        "camp_preserve_wild_bird_meat",
+        "roast_fermented_coffee"
+      ],
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 5418,
+            "verts": 5562,
+            "bounds_m": [
+              0.7342649102210999,
+              0.5045279264450073,
+              0.47023093700408936
+            ]
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1736,
+            "verts": 1932,
+            "bounds_m": [
+              0.7342649102210999,
+              0.5045279264450073,
+              0.47023093700408936
+            ]
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 120,
+            "verts": 216,
+            "bounds_m": [
+              0.7342649102210999,
+              0.5045279264450073,
+              0.47023093700408936
+            ]
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 80,
+            "verts": 150,
+            "bounds_m": [
+              0.7342649102210999,
+              0.5045279264450073,
+              0.47023093700408936
+            ]
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "resource_behavior": "No changes; canonical recipe references only. Quantity display does not create or consume stock."
+    },
+    {
+      "id": "EST-000004",
+      "resource_id": "bamboo_culm",
+      "name": "Bamboo culm — cut segmented pole stock",
+      "shape": "bamboo",
+      "description": "Several long greenish tan bamboo poles with thick-walled cropped hollow culm ends, prominent node collars and tapered natural sections.",
+      "resource_metadata": {
+        "id": "bamboo_culm",
+        "name": "Bamboo culm",
+        "category": "Tree products",
+        "era": "Stone Age",
+        "source": "Tropical and subtropical forest",
+        "acquisition": "Harvest species-specific products",
+        "uses": "Construction, textiles, trade",
+        "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+      },
+      "recipe_ids": [
+        "split_bamboo_culm"
+      ],
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 6264,
+            "verts": 3146,
+            "bounds_m": [
+              1.5726850032806396,
+              0.4316449761390686,
+              0.2120000123977661
+            ]
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 2056,
+            "verts": 1038,
+            "bounds_m": [
+              1.5726850032806396,
+              0.4316449761390686,
+              0.2120000123977661
+            ]
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 480,
+            "verts": 248,
+            "bounds_m": [
+              1.5726850032806396,
+              0.4316449761390686,
+              0.2120000123977661
+            ]
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 240,
+            "verts": 128,
+            "bounds_m": [
+              1.5726850032806396,
+              0.4316449761390686,
+              0.2120000123977661
+            ]
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "resource_behavior": "No changes; canonical recipe references only. Quantity display does not create or consume stock."
+    },
+    {
+      "id": "EST-000005",
+      "resource_id": "common_reed_culm",
+      "name": "Common reed culm — harvested stem stock",
+      "shape": "reed",
+      "description": "Loosely aligned thin straw-green hollow stems, brown nodes and varying cut heights, distinct from thick bamboo.",
+      "resource_metadata": {
+        "id": "common_reed_culm",
+        "name": "Common reed culm",
+        "category": "Aquatic plants and algae",
+        "era": "Stone Age",
+        "source": "Common reed; Temperate wetlands",
+        "acquisition": "Harvest or gather seasonally from suitable habitat; avoid habitat destruction",
+        "uses": "Food, fiber, feed, fertilizer, industrial hydrocolloids or research as applicable",
+        "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+      },
+      "recipe_ids": [
+        "reed_thatch_handbundle",
+        "reed_fiber_from_culm"
+      ],
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 6672,
+            "verts": 3408,
+            "bounds_m": [
+              0.987055778503418,
+              0.18307679891586304,
+              0.12999999523162842
+            ]
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 2048,
+            "verts": 1056,
+            "bounds_m": [
+              0.987055778503418,
+              0.18307679891586304,
+              0.12999999523162842
+            ]
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 380,
+            "verts": 210,
+            "bounds_m": [
+              0.987055778503418,
+              0.18307679891586304,
+              0.12999999523162842
+            ]
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 192,
+            "verts": 112,
+            "bounds_m": [
+              0.987055778503418,
+              0.18307679891586304,
+              0.12999999523162842
+            ]
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "resource_behavior": "No changes; canonical recipe references only. Quantity display does not create or consume stock."
+    },
+    {
+      "id": "EST-000006",
+      "resource_id": "common_reed_fiber",
+      "name": "Common reed fiber — processed loose fibre stock",
+      "shape": "fiber",
+      "description": "Pale buff narrow ribbon-like fibres gathered into loose overlapping skeins, frayed uneven tips and gently flattened profiles.",
+      "resource_metadata": {
+        "id": "common_reed_fiber",
+        "name": "Common reed fiber",
+        "category": "Aquatic plants and algae",
+        "era": "Stone Age",
+        "source": "Common reed; Temperate wetlands",
+        "acquisition": "Harvest or gather seasonally from suitable habitat; avoid habitat destruction",
+        "uses": "Food, fiber, feed, fertilizer, industrial hydrocolloids or research as applicable",
+        "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+      },
+      "recipe_ids": [
+        "reed_thatch_handbundle",
+        "reed_thatch_from_reed",
+        "reed_fiber_from_culm",
+        "reed_fiber_from_whole_reed"
+      ],
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 4792,
+            "verts": 2488,
+            "bounds_m": [
+              0.5501929521560669,
+              0.28898248076438904,
+              0.09600000083446503
+            ]
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1808,
+            "verts": 952,
+            "bounds_m": [
+              0.5501929521560669,
+              0.28898248076438904,
+              0.09600000083446503
+            ]
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 780,
+            "verts": 418,
+            "bounds_m": [
+              0.5501929521560669,
+              0.28898248076438904,
+              0.09600000083446503
+            ]
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 400,
+            "verts": 220,
+            "bounds_m": [
+              0.5501929521560669,
+              0.28898248076438904,
+              0.09600000083446503
+            ]
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "resource_behavior": "No changes; canonical recipe references only. Quantity display does not create or consume stock."
+    },
+    {
+      "id": "EST-000007",
+      "resource_id": "common_reed_thatch",
+      "name": "Common reed thatch — layered roofing stock",
+      "shape": "thatch",
+      "description": "Broad flat layered bundles of aligned dry reed stems with staggered ends and contrasting natural bands. Not a finished roof or building.",
+      "resource_metadata": {
+        "id": "common_reed_thatch",
+        "name": "Common reed thatch",
+        "category": "Aquatic plants and algae",
+        "era": "Stone Age",
+        "source": "Common reed; Temperate wetlands",
+        "acquisition": "Harvest or gather seasonally from suitable habitat; avoid habitat destruction",
+        "uses": "Food, fiber, feed, fertilizer, industrial hydrocolloids or research as applicable",
+        "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+      },
+      "recipe_ids": [
+        "reed_thatch_handbundle",
+        "reed_thatch_from_reed"
+      ],
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 11200,
+            "verts": 5704,
+            "bounds_m": [
+              0.9723915457725525,
+              0.49800002574920654,
+              0.1420000046491623
+            ]
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 2560,
+            "verts": 1328,
+            "bounds_m": [
+              0.9723915457725525,
+              0.49800002574920654,
+              0.1420000046491623
+            ]
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 544,
+            "verts": 304,
+            "bounds_m": [
+              0.9723915457725525,
+              0.49800002574920654,
+              0.1420000046491623
+            ]
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 240,
+            "verts": 140,
+            "bounds_m": [
+              0.9723915457725525,
+              0.49800002574920654,
+              0.1420000046491623
+            ]
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "resource_behavior": "No changes; canonical recipe references only. Quantity display does not create or consume stock."
+    },
+    {
+      "id": "EST-000008",
+      "resource_id": "willow_twig",
+      "name": "Willow twig — cut twig bundle stock",
+      "shape": "willow",
+      "description": "Thin pliant olive-brown curved twigs with slight branching and distinctive cut tips, visibly narrower and more irregular than reed stock.",
+      "resource_metadata": {
+        "id": "willow_twig",
+        "name": "Willow twig",
+        "category": "Named botanical materials",
+        "era": "Stone Age",
+        "source": "Willow; Temperate riverbanks",
+        "acquisition": "Harvest botanically identified material at appropriate growth stage",
+        "uses": "Herbal trade, aromatic goods, botanical research or manufacturing; no automatic medical benefit",
+        "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+      },
+      "recipe_ids": [
+        "willow_twigs_sort",
+        "split_willow_twig"
+      ],
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 3072,
+            "verts": 1600,
+            "bounds_m": [
+              0.7301544547080994,
+              0.30477485060691833,
+              0.1515250951051712
+            ]
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1318,
+            "verts": 697,
+            "bounds_m": [
+              0.7301544547080994,
+              0.30477485060691833,
+              0.1515250951051712
+            ]
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 580,
+            "verts": 310,
+            "bounds_m": [
+              0.7301544547080994,
+              0.30477485060691833,
+              0.1515250951051712
+            ]
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 320,
+            "verts": 176,
+            "bounds_m": [
+              0.7301544547080994,
+              0.30477485060691833,
+              0.1515250951051712
+            ]
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "resource_behavior": "No changes; canonical recipe references only. Quantity display does not create or consume stock."
+    }
+  ],
+  "blend_sha256": "f29c75ca433fbc3827588b8e115e77ab4229349990c1b8e03c9122254a9dbc39",
+  "glb_sha256": "505390552bae24129e7f8449ae724baf0a8b2b07e51d4dc967d88334e810d2a7",
+  "geometry_qa": {
+    "asset_count": 8,
+    "meshes": [
+      {
+        "node": "EST-000001_R0_MAIN",
+        "triangles": 1322,
+        "vertices": 1066,
+        "degenerate": 0,
+        "geometry_sha256": "f34c18e8d055934ef207a11fdc7c138add53dcf65f37106e7c1fd88ded434079",
+        "aabb_m": [
+          [
+            -0.5864242911338806,
+            0.5864242911338806
+          ],
+          [
+            0.0,
+            0.47003740072250366
+          ],
+          [
+            -0.20790033042430878,
+            0.20790033042430878
+          ]
+        ]
+      },
+      {
+        "node": "EST-000001_R1_MAIN",
+        "triangles": 128,
+        "vertices": 256,
+        "degenerate": 0,
+        "geometry_sha256": "5df6a6f860d65b00f883d2a0c7436c68aaa7b9b9e6784ccbd279067bab3c2196",
+        "aabb_m": [
+          [
+            -0.5864242911338806,
+            0.5864242911338806
+          ],
+          [
+            0.0,
+            0.47003740072250366
+          ],
+          [
+            -0.20790033042430878,
+            0.20790033042430878
+          ]
+        ]
+      },
+      {
+        "node": "EST-000001_R2_MAIN",
+        "triangles": 80,
+        "vertices": 162,
+        "degenerate": 0,
+        "geometry_sha256": "9c42b9ee93ab442c748b04bd092ca4b6e168f28ac173eac95312070ea15d8fbb",
+        "aabb_m": [
+          [
+            -0.5864242911338806,
+            0.5864242911338806
+          ],
+          [
+            0.0,
+            0.47003740072250366
+          ],
+          [
+            -0.20790033042430878,
+            0.20790033042430878
+          ]
+        ]
+      },
+      {
+        "node": "EST-000002_R0_MAIN",
+        "triangles": 1476,
+        "vertices": 2134,
+        "degenerate": 0,
+        "geometry_sha256": "aea237fcf783db8b599c1bfc879faf55de315cc160b5e095544ec3e8ea8c188b",
+        "aabb_m": [
+          [
+            -0.43186163902282715,
+            0.43186163902282715
+          ],
+          [
+            0.0,
+            0.3680359125137329
+          ],
+          [
+            -0.37130671739578247,
+            0.37130671739578247
+          ]
+        ]
+      },
+      {
+        "node": "EST-000002_R1_MAIN",
+        "triangles": 100,
+        "vertices": 180,
+        "degenerate": 0,
+        "geometry_sha256": "bd7f6584788288b5e258ff81c94e0f4c57539656e68c5924ea1146f6974ec4dc",
+        "aabb_m": [
+          [
+            -0.43186163902282715,
+            0.43186163902282715
+          ],
+          [
+            0.0,
+            0.3680359125137329
+          ],
+          [
+            -0.37130671739578247,
+            0.37130671739578247
+          ]
+        ]
+      },
+      {
+        "node": "EST-000002_R2_MAIN",
+        "triangles": 64,
+        "vertices": 120,
+        "degenerate": 0,
+        "geometry_sha256": "97577fcc070c6a3913c804489c9fbcb7a1529b409137c3f02d404fcfe8ff5056",
+        "aabb_m": [
+          [
+            -0.43186163902282715,
+            0.43186163902282715
+          ],
+          [
+            0.0,
+            0.3680359125137329
+          ],
+          [
+            -0.37130671739578247,
+            0.37130671739578247
+          ]
+        ]
+      },
+      {
+        "node": "EST-000003_R0_MAIN",
+        "triangles": 1736,
+        "vertices": 2522,
+        "degenerate": 0,
+        "geometry_sha256": "d13fcd825858ca260fe59d189587a9c87d7d4acdae183dc54d291c85eab5168d",
+        "aabb_m": [
+          [
+            -0.3671324551105499,
+            0.3671324551105499
+          ],
+          [
+            0.0,
+            0.47023093700408936
+          ],
+          [
+            -0.25226396322250366,
+            0.25226396322250366
+          ]
+        ]
+      },
+      {
+        "node": "EST-000003_R1_MAIN",
+        "triangles": 120,
+        "vertices": 216,
+        "degenerate": 0,
+        "geometry_sha256": "002d6d0f559cf713b17928b011490ddf6845bffb5bfc1e706c9c4c0f6e2c029a",
+        "aabb_m": [
+          [
+            -0.3671324551105499,
+            0.3671324551105499
+          ],
+          [
+            0.0,
+            0.47023093700408936
+          ],
+          [
+            -0.25226396322250366,
+            0.25226396322250366
+          ]
+        ]
+      },
+      {
+        "node": "EST-000003_R2_MAIN",
+        "triangles": 80,
+        "vertices": 150,
+        "degenerate": 0,
+        "geometry_sha256": "3f64a182bc238e5ee4e2a9e21fbaff66df9cd3e9083e0fd9a39da62bab9f6a49",
+        "aabb_m": [
+          [
+            -0.3671324551105499,
+            0.3671324551105499
+          ],
+          [
+            0.0,
+            0.47023093700408936
+          ],
+          [
+            -0.25226396322250366,
+            0.25226396322250366
+          ]
+        ]
+      },
+      {
+        "node": "EST-000004_R0_MAIN",
+        "triangles": 2056,
+        "vertices": 1845,
+        "degenerate": 0,
+        "geometry_sha256": "4e76215227561782fabc8e65f0fcbc71dfd5946e595f6c57d8a7e78f9b973bd1",
+        "aabb_m": [
+          [
+            -0.7863425016403198,
+            0.7863425016403198
+          ],
+          [
+            0.0,
+            0.2120000123977661
+          ],
+          [
+            -0.2158224880695343,
+            0.2158224880695343
+          ]
+        ]
+      },
+      {
+        "node": "EST-000004_R1_MAIN",
+        "triangles": 480,
+        "vertices": 472,
+        "degenerate": 0,
+        "geometry_sha256": "7ef0bb9751a8667c3a613abf2607db09cd36f4425a448e5a15697b8dea70af1b",
+        "aabb_m": [
+          [
+            -0.7863425016403198,
+            0.7863425016403198
+          ],
+          [
+            0.0,
+            0.2120000123977661
+          ],
+          [
+            -0.2158224880695343,
+            0.2158224880695343
+          ]
+        ]
+      },
+      {
+        "node": "EST-000004_R2_MAIN",
+        "triangles": 240,
+        "vertices": 176,
+        "degenerate": 0,
+        "geometry_sha256": "f7404f1499b181598d98bc5039342d7f4735239eee99d2f860feb6a7c090d1a0",
+        "aabb_m": [
+          [
+            -0.7863425016403198,
+            0.7863425016403198
+          ],
+          [
+            0.0,
+            0.2120000123977661
+          ],
+          [
+            -0.2158224880695343,
+            0.2158224880695343
+          ]
+        ]
+      },
+      {
+        "node": "EST-000005_R0_MAIN",
+        "triangles": 2048,
+        "vertices": 2347,
+        "degenerate": 0,
+        "geometry_sha256": "1d9f73da218dbf02b3b8dfa07db2dd5c24fddab3894cd51eadc3dd705b9da892",
+        "aabb_m": [
+          [
+            -0.493527889251709,
+            0.493527889251709
+          ],
+          [
+            0.0,
+            0.12999999523162842
+          ],
+          [
+            -0.09153839945793152,
+            0.09153839945793152
+          ]
+        ]
+      },
+      {
+        "node": "EST-000005_R1_MAIN",
+        "triangles": 380,
+        "vertices": 390,
+        "degenerate": 0,
+        "geometry_sha256": "936a413bdd0b8fbf54328fc6aab4b55cce136ad5c863dd374a071a102b98e461",
+        "aabb_m": [
+          [
+            -0.493527889251709,
+            0.493527889251709
+          ],
+          [
+            0.0,
+            0.12999999523162842
+          ],
+          [
+            -0.09153839945793152,
+            0.09153839945793152
+          ]
+        ]
+      },
+      {
+        "node": "EST-000005_R2_MAIN",
+        "triangles": 192,
+        "vertices": 182,
+        "degenerate": 0,
+        "geometry_sha256": "11de33b9a6693f16645010b899da3dce21d780f03d51df16ef8051fdddbda295",
+        "aabb_m": [
+          [
+            -0.493527889251709,
+            0.493527889251709
+          ],
+          [
+            0.0,
+            0.12999999523162842
+          ],
+          [
+            -0.09153839945793152,
+            0.09153839945793152
+          ]
+        ]
+      },
+      {
+        "node": "EST-000006_R0_MAIN",
+        "triangles": 1808,
+        "vertices": 1452,
+        "degenerate": 0,
+        "geometry_sha256": "5c699b6ec103675a0d8c999e384d182cfc7f4f0cf0450eb98d3a3ee8a2087eee",
+        "aabb_m": [
+          [
+            -0.27509647607803345,
+            0.27509647607803345
+          ],
+          [
+            0.0,
+            0.09600000083446503
+          ],
+          [
+            -0.14449124038219452,
+            0.14449124038219452
+          ]
+        ]
+      },
+      {
+        "node": "EST-000006_R1_MAIN",
+        "triangles": 780,
+        "vertices": 665,
+        "degenerate": 0,
+        "geometry_sha256": "939192642640e74aaaac4d7da81e08b7846c8d2d97a626faaef74ae2bc47bf84",
+        "aabb_m": [
+          [
+            -0.27509647607803345,
+            0.27509647607803345
+          ],
+          [
+            0.0,
+            0.09600000083446503
+          ],
+          [
+            -0.14449124038219452,
+            0.14449124038219452
+          ]
+        ]
+      },
+      {
+        "node": "EST-000006_R2_MAIN",
+        "triangles": 400,
+        "vertices": 317,
+        "degenerate": 0,
+        "geometry_sha256": "06ad0473d74db0ee67e06fa49b08efe7ddcc40f2ad3e94ec00e474107233bced",
+        "aabb_m": [
+          [
+            -0.27509647607803345,
+            0.27509647607803345
+          ],
+          [
+            0.0,
+            0.09600000083446503
+          ],
+          [
+            -0.14449124038219452,
+            0.14449124038219452
+          ]
+        ]
+      },
+      {
+        "node": "EST-000007_R0_MAIN",
+        "triangles": 2560,
+        "vertices": 3323,
+        "degenerate": 0,
+        "geometry_sha256": "9686dad873eb4c7de2484027e5bcb194fe61d3497b70b16b6ef7dd90747dc1db",
+        "aabb_m": [
+          [
+            -0.48619577288627625,
+            0.48619577288627625
+          ],
+          [
+            0.0,
+            0.1420000046491623
+          ],
+          [
+            -0.24900001287460327,
+            0.24900001287460327
+          ]
+        ]
+      },
+      {
+        "node": "EST-000007_R1_MAIN",
+        "triangles": 544,
+        "vertices": 659,
+        "degenerate": 0,
+        "geometry_sha256": "d1b6b7467a65259543a9829e32928064cc2f2b7dc87c225988721e8540aae0e7",
+        "aabb_m": [
+          [
+            -0.48619577288627625,
+            0.48619577288627625
+          ],
+          [
+            0.0,
+            0.1420000046491623
+          ],
+          [
+            -0.24900001287460327,
+            0.24900001287460327
+          ]
+        ]
+      },
+      {
+        "node": "EST-000007_R2_MAIN",
+        "triangles": 240,
+        "vertices": 260,
+        "degenerate": 0,
+        "geometry_sha256": "884969345bc261b26ebb4cfa3a4105c345e5f3465ff20eb1c6bbfa98489db805",
+        "aabb_m": [
+          [
+            -0.48619577288627625,
+            0.48619577288627625
+          ],
+          [
+            0.0,
+            0.1420000046491623
+          ],
+          [
+            -0.24900001287460327,
+            0.24900001287460327
+          ]
+        ]
+      },
+      {
+        "node": "EST-000008_R0_MAIN",
+        "triangles": 1318,
+        "vertices": 1137,
+        "degenerate": 0,
+        "geometry_sha256": "6e3fb998a01506bf7c983297b747624447b5b92b3481fdec0e52fb9f1e12d209",
+        "aabb_m": [
+          [
+            -0.3650772273540497,
+            0.3650772273540497
+          ],
+          [
+            0.0,
+            0.1515250951051712
+          ],
+          [
+            -0.15238742530345917,
+            0.15238742530345917
+          ]
+        ]
+      },
+      {
+        "node": "EST-000008_R1_MAIN",
+        "triangles": 580,
+        "vertices": 520,
+        "degenerate": 0,
+        "geometry_sha256": "ecada3ca5fb2dc9ad1e4f83bf53ae72f45e99a464b0956a6564adaf0625985c9",
+        "aabb_m": [
+          [
+            -0.3650772273540497,
+            0.3650772273540497
+          ],
+          [
+            0.0,
+            0.1515250951051712
+          ],
+          [
+            -0.15238742530345917,
+            0.15238742530345917
+          ]
+        ]
+      },
+      {
+        "node": "EST-000008_R2_MAIN",
+        "triangles": 320,
+        "vertices": 252,
+        "degenerate": 0,
+        "geometry_sha256": "4e0cd7fe06ef49b02691439fb086bd9fd11e8ad4f89fa1aef122ace4f38a1c5a",
+        "aabb_m": [
+          [
+            -0.3650772273540497,
+            0.3650772273540497
+          ],
+          [
+            0.0,
+            0.1515250951051712
+          ],
+          [
+            -0.15238742530345917,
+            0.15238742530345917
+          ]
+        ]
+      }
+    ],
+    "unique_geometry": 24,
+    "material_count": 1,
+    "texture_bytes": 0,
+    "godot_version": "4.8.stable.official.6b1d9928d",
+    "godot_import_exact": {
+      "EST-000001_R0_MAIN": 1322,
+      "EST-000001_R1_MAIN": 128,
+      "EST-000001_R2_MAIN": 80,
+      "EST-000002_R0_MAIN": 1476,
+      "EST-000002_R1_MAIN": 100,
+      "EST-000002_R2_MAIN": 64,
+      "EST-000003_R0_MAIN": 1736,
+      "EST-000003_R1_MAIN": 120,
+      "EST-000003_R2_MAIN": 80,
+      "EST-000004_R0_MAIN": 2056,
+      "EST-000004_R1_MAIN": 480,
+      "EST-000004_R2_MAIN": 240,
+      "EST-000005_R0_MAIN": 2048,
+      "EST-000005_R1_MAIN": 380,
+      "EST-000005_R2_MAIN": 192,
+      "EST-000006_R0_MAIN": 1808,
+      "EST-000006_R1_MAIN": 780,
+      "EST-000006_R2_MAIN": 400,
+      "EST-000007_R0_MAIN": 2560,
+      "EST-000007_R1_MAIN": 544,
+      "EST-000007_R2_MAIN": 240,
+      "EST-000008_R0_MAIN": 1318,
+      "EST-000008_R1_MAIN": 580,
+      "EST-000008_R2_MAIN": 320
+    },
+    "blender_reopened_meshes": 32,
+    "bytes": 888276,
+    "sha256": "505390552bae24129e7f8449ae724baf0a8b2b07e51d4dc967d88334e810d2a7",
+    "limitations": "Art-only; stock quantity, ownership, active placement, physical-phone FPS unverified."
+  },
+  "roundtrip_source_comparison": {
+    "mesh_count": 24,
+    "min_alpha_iou": 1.0,
+    "max_shared_alpha_rgb_mae": 9.608455440787894e-05,
+    "metrics_path": "assets/qa/early_timber_fiber_001_roundtrip_metrics.json"
+  },
+  "source_catalog_git_blob_sha": "740458eb6f310a5abbefc1411be23b16324d1242",
+  "source_register_checked_git_blob": "3e6702cb37bed3390d233b999f8cd0d9bec06de2",
+  "source_new_queue_checked_git_blob": "70db0135e9bb1f262eaf1ec9cb5fa0ed1b498216",
+  "physical_android_fps": "Unmeasured; city-scale visual LOD and icon only. No active world placement."
+}

@@ -1,23 +1,16 @@
-Candidate overlay validation: fixed 9ca9 historical GLB/index evidence unchanged. 30 of 293 vegetation rows have exactly two added keys (phenology/autumn_palette), all prior keys/values unchanged. Historical blob 54b59fcdbb2fba5bd631fa0f4af3b597e02c229c; computed current candidate 2e9074158a66385a80dedfa6520e1c8c0f280648. Candidate tree overlay is local, not remote verification.
 {
-  "verified_rows": 1896,
-  "packs": 222,
-  "mesh_names_owned": 7370,
+  "verified_rows": 1904,
+  "packs": 223,
+  "mesh_names_owned": 7394,
   "active_binding_refs": {
-    "stock_icon": 64,
+    "stock_icon": 72,
     "natural_visual": 313,
     "vegetation_motion": 293,
     "gather_profile": 110,
     "animal_animation": 156
   },
   "statuses": {
-    "exact_visual_observed": 1896
+    "exact_visual_observed": 1904
   },
   "validation": "fixed_snapshot_visual_paths_plus_explicit_local_candidate_binding_overlay_and_staged_status_repairs"
 }
-PASS negative duplicate register ID : duplicate checked ID PFD-000001
-PASS negative unknown exact LOD node : bad LOD exact node PFD-000001_R0_FAKE
-PASS negative stale/forged pack SHA : pack not in exact tree assets/runtime/advanced/Advanced_Civilian_Stock_001_009.glb
-PASS negative dropped active binding reference : active binding coverage mismatch animal_animation FAU-000001
-PASS negative duplicate JSON key : duplicate JSON key: schema
-PASS negative historical vegetation binding instead of candidate: expected active binding blob changed world_generation/data/vegetation_motion_bindings.json

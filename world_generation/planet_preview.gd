@@ -707,7 +707,11 @@ func _process_workshop()->void:
 			living.message="Recovered %d %s stock units"%[int(result.units),workshop.production.resource(result.resource_id).get("name",result.resource_id)]
 			workshop_dirty=true
 		else:living.message="Gathering blocked: "+str(result.get("error","Unknown blocker"))
-		if profile_panel.visible:profile_panel.close_profile()
+		# A queued action can finish after a player taps elsewhere or closes
+		# the card. Only update the precise original profile revision.
+		if profile_panel.visible and int(request.get("profile_revision",-1))==profile_panel.profile_revision and str(profile_panel.current.get("instance_id",""))==str(request.item.id):
+			profile_panel.update_action_observed(living.inspect_observed("natural",request.item.id))
+			profile_panel.set_action_status(living.message,false,result.ok)
 	if pending_loose!="" and living._at_boundary() and workshop.synchronized(d):
 		var source:=pending_loose;pending_loose=""
 		var context:=_workshop_context()
@@ -768,11 +772,18 @@ func _gather_actions(profile:Dictionary)->Array:
 	return result
 
 func _queue_selected_gather(kind:String)->void:
-	if not pending_gather.is_empty():return
+	if profile_panel==null or not profile_panel.visible or str(profile_panel.current.get("instance_id",""))!=selected_natural_id:return
+	if not pending_gather.is_empty():
+		if not profile_panel.action_pending:profile_panel.set_action_status("Another gathering request is finishing. Try again once it completes.")
+		return
 	var item:=_natural_candidate(selected_natural_id)
-	if item.is_empty():return
-	pending_gather={"item":item,"kind":kind}
+	if item.is_empty():
+		profile_panel.set_action_status("This plant is no longer in the visible area. Select it again.");return
+	if not _gather_actions(profile_panel.current).any(func(a):return a.kind==kind):
+		profile_panel.set_action_status("This collection action is not available for the selected plant.");return
+	pending_gather={"item":item,"kind":kind,"profile_revision":profile_panel.profile_revision}
 	living.message="Gathering request queued"
+	profile_panel.set_action_status("Gathering queued. Waiting for the current simulation step…",true)
 
 func _queue_nearest_tree()->void:
 	if workshop==null or workshop.gathering==null or not pending_gather.is_empty():return

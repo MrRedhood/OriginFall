@@ -1,4 +1,6 @@
-# New OriginFall assets
+# New OriginFall assets — historical intake reference
+
+**Current authoritative creation register:** [new assets creation.md](new%20assets%20creation.md), updated against [completed assets.md](completed%20assets.md). Do not create assets from this older copy without deduplication and explicit selection. Latest actual checked primary count: **4,050**, plus 32 separate age variants. Historical counts below describe their dated checkpoints.
 
 **Latest verified production checkpoint (27 December 2026): 3,995 distinct checked primary assets.** Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Zero pending named entries. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
 

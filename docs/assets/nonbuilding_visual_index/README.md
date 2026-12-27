@@ -1,5 +1,6 @@
 # Nonbuilding visual index — offline developer evidence
 
+**Current additive checkpoint:** 1,904 nonbuilding primary IDs of 4,050 total; new EST-000001–000008 map to 24 independently named mobile LODs in the exact Blender/Godot-verified early timber/fibre pack. Previous 222 packs retain their prior exact evidence. All original register IDs and bindings unchanged except eight new asset/resource icon links. The 30 seasonal fields and seven restored APE status pages are already published. The dated audit below describes the previous 4,042 snapshot; the current index and verification report are normative for counts.
 This is a **read-only developer reference**, not a Godot runtime registry, not a gameplay catalog, and not an instruction to instantiate all GLB meshes. It reconciles the published 4,042 unique checked primary visual IDs against the actual private main Git tree at commit `9ca9cdbe8ccd710f461c313deb2c2a27eb42d093` (including the now-published 15 HUT/FOD appliance primaries in art12). The BLD/PBL building audit is separate.
 
 - 1,896 checked nonbuilding primary IDs in 21 prefix shards.

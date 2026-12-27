@@ -62,7 +62,7 @@ def verify(index_dir, register, binding_dir, repo=None, tree=None, staged_dir=No
    nodes=mesh_nodes(path)
    require(nodes==rec['observed_mesh_node_names'],'pack mesh nodes changed '+p)
   else:
-   if rec['verification']=='local_frozen_art12_pending_main':
+   if rec['verification'] in ('local_frozen_art12_pending_main','local_frozen_candidate_pending_main'):
     path=staged_dir/p;require(path.is_file(),'staged pack missing '+p)
     require(gitsha(path)==rec['git_blob_sha'],'staged pack changed '+p)
     nodes=mesh_nodes(path);require(nodes==rec['observed_mesh_node_names'],'staged mesh nodes changed '+p)
@@ -115,7 +115,12 @@ def verify(index_dir, register, binding_dir, repo=None, tree=None, staged_dir=No
    require((staged_dir/source).is_file() and gitsha(staged_dir/source)==source_sha,'staged status source missing '+source)
   else:require(tree[source]['sha']==source_sha,'source status path mismatch '+source)
   if repo is None and 'verified_qa_source' in r:
-   require(tree[r['verified_qa_source']]['sha']==r['verified_qa_git_blob'],'QA source path mismatch '+i)
+   qasource=r['verified_qa_source']
+   if qasource in tree:require(tree[qasource]['sha']==r['verified_qa_git_blob'],'QA source path mismatch '+i)
+   else:
+    require(staged_dir is not None,'local candidate QA not provided '+i)
+    qapath=staged_dir/qasource
+    require(qapath.is_file() and gitsha(qapath)==r['verified_qa_git_blob'],'staged QA source mismatch '+i)
  require(not(index['unresolved'] or index['issues']),'audit declares unresolved rows')
  return {'verified_rows':len(rows),'packs':len(actual),'mesh_names_owned':len(used),'active_binding_refs':dict(refs),'statuses':dict(collections.Counter(r['status'] for r in rows.values())),'validation':'actual_checkout' if repo else 'fixed_snapshot_visual_paths_plus_explicit_local_candidate_binding_overlay_and_staged_status_repairs'}
 def main():

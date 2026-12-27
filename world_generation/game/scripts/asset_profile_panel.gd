@@ -10,6 +10,9 @@ var close_button:Button
 var reference_button:Button
 var action_bar:VBoxContainer
 var action_dispatch:Callable
+var action_feedback:Label
+var action_pending:=false
+var profile_revision:=0
 var visuals=preload("res://game/scripts/resource_visuals.gd").new()
 var icon:TextureRect
 
@@ -28,11 +31,12 @@ func _ready()->void:
 		var id:=str(current.get("asset_id",""))
 		if not id.is_empty():reference_requested.emit(id))
 	action_bar=VBoxContainer.new();box.add_child(action_bar)
+	action_feedback=Label.new();action_feedback.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;action_feedback.add_theme_font_size_override("font_size",14);box.add_child(action_feedback);action_feedback.hide()
 	body=RichTextLabel.new();body.bbcode_enabled=false;body.scroll_active=true;body.selection_enabled=true;body.size_flags_vertical=Control.SIZE_EXPAND_FILL;body.add_theme_font_size_override("normal_font_size",16);body.add_theme_color_override("default_color",UITheme.INK);box.add_child(body)
 	hide()
 
 func close_profile()->void:
-	current={};action_dispatch=Callable();hide()
+	current={};action_dispatch=Callable();profile_revision+=1;set_action_status("");hide()
 
 static func _line(lines:Array[String],caption:String,value:Variant)->void:
 	if value==null:return
@@ -41,13 +45,13 @@ static func _line(lines:Array[String],caption:String,value:Variant)->void:
 
 func open_profile(profile:Dictionary,actions:Array=[],dispatcher:Callable=Callable())->bool:
 	if profile.is_empty() or title_label==null:return false
-	current=profile.duplicate(true)
-	action_dispatch=dispatcher
+	current=profile.duplicate(true);profile_revision+=1
+	action_dispatch=dispatcher;set_action_status("")
 	for child in action_bar.get_children():action_bar.remove_child(child);child.queue_free()
 	for action in actions:
 		var button:=Button.new();button.text=str(action.get("label","Gather"));button.custom_minimum_size=Vector2(0,42);action_bar.add_child(button)
 		button.pressed.connect(func():
-			if action_dispatch.is_valid():action_dispatch.call(str(action.get("kind",""))))
+			if not action_pending and not button.disabled and action_dispatch.is_valid():action_dispatch.call(str(action.get("kind",""))))
 
 	title_label.text=str(profile.get("name","Unknown asset"))
 	icon.texture=visuals.asset_icon(str(profile.get("asset_id","")))
@@ -56,6 +60,28 @@ func open_profile(profile:Dictionary,actions:Array=[],dispatcher:Callable=Callab
 	body.text=profile_text(profile)
 	body.scroll_to_line(0)
 	show();return true
+
+## Pure presentation state. A queued action temporarily disables only the
+## buttons on the matching profile, never its Close/guide controls.
+func set_action_status(message:String,pending:bool=false,successful:bool=false)->void:
+	action_pending=pending
+	if action_feedback!=null:
+		action_feedback.text=message
+		action_feedback.visible=not message.is_empty()
+		action_feedback.add_theme_color_override("font_color",UITheme.MUTED if pending else (UITheme.SUCCESS if successful else UITheme.WARNING))
+	if action_bar!=null:
+		for child in action_bar.get_children():
+			if child is Button:child.disabled=pending
+
+## Refresh only the observed live fields after the acknowledged transaction.
+## Retain the exact selection, reference content, scroll and action callbacks.
+func update_action_observed(values:Dictionary)->void:
+	if current.is_empty() or body==null or values.is_empty():return
+	var observed:Dictionary=current.get("observed",{}).duplicate(true)
+	observed.merge(values,true);current["observed"]=observed
+	var scroll:float=body.get_v_scroll_bar().value
+	body.text=profile_text(current)
+	body.get_v_scroll_bar().value=scroll
 
 static func profile_text(profile:Dictionary)->String:
 	var lines:Array[String]=[]

@@ -1,5 +1,7 @@
 # OriginFall — Asset production status
 
+**Current verified snapshot (28 December 2026): 4,050 unique checked primary visual assets, including 1,942 BLD and 204 PBL, plus 32 separately tracked dedicated juvenile variants.** Use the current [completed assets register](../../completed%20assets.md) and [current asset intake](../../new%20assets%20creation.md). The older dated counts and art-only authorization below are historical; current independent game scope is described in [START_HERE](../production/START_HERE.md). New [early timber/fibre stock QA](early_timber_fiber_001_status.md) contains eight exact new civilian stock visual primaries. These checkmarks indicate visual creation/import, not all gameplay, physical FPS, or OriginAI integration.
+
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
 **Verified canonical BLD exterior primaries: 1910.** Original 1,830 checked building primaries retain 10,980 named runtime meshes, condition variants and map icons; 80 selected legacy canonical BLD exteriors add 240 exact imported R0/R1/R2 nodes and indexed icons (not new damage/frame variants). The separate 204 PBL priority exterior primaries are listed in their own batch status records; no double counting. Complete game integration, site collisions and physical Android FPS unverified.

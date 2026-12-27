@@ -37,7 +37,8 @@
 | Edible resource stocks | 103 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
 | Raw minerals and construction stocks | 83 | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
 | Advanced civilian stock | 49 | [APE verified stock](docs/assets/advanced_civilian_stock_001_009_status.md) |
-| **TOTAL** | **4042** | **Unique primary IDs; LODs/aliases excluded** |
+| Early timber and fibre stock | 8 | [Verified Stone Age stock exteriors](docs/assets/early_timber_fiber_001_status.md) |
+| **TOTAL** | **4050** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4537,3 +4538,16 @@
 | ✅ | BLD-006116 | Arid climate research lodge | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
 | ✅ | BLD-003761 | Public housing maintenance yard | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
 | ✅ | BLD-003971 | Closed-loop biosphere laboratory | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+
+## Verified early timber and fibre stock (28 December 2026)
+
+| Status | ID | Name | Source |
+|---|---|---|---|
+| ✅ | EST-000001 | Oak log — cut roundwood stock | [Verified early raw/processed stock](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000002 | Green firewood — freshly split billets | [Verified early raw/processed stock](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000003 | Dry firewood — seasoned split stack | [Verified early raw/processed stock](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000004 | Bamboo culm — cut segmented pole stock | [Verified early raw/processed stock](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000005 | Common reed culm — harvested stem stock | [Verified early raw/processed stock](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000006 | Common reed fiber — processed loose fibre stock | [Verified early raw/processed stock](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000007 | Common reed thatch — layered roofing stock | [Verified early raw/processed stock](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000008 | Willow twig — cut twig bundle stock | [Verified early raw/processed stock](docs/assets/early_timber_fiber_001_status.md) |

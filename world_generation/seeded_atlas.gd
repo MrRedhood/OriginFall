@@ -63,6 +63,9 @@ func generate(seed:int)->PackedByteArray:
 	for y in range(H):
 		var py:=(y+0.5)*2.0/H-1.0
 		var rr:=sqrt(1-py*py)
+		# These scalar terms depend only on the row, not its longitude.
+		var latitude_heat:=32-53*pow(absf(py),1.35)
+		var latitude_dryness:=.24*exp(-pow((absf(asin(py))-.48)/.21,2))
 		for x in range(W):
 			var i:=y*W+x
 			var px:=rr*cs[x];var pz:=rr*ss[x]
@@ -76,9 +79,9 @@ func generate(seed:int)->PackedByteArray:
 			scores[i]=-top+0.24*n
 			var ridge:=pow(1-absf(sin(13*px+17*pz+phase)),6)
 			elevation[i]=int(maxf(20,260+1200*n+3500*ridge*maxf(0,n+0.65)))
-			var temperature:=32-53*pow(absf(py),1.35)-elevation[i]*.005+4*sin(9*pz+phase)
+			var temperature:=latitude_heat-elevation[i]*.005+4*sin(9*pz+phase)
 			climate[i*2]=clampi(int(temperature)+80,0,127)
-			var wet:=.52+.23*sin(11*px+9*py-phase)+.13*sin(27*pz+16*py+phase)-.24*exp(-pow((absf(asin(py))-.48)/.21,2))
+			var wet:=.52+.23*sin(11*px+9*py-phase)+.13*sin(27*pz+16*py+phase)-latitude_dryness
 			climate[i*2+1]=clampi(int(wet*255),0,255)
 	for k in range(3):
 		heap_i.clear();heap_s.clear()
@@ -99,9 +102,14 @@ func generate(seed:int)->PackedByteArray:
 	var filled:=elevation.duplicate()
 	for i in range(N):
 		if ocean[i]!=0:continue
-		for j in _adj(i):
-			if j>=0 and ocean[j]!=0:
-				drain[i]=_direction(i,j);visited[i]=1;_push(i,elevation[i]);break
+		var x:=i%W;var y:int=i/W;var row:=y*W
+		var direction:=0
+		if ocean[row+posmod(x-1,W)]!=0:direction=1
+		elif ocean[row+posmod(x+1,W)]!=0:direction=2
+		elif y>0 and ocean[i-W]!=0:direction=3
+		elif y<H-1 and ocean[i+W]!=0:direction=4
+		if direction!=0:
+			drain[i]=direction;visited[i]=1;_push(i,elevation[i])
 	while not heap_i.is_empty():
 		var i:=_pop();order.append(i)
 		for j in _adj(i):
@@ -111,7 +119,15 @@ func generate(seed:int)->PackedByteArray:
 	var runoff:=PackedInt32Array();runoff.resize(N)
 	for i in order:runoff[i]=1+climate[i*2+1]/32
 	for k in range(order.size()-1,-1,-1):
-		var i:=order[k];runoff[_adj(i)[drain[i]-1]]+=runoff[i]
+		var i:=order[k];var d:int=drain[i]
+		var destination:int
+		match d:
+			1:destination=i-1 if i%W>0 else i+W-1
+			2:destination=i+1 if i%W<W-1 else i-W+1
+			3:destination=i-W
+			4:destination=i+W
+			_:return PackedByteArray()
+		runoff[destination]+=runoff[i]
 	for i in range(N):
 		var z:=i*8
 		var t:=int(climate[i*2])-80
@@ -135,11 +151,10 @@ func generate(seed:int)->PackedByteArray:
 			if filled[i]-e>130 and wet>.46 and e<1700:f|=2;b=14
 			if runoff[i]>=1200:f|=1
 			if e>900 and sin(scores[i]*123+phase)>.92:f|=8
-			for j in _adj(i):
-				if j>=0 and ocean[j]>0:
-					f|=4
-					if t>0:b=12;e=mini(e,300)
-					break
+			var x:=i%W;var y:int=i/W;var row:=y*W
+			if ocean[row+posmod(x-1,W)]>0 or ocean[row+posmod(x+1,W)]>0 or (y>0 and ocean[i-W]>0) or (y<H-1 and ocean[i+W]>0):
+				f|=4
+				if t>0:b=12;e=mini(e,300)
 		atlas[z]=ocean[i];atlas[z+1]=b;atlas.encode_s16(z+2,e);atlas.encode_s8(z+4,t)
 		atlas[z+5]=climate[i*2+1];atlas[z+6]=f;atlas[z+7]=drain[i]
 	return atlas

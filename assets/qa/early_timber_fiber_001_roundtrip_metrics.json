@@ -1,0 +1,194 @@
+[
+  {
+    "id": "EST-000001",
+    "tier": "R0",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 1.4623089858887182e-05,
+    "source_visible_pixels": 22795,
+    "roundtrip_visible_pixels": 22795
+  },
+  {
+    "id": "EST-000001",
+    "tier": "R1",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 27383,
+    "roundtrip_visible_pixels": 27383
+  },
+  {
+    "id": "EST-000001",
+    "tier": "R2",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 23159,
+    "roundtrip_visible_pixels": 23159
+  },
+  {
+    "id": "EST-000002",
+    "tier": "R0",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 49997,
+    "roundtrip_visible_pixels": 49997
+  },
+  {
+    "id": "EST-000002",
+    "tier": "R1",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 41733,
+    "roundtrip_visible_pixels": 41733
+  },
+  {
+    "id": "EST-000002",
+    "tier": "R2",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 40760,
+    "roundtrip_visible_pixels": 40760
+  },
+  {
+    "id": "EST-000003",
+    "tier": "R0",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 57031,
+    "roundtrip_visible_pixels": 57031
+  },
+  {
+    "id": "EST-000003",
+    "tier": "R1",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 47852,
+    "roundtrip_visible_pixels": 47852
+  },
+  {
+    "id": "EST-000003",
+    "tier": "R2",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 48614,
+    "roundtrip_visible_pixels": 48614
+  },
+  {
+    "id": "EST-000004",
+    "tier": "R0",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 11761,
+    "roundtrip_visible_pixels": 11761
+  },
+  {
+    "id": "EST-000004",
+    "tier": "R1",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 12801,
+    "roundtrip_visible_pixels": 12801
+  },
+  {
+    "id": "EST-000004",
+    "tier": "R2",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 13717,
+    "roundtrip_visible_pixels": 13717
+  },
+  {
+    "id": "EST-000005",
+    "tier": "R0",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 6699,
+    "roundtrip_visible_pixels": 6699
+  },
+  {
+    "id": "EST-000005",
+    "tier": "R1",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 7254,
+    "roundtrip_visible_pixels": 7254
+  },
+  {
+    "id": "EST-000005",
+    "tier": "R2",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 9830,
+    "roundtrip_visible_pixels": 9830
+  },
+  {
+    "id": "EST-000006",
+    "tier": "R0",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 15589,
+    "roundtrip_visible_pixels": 15589
+  },
+  {
+    "id": "EST-000006",
+    "tier": "R1",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 10764,
+    "roundtrip_visible_pixels": 10764
+  },
+  {
+    "id": "EST-000006",
+    "tier": "R2",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 8367,
+    "roundtrip_visible_pixels": 8367
+  },
+  {
+    "id": "EST-000007",
+    "tier": "R0",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 9.608455440787894e-05,
+    "source_visible_pixels": 20815,
+    "roundtrip_visible_pixels": 20815
+  },
+  {
+    "id": "EST-000007",
+    "tier": "R1",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 22660,
+    "roundtrip_visible_pixels": 22660
+  },
+  {
+    "id": "EST-000007",
+    "tier": "R2",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 25480,
+    "roundtrip_visible_pixels": 25480
+  },
+  {
+    "id": "EST-000008",
+    "tier": "R0",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 10614,
+    "roundtrip_visible_pixels": 10614
+  },
+  {
+    "id": "EST-000008",
+    "tier": "R1",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 7188,
+    "roundtrip_visible_pixels": 7188
+  },
+  {
+    "id": "EST-000008",
+    "tier": "R2",
+    "alpha_iou": 1.0,
+    "shared_alpha_rgb_mae": 0.0,
+    "source_visible_pixels": 5002,
+    "roundtrip_visible_pixels": 5002
+  }
+]

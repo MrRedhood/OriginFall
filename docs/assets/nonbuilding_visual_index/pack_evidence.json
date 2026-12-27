@@ -451,6 +451,37 @@
    ],
    "verification": "local_bytes_exact_git_blob_sha"
   },
+  "assets/runtime/early_stock/Early_Timber_Fiber_001.glb": {
+   "git_blob_sha": "5ded18a1f55e569ef4b6b6825e0f87782c2233b5",
+   "observed_mesh_node_names": [
+    "EST-000001_R0_MAIN",
+    "EST-000001_R1_MAIN",
+    "EST-000001_R2_MAIN",
+    "EST-000002_R0_MAIN",
+    "EST-000002_R1_MAIN",
+    "EST-000002_R2_MAIN",
+    "EST-000003_R0_MAIN",
+    "EST-000003_R1_MAIN",
+    "EST-000003_R2_MAIN",
+    "EST-000004_R0_MAIN",
+    "EST-000004_R1_MAIN",
+    "EST-000004_R2_MAIN",
+    "EST-000005_R0_MAIN",
+    "EST-000005_R1_MAIN",
+    "EST-000005_R2_MAIN",
+    "EST-000006_R0_MAIN",
+    "EST-000006_R1_MAIN",
+    "EST-000006_R2_MAIN",
+    "EST-000007_R0_MAIN",
+    "EST-000007_R1_MAIN",
+    "EST-000007_R2_MAIN",
+    "EST-000008_R0_MAIN",
+    "EST-000008_R1_MAIN",
+    "EST-000008_R2_MAIN"
+   ],
+   "sha256": "505390552bae24129e7f8449ae724baf0a8b2b07e51d4dc967d88334e810d2a7",
+   "verification": "local_frozen_candidate_pending_main"
+  },
   "assets/runtime/energy/Energy_Exterior_001.glb": {
    "git_blob_sha": "bd29a130eddc7b2e8932a8b7b11d7e0cbe9f0922",
    "observed_mesh_node_names": [

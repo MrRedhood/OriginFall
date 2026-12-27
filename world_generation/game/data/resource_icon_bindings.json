@@ -44,6 +44,10 @@
     "late_era_exterior_buildings_005.png": {
       "repository_path": "assets/icons/buildings/late_era_exterior_buildings_005.png",
       "sha256": "a7f6d9ce2193da705a77657074e4d1dc814360c4ce01c383616033aac3cad8ac"
+    },
+    "early_timber_fiber_001_icons.png": {
+      "repository_path": "assets/icons/early_stock/early_timber_fiber_001_icons.png",
+      "sha256": "cb08c854a542362b9dc4d5effca7cd0571943dcf497ef6772588c5b8cc03141b"
     }
   },
   "assets": {
@@ -846,6 +850,86 @@
         160
       ],
       "asset_id": "BLD-003971"
+    },
+    "EST-000001": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "EST-000001"
+    },
+    "EST-000002": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "EST-000002"
+    },
+    "EST-000003": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "EST-000003"
+    },
+    "EST-000004": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "EST-000004"
+    },
+    "EST-000005": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "EST-000005"
+    },
+    "EST-000006": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "EST-000006"
+    },
+    "EST-000007": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "EST-000007"
+    },
+    "EST-000008": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "EST-000008"
     }
   },
   "resources": {
@@ -1304,6 +1388,86 @@
       "asset_id": "PRS-000182",
       "variant": "BRASS",
       "runtime_node": "PRS-000182_BRASS_R0"
+    },
+    "oak_log": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "EST-000001"
+    },
+    "green_firewood": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "EST-000002"
+    },
+    "dry_firewood": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "EST-000003"
+    },
+    "bamboo_culm": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "EST-000004"
+    },
+    "common_reed_culm": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "EST-000005"
+    },
+    "common_reed_fiber": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "EST-000006"
+    },
+    "common_reed_thatch": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "EST-000007"
+    },
+    "willow_twig": {
+      "pack": "early_timber_fiber_001_icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "EST-000008"
     }
   }
 }

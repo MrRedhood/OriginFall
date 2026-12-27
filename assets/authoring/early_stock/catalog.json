@@ -1,0 +1,237 @@
+[
+  {
+    "id": "EST-000001",
+    "resource_id": "oak_log",
+    "name": "Oak log \u2014 cut roundwood stock",
+    "shape": "oak",
+    "description": "Irregular roundwood section with rough fissured bark, visible growth rings and saw/cut ends. A branch stub differentiates raw log from prepared split fuel.",
+    "resource_metadata": {
+      "id": "oak_log",
+      "name": "Oak log",
+      "category": "Tree products",
+      "era": "Stone Age",
+      "source": "Temperate deciduous forest",
+      "acquisition": "Gather, prune, fell trees where appropriate",
+      "uses": "Woodcraft, construction, fuel",
+      "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+    },
+    "recipe_ids": [
+      "split_oak_log",
+      "plank_oak_log",
+      "beam_oak_log"
+    ]
+  },
+  {
+    "id": "EST-000002",
+    "resource_id": "green_firewood",
+    "name": "Green firewood \u2014 freshly split billets",
+    "shape": "green",
+    "description": "Loose unsorted stack of fresh split wedges, darker moist-looking bark, pale sapwood and angular freshly exposed fibres.",
+    "resource_metadata": {
+      "id": "green_firewood",
+      "name": "Green firewood",
+      "category": "Fuel",
+      "era": "Stone Age",
+      "source": "Forests and peat bogs",
+      "acquisition": "Gather deadwood; cut peat",
+      "uses": "Heating, cooking",
+      "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+    },
+    "recipe_ids": [
+      "split_oak_log",
+      "split_oak_branch",
+      "split_birch_log",
+      "split_beech_log",
+      "split_maple_log",
+      "split_ash_log",
+      "split_elm_log",
+      "split_willow_branch",
+      "split_pine_log",
+      "split_spruce_log",
+      "split_cedar_log",
+      "split_poplar_log",
+      "split_hazel_rod",
+      "split_bamboo_culm",
+      "dry_firewood",
+      "split_willow_twig"
+    ]
+  },
+  {
+    "id": "EST-000003",
+    "resource_id": "dry_firewood",
+    "name": "Dry firewood \u2014 seasoned split stack",
+    "shape": "dry",
+    "description": "Broad stable stacked arrangement of thinner split sticks, greyer weathered bark, warm desaturated ends and subtle radial checking.",
+    "resource_metadata": {
+      "id": "dry_firewood",
+      "name": "Dry firewood",
+      "category": "Fuel",
+      "era": "Stone Age",
+      "source": "Forests and peat bogs",
+      "acquisition": "Gather deadwood; cut peat",
+      "uses": "Heating, cooking",
+      "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+    },
+    "recipe_ids": [
+      "dry_firewood",
+      "brick_from_clay",
+      "brick_from_ball_clay",
+      "roof_tile",
+      "clay_pot",
+      "ceramic_pipe",
+      "flatbread_wheat_flour",
+      "flatbread_barley_flour",
+      "flatbread_rye_flour",
+      "flatbread_emmer_wheat_flour",
+      "flatbread_einkorn_wheat_flour",
+      "flatbread_spelt_wheat_flour",
+      "flatbread_pearl_millet_flour",
+      "flatbread_finger_millet_flour",
+      "flatbread_buckwheat_flour",
+      "leavened_bread",
+      "porridge_barley",
+      "porridge_oats",
+      "porridge_rice",
+      "porridge_millet",
+      "porridge_sorghum",
+      "porridge_maize",
+      "porridge_bread_wheat",
+      "porridge_quinoa",
+      "jam_wild_apple",
+      "jam_wild_pear",
+      "jam_blackberry",
+      "jam_raspberry",
+      "jam_blueberry",
+      "jam_wild_strawberry",
+      "preserve_deer_meat",
+      "preserve_boar_meat",
+      "preserve_beef",
+      "preserve_mutton",
+      "preserve_goat_meat",
+      "preserve_chicken_meat",
+      "roast_arabica_coffee_bean",
+      "roast_robusta_coffee_bean",
+      "industrial_jam_wild_apple",
+      "industrial_jam_wild_pear",
+      "industrial_jam_blackberry",
+      "industrial_jam_raspberry",
+      "industrial_jam_blueberry",
+      "industrial_jam_wild_strawberry",
+      "industrial_roast_arabica_coffee_bean",
+      "industrial_roast_robusta_coffee_bean",
+      "camp_preserve_deer_meat",
+      "camp_preserve_boar_meat",
+      "camp_preserve_bison_meat",
+      "camp_preserve_reindeer_meat",
+      "camp_preserve_rabbit_meat",
+      "camp_preserve_wild_bird_meat",
+      "roast_fermented_coffee"
+    ]
+  },
+  {
+    "id": "EST-000004",
+    "resource_id": "bamboo_culm",
+    "name": "Bamboo culm \u2014 cut segmented pole stock",
+    "shape": "bamboo",
+    "description": "Several long greenish tan bamboo poles with thick-walled cropped hollow culm ends, prominent node collars and tapered natural sections.",
+    "resource_metadata": {
+      "id": "bamboo_culm",
+      "name": "Bamboo culm",
+      "category": "Tree products",
+      "era": "Stone Age",
+      "source": "Tropical and subtropical forest",
+      "acquisition": "Harvest species-specific products",
+      "uses": "Construction, textiles, trade",
+      "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+    },
+    "recipe_ids": [
+      "split_bamboo_culm"
+    ]
+  },
+  {
+    "id": "EST-000005",
+    "resource_id": "common_reed_culm",
+    "name": "Common reed culm \u2014 harvested stem stock",
+    "shape": "reed",
+    "description": "Loosely aligned thin straw-green hollow stems, brown nodes and varying cut heights, distinct from thick bamboo.",
+    "resource_metadata": {
+      "id": "common_reed_culm",
+      "name": "Common reed culm",
+      "category": "Aquatic plants and algae",
+      "era": "Stone Age",
+      "source": "Common reed; Temperate wetlands",
+      "acquisition": "Harvest or gather seasonally from suitable habitat; avoid habitat destruction",
+      "uses": "Food, fiber, feed, fertilizer, industrial hydrocolloids or research as applicable",
+      "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+    },
+    "recipe_ids": [
+      "reed_thatch_handbundle",
+      "reed_fiber_from_culm"
+    ]
+  },
+  {
+    "id": "EST-000006",
+    "resource_id": "common_reed_fiber",
+    "name": "Common reed fiber \u2014 processed loose fibre stock",
+    "shape": "fiber",
+    "description": "Pale buff narrow ribbon-like fibres gathered into loose overlapping skeins, frayed uneven tips and gently flattened profiles.",
+    "resource_metadata": {
+      "id": "common_reed_fiber",
+      "name": "Common reed fiber",
+      "category": "Aquatic plants and algae",
+      "era": "Stone Age",
+      "source": "Common reed; Temperate wetlands",
+      "acquisition": "Harvest or gather seasonally from suitable habitat; avoid habitat destruction",
+      "uses": "Food, fiber, feed, fertilizer, industrial hydrocolloids or research as applicable",
+      "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+    },
+    "recipe_ids": [
+      "reed_thatch_handbundle",
+      "reed_thatch_from_reed",
+      "reed_fiber_from_culm",
+      "reed_fiber_from_whole_reed"
+    ]
+  },
+  {
+    "id": "EST-000007",
+    "resource_id": "common_reed_thatch",
+    "name": "Common reed thatch \u2014 layered roofing stock",
+    "shape": "thatch",
+    "description": "Broad flat layered bundles of aligned dry reed stems with staggered ends and contrasting natural bands. Not a finished roof or building.",
+    "resource_metadata": {
+      "id": "common_reed_thatch",
+      "name": "Common reed thatch",
+      "category": "Aquatic plants and algae",
+      "era": "Stone Age",
+      "source": "Common reed; Temperate wetlands",
+      "acquisition": "Harvest or gather seasonally from suitable habitat; avoid habitat destruction",
+      "uses": "Food, fiber, feed, fertilizer, industrial hydrocolloids or research as applicable",
+      "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+    },
+    "recipe_ids": [
+      "reed_thatch_handbundle",
+      "reed_thatch_from_reed"
+    ]
+  },
+  {
+    "id": "EST-000008",
+    "resource_id": "willow_twig",
+    "name": "Willow twig \u2014 cut twig bundle stock",
+    "shape": "willow",
+    "description": "Thin pliant olive-brown curved twigs with slight branching and distinctive cut tips, visibly narrower and more irregular than reed stock.",
+    "resource_metadata": {
+      "id": "willow_twig",
+      "name": "Willow twig",
+      "category": "Named botanical materials",
+      "era": "Stone Age",
+      "source": "Willow; Temperate riverbanks",
+      "acquisition": "Harvest botanically identified material at appropriate growth stage",
+      "uses": "Herbal trade, aromatic goods, botanical research or manufacturing; no automatic medical benefit",
+      "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+    },
+    "recipe_ids": [
+      "willow_twigs_sort",
+      "split_willow_twig"
+    ]
+  }
+]

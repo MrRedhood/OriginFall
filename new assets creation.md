@@ -1,6 +1,6 @@
 # New OriginFall assets
 
-**Latest verified production checkpoint (27 December 2026): 4,042 distinct checked primary assets.** Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Zero pending named entries. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
+**Latest verified production checkpoint (28 December 2026): 4,050 distinct checked primary assets.** Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Zero pending named entries. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
 
 **Repository:** `MrRedhood/OriginFall` (private)  
 **Branch:** `main`  
@@ -3238,3 +3238,18 @@ Canonically checked BLD-000038 already represented a 100 m packed-earth dirt roa
 | ✅ | BLD-006116 | Arid climate research lodge | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
 | ✅ | BLD-003761 | Public housing maintenance yard | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
 | ✅ | BLD-003971 | Closed-loop biosphere laboratory | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+
+## Checked useful supporting stocks (28 December 2026)
+
+These eight source-backed visual primaries fill actual existing early recipe-stock representation gaps; no new resources or automatic gameplay stock. All imported/rendered/optimized in Blender and Godot; physical Android FPS still not verified. No pending items created merely to reach a quota.
+
+| Status | ID | Name | Canonical resource | Evidence |
+|---|---|---|---|---|
+| ✅ | EST-000001 | Oak log — cut roundwood stock | `oak_log` | [Actual QA](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000002 | Green firewood — freshly split billets | `green_firewood` | [Actual QA](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000003 | Dry firewood — seasoned split stack | `dry_firewood` | [Actual QA](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000004 | Bamboo culm — cut segmented pole stock | `bamboo_culm` | [Actual QA](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000005 | Common reed culm — harvested stem stock | `common_reed_culm` | [Actual QA](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000006 | Common reed fiber — processed loose fibre stock | `common_reed_fiber` | [Actual QA](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000007 | Common reed thatch — layered roofing stock | `common_reed_thatch` | [Actual QA](docs/assets/early_timber_fiber_001_status.md) |
+| ✅ | EST-000008 | Willow twig — cut twig bundle stock | `willow_twig` | [Actual QA](docs/assets/early_timber_fiber_001_status.md) |

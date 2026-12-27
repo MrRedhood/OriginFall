@@ -2,6 +2,7 @@ extends SceneTree
 ## Exact reproducibility fixture: actual reference and two generated worlds;
 ## time the deterministic feature/environment phases, not rendering or FPS.
 const World=preload("res://planet_world.gd")
+const Generator=preload("res://seeded_atlas.gd")
 const SEEDS=[20261227,1234567,-90210]
 var failures:=0
 func ck(ok:bool,label:String)->void:
@@ -50,5 +51,8 @@ func run()->void:
 			else:ck(pinned.get(key,"")==state[key],"exact "+str(key)+" hash "+str(seed))
 		results[str(seed)]=state
 		print("GEOGRAPHY_SEED ",seed," ms=",initial_ms," hashes=",JSON.stringify(state))
-	print("GEOGRAPHY_BUILD_QA seeds=",SEEDS.size()," failures=",failures)
+	# A generated seed that selects merged ocean basins retains every exact atlas byte.
+	var merged:PackedByteArray=Generator.new().generate(20261230)
+	ck(merged.size()==World.WIDTH*World.HEIGHT*World.RECORD and digest(merged)=="bf81d65f05a986d67603ac48661ea666d13bd465d5bab01d6a8f7ca53f841724","exact merged ocean seed atlas")
+	print("GEOGRAPHY_BUILD_QA seeds=",SEEDS.size()," merged_atlas=1 failures=",failures)
 	quit(1 if failures else 0)

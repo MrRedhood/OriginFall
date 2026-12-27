@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "purpose": "offline_developer_evidence_only",
+  "records": {
+    "EST-000001": {
+      "id": "EST-000001",
+      "name": "Oak log — cut roundwood stock",
+      "pack": "assets/runtime/early_stock/Early_Timber_Fiber_001.glb",
+      "lod_nodes": {
+        "R0": [
+          "EST-000001_R0_MAIN"
+        ],
+        "R1": [
+          "EST-000001_R1_MAIN"
+        ],
+        "R2": [
+          "EST-000001_R2_MAIN"
+        ]
+      },
+      "source_status": "docs/assets/early_timber_fiber_001_status.md",
+      "verified_qa_source": "assets/qa/early_timber_fiber_001_manifest.json",
+      "verified_qa_git_blob": "c1d1c12ef5775d174184191b366ff2d45a8c404d",
+      "status": "exact_visual_observed",
+      "authority_refs": {
+        "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/EST-000001"
+      },
+      "resource_id": "oak_log",
+      "source_status_git_blob": "030413e833fe258b5ea64b58de389a1acd1fca64"
+    },
+    "EST-000002": {
+      "id": "EST-000002",
+      "name": "Green firewood — freshly split billets",
+      "pack": "assets/runtime/early_stock/Early_Timber_Fiber_001.glb",
+      "lod_nodes": {
+        "R0": [
+          "EST-000002_R0_MAIN"
+        ],
+        "R1": [
+          "EST-000002_R1_MAIN"
+        ],
+        "R2": [
+          "EST-000002_R2_MAIN"
+        ]
+      },
+      "source_status": "docs/assets/early_timber_fiber_001_status.md",
+      "verified_qa_source": "assets/qa/early_timber_fiber_001_manifest.json",
+      "verified_qa_git_blob": "c1d1c12ef5775d174184191b366ff2d45a8c404d",
+      "status": "exact_visual_observed",
+      "authority_refs": {
+        "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/EST-000002"
+      },
+      "resource_id": "green_firewood",
+      "source_status_git_blob": "030413e833fe258b5ea64b58de389a1acd1fca64"
+    },
+    "EST-000003": {
+      "id": "EST-000003",
+      "name": "Dry firewood — seasoned split stack",
+      "pack": "assets/runtime/early_stock/Early_Timber_Fiber_001.glb",
+      "lod_nodes": {
+        "R0": [
+          "EST-000003_R0_MAIN"
+        ],
+        "R1": [
+          "EST-000003_R1_MAIN"
+        ],
+        "R2": [
+          "EST-000003_R2_MAIN"
+        ]
+      },
+      "source_status": "docs/assets/early_timber_fiber_001_status.md",
+      "verified_qa_source": "assets/qa/early_timber_fiber_001_manifest.json",
+      "verified_qa_git_blob": "c1d1c12ef5775d174184191b366ff2d45a8c404d",
+      "status": "exact_visual_observed",
+      "authority_refs": {
+        "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/EST-000003"
+      },
+      "resource_id": "dry_firewood",
+      "source_status_git_blob": "030413e833fe258b5ea64b58de389a1acd1fca64"
+    },
+    "EST-000004": {
+      "id": "EST-000004",
+      "name": "Bamboo culm — cut segmented pole stock",
+      "pack": "assets/runtime/early_stock/Early_Timber_Fiber_001.glb",
+      "lod_nodes": {
+        "R0": [
+          "EST-000004_R0_MAIN"
+        ],
+        "R1": [
+          "EST-000004_R1_MAIN"
+        ],
+        "R2": [
+          "EST-000004_R2_MAIN"
+        ]
+      },
+      "source_status": "docs/assets/early_timber_fiber_001_status.md",
+      "verified_qa_source": "assets/qa/early_timber_fiber_001_manifest.json",
+      "verified_qa_git_blob": "c1d1c12ef5775d174184191b366ff2d45a8c404d",
+      "status": "exact_visual_observed",
+      "authority_refs": {
+        "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/EST-000004"
+      },
+      "resource_id": "bamboo_culm",
+      "source_status_git_blob": "030413e833fe258b5ea64b58de389a1acd1fca64"
+    },
+    "EST-000005": {
+      "id": "EST-000005",
+      "name": "Common reed culm — harvested stem stock",
+      "pack": "assets/runtime/early_stock/Early_Timber_Fiber_001.glb",
+      "lod_nodes": {
+        "R0": [
+          "EST-000005_R0_MAIN"
+        ],
+        "R1": [
+          "EST-000005_R1_MAIN"
+        ],
+        "R2": [
+          "EST-000005_R2_MAIN"
+        ]
+      },
+      "source_status": "docs/assets/early_timber_fiber_001_status.md",
+      "verified_qa_source": "assets/qa/early_timber_fiber_001_manifest.json",
+      "verified_qa_git_blob": "c1d1c12ef5775d174184191b366ff2d45a8c404d",
+      "status": "exact_visual_observed",
+      "authority_refs": {
+        "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/EST-000005"
+      },
+      "resource_id": "common_reed_culm",
+      "source_status_git_blob": "030413e833fe258b5ea64b58de389a1acd1fca64"
+    },
+    "EST-000006": {
+      "id": "EST-000006",
+      "name": "Common reed fiber — processed loose fibre stock",
+      "pack": "assets/runtime/early_stock/Early_Timber_Fiber_001.glb",
+      "lod_nodes": {
+        "R0": [
+          "EST-000006_R0_MAIN"
+        ],
+        "R1": [
+          "EST-000006_R1_MAIN"
+        ],
+        "R2": [
+          "EST-000006_R2_MAIN"
+        ]
+      },
+      "source_status": "docs/assets/early_timber_fiber_001_status.md",
+      "verified_qa_source": "assets/qa/early_timber_fiber_001_manifest.json",
+      "verified_qa_git_blob": "c1d1c12ef5775d174184191b366ff2d45a8c404d",
+      "status": "exact_visual_observed",
+      "authority_refs": {
+        "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/EST-000006"
+      },
+      "resource_id": "common_reed_fiber",
+      "source_status_git_blob": "030413e833fe258b5ea64b58de389a1acd1fca64"
+    },
+    "EST-000007": {
+      "id": "EST-000007",
+      "name": "Common reed thatch — layered roofing stock",
+      "pack": "assets/runtime/early_stock/Early_Timber_Fiber_001.glb",
+      "lod_nodes": {
+        "R0": [
+          "EST-000007_R0_MAIN"
+        ],
+        "R1": [
+          "EST-000007_R1_MAIN"
+        ],
+        "R2": [
+          "EST-000007_R2_MAIN"
+        ]
+      },
+      "source_status": "docs/assets/early_timber_fiber_001_status.md",
+      "verified_qa_source": "assets/qa/early_timber_fiber_001_manifest.json",
+      "verified_qa_git_blob": "c1d1c12ef5775d174184191b366ff2d45a8c404d",
+      "status": "exact_visual_observed",
+      "authority_refs": {
+        "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/EST-000007"
+      },
+      "resource_id": "common_reed_thatch",
+      "source_status_git_blob": "030413e833fe258b5ea64b58de389a1acd1fca64"
+    },
+    "EST-000008": {
+      "id": "EST-000008",
+      "name": "Willow twig — cut twig bundle stock",
+      "pack": "assets/runtime/early_stock/Early_Timber_Fiber_001.glb",
+      "lod_nodes": {
+        "R0": [
+          "EST-000008_R0_MAIN"
+        ],
+        "R1": [
+          "EST-000008_R1_MAIN"
+        ],
+        "R2": [
+          "EST-000008_R2_MAIN"
+        ]
+      },
+      "source_status": "docs/assets/early_timber_fiber_001_status.md",
+      "verified_qa_source": "assets/qa/early_timber_fiber_001_manifest.json",
+      "verified_qa_git_blob": "c1d1c12ef5775d174184191b366ff2d45a8c404d",
+      "status": "exact_visual_observed",
+      "authority_refs": {
+        "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/EST-000008"
+      },
+      "resource_id": "willow_twig",
+      "source_status_git_blob": "030413e833fe258b5ea64b58de389a1acd1fca64"
+    }
+  }
+}
