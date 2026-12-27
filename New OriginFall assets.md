@@ -1709,3 +1709,150 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 - Newly named foods: **500** recipe/inventory definitions.
 - Newly named support concepts: **180** (subject to reuse and deduplication).
 - Total active named planning entries, mixing asset concepts and recipe definitions: **913**. This is **not** a verified count of unique Blender assets to create.
+
+
+## OriginFall original-fiction ecology, metals and engineering — gameplay-linked creation review
+
+**New concepts:** 100 (24 original fictional animals, 20 fictional mineral/metal materials, 20 machines, 20 tools, 16 support structures). These are original speculative worldbuilding proposals, **not existing real-world species, elements or scientifically verified materials**. Every new fictional metal/mineral must have internally consistent properties, scarcity, processing costs, biome/geology, technology unlock and limitations. Fictional wildlife must have habitat, food web, reproduction, behavior, ecological impact and welfare rules. Do not duplicate completed visuals or add fake checked assets.
+
+### Fictional animals — ecology, domestication and uses
+
+| # | Status | Species concept | Habitat | Use and ecosystem role | Threat | Dependencies |
+|---:|---|---|---|---|---|---|
+| 1 | ⬜ Review/create | Aetherhorn grazer | Temperate uplands | Draft hauling and wool-like insulation fiber | Grass and mineral salt | Low | Domestication, pasture, yoke, shearer |
+| 2 | ⬜ Review/create | Mossback terrapin | Wetland | Slow freight and reed seed dispersal | Aquatic plants | Low | Wetland husbandry and conservation |
+| 3 | ⬜ Review/create | Embercrest fowl | Volcanic scrub | Heat-resistant eggs and insect control | Seeds and insects | Low | Coop and safe volcanic-range husbandry |
+| 4 | ⬜ Review/create | Glimmerfin shoal | Cave rivers | Bioluminescent fishery and water-quality indicator | Algae and microfauna | Low | Fish hatchery and protected spawning |
+| 5 | ⬜ Review/create | Thundermane elk | Storm plains | Migratory ecosystem keystone and rare shed antler craft | Grasses and browse | Medium | Wildlife corridor and ranger monitoring |
+| 6 | ⬜ Review/create | Silkwing moth | Cloud forest | Silk thread and nocturnal pollination | Host leaves and nectar | Low | Silkworm-like rearing and forest habitat |
+| 7 | ⬜ Review/create | Stonehoof bison | Rocky steppe | Heavy draft power and soil disturbance | Grasses | Medium | Reinforced yoke and open grazing |
+| 8 | ⬜ Review/create | Frostwhisker hare | Tundra | Cold-adapted fur and predator-prey ecology | Lichen and shoots | Low | Ethical breeding or wildlife reserve |
+| 9 | ⬜ Review/create | Lanternback beetle | Marsh | Low-intensity bio-light reagent and detritus recycling | Rotting vegetation | Low | Controlled insect rearing |
+| 10 | ⬜ Review/create | Sunsail lizard | Desert | Pest control and thermal adaptation research | Insects | Low | Dry terrarium and ecology study |
+| 11 | ⬜ Review/create | Rootsnout boar | Deep forest | Truffle discovery and soil turnover | Roots and fungi | Medium | Tracking and non-destructive foraging |
+| 12 | ⬜ Review/create | Cloudstep antelope | High plateau | Fast courier mount where domesticated | Alpine grasses | Medium | Selective breeding and veterinary care |
+| 13 | ⬜ Review/create | Tidehorn crustacean | Coast | Shell composite feedstock and coastal food chain | Detritus and algae | Medium | Sustainable aquaculture |
+| 14 | ⬜ Review/create | Ironhide pangolin | Savanna | Termite regulation and protective shed scale craft | Termites | Low | Protected habitat; no forced harvesting |
+| 15 | ⬜ Review/create | Nectarcrest drake | Tropical river | Seed dispersal and ceremonial plumage from natural molt | Fruit and aquatic insects | Low | Conservation breeding |
+| 16 | ⬜ Review/create | Ashburrow mole | Volcanic soils | Aerates soil and reveals mineral seams | Invertebrates | Low | Survey monitoring; not a mining machine |
+| 17 | ⬜ Review/create | Crystalhorn ibex | Mountain | Mineral-rich shed horns for artisan crafts | Shrubs and grasses | Medium | Cliff habitat and ranger care |
+| 18 | ⬜ Review/create | Dunewalker strider | Arid dunes | Light caravan freight and desert scouting | Hardy desert plants | Medium | Saddle, harness and water logistics |
+| 19 | ⬜ Review/create | Reefglide ray | Coral shelf | Reef biodiversity and environmental warning | Plankton and shellfish | Medium | Marine protected area |
+| 20 | ⬜ Review/create | Barkshield tortoise | Old forest | Seed distribution and slow terrain rehabilitation | Fruit and foliage | Low | Habitat corridors |
+| 21 | ⬜ Review/create | Echoowl | Night forest | Rodent control and acoustic surveying | Small rodents | Low | Perch habitat and acoustic monitoring |
+| 22 | ⬜ Review/create | Mistmane yak | Cold mountains | Pack transport and high-altitude milk/fiber | Alpine grasses | Medium | Mountain stables and dairy |
+| 23 | ⬜ Review/create | Sparkspine salamander | Cave springs | Electrochemical research catalyst secretion | Aquatic invertebrates | Low | Non-harmful secretion collection |
+| 24 | ⬜ Review/create | Bloomtail fox | Flowering woodland | Seed dispersal and ecosystem indicator | Fruit and small prey | Low | Protected wildlife management |
+
+### Fictional metals and minerals — material chains
+
+| # | Status | Material | Geological source | Practical use | Environment | Processing chain |
+|---:|---|---|---|---|---|---|
+| 1 | ⬜ Review/create | Aetherite | Skyfall impactite | Light structural alloy additive | Rare impact crater | Aetherite ore → purifier → alloy foundry |
+| 2 | ⬜ Review/create | Ferracite | Magnetic basalt seams | High-efficiency magnetic bearings | Iron-rich mountains | Ferracite seam → magnetic separator → rotor forge |
+| 3 | ⬜ Review/create | Lumicopper | Copper sulfide caverns | Low-power luminous signaling conductor | Subterranean | Lumicopper ore → refining → beacon wire |
+| 4 | ⬜ Review/create | Cryosteel ore | Polar iron deposits | Cold-toughened steel and refrigeration frames | Polar mountains | Cryosteel ore → furnace → quench line |
+| 5 | ⬜ Review/create | Verdantite | Ancient forest geodes | Slow-release soil mineral conditioner | Deep forests | Verdantite geode → mill → fertilizer blend |
+| 6 | ⬜ Review/create | Stormsilver | Thunderplain placer veins | Surge-resistant conductive contacts | Storm plains | Stormsilver ore → electrolytic refinery → contacts |
+| 7 | ⬜ Review/create | Duskium | Volcanic shadow glass ore | Heat-shield coating and furnace liners | Volcanic | Duskium ore → ceramic smelter → coating |
+| 8 | ⬜ Review/create | Tidelith | Coastal mineral nodules | Corrosion-resistant hull fittings | Coastal shelves | Tidelith nodules → desalination wash → casting |
+| 9 | ⬜ Review/create | Gravemica | Deep cave layered crystal | Vibration-damping composite | Deep caves | Gravemica → cleaver → damping laminate |
+| 10 | ⬜ Review/create | Solarium crystal | Sun-baked salt flats | Solar thermal concentrator components | Hot deserts | Solarium crystal → optical grinder → concentrator |
+| 11 | ⬜ Review/create | Mistquartz | Cloud forest quartz | Humidity-sensing ceramic | Cloud forests | Mistquartz → cut → sensor ceramic |
+| 12 | ⬜ Review/create | Embernickel | Lava tube ore | High-temperature machine parts | Volcanic | Embernickel → furnace → heat-treat |
+| 13 | ⬜ Review/create | Frostopal | Glacial geode | Passive cooling panel filler | Glaciers | Frostopal → cutter → cold panel |
+| 14 | ⬜ Review/create | Rootgold | Biogenic gold-like nodules | Decorative conductive plating | Ancient forests | Rootgold nodule → recovery → plating |
+| 15 | ⬜ Review/create | Echozinc | Resonant karst ore | Acoustic sensors and musical instruments | Karst caves | Echozinc → refinery → resonator |
+| 16 | ⬜ Review/create | Bastionium | High-pressure deep ore | Armor and bridge reinforcement | Deep mountain | Bastionium → pressure smelter → structural forge |
+| 17 | ⬜ Review/create | Fluxstone | Geothermal mineral | Industrial heat-transfer ceramic | Geothermal fields | Fluxstone → kiln → heat exchanger |
+| 18 | ⬜ Review/create | Starshard titanium | Meteoric titanium analog | Light aerospace framing | Impact sites | Starshard → extraction → titanium alloy |
+| 19 | ⬜ Review/create | Glowphosphate | Bioluminescent phosphate mineral | Non-toxic phosphor lamps | Cave deposits | Glowphosphate → separator → phosphor mill |
+| 20 | ⬜ Review/create | Morrowite | Rare metamorphic ore | Durable medical tool alloy | Metamorphic ranges | Morrowite → purification → sterile alloy forge |
+
+### Fictional machinery — functional equipment
+
+| # | Status | Machine | Function | Inputs | Era | Constraint |
+|---:|---|---|---|---|---|---|
+| 1 | ⬜ Review/create | Aetherite gravity-balanced crane | Lifts heavy construction pieces with reduced power draw | Aetherite, steel, electricity | Industrial / advanced | Requires maintenance and stable foundations |
+| 2 | ⬜ Review/create | Ferracite magnetic ore sorter | Separates iron-rich ores from waste | Ferracite, motors, electricity | Industrial | Tailings and calibration |
+| 3 | ⬜ Review/create | Lumicopper signal loom | Produces luminous conductor and beacon lines | Lumicopper, insulation, electricity | Electrical | Wire breaks and repair |
+| 4 | ⬜ Review/create | Cryosteel cold-forging press | Forms cold-resistant machine frames | Cryosteel, hydraulic fluid, electricity | Advanced industrial | Heat treatment and cooling |
+| 5 | ⬜ Review/create | Verdantite nutrient blender | Makes controlled-release soil amendments | Verdantite, compost, water | Agricultural industrial | Soil toxicity if overdosed |
+| 6 | ⬜ Review/create | Stormsilver surge shield assembler | Manufactures grid protection modules | Stormsilver, copper, ceramics | Electrical | Wear and storm faults |
+| 7 | ⬜ Review/create | Duskium thermal coating furnace | Applies heat-resistant coatings | Duskium, fuel, binders | Industrial | Exhaust filtering |
+| 8 | ⬜ Review/create | Tidelith corrosion-proof ship forge | Makes saltwater-safe fittings | Tidelith, power, water | Maritime industrial | Saltwater washing |
+| 9 | ⬜ Review/create | Gravemica vibration laminator | Builds low-vibration machine mounts | Gravemica, resin, power | Industrial | Delamination checks |
+| 10 | ⬜ Review/create | Solarium concentrator mill | Shapes solar heat-focusing components | Solarium crystal, abrasives, power | Solar industrial | Fragile optical alignment |
+| 11 | ⬜ Review/create | Mistquartz humidity sensor printer | Makes agricultural humidity probes | Mistquartz, electronics, power | Digital | Calibration and replacement |
+| 12 | ⬜ Review/create | Embernickel heat exchanger forge | Builds high-temperature piping | Embernickel, power, coolant | Industrial | Thermal fatigue |
+| 13 | ⬜ Review/create | Frostopal cooling panel press | Produces low-energy cold storage panels | Frostopal, casing, power | Advanced | Finite cooling capacity |
+| 14 | ⬜ Review/create | Rootgold electroplating station | Plates corrosion-resistant connectors | Rootgold, electrolyte, power | Electrical | Chemical waste treatment |
+| 15 | ⬜ Review/create | Echozinc resonance lathe | Produces acoustic survey transducers | Echozinc, power, tooling | Industrial | Noise and vibration |
+| 16 | ⬜ Review/create | Bastionium structural rolling mill | Makes reinforced beams and plates | Bastionium, heat, power | Advanced industrial | High energy cost |
+| 17 | ⬜ Review/create | Fluxstone geothermal heat loop | Transfers heat to industry and settlements | Fluxstone, pumps, water | Industrial | Scaling and leaks |
+| 18 | ⬜ Review/create | Starshard alloy vacuum furnace | Processes rare aerospace-grade alloy | Starshard titanium, power, inert gas | Advanced | High precision and rare inputs |
+| 19 | ⬜ Review/create | Glowphosphate lamp coater | Manufactures safe low-power signal lights | Glowphosphate, glass, power | Electrical | Lamp replacement |
+| 20 | ⬜ Review/create | Morrowite surgical alloy workshop | Manufactures durable medical tools | Morrowite, power, sterile workspace | Advanced medicine | Sterilization and inspection |
+
+### Fictional tools and equipment — player and NPC work
+
+| # | Status | Tool | Work action | Materials | Gameplay skill |
+|---:|---|---|---|---|---|
+| 1 | ⬜ Review/create | Aetherite survey hammer | Tests impactite seams and structural resonance | Aetherite tip, wooden/metal handle | Surveying |
+| 2 | ⬜ Review/create | Ferracite compass | Detects magnetic ore seams | Ferracite, copper | Prospecting |
+| 3 | ⬜ Review/create | Lumicopper cave lantern | Low-power cave illumination | Lumicopper, battery | Exploration |
+| 4 | ⬜ Review/create | Cryosteel ice pick | Cold-resistant alpine mining | Cryosteel, grip | Mountain mining |
+| 5 | ⬜ Review/create | Verdantite soil test kit | Tests mineral amendment suitability | Verdantite reference sample, reagents | Agriculture |
+| 6 | ⬜ Review/create | Stormsilver insulated line tester | Checks electrical surge protection | Stormsilver contacts, battery | Grid maintenance |
+| 7 | ⬜ Review/create | Duskium furnace tongs | Handles high-temperature components | Duskium coated steel | Metallurgy |
+| 8 | ⬜ Review/create | Tidelith marine wrench | Resists corrosion in ship repairs | Tidelith alloy | Marine repair |
+| 9 | ⬜ Review/create | Gravemica damping mallet | Reduces vibration during fine assembly | Gravemica laminate, handle | Precision assembly |
+| 10 | ⬜ Review/create | Solarium lens alignment gauge | Aligns solar thermal arrays | Solarium crystal, frame | Solar energy |
+| 11 | ⬜ Review/create | Mistquartz moisture probe | Measures soil and air humidity | Mistquartz sensor, electronics | Farming |
+| 12 | ⬜ Review/create | Embernickel welding clamp | Holds hot metal components | Embernickel | Industrial repair |
+| 13 | ⬜ Review/create | Frostopal cold-chain thermometer | Monitors temperature-sensitive freight | Frostopal sensor, electronics | Food and medicine |
+| 14 | ⬜ Review/create | Rootgold plating brush | Applies conductive surface coating | Rootgold, conductive brush | Electronics |
+| 15 | ⬜ Review/create | Echozinc acoustic probe | Finds cracks and cave voids | Echozinc transducer, power | Mining safety |
+| 16 | ⬜ Review/create | Bastionium rivet driver | Assembles reinforced structures | Bastionium tip, power | Construction |
+| 17 | ⬜ Review/create | Fluxstone thermal inspection wand | Measures geothermal piping losses | Fluxstone ceramic, electronics | Energy maintenance |
+| 18 | ⬜ Review/create | Starshard precision cutter | Cuts aerospace alloy sheet | Starshard edge, power | Advanced manufacturing |
+| 19 | ⬜ Review/create | Glowphosphate rescue beacon | Marks safe routes in darkness | Glowphosphate, casing | Emergency response |
+| 20 | ⬜ Review/create | Morrowite sterile scalpel | Durable surgical cutting tool | Morrowite alloy | Healthcare |
+
+### Fictional support structures — extraction and husbandry
+
+| # | Status | Structure | Purpose | Supports |
+|---:|---|---|---|---|
+| 1 | ⬜ Review/create | Aetherite impact quarry and assay outpost | Extracts and grades impactite | Aetherite |
+| 2 | ⬜ Review/create | Ferracite magnetic mountain mine | Mines magnetic seam deposits | Ferracite |
+| 3 | ⬜ Review/create | Lumicopper cave mining camp | Extracts conductive cave ore | Lumicopper |
+| 4 | ⬜ Review/create | Cryosteel polar mine and shelter | Supports safe cold-region mining | Cryosteel ore |
+| 5 | ⬜ Review/create | Verdantite forest mineral nursery | Recovers soil mineral without forest destruction | Verdantite |
+| 6 | ⬜ Review/create | Stormsilver stormplain mining station | Mines safely under storm conditions | Stormsilver |
+| 7 | ⬜ Review/create | Duskium volcanic mining platform | Mines hot ash ore with safety controls | Duskium |
+| 8 | ⬜ Review/create | Tidelith coastal nodule dock | Collects nodules under marine limits | Tidelith |
+| 9 | ⬜ Review/create | Gravemica cavern extraction chamber | Extracts layered dampening mineral | Gravemica |
+| 10 | ⬜ Review/create | Solarium salt-flat crystal farm | Grows/collects solar optical crystals | Solarium crystal |
+| 11 | ⬜ Review/create | Fictional draft-animal care and breeding barn | Supports fictional draft species with welfare and food | Aetherhorn / Stonehoof / Dunewalker |
+| 12 | ⬜ Review/create | Fictional aquatic species conservation hatchery | Breeds native aquatic species without overharvest | Glimmerfin / Reefglide |
+| 13 | ⬜ Review/create | Fictional silkwing moth rearing house | Produces silk and supports moth lifecycle | Silkwing |
+| 14 | ⬜ Review/create | Fictional luminous beetle habitat enclosure | Sustainably gathers glow reagents | Lanternback |
+| 15 | ⬜ Review/create | Fictional highland herd shelter | Houses cold/altitude livestock | Mistmane / Crystalhorn |
+| 16 | ⬜ Review/create | Fictional veterinary and ecology research station | Studies new species, health and habitat | Multiple species |
+
+### World consistency and asset production gates
+
+1. Keep OriginFall's established lore and technology chronology authoritative. Introduce these only as optional fictional resources/species where the canon and biome rules allow them; do not imply supernatural infinite power, free energy or invulnerable materials.
+2. Fictional materials are **resource/material definitions**, not automatically separate Blender meshes. Ore veins, refined ingots and products may need distinct visuals only if seen in world. Animals require separate rigged species meshes where visually distinct; support buildings are separate assets.
+3. Species must have reproduction, predation, mortality, disease, welfare, feeding, domestication feasibility and population caps; not every species can be ridden, harvested or domesticated.
+4. Machines must consume input stock and energy, produce output/waste, wear down and require maintenance. Tools must have work actions, durability, tier and material recipes. Prevent circular dependency unlocks.
+5. Verify each proposed primary against `completed assets.md`, all older creation queues and source geometry before creating. Existing checked primary assets stay reusable; never mark this queue complete without Blender source, Android GLB, LOD, collision and QA.
+6. Mobile art scope: exterior-only assets, independently addressable species/objects, reusable atlases, LODs and low-cost animation for Android 7 / 3 GB baseline. No invented gameplay integration claims.
+
+### Planning counts after this addition
+
+- Previously active named planning entries: **913** (233 other asset concepts + 500 foods + 180 food support concepts).
+- New original-fiction creation-review concepts: **100**.
+- **Current named planning entries: 1013.** These mix recipes, material definitions and potential 3D asset concepts, and may overlap.
+- Original approved category allocation: **1,170 slots**, separately tracked; **combined slots plus entries: 2183**. This is **not a unique missing Blender model count**.
+- Checked completed primary visuals at review: **2,483**; no completion status changed.
