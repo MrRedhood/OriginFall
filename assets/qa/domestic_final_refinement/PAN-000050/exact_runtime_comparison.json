@@ -1,0 +1,42 @@
+{
+  "id": "PAN-000050",
+  "old_sha256": "ec04ab24902fecb2f0af07d2ebde1baf7e755ac50ed7009d6e43218a135edc6d",
+  "new_sha256": "13b6906813032f7588304df398b4df0541b9427dbce2a304fcfdc6dd30d4ceab",
+  "exact_inverse_bind_matrices": 23,
+  "exact_animation_channel_sample_arrays": 1035,
+  "native_clips": 15,
+  "unchanged_lod_topology_counts": {
+    "PAN-000050_R0": {
+      "triangles": 1159,
+      "vertices": 1432,
+      "materials": 1
+    },
+    "PAN-000050_R1": {
+      "triangles": 327,
+      "vertices": 536,
+      "materials": 1
+    }
+  },
+  "unchanged_texture_dimensions": [
+    [
+      256,
+      256
+    ],
+    [
+      256,
+      256
+    ],
+    [
+      768,
+      768
+    ],
+    [
+      768,
+      768
+    ]
+  ],
+  "material_count": 2,
+  "image_count": 4,
+  "old_bytes": 1687800,
+  "new_bytes": 1631420
+}

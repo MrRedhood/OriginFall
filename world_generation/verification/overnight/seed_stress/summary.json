@@ -1,0 +1,180 @@
+{
+  "scope": "Actual Linux host Godot 4.8 generated world, exact candidate runtime snapshot; no physical Android or visual FPS claim",
+  "checks": 263920,
+  "failures": 0,
+  "distinct_atlases": 10,
+  "seeds": [
+    {
+      "counts": [
+        375000,
+        25000,
+        35000,
+        65000
+      ],
+      "generate_ms": 4982.426,
+      "hashes": {
+        "atlas": "7dc5bb043393820ceef15692d0d1f90a7c0af39ea6ee54f3d6dccd14a49b51a4",
+        "environment": "e3f5656d9e0ba43a55ff7db242e8a761cf5679847de6ad22935f6b924a3aed0d",
+        "features": "9fe09fac274602fcc64c8f19421d1e2b52b2e14d6a0b57fa8540c8aa55157a63",
+        "samples": "b6e175a10a4e351147ac967afc584a08c377e75ceeed33cb11c82234a18d51f0"
+      },
+      "replay_ms": 4898.833,
+      "seed": "1"
+    },
+    {
+      "counts": [
+        375000,
+        25000,
+        35000,
+        65000
+      ],
+      "generate_ms": 5063.686,
+      "hashes": {
+        "atlas": "89cdfae24ee671ffcece14a4a97a67722e5d02455cdd92e689ab8286d2691da9",
+        "environment": "3087c28dafa537c820b5040293b6d2fce54148679cbd159f6f9b62f4c561ca20",
+        "features": "14722dc716381677931f63926856fb9ca98ab0a6ae3f7f0a96e6c51c7ac67fbb",
+        "samples": "812e2a509c0475ad5fc5371e2e637a2ac6142fca8caa90eab53921fdaf9afd7e"
+      },
+      "replay_ms": 4904.422,
+      "seed": "-1"
+    },
+    {
+      "counts": [
+        375000,
+        25000,
+        35000,
+        65000
+      ],
+      "generate_ms": 4852.899,
+      "hashes": {
+        "atlas": "b19357303a1f1cc6cc21fea753fd749b47ae17283db471d0eb406052c3d3ba87",
+        "environment": "37dd026f488466b4e7185b8751b0c563a2dae6668cda2aeec56b67e84beef8e5",
+        "features": "47fd1de23820aee2633eaad1031c6769e397af5e49d0bb36f411b3bb8e621427",
+        "samples": "f78c92cd4ae9c92b07979605117b525e59596285e57d7dd33dd6623c4845d04d"
+      },
+      "replay_ms": 4880.912,
+      "seed": "3"
+    },
+    {
+      "counts": [
+        375000,
+        25000,
+        35000,
+        65000
+      ],
+      "generate_ms": 5094.109,
+      "hashes": {
+        "atlas": "89562e68bcc380d9fa7b529749d6ec0a6129d8a0251e64edf020d041d6d3ffb9",
+        "environment": "6550d86c3af4ede5d00b092462648d532122817fcb5252a69c15bf46c5413f4e",
+        "features": "ed32b6cc66b9c78e4df87b4b23438130c40f627dfa429b40e34992f148c366d1",
+        "samples": "1ac1f921e96a8197386977b461d6c9564b2a0231068c6bcc3b20c116c26a6fc8"
+      },
+      "replay_ms": 5015.617,
+      "seed": "-3"
+    },
+    {
+      "counts": [
+        375000,
+        25000,
+        35000,
+        65000
+      ],
+      "generate_ms": 5096.847,
+      "hashes": {
+        "atlas": "0678ba833156de43a4099271f4e0235467171683576af4a3750dae6e5d89a3f9",
+        "environment": "36c6f0864117a61732e298b016ef52f2ee93b6389914a12a21ee2ce0468ea7db",
+        "features": "29c150383a71e9e21e10f720f483f531e246f44df6af996618212dbf6854a907",
+        "samples": "41c66a3ce5f2d54f02a0fd46b5076534c15e18e28ae1b4f8405005025843d845"
+      },
+      "replay_ms": 4873.748,
+      "seed": "2147483647"
+    },
+    {
+      "counts": [
+        375000,
+        25000,
+        35000,
+        65000
+      ],
+      "generate_ms": 5219.026,
+      "hashes": {
+        "atlas": "33ed7e7c67fe680d42bdbcfc17d0db7585dd1c326da5e69366e8785856361a9e",
+        "environment": "1a7e7d3442d2e670bc751423644ccff4ca795c1ead2e0a81685094f609e83cc2",
+        "features": "c9e5f9fddd8bdc7e12c0d2875900f3a1ac9be3b2126e4fdabbf0f9ec51484944",
+        "samples": "a3d8e7429e284b941ea7de011b000ccbc81ecd9e056917d44bb93c64899b2cc8"
+      },
+      "replay_ms": 4851.424,
+      "seed": "-2147483648"
+    },
+    {
+      "counts": [
+        375000,
+        25000,
+        35000,
+        65000
+      ],
+      "generate_ms": 5557.013,
+      "hashes": {
+        "atlas": "272fc933f3482c95eb61137b375b41e9f5fa7518ba514960b590bf64c42b029b",
+        "environment": "a31b6e826cfbb5b7e2b9659a1ba9b8ca1784856a73a7bc1a47543012fe8cfac5",
+        "features": "ccdc8078c9a87b3c2aadc6eb761d2346d668b544e153236a3aeacf7cbc185ba5",
+        "samples": "3d160d4ad68483e6a3223bae94e46e7682ec8a4e5495e260706ba214eeb73dd1"
+      },
+      "replay_ms": 5154.219,
+      "seed": "1800000000000123"
+    },
+    {
+      "counts": [
+        375000,
+        25000,
+        35000,
+        65000
+      ],
+      "generate_ms": 4798.728,
+      "hashes": {
+        "atlas": "69d1db0fdc08917b5075cf26581691aab7b18e75ea7caa19105a058b3d76cbac",
+        "environment": "0183fe65be645a36ef139ba2a8a89e63e39eb729d156a918a5df5cc28a144e03",
+        "features": "525a4bd552fba2903c4ff35b8c4200c1a0409ebdecd3c14a8791d9f7383f4308",
+        "samples": "32e305d2e47b1c5f62645132677de8e56c643327a1bddb31d9cb58e0247fd2c6"
+      },
+      "replay_ms": 4626.518,
+      "seed": "1799999999999999"
+    },
+    {
+      "counts": [
+        375000,
+        25000,
+        35000,
+        65000
+      ],
+      "generate_ms": 5008.649,
+      "hashes": {
+        "atlas": "d1d8f426cf3fca6c2ff5f0a159f44999b081395ace79fa74baa9848e51ec1ebc",
+        "environment": "7025f788effe6492532bc9174253fbc91472c0988cd552288de66d993170b100",
+        "features": "098b7c166d3bfa4c865f2172e636cf89b516193398c2b5a23e79f5a137d544df",
+        "samples": "08380deaf0f4937668d599d82047c5299aebdaf5fb852ebec6adbb2dc3051d47"
+      },
+      "replay_ms": 4858.853,
+      "seed": "9223372036854775807"
+    },
+    {
+      "counts": [
+        375000,
+        25000,
+        35000,
+        65000
+      ],
+      "generate_ms": 4990.098,
+      "hashes": {
+        "atlas": "bd36ac31d235eb9e1027c2d5af7bc799f6d24c0b901f2ef8d6d260697a84eabb",
+        "environment": "6ca7351568646af37ad62df8b14aebcf2349c5885f75d1e9f2fa3c45b02da4a7",
+        "features": "56ba9fe24fcdf97ac0713cbae6c03f578242d3f511bdb29c8914836612ce9353",
+        "samples": "3da61c12b55f21b1bcee468076657fc45d481495b3b4a3594f501766c9af958b"
+      },
+      "replay_ms": 4783.274,
+      "seed": "-9223372036854775808"
+    }
+  ],
+  "source_script_sha256": "139694687d6fb8eccf17d0bf7f05f235dd69c0b49863bdc6c8ab638e929ad5d3",
+  "raw_log_sha256": "8f0286fb51887dd32dc743cb7593663e4b91d2622c09e2e4a4e92d580833127f"
+}

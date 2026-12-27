@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "revision": "domestic_cat_final_anatomical_refinement",
+  "runtime_path": "assets/runtime/fauna/DomesticCat_Refined_mobile.glb",
+  "old_mobile_sha256": "ec04ab24902fecb2f0af07d2ebde1baf7e755ac50ed7009d6e43218a135edc6d",
+  "new_mobile_sha256": "13b6906813032f7588304df398b4df0541b9427dbce2a304fcfdc6dd30d4ceab",
+  "source": "assets/blender/fauna/overrides/DomesticCat_REFINED_MOBILE_EDITABLE.blend",
+  "old_source_sha256": "a11f57b4f9f989edfb9e2859b471d254adb660eab8c6b1183664c62e6e2505f9",
+  "source_sha256": "ca4e1d745dfa0c1ff4155c8176cbc85953cbb50e2511c25425b47fca57677f40",
+  "affected_ids": [
+    "PAN-000050"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "motion_library_compatible": true,
+  "per_id": {},
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

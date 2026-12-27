@@ -1,5 +1,5 @@
 {
-  "recipe_count": 461,
+  "recipe_count": 464,
   "unique_products": 332,
   "required_external_stock_ids": [
     "aetherstone",
@@ -41,6 +41,7 @@
     "boar_meat",
     "bread_wheat",
     "bread_wheat_grain",
+    "breadfruit_tree_log",
     "breccia_rough_block",
     "buckwheat_seed",
     "cabbage",

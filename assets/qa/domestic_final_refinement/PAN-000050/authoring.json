@@ -1,0 +1,111 @@
+{
+  "id": "PAN-000050",
+  "kind": "cat",
+  "name": "DomesticCat",
+  "base_source_sha256": "a11f57b4f9f989edfb9e2859b471d254adb660eab8c6b1183664c62e6e2505f9",
+  "base_runtime_sha256": "ec04ab24902fecb2f0af07d2ebde1baf7e755ac50ed7009d6e43218a135edc6d",
+  "source": "assets/blender/fauna/overrides/DomesticCat_REFINED_MOBILE_EDITABLE.blend",
+  "source_sha256": "ca4e1d745dfa0c1ff4155c8176cbc85953cbb50e2511c25425b47fca57677f40",
+  "runtime": "assets/runtime/fauna/DomesticCat_Refined_mobile.glb",
+  "runtime_sha256": "13b6906813032f7588304df398b4df0541b9427dbce2a304fcfdc6dd30d4ceab",
+  "records": {
+    "PAN-000050_R0": {
+      "topology": [
+        649,
+        1156
+      ],
+      "unchanged_skin_weights": true,
+      "geometry": {
+        "changed_vertices": 324,
+        "max_displacement_m": 0.017834972590208054,
+        "ear_tip_height_m_before": 0.3992725908756256,
+        "ear_tip_height_m_after": 0.3833671808242798,
+        "ear_pinna_vertices": 15,
+        "muzzle_advance_m_max": 0.009999999776482582,
+        "tail_radial_scale_max": 1.26,
+        "paw_vertices_trimmed": 65,
+        "paw_ground_height_unchanged": true
+      },
+      "pigment": {
+        "size": [
+          768,
+          768
+        ],
+        "mapped_texels": 135922,
+        "mean_rgb_delta": 0.06522541493177414,
+        "max_rgb_delta": 0.27854928374290466
+      }
+    },
+    "PAN-000050_R1": {
+      "topology": [
+        237,
+        327
+      ],
+      "unchanged_skin_weights": true,
+      "geometry": {
+        "changed_vertices": 140,
+        "max_displacement_m": 0.018694983795285225,
+        "ear_tip_height_m_before": 0.39930665493011475,
+        "ear_tip_height_m_after": 0.3833930492401123,
+        "ear_pinna_vertices": 11,
+        "muzzle_advance_m_max": 0.009999999776482582,
+        "tail_radial_scale_max": 1.26,
+        "paw_vertices_trimmed": 17,
+        "paw_ground_height_unchanged": true
+      },
+      "pigment": {
+        "size": [
+          256,
+          256
+        ],
+        "mapped_texels": 19072,
+        "mean_rgb_delta": 0.06532023847103119,
+        "max_rgb_delta": 0.2636030316352844
+      }
+    }
+  },
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw",
+    "tail0",
+    "tail1",
+    "tail2"
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "trot",
+    "run",
+    "stalk",
+    "alert",
+    "drink",
+    "groom",
+    "rest",
+    "rise",
+    "social_rub",
+    "vocal_pose",
+    "pounce",
+    "hurt",
+    "death"
+  ],
+  "original_source_sha256": "6e5ec075d51a97e024c05b2891735306bb992d39d2209030559efdaed78d769c",
+  "original_runtime_sha256": "41cba795dc6d54e5b3e186d9fcd9f5ee345ebf0ae5bf804ddd1d5f7c4740fa9a"
+}

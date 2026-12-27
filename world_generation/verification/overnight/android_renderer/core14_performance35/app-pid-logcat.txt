@@ -1,0 +1,239 @@
+12-28 03:05:30.740  2625  2625 I art     : Late-enabling -Xcheck:jni
+12-28 03:05:30.741  2625  2625 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-28 03:05:32.263  2625  2625 D GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-28 03:05:32.266  2625  2625 D GodotActivity: Launch intent Intent { flg=0x10000000 cmp=com.originfall.preview/com.godot.game.GodotAppLauncher } with parameters []
+12-28 03:05:32.349  2625  2625 V GodotActivity: Creating new Godot fragment instance.
+12-28 03:05:32.759  2625  2625 V Godot   : Initializing Godot plugin registry
+12-28 03:05:32.777  2625  2625 I GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+12-28 03:05:32.796  2625  2625 V Godot   : InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-28 03:05:33.088  2625  2625 V Godot   : Godot native layer initialization completed: true
+12-28 03:05:33.088  2625  2625 V Godot   : Setting up native layer with params: [--xr-mode, off, --fullscreen]
+12-28 03:05:34.733  2625  2625 V Godot   : Godot native layer setup completed
+12-28 03:05:34.739  2625  2625 V Godot   : OnInitRenderView: GodotFragment{6d9e122} (e7ad7512-bfbd-4f03-ba8a-330c6dcdbe43 id=0x7f07002c)
+12-28 03:05:34.819  2625  2625 D Godot   : Render view should be transparent: false
+12-28 03:05:34.821  2625  2625 W Godot   : The vulkan hardware level does not meet the minimum requirement: 1
+12-28 03:05:34.828  2625  2625 D Godot   : renderingDevice: opengl3 (ProjectSettings)
+12-28 03:05:34.828  2625  2625 D Godot   : 			renderer: gl_compatibility (ProjectSettings)
+12-28 03:05:34.936  2625  2625 V Godot   : OnStart: GodotFragment{6d9e122} (e7ad7512-bfbd-4f03-ba8a-330c6dcdbe43 id=0x7f07002c)
+12-28 03:05:34.952  2625  2625 V Godot   : OnResume: GodotFragment{6d9e122} (e7ad7512-bfbd-4f03-ba8a-330c6dcdbe43 id=0x7f07002c)
+12-28 03:05:35.052  2625  2625 D         : HostConnection::get() New Host Connection established 0x7319f59b5060, tid 2625
+12-28 03:05:35.702  2625  2650 D         : HostConnection::get() New Host Connection established 0x731a0b41b7e0, tid 2650
+12-28 03:05:35.769  2625  2650 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 03:05:35.770  2625  2650 D OpenGLRenderer: Swap behavior 1
+12-28 03:05:35.773  2625  2650 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-28 03:05:35.775  2625  2650 D OpenGLRenderer: Swap behavior 0
+12-28 03:05:35.782  2625  2650 D EGL_emulation: eglCreateContext: 0x731a0b4420a0: maj 3 min 1 rcv 4
+12-28 03:05:35.791  2625  2650 D EGL_emulation: eglMakeCurrent: 0x731a0b4420a0: ver 3 1 (tinfo 0x731a0b40c4a0)
+12-28 03:05:35.813  2625  2650 E eglCodecCommon: glUtilsParamSize: unknow param 0x000082da
+12-28 03:05:35.813  2625  2650 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008cdf
+12-28 03:05:35.823  2625  2650 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008824
+12-28 03:05:35.850  2625  2625 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+12-28 03:05:35.862  2625  2649 D         : HostConnection::get() New Host Connection established 0x7319f59b5ae0, tid 2649
+12-28 03:05:35.897  2625  2649 W RegularContextFactory: creating OpenGL ES 3.0 context :
+12-28 03:05:35.906  2625  2649 D EGL_emulation: eglCreateContext: 0x7319f59d07e0: maj 3 min 1 rcv 4
+12-28 03:05:35.951  2625  2649 D EGL_emulation: eglMakeCurrent: 0x7319f59d07e0: ver 3 1 (tinfo 0x7319f59da880)
+12-28 03:05:35.994  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x000082da
+12-28 03:05:36.003  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008cdf
+12-28 03:05:36.008  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008824
+12-28 03:05:36.017  2625  2649 I godot   : Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+12-28 03:05:36.173  2625  2650 D EGL_emulation: eglMakeCurrent: 0x731a0b4420a0: ver 3 1 (tinfo 0x731a0b40c4a0)
+12-28 03:05:37.002  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008a30
+12-28 03:05:37.005  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00009122
+12-28 03:05:37.007  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00009125
+12-28 03:05:37.019  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008073
+12-28 03:05:37.214  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.215  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.220  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.223  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.226  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.230  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.234  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.236  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.239  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.242  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.245  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.248  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.252  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.254  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.257  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.259  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.261  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.262  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.264  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.267  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.269  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.272  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.275  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.278  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.281  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.285  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.328  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.331  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.349  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:37.351  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:38.556  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:38.559  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:38.568  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:38.572  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:38.580  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:38.582  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:38.586  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:38.588  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:05:38.621  2625  2649 I godot   : OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-28 03:05:38.638  2625  2649 I libOpenSLES: Emulating old channel mask behavior (ignoring positional mask 0x3, using default mask 0x3 based on channel count of 2)
+12-28 03:05:38.667  2625  2649 W AudioTrack: AUDIO_OUTPUT_FLAG_FAST denied by client; transfer 1, track 44100 Hz, output 48000 Hz
+12-28 03:05:38.680  2625  2649 D AudioTrack: Client defaulted notificationFrames to 708 for frameCount 2124
+12-28 03:05:38.728  2625  2649 I godot   : 
+12-28 03:05:46.283  2625  2636 W art     : Suspending all threads took: 5.171ms
+12-28 03:05:46.320  2625  2636 I art     : Background sticky concurrent mark sweep GC freed 30016(2MB) AllocSpace objects, 1(732KB) LOS objects, 63% free, 2MB/6MB, paused 6.946ms total 132.252ms
+12-28 03:05:47.815  2625  2636 I art     : Background partial concurrent mark sweep GC freed 30927(3MB) AllocSpace objects, 4(344KB) LOS objects, 40% free, 2MB/4MB, paused 1.785ms total 250.214ms
+12-28 03:05:48.814  2625  2636 I art     : Background partial concurrent mark sweep GC freed 9320(1104KB) AllocSpace objects, 2(1076KB) LOS objects, 39% free, 2MB/4MB, paused 321us total 140.550ms
+12-28 03:06:05.306  2625  2649 V Godot   : OnGodotSetupCompleted
+12-28 03:06:05.357  2625  2649 I godot   : ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Android","renderer_requested":"gl_compatibility","schema":1}
+12-28 03:06:05.784  2625  2649 V Godot   : OnGodotMainLoopStarted
+12-28 03:06:06.060  2625  2649 I godot   : ORIGINFALL_MENU_HOME {"exit":[480,333],"play":[480,189],"schema":1,"settings":[480,261],"window_px":[960,600]}
+12-28 03:06:06.160  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:06:06.162  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:06:06.211  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:06:06.212  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:06:06.213  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:06:06.216  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:10:44.961  2625  2649 I godot   : ORIGINFALL_MENU_PLAY {"reference_seed_entered":false,"schema":1,"seed":[480,336],"start":[480,405],"start_enabled":true,"window_px":[960,600]}
+12-28 03:10:57.339  2625  2649 I godot   : ORIGINFALL_MENU_PLAY {"reference_seed_entered":true,"schema":1,"seed":[480,336],"start":[480,405],"start_enabled":true,"window_px":[960,600]}
+12-28 03:13:07.082  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.087  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.102  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.117  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.127  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.129  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.130  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.135  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.265  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.273  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.290  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.294  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.300  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.312  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.316  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.318  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.321  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.324  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.491  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.508  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.536  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.540  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.560  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.577  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.591  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.602  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.610  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.614  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.625  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:07.627  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:15.534  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:15.546  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:15.584  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:15.621  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:15.996  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:16.023  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:16.043  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:16.063  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:16.144  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:16.182  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:20.896  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:20.898  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:20.908  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:20.925  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:20.946  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:20.949  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:20.954  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:20.957  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:21.115  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:21.119  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:21.131  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:21.143  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:21.165  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:21.176  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:21.179  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:21.182  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:21.184  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:21.188  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:25.684  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:25.697  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:25.705  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:25.719  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:25.730  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:25.745  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:25.756  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:25.923  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.134  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.138  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.155  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.158  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.170  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.178  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.193  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.202  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.210  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.214  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.587  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.597  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.611  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.614  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.627  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.637  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.644  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.653  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.661  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.667  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.679  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.684  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.930  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.945  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.958  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.966  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.970  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:26.987  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:27.003  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:27.013  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:27.021  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:27.026  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:27.039  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:27.042  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.327  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.329  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.347  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.352  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.359  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.364  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.374  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.387  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.519  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.536  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.547  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.555  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.571  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.587  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.590  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.592  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.598  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.603  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.950  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.963  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.973  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.977  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.981  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.986  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:35.999  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:36.002  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:36.004  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:36.014  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:36.019  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:13:36.022  2625  2649 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 03:14:07.489  2625  2649 I godot   : ORIGINFALL_PREVIEW_PROBE_RESULT {"actual_menu":true,"animal_entities":40,"chunks":13,"elapsed_ms":481820,"engine":"4.8-stable (official)","expected_chunks":25,"failed_animal_packs":0,"life_ready":true,"max_chunk_apply_ms":850,"max_decoration_apply_ms":228,"missing_packs":0,"ok":false,"os":"Android","p95_process_frame_ms":-1.0,"pending_animal_packs":0,"pending_decorations":82,"pending_pack_requests":0,"plant_entities":1152,"process_frame_samples":0,"rendered_animals":8,"renderer":"gl_compatibility","schema":1,"settled_ms":-1,"static_memory_bytes":166225978,"static_memory_peak_bytes":171067133,"ui_ready":true,"workshop_ready":true,"world_elapsed_ms":180345,"world_seed":"20261227"}
+12-28 03:14:10.781  2625  2654 I art     : Starting a blocking GC Explicit
+12-28 03:14:11.944  2625  2654 I art     : Explicit concurrent mark sweep GC freed 3823(200KB) AllocSpace objects, 2(484KB) LOS objects, 40% free, 2MB/3MB, paused 324us total 1.151s
+12-28 03:15:09.763  2625  2637 I art     : Starting a blocking GC Explicit
+12-28 03:15:10.036  2625  2637 I art     : Explicit concurrent mark sweep GC freed 3178(115KB) AllocSpace objects, 1(20KB) LOS objects, 40% free, 2MB/3MB, paused 1.239ms total 254.878ms
+12-28 03:15:15.806  2625  2637 I art     : Starting a blocking GC Explicit
+12-28 03:15:16.124  2625  2637 I art     : Explicit concurrent mark sweep GC freed 3122(113KB) AllocSpace objects, 1(20KB) LOS objects, 40% free, 2MB/3MB, paused 304us total 312.598ms

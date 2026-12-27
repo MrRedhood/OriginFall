@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+DENSE_LOCAL_BUILDING_QUERY records=1024 queries=12 old_calls=12864 indexed_calls=12864 old_usec=84728 indexed_usec=29720
+LOCAL_BUILDING_VIEW_QUERY checks=241 failures=0 accepted_records=1024 old_calls=98352 indexed_calls=96 old_usec=301405 indexed_usec=3683 dense_cap=48

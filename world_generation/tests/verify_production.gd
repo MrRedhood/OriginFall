@@ -15,9 +15,9 @@ func run()->void:
 	check(data.valid,"Catalog validation: "+str(data.errors))
 	if not data.valid:quit(1);return
 	check(data.resource_ids().size()==2368,"Exact canonical catalog IDs")
-	check(data.list_recipes().size()==461,"Exact authored 461 recipes")
+	check(data.list_recipes().size()==464,"Exact authored 464 recipes")
 	check(data.recipes_for_output("flatbread").size()==9,"Output query")
-	check(data.list_recipes("Stone Age","BLD-000133").size()==15,"Era/station query")
+	check(data.list_recipes("Stone Age","BLD-000133").size()==18,"Era/station query")
 	check(data.list_recipes("Industrial","PBL-000018").size()==11 and data.workstation("PBL-000157").name=="Electronic circuit board assembly factory","Checked priority industrial station query")
 	check(data.resource("oak_log").name=="Oak log" and data.resource("oak_log").has("uses"),"Exact metadata")
 	check(data.dependency_report().cycles.is_empty(),"No cycles")

@@ -63,3 +63,11 @@ Additional future ancestors require reviewed exact source and fingerprints.
 ## Subsequent early civilian routes
 
 See [EARLY_RECIPE_ROUTES.md](EARLY_RECIPE_ROUTES.md): 4 additive verified routes, 461 current authored recipes, unchanged 332 product IDs and pinned exact 364 + 457 predecessors. Historical numbers above describe the original expansion.
+
+## Regional timber fuel follow-up
+
+See REGIONAL_FUEL_ROUTES.md: three additional genuinely accessible
+Stone Age wood-to-green-firewood routes, 464 current authored recipes
+and preserved 332 outputs. The exact 461 catalog is now an additional
+verified save ancestor alongside 364 and 457; prior historical sections
+describe their original milestones.

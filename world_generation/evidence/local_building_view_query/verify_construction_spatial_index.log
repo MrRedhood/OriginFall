@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CONSTRUCTION_SPATIAL checks=1136 failures=0 old_calls=51456 indexed_calls=48 old_us=122391 indexed_us=3939 restore_calls=0 naive_restore_pairs=523776

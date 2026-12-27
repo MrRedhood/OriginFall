@@ -11,6 +11,8 @@ const SphereWorld=preload("res://planet_world.gd")
 # < 4096m cell, so a 27-cell query is conservative across poles/date line.
 const OCCUPATION_CELL_M := 4096.0
 const MAX_OCCUPATION_RADIUS_M := 128.0
+const MAX_VIEW_RADIUS_M:=2000.0
+const MAX_VIEW_ROWS:=48
 var _occupied_cells:Dictionary={}
 var _occupation_rank:=0
 const MAX_CREW := 16
@@ -338,11 +340,59 @@ func matches_view_production(production)->bool:
 
 ## Read-only scalar projection of current noncancelled construction records.
 ## No stock receipts, stage requirements, history, mutable dictionaries or owner handles.
+func _building_view_row(r:Dictionary)->Dictionary:
+	return {"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"lat":float(r.lat),"lon":float(r.lon),"height_m":float(r.height_m),"orientation_deg":int(r.orientation_deg)}
+
 func building_view_rows()->Array:
+	# Existing complete copy retained for diagnostics and compatibility.
 	var out:Array=[]
 	for r in _records.values():
 		if r.status=="cancelled":continue
-		out.append({"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"lat":float(r.lat),"lon":float(r.lon),"height_m":float(r.height_m),"orientation_deg":int(r.orientation_deg)})
+		out.append(_building_view_row(r))
+	return out
+
+func _view_nearer(a:Array,b:Array)->bool:
+	return float(a[0])<float(b[0]) if float(a[0])!=float(b[0]) else str(a[1])<str(b[1])
+
+## Local rendering uses the existing authoritative occupation broad phase.
+## At radius <= 2000m, every Cartesian coordinate of a spherical center
+## differs by <= its geodesic distance, strictly below the 4096m cell size.
+## Thus 27 neighboring buckets conservatively cover date line, pole, and
+## ordinary queries. The original exact distance and ID order still decide.
+## No new index, no owner mutation, no full record projection before limiting.
+func building_view_nearest(lat:float,lon:float,max_distance_m:float,limit:int)->Array:
+	if _world==null or not _coord_valid(lat,lon) or not is_finite(max_distance_m) or max_distance_m<1 or max_distance_m>MAX_VIEW_RADIUS_M or limit<=0 or limit>MAX_VIEW_ROWS:return []
+	var buckets:Array=[]
+	if _world is SphereWorld:
+		var at:=_occupation_cell(lat,lon)
+		for z in range(-1,2):
+			for y in range(-1,2):
+				for x in range(-1,2):
+					var key:=at+Vector3i(x,y,z)
+					if _occupied_cells.has(key):buckets.append(_occupied_cells[key])
+	else:
+		# Preserve exact legacy behavior for non-spherical fixtures/providers.
+		buckets.append(_records)
+	# Keep at most the requested nearest IDs, even if a dense local bucket
+	# contains many buildings. Only the selected scalar rows are copied.
+	var nearest:Array=[]
+	for bucket in buckets:
+		for id in bucket:
+			var row:Dictionary=_records[id]
+			if row.status=="cancelled":continue
+			var dist:=float(_world.distance_m(lat,lon,float(row.lat),float(row.lon)))
+			if not is_finite(dist) or dist>max_distance_m:continue
+			if nearest.size()==limit:
+				var last:Array=nearest.back()
+				if dist>float(last[0]) or (dist==float(last[0]) and str(id)>=str(last[1])):continue
+			var candidate:Array=[dist,str(id)]
+			nearest.insert(nearest.bsearch_custom(candidate,_view_nearer),candidate)
+			if nearest.size()>limit:nearest.pop_back()
+	var out:Array=[]
+	for candidate in nearest:
+		var result:=_building_view_row(_records[candidate[1]])
+		result["distance_m"]=float(candidate[0])
+		out.append(result)
 	return out
 
 func set_crew(id:String,count:int)->Dictionary:

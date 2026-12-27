@@ -1,0 +1,10 @@
+{
+  "graphics": {
+    "fps_cap": 35,
+    "profile": "low",
+    "schema": 1
+  },
+  "master_volume": 0.75,
+  "menu_scale": 1.0,
+  "schema": 2
+}

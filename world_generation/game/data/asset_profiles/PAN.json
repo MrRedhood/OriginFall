@@ -1859,7 +1859,7 @@
   "PAN-000050": {
    "name": "Domestic cat primary animal model",
    "category": "Managed animal",
-   "description": "Domestic cat exterior with patterned coat, pointed ears, narrow body and long tail.",
+   "description": "Domestic cat exterior with subdued brown-gray tabby fur, lower broader ears, a shorter muzzle and fuller tapering tail.",
    "use": "Managed animals consume limited feed associated with an admission receipt. The game permits compatible carcass feeding but does not allow owned animals to independently prey on live wildlife. State-based movement, fatigue, feeding and rest are simulated; actual activity depends on the actor state. Related husbandry plan identifies potential adult services/products: rodent control, companionship. These are planning concepts, not current outputs or an implemented DOM linkage. No stock or service is granted by this visual.",
    "find": "Managed admission only. Initial placement must be on dry land. The current admission adapter validates domain, receipt and capacity; habitat and husbandry suitability still require separate management. It does not place domestic animals in native wild cohorts. Related husbandry planning shelter: household, barn. This is a planning context, not a current admission or spawn requirement.",
    "acquire": "Requires an explicit validated management admission receipt for the corresponding base model, suitable domain and available capacity. A receipt is not a player-facing purchase/stock grant, and the encyclopedia does not create an animal.",

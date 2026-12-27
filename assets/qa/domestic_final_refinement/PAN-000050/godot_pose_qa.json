@@ -1,0 +1,104 @@
+{
+  "actual_presenter_surface_motions": 9,
+  "checks": [
+    {
+      "bones": 23,
+      "clip": "idle",
+      "peak_relative_surface_motion": 0.113447906931599,
+      "requested": "idle",
+      "resolved": "idle",
+      "sampled_vertices": 116,
+      "source": "native"
+    },
+    {
+      "bones": 23,
+      "clip": "walk",
+      "peak_relative_surface_motion": 0.114787696526002,
+      "requested": "walk",
+      "resolved": "walk",
+      "sampled_vertices": 116,
+      "source": "native"
+    },
+    {
+      "bones": 23,
+      "clip": "run",
+      "peak_relative_surface_motion": 0.111137145310919,
+      "requested": "run",
+      "resolved": "run",
+      "sampled_vertices": 116,
+      "source": "native"
+    },
+    {
+      "bones": 23,
+      "clip": "run",
+      "peak_relative_surface_motion": 0.111137145310919,
+      "requested": "flee",
+      "resolved": "flee",
+      "sampled_vertices": 116,
+      "source": "native"
+    },
+    {
+      "bones": 23,
+      "clip": "eat",
+      "peak_relative_surface_motion": 0.0364309967148434,
+      "requested": "eat",
+      "resolved": "eat",
+      "sampled_vertices": 116,
+      "source": "authored"
+    },
+    {
+      "bones": 23,
+      "clip": "drink",
+      "peak_relative_surface_motion": 0.218699604901292,
+      "requested": "drink",
+      "resolved": "drink",
+      "sampled_vertices": 116,
+      "source": "native"
+    },
+    {
+      "bones": 23,
+      "clip": "rest",
+      "peak_relative_surface_motion": 0.137758910754908,
+      "requested": "rest",
+      "resolved": "rest",
+      "sampled_vertices": 116,
+      "source": "native"
+    },
+    {
+      "bones": 23,
+      "clip": "pounce",
+      "peak_relative_surface_motion": 0.144449800897193,
+      "requested": "attack",
+      "resolved": "attack",
+      "sampled_vertices": 116,
+      "source": "native"
+    },
+    {
+      "fallback": true,
+      "requested": "swim",
+      "resolved": "idle"
+    },
+    {
+      "fallback": true,
+      "requested": "fly",
+      "resolved": "idle"
+    },
+    {
+      "bones": 23,
+      "clip": "death",
+      "peak_relative_surface_motion": 0.308660915412546,
+      "requested": "dead",
+      "resolved": "dead",
+      "sampled_vertices": 116,
+      "source": "native"
+    }
+  ],
+  "failed": [],
+  "fallback_actions": 2,
+  "id": "PAN-000050",
+  "native_tier_clip_motion_counts": {
+    "PAN-000050_R0": 15,
+    "PAN-000050_R1": 15
+  },
+  "runtime_sha256": "13b6906813032f7588304df398b4df0541b9427dbce2a304fcfdc6dd30d4ceab"
+}

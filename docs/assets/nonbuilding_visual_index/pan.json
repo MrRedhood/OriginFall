@@ -1,1389 +1,1395 @@
 {
- "purpose": "offline_developer_evidence_only",
- "records": {
-  "PAN-000001": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000001"
-   },
-   "id": "PAN-000001",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000001_R0"
-    ],
-    "R1": [
-     "PAN-000001_R1"
-    ],
-    "R2": [
-     "PAN-000001_R2"
-    ]
-   },
-   "name": "Domestic chicken — adult hen",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_001.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000001_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
+  "purpose": "offline_developer_evidence_only",
+  "records": {
+    "PAN-000001": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000001"
+      },
+      "id": "PAN-000001",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000001_R0"
+        ],
+        "R1": [
+          "PAN-000001_R1"
+        ],
+        "R2": [
+          "PAN-000001_R2"
+        ]
+      },
+      "name": "Domestic chicken \u2014 adult hen",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_001.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000001_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000002": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000002"
+      },
+      "id": "PAN-000002",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000002_R0"
+        ],
+        "R1": [
+          "PAN-000002_R1"
+        ],
+        "R2": [
+          "PAN-000002_R2"
+        ]
+      },
+      "name": "Domestic chicken \u2014 rooster",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_001.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000002_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000003": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000003"
+      },
+      "id": "PAN-000003",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000003_R0"
+        ],
+        "R1": [
+          "PAN-000003_R1"
+        ],
+        "R2": [
+          "PAN-000003_R2"
+        ]
+      },
+      "name": "Domestic chicken \u2014 chick",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_001.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000003_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000004": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000004"
+      },
+      "id": "PAN-000004",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000004_R0"
+        ],
+        "R1": [
+          "PAN-000004_R1"
+        ],
+        "R2": [
+          "PAN-000004_R2"
+        ]
+      },
+      "name": "Domestic turkey \u2014 adult hen",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_001.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000004_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000005": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000005"
+      },
+      "id": "PAN-000005",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000005_R0"
+        ],
+        "R1": [
+          "PAN-000005_R1"
+        ],
+        "R2": [
+          "PAN-000005_R2"
+        ]
+      },
+      "name": "Domestic turkey \u2014 adult tom",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_001.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000005_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000006": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000006"
+      },
+      "id": "PAN-000006",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000006_R0"
+        ],
+        "R1": [
+          "PAN-000006_R1"
+        ],
+        "R2": [
+          "PAN-000006_R2"
+        ]
+      },
+      "name": "Domestic turkey \u2014 poult",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_001.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000006_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000007": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000007"
+      },
+      "id": "PAN-000007",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000007_R0"
+        ],
+        "R1": [
+          "PAN-000007_R1"
+        ],
+        "R2": [
+          "PAN-000007_R2"
+        ]
+      },
+      "name": "Domestic duck \u2014 female",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_001.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000007_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000008": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000008"
+      },
+      "id": "PAN-000008",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000008_R0"
+        ],
+        "R1": [
+          "PAN-000008_R1"
+        ],
+        "R2": [
+          "PAN-000008_R2"
+        ]
+      },
+      "name": "Domestic duck \u2014 duckling",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_001.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000008_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000009": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000009"
+      },
+      "id": "PAN-000009",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000009_R0"
+        ],
+        "R1": [
+          "PAN-000009_R1"
+        ],
+        "R2": [
+          "PAN-000009_R2"
+        ]
+      },
+      "name": "Domestic goose \u2014 female",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_001.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000009_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000010": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000010"
+      },
+      "id": "PAN-000010",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000010_R0"
+        ],
+        "R1": [
+          "PAN-000010_R1"
+        ],
+        "R2": [
+          "PAN-000010_R2"
+        ]
+      },
+      "name": "Domestic quail \u2014 adult",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_001.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000010_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000011": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000011"
+      },
+      "id": "PAN-000011",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000011_R0"
+        ],
+        "R1": [
+          "PAN-000011_R1"
+        ],
+        "R2": [
+          "PAN-000011_R2"
+        ]
+      },
+      "name": "Domestic guinea fowl \u2014 adult",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_001.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000011_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000012": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000012"
+      },
+      "id": "PAN-000012",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000012_R0"
+        ],
+        "R1": [
+          "PAN-000012_R1"
+        ],
+        "R2": [
+          "PAN-000012_R2"
+        ]
+      },
+      "name": "Domestic pigeon \u2014 adult",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_001.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000012_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000013": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000013"
+      },
+      "id": "PAN-000013",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000013_R0"
+        ],
+        "R1": [
+          "PAN-000013_R1"
+        ],
+        "R2": [
+          "PAN-000013_R2"
+        ]
+      },
+      "name": "Domestic duck \u2014 drake",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_002.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000013_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000014": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000014"
+      },
+      "id": "PAN-000014",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000014_R0"
+        ],
+        "R1": [
+          "PAN-000014_R1"
+        ],
+        "R2": [
+          "PAN-000014_R2"
+        ]
+      },
+      "name": "Domestic goose \u2014 gosling",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_002.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000014_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000015": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000015"
+      },
+      "id": "PAN-000015",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000015_R0"
+        ],
+        "R1": [
+          "PAN-000015_R1"
+        ],
+        "R2": [
+          "PAN-000015_R2"
+        ]
+      },
+      "name": "Domestic quail \u2014 chick",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_002.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000015_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000016": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000016"
+      },
+      "id": "PAN-000016",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000016_R0"
+        ],
+        "R1": [
+          "PAN-000016_R1"
+        ],
+        "R2": [
+          "PAN-000016_R2"
+        ]
+      },
+      "name": "Domestic guinea fowl \u2014 keet",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_002.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000016_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000017": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000017"
+      },
+      "id": "PAN-000017",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000017_R0"
+        ],
+        "R1": [
+          "PAN-000017_R1"
+        ],
+        "R2": [
+          "PAN-000017_R2"
+        ]
+      },
+      "name": "Domestic pigeon \u2014 squab",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_002.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000017_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000018": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000018"
+      },
+      "id": "PAN-000018",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000018_R0"
+        ],
+        "R1": [
+          "PAN-000018_R1"
+        ],
+        "R2": [
+          "PAN-000018_R2"
+        ]
+      },
+      "name": "Domestic peafowl \u2014 peahen",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_002.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000018_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000019": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000019"
+      },
+      "id": "PAN-000019",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000019_R0"
+        ],
+        "R1": [
+          "PAN-000019_R1"
+        ],
+        "R2": [
+          "PAN-000019_R2"
+        ]
+      },
+      "name": "Domestic peafowl \u2014 peacock",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_002.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000019_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000020": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000020"
+      },
+      "id": "PAN-000020",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000020_R0"
+        ],
+        "R1": [
+          "PAN-000020_R1"
+        ],
+        "R2": [
+          "PAN-000020_R2"
+        ]
+      },
+      "name": "Domestic ostrich \u2014 adult",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_002.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000020_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000021": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000021"
+      },
+      "id": "PAN-000021",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000021_R0"
+        ],
+        "R1": [
+          "PAN-000021_R1"
+        ],
+        "R2": [
+          "PAN-000021_R2"
+        ]
+      },
+      "name": "Domestic emu \u2014 adult",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_002.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000021_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000022": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000022"
+      },
+      "id": "PAN-000022",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000022_R0"
+        ],
+        "R1": [
+          "PAN-000022_R1"
+        ],
+        "R2": [
+          "PAN-000022_R2"
+        ]
+      },
+      "name": "Domestic Muscovy duck \u2014 adult",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Priority_Birds_002.glb"
+      ],
+      "pack": "assets/runtime/fauna/PAN-000022_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_birds_status_001_002.md",
+      "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000023": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000023"
+      },
+      "id": "PAN-000023",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000023_R0"
+        ],
+        "R1": [
+          "PAN-000023_R1"
+        ]
+      },
+      "name": "Domestic horse \u2014 rigged adult",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Horse_mobile.glb"
+      ],
+      "pack": "assets/runtime/fauna/Horse_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_draft_equids_003.md",
+      "source_status_git_blob": "a83ff8077440f7f464b16e5f64d4ba4a93eae1a7",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000024": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000024"
+      },
+      "id": "PAN-000024",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000024_R0"
+        ],
+        "R1": [
+          "PAN-000024_R1"
+        ]
+      },
+      "name": "Domestic donkey \u2014 rigged adult",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Donkey_mobile.glb"
+      ],
+      "pack": "assets/runtime/fauna/Donkey_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_draft_equids_003.md",
+      "source_status_git_blob": "a83ff8077440f7f464b16e5f64d4ba4a93eae1a7",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000025": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000025"
+      },
+      "id": "PAN-000025",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000025_R0"
+        ],
+        "R1": [
+          "PAN-000025_R1"
+        ]
+      },
+      "name": "Mule \u2014 rigged adult hybrid",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Mule_mobile.glb"
+      ],
+      "pack": "assets/runtime/fauna/Mule_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_draft_equids_003.md",
+      "source_status_git_blob": "a83ff8077440f7f464b16e5f64d4ba4a93eae1a7",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000026": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000026"
+      },
+      "id": "PAN-000026",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000026_R0"
+        ],
+        "R1": [
+          "PAN-000026_R1"
+        ]
+      },
+      "name": "Domestic cattle / draft ox \u2014 rigged adult",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Cattle_mobile.glb"
+      ],
+      "pack": "assets/runtime/fauna/Cattle_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_bovines_ecology_004.md",
+      "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000027": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000027"
+      },
+      "id": "PAN-000027",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000027_R0"
+        ],
+        "R1": [
+          "PAN-000027_R1"
+        ]
+      },
+      "name": "Draft buffalo \u2014 rigged adult where appropriate",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/WaterBuffalo_mobile.glb"
+      ],
+      "pack": "assets/runtime/fauna/WaterBuffalo_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_bovines_ecology_004.md",
+      "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000028": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000028"
+      },
+      "id": "PAN-000028",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000028_R0"
+        ],
+        "R1": [
+          "PAN-000028_R1"
+        ],
+        "R2": [
+          "PAN-000028_R2"
+        ]
+      },
+      "name": "Glimmerfin shoal",
+      "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
+      "source_status": "docs/assets/priority_bovines_ecology_004.md",
+      "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000029": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000029"
+      },
+      "id": "PAN-000029",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000029_R0"
+        ],
+        "R1": [
+          "PAN-000029_R1"
+        ],
+        "R2": [
+          "PAN-000029_R2"
+        ]
+      },
+      "name": "Reefglide ray",
+      "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
+      "source_status": "docs/assets/priority_bovines_ecology_004.md",
+      "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000030": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000030"
+      },
+      "id": "PAN-000030",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000030_R0"
+        ],
+        "R1": [
+          "PAN-000030_R1"
+        ],
+        "R2": [
+          "PAN-000030_R2"
+        ]
+      },
+      "name": "Tidehorn crustacean",
+      "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
+      "source_status": "docs/assets/priority_bovines_ecology_004.md",
+      "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000031": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000031"
+      },
+      "id": "PAN-000031",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000031_R0"
+        ],
+        "R1": [
+          "PAN-000031_R1"
+        ],
+        "R2": [
+          "PAN-000031_R2"
+        ]
+      },
+      "name": "Silkwing moth",
+      "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
+      "source_status": "docs/assets/priority_bovines_ecology_004.md",
+      "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000032": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000032"
+      },
+      "id": "PAN-000032",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000032_R0"
+        ],
+        "R1": [
+          "PAN-000032_R1"
+        ],
+        "R2": [
+          "PAN-000032_R2"
+        ]
+      },
+      "name": "Lanternback beetle",
+      "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
+      "source_status": "docs/assets/priority_bovines_ecology_004.md",
+      "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000033": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000033"
+      },
+      "id": "PAN-000033",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000033_R0"
+        ],
+        "R1": [
+          "PAN-000033_R1"
+        ],
+        "R2": [
+          "PAN-000033_R2"
+        ]
+      },
+      "name": "Sparkspine salamander",
+      "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
+      "source_status": "docs/assets/priority_bovines_ecology_004.md",
+      "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000034": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000034"
+      },
+      "id": "PAN-000034",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000034_R0"
+        ],
+        "R1": [
+          "PAN-000034_R1"
+        ],
+        "R2": [
+          "PAN-000034_R2"
+        ]
+      },
+      "name": "Pollinating butterfly primary animal model",
+      "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
+      "source_status": "docs/assets/priority_bovines_ecology_004.md",
+      "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000035": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000035"
+      },
+      "id": "PAN-000035",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000035_R0"
+        ],
+        "R1": [
+          "PAN-000035_R1"
+        ],
+        "R2": [
+          "PAN-000035_R2"
+        ]
+      },
+      "name": "Aetherhorn grazer",
+      "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_005.md",
+      "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000036": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000036"
+      },
+      "id": "PAN-000036",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000036_R0"
+        ],
+        "R1": [
+          "PAN-000036_R1"
+        ],
+        "R2": [
+          "PAN-000036_R2"
+        ]
+      },
+      "name": "Stonehoof bison",
+      "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_005.md",
+      "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000037": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000037"
+      },
+      "id": "PAN-000037",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000037_R0"
+        ],
+        "R1": [
+          "PAN-000037_R1"
+        ],
+        "R2": [
+          "PAN-000037_R2"
+        ]
+      },
+      "name": "Cloudstep antelope",
+      "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_005.md",
+      "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000038": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000038"
+      },
+      "id": "PAN-000038",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000038_R0"
+        ],
+        "R1": [
+          "PAN-000038_R1"
+        ],
+        "R2": [
+          "PAN-000038_R2"
+        ]
+      },
+      "name": "Thundermane elk",
+      "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_005.md",
+      "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000039": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000039"
+      },
+      "id": "PAN-000039",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000039_R0"
+        ],
+        "R1": [
+          "PAN-000039_R1"
+        ],
+        "R2": [
+          "PAN-000039_R2"
+        ]
+      },
+      "name": "Mistmane yak",
+      "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_005.md",
+      "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000040": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000040"
+      },
+      "id": "PAN-000040",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000040_R0"
+        ],
+        "R1": [
+          "PAN-000040_R1"
+        ],
+        "R2": [
+          "PAN-000040_R2"
+        ]
+      },
+      "name": "Rootsnout boar",
+      "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_005.md",
+      "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000041": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000041"
+      },
+      "id": "PAN-000041",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000041_R0"
+        ],
+        "R1": [
+          "PAN-000041_R1"
+        ],
+        "R2": [
+          "PAN-000041_R2"
+        ]
+      },
+      "name": "Bloomtail fox",
+      "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_005.md",
+      "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000042": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000042"
+      },
+      "id": "PAN-000042",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000042_R0"
+        ],
+        "R1": [
+          "PAN-000042_R1"
+        ],
+        "R2": [
+          "PAN-000042_R2"
+        ]
+      },
+      "name": "Frostwhisker hare",
+      "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_005.md",
+      "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000043": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000043"
+      },
+      "id": "PAN-000043",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000043_R0"
+        ],
+        "R1": [
+          "PAN-000043_R1"
+        ],
+        "R2": [
+          "PAN-000043_R2"
+        ]
+      },
+      "name": "Mossback terrapin",
+      "pack": "assets/runtime/fauna/Priority_Wetland_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_006.md",
+      "source_status_git_blob": "b7db616bfde185dc33cbbf65b79164ad80d1a23c",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000044": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000044"
+      },
+      "id": "PAN-000044",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000044_R0"
+        ],
+        "R1": [
+          "PAN-000044_R1"
+        ],
+        "R2": [
+          "PAN-000044_R2"
+        ]
+      },
+      "name": "Barkshield tortoise",
+      "pack": "assets/runtime/fauna/Priority_Wetland_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_006.md",
+      "source_status_git_blob": "b7db616bfde185dc33cbbf65b79164ad80d1a23c",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000045": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000045"
+      },
+      "id": "PAN-000045",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000045_R0"
+        ],
+        "R1": [
+          "PAN-000045_R1"
+        ],
+        "R2": [
+          "PAN-000045_R2"
+        ]
+      },
+      "name": "Sunsail lizard",
+      "pack": "assets/runtime/fauna/Priority_Wetland_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_006.md",
+      "source_status_git_blob": "b7db616bfde185dc33cbbf65b79164ad80d1a23c",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000046": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000046"
+      },
+      "id": "PAN-000046",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000046_R0"
+        ],
+        "R1": [
+          "PAN-000046_R1"
+        ],
+        "R2": [
+          "PAN-000046_R2"
+        ]
+      },
+      "name": "Ironhide pangolin",
+      "pack": "assets/runtime/fauna/Priority_Wetland_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_006.md",
+      "source_status_git_blob": "b7db616bfde185dc33cbbf65b79164ad80d1a23c",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000047": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000047"
+      },
+      "id": "PAN-000047",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000047_R0"
+        ],
+        "R1": [
+          "PAN-000047_R1"
+        ],
+        "R2": [
+          "PAN-000047_R2"
+        ]
+      },
+      "name": "Ashburrow mole",
+      "pack": "assets/runtime/fauna/Priority_Wetland_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_006.md",
+      "source_status_git_blob": "b7db616bfde185dc33cbbf65b79164ad80d1a23c",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000048": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000048"
+      },
+      "id": "PAN-000048",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000048_R0"
+        ],
+        "R1": [
+          "PAN-000048_R1"
+        ],
+        "R2": [
+          "PAN-000048_R2"
+        ]
+      },
+      "name": "Echoowl",
+      "pack": "assets/runtime/fauna/Priority_Wetland_001.glb",
+      "source_status": "docs/assets/priority_fictional_fauna_006.md",
+      "source_status_git_blob": "b7db616bfde185dc33cbbf65b79164ad80d1a23c",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000049": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000049"
+      },
+      "id": "PAN-000049",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000049_R0"
+        ],
+        "R1": [
+          "PAN-000049_R1"
+        ]
+      },
+      "name": "Domestic dog primary animal model",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/DomesticDog_mobile.glb"
+      ],
+      "pack": "assets/runtime/fauna/DomesticDog_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_domestic_animals_008.md",
+      "source_status_git_blob": "24b0d44161f89ea1dd9bb55282b65fcebf4792c2",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000050": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000050"
+      },
+      "current_visual_refinement": {
+        "actual_mesh_names_unchanged": true,
+        "existing_id_retained": true,
+        "report": "docs/assets/domestic_cat_final_refinement.md",
+        "runtime_sha256": "13b6906813032f7588304df398b4df0541b9427dbce2a304fcfdc6dd30d4ceab"
+      },
+      "id": "PAN-000050",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000050_R0"
+        ],
+        "R1": [
+          "PAN-000050_R1"
+        ]
+      },
+      "name": "Domestic cat primary animal model",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/DomesticCat_mobile.glb"
+      ],
+      "pack": "assets/runtime/fauna/DomesticCat_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_domestic_animals_008.md",
+      "source_status_git_blob": "24b0d44161f89ea1dd9bb55282b65fcebf4792c2",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000051": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000051"
+      },
+      "id": "PAN-000051",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000051_R0"
+        ],
+        "R1": [
+          "PAN-000051_R1"
+        ]
+      },
+      "name": "Domestic sheep primary animal model",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Sheep_mobile.glb"
+      ],
+      "pack": "assets/runtime/fauna/Sheep_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_domestic_animals_008.md",
+      "source_status_git_blob": "24b0d44161f89ea1dd9bb55282b65fcebf4792c2",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000052": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000052"
+      },
+      "id": "PAN-000052",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000052_R0"
+        ],
+        "R1": [
+          "PAN-000052_R1"
+        ]
+      },
+      "name": "Domestic goat primary animal model",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/DomesticGoat_mobile.glb"
+      ],
+      "pack": "assets/runtime/fauna/DomesticGoat_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_domestic_animals_008.md",
+      "source_status_git_blob": "24b0d44161f89ea1dd9bb55282b65fcebf4792c2",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000053": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000053"
+      },
+      "id": "PAN-000053",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000053_R0"
+        ],
+        "R1": [
+          "PAN-000053_R1"
+        ]
+      },
+      "name": "Domestic pig primary animal model",
+      "other_observed_packs_not_selected": [
+        "assets/runtime/fauna/Pig_mobile.glb"
+      ],
+      "pack": "assets/runtime/fauna/Pig_Refined_mobile.glb",
+      "source_status": "docs/assets/priority_domestic_pig_007.md",
+      "source_status_git_blob": "6fdb8f43defe1dd31a83ef02cca465ec5d0f5a92",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000054": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000054"
+      },
+      "id": "PAN-000054",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000054_R0"
+        ],
+        "R1": [
+          "PAN-000054_R1"
+        ]
+      },
+      "name": "Wild boar juvenile variant",
+      "pack": "assets/runtime/fauna/JuvenileBoar_mobile.glb",
+      "source_status": "docs/assets/priority_domestic_pig_007.md",
+      "source_status_git_blob": "6fdb8f43defe1dd31a83ef02cca465ec5d0f5a92",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000055": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000055"
+      },
+      "id": "PAN-000055",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000055_R0"
+        ],
+        "R1": [
+          "PAN-000055_R1"
+        ],
+        "R2": [
+          "PAN-000055_R2"
+        ]
+      },
+      "name": "Embercrest fowl",
+      "pack": "assets/runtime/fauna/Priority_Fictional_Birds_Final.glb",
+      "source_status": "docs/assets/priority_final_fauna_009.md",
+      "source_status_git_blob": "4d5bf9e05fd5bdde6e5bd31d83f7cbff8ac48445",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000056": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000056"
+      },
+      "id": "PAN-000056",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000056_R0"
+        ],
+        "R1": [
+          "PAN-000056_R1"
+        ],
+        "R2": [
+          "PAN-000056_R2"
+        ]
+      },
+      "name": "Nectarcrest drake",
+      "pack": "assets/runtime/fauna/Priority_Fictional_Birds_Final.glb",
+      "source_status": "docs/assets/priority_final_fauna_009.md",
+      "source_status_git_blob": "4d5bf9e05fd5bdde6e5bd31d83f7cbff8ac48445",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000057": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000057"
+      },
+      "id": "PAN-000057",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000057_R0"
+        ],
+        "R1": [
+          "PAN-000057_R1"
+        ],
+        "R2": [
+          "PAN-000057_R2"
+        ]
+      },
+      "name": "Crystalhorn ibex",
+      "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_Final.glb",
+      "source_status": "docs/assets/priority_final_fauna_009.md",
+      "source_status_git_blob": "4d5bf9e05fd5bdde6e5bd31d83f7cbff8ac48445",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000058": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000058"
+      },
+      "id": "PAN-000058",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000058_R0"
+        ],
+        "R1": [
+          "PAN-000058_R1"
+        ],
+        "R2": [
+          "PAN-000058_R2"
+        ]
+      },
+      "name": "Dunewalker strider",
+      "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_Final.glb",
+      "source_status": "docs/assets/priority_final_fauna_009.md",
+      "source_status_git_blob": "4d5bf9e05fd5bdde6e5bd31d83f7cbff8ac48445",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000059": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000059"
+      },
+      "id": "PAN-000059",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000059_R0"
+        ],
+        "R1": [
+          "PAN-000059_R1"
+        ],
+        "R2": [
+          "PAN-000059_R2"
+        ]
+      },
+      "name": "Wild river fish school visual",
+      "pack": "assets/runtime/fauna/Priority_Ecology_Final.glb",
+      "source_status": "docs/assets/priority_final_fauna_009.md",
+      "source_status_git_blob": "4d5bf9e05fd5bdde6e5bd31d83f7cbff8ac48445",
+      "status": "exact_visual_observed"
+    },
+    "PAN-000060": {
+      "authority_refs": {
+        "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000060"
+      },
+      "id": "PAN-000060",
+      "lod_nodes": {
+        "R0": [
+          "PAN-000060_R0"
+        ],
+        "R1": [
+          "PAN-000060_R1"
+        ],
+        "R2": [
+          "PAN-000060_R2"
+        ]
+      },
+      "name": "Honeybee colony and hive visual",
+      "pack": "assets/runtime/fauna/Priority_Ecology_Final.glb",
+      "source_status": "docs/assets/priority_final_fauna_009.md",
+      "source_status_git_blob": "4d5bf9e05fd5bdde6e5bd31d83f7cbff8ac48445",
+      "status": "exact_visual_observed"
+    }
   },
-  "PAN-000002": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000002"
-   },
-   "id": "PAN-000002",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000002_R0"
-    ],
-    "R1": [
-     "PAN-000002_R1"
-    ],
-    "R2": [
-     "PAN-000002_R2"
-    ]
-   },
-   "name": "Domestic chicken — rooster",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_001.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000002_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000003": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000003"
-   },
-   "id": "PAN-000003",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000003_R0"
-    ],
-    "R1": [
-     "PAN-000003_R1"
-    ],
-    "R2": [
-     "PAN-000003_R2"
-    ]
-   },
-   "name": "Domestic chicken — chick",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_001.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000003_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000004": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000004"
-   },
-   "id": "PAN-000004",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000004_R0"
-    ],
-    "R1": [
-     "PAN-000004_R1"
-    ],
-    "R2": [
-     "PAN-000004_R2"
-    ]
-   },
-   "name": "Domestic turkey — adult hen",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_001.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000004_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000005": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000005"
-   },
-   "id": "PAN-000005",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000005_R0"
-    ],
-    "R1": [
-     "PAN-000005_R1"
-    ],
-    "R2": [
-     "PAN-000005_R2"
-    ]
-   },
-   "name": "Domestic turkey — adult tom",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_001.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000005_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000006": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000006"
-   },
-   "id": "PAN-000006",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000006_R0"
-    ],
-    "R1": [
-     "PAN-000006_R1"
-    ],
-    "R2": [
-     "PAN-000006_R2"
-    ]
-   },
-   "name": "Domestic turkey — poult",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_001.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000006_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000007": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000007"
-   },
-   "id": "PAN-000007",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000007_R0"
-    ],
-    "R1": [
-     "PAN-000007_R1"
-    ],
-    "R2": [
-     "PAN-000007_R2"
-    ]
-   },
-   "name": "Domestic duck — female",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_001.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000007_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000008": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000008"
-   },
-   "id": "PAN-000008",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000008_R0"
-    ],
-    "R1": [
-     "PAN-000008_R1"
-    ],
-    "R2": [
-     "PAN-000008_R2"
-    ]
-   },
-   "name": "Domestic duck — duckling",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_001.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000008_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000009": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000009"
-   },
-   "id": "PAN-000009",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000009_R0"
-    ],
-    "R1": [
-     "PAN-000009_R1"
-    ],
-    "R2": [
-     "PAN-000009_R2"
-    ]
-   },
-   "name": "Domestic goose — female",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_001.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000009_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000010": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000010"
-   },
-   "id": "PAN-000010",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000010_R0"
-    ],
-    "R1": [
-     "PAN-000010_R1"
-    ],
-    "R2": [
-     "PAN-000010_R2"
-    ]
-   },
-   "name": "Domestic quail — adult",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_001.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000010_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000011": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000011"
-   },
-   "id": "PAN-000011",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000011_R0"
-    ],
-    "R1": [
-     "PAN-000011_R1"
-    ],
-    "R2": [
-     "PAN-000011_R2"
-    ]
-   },
-   "name": "Domestic guinea fowl — adult",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_001.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000011_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000012": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000012"
-   },
-   "id": "PAN-000012",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000012_R0"
-    ],
-    "R1": [
-     "PAN-000012_R1"
-    ],
-    "R2": [
-     "PAN-000012_R2"
-    ]
-   },
-   "name": "Domestic pigeon — adult",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_001.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000012_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000013": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000013"
-   },
-   "id": "PAN-000013",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000013_R0"
-    ],
-    "R1": [
-     "PAN-000013_R1"
-    ],
-    "R2": [
-     "PAN-000013_R2"
-    ]
-   },
-   "name": "Domestic duck — drake",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_002.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000013_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000014": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000014"
-   },
-   "id": "PAN-000014",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000014_R0"
-    ],
-    "R1": [
-     "PAN-000014_R1"
-    ],
-    "R2": [
-     "PAN-000014_R2"
-    ]
-   },
-   "name": "Domestic goose — gosling",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_002.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000014_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000015": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000015"
-   },
-   "id": "PAN-000015",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000015_R0"
-    ],
-    "R1": [
-     "PAN-000015_R1"
-    ],
-    "R2": [
-     "PAN-000015_R2"
-    ]
-   },
-   "name": "Domestic quail — chick",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_002.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000015_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000016": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000016"
-   },
-   "id": "PAN-000016",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000016_R0"
-    ],
-    "R1": [
-     "PAN-000016_R1"
-    ],
-    "R2": [
-     "PAN-000016_R2"
-    ]
-   },
-   "name": "Domestic guinea fowl — keet",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_002.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000016_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000017": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000017"
-   },
-   "id": "PAN-000017",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000017_R0"
-    ],
-    "R1": [
-     "PAN-000017_R1"
-    ],
-    "R2": [
-     "PAN-000017_R2"
-    ]
-   },
-   "name": "Domestic pigeon — squab",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_002.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000017_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000018": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000018"
-   },
-   "id": "PAN-000018",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000018_R0"
-    ],
-    "R1": [
-     "PAN-000018_R1"
-    ],
-    "R2": [
-     "PAN-000018_R2"
-    ]
-   },
-   "name": "Domestic peafowl — peahen",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_002.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000018_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000019": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000019"
-   },
-   "id": "PAN-000019",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000019_R0"
-    ],
-    "R1": [
-     "PAN-000019_R1"
-    ],
-    "R2": [
-     "PAN-000019_R2"
-    ]
-   },
-   "name": "Domestic peafowl — peacock",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_002.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000019_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000020": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000020"
-   },
-   "id": "PAN-000020",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000020_R0"
-    ],
-    "R1": [
-     "PAN-000020_R1"
-    ],
-    "R2": [
-     "PAN-000020_R2"
-    ]
-   },
-   "name": "Domestic ostrich — adult",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_002.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000020_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000021": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000021"
-   },
-   "id": "PAN-000021",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000021_R0"
-    ],
-    "R1": [
-     "PAN-000021_R1"
-    ],
-    "R2": [
-     "PAN-000021_R2"
-    ]
-   },
-   "name": "Domestic emu — adult",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_002.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000021_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000022": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000022"
-   },
-   "id": "PAN-000022",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000022_R0"
-    ],
-    "R1": [
-     "PAN-000022_R1"
-    ],
-    "R2": [
-     "PAN-000022_R2"
-    ]
-   },
-   "name": "Domestic Muscovy duck — adult",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Priority_Birds_002.glb"
-   ],
-   "pack": "assets/runtime/fauna/PAN-000022_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_birds_status_001_002.md",
-   "source_status_git_blob": "d32f7a2cbbd78ad85d180c3aeddbf5b17c9ab6ca",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000023": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000023"
-   },
-   "id": "PAN-000023",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000023_R0"
-    ],
-    "R1": [
-     "PAN-000023_R1"
-    ]
-   },
-   "name": "Domestic horse — rigged adult",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Horse_mobile.glb"
-   ],
-   "pack": "assets/runtime/fauna/Horse_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_draft_equids_003.md",
-   "source_status_git_blob": "a83ff8077440f7f464b16e5f64d4ba4a93eae1a7",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000024": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000024"
-   },
-   "id": "PAN-000024",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000024_R0"
-    ],
-    "R1": [
-     "PAN-000024_R1"
-    ]
-   },
-   "name": "Domestic donkey — rigged adult",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Donkey_mobile.glb"
-   ],
-   "pack": "assets/runtime/fauna/Donkey_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_draft_equids_003.md",
-   "source_status_git_blob": "a83ff8077440f7f464b16e5f64d4ba4a93eae1a7",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000025": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000025"
-   },
-   "id": "PAN-000025",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000025_R0"
-    ],
-    "R1": [
-     "PAN-000025_R1"
-    ]
-   },
-   "name": "Mule — rigged adult hybrid",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Mule_mobile.glb"
-   ],
-   "pack": "assets/runtime/fauna/Mule_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_draft_equids_003.md",
-   "source_status_git_blob": "a83ff8077440f7f464b16e5f64d4ba4a93eae1a7",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000026": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000026"
-   },
-   "id": "PAN-000026",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000026_R0"
-    ],
-    "R1": [
-     "PAN-000026_R1"
-    ]
-   },
-   "name": "Domestic cattle / draft ox — rigged adult",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Cattle_mobile.glb"
-   ],
-   "pack": "assets/runtime/fauna/Cattle_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_bovines_ecology_004.md",
-   "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000027": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000027"
-   },
-   "id": "PAN-000027",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000027_R0"
-    ],
-    "R1": [
-     "PAN-000027_R1"
-    ]
-   },
-   "name": "Draft buffalo — rigged adult where appropriate",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/WaterBuffalo_mobile.glb"
-   ],
-   "pack": "assets/runtime/fauna/WaterBuffalo_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_bovines_ecology_004.md",
-   "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000028": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000028"
-   },
-   "id": "PAN-000028",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000028_R0"
-    ],
-    "R1": [
-     "PAN-000028_R1"
-    ],
-    "R2": [
-     "PAN-000028_R2"
-    ]
-   },
-   "name": "Glimmerfin shoal",
-   "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
-   "source_status": "docs/assets/priority_bovines_ecology_004.md",
-   "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000029": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000029"
-   },
-   "id": "PAN-000029",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000029_R0"
-    ],
-    "R1": [
-     "PAN-000029_R1"
-    ],
-    "R2": [
-     "PAN-000029_R2"
-    ]
-   },
-   "name": "Reefglide ray",
-   "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
-   "source_status": "docs/assets/priority_bovines_ecology_004.md",
-   "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000030": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000030"
-   },
-   "id": "PAN-000030",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000030_R0"
-    ],
-    "R1": [
-     "PAN-000030_R1"
-    ],
-    "R2": [
-     "PAN-000030_R2"
-    ]
-   },
-   "name": "Tidehorn crustacean",
-   "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
-   "source_status": "docs/assets/priority_bovines_ecology_004.md",
-   "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000031": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000031"
-   },
-   "id": "PAN-000031",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000031_R0"
-    ],
-    "R1": [
-     "PAN-000031_R1"
-    ],
-    "R2": [
-     "PAN-000031_R2"
-    ]
-   },
-   "name": "Silkwing moth",
-   "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
-   "source_status": "docs/assets/priority_bovines_ecology_004.md",
-   "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000032": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000032"
-   },
-   "id": "PAN-000032",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000032_R0"
-    ],
-    "R1": [
-     "PAN-000032_R1"
-    ],
-    "R2": [
-     "PAN-000032_R2"
-    ]
-   },
-   "name": "Lanternback beetle",
-   "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
-   "source_status": "docs/assets/priority_bovines_ecology_004.md",
-   "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000033": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000033"
-   },
-   "id": "PAN-000033",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000033_R0"
-    ],
-    "R1": [
-     "PAN-000033_R1"
-    ],
-    "R2": [
-     "PAN-000033_R2"
-    ]
-   },
-   "name": "Sparkspine salamander",
-   "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
-   "source_status": "docs/assets/priority_bovines_ecology_004.md",
-   "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000034": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000034"
-   },
-   "id": "PAN-000034",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000034_R0"
-    ],
-    "R1": [
-     "PAN-000034_R1"
-    ],
-    "R2": [
-     "PAN-000034_R2"
-    ]
-   },
-   "name": "Pollinating butterfly primary animal model",
-   "pack": "assets/runtime/fauna/Priority_Ecology_001.glb",
-   "source_status": "docs/assets/priority_bovines_ecology_004.md",
-   "source_status_git_blob": "548f68214d4e6082eb41cfb15c5e9d91df41a1fe",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000035": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000035"
-   },
-   "id": "PAN-000035",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000035_R0"
-    ],
-    "R1": [
-     "PAN-000035_R1"
-    ],
-    "R2": [
-     "PAN-000035_R2"
-    ]
-   },
-   "name": "Aetherhorn grazer",
-   "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_005.md",
-   "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000036": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000036"
-   },
-   "id": "PAN-000036",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000036_R0"
-    ],
-    "R1": [
-     "PAN-000036_R1"
-    ],
-    "R2": [
-     "PAN-000036_R2"
-    ]
-   },
-   "name": "Stonehoof bison",
-   "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_005.md",
-   "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000037": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000037"
-   },
-   "id": "PAN-000037",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000037_R0"
-    ],
-    "R1": [
-     "PAN-000037_R1"
-    ],
-    "R2": [
-     "PAN-000037_R2"
-    ]
-   },
-   "name": "Cloudstep antelope",
-   "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_005.md",
-   "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000038": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000038"
-   },
-   "id": "PAN-000038",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000038_R0"
-    ],
-    "R1": [
-     "PAN-000038_R1"
-    ],
-    "R2": [
-     "PAN-000038_R2"
-    ]
-   },
-   "name": "Thundermane elk",
-   "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_005.md",
-   "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000039": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000039"
-   },
-   "id": "PAN-000039",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000039_R0"
-    ],
-    "R1": [
-     "PAN-000039_R1"
-    ],
-    "R2": [
-     "PAN-000039_R2"
-    ]
-   },
-   "name": "Mistmane yak",
-   "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_005.md",
-   "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000040": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000040"
-   },
-   "id": "PAN-000040",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000040_R0"
-    ],
-    "R1": [
-     "PAN-000040_R1"
-    ],
-    "R2": [
-     "PAN-000040_R2"
-    ]
-   },
-   "name": "Rootsnout boar",
-   "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_005.md",
-   "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000041": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000041"
-   },
-   "id": "PAN-000041",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000041_R0"
-    ],
-    "R1": [
-     "PAN-000041_R1"
-    ],
-    "R2": [
-     "PAN-000041_R2"
-    ]
-   },
-   "name": "Bloomtail fox",
-   "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_005.md",
-   "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000042": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000042"
-   },
-   "id": "PAN-000042",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000042_R0"
-    ],
-    "R1": [
-     "PAN-000042_R1"
-    ],
-    "R2": [
-     "PAN-000042_R2"
-    ]
-   },
-   "name": "Frostwhisker hare",
-   "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_005.md",
-   "source_status_git_blob": "9c49874ce0c8ee75b6fe71460ad838c0f723b83b",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000043": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000043"
-   },
-   "id": "PAN-000043",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000043_R0"
-    ],
-    "R1": [
-     "PAN-000043_R1"
-    ],
-    "R2": [
-     "PAN-000043_R2"
-    ]
-   },
-   "name": "Mossback terrapin",
-   "pack": "assets/runtime/fauna/Priority_Wetland_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_006.md",
-   "source_status_git_blob": "b7db616bfde185dc33cbbf65b79164ad80d1a23c",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000044": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000044"
-   },
-   "id": "PAN-000044",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000044_R0"
-    ],
-    "R1": [
-     "PAN-000044_R1"
-    ],
-    "R2": [
-     "PAN-000044_R2"
-    ]
-   },
-   "name": "Barkshield tortoise",
-   "pack": "assets/runtime/fauna/Priority_Wetland_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_006.md",
-   "source_status_git_blob": "b7db616bfde185dc33cbbf65b79164ad80d1a23c",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000045": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000045"
-   },
-   "id": "PAN-000045",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000045_R0"
-    ],
-    "R1": [
-     "PAN-000045_R1"
-    ],
-    "R2": [
-     "PAN-000045_R2"
-    ]
-   },
-   "name": "Sunsail lizard",
-   "pack": "assets/runtime/fauna/Priority_Wetland_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_006.md",
-   "source_status_git_blob": "b7db616bfde185dc33cbbf65b79164ad80d1a23c",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000046": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000046"
-   },
-   "id": "PAN-000046",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000046_R0"
-    ],
-    "R1": [
-     "PAN-000046_R1"
-    ],
-    "R2": [
-     "PAN-000046_R2"
-    ]
-   },
-   "name": "Ironhide pangolin",
-   "pack": "assets/runtime/fauna/Priority_Wetland_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_006.md",
-   "source_status_git_blob": "b7db616bfde185dc33cbbf65b79164ad80d1a23c",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000047": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000047"
-   },
-   "id": "PAN-000047",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000047_R0"
-    ],
-    "R1": [
-     "PAN-000047_R1"
-    ],
-    "R2": [
-     "PAN-000047_R2"
-    ]
-   },
-   "name": "Ashburrow mole",
-   "pack": "assets/runtime/fauna/Priority_Wetland_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_006.md",
-   "source_status_git_blob": "b7db616bfde185dc33cbbf65b79164ad80d1a23c",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000048": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000048"
-   },
-   "id": "PAN-000048",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000048_R0"
-    ],
-    "R1": [
-     "PAN-000048_R1"
-    ],
-    "R2": [
-     "PAN-000048_R2"
-    ]
-   },
-   "name": "Echoowl",
-   "pack": "assets/runtime/fauna/Priority_Wetland_001.glb",
-   "source_status": "docs/assets/priority_fictional_fauna_006.md",
-   "source_status_git_blob": "b7db616bfde185dc33cbbf65b79164ad80d1a23c",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000049": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000049"
-   },
-   "id": "PAN-000049",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000049_R0"
-    ],
-    "R1": [
-     "PAN-000049_R1"
-    ]
-   },
-   "name": "Domestic dog primary animal model",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/DomesticDog_mobile.glb"
-   ],
-   "pack": "assets/runtime/fauna/DomesticDog_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_domestic_animals_008.md",
-   "source_status_git_blob": "24b0d44161f89ea1dd9bb55282b65fcebf4792c2",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000050": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000050"
-   },
-   "id": "PAN-000050",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000050_R0"
-    ],
-    "R1": [
-     "PAN-000050_R1"
-    ]
-   },
-   "name": "Domestic cat primary animal model",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/DomesticCat_mobile.glb"
-   ],
-   "pack": "assets/runtime/fauna/DomesticCat_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_domestic_animals_008.md",
-   "source_status_git_blob": "24b0d44161f89ea1dd9bb55282b65fcebf4792c2",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000051": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000051"
-   },
-   "id": "PAN-000051",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000051_R0"
-    ],
-    "R1": [
-     "PAN-000051_R1"
-    ]
-   },
-   "name": "Domestic sheep primary animal model",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Sheep_mobile.glb"
-   ],
-   "pack": "assets/runtime/fauna/Sheep_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_domestic_animals_008.md",
-   "source_status_git_blob": "24b0d44161f89ea1dd9bb55282b65fcebf4792c2",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000052": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000052"
-   },
-   "id": "PAN-000052",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000052_R0"
-    ],
-    "R1": [
-     "PAN-000052_R1"
-    ]
-   },
-   "name": "Domestic goat primary animal model",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/DomesticGoat_mobile.glb"
-   ],
-   "pack": "assets/runtime/fauna/DomesticGoat_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_domestic_animals_008.md",
-   "source_status_git_blob": "24b0d44161f89ea1dd9bb55282b65fcebf4792c2",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000053": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000053"
-   },
-   "id": "PAN-000053",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000053_R0"
-    ],
-    "R1": [
-     "PAN-000053_R1"
-    ]
-   },
-   "name": "Domestic pig primary animal model",
-   "other_observed_packs_not_selected": [
-    "assets/runtime/fauna/Pig_mobile.glb"
-   ],
-   "pack": "assets/runtime/fauna/Pig_Refined_mobile.glb",
-   "source_status": "docs/assets/priority_domestic_pig_007.md",
-   "source_status_git_blob": "6fdb8f43defe1dd31a83ef02cca465ec5d0f5a92",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000054": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000054"
-   },
-   "id": "PAN-000054",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000054_R0"
-    ],
-    "R1": [
-     "PAN-000054_R1"
-    ]
-   },
-   "name": "Wild boar juvenile variant",
-   "pack": "assets/runtime/fauna/JuvenileBoar_mobile.glb",
-   "source_status": "docs/assets/priority_domestic_pig_007.md",
-   "source_status_git_blob": "6fdb8f43defe1dd31a83ef02cca465ec5d0f5a92",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000055": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000055"
-   },
-   "id": "PAN-000055",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000055_R0"
-    ],
-    "R1": [
-     "PAN-000055_R1"
-    ],
-    "R2": [
-     "PAN-000055_R2"
-    ]
-   },
-   "name": "Embercrest fowl",
-   "pack": "assets/runtime/fauna/Priority_Fictional_Birds_Final.glb",
-   "source_status": "docs/assets/priority_final_fauna_009.md",
-   "source_status_git_blob": "4d5bf9e05fd5bdde6e5bd31d83f7cbff8ac48445",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000056": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000056"
-   },
-   "id": "PAN-000056",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000056_R0"
-    ],
-    "R1": [
-     "PAN-000056_R1"
-    ],
-    "R2": [
-     "PAN-000056_R2"
-    ]
-   },
-   "name": "Nectarcrest drake",
-   "pack": "assets/runtime/fauna/Priority_Fictional_Birds_Final.glb",
-   "source_status": "docs/assets/priority_final_fauna_009.md",
-   "source_status_git_blob": "4d5bf9e05fd5bdde6e5bd31d83f7cbff8ac48445",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000057": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000057"
-   },
-   "id": "PAN-000057",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000057_R0"
-    ],
-    "R1": [
-     "PAN-000057_R1"
-    ],
-    "R2": [
-     "PAN-000057_R2"
-    ]
-   },
-   "name": "Crystalhorn ibex",
-   "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_Final.glb",
-   "source_status": "docs/assets/priority_final_fauna_009.md",
-   "source_status_git_blob": "4d5bf9e05fd5bdde6e5bd31d83f7cbff8ac48445",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000058": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000058"
-   },
-   "id": "PAN-000058",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000058_R0"
-    ],
-    "R1": [
-     "PAN-000058_R1"
-    ],
-    "R2": [
-     "PAN-000058_R2"
-    ]
-   },
-   "name": "Dunewalker strider",
-   "pack": "assets/runtime/fauna/Priority_Fictional_Grazers_Final.glb",
-   "source_status": "docs/assets/priority_final_fauna_009.md",
-   "source_status_git_blob": "4d5bf9e05fd5bdde6e5bd31d83f7cbff8ac48445",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000059": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000059"
-   },
-   "id": "PAN-000059",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000059_R0"
-    ],
-    "R1": [
-     "PAN-000059_R1"
-    ],
-    "R2": [
-     "PAN-000059_R2"
-    ]
-   },
-   "name": "Wild river fish school visual",
-   "pack": "assets/runtime/fauna/Priority_Ecology_Final.glb",
-   "source_status": "docs/assets/priority_final_fauna_009.md",
-   "source_status_git_blob": "4d5bf9e05fd5bdde6e5bd31d83f7cbff8ac48445",
-   "status": "exact_visual_observed"
-  },
-  "PAN-000060": {
-   "authority_refs": {
-    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/PAN-000060"
-   },
-   "id": "PAN-000060",
-   "lod_nodes": {
-    "R0": [
-     "PAN-000060_R0"
-    ],
-    "R1": [
-     "PAN-000060_R1"
-    ],
-    "R2": [
-     "PAN-000060_R2"
-    ]
-   },
-   "name": "Honeybee colony and hive visual",
-   "pack": "assets/runtime/fauna/Priority_Ecology_Final.glb",
-   "source_status": "docs/assets/priority_final_fauna_009.md",
-   "source_status_git_blob": "4d5bf9e05fd5bdde6e5bd31d83f7cbff8ac48445",
-   "status": "exact_visual_observed"
-  }
- },
- "schema": 1
+  "schema": 1
 }
