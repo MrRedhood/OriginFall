@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PLANT_CHRONOLOGY_FORGED actual_source=PLANT:20261227:50718072:40507732 initial=240 forged_total=480 generation1_day0 accepted=true status={ "code": "loaded_current", "message": "Current world restored", "restore_generation": "current" }
+ERROR: Impossible mature generation duplicate rejected without live owner replacement
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] ck (res://game/tests/verify_stone_age_bootstrap.gd:12)
+       [1] run (res://game/tests/verify_plant_harvest_chronology.gd:38)
+PLANT_CHRONOLOGY_STANDING accepted=true live_duplicate=true
+ERROR: Impossible mature standing generation rejected before live duplicate
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] ck (res://game/tests/verify_stone_age_bootstrap.gd:12)
+       [1] run (res://game/tests/verify_plant_harvest_chronology.gd:53)
+PLANT_HARVEST_CHRONOLOGY checks=11 failures=2

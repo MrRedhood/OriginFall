@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PLANT_CHRONOLOGY_FORGED actual_source=PLANT:20261227:50718072:40507732 initial=240 forged_total=480 generation1_day0 accepted=false status={ "code": "current_unavailable", "message": "Current world could not be restored", "current": "invalid_components", "previous": "missing", "previous_available": false }
+PLANT_CHRONOLOGY_STANDING accepted=false live_duplicate=false
+PLANT_CHRONOLOGY_ACTUAL_REGROWTH source=PLANT:20261227:68827762:115575381 delay=30 growth=2555 mature_day=2585 first_ecology_day=1 units=240
+PLANT_HARVEST_CHRONOLOGY checks=29 failures=0

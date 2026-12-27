@@ -141,12 +141,42 @@ func snapshot()->Dictionary:
 func _whole(x:Variant,lo:int,hi:int)->bool:
 	return typeof(x) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(x)) and float(x)==floorf(float(x)) and float(x)>=lo and float(x)<=hi
 
+## Observed mature episodes, not reconstructed complete biological history.
+## Every accepted stock lane required a mature source. A new generation
+## consumes a seed only after the prior generation died/was felled, then
+## needs one growing step per growth_tick. Unsuitable weather, occupation
+## and unsuccessful intervening generations can only lengthen this time.
+func _observe_mature(episodes:Dictionary,generation:int,day:int)->void:
+	if not episodes.has(generation):episodes[generation]=[day,day]
+	else:
+		episodes[generation][0]=mini(int(episodes[generation][0]),day)
+		episodes[generation][1]=maxi(int(episodes[generation][1]),day)
+
+func _possible_mature_episodes(state:Dictionary,profile:Dictionary,episodes:Dictionary,plant_day:int)->bool:
+	var delay_growth:int=int(profile.seed_delay_ticks)+int(profile.growth_ticks)
+	# The current mature/felled plant is another observed mature episode.
+	# plant_day is an upper bound including a genuinely partial plant day.
+	if state.stage in ["mature","felled"]:_observe_mature(episodes,int(state.generation),plant_day)
+	var generations:Array=episodes.keys();generations.sort()
+	var previous_day:=-1
+	for generation in generations:
+		var bounds:Array=episodes[generation]
+		# Initial terrain-distributed generation0 is already mature when
+		# registered. Later mature generations cannot skip seed maturation.
+		if int(generation)>0 and int(bounds[0])-int(state.registered_tick)<delay_growth:return false
+		# A completed ecology tick can be one calendar day ahead of the
+		# plant owner at a legitimate detailed boundary. Allow that slack
+		# between observations; no exact historical plant clock is claimed.
+		if previous_day>=0 and int(bounds[0])-previous_day<maxi(0,delay_growth-1):return false
+		previous_day=int(bounds[1])
+	return true
+
 func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionary)->bool:
 	# Pure preflight for root's one-envelope save, before any owner mutation.
 	if not valid or data.get("schema")!=SCHEMA or data.get("api")!=API_VERSION or data.get("seed")!=str(world.world_seed) or data.get("binding_digest")!=binding_digest or not data.get("receipts") is Dictionary:return false
 	if data.receipts.size()>MAX_RECEIPTS or not stock_save.get("external") is Dictionary or not life_save.get("plant_locations") is Dictionary or not life_save.get("plants") is Dictionary or not life_save.plants.get("plants") is Dictionary:return false
 	var total_wood:=0;var seen:Dictionary={};var wood_generations:Dictionary={}
-	var yield_totals:Dictionary={}
+	var yield_totals:Dictionary={};var mature_episodes:Dictionary={}
 	var plant_day:int=int(life_save.plants.get("clock",-1))+(1 if life_save.plants.get("pending",false) else 0)
 	if plant_day<0:return false
 	for id in data.receipts:
@@ -166,6 +196,8 @@ func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionar
 		var elapsed_days:int=plant_day-int(state.get("registered_tick",-1))
 		if elapsed_days<0 or int(r.ecology_tick)/ecology.DAY_TICKS<int(state.get("registered_tick",0)) or int(state.generation)>elapsed_days+1:return false
 		if not yield_totals.has(r.source_id):yield_totals[r.source_id]={"edible":0,"seed":0}
+		if not mature_episodes.has(r.source_id):mature_episodes[r.source_id]={}
+		_observe_mature(mature_episodes[r.source_id],int(r.generation),int(r.ecology_tick)/ecology.DAY_TICKS)
 		if r.kind in ["edible","seed"]:yield_totals[r.source_id][r.kind]=int(yield_totals[r.source_id][r.kind])+int(r.units)
 		if r.kind=="edible" and int(r.units)>int(profile.edible_capacity):return false
 		if r.kind=="seed" and int(r.units)>plants.MAX_SEEDS:return false
@@ -189,6 +221,7 @@ func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionar
 	for source_id in yield_totals:
 		var state:Dictionary=life_save.plants.plants[source_id]
 		var profile:Dictionary=plants.profiles[state.asset]
+		if not _possible_mature_episodes(state,profile,mature_episodes[source_id],plant_day):return false
 		var elapsed:int=plant_day-int(state.registered_tick)
 		var generation:int=int(state.generation)
 		var edible_limit:int=int(profile.edible_capacity)*(generation+1)
