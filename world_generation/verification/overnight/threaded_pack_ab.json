@@ -1,0 +1,62 @@
+[
+  {
+    "schema": 1,
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_seconds": 48.641478395999,
+    "cpu_user_seconds": 46.790997,
+    "cpu_system_seconds": 1.481709,
+    "peak_child_rss_kib": 590748,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_count": 9,
+    "measurement_scope": "Linux wait4 exact child process (including its reaped descendants); headless measurements are NOT a physical phone FPS result",
+    "use_sub_threads": true,
+    "replicate": 1
+  },
+  {
+    "schema": 1,
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_seconds": 51.9247586340025,
+    "cpu_user_seconds": 49.259106,
+    "cpu_system_seconds": 2.211381,
+    "peak_child_rss_kib": 527992,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_count": 9,
+    "measurement_scope": "Linux wait4 exact child process (including its reaped descendants); headless measurements are NOT a physical phone FPS result",
+    "use_sub_threads": true,
+    "replicate": 2
+  },
+  {
+    "schema": 1,
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_seconds": 47.4059081910018,
+    "cpu_user_seconds": 44.380778,
+    "cpu_system_seconds": 1.328328,
+    "peak_child_rss_kib": 477164,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_count": 9,
+    "measurement_scope": "Linux wait4 exact child process (including its reaped descendants); headless measurements are NOT a physical phone FPS result",
+    "use_sub_threads": false,
+    "replicate": 1
+  },
+  {
+    "schema": 1,
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_seconds": 46.87532614800148,
+    "cpu_user_seconds": 43.9356,
+    "cpu_system_seconds": 1.136884,
+    "peak_child_rss_kib": 488660,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_count": 9,
+    "measurement_scope": "Linux wait4 exact child process (including its reaped descendants); headless measurements are NOT a physical phone FPS result",
+    "use_sub_threads": false,
+    "replicate": 2
+  }
+]

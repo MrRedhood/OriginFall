@@ -1,0 +1,49 @@
+{
+  "reconstruct_to": "Wildlife_Terrestrial_037_001_HQ_REFINED.blend",
+  "size": 24775950,
+  "sha256": "c68f500df5ae8e4b5f6d402b0bbad523066979128434c7c7b75ae6f0669382e1",
+  "parts": [
+    {
+      "path": "Wildlife_Terrestrial_037_001_HQ_REFINED.blend.part01",
+      "size": 3400000,
+      "sha256": "d3a8ebe2651cba9a11765fc81daaab8343f02d83b5693cc27c87b3f42de6ec00"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_HQ_REFINED.blend.part02",
+      "size": 3400000,
+      "sha256": "d8f7abf287ba64423d9b69101cc55410aa783da2dda4973f5d64c23ccf549685"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_HQ_REFINED.blend.part03",
+      "size": 3400000,
+      "sha256": "a53efb2c5aae62bc06956e9e5b10d61da42930c31c71fa5983bdcf0faee8786e"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_HQ_REFINED.blend.part04",
+      "size": 3400000,
+      "sha256": "535c33df64643fc7ee818dd1a6b1177ec9740f8b470547478365664a13aca1ac"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_HQ_REFINED.blend.part05",
+      "size": 3400000,
+      "sha256": "078a872f496522d5dad8dd8eacc440d115a564ca2db2d915bed646f38defc445"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_HQ_REFINED.blend.part06",
+      "size": 3400000,
+      "sha256": "0a6ecd9bc54e5d2fd8d74f4929a65f1d47285de998ea666166e6bed699186ad1"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_HQ_REFINED.blend.part07",
+      "size": 3400000,
+      "sha256": "7f5ee62310443b95a4bad172aa491424e00cc25d68469534f3c02599f686a15a"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_HQ_REFINED.blend.part08",
+      "size": 975950,
+      "sha256": "95367c4c95a0afa17a49d491f452264aea1c46ee59244f6b47eea1119182f667"
+    }
+  ],
+  "verified_byte_identical_reconstruction": true,
+  "note": "Use exact revised parts; any older direct/parts copy is archival."
+}

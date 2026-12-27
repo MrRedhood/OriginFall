@@ -62,11 +62,10 @@ var ui_root:Control
 
 var profile_catalog
 var profile_panel
-var pointer_start:=Vector2.ZERO
-var pointer_moved:=false
-var touch_index:=-1
+const CameraGestures=preload("res://game/scripts/camera_gestures.gd")
+var _camera_gestures=CameraGestures.new()
+var _camera_input_dirty:=false
 var last_pick_ms:=-1000
-var last_touch_ms:=-1000
 
 var living
 var motion=Motion.new()
@@ -91,8 +90,6 @@ var binds:Dictionary={}
 var meshes:Dictionary={}
 var pack_cache:Dictionary={}
 var day:=180
-var dragging:=false
-var last_mouse:=Vector2.ZERO
 var map_open:=false
 var worker:Thread
 var chunk_worker:Thread
@@ -113,8 +110,9 @@ func enable_development_fixture_before_tree()->void:
 	if not is_inside_tree():_development_fixture_mode=true
 
 func _ready()->void:
-	if not world.load_atlas():
-		push_error("Invalid atlas");get_tree().quit(1);return
+	# Geography preparation is pure data on the worker for both initial seed
+	# paths. Build only the selected world; never materialize a temporary
+	# reference atlas/workshop when entering a different seed.
 	material.vertex_color_use_as_albedo=true
 	material.roughness=0.95
 	material.cull_mode=BaseMaterial3D.CULL_DISABLED
@@ -146,7 +144,6 @@ func _ready()->void:
 	construction_panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	construction_panel.offset_left=-390;construction_panel.offset_right=-12;construction_panel.offset_top=142;construction_panel.offset_bottom=-12
 	construction_panel.hide()
-	_setup_workshop()
 	workshop_button=Button.new();workshop_button.text="Build & craft";workshop_button.position=Vector2(18,144);workshop_button.custom_minimum_size=Vector2(125,40);root.add_child(workshop_button);workshop_button.pressed.connect(_toggle_workshop)
 	workshop_status=Label.new();workshop_status.position=Vector2(445,153);workshop_status.add_theme_color_override("font_outline_color",Color("#17282b"));workshop_status.add_theme_constant_override("outline_size",5);root.add_child(workshop_status)
 	recipe_book=RecipeBook.new();root.add_child(recipe_book)
@@ -191,18 +188,18 @@ func _ready()->void:
 	clock_picker.select(2);clock_bar.add_child(clock_picker)
 	clock_picker.item_selected.connect(func(i):living.game_speed=[0.0,1.0,8.0,30.0,120.0][i])
 	local_clock_label=Label.new();local_clock_label.add_theme_color_override("font_outline_color",Color("#17282b"));local_clock_label.add_theme_constant_override("outline_size",5);clock_bar.add_child(local_clock_label)
-	map=TextureRect.new();map.texture=ImageTexture.create_from_image(world.environment_map_image());map.position=Vector2(12,145);map.size=Vector2(490,245);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
-	atlas_panel=AtlasPanel.new();root.add_child(atlas_panel);atlas_panel.bind_world(world);atlas_panel.locate_requested.connect(_atlas_locate);atlas_panel.atlas_closed.connect(func():map_open=false;map.visible=false)
+	map=TextureRect.new();map.position=Vector2(12,145);map.size=Vector2(490,245);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
+	atlas_panel=AtlasPanel.new();root.add_child(atlas_panel);atlas_panel.locate_requested.connect(_atlas_locate);atlas_panel.atlas_closed.connect(func():map_open=false;map.visible=false)
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://data/natural_asset_bindings.json"))
 	for row in data:binds[row.id]=row.path.get_file()
 	binds["PRS-000117"]="Gravemica_Cave_Exterior.glb"
-	if requested_start_seed!=0 and requested_start_seed!=world.world_seed:
-		generation_seed=requested_start_seed
-		new_button.disabled=true;label.text="Generating saved/new 10 trillion km² planet offline…"
-		worker=Thread.new();worker.start(_generate.bind(generation_seed))
-	else:
-		_initial_focus()
-		if requested_restore:workshop_save="restore";requested_restore=false
+	generation_seed=requested_start_seed if requested_start_seed!=0 else World.SEED
+	new_button.disabled=true
+	label.text="Loading reference planet offline…" if generation_seed==World.SEED else "Generating saved/new 10 trillion km² planet offline…"
+	worker=Thread.new()
+	if worker.start(_prepare_initial_world.bind(generation_seed))!=OK:
+		worker=null;new_button.disabled=false
+		label.text="Could not start world preparation. Return to the menu and try again."
 
 func _initial_focus()->void:
 	# Deterministically choose an actual eligible wooded habitat, not merely a
@@ -223,11 +220,12 @@ func _initial_focus()->void:
 	if not found:_jump(.18,.4)
 
 func _toggle_map()->void:
+	_camera_gestures.reset()
 	if map_open:
 		map_open=false;map.visible=false
 		if atlas_panel!=null:atlas_panel.close_atlas()
 		return
-	if worker!=null:return
+	if worker!=null or world.atlas.is_empty():return
 	map_open=true;map.visible=true
 	if profile_panel!=null:profile_panel.close_profile()
 	if construction_panel!=null:construction_panel.hide()
@@ -236,11 +234,12 @@ func _toggle_map()->void:
 	if atlas_panel!=null:atlas_panel.open_atlas()
 
 func _atlas_locate(_key:String,lat:float,lon:float,seed:int)->void:
-	if worker!=null or living.focus_job!=null or seed!=world.world_seed:return
+	if worker!=null or world.atlas.is_empty() or living.focus_job!=null or seed!=world.world_seed:return
 	_jump(lat,lon)
 	if map_open:_toggle_map()
 
 func _map_click(event:InputEvent)->void:
+	if worker!=null or world.atlas.is_empty():return
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 		var uv:Vector2=event.position/map.size
 		_atlas_locate("map",asin(clampf(1-2*uv.y,-1,1)),uv.x*TAU-PI,world.world_seed)
@@ -248,7 +247,9 @@ func _map_click(event:InputEvent)->void:
 func _season()->void:
 	if living!=null:living.request_days(91)
 
-func _jump(lat:float,lon:float)->void:
+func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
+	_camera_input_dirty=false
+	if not keep_gesture:_camera_gestures.reset()
 	stream_revision+=1
 	last_solar_tick=-1
 	workshop_dirty=true
@@ -312,6 +313,8 @@ func _update_solar()->void:
 	_update_camera()
 
 func _process(_delta:float)->void:
+	_camera_gestures.reconcile()
+	_flush_camera_input()
 	_update_solar()
 	if living!=null and life_label!=null:life_label.text=living.status_text()
 	_process_workshop()
@@ -322,8 +325,10 @@ func _process(_delta:float)->void:
 			if generated!=null:
 				world=generated;_setup_workshop();atlas_panel.bind_world(world);map.texture=ImageTexture.create_from_image(world.environment_map_image());_initial_focus()
 				if requested_restore:workshop_save="restore";requested_restore=false
-			else:label.text="Generation did not meet feature quotas. Try another seed."
+			else:
+				label.text="Could not prepare the reference atlas. Return to the menu." if world.atlas.is_empty() and generation_seed==World.SEED else "Generation did not meet feature quotas. Try another seed."
 		return
+	if world.atlas.is_empty():return
 	_process_dirty_vegetation()
 	_process_decorations()
 	if chunk_worker!=null:
@@ -388,8 +393,7 @@ func _process_dirty_vegetation()->void:
 
 func _update_vegetation_motion()->void:
 	if living==null:return
-	for mesh in wind_cache.values():
-		motion.update_weather(mesh,living.climate,living.visual_seconds)
+	motion.update_active_weather(living.climate,living.visual_seconds)
 	for i in range(falling_nodes.size()-1,-1,-1):
 		var row:Dictionary=falling_nodes[i]
 		if not is_instance_valid(row.node):falling_nodes.remove_at(i);continue
@@ -465,7 +469,7 @@ func _process_decorations()->void:
 			var path:="res://natural_assets/"+file
 			if not ResourceLoader.exists(path):
 				pack_failures[file]=true;decoration_queue.remove_at(i);return
-			var error:=ResourceLoader.load_threaded_request(path,"PackedScene",true,ResourceLoader.CACHE_MODE_IGNORE)
+			var error:=ResourceLoader.load_threaded_request(path,"PackedScene",false,ResourceLoader.CACHE_MODE_IGNORE)
 			if error==OK:pack_requests[file]=path
 			else:pack_failures[file]=true
 			return
@@ -541,42 +545,39 @@ func _tap_profile(pos:Vector2)->void:
 		selected_natural_id=str(selected.get("instance_id",""))
 		profile_panel.open_profile(selected,_gather_actions(selected),_queue_selected_gather)
 
+func _input(e:InputEvent)->void:
+	# Raw observation does not consume GUI events. It sees releases and extra
+	# fingers even when a Control consumes the dispatched event.
+	_camera_gestures.observe(e)
+
 func _unhandled_input(e:InputEvent)->void:
-	if map_open:return
-	if e is InputEventMouse and e.device==InputEvent.DEVICE_ID_EMULATION and (touch_index>=0 or Time.get_ticks_msec()-last_touch_ms<250):return
-	if e is InputEventMouseButton:
-		if e.button_index==MOUSE_BUTTON_WHEEL_UP:zoom=clampf(zoom*0.88,35,600)
-		elif e.button_index==MOUSE_BUTTON_WHEEL_DOWN:zoom=clampf(zoom*1.12,35,600)
-		elif e.button_index==MOUSE_BUTTON_LEFT:
-			if e.pressed:
-				pointer_start=e.position;pointer_moved=false;dragging=true
-			else:
-				if dragging and not pointer_moved and pointer_start.distance_to(e.position)<12:_tap_profile(e.position)
-				dragging=false
-			last_mouse=e.position
-			return
-		else:return
-	elif e is InputEventMouseMotion and dragging:
-		if pointer_start.distance_to(e.position)<12 and not pointer_moved:return
-		pointer_moved=true;target+=Vector3(-e.relative.x,0,-e.relative.y)*zoom/550
-	elif e is InputEventScreenTouch:
-		last_touch_ms=Time.get_ticks_msec()
-		if e.pressed and touch_index<0:
-			touch_index=e.index;pointer_start=e.position;pointer_moved=false
-		elif not e.pressed and touch_index==e.index:
-			if not pointer_moved and pointer_start.distance_to(e.position)<12:_tap_profile(e.position)
-			touch_index=-1
+	# UI owns input first; pending generation and open atlas own no 3D gestures.
+	if map_open or worker!=null or camera==null or world.atlas.is_empty():return
+	var gesture:Dictionary=_camera_gestures.accept(e)
+	if gesture.is_empty():return
+	get_viewport().set_input_as_handled()
+	if gesture.has("tap"):
+		_flush_camera_input()
+		_tap_profile(gesture.tap)
 		return
-	elif e is InputEventScreenDrag:
-		last_touch_ms=Time.get_ticks_msec()
-		if pointer_start.distance_to(e.position)<12 and not pointer_moved:return
-		pointer_moved=true;target+=Vector3(-e.relative.x,0,-e.relative.y)*zoom/550
-	elif e is InputEventMagnifyGesture:
-		pointer_moved=true;zoom=clampf(zoom/e.factor,35,600)
-	else:return
-	# Rebase before coordinates are large. Global atlas queries remain double precision.
+	var pan:Vector2=gesture.get("pan",Vector2.ZERO)
+	var factor:float=gesture.get("factor",1.0)
+	if not pan.is_finite() or not is_finite(factor) or factor<=0:return
+	# Guard against malformed giant input packets, not ordinary screen movement.
+	pan=Vector2(clampf(pan.x,-4096,4096),clampf(pan.y,-4096,4096))
+	var old_zoom:=zoom
+	zoom=clampf(zoom*factor,35,600)
+	target+=Vector3(-pan.x,0,-pan.y)*((old_zoom+zoom)*.5/550.0)
+	if pan!=Vector2.ZERO or old_zoom!=zoom:_camera_input_dirty=true
+
+func _flush_camera_input()->void:
+	if not _camera_input_dirty or camera==null or worker!=null:return
+	_camera_input_dirty=false
+	# At most one terrain/camera/streaming refresh per rendered frame, not
+	# per individual touch packet. Rebase only render-local coordinates.
 	if absf(target.x)>10000 or absf(target.z)>10000:
-		var p:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z);_jump(p[0],p[1]);return
+		var p:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+		_jump(p[0],p[1],true);return
 	target.y=world.local_sample(target.x,target.z,day).height-world.anchor_height
 	_update_camera();_schedule()
 
@@ -761,6 +762,13 @@ func _start_new()->void:
 	generation_seed=int(Time.get_unix_time_from_system())*1000+int(randi()%1000)
 	new_button.disabled=true;label.text="Generating new 10 trillion km² planet offline…"
 	worker=Thread.new();worker.start(_generate.bind(generation_seed))
+func _prepare_initial_world(seed:int):
+	# Same deterministic World methods as before, no scene/render API used
+	# in the worker. Reference seed uses its packaged verified geography.
+	var prepared:=World.new()
+	var loaded:=prepared.load_atlas() if seed==World.SEED else prepared.new_world(seed)
+	return prepared if loaded else null
+
 func _generate(seed:int):
 	var generated:=World.new()
 	if generated.new_world(seed):return generated
@@ -775,6 +783,8 @@ func _exit_tree()->void:
 	pack_requests.clear()
 
 func _notification(what:int)->void:
+	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
+		_camera_gestures.reset(true)
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST and menu_managed:
 		if map_open:_toggle_map()
 		elif profile_panel!=null and profile_panel.visible:profile_panel.close_profile()

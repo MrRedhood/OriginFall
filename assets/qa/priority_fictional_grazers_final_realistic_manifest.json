@@ -1,0 +1,166 @@
+{
+  "primary_count": 2,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000057",
+      "name": "Crystalhorn ibex",
+      "kind": "ibex",
+      "scale": 0.86,
+      "triangles": {
+        "MASTER": 20308,
+        "R0": 1330,
+        "HQ": 8460,
+        "R1": 426,
+        "R2": 182
+      },
+      "bones": 16,
+      "clips": 5,
+      "native_clips": [
+        "PAN-000057_idle",
+        "PAN-000057_attention",
+        "PAN-000057_tail_sway",
+        "PAN-000057_independent_walk",
+        "PAN-000057_independent_run",
+        "PAN-000057_natural_eat",
+        "PAN-000057_natural_drink"
+      ],
+      "limits": "Anatomically independent native walk/run/escape gait plus prior gestures; no terrain IK or gameplay."
+    },
+    {
+      "id": "PAN-000058",
+      "name": "Dunewalker strider",
+      "kind": "strider",
+      "scale": 1.64,
+      "triangles": {
+        "MASTER": 18898,
+        "R0": 1168,
+        "HQ": 8454,
+        "R1": 338,
+        "R2": 176
+      },
+      "bones": 16,
+      "clips": 5,
+      "native_clips": [
+        "PAN-000058_idle",
+        "PAN-000058_attention",
+        "PAN-000058_tail_sway",
+        "PAN-000058_independent_walk",
+        "PAN-000058_independent_run",
+        "PAN-000058_natural_eat",
+        "PAN-000058_natural_drink"
+      ],
+      "limits": "Anatomically independent native walk/run/escape gait plus prior gestures; no terrain IK or gameplay."
+    }
+  ],
+  "added_gait_joints_and_native_actions": {
+    "PAN-000057": {
+      "added_bones": [
+        "front_foot_L",
+        "hind_foot_L",
+        "front_foot_R",
+        "hind_foot_R"
+      ],
+      "native_clips": [
+        "PAN-000057_independent_walk",
+        "PAN-000057_independent_run",
+        "PAN-000057_natural_eat",
+        "PAN-000057_natural_drink"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000057_independent_walk",
+        "run": "PAN-000057_independent_run",
+        "flee": "PAN-000057_independent_run",
+        "eat": "PAN-000057_natural_eat",
+        "drink": "PAN-000057_natural_drink"
+      }
+    },
+    "PAN-000058": {
+      "added_bones": [
+        "front_foot_L",
+        "hind_foot_L",
+        "front_foot_R",
+        "hind_foot_R"
+      ],
+      "native_clips": [
+        "PAN-000058_independent_walk",
+        "PAN-000058_independent_run",
+        "PAN-000058_natural_eat",
+        "PAN-000058_natural_drink"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000058_independent_walk",
+        "run": "PAN-000058_independent_run",
+        "flee": "PAN-000058_independent_run",
+        "eat": "PAN-000058_natural_eat",
+        "drink": "PAN-000058_natural_drink"
+      }
+    }
+  },
+  "geometry_validation": {
+    "mobile_sha256": "c709c0cd8821df304d38b37cd42f213df0becf815834a0257a49ac24ca323f4f",
+    "hq_sha256": "03c080ddacdfdd3e50a77c61b72480e920407de73e5a246a27dba44c5ecaed03",
+    "canonical_bind_rest_unchanged": true,
+    "zero_degenerate": true,
+    "reopened_source": {
+      "blender": "4.3.2",
+      "id_count": 2,
+      "meshes": 10,
+      "packed_images": 4,
+      "detail": {
+        "PAN-000057": {
+          "triangles": {
+            "MASTER": 20308,
+            "HQ": 8460,
+            "R0": 1330,
+            "R1": 426,
+            "R2": 182
+          },
+          "bones": 16,
+          "native_nla_tracks": [
+            "PAN-000057_idle",
+            "PAN-000057_attention",
+            "PAN-000057_tail_sway",
+            "PAN-000057_independent_walk",
+            "PAN-000057_independent_run",
+            "PAN-000057_natural_eat",
+            "PAN-000057_natural_drink"
+          ]
+        },
+        "PAN-000058": {
+          "triangles": {
+            "MASTER": 18898,
+            "HQ": 8454,
+            "R0": 1168,
+            "R1": 338,
+            "R2": 176
+          },
+          "bones": 16,
+          "native_nla_tracks": [
+            "PAN-000058_idle",
+            "PAN-000058_attention",
+            "PAN-000058_tail_sway",
+            "PAN-000058_independent_walk",
+            "PAN-000058_independent_run",
+            "PAN-000058_natural_eat",
+            "PAN-000058_natural_drink"
+          ]
+        }
+      }
+    }
+  },
+  "actual_pose_qa": {
+    "samples": 126,
+    "max_stretch": 1.5000016546464103,
+    "over_2x": 0
+  },
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 36,
+    "fallbacks": 8,
+    "worst_near_edge_stretch_ratio": 1.63252621773627,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "limits": "Realistic original anatomical exterior improved; individual species art only. Actual pose and Godot surface-motion checks, no physics/physical Android FPS guarantee. HQ optional; base model count unchanged."
+}

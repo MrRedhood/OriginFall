@@ -1,0 +1,386 @@
+{
+  "primary_count": 6,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000043",
+      "name": "Mossback terrapin",
+      "kind": "terrapin",
+      "scale": 0.72,
+      "triangles": {
+        "MASTER": 7232,
+        "R0": 1490,
+        "HQ": 7232,
+        "R1": 456,
+        "R2": 182
+      },
+      "native_clips": [
+        "PAN-000043_behavior",
+        "PAN-000043_independent_walk",
+        "PAN-000043_independent_run",
+        "PAN-000043_independent_swim"
+      ]
+    },
+    {
+      "id": "PAN-000044",
+      "name": "Barkshield tortoise",
+      "kind": "tortoise",
+      "scale": 0.86,
+      "triangles": {
+        "MASTER": 6624,
+        "R0": 1490,
+        "HQ": 6624,
+        "R1": 456,
+        "R2": 182
+      },
+      "native_clips": [
+        "PAN-000044_behavior",
+        "PAN-000044_independent_walk",
+        "PAN-000044_independent_run"
+      ]
+    },
+    {
+      "id": "PAN-000045",
+      "name": "Sunsail lizard",
+      "kind": "sail",
+      "scale": 0.58,
+      "triangles": {
+        "MASTER": 5224,
+        "R0": 1490,
+        "HQ": 5224,
+        "R1": 456,
+        "R2": 182
+      },
+      "native_clips": [
+        "PAN-000045_behavior",
+        "PAN-000045_independent_walk",
+        "PAN-000045_independent_run"
+      ]
+    },
+    {
+      "id": "PAN-000046",
+      "name": "Ironhide pangolin",
+      "kind": "pangolin",
+      "scale": 0.84,
+      "triangles": {
+        "MASTER": 7232,
+        "R0": 1490,
+        "HQ": 7232,
+        "R1": 455,
+        "R2": 182
+      },
+      "native_clips": [
+        "PAN-000046_behavior",
+        "PAN-000046_independent_walk",
+        "PAN-000046_independent_run"
+      ]
+    },
+    {
+      "id": "PAN-000047",
+      "name": "Ashburrow mole",
+      "kind": "mole",
+      "scale": 0.2,
+      "triangles": {
+        "MASTER": 4532,
+        "R0": 1272,
+        "HQ": 4532,
+        "R1": 456,
+        "R2": 182
+      },
+      "native_clips": [
+        "PAN-000047_behavior",
+        "PAN-000047_independent_walk",
+        "PAN-000047_independent_run"
+      ]
+    },
+    {
+      "id": "PAN-000048",
+      "name": "Echoowl",
+      "kind": "owl",
+      "scale": 0.49,
+      "triangles": {
+        "MASTER": 4668,
+        "R0": 1056,
+        "HQ": 4668,
+        "R1": 456,
+        "R2": 180
+      },
+      "native_clips": [
+        "PAN-000048_behavior",
+        "PAN-000048_peck",
+        "PAN-000048_drink",
+        "PAN-000048_wing_flight",
+        "PAN-000048_launch"
+      ]
+    }
+  ],
+  "added_gait_joints_and_native_actions": {
+    "PAN-000043": {
+      "added_bones": [
+        "front_L_upper",
+        "front_L_lower",
+        "front_L_foot",
+        "hind_L_upper",
+        "hind_L_lower",
+        "hind_L_foot",
+        "front_R_upper",
+        "front_R_lower",
+        "front_R_foot",
+        "hind_R_upper",
+        "hind_R_lower",
+        "hind_R_foot"
+      ],
+      "native_clips": [
+        "PAN-000043_independent_run",
+        "PAN-000043_independent_swim",
+        "PAN-000043_independent_walk"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000043_independent_walk",
+        "run": "PAN-000043_independent_run",
+        "swim": "PAN-000043_independent_swim",
+        "flee": "PAN-000043_independent_run"
+      }
+    },
+    "PAN-000044": {
+      "added_bones": [
+        "front_L_upper",
+        "front_L_lower",
+        "front_L_foot",
+        "hind_L_upper",
+        "hind_L_lower",
+        "hind_L_foot",
+        "front_R_upper",
+        "front_R_lower",
+        "front_R_foot",
+        "hind_R_upper",
+        "hind_R_lower",
+        "hind_R_foot"
+      ],
+      "native_clips": [
+        "PAN-000044_independent_run",
+        "PAN-000044_independent_walk"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000044_independent_walk",
+        "run": "PAN-000044_independent_run",
+        "flee": "PAN-000044_independent_run"
+      }
+    },
+    "PAN-000045": {
+      "added_bones": [
+        "front_L_upper",
+        "front_L_lower",
+        "front_L_foot",
+        "hind_L_upper",
+        "hind_L_lower",
+        "hind_L_foot",
+        "front_R_upper",
+        "front_R_lower",
+        "front_R_foot",
+        "hind_R_upper",
+        "hind_R_lower",
+        "hind_R_foot"
+      ],
+      "native_clips": [
+        "PAN-000045_independent_run",
+        "PAN-000045_independent_walk"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000045_independent_walk",
+        "run": "PAN-000045_independent_run",
+        "flee": "PAN-000045_independent_run"
+      }
+    },
+    "PAN-000046": {
+      "added_bones": [
+        "front_L_upper",
+        "front_L_lower",
+        "front_L_foot",
+        "hind_L_upper",
+        "hind_L_lower",
+        "hind_L_foot",
+        "front_R_upper",
+        "front_R_lower",
+        "front_R_foot",
+        "hind_R_upper",
+        "hind_R_lower",
+        "hind_R_foot"
+      ],
+      "native_clips": [
+        "PAN-000046_independent_run",
+        "PAN-000046_independent_walk"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000046_independent_walk",
+        "run": "PAN-000046_independent_run",
+        "flee": "PAN-000046_independent_run"
+      }
+    },
+    "PAN-000047": {
+      "added_bones": [
+        "front_L_upper",
+        "front_L_lower",
+        "front_L_foot",
+        "hind_L_upper",
+        "hind_L_lower",
+        "hind_L_foot",
+        "front_R_upper",
+        "front_R_lower",
+        "front_R_foot",
+        "hind_R_upper",
+        "hind_R_lower",
+        "hind_R_foot"
+      ],
+      "native_clips": [
+        "PAN-000047_independent_run",
+        "PAN-000047_independent_walk"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000047_independent_walk",
+        "run": "PAN-000047_independent_run",
+        "flee": "PAN-000047_independent_run"
+      }
+    },
+    "PAN-000048": {
+      "added_bones": [
+        "skull",
+        "shoulder_L",
+        "shoulder_R"
+      ],
+      "native_clips": [
+        "PAN-000048_drink",
+        "PAN-000048_launch",
+        "PAN-000048_peck",
+        "PAN-000048_wing_flight"
+      ],
+      "action_mapping": {
+        "eat": "PAN-000048_peck",
+        "drink": "PAN-000048_drink",
+        "fly": "PAN-000048_wing_flight",
+        "flee": "PAN-000048_launch"
+      }
+    }
+  },
+  "geometry_validation": {
+    "mobile_sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0",
+    "hq_sha256": "7f7a6f3d1938d9a4251680a21def0e4060dd228210e83d0f510a6e4c89b879fc",
+    "canonical_bind_rest_unchanged": true,
+    "zero_degenerate": true,
+    "reopened_source": {
+      "blender": "4.3.2",
+      "id_count": 6,
+      "meshes": 30,
+      "packed_images": 4,
+      "detail": {
+        "PAN-000043": {
+          "triangles": {
+            "MASTER": 7232,
+            "HQ": 7232,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "PAN-000043_behavior",
+            "PAN-000043_independent_walk",
+            "PAN-000043_independent_run",
+            "PAN-000043_independent_swim"
+          ]
+        },
+        "PAN-000044": {
+          "triangles": {
+            "MASTER": 6624,
+            "HQ": 6624,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "PAN-000044_behavior",
+            "PAN-000044_independent_walk",
+            "PAN-000044_independent_run"
+          ]
+        },
+        "PAN-000045": {
+          "triangles": {
+            "MASTER": 5224,
+            "HQ": 5224,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "PAN-000045_behavior",
+            "PAN-000045_independent_walk",
+            "PAN-000045_independent_run"
+          ]
+        },
+        "PAN-000046": {
+          "triangles": {
+            "MASTER": 7232,
+            "HQ": 7232,
+            "R0": 1490,
+            "R1": 455,
+            "R2": 182
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "PAN-000046_behavior",
+            "PAN-000046_independent_walk",
+            "PAN-000046_independent_run"
+          ]
+        },
+        "PAN-000047": {
+          "triangles": {
+            "MASTER": 4532,
+            "HQ": 4532,
+            "R0": 1272,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "PAN-000047_behavior",
+            "PAN-000047_independent_walk",
+            "PAN-000047_independent_run"
+          ]
+        },
+        "PAN-000048": {
+          "triangles": {
+            "MASTER": 4668,
+            "HQ": 4668,
+            "R0": 1056,
+            "R1": 456,
+            "R2": 180
+          },
+          "bones": 8,
+          "native_nla_tracks": [
+            "PAN-000048_behavior",
+            "PAN-000048_peck",
+            "PAN-000048_drink",
+            "PAN-000048_wing_flight",
+            "PAN-000048_launch"
+          ]
+        }
+      }
+    }
+  },
+  "actual_pose_qa": {
+    "samples": 189,
+    "max_stretch": 1.5936241349818836,
+    "over_2x": 0
+  },
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 108,
+    "fallbacks": 24,
+    "worst_near_edge_stretch_ratio": 1.90459914054873,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "limits": "Realistic original anatomical exterior improved; individual species art only. Actual pose and Godot surface-motion checks, no physics/physical Android FPS guarantee. HQ optional; base model count unchanged."
+}

@@ -1,0 +1,22 @@
+{
+  "reconstruct_to": "Priority_Wetland_001_REALISTIC.blend",
+  "size": 10163130,
+  "sha256": "4dbeea35e48edc1d724ee5e7c23e2ed01802392f7d99bc9c6a04ff9074b169ce",
+  "parts": [
+    {
+      "path": "Priority_Wetland_001_REALISTIC.blend.part01",
+      "size": 3400000,
+      "sha256": "8e7dd6d2a660e7f6092f47ac45492bcb39a5b2001e9a8148e15241407bb0523b"
+    },
+    {
+      "path": "Priority_Wetland_001_REALISTIC.blend.part02",
+      "size": 3400000,
+      "sha256": "f34d5e1f569b8a1e8333f8b7437f308ab51598866c2c78ec41f61f53c4ed6b20"
+    },
+    {
+      "path": "Priority_Wetland_001_REALISTIC.blend.part03",
+      "size": 3363130,
+      "sha256": "2fe281c25e27b7998973bfa82ef9c8b436fd98208ea1deac5c829b9008d78fdf"
+    }
+  ]
+}

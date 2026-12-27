@@ -1,0 +1,434 @@
+[
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0000065632282094,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.000004113972381,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.00000442230244,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0000060116986766,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0000075598507518,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0000062674441863,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.000003839462503,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_swim",
+    "frame": 1,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.015025313815371,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_swim",
+    "frame": 6,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.017601954711435,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_swim",
+    "frame": 10,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0150918747582214,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_swim",
+    "frame": 14,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0125919213522798,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_swim",
+    "frame": 19,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0150267090766234,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_swim",
+    "frame": 24,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0176679228756496,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_swim",
+    "frame": 28,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0150857732464638,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_swim",
+    "frame": 32,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.012592263347006,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_swim",
+    "frame": 37,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.015025313815371,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_fast_swim",
+    "frame": 1,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0231733671855554,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_fast_swim",
+    "frame": 4,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0270369594575846,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_fast_swim",
+    "frame": 7,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0231534442284096,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_fast_swim",
+    "frame": 10,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.019661786726351,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_fast_swim",
+    "frame": 13,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.023173086717113,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_fast_swim",
+    "frame": 16,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.026454932953557,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_fast_swim",
+    "frame": 19,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0231539059666088,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_fast_swim",
+    "frame": 22,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0196676217921679,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000059",
+    "clip": "PAN-000059_natural_fast_swim",
+    "frame": 25,
+    "edge_cutoff_m": 0.004716501384973526,
+    "peak_ratio": 1.0231733671855554,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000063766898053,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000042707226122,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000071515957807,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000069475005613,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000086305491713,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000057903144297,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000064862295581,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_flight",
+    "frame": 1,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000057194983722,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_flight",
+    "frame": 4,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000024707502977,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_flight",
+    "frame": 7,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000055638651038,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_flight",
+    "frame": 10,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000034842586705,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_flight",
+    "frame": 13,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000054906655387,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_flight",
+    "frame": 16,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000044330216804,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_flight",
+    "frame": 19,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000036644581596,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_flight",
+    "frame": 22,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000057938667348,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_flight",
+    "frame": 25,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000057194983722,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_fast_flight",
+    "frame": 1,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000057194983722,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_fast_flight",
+    "frame": 4,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000050290567102,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_fast_flight",
+    "frame": 6,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000037812503841,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_fast_flight",
+    "frame": 8,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000057155955195,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_fast_flight",
+    "frame": 11,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000055624630977,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_fast_flight",
+    "frame": 14,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000048618092339,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_fast_flight",
+    "frame": 16,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.000004978186689,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_fast_flight",
+    "frame": 18,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000043401764047,
+    "over_2x": 0
+  },
+  {
+    "id": "PAN-000060",
+    "clip": "PAN-000060_natural_fast_flight",
+    "frame": 21,
+    "edge_cutoff_m": 0.00047655005939304827,
+    "peak_ratio": 1.0000057194983722,
+    "over_2x": 0
+  }
+]

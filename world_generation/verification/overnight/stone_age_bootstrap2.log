@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STONE_AGE_BOOTSTRAP checks=25 failures=0 hearth=BUILD-00000001 actual_reed_sites=4 stock={ "alluvial_clay": 17, "common_reed_culm": 4, "common_reed_fiber": 1, "common_reed_thatch": 10, "oak_branch": 6, "river_gravel": 10, "river_pebble": 6 } day=4

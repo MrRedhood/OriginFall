@@ -46,14 +46,22 @@ func _run()->void:
 	var c=scene.workshop.construction
 	var context:Dictionary=scene._workshop_context()
 	var site:Dictionary={}
-	# Only a deterministic, actual suitable land sample can be used by fixture.
+	# The finite tree just harvested is an actual candidate. Wait for the
+	# same asynchronous survey used by the player; never bypass its gate.
+	var candidates:Array=[]
+	if scene.workshop.gathering.receipts.size()==1:
+		var receipt:Dictionary=scene.workshop.gathering.receipts.values()[0]
+		var loc:Dictionary=scene.living.ecology.plant_locations.get(receipt.source_id,{})
+		if not loc.is_empty():candidates.append([loc.lat,loc.lon])
 	for x in range(-8,9):
-		for z in range(-8,9):
-			var ll:Array=scene.world.geodesic(scene.world.anchor_lat,scene.world.anchor_lon,x*12.0,z*12.0)
-			var q:Dictionary=c.assess("BLD-000001",ll[0],ll[1],0,Session.TECHS,Session.ERA)
-			if q.get("ok",false) and q.get("result")!="prohibited":
-				site={"lat":ll[0],"lon":ll[1]};break
-		if not site.is_empty():break
+		for z in range(-8,9):candidates.append(scene.world.geodesic(scene.world.anchor_lat,scene.world.anchor_lon,x*12.0,z*12.0))
+	for ll in candidates:
+		var q:Dictionary=c.assess("BLD-000001",ll[0],ll[1],0,Session.TECHS,Session.ERA)
+		var survey_deadline:=Time.get_ticks_msec()+3000
+		while q.get("reason")=="site_clearance_unavailable" and str(q.get("vegetation",{}).get("reason","")).begins_with("Preparing") and Time.get_ticks_msec()<survey_deadline:
+			await create_timer(.03).timeout
+			q=c.assess("BLD-000001",ll[0],ll[1],0,Session.TECHS,Session.ERA)
+		if q.get("ok",false) and q.get("result")!="prohibited":site={"lat":ll[0],"lon":ll[1]};break
 	check(not site.is_empty(),"Real atlas supports a shelter placement")
 	if site.is_empty():scene.queue_free();quit(1);return
 	var d:Dictionary=c.definition("BLD-000001")

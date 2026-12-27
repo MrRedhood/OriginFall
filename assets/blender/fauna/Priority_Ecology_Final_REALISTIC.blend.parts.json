@@ -1,0 +1,22 @@
+{
+  "reconstruct_to": "Priority_Ecology_Final_REALISTIC.blend",
+  "size": 9646461,
+  "sha256": "cfd495efefcbfe48f6ba41ef70eae3db2ee27a1a612dcf7b769766f78df464ea",
+  "parts": [
+    {
+      "path": "Priority_Ecology_Final_REALISTIC.blend.part01",
+      "size": 3400000,
+      "sha256": "5bff3e8275c0228b407497ec2c523689dced28411383ab6136a51a24d782153c"
+    },
+    {
+      "path": "Priority_Ecology_Final_REALISTIC.blend.part02",
+      "size": 3400000,
+      "sha256": "b3baaacfce9518052abbd8170b803f2e0e00426268a20b3b41c8338c96fc639a"
+    },
+    {
+      "path": "Priority_Ecology_Final_REALISTIC.blend.part03",
+      "size": 2846461,
+      "sha256": "6c62ef2b40d2ee8fc856d4b7b54ed15dddf14773f89aa130512c2c01ac89427f"
+    }
+  ]
+}

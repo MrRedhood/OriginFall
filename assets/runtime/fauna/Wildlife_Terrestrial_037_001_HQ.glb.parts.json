@@ -1,17 +1,17 @@
 {
   "reconstruct_to": "Wildlife_Terrestrial_037_001_HQ.glb",
   "size": 12757784,
-  "sha256": "514af7a48f2b5d179f77103adce4af2c59002c36b11336fe943a6a393a25120b",
+  "sha256": "f8d29db8f7a53c91a8d113357d4d84ba2e06a4bb06bff6729ec2b12225a7ad96",
   "parts": [
     {
       "path": "Wildlife_Terrestrial_037_001_HQ.glb.part01",
       "size": 6291456,
-      "sha256": "a33de749ec3cc56232606c197e4ad34b899e31a39f4fe760ea1300776e262d2e"
+      "sha256": "6b3f385290cd41a8fe8d504407a2e7c3186877a58a2c39bfa5e34aa6418d2fb7"
     },
     {
       "path": "Wildlife_Terrestrial_037_001_HQ.glb.part02",
       "size": 6291456,
-      "sha256": "ed4cfa4a16307b3587975bdee7882a31fdf541a4818f23fa6168e7a057d4369c"
+      "sha256": "7497d4bb168e93ca8bfe8e3e440a16bc50b323382fdbb0ff7ddebbf5ba70e646"
     },
     {
       "path": "Wildlife_Terrestrial_037_001_HQ.glb.part03",
@@ -20,5 +20,5 @@
     }
   ],
   "verified_byte_identical_reconstruction": true,
-  "note": "Exact revised optional high-detail GLB. The direct historical HQ file is archival and must not be selected for this revision; reconstruct these parts first into the logical HQ filename for staging/use."
+  "note": "Use exact revised parts; any older direct/parts copy is archival."
 }

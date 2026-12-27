@@ -1,0 +1,148 @@
+extends SceneTree
+const Controller=preload("res://game/ui/world_menu_controller.tscn")
+var checks:=0
+var failures:=0
+func ck(ok:bool,label:String)->void:
+	checks+=1
+	if not ok:failures+=1;push_error(label)
+func _initialize()->void:call_deferred("_run")
+func touch(index:int,position:Vector2,pressed:bool,cancelled:bool=false)->void:
+	var e:=InputEventScreenTouch.new();e.index=index;e.position=position;e.pressed=pressed;e.canceled=cancelled;e.device=0
+	Input.parse_input_event(e)
+func drag(index:int,position:Vector2,relative:Vector2)->void:
+	var e:=InputEventScreenDrag.new();e.index=index;e.position=position;e.relative=relative;e.device=0
+	Input.parse_input_event(e)
+func mouse(position:Vector2,pressed:bool,button:int=MOUSE_BUTTON_LEFT,device:int=0)->void:
+	var e:=InputEventMouseButton.new();e.position=position;e.global_position=position;e.pressed=pressed;e.button_index=button;e.device=device
+	Input.parse_input_event(e)
+func motion(position:Vector2,relative:Vector2)->void:
+	var e:=InputEventMouseMotion.new();e.position=position;e.global_position=position;e.relative=relative;e.button_mask=MOUSE_BUTTON_MASK_LEFT;e.device=0
+	Input.parse_input_event(e)
+func wait_world(menu)->bool:
+	var end:=Time.get_ticks_msec()+150000
+	while Time.get_ticks_msec()<end:
+		var sc=menu.world
+		if sc!=null and sc.living!=null and sc.living.ready_for_life and sc.workshop.ready and sc.living.focus_job==null:return true
+		await create_timer(.05).timeout
+	return false
+func _real_visible_hit(sc)->Dictionary:
+	var deadline:=Time.get_ticks_msec()+25000
+	while Time.get_ticks_msec()<deadline:
+		for c in sc._inspect_candidates():
+			var center:Vector3=c.transform*c.bounds.get_center()
+			if sc.camera.is_position_behind(center):continue
+			var screen:Vector2=sc.camera.unproject_position(center)
+			if screen.x<180 or screen.x>750 or screen.y<230 or screen.y>550:continue
+			var profile:Dictionary=sc.inspect_screen(screen)
+			if not profile.is_empty() and not str(profile.get("instance_id","")).is_empty():return {"pos":screen,"id":profile.instance_id}
+		await create_timer(.1).timeout
+	return {}
+func _run()->void:
+	Input.use_accumulated_input=false
+	root.size=Vector2i(960,600);await process_frame
+	var menu=Controller.instantiate();root.add_child(menu);await process_frame
+	menu.menu.find_child("PlayButton",true,false).pressed.emit()
+	var seed:LineEdit=menu.menu.find_child("WorldSeed",true,false);seed.text="20261227";seed.text_changed.emit(seed.text)
+	menu.menu.find_child("StartNewButton",true,false).pressed.emit()
+	ck(await wait_world(menu),"actual reference world launches")
+	if menu.world==null:quit(1);return
+	var sc=menu.world;sc.living.game_speed=0.0
+	ck(root.size==Vector2i(960,600) and Input.emulate_mouse_from_touch,"960x600 headless window with real GUI mouse emulation enabled")
+	var start:=Vector2(300,470);var target0:Vector3=sc.target
+	var picks:int=sc.last_pick_ms
+	var p0:Dictionary=sc.workshop.production.snapshot()
+	# A real fresh touch accepted via viewport event dispatch, not direct method call.
+	touch(0,start,true);ck(sc._camera_gestures.accepted.has(0),"one world finger accepted")
+	touch(0,start+Vector2(2,1),false);ck(sc.last_pick_ms>picks,"single short tap invokes profile picker")
+	await process_frame;await process_frame
+	if sc.profile_panel.visible:sc.profile_panel.close_profile()
+	var visible:=await _real_visible_hit(sc)
+	ck(not visible.is_empty(),"actual imported world mesh can be picked")
+	if not visible.is_empty():
+		await create_timer(.11).timeout
+		touch(0,visible.pos,true);touch(0,visible.pos,false)
+		ck(sc.profile_panel.visible and sc.selected_natural_id==visible.id,"single finger opens actual selected asset profile")
+		print("ACTUAL_TOUCH_SELECTION ",visible.id)
+		if sc.profile_panel.visible:sc.profile_panel.close_profile()
+	picks=sc.last_pick_ms;target0=sc.target
+	# One finger drag: sub-slop has no movement, then pan and return to start must never tap.
+	touch(0,start,true);drag(0,start+Vector2(4,2),Vector2(4,2));ck(sc.target==target0,"tap jitter does not pan")
+	drag(0,start+Vector2(70,20),Vector2(66,18));ck(sc.target.distance_to(target0)>10 and sc._camera_input_dirty,"drag pans and queues one camera refresh")
+	var camera_before:Vector3=sc.camera.position
+	drag(0,start+Vector2(100,20),Vector2(30,0));ck(sc.camera.position==camera_before,"multiple packets do not repeatedly rebuild camera")
+	await process_frame;await process_frame;ck(not sc._camera_input_dirty and sc.camera.position!=camera_before,"real process flushes coalesced camera refresh")
+	drag(0,start,Vector2(-100,-20));touch(0,start,false);ck(sc.last_pick_ms==picks,"drag returning to press location cannot tap")
+	await process_frame;await process_frame
+	# Two-finger pinch/change centroid, release order differs. No later leftover finger tap.
+	var left:=Vector2(260,410);var right:=Vector2(460,410)
+	var zoom0:float=sc.zoom;target0=sc.target;picks=sc.last_pick_ms
+	touch(1,left,true);touch(2,right,true);ck(sc._camera_gestures.accepted.size()==2,"two distinct world fingers tracked")
+	drag(1,left-Vector2(45,0),Vector2(-45,0));drag(2,right+Vector2(45,0),Vector2(45,0))
+	ck(sc.zoom<zoom0*.85 and sc.zoom>35,"real two-finger outward pinch zooms in")
+	var pinched:float=sc.zoom
+	var center_target:Vector3=sc.target
+	drag(1,left-Vector2(45,0)+Vector2(30,40),Vector2(30,40));drag(2,right+Vector2(45,0)+Vector2(30,40),Vector2(30,40))
+	ck(sc.target.distance_to(center_target)>5 and absf(sc.zoom-pinched)<.001,"parallel two-finger move pans centroid without net zoom")
+	touch(2,right+Vector2(75,40),false);var remaining_target:Vector3=sc.target
+	drag(1,left-Vector2(15,-40)+Vector2(15,0),Vector2(15,0));ck(sc.target.distance_to(remaining_target)<30,"remaining finger resumes without baseline jump")
+	touch(1,left+Vector2(0,40),false);ck(sc.last_pick_ms==picks,"pinch and leftover release never select asset")
+	await process_frame;await process_frame
+	# Mere second contact (even without movement) also cancels tap.
+	touch(0,start,true);touch(3,start+Vector2(130,0),true);touch(3,start+Vector2(130,0),false);touch(0,start,false);ck(sc.last_pick_ms==picks,"second stationary finger suppresses tap")
+	# Canceled contact is never a tap, even with stationary coordinates.
+	touch(0,start,true);touch(0,start,false,true);ck(sc.last_pick_ms==picks,"canceled touch cannot select")
+	await process_frame;await process_frame
+	# Real GUI takes precedence, including ordinary button hit. Explicit
+	# emulated mouse events belong to GUI and not scene (Godot's native emulation).
+	var button_pos:Vector2=sc.workshop_button.get_global_rect().get_center()
+	var gui_target:Vector3=sc.target
+	
+	touch(0,button_pos,true);ck(not sc._camera_gestures.accepted.has(0),"actual UI button touch not accepted by world")
+	touch(0,button_pos,false)
+	await process_frame;await process_frame
+	ck(sc.construction_panel.visible and sc.target==gui_target and sc.last_pick_ms==picks,"real touch opens Build UI without world pan/pick")
+	# UI consumes release/crossing, tracked world touch cannot get stuck.
+	touch(0,start,true);touch(0,button_pos,false);await process_frame
+	ck(sc._camera_gestures.accepted.is_empty() and sc.last_pick_ms==picks,"release over GUI disarms world without click")
+	if sc.construction_panel.visible:sc.construction_panel.hide()
+	# A second finger beginning over a real UI button blocks a latent world tap
+	# but must not be admitted to the world pinch/pan gesture.
+	picks=sc.last_pick_ms;target0=sc.target
+	touch(0,start,true);touch(1,button_pos,true)
+	ck(sc._camera_gestures.raw.size()==2 and sc._camera_gestures.accepted.size()==1,"UI-owned second touch excluded from world gesture")
+	drag(0,start+Vector2(50,0),Vector2(50,0));ck(sc.target==target0,"world pan suppressed while second finger belongs to UI")
+	touch(1,button_pos,false);touch(0,start+Vector2(50,0),false);ck(sc.last_pick_ms==picks,"UI second finger suppresses latent tap")
+	await process_frame;await process_frame
+	if sc.construction_panel.visible:sc.construction_panel.hide()
+	# A third world finger disarms pinch until exactly two valid contacts remain.
+	var three_target:Vector3=sc.target;var three_zoom:float=sc.zoom
+	touch(0,left,true);touch(1,right,true);touch(2,start,true)
+	drag(0,left+Vector2(50,0),Vector2(50,0));ck(sc.target==three_target and sc.zoom==three_zoom,"three world fingers do not create unstable pinch")
+	var raw_mag:=InputEventMagnifyGesture.new();raw_mag.factor=2.0;raw_mag.position=start;raw_mag.device=0;Input.parse_input_event(raw_mag);ck(sc.zoom==three_zoom,"native magnify cannot double-apply raw touch gesture")
+	touch(2,start,false);touch(1,right,false);touch(0,left+Vector2(50,0),false);ck(sc.last_pick_ms==picks,"three-finger sequence never selects")
+	# Desktop events continue to work; emulated touch mouse cannot generate second pick.
+	await create_timer(.11).timeout
+	picks=sc.last_pick_ms
+	mouse(start,true,MOUSE_BUTTON_LEFT,InputEvent.DEVICE_ID_EMULATION);mouse(start,false,MOUSE_BUTTON_LEFT,InputEvent.DEVICE_ID_EMULATION);ck(sc.last_pick_ms==picks,"emulated mouse duplicate ignored")
+	mouse(start,true);mouse(start,false);ck(sc.last_pick_ms>picks,"desktop mouse click preserved")
+	if sc.profile_panel.visible:sc.profile_panel.close_profile()
+	picks=sc.last_pick_ms;target0=sc.target
+	mouse(start,true);motion(start+Vector2(50,20),Vector2(50,20));mouse(start+Vector2(50,20),false);ck(sc.target.distance_to(target0)>5 and sc.last_pick_ms==picks,"desktop drag pans without selection")
+	zoom0=sc.zoom;mouse(start,true,MOUSE_BUTTON_WHEEL_UP);ck(sc.zoom<zoom0,"desktop scroll wheel zoom preserved")
+	var z:float=sc.zoom;var mag:=InputEventMagnifyGesture.new();mag.position=start;mag.factor=.5;mag.device=0;Input.parse_input_event(mag);ck(sc.zoom>z,"native magnify without raw contacts works")
+	await process_frame;await process_frame
+	# External focus-loss notification resets an in-progress gesture.
+	touch(0,start,true);sc.notification(NOTIFICATION_APPLICATION_FOCUS_OUT);touch(0,start,false);await process_frame
+	ck(sc._camera_gestures.accepted.is_empty() and sc.last_pick_ms==picks,"focus loss cancels touch gesture")
+	# Render-local rebase uses existing geodesic path. Live touch keeps accepted baseline.
+	sc.target.x=9999.0;var old_anchor:=[sc.world.anchor_lat,sc.world.anchor_lon]
+	touch(0,start,true);drag(0,start-Vector2(100,0),Vector2(-100,0));var expected:Array=sc.world.geodesic(old_anchor[0],old_anchor[1],sc.target.x,-sc.target.z)
+	await process_frame;await process_frame
+	ck(absf(sc.world.anchor_lat-expected[0])<1e-10 and absf(sc.world.anchor_lon-expected[1])<1e-10 and absf(sc.target.x)<.001,"actual scene geodesic rebase preserves global camera location")
+	ck(sc._camera_gestures.accepted.has(0),"rebase preserves ongoing pointer membership")
+	touch(0,start-Vector2(100,0),false);ck(sc.last_pick_ms==picks,"rebase drag cannot select")
+	ck(sc.workshop.production.snapshot()==p0 and sc.workshop.construction.list_instances().is_empty(),"camera gestures never change stocks or construction")
+	sc.world_return.emit();await process_frame;await process_frame;ck(menu.world==null and menu.menu.visible,"normal menu teardown")
+	menu.queue_free();await process_frame
+	print("REAL_CAMERA_GESTURES checks=",checks," failures=",failures)
+	quit(1 if failures else 0)

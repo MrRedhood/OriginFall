@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult",
+  "runtime_path": "assets/runtime/fauna/Priority_Ecology_001.glb",
+  "old_mobile_sha256": "e0e97749ff1a7d3e91d251c52a26b9eb6ae6bc9a04bdf172f740559001313be0",
+  "new_mobile_sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Priority_Ecology_001_HQ.glb",
+  "HQ_sha256": "5dd4e31256e9fb1ce373ff303d63a5309064e878bc7395bb5af7405b3229d036",
+  "source": "assets/blender/fauna/Priority_Ecology_001_REALISTIC.blend.parts.json",
+  "source_sha256": "f4c556692ddee611e0f7d73cf30cd0414d3e27ec5b45602d2d0b940df805f5d1",
+  "affected_ids": [
+    "PAN-000028",
+    "PAN-000029",
+    "PAN-000030",
+    "PAN-000031",
+    "PAN-000032",
+    "PAN-000033",
+    "PAN-000034"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": false,
+  "per_id": {
+    "PAN-000028": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_R",
+        "fish_0_body",
+        "fish_0_tail",
+        "fish_1_body",
+        "fish_1_tail",
+        "fish_2_body",
+        "fish_2_tail",
+        "fish_3_body",
+        "fish_3_tail",
+        "fish_4_body",
+        "fish_4_tail"
+      ],
+      "added_bones": [
+        "fish_0_body",
+        "fish_0_tail",
+        "fish_1_body",
+        "fish_1_tail",
+        "fish_2_body",
+        "fish_2_tail",
+        "fish_3_body",
+        "fish_3_tail",
+        "fish_4_body",
+        "fish_4_tail"
+      ],
+      "added_native_clips": [
+        "PAN-000028_natural_fast_swim",
+        "PAN-000028_natural_swim"
+      ],
+      "action_overrides": {
+        "swim": {
+          "kind": "native",
+          "clip": "PAN-000028_natural_swim"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "PAN-000028_natural_fast_swim"
+        }
+      }
+    },
+    "PAN-000029": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_R"
+      ],
+      "added_bones": [],
+      "added_native_clips": [
+        "PAN-000029_natural_fast_swim",
+        "PAN-000029_natural_swim"
+      ],
+      "action_overrides": {
+        "swim": {
+          "kind": "native",
+          "clip": "PAN-000029_natural_swim"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "PAN-000029_natural_fast_swim"
+        }
+      }
+    },
+    "PAN-000030": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_L_3_upper",
+        "leg_L_3_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower",
+        "leg_R_3_upper",
+        "leg_R_3_lower"
+      ],
+      "added_bones": [
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_L_3_upper",
+        "leg_L_3_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower",
+        "leg_R_3_upper",
+        "leg_R_3_lower"
+      ],
+      "added_native_clips": [
+        "PAN-000030_natural_run",
+        "PAN-000030_natural_walk"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "PAN-000030_natural_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "PAN-000030_natural_run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "PAN-000030_natural_run"
+        }
+      }
+    },
+    "PAN-000031": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_R",
+        "hindwing_L",
+        "hindwing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower"
+      ],
+      "added_bones": [
+        "hindwing_L",
+        "hindwing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower"
+      ],
+      "added_native_clips": [
+        "PAN-000031_natural_fast_flight",
+        "PAN-000031_natural_flight"
+      ],
+      "action_overrides": {
+        "fly": {
+          "kind": "native",
+          "clip": "PAN-000031_natural_flight"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "PAN-000031_natural_fast_flight"
+        }
+      }
+    },
+    "PAN-000032": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower"
+      ],
+      "added_bones": [
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower"
+      ],
+      "added_native_clips": [
+        "PAN-000032_natural_run",
+        "PAN-000032_natural_walk"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "PAN-000032_natural_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "PAN-000032_natural_run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "PAN-000032_natural_run"
+        }
+      }
+    },
+    "PAN-000033": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower"
+      ],
+      "added_bones": [
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower"
+      ],
+      "added_native_clips": [
+        "PAN-000033_natural_run",
+        "PAN-000033_natural_walk"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "PAN-000033_natural_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "PAN-000033_natural_run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "PAN-000033_natural_run"
+        }
+      }
+    },
+    "PAN-000034": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_R",
+        "hindwing_L",
+        "hindwing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower"
+      ],
+      "added_bones": [
+        "hindwing_L",
+        "hindwing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower"
+      ],
+      "added_native_clips": [
+        "PAN-000034_natural_fast_flight",
+        "PAN-000034_natural_flight"
+      ],
+      "action_overrides": {
+        "fly": {
+          "kind": "native",
+          "clip": "PAN-000034_natural_flight"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "PAN-000034_natural_fast_flight"
+        }
+      }
+    }
+  },
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

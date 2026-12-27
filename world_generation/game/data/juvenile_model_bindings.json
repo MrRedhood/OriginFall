@@ -2380,12 +2380,12 @@
         "nurse": {
           "kind": "native",
           "clip": "nurse",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded parent-linked reserve care"
         },
         "play": {
           "kind": "native",
           "clip": "juvenile_play",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded deterministic age play"
         }
       },
       "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
@@ -2516,12 +2516,12 @@
         "nurse": {
           "kind": "native",
           "clip": "nurse",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded parent-linked reserve care"
         },
         "play": {
           "kind": "native",
           "clip": "juvenile_play",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded deterministic age play"
         }
       },
       "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
@@ -2654,12 +2654,12 @@
         "nurse": {
           "kind": "native",
           "clip": "nurse",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded parent-linked reserve care"
         },
         "play": {
           "kind": "native",
           "clip": "juvenile_play",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded deterministic age play"
         }
       },
       "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
@@ -2791,12 +2791,12 @@
         "nurse": {
           "kind": "native",
           "clip": "nurse",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded parent-linked reserve care"
         },
         "play": {
           "kind": "native",
           "clip": "juvenile_play",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded deterministic age play"
         }
       },
       "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
@@ -2933,12 +2933,12 @@
         "nurse": {
           "kind": "native",
           "clip": "nurse",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded parent-linked reserve care"
         },
         "play": {
           "kind": "native",
           "clip": "juvenile_play",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded deterministic age play"
         }
       },
       "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
@@ -3070,12 +3070,12 @@
         "nurse": {
           "kind": "native",
           "clip": "nurse",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded parent-linked reserve care"
         },
         "play": {
           "kind": "native",
           "clip": "juvenile_play",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded deterministic age play"
         }
       },
       "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
@@ -3210,12 +3210,12 @@
         "nurse": {
           "kind": "native",
           "clip": "nurse",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded parent-linked reserve care"
         },
         "play": {
           "kind": "native",
           "clip": "juvenile_play",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded deterministic age play"
         }
       },
       "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
@@ -3350,12 +3350,12 @@
         "nurse": {
           "kind": "native",
           "clip": "nurse",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded parent-linked reserve care"
         },
         "play": {
           "kind": "native",
           "clip": "juvenile_play",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded deterministic age play"
         }
       },
       "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
@@ -3487,12 +3487,12 @@
         "nurse": {
           "kind": "native",
           "clip": "nurse",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded parent-linked reserve care"
         },
         "play": {
           "kind": "native",
           "clip": "juvenile_play",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded deterministic age play"
         }
       },
       "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
@@ -3625,12 +3625,12 @@
         "nurse": {
           "kind": "native",
           "clip": "nurse",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded parent-linked reserve care"
         },
         "play": {
           "kind": "native",
           "clip": "juvenile_play",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded deterministic age play"
         }
       },
       "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
@@ -3762,12 +3762,12 @@
         "nurse": {
           "kind": "native",
           "clip": "nurse",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded parent-linked reserve care"
         },
         "play": {
           "kind": "native",
           "clip": "juvenile_play",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded deterministic age play"
         }
       },
       "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
@@ -3898,12 +3898,12 @@
         "nurse": {
           "kind": "native",
           "clip": "nurse",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded parent-linked reserve care"
         },
         "play": {
           "kind": "native",
           "clip": "juvenile_play",
-          "scheduling": "not yet scheduled by ecology"
+          "scheduling": "scheduled by bounded deterministic age play"
         }
       },
       "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",

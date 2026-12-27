@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult",
+  "runtime_path": "assets/runtime/fauna/Priority_Ecology_Final.glb",
+  "old_mobile_sha256": "871d69c4891c84697c7663188757f621300509433fb7a9ea461d7810d0a2487e",
+  "new_mobile_sha256": "9839c3396e341366f23edf19e2c50b4e072cbc94a7929327210f77008207771d",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Priority_Ecology_Final_HQ.glb",
+  "HQ_sha256": "ae52a84acff1a57637ccef8197cb3cf95d6ee727fa914756e63314d875948ff2",
+  "source": "assets/blender/fauna/Priority_Ecology_Final_REALISTIC.blend.parts.json",
+  "source_sha256": "cfd495efefcbfe48f6ba41ef70eae3db2ee27a1a612dcf7b769766f78df464ea",
+  "affected_ids": [
+    "PAN-000059",
+    "PAN-000060"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": false,
+  "per_id": {
+    "PAN-000059": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_R",
+        "fish_0_body",
+        "fish_0_tail",
+        "fish_1_body",
+        "fish_1_tail",
+        "fish_2_body",
+        "fish_2_tail",
+        "fish_3_body",
+        "fish_3_tail",
+        "fish_4_body",
+        "fish_4_tail"
+      ],
+      "added_bones": [
+        "fish_0_body",
+        "fish_0_tail",
+        "fish_1_body",
+        "fish_1_tail",
+        "fish_2_body",
+        "fish_2_tail",
+        "fish_3_body",
+        "fish_3_tail",
+        "fish_4_body",
+        "fish_4_tail"
+      ],
+      "added_native_clips": [
+        "PAN-000059_natural_fast_swim",
+        "PAN-000059_natural_swim"
+      ],
+      "action_overrides": {
+        "swim": {
+          "kind": "native",
+          "clip": "PAN-000059_natural_swim"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "PAN-000059_natural_fast_swim"
+        }
+      }
+    },
+    "PAN-000060": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_R",
+        "bee_0_body",
+        "bee_0_wing_L",
+        "bee_0_wing_R",
+        "bee_1_body",
+        "bee_1_wing_L",
+        "bee_1_wing_R",
+        "bee_2_body",
+        "bee_2_wing_L",
+        "bee_2_wing_R"
+      ],
+      "added_bones": [
+        "bee_0_body",
+        "bee_0_wing_L",
+        "bee_0_wing_R",
+        "bee_1_body",
+        "bee_1_wing_L",
+        "bee_1_wing_R",
+        "bee_2_body",
+        "bee_2_wing_L",
+        "bee_2_wing_R"
+      ],
+      "added_native_clips": [
+        "PAN-000060_natural_fast_flight",
+        "PAN-000060_natural_flight"
+      ],
+      "action_overrides": {
+        "fly": {
+          "kind": "native",
+          "clip": "PAN-000060_natural_flight"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "PAN-000060_natural_fast_flight"
+        }
+      }
+    }
+  },
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

@@ -47,6 +47,22 @@ var fast_order:Array=[]
 var fast_cursor:=0
 var fast_fraction:=1.0
 var profile_digest:=""
+# Provisional game balance, not zoological weaning predictions. Only actual
+# mother-linked offspring with dedicated verified nursing/play art qualify.
+const CARE_WINDOWS={"wild_9":365,"wild_10":180,"wild_16":120,"wild_17":180,"wild_18":180,"wild_19":300,"wild_20":240,"wild_21":240,"wild_22":180,"wild_23":90,"wild_24":120,"wild_27":150}
+const CARE_CHILD_FOOD:=90
+const CARE_CHILD_WATER:=72
+const CARE_MOTHER_FOOD:=144
+const CARE_MOTHER_WATER:=108
+const CARE_RESERVE_FOOD:=565
+const CARE_RESERVE_WATER:=580
+const CARE_MAX_TOTAL:=9007199254740991
+var care_models:Dictionary={}
+var care_totals:Dictionary=_empty_care_totals()
+
+func _empty_care_totals()->Dictionary:
+	return {"food_relief":0,"water_relief":0,"food_cost":0,"water_cost":0,"nursing_events":0,"play_events":0}
+
 
 func initialize(w,plant_engine=null,life_engine=null,synthetic:bool=false)->bool:
 	world=w;plants=plant_engine;lifecycle=life_engine if life_engine!=null else LifecycleModule.new();test_mode=synthetic
@@ -58,6 +74,7 @@ func initialize(w,plant_engine=null,life_engine=null,synthetic:bool=false)->bool
 	var variants=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/juvenile_model_bindings.json")) if FileAccess.file_exists("res://game/data/juvenile_model_bindings.json") else {}
 	if profiles.size()!=156:return false
 	var variant_records:Dictionary=variants.get("variants",{}) if variants is Dictionary else {}
+	care_models.clear()
 	if FileAccess.file_exists("res://game/data/juvenile_growth_scales.json"):
 		var scales=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/juvenile_growth_scales.json"))
 		if scales is Dictionary:juvenile_growth=scales.get("models",{})
@@ -69,6 +86,9 @@ func initialize(w,plant_engine=null,life_engine=null,synthetic:bool=false)->bool
 		var baby:Dictionary=profiles[adult].duplicate(true);baby.id=model_id;baby.model_stage="juvenile"
 		data.records.append(baby);juvenile_assets[adult]={"id":model_id}
 		overlay[baby.species_key]=model_id
+		var age_actions:Dictionary=row.get("optional_age_actions",{})
+		if CARE_WINDOWS.has(baby.species_key) and age_actions.get("nurse",{}).get("kind")=="native" and age_actions.get("nurse",{}).get("clip")=="nurse" and age_actions.get("play",{}).get("kind")=="native" and age_actions.get("play",{}).get("clip")=="juvenile_play" and row.get("native_clips",[]).has("nurse") and row.get("native_clips",[]).has("juvenile_play"):
+			care_models[baby.species_key]=model_id
 	var life_text:=FileAccess.get_file_as_string("res://game/data/animal_lifecycle_profiles.json")
 	profile_digest=life_text.sha256_text()
 	var life_data=JSON.parse_string(life_text)
@@ -597,6 +617,90 @@ func _metabolic_rates(a:Dictionary,pr:Dictionary)->Vector2i:
 	if a.life_stage=="juvenile":food_rate=int(food_rate*1.22);water_rate=int(water_rate*1.15)
 	return Vector2i(food_rate,water_rate)
 
+func _care_record(a:Dictionary,day:int)->Dictionary:
+	var r:Dictionary=a.get("care",{})
+	if int(r.get("day",-1))!=day:
+		r={"day":day,"received_food":0,"received_water":0,"given_food_cost":0,"given_water_cost":0,"last_nurse_epoch":-1,"last_play_day":-1}
+		a["care"]=r
+	return r
+
+func _care_parent_id(a:Dictionary,receipts:Dictionary)->String:
+	var prefix:="B:%s:"%world.world_seed
+	var id:String=a.get("id","")
+	if not id.begins_with(prefix):return ""
+	var last:=id.rfind(":")
+	var event:=id.substr(prefix.length(),last-prefix.length())
+	var child_index:=id.substr(last+1)
+	if not child_index.is_valid_int() or int(child_index)<0 or child_index!=str(int(child_index)) or not receipts.has(event) or int(child_index)>=int(receipts[event]) or not event.begins_with("animal_birth:"):return ""
+	var end:=event.rfind(":");var before:=event.rfind(":",end-1)
+	if before<"animal_birth:".length():return ""
+	var parent:=event.substr("animal_birth:".length(),before-"animal_birth:".length())
+	var serial:=event.substr(before+1,end-before-1);var due:=event.substr(end+1)
+	if not serial.is_valid_int() or int(serial)<=0 or not due.is_valid_int() or int(due)<0 or int(due)>int(a.get("birth_day",-1)):return ""
+	return parent if parent==str(a.get("mother_id","")) else ""
+
+func _care_mother(a:Dictionary)->Dictionary:
+	if not a.alive or a.life_stage!="juvenile" or int(a.represented_count)!=1 or not care_models.has(a.species_key) or a.model_id!=care_models[a.species_key] or int(a.age_days)>=int(CARE_WINDOWS[a.species_key]):return {}
+	var id:=_care_parent_id(a,birth_events)
+	if id.is_empty() or not entities.has(id):return {}
+	var m:Dictionary=entities[id]
+	if not m.alive or m.sex!="female" or m.life_stage=="juvenile" or int(m.represented_count)!=1 or m.species_key!=a.species_key or m.owner!=a.owner:return {}
+	return m
+
+func _care_distance(pr:Dictionary)->float:
+	return clampf(sqrt(float(pr.mass))*.12,.75,4.0)
+
+func _care_amount(deficit:int,adult_deficit:int,child_remaining:int,mother_remaining:int,event_limit:int,reserve_limit:int)->int:
+	var budget:=mini(mother_remaining,reserve_limit-adult_deficit)
+	return maxi(0,mini(deficit,mini(child_remaining,mini(event_limit,budget*5/6))))
+
+func _care_safe(a:Dictionary)->bool:
+	return a.alive and a.health>=650 and a.action not in ["attack","flee","run","dead"]
+
+func _care_danger(a:Dictionary,pr:Dictionary)->bool:
+	for row in _nearby(a,55):
+		var other:Dictionary=entities[row.id]
+		var q:Dictionary=profiles[other.species_id]
+		if other.alive and other.owner=="" and (q.diet=="predator" or (q.diet=="omnivore" and other.hunger>600)) and _prey_ok(q,pr,other,a):return true
+	return false
+
+func _try_nurse(a:Dictionary,pr:Dictionary,day:int,epoch:int,coarse:bool)->bool:
+	var m:=_care_mother(a)
+	if m.is_empty() or not _care_safe(a) or not _care_safe(m) or m.fatigue>=760 or (a.hunger<180 and a.thirst<150):return false
+	if _care_danger(a,pr) or _care_danger(m,pr):return false
+	var cr:=_care_record(a,day);var mr:=_care_record(m,day)
+	if cr.last_nurse_epoch>=epoch:return false
+	var food:=_care_amount(a.hunger,m.hunger,CARE_CHILD_FOOD-cr.received_food,CARE_MOTHER_FOOD-mr.given_food_cost,45,CARE_RESERVE_FOOD)
+	var water:=_care_amount(a.thirst,m.thirst,CARE_CHILD_WATER-cr.received_water,CARE_MOTHER_WATER-mr.given_water_cost,36,CARE_RESERVE_WATER)
+	if food<=0 and water<=0:return false
+	var distance:float=world.distance_m(a.lat,a.lon,m.lat,m.lon)
+	if distance>_care_distance(pr):
+		if distance>60:return false
+		return _move_daily(a,pr,m.lat,m.lon) if coarse else _move(a,pr,_bearing(a,m.lat,m.lon),false,"walk")
+	var food_cost:=(food*6+4)/5;var water_cost:=(water*6+4)/5
+	if care_totals.nursing_events>=CARE_MAX_TOTAL or care_totals.food_cost>CARE_MAX_TOTAL-food_cost or care_totals.water_cost>CARE_MAX_TOTAL-water_cost:return false
+	# Abstract normalized reserve transfer: combined satiety/hydration never
+	# rises. Overhead is explicitly lost; no plant/store/milk item is minted.
+	a.hunger-=food;a.thirst-=water;m.hunger+=food_cost;m.thirst+=water_cost
+	cr.received_food+=food;cr.received_water+=water;cr.last_nurse_epoch=epoch
+	mr.given_food_cost+=food_cost;mr.given_water_cost+=water_cost
+	care_totals.food_relief+=food;care_totals.water_relief+=water
+	care_totals.food_cost+=food_cost;care_totals.water_cost+=water_cost;care_totals.nursing_events+=1
+	a.action="nurse";a.goal_id=m.id;a.last_action_tick=tick;a.bearing=_bearing(a,m.lat,m.lon)
+	return true
+
+func _try_juvenile_play(a:Dictionary,pr:Dictionary,day:int,epoch:int)->bool:
+	var m:=_care_mother(a)
+	if m.is_empty() or not _care_safe(m) or a.health<780 or a.hunger>250 or a.thirst>250 or a.fatigue>280 or world.distance_m(a.lat,a.lon,m.lat,m.lon)>8 or _care_danger(a,pr):return false
+	# Rare deterministic play opportunity, at most once per day. No free
+	# recovery, no forced movement; actual energy and water have a small cost.
+	if posmod(_hash("%s:juvenile_play:%d"%[a.id,epoch]),100)>9:return false
+	var r:=_care_record(a,day)
+	if r.last_play_day==day or care_totals.play_events>=CARE_MAX_TOTAL:return false
+	a.fatigue+=22;a.hunger+=3;a.thirst+=2;r.last_play_day=day
+	care_totals.play_events+=1;a.action="play";a.goal_id="";a.last_action_tick=tick
+	return true
+
 func _update_actor(a:Dictionary)->void:
 	if not a.alive:return
 	var pr:Dictionary=profiles[a.species_id]
@@ -628,6 +732,10 @@ func _update_actor(a:Dictionary)->void:
 				if b.health==0:_kill(b,"defense")
 			else:_move(a,pr,_bearing(a,b.lat,b.lon)+PI,true,"flee")
 			return
+	var day:=tick/DAY_TICKS
+	var epoch:=day*4+posmod(tick,DAY_TICKS)/(DAY_TICKS/4)
+	if _try_nurse(a,pr,day,epoch,false):return
+	if _try_juvenile_play(a,pr,day,epoch):return
 	var s:Dictionary=world.sample(a.lat,a.lon,180+tick/DAY_TICKS)
 	if a.thirst>480 and _drink(a,pr,s):return
 	if a.hunger>320 and _feed(a,pr,near):return
@@ -784,7 +892,10 @@ func visible_snapshots(lat:float,lon:float,radius_m:float=450.0,limit:int=24)->A
 		copy.visual_scale=life.get("visual_scale",1.0)
 		copy.growth_progress=clampf(float(life.get("age_days",0))/maxf(1.0,float(life.get("maturity_days",1))),0,1)
 		copy.juvenile_growth_ratio=juvenile_growth.get(entity.model_id,{}).get("scale_to_adult_height",1.0)
-		copy.action_sequence=entity.last_action_tick if entity.action=="attack" else entity.action
+		if copy.action=="nurse":
+			var mother:=_care_mother(entity)
+			if mother.is_empty() or not _care_safe(mother) or world.distance_m(entity.lat,entity.lon,mother.lat,mother.lon)>_care_distance(profiles[entity.species_id]):copy.action="rest"
+		copy.action_sequence=entity.last_action_tick if entity.action in ["attack","play"] else copy.action
 		result.append(copy)
 		if result.size()>=clampi(limit,1,64):break
 	return result
@@ -867,6 +978,7 @@ func _decode_precision(data:Dictionary,records:Dictionary)->Variant:
 
 func snapshot(include_precision:bool=true)->Dictionary:
 	var result={"version":SCHEMA,"timing_version":2,"lifecycle_profile_sha256":profile_digest,"fast_day":fast_day,"fast_order":fast_order.duplicate(),"fast_cursor":fast_cursor,"fast_fraction":fast_fraction,"seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"tick":tick,"cursor":cursor,"pending":pending.duplicate(),"entities":entities.duplicate(true),"patches":patches.duplicate(true),"active":active.duplicate(true),"plant_locations":plant_locations.duplicate(true),"managed_receipts":managed_receipts.duplicate(true),"managed_feed":managed_feed.duplicate(true),"managed_counter":managed_counter,"birth_counter":birth_counter,"events":event_counts.duplicate(true),"test_mode":test_mode,"capacity_rejections":capacity_rejections,"birth_events":birth_events.duplicate(true),"wood_harvested":wood_harvested,"plant_weather_day":plant_weather_day,"plant_weather_cursor":plant_weather_cursor,"plant_weather_ids":plant_weather_ids.duplicate(),"plants":plants.snapshot() if plants!=null else {}}
+	if care_totals.nursing_events>0 or care_totals.play_events>0:result["care_version"]=1;result["care_totals"]=care_totals.duplicate(true)
 	var cold:Dictionary=archive.snapshot()
 	if not cold.is_empty():result["archive"]=cold
 	if include_precision:result["precision"]=_precision_snapshot()
@@ -1016,6 +1128,42 @@ func _cold_actor_valid(id:String,a:Dictionary,data:Dictionary,history:Dictionary
 	if typeof(a.get("represented_count")) not in [TYPE_INT,TYPE_FLOAT] or int(a.represented_count)!=a.represented_count or a.represented_count<1 or a.represented_count>12:return false
 	return lifecycle==null or lifecycle.validate_actor(a)
 
+func _valid_care_integer(value:Variant,limit:int)->bool:
+	return typeof(value) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(value)) and value>=0 and value<=limit and int(value)==value
+
+func _validate_care(data:Dictionary,cold,archived_care:Dictionary,max_day:int)->bool:
+	var totals:Variant=data.get("care_totals",_empty_care_totals())
+	if not totals is Dictionary or (data.has("care_totals") and data.get("care_version",0)!=1):return false
+	if totals.size()!=6 or (data.has("care_version") and data.care_version!=1):return false
+	for k in _empty_care_totals():
+		if not _valid_care_integer(totals.get(k),CARE_MAX_TOTAL):return false
+	if totals.food_cost<totals.food_relief or totals.water_cost<totals.water_relief or totals.food_cost>totals.food_relief*2 or totals.water_cost>totals.water_relief*2:return false
+	if totals.food_relief+totals.water_relief<totals.nursing_events or totals.food_relief>totals.nursing_events*45 or totals.water_relief>totals.nursing_events*36:return false
+	var sum_food:=0;var sum_water:=0;var sum_cost_food:=0;var sum_cost_water:=0;var plays:=0
+	for table in [data.entities,archived_care]:
+		for a in table.values():
+			if not a.has("care"):continue
+			var r:Variant=a.care
+			if not r is Dictionary or r.size()!=7 or not _valid_care_integer(r.get("day"),max_day):return false
+			for pair in [["received_food",CARE_CHILD_FOOD],["received_water",CARE_CHILD_WATER],["given_food_cost",CARE_MOTHER_FOOD],["given_water_cost",CARE_MOTHER_WATER]]:
+				if not _valid_care_integer(r.get(pair[0]),pair[1]):return false
+			for field in ["last_nurse_epoch","last_play_day"]:
+				var value:Variant=r.get(field)
+				if typeof(value) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(value)) or int(value)!=value or value< -1:return false
+			if r.last_nurse_epoch>max_day*4+3 or r.last_play_day>max_day:return false
+			if r.last_nurse_epoch>=0 and int(r.last_nurse_epoch)/4!=int(r.day):return false
+			if r.last_play_day>=0 and r.last_play_day!=r.day:return false
+			if r.received_food+r.received_water>0 or r.last_play_day>=0:
+				var m_id:=_care_parent_id(a,data.birth_events)
+				var mother:Dictionary=data.entities.get(m_id,{})
+				if mother.is_empty() and not m_id.is_empty():mother=cold.unpack_actor(m_id)
+				if m_id.is_empty() or mother.is_empty() or mother.get("sex")!="female" or mother.get("species_key")!=a.get("species_key") or mother.get("owner")!=a.get("owner") or not CARE_WINDOWS.has(a.get("species_key")):return false
+			if r.given_food_cost+r.given_water_cost>0 and (a.get("sex")!="female" or not CARE_WINDOWS.has(a.get("species_key"))):return false
+			if (r.received_food+r.received_water>0)!=(r.last_nurse_epoch>=0):return false
+			sum_food+=int(r.received_food);sum_water+=int(r.received_water);sum_cost_food+=int(r.given_food_cost);sum_cost_water+=int(r.given_water_cost)
+			if r.last_play_day>=0:plays+=1
+	return sum_food<=totals.food_relief and sum_water<=totals.water_relief and sum_cost_food<=totals.food_cost and sum_cost_water<=totals.water_cost and plays<=totals.play_events
+
 func restore(data:Dictionary)->bool:
 	if int(data.get("version",0))!=SCHEMA or int(data.get("timing_version",0))!=2 or data.get("lifecycle_profile_sha256","")!=profile_digest or data.get("seed","")!=str(world.world_seed) or data.get("atlas","")!=world.atlas_hash() or data.get("environment","")!=world.environment_hash():return false
 	if not data.get("entities") is Dictionary or not data.get("patches") is Dictionary or data.entities.size()>MAX_ENTITIES or data.patches.size()>MAX_PATCHES:return false
@@ -1052,8 +1200,12 @@ func restore(data:Dictionary)->bool:
 		if lifecycle!=null and not lifecycle.validate_actor(a):return false
 	var history=data.get("archive",{})
 	if not history is Dictionary:return false
+	var archived_care:Dictionary={}
 	var next_archive=ArchiveModule.new();var native_cache:Dictionary={}
-	if not next_archive.restore(history,func(id:String,a:Dictionary)->bool:return _cold_actor_valid(id,a,data,history,native_cache),func(id:String,row:Array)->bool:return _cold_patch_valid(id,row,data,history)):return false
+	if not next_archive.restore(history,func(id:String,a:Dictionary)->bool:
+		if a.has("care"):archived_care[id]=a
+		return _cold_actor_valid(id,a,data,history,native_cache),func(id:String,row:Array)->bool:return _cold_patch_valid(id,row,data,history)):return false
+	if not _validate_care(data,next_archive,archived_care,maxi(fd,int(data.tick)/DAY_TICKS)):return false
 	if not history.is_empty():
 		var death_total:int=next_archive.dead_individuals
 		for a in data.entities.values():
@@ -1064,6 +1216,7 @@ func restore(data:Dictionary)->bool:
 	if exact_fraction==null:return false
 	if plants!=null and not plants.restore(data.get("plants",{})):return false
 	archive=next_archive
+	care_totals=data.get("care_totals",_empty_care_totals()).duplicate(true)
 	entities=exact_entities;patches=data.patches.duplicate(true);pending=data.pending.duplicate(true);active=data.active.duplicate(true);plant_locations=data.plant_locations.duplicate(true)
 	# Validated immutable canonical plant anchors are exactly reconstructible.
 	# Keep explicitly synthetic/noncanonical positions unchanged. Moving animal
@@ -1117,6 +1270,9 @@ func _daily_actor(a:Dictionary)->void:
 	a.hunger=mini(1000,int(a.hunger)+roundi(rates.x*fast_fraction))
 	if pr.domain not in ["marine","freshwater"]:a.thirst=mini(1000,int(a.thirst)+roundi(rates.y*fast_fraction))
 	else:a.thirst=0
+	a.action="idle";a.goal_id="";a.last_action_tick=tick
+	var cared:=_try_nurse(a,pr,fast_day,fast_day*4+3,true)
+	var nursed:bool=cared and a.action=="nurse"
 	# An elapsed day permits at most eight local feeding opportunities, using
 	# finite plant/carcass/plankton/managed stock. No free aggregate intake.
 	for attempt in range(8):
@@ -1149,7 +1305,9 @@ func _daily_actor(a:Dictionary)->void:
 	else:a.health=mini(1000,int(a.health)+8)
 	if a.health<=0:_kill(a,"daily deprivation");return
 	_lifecycle_update(a,pr,fast_day)
-	if a.alive:a.action="rest"
+	if a.alive:
+		if nursed and a.action=="idle":a.action="nurse"
+		elif a.action!="nurse" and not _try_juvenile_play(a,pr,fast_day,fast_day*4+3):a.action="rest"
 
 func advance_days(target_day:int,budget:int)->Dictionary:
 	# Explicit accelerated calendar mode. Each day is processed, including

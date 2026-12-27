@@ -6,6 +6,7 @@ const MOTION_PATH = "res://game/data/animal_motion_library.json"
 const JUVENILE_BINDINGS_PATH = "res://game/data/juvenile_model_bindings.json"
 const JUVENILE_MOTION_PATH = "res://game/data/juvenile_motion_library.json"
 const ACTIONS = ["idle","walk","run","flee","eat","drink","rest","attack","swim","fly","dead"]
+const AGE_ACTIONS = ["nurse","play"]
 const EXISTING_JUVENILE_MODELS = {
     "PAN-000003":["PAN-000001","PAN-000002"],
     "PAN-000006":["PAN-000004","PAN-000005"],
@@ -84,6 +85,12 @@ func _initialize_registry() -> bool:
                     valid = false
             if not valid:
                 continue
+            var optional: Dictionary = entry.get("optional_age_actions",{})
+            for action in AGE_ACTIONS:
+                var spec: Dictionary = optional.get(action,{})
+                var expected: String = "nurse" if action=="nurse" else "juvenile_play"
+                if spec.get("kind")=="native" and spec.get("clip")==expected and entry["native_clips"].has(expected):
+                    entry["actions"][action]={"kind":"native","clip":expected}
             _juvenile_bindings[str(model_id)] = entry
             _motion[str(model_id)] = vm.get(model_id,{})
     return true
@@ -101,7 +108,7 @@ func _pack(path: String) -> PackedScene:
             _last_error = "Animal asset failed import: " + path
             return null
         if not _pending_packs.has(path) and _pending_packs.size() < MAX_PENDING_PACKS:
-            var status:=ResourceLoader.load_threaded_request(path,"PackedScene",true,ResourceLoader.CACHE_MODE_IGNORE)
+            var status:=ResourceLoader.load_threaded_request(path,"PackedScene",false,ResourceLoader.CACHE_MODE_IGNORE)
             if status==OK:_pending_packs[path]=true
             else:_failed_packs[path]=true
         _last_error = "Preparing animal asset: " + path
@@ -318,9 +325,9 @@ func _instantiate(entry: Dictionary, near: bool) -> Dictionary:
     return {"wrapper":wrapper,"model":model,"mesh":mesh,"skeleton":skeleton,"native":native,"overlay":overlay,"near":near,"species_id":entry["species_id"],"requested":"","resolved":"","clip":"","source":"","animation":null,"action_sequence":null}
 
 func _play(state: Dictionary, requested: String, entry: Dictionary, action_sequence: Variant = null) -> bool:
-    if not ACTIONS.has(requested):
+    if not ACTIONS.has(requested) and not AGE_ACTIONS.has(requested):
         requested = "idle"
-    var resolved = requested if entry["actions"].has(requested) else String(entry["unsupported_fallback"].get(requested, "idle"))
+    var resolved = requested if entry["actions"].has(requested) else String(entry["unsupported_fallback"].get(requested, "rest" if AGE_ACTIONS.has(requested) and entry["actions"].has("rest") else "idle"))
     if not entry["actions"].has(resolved):
         return false
     if state["requested"] == requested and state["resolved"] == resolved and state["action_sequence"] == action_sequence:
@@ -346,7 +353,7 @@ func _play(state: Dictionary, requested: String, entry: Dictionary, action_seque
     var skeleton = state["skeleton"] as Skeleton3D
     skeleton.reset_bone_poses()
     var animation = player.get_animation(clip)
-    animation.loop_mode = Animation.LOOP_NONE if resolved in ["attack","dead"] else Animation.LOOP_LINEAR
+    animation.loop_mode = Animation.LOOP_NONE if resolved in ["attack","dead","play"] else Animation.LOOP_LINEAR
     player.play(clip)
     player.advance(0.0)
     state["requested"] = requested

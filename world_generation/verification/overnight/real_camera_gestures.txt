@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ACTUAL_TOUCH_SELECTION PLANT:20261227:50718065:40507740
+REAL_CAMERA_GESTURES checks=38 failures=0

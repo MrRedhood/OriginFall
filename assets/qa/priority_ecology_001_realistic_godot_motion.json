@@ -1,0 +1,845 @@
+{
+  "actual_godot": "4.8-stable (official)",
+  "failures": [],
+  "fallbacks": 48,
+  "ids": [
+    "PAN-000028",
+    "PAN-000029",
+    "PAN-000030",
+    "PAN-000031",
+    "PAN-000032",
+    "PAN-000033",
+    "PAN-000034"
+  ],
+  "mesh_skin_action_rows": [
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000509434305,
+          "relative_peak_skin_motion": 0.0302027619197272,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.04062790855456,
+          "relative_peak_skin_motion": 0.118332080106043,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000434249674,
+          "relative_peak_skin_motion": 0.0200758927987249,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000568943476,
+          "relative_peak_skin_motion": 0.00797628144563202,
+          "source": "authored"
+        },
+        {
+          "action": "attack",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000436230207,
+          "relative_peak_skin_motion": 0.0376360045855898,
+          "source": "authored"
+        },
+        {
+          "action": "swim",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.02812877532323,
+          "relative_peak_skin_motion": 0.0882608773117339,
+          "source": "native"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0000054882425,
+          "relative_peak_skin_motion": 0.183868869455605,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000028",
+      "tier": "R0"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0260319811476008,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0972802606627981,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0177957679346515,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.00707026114551561,
+          "source": "authored"
+        },
+        {
+          "action": "attack",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0333613925080367,
+          "source": "authored"
+        },
+        {
+          "action": "swim",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0738564152577081,
+          "source": "native"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.197353702689006,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000028",
+      "tier": "HQ"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.06949522893264,
+          "relative_peak_skin_motion": 0.109189964303602,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.10706414447032,
+          "relative_peak_skin_motion": 0.101151974274524,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00803299262056,
+          "relative_peak_skin_motion": 0.0268126983256142,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000325099741,
+          "relative_peak_skin_motion": 0.00729771506327837,
+          "source": "authored"
+        },
+        {
+          "action": "attack",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000316952499,
+          "relative_peak_skin_motion": 0.0344345518836619,
+          "source": "authored"
+        },
+        {
+          "action": "swim",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.06829648837145,
+          "relative_peak_skin_motion": 0.076636574561582,
+          "source": "native"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00001613097254,
+          "relative_peak_skin_motion": 0.243285130512191,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000029",
+      "tier": "R0"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.100888231712929,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.094381614529134,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0234402940301994,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.00728973208281125,
+          "source": "authored"
+        },
+        {
+          "action": "attack",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0343968677660501,
+          "source": "authored"
+        },
+        {
+          "action": "swim",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0708098838320556,
+          "source": "native"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.225604006059705,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000029",
+      "tier": "HQ"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000264315751,
+          "relative_peak_skin_motion": 0.0912062939324272,
+          "source": "native"
+        },
+        {
+          "action": "walk",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.13071474227781,
+          "relative_peak_skin_motion": 0.0632180410225628,
+          "source": "native"
+        },
+        {
+          "action": "run",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.17971294545184,
+          "relative_peak_skin_motion": 0.0852506442178243,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.17971294545184,
+          "relative_peak_skin_motion": 0.0852506442178243,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000663189518,
+          "relative_peak_skin_motion": 0.0474326536831782,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000557483138,
+          "relative_peak_skin_motion": 0.00735747383903556,
+          "source": "authored"
+        },
+        {
+          "action": "attack",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0000063962263,
+          "relative_peak_skin_motion": 0.0882470300359462,
+          "source": "authored"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000871887893,
+          "relative_peak_skin_motion": 0.170839828793277,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000030",
+      "tier": "R0"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0816429046436935,
+          "source": "native"
+        },
+        {
+          "action": "walk",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0599805609737605,
+          "source": "native"
+        },
+        {
+          "action": "run",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0809319591230216,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0809319591230216,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0472967527732744,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.00734126601525173,
+          "source": "authored"
+        },
+        {
+          "action": "attack",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0881632582187676,
+          "source": "authored"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.166342113296585,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000030",
+      "tier": "HQ"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000084388024,
+          "relative_peak_skin_motion": 0.12313188969768,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000105419768,
+          "relative_peak_skin_motion": 0.165259476073546,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000436157884,
+          "relative_peak_skin_motion": 0.0445303907095259,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000440301783,
+          "relative_peak_skin_motion": 0.00656509437394799,
+          "source": "authored"
+        },
+        {
+          "action": "fly",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000119479804,
+          "relative_peak_skin_motion": 0.123145909218515,
+          "source": "native"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00002389125345,
+          "relative_peak_skin_motion": 0.211383772828026,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000031",
+      "tier": "R0"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.124305588949547,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.166834732425586,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0437327968954578,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.00645252445855902,
+          "source": "authored"
+        },
+        {
+          "action": "fly",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.124319722406429,
+          "source": "native"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.212649808644032,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000031",
+      "tier": "HQ"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000057610319,
+          "relative_peak_skin_motion": 0.043902370833563,
+          "source": "native"
+        },
+        {
+          "action": "walk",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.069824056537,
+          "relative_peak_skin_motion": 0.0681489143412298,
+          "source": "native"
+        },
+        {
+          "action": "run",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.09548824785301,
+          "relative_peak_skin_motion": 0.0918951293827562,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.09548824785301,
+          "relative_peak_skin_motion": 0.0918951293827562,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000712473656,
+          "relative_peak_skin_motion": 0.0723681752541107,
+          "source": "authored"
+        },
+        {
+          "action": "drink",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0000069717223,
+          "relative_peak_skin_motion": 0.0889980686994687,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000763352558,
+          "relative_peak_skin_motion": 0.0106688683766916,
+          "source": "authored"
+        },
+        {
+          "action": "attack",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000873094195,
+          "relative_peak_skin_motion": 0.059474902040986,
+          "source": "authored"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00002075207648,
+          "relative_peak_skin_motion": 0.173239940151472,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000032",
+      "tier": "R0"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0441887891846449,
+          "source": "native"
+        },
+        {
+          "action": "walk",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0670480097065065,
+          "source": "native"
+        },
+        {
+          "action": "run",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0904089142798726,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0904089142798726,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0682479399670505,
+          "source": "authored"
+        },
+        {
+          "action": "drink",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0838721118659556,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0101626116609947,
+          "source": "authored"
+        },
+        {
+          "action": "attack",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0534336862608625,
+          "source": "authored"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.158240025047429,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000032",
+      "tier": "HQ"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0000033857266,
+          "relative_peak_skin_motion": 0.0744504234025941,
+          "source": "native"
+        },
+        {
+          "action": "walk",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.14373912280821,
+          "relative_peak_skin_motion": 0.0955917166825396,
+          "source": "native"
+        },
+        {
+          "action": "run",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.1977281051683,
+          "relative_peak_skin_motion": 0.0957991362643481,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.1977281051683,
+          "relative_peak_skin_motion": 0.0957991362643481,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000658481942,
+          "relative_peak_skin_motion": 0.0435818938914162,
+          "source": "authored"
+        },
+        {
+          "action": "drink",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000607686085,
+          "relative_peak_skin_motion": 0.0534544075506041,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000421839951,
+          "relative_peak_skin_motion": 0.0136715272129254,
+          "source": "authored"
+        },
+        {
+          "action": "attack",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000452706242,
+          "relative_peak_skin_motion": 0.0425421206971846,
+          "source": "authored"
+        },
+        {
+          "action": "swim",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000591281423,
+          "relative_peak_skin_motion": 0.131903608052012,
+          "source": "authored"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00001740064747,
+          "relative_peak_skin_motion": 0.112900597833706,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000033",
+      "tier": "R0"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.068984634169814,
+          "source": "native"
+        },
+        {
+          "action": "walk",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0884214736572106,
+          "source": "native"
+        },
+        {
+          "action": "run",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0886133319884249,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0886133319884249,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.040090671338814,
+          "source": "authored"
+        },
+        {
+          "action": "drink",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0491152168735269,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0127404519242056,
+          "source": "authored"
+        },
+        {
+          "action": "attack",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.0399288463172361,
+          "source": "authored"
+        },
+        {
+          "action": "swim",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.122714700130726,
+          "source": "authored"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.112412145569825,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000033",
+      "tier": "HQ"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000107243771,
+          "relative_peak_skin_motion": 0.124574684955135,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000215501571,
+          "relative_peak_skin_motion": 0.167195849529008,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.000005117724,
+          "relative_peak_skin_motion": 0.045052200294793,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000259268369,
+          "relative_peak_skin_motion": 0.00664197076752788,
+          "source": "authored"
+        },
+        {
+          "action": "fly",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00000205900835,
+          "relative_peak_skin_motion": 0.12458876830537,
+          "source": "native"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.00002064516859,
+          "relative_peak_skin_motion": 0.213806450886571,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000034",
+      "tier": "R0"
+    },
+    {
+      "checks": [
+        {
+          "action": "idle",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.116083154447298,
+          "source": "native"
+        },
+        {
+          "action": "flee",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.155799123491083,
+          "source": "native"
+        },
+        {
+          "action": "eat",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.041078262377809,
+          "source": "authored"
+        },
+        {
+          "action": "rest",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.00614069195713959,
+          "source": "authored"
+        },
+        {
+          "action": "fly",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.116096252500131,
+          "source": "native"
+        },
+        {
+          "action": "dead",
+          "over_2x_observations": 0,
+          "peak_edge_ratio": 1.0,
+          "relative_peak_skin_motion": 0.200781862174238,
+          "source": "authored"
+        }
+      ],
+      "id": "PAN-000034",
+      "tier": "HQ"
+    }
+  ],
+  "near_over_2x_observations": 0,
+  "supported_motion_tests": 106,
+  "worst_near_edge_stretch_ratio": 1.1977281051683
+}

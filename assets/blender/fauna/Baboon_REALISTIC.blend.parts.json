@@ -1,0 +1,27 @@
+{
+  "reconstruct_to": "Baboon_REALISTIC.blend",
+  "size": 12203453,
+  "sha256": "5e4823db65aa13948c06a0b2412b8b23bd091a5cf62343821ff99f16af7c2e33",
+  "parts": [
+    {
+      "path": "Baboon_REALISTIC.blend.part01",
+      "size": 3400000,
+      "sha256": "6db0648b88fafed5bb49c643649b64321d4f40a8378af30ce9a93a6972560ba1"
+    },
+    {
+      "path": "Baboon_REALISTIC.blend.part02",
+      "size": 3400000,
+      "sha256": "4a2b86d6ea21d17f4e48ae9fdcd2f6b5728b2698c48bf92288a716cd71c0ff46"
+    },
+    {
+      "path": "Baboon_REALISTIC.blend.part03",
+      "size": 3400000,
+      "sha256": "0fd804499f7141958bdaf290d881fc2b677c5024488b66d1a8a68789dac0e5ea"
+    },
+    {
+      "path": "Baboon_REALISTIC.blend.part04",
+      "size": 2003453,
+      "sha256": "c046a92324ce2b90c8bb78c72be4ae0ecf7e4b7802f2eb8dd65867186f1cfeaf"
+    }
+  ]
+}

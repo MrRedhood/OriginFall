@@ -1,0 +1,145 @@
+{
+  "primary_count": 2,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000059",
+      "name": "Wild river fish school visual",
+      "kind": "fish",
+      "scale": 0.47,
+      "triangles": {
+        "MASTER": 13410,
+        "R0": 1490,
+        "HQ": 8448,
+        "R1": 456,
+        "R2": 150
+      },
+      "native_clips": [
+        "PAN-000059_behavior",
+        "PAN-000059_natural_swim",
+        "PAN-000059_natural_fast_swim"
+      ]
+    },
+    {
+      "id": "PAN-000060",
+      "name": "Honeybee colony and hive visual",
+      "kind": "bee",
+      "scale": 0.075,
+      "triangles": {
+        "MASTER": 10506,
+        "R0": 1490,
+        "HQ": 8448,
+        "R1": 172,
+        "R2": 100
+      },
+      "native_clips": [
+        "PAN-000060_behavior",
+        "PAN-000060_natural_flight",
+        "PAN-000060_natural_fast_flight"
+      ]
+    }
+  ],
+  "added_gait_joints_and_native_actions": {
+    "PAN-000059": {
+      "added_bones": [
+        "fish_0_body",
+        "fish_0_tail",
+        "fish_1_body",
+        "fish_1_tail",
+        "fish_2_body",
+        "fish_2_tail",
+        "fish_3_body",
+        "fish_3_tail",
+        "fish_4_body",
+        "fish_4_tail"
+      ],
+      "native_clips": [
+        "PAN-000059_natural_fast_swim",
+        "PAN-000059_natural_swim"
+      ],
+      "action_mapping": {
+        "swim": "PAN-000059_natural_swim",
+        "flee": "PAN-000059_natural_fast_swim"
+      }
+    },
+    "PAN-000060": {
+      "added_bones": [
+        "bee_0_body",
+        "bee_0_wing_L",
+        "bee_0_wing_R",
+        "bee_1_body",
+        "bee_1_wing_L",
+        "bee_1_wing_R",
+        "bee_2_body",
+        "bee_2_wing_L",
+        "bee_2_wing_R"
+      ],
+      "native_clips": [
+        "PAN-000060_natural_fast_flight",
+        "PAN-000060_natural_flight"
+      ],
+      "action_mapping": {
+        "fly": "PAN-000060_natural_flight",
+        "flee": "PAN-000060_natural_fast_flight"
+      }
+    }
+  },
+  "geometry_validation": {
+    "mobile_sha256": "9839c3396e341366f23edf19e2c50b4e072cbc94a7929327210f77008207771d",
+    "hq_sha256": "ae52a84acff1a57637ccef8197cb3cf95d6ee727fa914756e63314d875948ff2",
+    "canonical_bind_rest_unchanged": true,
+    "zero_degenerate": true,
+    "reopened_source": {
+      "blender": "4.3.2",
+      "id_count": 2,
+      "meshes": 10,
+      "packed_images": 4,
+      "detail": {
+        "PAN-000059": {
+          "triangles": {
+            "MASTER": 13410,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 150
+          },
+          "bones": 15,
+          "native_nla_tracks": [
+            "PAN-000059_behavior",
+            "PAN-000059_natural_swim",
+            "PAN-000059_natural_fast_swim"
+          ]
+        },
+        "PAN-000060": {
+          "triangles": {
+            "MASTER": 10506,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 172,
+            "R2": 100
+          },
+          "bones": 14,
+          "native_nla_tracks": [
+            "PAN-000060_behavior",
+            "PAN-000060_natural_flight",
+            "PAN-000060_natural_fast_flight"
+          ]
+        }
+      }
+    }
+  },
+  "actual_pose_qa": {
+    "samples": 54,
+    "max_stretch": 1.0270369594575846,
+    "over_2x": 0
+  },
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 26,
+    "fallbacks": 18,
+    "worst_near_edge_stretch_ratio": 1.03033604384048,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "limits": "Realistic original anatomical exterior improved; individual species art only. Actual pose and Godot surface-motion checks, no physics/physical Android FPS guarantee. HQ optional; base model count unchanged."
+}

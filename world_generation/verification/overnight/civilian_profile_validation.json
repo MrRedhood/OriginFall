@@ -1,0 +1,49 @@
+{
+  "scope": "Source-grounded visual reference enrichment only: no stock item or gameplay recipe added; 145 civilian wearables, 167 nonfiction civilian machinery and 26 transport/support visuals. Military footwear and fictional machines untouched. Host station references are not item recipe links.",
+  "changed_profiles": 338,
+  "counts": {
+    "WEA": 145,
+    "PMC": 167,
+    "PMC_legacy_source": 59,
+    "exact_host_station": 4,
+    "exact_host_station_recipe_refs": 44,
+    "PTE": 11,
+    "PVT": 12,
+    "PST": 3
+  },
+  "catalog_sha256": "389a5a40d7d250843e6fe6a47c209342ffcc2e9e1e731e5b4bb63aa296cddafb",
+  "shards": {
+    "WEA": {
+      "original_sha256": "34772e0e1ea1111fbd7c50b9d2b7d2e7f44e1b3d34ac736a4910f42792a02de9",
+      "new_sha256": "9122e5ed8339cb73ac9494a3a48a7b10b9a8ed705c9b8aef6590c4ac27848d25",
+      "records": 146,
+      "changed": 145
+    },
+    "PMC": {
+      "original_sha256": "b05bb938a0b457463b95facf1e45f96546608165efff1da6eda0075b6ee51142",
+      "new_sha256": "f386e4b4a1064b671468f0e3824d8ef08bb242ab2a43c09af7e9932fdc1714e1",
+      "records": 206,
+      "changed": 167
+    },
+    "PTE": {
+      "original_sha256": "0cb457d5eff8bff079cab7260190c7720356f17d3a4964a6d68c679512011232",
+      "new_sha256": "972e34eff54e911b94ff6023880a11ad73a326fb3062c35b865635fe4eefd9d6",
+      "records": 11,
+      "changed": 11
+    },
+    "PVT": {
+      "original_sha256": "7497a216aafb87d7826c58d01671e51e16bacd3b97981c2495ea4575c3376cb7",
+      "new_sha256": "e5ad3d2b8337ad3fefb86e68465115c21ad35c2d3b4f0e7bb364a0a34103d1f3",
+      "records": 12,
+      "changed": 12
+    },
+    "PST": {
+      "original_sha256": "efd7ec4670d2ff7bdbe0354fe5c27fd76df76ebc5cece52e8e11257feeba0ba7",
+      "new_sha256": "9e75d7303cca753e9a34eeb25b2ad0adc20f590b2dc166e8a0b000c742a74d1f",
+      "records": 3,
+      "changed": 3
+    }
+  },
+  "item_resource_links": 0,
+  "item_recipe_links": 0
+}

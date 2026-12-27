@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_hq_skin_refinement",
+  "runtime_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+  "old_mobile_sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+  "new_mobile_sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Wildlife_Avian_001_HQ.glb",
+  "previous_HQ_sha256": "e17278785ba5d472ad1bbcc511c5908448e0ccd5eb80be2eba29e65ba25e749e",
+  "HQ_sha256": "1dcfc5794a2836f30c396c816d37378ffe14ae284e7852958362847609272739",
+  "source": "assets/blender/fauna/Wildlife_Avian_001_HQ_REFINED.blend.parts.json",
+  "source_sha256": "7a135ecc066a77236f84d5a10569953a82202d2f3451d23e2cb946b3ab1647e8",
+  "affected_ids": [
+    "FAU-000057",
+    "FAU-000058",
+    "FAU-000059",
+    "FAU-000060",
+    "FAU-000061",
+    "FAU-000063",
+    "FAU-000064",
+    "FAU-000065",
+    "FAU-000066",
+    "FAU-000067",
+    "FAU-000070",
+    "FAU-000071",
+    "FAU-000072",
+    "FAU-000074"
+  ],
+  "refined_hq_ids": [
+    "FAU-000060",
+    "FAU-000074"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

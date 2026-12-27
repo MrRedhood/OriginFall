@@ -1,0 +1,560 @@
+{
+  "primary_count": 8,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000035",
+      "name": "Aetherhorn grazer",
+      "kind": "grazer",
+      "scale": 1.1,
+      "triangles": {
+        "MASTER": 20688,
+        "R0": 1342,
+        "HQ": 8460,
+        "R1": 422,
+        "R2": 182
+      },
+      "bones": 16,
+      "clips": 5,
+      "native_clips": [
+        "PAN-000035_idle",
+        "PAN-000035_attention",
+        "PAN-000035_tail_sway",
+        "PAN-000035_independent_walk",
+        "PAN-000035_independent_run",
+        "PAN-000035_natural_eat",
+        "PAN-000035_natural_drink"
+      ],
+      "limits": "Anatomically independent native walk/run/escape gait plus prior gestures; no terrain IK or gameplay."
+    },
+    {
+      "id": "PAN-000036",
+      "name": "Stonehoof bison",
+      "kind": "bison",
+      "scale": 1.5,
+      "triangles": {
+        "MASTER": 20112,
+        "R0": 1246,
+        "HQ": 8460,
+        "R1": 390,
+        "R2": 182
+      },
+      "bones": 16,
+      "clips": 5,
+      "native_clips": [
+        "PAN-000036_idle",
+        "PAN-000036_attention",
+        "PAN-000036_tail_sway",
+        "PAN-000036_independent_walk",
+        "PAN-000036_independent_run",
+        "PAN-000036_natural_eat",
+        "PAN-000036_natural_drink"
+      ],
+      "limits": "Anatomically independent native walk/run/escape gait plus prior gestures; no terrain IK or gameplay."
+    },
+    {
+      "id": "PAN-000037",
+      "name": "Cloudstep antelope",
+      "kind": "antelope",
+      "scale": 1.26,
+      "triangles": {
+        "MASTER": 20112,
+        "R0": 1246,
+        "HQ": 8460,
+        "R1": 390,
+        "R2": 182
+      },
+      "bones": 16,
+      "clips": 5,
+      "native_clips": [
+        "PAN-000037_idle",
+        "PAN-000037_attention",
+        "PAN-000037_tail_sway",
+        "PAN-000037_independent_walk",
+        "PAN-000037_independent_run",
+        "PAN-000037_natural_eat",
+        "PAN-000037_natural_drink"
+      ],
+      "limits": "Anatomically independent native walk/run/escape gait plus prior gestures; no terrain IK or gameplay."
+    },
+    {
+      "id": "PAN-000038",
+      "name": "Thundermane elk",
+      "kind": "elk",
+      "scale": 1.5,
+      "triangles": {
+        "MASTER": 20544,
+        "R0": 1424,
+        "HQ": 8460,
+        "R1": 438,
+        "R2": 182
+      },
+      "bones": 16,
+      "clips": 5,
+      "native_clips": [
+        "PAN-000038_idle",
+        "PAN-000038_attention",
+        "PAN-000038_tail_sway",
+        "PAN-000038_independent_walk",
+        "PAN-000038_independent_run",
+        "PAN-000038_natural_eat",
+        "PAN-000038_natural_drink"
+      ],
+      "limits": "Anatomically independent native walk/run/escape gait plus prior gestures; no terrain IK or gameplay."
+    },
+    {
+      "id": "PAN-000039",
+      "name": "Mistmane yak",
+      "kind": "yak",
+      "scale": 1.27,
+      "triangles": {
+        "MASTER": 20452,
+        "R0": 1358,
+        "HQ": 8460,
+        "R1": 414,
+        "R2": 182
+      },
+      "bones": 16,
+      "clips": 5,
+      "native_clips": [
+        "PAN-000039_idle",
+        "PAN-000039_attention",
+        "PAN-000039_tail_sway",
+        "PAN-000039_independent_walk",
+        "PAN-000039_independent_run",
+        "PAN-000039_natural_eat",
+        "PAN-000039_natural_drink"
+      ],
+      "limits": "Anatomically independent native walk/run/escape gait plus prior gestures; no terrain IK or gameplay."
+    },
+    {
+      "id": "PAN-000040",
+      "name": "Rootsnout boar",
+      "kind": "boar",
+      "scale": 0.8,
+      "triangles": {
+        "MASTER": 18928,
+        "R0": 1198,
+        "HQ": 8460,
+        "R1": 414,
+        "R2": 182
+      },
+      "bones": 16,
+      "clips": 5,
+      "native_clips": [
+        "PAN-000040_idle",
+        "PAN-000040_attention",
+        "PAN-000040_tail_sway",
+        "PAN-000040_independent_walk",
+        "PAN-000040_independent_run",
+        "PAN-000040_natural_eat",
+        "PAN-000040_natural_drink"
+      ],
+      "limits": "Anatomically independent native walk/run/escape gait plus prior gestures; no terrain IK or gameplay."
+    },
+    {
+      "id": "PAN-000041",
+      "name": "Bloomtail fox",
+      "kind": "fox",
+      "scale": 0.52,
+      "triangles": {
+        "MASTER": 19994,
+        "R0": 1264,
+        "HQ": 8460,
+        "R1": 344,
+        "R2": 182
+      },
+      "bones": 16,
+      "clips": 5,
+      "native_clips": [
+        "PAN-000041_idle",
+        "PAN-000041_attention",
+        "PAN-000041_tail_sway",
+        "PAN-000041_independent_walk",
+        "PAN-000041_independent_run",
+        "PAN-000041_natural_eat",
+        "PAN-000041_natural_drink"
+      ],
+      "limits": "Anatomically independent native walk/run/escape gait plus prior gestures; no terrain IK or gameplay."
+    },
+    {
+      "id": "PAN-000042",
+      "name": "Frostwhisker hare",
+      "kind": "hare",
+      "scale": 0.37,
+      "triangles": {
+        "MASTER": 19360,
+        "R0": 1110,
+        "HQ": 8460,
+        "R1": 314,
+        "R2": 170
+      },
+      "bones": 16,
+      "clips": 5,
+      "native_clips": [
+        "PAN-000042_idle",
+        "PAN-000042_attention",
+        "PAN-000042_tail_sway",
+        "PAN-000042_independent_walk",
+        "PAN-000042_independent_run",
+        "PAN-000042_natural_eat",
+        "PAN-000042_natural_drink",
+        "PAN-000042_natural_attack"
+      ],
+      "limits": "Anatomically independent native walk/run/escape gait plus prior gestures; no terrain IK or gameplay."
+    }
+  ],
+  "added_gait_joints_and_native_actions": {
+    "PAN-000035": {
+      "added_bones": [
+        "front_foot_L",
+        "hind_foot_L",
+        "front_foot_R",
+        "hind_foot_R"
+      ],
+      "native_clips": [
+        "PAN-000035_independent_walk",
+        "PAN-000035_independent_run",
+        "PAN-000035_natural_eat",
+        "PAN-000035_natural_drink"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000035_independent_walk",
+        "run": "PAN-000035_independent_run",
+        "flee": "PAN-000035_independent_run",
+        "eat": "PAN-000035_natural_eat",
+        "drink": "PAN-000035_natural_drink"
+      }
+    },
+    "PAN-000036": {
+      "added_bones": [
+        "front_foot_L",
+        "hind_foot_L",
+        "front_foot_R",
+        "hind_foot_R"
+      ],
+      "native_clips": [
+        "PAN-000036_independent_walk",
+        "PAN-000036_independent_run",
+        "PAN-000036_natural_eat",
+        "PAN-000036_natural_drink"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000036_independent_walk",
+        "run": "PAN-000036_independent_run",
+        "flee": "PAN-000036_independent_run",
+        "eat": "PAN-000036_natural_eat",
+        "drink": "PAN-000036_natural_drink"
+      }
+    },
+    "PAN-000037": {
+      "added_bones": [
+        "front_foot_L",
+        "hind_foot_L",
+        "front_foot_R",
+        "hind_foot_R"
+      ],
+      "native_clips": [
+        "PAN-000037_independent_walk",
+        "PAN-000037_independent_run",
+        "PAN-000037_natural_eat",
+        "PAN-000037_natural_drink"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000037_independent_walk",
+        "run": "PAN-000037_independent_run",
+        "flee": "PAN-000037_independent_run",
+        "eat": "PAN-000037_natural_eat",
+        "drink": "PAN-000037_natural_drink"
+      }
+    },
+    "PAN-000038": {
+      "added_bones": [
+        "front_foot_L",
+        "hind_foot_L",
+        "front_foot_R",
+        "hind_foot_R"
+      ],
+      "native_clips": [
+        "PAN-000038_independent_walk",
+        "PAN-000038_independent_run",
+        "PAN-000038_natural_eat",
+        "PAN-000038_natural_drink"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000038_independent_walk",
+        "run": "PAN-000038_independent_run",
+        "flee": "PAN-000038_independent_run",
+        "eat": "PAN-000038_natural_eat",
+        "drink": "PAN-000038_natural_drink"
+      }
+    },
+    "PAN-000039": {
+      "added_bones": [
+        "front_foot_L",
+        "hind_foot_L",
+        "front_foot_R",
+        "hind_foot_R"
+      ],
+      "native_clips": [
+        "PAN-000039_independent_walk",
+        "PAN-000039_independent_run",
+        "PAN-000039_natural_eat",
+        "PAN-000039_natural_drink"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000039_independent_walk",
+        "run": "PAN-000039_independent_run",
+        "flee": "PAN-000039_independent_run",
+        "eat": "PAN-000039_natural_eat",
+        "drink": "PAN-000039_natural_drink"
+      }
+    },
+    "PAN-000040": {
+      "added_bones": [
+        "front_foot_L",
+        "hind_foot_L",
+        "front_foot_R",
+        "hind_foot_R"
+      ],
+      "native_clips": [
+        "PAN-000040_independent_walk",
+        "PAN-000040_independent_run",
+        "PAN-000040_natural_eat",
+        "PAN-000040_natural_drink"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000040_independent_walk",
+        "run": "PAN-000040_independent_run",
+        "flee": "PAN-000040_independent_run",
+        "eat": "PAN-000040_natural_eat",
+        "drink": "PAN-000040_natural_drink"
+      }
+    },
+    "PAN-000041": {
+      "added_bones": [
+        "front_foot_L",
+        "hind_foot_L",
+        "front_foot_R",
+        "hind_foot_R"
+      ],
+      "native_clips": [
+        "PAN-000041_independent_walk",
+        "PAN-000041_independent_run",
+        "PAN-000041_natural_eat",
+        "PAN-000041_natural_drink"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000041_independent_walk",
+        "run": "PAN-000041_independent_run",
+        "flee": "PAN-000041_independent_run",
+        "eat": "PAN-000041_natural_eat",
+        "drink": "PAN-000041_natural_drink"
+      }
+    },
+    "PAN-000042": {
+      "added_bones": [
+        "front_foot_L",
+        "hind_foot_L",
+        "front_foot_R",
+        "hind_foot_R"
+      ],
+      "native_clips": [
+        "PAN-000042_independent_walk",
+        "PAN-000042_independent_run",
+        "PAN-000042_natural_eat",
+        "PAN-000042_natural_drink",
+        "PAN-000042_natural_attack"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000042_independent_walk",
+        "run": "PAN-000042_independent_run",
+        "flee": "PAN-000042_independent_run",
+        "eat": "PAN-000042_natural_eat",
+        "drink": "PAN-000042_natural_drink",
+        "attack": "PAN-000042_natural_attack"
+      }
+    }
+  },
+  "geometry_validation": {
+    "mobile_sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df",
+    "hq_sha256": "358b11fc17432fd064906f606b0ffc8f4aead086dacad4db5a444fc276f1e3bc",
+    "canonical_bind_rest_unchanged": true,
+    "zero_degenerate": true,
+    "reopened_source": {
+      "blender": "4.3.2",
+      "id_count": 8,
+      "meshes": 40,
+      "packed_images": 4,
+      "detail": {
+        "PAN-000035": {
+          "triangles": {
+            "MASTER": 20688,
+            "HQ": 8460,
+            "R0": 1342,
+            "R1": 422,
+            "R2": 182
+          },
+          "bones": 16,
+          "native_nla_tracks": [
+            "PAN-000035_idle",
+            "PAN-000035_attention",
+            "PAN-000035_tail_sway",
+            "PAN-000035_independent_walk",
+            "PAN-000035_independent_run",
+            "PAN-000035_natural_eat",
+            "PAN-000035_natural_drink"
+          ]
+        },
+        "PAN-000036": {
+          "triangles": {
+            "MASTER": 20112,
+            "HQ": 8460,
+            "R0": 1246,
+            "R1": 390,
+            "R2": 182
+          },
+          "bones": 16,
+          "native_nla_tracks": [
+            "PAN-000036_idle",
+            "PAN-000036_attention",
+            "PAN-000036_tail_sway",
+            "PAN-000036_independent_walk",
+            "PAN-000036_independent_run",
+            "PAN-000036_natural_eat",
+            "PAN-000036_natural_drink"
+          ]
+        },
+        "PAN-000037": {
+          "triangles": {
+            "MASTER": 20112,
+            "HQ": 8460,
+            "R0": 1246,
+            "R1": 390,
+            "R2": 182
+          },
+          "bones": 16,
+          "native_nla_tracks": [
+            "PAN-000037_idle",
+            "PAN-000037_attention",
+            "PAN-000037_tail_sway",
+            "PAN-000037_independent_walk",
+            "PAN-000037_independent_run",
+            "PAN-000037_natural_eat",
+            "PAN-000037_natural_drink"
+          ]
+        },
+        "PAN-000038": {
+          "triangles": {
+            "MASTER": 20544,
+            "HQ": 8460,
+            "R0": 1424,
+            "R1": 438,
+            "R2": 182
+          },
+          "bones": 16,
+          "native_nla_tracks": [
+            "PAN-000038_idle",
+            "PAN-000038_attention",
+            "PAN-000038_tail_sway",
+            "PAN-000038_independent_walk",
+            "PAN-000038_independent_run",
+            "PAN-000038_natural_eat",
+            "PAN-000038_natural_drink"
+          ]
+        },
+        "PAN-000039": {
+          "triangles": {
+            "MASTER": 20452,
+            "HQ": 8460,
+            "R0": 1358,
+            "R1": 414,
+            "R2": 182
+          },
+          "bones": 16,
+          "native_nla_tracks": [
+            "PAN-000039_idle",
+            "PAN-000039_attention",
+            "PAN-000039_tail_sway",
+            "PAN-000039_independent_walk",
+            "PAN-000039_independent_run",
+            "PAN-000039_natural_eat",
+            "PAN-000039_natural_drink"
+          ]
+        },
+        "PAN-000040": {
+          "triangles": {
+            "MASTER": 18928,
+            "HQ": 8460,
+            "R0": 1198,
+            "R1": 414,
+            "R2": 182
+          },
+          "bones": 16,
+          "native_nla_tracks": [
+            "PAN-000040_idle",
+            "PAN-000040_attention",
+            "PAN-000040_tail_sway",
+            "PAN-000040_independent_walk",
+            "PAN-000040_independent_run",
+            "PAN-000040_natural_eat",
+            "PAN-000040_natural_drink"
+          ]
+        },
+        "PAN-000041": {
+          "triangles": {
+            "MASTER": 19994,
+            "HQ": 8460,
+            "R0": 1264,
+            "R1": 344,
+            "R2": 182
+          },
+          "bones": 16,
+          "native_nla_tracks": [
+            "PAN-000041_idle",
+            "PAN-000041_attention",
+            "PAN-000041_tail_sway",
+            "PAN-000041_independent_walk",
+            "PAN-000041_independent_run",
+            "PAN-000041_natural_eat",
+            "PAN-000041_natural_drink"
+          ]
+        },
+        "PAN-000042": {
+          "triangles": {
+            "MASTER": 19360,
+            "HQ": 8460,
+            "R0": 1110,
+            "R1": 314,
+            "R2": 170
+          },
+          "bones": 16,
+          "native_nla_tracks": [
+            "PAN-000042_idle",
+            "PAN-000042_attention",
+            "PAN-000042_tail_sway",
+            "PAN-000042_independent_walk",
+            "PAN-000042_independent_run",
+            "PAN-000042_natural_eat",
+            "PAN-000042_natural_drink",
+            "PAN-000042_natural_attack"
+          ]
+        }
+      }
+    }
+  },
+  "actual_pose_qa": {
+    "samples": 513,
+    "max_stretch": 1.9425771015723983,
+    "over_2x": 0
+  },
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 144,
+    "fallbacks": 32,
+    "worst_near_edge_stretch_ratio": 1.94628262967368,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "limits": "Realistic original anatomical exterior improved; individual species art only. Actual pose and Godot surface-motion checks, no physics/physical Android FPS guarantee. HQ optional; base model count unchanged."
+}

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult",
+  "runtime_path": "assets/runtime/fauna/Priority_Fictional_Grazers_Final.glb",
+  "old_mobile_sha256": "aa9fd8c15ada13331b0bbad9805a00b51d2740f4f957c37946a93f4c45beee81",
+  "new_mobile_sha256": "c709c0cd8821df304d38b37cd42f213df0becf815834a0257a49ac24ca323f4f",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Priority_Fictional_Grazers_Final_HQ.glb",
+  "HQ_sha256": "03c080ddacdfdd3e50a77c61b72480e920407de73e5a246a27dba44c5ecaed03",
+  "source": "assets/blender/fauna/Priority_Fictional_Grazers_Final_REALISTIC.blend.parts.json",
+  "source_sha256": "0d59f78e2bff7415d2e5a65f323e4ce47d94972ec988418da19a83bd8f9d3083",
+  "affected_ids": [
+    "PAN-000057",
+    "PAN-000058"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": false,
+  "per_id": {
+    "PAN-000057": {
+      "bones": [
+        "body",
+        "neck",
+        "head",
+        "tail",
+        "front_L",
+        "front_lower_L",
+        "front_foot_L",
+        "hind_L",
+        "hind_lower_L",
+        "hind_foot_L",
+        "front_R",
+        "front_lower_R",
+        "front_foot_R",
+        "hind_R",
+        "hind_lower_R",
+        "hind_foot_R"
+      ],
+      "added_bones": [
+        "front_foot_L",
+        "hind_foot_L",
+        "front_foot_R",
+        "hind_foot_R"
+      ],
+      "added_native_clips": [
+        "PAN-000057_independent_walk",
+        "PAN-000057_independent_run",
+        "PAN-000057_natural_eat",
+        "PAN-000057_natural_drink"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "PAN-000057_independent_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "PAN-000057_independent_run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "PAN-000057_independent_run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "PAN-000057_natural_eat"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "PAN-000057_natural_drink"
+        }
+      }
+    },
+    "PAN-000058": {
+      "bones": [
+        "body",
+        "neck",
+        "head",
+        "tail",
+        "front_L",
+        "front_lower_L",
+        "front_foot_L",
+        "hind_L",
+        "hind_lower_L",
+        "hind_foot_L",
+        "front_R",
+        "front_lower_R",
+        "front_foot_R",
+        "hind_R",
+        "hind_lower_R",
+        "hind_foot_R"
+      ],
+      "added_bones": [
+        "front_foot_L",
+        "hind_foot_L",
+        "front_foot_R",
+        "hind_foot_R"
+      ],
+      "added_native_clips": [
+        "PAN-000058_independent_walk",
+        "PAN-000058_independent_run",
+        "PAN-000058_natural_eat",
+        "PAN-000058_natural_drink"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "PAN-000058_independent_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "PAN-000058_independent_run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "PAN-000058_independent_run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "PAN-000058_natural_eat"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "PAN-000058_natural_drink"
+        }
+      }
+    }
+  },
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

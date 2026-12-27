@@ -1,0 +1,25 @@
+extends SceneTree
+const C=preload("res://production_catalog.gd")
+const P=preload("res://game/scripts/asset_profiles.gd")
+const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
+func _initialize()->void:
+	var catalog=C.new();assert(catalog.valid,catalog.errors)
+	var profiles=P.new(catalog);var rows=profiles.reference_rows();assert(rows.size()==4043)
+	var tested:=0;var references:=0;var host_count:=0;var max_cache:=0
+	for group in ["WEA","PMC","PTE","PVT","PST"]:
+		var shard=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/asset_profiles/"+group+".json"));assert(shard.records is Dictionary)
+		for key in shard.records:
+			var number=int(str(key).get_slice("-",1))
+			if group=="WEA" and number==22:continue
+			if group=="PMC" and number>=96 and number<=135:continue
+			var p=profiles.inspect(key);assert(not p.is_empty());var text=ProfilePanel.profile_text(p);assert(text.contains(p.description) and text.contains(p.acquire) and text.contains(key));assert(p.description!=p.name+" — "+str(p.category).to_lower()+".")
+			assert(not p.has("resource_id") and p.linked_resources.is_empty() and p.recipes.is_empty() and p.used_in.is_empty())
+			if p.has("reference_workstation_catalog_recipe_ids"):
+				var host=str(p.reference_workstation_id);assert(not catalog.workstation(host).is_empty());host_count+=1
+				for rid in p.reference_workstation_catalog_recipe_ids:
+					var r=catalog.recipe(rid);assert(not r.is_empty() and r.workstation==host);references+=1
+			if group=="WEA":assert(p.rig_fit_status=="unverified" and p.mobile_mesh_parts.size()>0)
+			max_cache=maxi(max_cache,profiles.cache_count());assert(max_cache<=3);tested+=1
+	assert(tested==338 and host_count==4 and references==44)
+	print("CIVILIAN_PROFILE_GODOT_PASS ",tested," source-specific profiles; ",host_count," exact host-only station links with ",references," catalog recipe references; zero item stock/recipe links; ",rows.size()," lookup rows; max ",max_cache," shards")
+	quit(0)

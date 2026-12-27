@@ -248,7 +248,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_13",
@@ -258,7 +258,8 @@
         "development_days": 180,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000014": {
       "name": "Adult giraffe",

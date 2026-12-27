@@ -1393,7 +1393,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "e8c1c9db75d3497f5395474992c75bbeaaa2ff6ffc15eadd19df71232147eb8f",
+      "sha256": "71f4ca686f4fb7b9ac88fcd70388c0838a6caeb4799266e619a8a69b4f895a84",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -1449,7 +1449,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000014": {
       "species_id": "FAU-000014",
@@ -11899,13 +11899,25 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "wing_R",
+        "fish_0_body",
+        "fish_0_tail",
+        "fish_1_body",
+        "fish_1_tail",
+        "fish_2_body",
+        "fish_2_tail",
+        "fish_3_body",
+        "fish_3_tail",
+        "fish_4_body",
+        "fish_4_tail"
       ],
       "native_clips": [
-        "PAN-000028_behavior"
+        "PAN-000028_behavior",
+        "PAN-000028_natural_fast_swim",
+        "PAN-000028_natural_swim"
       ],
       "profile": "swimmer",
-      "sha256": "e0e97749ff1a7d3e91d251c52a26b9eb6ae6bc9a04bdf172f740559001313be0",
+      "sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -11922,8 +11934,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000028_natural_fast_swim"
         },
         "idle": {
           "kind": "native",
@@ -11934,8 +11946,8 @@
           "clip": "rest"
         },
         "swim": {
-          "kind": "authored",
-          "clip": "swim"
+          "kind": "native",
+          "clip": "PAN-000028_natural_swim"
         }
       },
       "unsupported_fallback": {
@@ -11953,7 +11965,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000029": {
       "species_id": "PAN-000029",
@@ -11974,10 +11986,12 @@
         "wing_R"
       ],
       "native_clips": [
-        "PAN-000029_behavior"
+        "PAN-000029_behavior",
+        "PAN-000029_natural_fast_swim",
+        "PAN-000029_natural_swim"
       ],
       "profile": "swimmer",
-      "sha256": "e0e97749ff1a7d3e91d251c52a26b9eb6ae6bc9a04bdf172f740559001313be0",
+      "sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -11994,8 +12008,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000029_natural_fast_swim"
         },
         "idle": {
           "kind": "native",
@@ -12006,8 +12020,8 @@
           "clip": "rest"
         },
         "swim": {
-          "kind": "authored",
-          "clip": "swim"
+          "kind": "native",
+          "clip": "PAN-000029_natural_swim"
         }
       },
       "unsupported_fallback": {
@@ -12025,7 +12039,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000030": {
       "species_id": "PAN-000030",
@@ -12043,13 +12057,31 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "wing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_L_3_upper",
+        "leg_L_3_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower",
+        "leg_R_3_upper",
+        "leg_R_3_lower"
       ],
       "native_clips": [
-        "PAN-000030_behavior"
+        "PAN-000030_behavior",
+        "PAN-000030_natural_run",
+        "PAN-000030_natural_walk"
       ],
       "profile": "crustacean",
-      "sha256": "e0e97749ff1a7d3e91d251c52a26b9eb6ae6bc9a04bdf172f740559001313be0",
+      "sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -12066,8 +12098,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000030_natural_run"
         },
         "idle": {
           "kind": "native",
@@ -12078,12 +12110,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000030_natural_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000030_natural_walk"
         }
       },
       "unsupported_fallback": {
@@ -12101,7 +12133,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000031": {
       "species_id": "PAN-000031",
@@ -12119,13 +12151,29 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "wing_R",
+        "hindwing_L",
+        "hindwing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower"
       ],
       "native_clips": [
-        "PAN-000031_behavior"
+        "PAN-000031_behavior",
+        "PAN-000031_natural_fast_flight",
+        "PAN-000031_natural_flight"
       ],
       "profile": "flyer",
-      "sha256": "e0e97749ff1a7d3e91d251c52a26b9eb6ae6bc9a04bdf172f740559001313be0",
+      "sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -12138,12 +12186,12 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000031_natural_fast_flight"
         },
         "fly": {
-          "kind": "authored",
-          "clip": "fly"
+          "kind": "native",
+          "clip": "PAN-000031_natural_flight"
         },
         "idle": {
           "kind": "native",
@@ -12169,7 +12217,7 @@
         "idle",
         "rest"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000032": {
       "species_id": "PAN-000032",
@@ -12187,13 +12235,27 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "wing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower"
       ],
       "native_clips": [
-        "PAN-000032_behavior"
+        "PAN-000032_behavior",
+        "PAN-000032_natural_run",
+        "PAN-000032_natural_walk"
       ],
       "profile": "insect",
-      "sha256": "e0e97749ff1a7d3e91d251c52a26b9eb6ae6bc9a04bdf172f740559001313be0",
+      "sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -12214,8 +12276,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000032_natural_run"
         },
         "idle": {
           "kind": "native",
@@ -12226,12 +12288,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000032_natural_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000032_natural_walk"
         }
       },
       "unsupported_fallback": {
@@ -12249,7 +12311,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000033": {
       "species_id": "PAN-000033",
@@ -12267,13 +12329,23 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "wing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower"
       ],
       "native_clips": [
-        "PAN-000033_behavior"
+        "PAN-000033_behavior",
+        "PAN-000033_natural_run",
+        "PAN-000033_natural_walk"
       ],
       "profile": "small_land",
-      "sha256": "e0e97749ff1a7d3e91d251c52a26b9eb6ae6bc9a04bdf172f740559001313be0",
+      "sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -12294,8 +12366,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000033_natural_run"
         },
         "idle": {
           "kind": "native",
@@ -12306,16 +12378,16 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000033_natural_run"
         },
         "swim": {
           "kind": "authored",
           "clip": "swim"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000033_natural_walk"
         }
       },
       "unsupported_fallback": {
@@ -12333,7 +12405,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000034": {
       "species_id": "PAN-000034",
@@ -12351,13 +12423,29 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "wing_R",
+        "hindwing_L",
+        "hindwing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower"
       ],
       "native_clips": [
-        "PAN-000034_behavior"
+        "PAN-000034_behavior",
+        "PAN-000034_natural_fast_flight",
+        "PAN-000034_natural_flight"
       ],
       "profile": "flyer",
-      "sha256": "e0e97749ff1a7d3e91d251c52a26b9eb6ae6bc9a04bdf172f740559001313be0",
+      "sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -12370,12 +12458,12 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000034_natural_fast_flight"
         },
         "fly": {
-          "kind": "authored",
-          "clip": "fly"
+          "kind": "native",
+          "clip": "PAN-000034_natural_flight"
         },
         "idle": {
           "kind": "native",
@@ -12401,7 +12489,7 @@
         "idle",
         "rest"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000035": {
       "species_id": "PAN-000035",
@@ -12421,20 +12509,28 @@
         "tail",
         "front_L",
         "front_lower_L",
+        "front_foot_L",
         "hind_L",
         "hind_lower_L",
+        "hind_foot_L",
         "front_R",
         "front_lower_R",
+        "front_foot_R",
         "hind_R",
-        "hind_lower_R"
+        "hind_lower_R",
+        "hind_foot_R"
       ],
       "native_clips": [
         "PAN-000035_idle",
         "PAN-000035_attention",
-        "PAN-000035_tail_sway"
+        "PAN-000035_tail_sway",
+        "PAN-000035_independent_walk",
+        "PAN-000035_independent_run",
+        "PAN-000035_natural_eat",
+        "PAN-000035_natural_drink"
       ],
       "profile": "grazer",
-      "sha256": "f7800472c2941994eb04ed0d4850fa8bb74e525e3a83c48cfeb0f49db1557d2e",
+      "sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -12447,16 +12543,16 @@
           "clip": "dead"
         },
         "drink": {
-          "kind": "authored",
-          "clip": "drink"
+          "kind": "native",
+          "clip": "PAN-000035_natural_drink"
         },
         "eat": {
-          "kind": "authored",
-          "clip": "eat"
+          "kind": "native",
+          "clip": "PAN-000035_natural_eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000035_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -12467,12 +12563,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000035_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000035_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -12490,7 +12586,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000036": {
       "species_id": "PAN-000036",
@@ -12510,20 +12606,28 @@
         "tail",
         "front_L",
         "front_lower_L",
+        "front_foot_L",
         "hind_L",
         "hind_lower_L",
+        "hind_foot_L",
         "front_R",
         "front_lower_R",
+        "front_foot_R",
         "hind_R",
-        "hind_lower_R"
+        "hind_lower_R",
+        "hind_foot_R"
       ],
       "native_clips": [
         "PAN-000036_idle",
         "PAN-000036_attention",
-        "PAN-000036_tail_sway"
+        "PAN-000036_tail_sway",
+        "PAN-000036_independent_walk",
+        "PAN-000036_independent_run",
+        "PAN-000036_natural_eat",
+        "PAN-000036_natural_drink"
       ],
       "profile": "grazer",
-      "sha256": "f7800472c2941994eb04ed0d4850fa8bb74e525e3a83c48cfeb0f49db1557d2e",
+      "sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -12536,16 +12640,16 @@
           "clip": "dead"
         },
         "drink": {
-          "kind": "authored",
-          "clip": "drink"
+          "kind": "native",
+          "clip": "PAN-000036_natural_drink"
         },
         "eat": {
-          "kind": "authored",
-          "clip": "eat"
+          "kind": "native",
+          "clip": "PAN-000036_natural_eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000036_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -12556,12 +12660,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000036_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000036_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -12579,7 +12683,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000037": {
       "species_id": "PAN-000037",
@@ -12599,20 +12703,28 @@
         "tail",
         "front_L",
         "front_lower_L",
+        "front_foot_L",
         "hind_L",
         "hind_lower_L",
+        "hind_foot_L",
         "front_R",
         "front_lower_R",
+        "front_foot_R",
         "hind_R",
-        "hind_lower_R"
+        "hind_lower_R",
+        "hind_foot_R"
       ],
       "native_clips": [
         "PAN-000037_idle",
         "PAN-000037_attention",
-        "PAN-000037_tail_sway"
+        "PAN-000037_tail_sway",
+        "PAN-000037_independent_walk",
+        "PAN-000037_independent_run",
+        "PAN-000037_natural_eat",
+        "PAN-000037_natural_drink"
       ],
       "profile": "grazer",
-      "sha256": "f7800472c2941994eb04ed0d4850fa8bb74e525e3a83c48cfeb0f49db1557d2e",
+      "sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -12625,16 +12737,16 @@
           "clip": "dead"
         },
         "drink": {
-          "kind": "authored",
-          "clip": "drink"
+          "kind": "native",
+          "clip": "PAN-000037_natural_drink"
         },
         "eat": {
-          "kind": "authored",
-          "clip": "eat"
+          "kind": "native",
+          "clip": "PAN-000037_natural_eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000037_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -12645,12 +12757,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000037_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000037_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -12668,7 +12780,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000038": {
       "species_id": "PAN-000038",
@@ -12688,20 +12800,28 @@
         "tail",
         "front_L",
         "front_lower_L",
+        "front_foot_L",
         "hind_L",
         "hind_lower_L",
+        "hind_foot_L",
         "front_R",
         "front_lower_R",
+        "front_foot_R",
         "hind_R",
-        "hind_lower_R"
+        "hind_lower_R",
+        "hind_foot_R"
       ],
       "native_clips": [
         "PAN-000038_idle",
         "PAN-000038_attention",
-        "PAN-000038_tail_sway"
+        "PAN-000038_tail_sway",
+        "PAN-000038_independent_walk",
+        "PAN-000038_independent_run",
+        "PAN-000038_natural_eat",
+        "PAN-000038_natural_drink"
       ],
       "profile": "grazer",
-      "sha256": "f7800472c2941994eb04ed0d4850fa8bb74e525e3a83c48cfeb0f49db1557d2e",
+      "sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -12714,16 +12834,16 @@
           "clip": "dead"
         },
         "drink": {
-          "kind": "authored",
-          "clip": "drink"
+          "kind": "native",
+          "clip": "PAN-000038_natural_drink"
         },
         "eat": {
-          "kind": "authored",
-          "clip": "eat"
+          "kind": "native",
+          "clip": "PAN-000038_natural_eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000038_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -12734,12 +12854,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000038_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000038_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -12757,7 +12877,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000039": {
       "species_id": "PAN-000039",
@@ -12777,20 +12897,28 @@
         "tail",
         "front_L",
         "front_lower_L",
+        "front_foot_L",
         "hind_L",
         "hind_lower_L",
+        "hind_foot_L",
         "front_R",
         "front_lower_R",
+        "front_foot_R",
         "hind_R",
-        "hind_lower_R"
+        "hind_lower_R",
+        "hind_foot_R"
       ],
       "native_clips": [
         "PAN-000039_idle",
         "PAN-000039_attention",
-        "PAN-000039_tail_sway"
+        "PAN-000039_tail_sway",
+        "PAN-000039_independent_walk",
+        "PAN-000039_independent_run",
+        "PAN-000039_natural_eat",
+        "PAN-000039_natural_drink"
       ],
       "profile": "grazer",
-      "sha256": "f7800472c2941994eb04ed0d4850fa8bb74e525e3a83c48cfeb0f49db1557d2e",
+      "sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -12803,16 +12931,16 @@
           "clip": "dead"
         },
         "drink": {
-          "kind": "authored",
-          "clip": "drink"
+          "kind": "native",
+          "clip": "PAN-000039_natural_drink"
         },
         "eat": {
-          "kind": "authored",
-          "clip": "eat"
+          "kind": "native",
+          "clip": "PAN-000039_natural_eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000039_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -12823,12 +12951,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000039_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000039_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -12846,7 +12974,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000040": {
       "species_id": "PAN-000040",
@@ -12866,20 +12994,28 @@
         "tail",
         "front_L",
         "front_lower_L",
+        "front_foot_L",
         "hind_L",
         "hind_lower_L",
+        "hind_foot_L",
         "front_R",
         "front_lower_R",
+        "front_foot_R",
         "hind_R",
-        "hind_lower_R"
+        "hind_lower_R",
+        "hind_foot_R"
       ],
       "native_clips": [
         "PAN-000040_idle",
         "PAN-000040_attention",
-        "PAN-000040_tail_sway"
+        "PAN-000040_tail_sway",
+        "PAN-000040_independent_walk",
+        "PAN-000040_independent_run",
+        "PAN-000040_natural_eat",
+        "PAN-000040_natural_drink"
       ],
       "profile": "grazer",
-      "sha256": "f7800472c2941994eb04ed0d4850fa8bb74e525e3a83c48cfeb0f49db1557d2e",
+      "sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -12892,16 +13028,16 @@
           "clip": "dead"
         },
         "drink": {
-          "kind": "authored",
-          "clip": "drink"
+          "kind": "native",
+          "clip": "PAN-000040_natural_drink"
         },
         "eat": {
-          "kind": "authored",
-          "clip": "eat"
+          "kind": "native",
+          "clip": "PAN-000040_natural_eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000040_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -12912,12 +13048,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000040_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000040_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -12935,7 +13071,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000041": {
       "species_id": "PAN-000041",
@@ -12955,20 +13091,28 @@
         "tail",
         "front_L",
         "front_lower_L",
+        "front_foot_L",
         "hind_L",
         "hind_lower_L",
+        "hind_foot_L",
         "front_R",
         "front_lower_R",
+        "front_foot_R",
         "hind_R",
-        "hind_lower_R"
+        "hind_lower_R",
+        "hind_foot_R"
       ],
       "native_clips": [
         "PAN-000041_idle",
         "PAN-000041_attention",
-        "PAN-000041_tail_sway"
+        "PAN-000041_tail_sway",
+        "PAN-000041_independent_walk",
+        "PAN-000041_independent_run",
+        "PAN-000041_natural_eat",
+        "PAN-000041_natural_drink"
       ],
       "profile": "grazer",
-      "sha256": "f7800472c2941994eb04ed0d4850fa8bb74e525e3a83c48cfeb0f49db1557d2e",
+      "sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -12981,16 +13125,16 @@
           "clip": "dead"
         },
         "drink": {
-          "kind": "authored",
-          "clip": "drink"
+          "kind": "native",
+          "clip": "PAN-000041_natural_drink"
         },
         "eat": {
-          "kind": "authored",
-          "clip": "eat"
+          "kind": "native",
+          "clip": "PAN-000041_natural_eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000041_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -13001,12 +13145,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000041_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000041_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -13024,7 +13168,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000042": {
       "species_id": "PAN-000042",
@@ -13044,42 +13188,51 @@
         "tail",
         "front_L",
         "front_lower_L",
+        "front_foot_L",
         "hind_L",
         "hind_lower_L",
+        "hind_foot_L",
         "front_R",
         "front_lower_R",
+        "front_foot_R",
         "hind_R",
-        "hind_lower_R"
+        "hind_lower_R",
+        "hind_foot_R"
       ],
       "native_clips": [
         "PAN-000042_idle",
         "PAN-000042_attention",
-        "PAN-000042_tail_sway"
+        "PAN-000042_tail_sway",
+        "PAN-000042_independent_walk",
+        "PAN-000042_independent_run",
+        "PAN-000042_natural_eat",
+        "PAN-000042_natural_drink",
+        "PAN-000042_natural_attack"
       ],
       "profile": "grazer",
-      "sha256": "f7800472c2941994eb04ed0d4850fa8bb74e525e3a83c48cfeb0f49db1557d2e",
+      "sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
         "attack": {
-          "kind": "authored",
-          "clip": "attack"
+          "kind": "native",
+          "clip": "PAN-000042_natural_attack"
         },
         "dead": {
           "kind": "authored",
           "clip": "dead"
         },
         "drink": {
-          "kind": "authored",
-          "clip": "drink"
+          "kind": "native",
+          "clip": "PAN-000042_natural_drink"
         },
         "eat": {
-          "kind": "authored",
-          "clip": "eat"
+          "kind": "native",
+          "clip": "PAN-000042_natural_eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000042_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -13090,12 +13243,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000042_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000042_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -13113,7 +13266,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000043": {
       "species_id": "PAN-000043",
@@ -13131,13 +13284,28 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "front_L_upper",
+        "front_L_lower",
+        "front_L_foot",
+        "hind_L_upper",
+        "hind_L_lower",
+        "hind_L_foot",
+        "wing_R",
+        "front_R_upper",
+        "front_R_lower",
+        "front_R_foot",
+        "hind_R_upper",
+        "hind_R_lower",
+        "hind_R_foot"
       ],
       "native_clips": [
-        "PAN-000043_behavior"
+        "PAN-000043_behavior",
+        "PAN-000043_independent_run",
+        "PAN-000043_independent_swim",
+        "PAN-000043_independent_walk"
       ],
       "profile": "turtle",
-      "sha256": "a6c5349c6c6ee9c589100ede44ced7e07fc8e17ceb157e18c202402ea44f8de6",
+      "sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -13154,8 +13322,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000043_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -13166,16 +13334,19 @@
           "clip": "rest"
         },
         "swim": {
-          "kind": "authored",
-          "clip": "swim"
+          "kind": "native",
+          "clip": "PAN-000043_independent_swim"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000043_independent_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "PAN-000043_independent_run"
         }
       },
       "unsupported_fallback": {
-        "run": "swim",
         "attack": "idle",
         "fly": "idle"
       },
@@ -13186,10 +13357,11 @@
         "flee",
         "idle",
         "rest",
+        "run",
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000044": {
       "species_id": "PAN-000044",
@@ -13207,13 +13379,27 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "front_L_upper",
+        "front_L_lower",
+        "front_L_foot",
+        "hind_L_upper",
+        "hind_L_lower",
+        "hind_L_foot",
+        "wing_R",
+        "front_R_upper",
+        "front_R_lower",
+        "front_R_foot",
+        "hind_R_upper",
+        "hind_R_lower",
+        "hind_R_foot"
       ],
       "native_clips": [
-        "PAN-000044_behavior"
+        "PAN-000044_behavior",
+        "PAN-000044_independent_run",
+        "PAN-000044_independent_walk"
       ],
       "profile": "turtle",
-      "sha256": "a6c5349c6c6ee9c589100ede44ced7e07fc8e17ceb157e18c202402ea44f8de6",
+      "sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -13230,8 +13416,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000044_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -13242,12 +13428,15 @@
           "clip": "rest"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000044_independent_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "PAN-000044_independent_run"
         }
       },
       "unsupported_fallback": {
-        "run": "idle",
         "attack": "idle",
         "swim": "idle",
         "fly": "idle"
@@ -13259,9 +13448,10 @@
         "flee",
         "idle",
         "rest",
+        "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000045": {
       "species_id": "PAN-000045",
@@ -13279,13 +13469,27 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "front_L_upper",
+        "front_L_lower",
+        "front_L_foot",
+        "hind_L_upper",
+        "hind_L_lower",
+        "hind_L_foot",
+        "wing_R",
+        "front_R_upper",
+        "front_R_lower",
+        "front_R_foot",
+        "hind_R_upper",
+        "hind_R_lower",
+        "hind_R_foot"
       ],
       "native_clips": [
-        "PAN-000045_behavior"
+        "PAN-000045_behavior",
+        "PAN-000045_independent_run",
+        "PAN-000045_independent_walk"
       ],
       "profile": "small_land",
-      "sha256": "a6c5349c6c6ee9c589100ede44ced7e07fc8e17ceb157e18c202402ea44f8de6",
+      "sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -13306,8 +13510,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000045_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -13318,12 +13522,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000045_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000045_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -13341,7 +13545,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000046": {
       "species_id": "PAN-000046",
@@ -13359,13 +13563,27 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "front_L_upper",
+        "front_L_lower",
+        "front_L_foot",
+        "hind_L_upper",
+        "hind_L_lower",
+        "hind_L_foot",
+        "wing_R",
+        "front_R_upper",
+        "front_R_lower",
+        "front_R_foot",
+        "hind_R_upper",
+        "hind_R_lower",
+        "hind_R_foot"
       ],
       "native_clips": [
-        "PAN-000046_behavior"
+        "PAN-000046_behavior",
+        "PAN-000046_independent_run",
+        "PAN-000046_independent_walk"
       ],
       "profile": "small_land",
-      "sha256": "a6c5349c6c6ee9c589100ede44ced7e07fc8e17ceb157e18c202402ea44f8de6",
+      "sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -13386,8 +13604,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000046_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -13398,12 +13616,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000046_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000046_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -13421,7 +13639,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000047": {
       "species_id": "PAN-000047",
@@ -13439,13 +13657,27 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "front_L_upper",
+        "front_L_lower",
+        "front_L_foot",
+        "hind_L_upper",
+        "hind_L_lower",
+        "hind_L_foot",
+        "wing_R",
+        "front_R_upper",
+        "front_R_lower",
+        "front_R_foot",
+        "hind_R_upper",
+        "hind_R_lower",
+        "hind_R_foot"
       ],
       "native_clips": [
-        "PAN-000047_behavior"
+        "PAN-000047_behavior",
+        "PAN-000047_independent_run",
+        "PAN-000047_independent_walk"
       ],
       "profile": "small_land",
-      "sha256": "a6c5349c6c6ee9c589100ede44ced7e07fc8e17ceb157e18c202402ea44f8de6",
+      "sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -13466,8 +13698,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000047_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -13478,12 +13710,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000047_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000047_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -13501,7 +13733,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000048": {
       "species_id": "PAN-000048",
@@ -13517,15 +13749,22 @@
       "bones": [
         "body",
         "head",
+        "skull",
         "tail",
         "wing_L",
-        "wing_R"
+        "shoulder_L",
+        "wing_R",
+        "shoulder_R"
       ],
       "native_clips": [
-        "PAN-000048_behavior"
+        "PAN-000048_behavior",
+        "PAN-000048_drink",
+        "PAN-000048_launch",
+        "PAN-000048_peck",
+        "PAN-000048_wing_flight"
       ],
       "profile": "owl_group",
-      "sha256": "a6c5349c6c6ee9c589100ede44ced7e07fc8e17ceb157e18c202402ea44f8de6",
+      "sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -13538,20 +13777,20 @@
           "clip": "dead"
         },
         "drink": {
-          "kind": "authored",
-          "clip": "drink"
+          "kind": "native",
+          "clip": "PAN-000048_drink"
         },
         "eat": {
-          "kind": "authored",
-          "clip": "eat"
+          "kind": "native",
+          "clip": "PAN-000048_peck"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000048_launch"
         },
         "fly": {
-          "kind": "authored",
-          "clip": "fly"
+          "kind": "native",
+          "clip": "PAN-000048_wing_flight"
         },
         "idle": {
           "kind": "native",
@@ -13585,7 +13824,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000049": {
       "species_id": "PAN-000049",
@@ -14456,20 +14695,28 @@
         "tail",
         "front_L",
         "front_lower_L",
+        "front_foot_L",
         "hind_L",
         "hind_lower_L",
+        "hind_foot_L",
         "front_R",
         "front_lower_R",
+        "front_foot_R",
         "hind_R",
-        "hind_lower_R"
+        "hind_lower_R",
+        "hind_foot_R"
       ],
       "native_clips": [
         "PAN-000057_idle",
         "PAN-000057_attention",
-        "PAN-000057_tail_sway"
+        "PAN-000057_tail_sway",
+        "PAN-000057_independent_walk",
+        "PAN-000057_independent_run",
+        "PAN-000057_natural_eat",
+        "PAN-000057_natural_drink"
       ],
       "profile": "grazer",
-      "sha256": "aa9fd8c15ada13331b0bbad9805a00b51d2740f4f957c37946a93f4c45beee81",
+      "sha256": "c709c0cd8821df304d38b37cd42f213df0becf815834a0257a49ac24ca323f4f",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -14482,16 +14729,16 @@
           "clip": "dead"
         },
         "drink": {
-          "kind": "authored",
-          "clip": "drink"
+          "kind": "native",
+          "clip": "PAN-000057_natural_drink"
         },
         "eat": {
-          "kind": "authored",
-          "clip": "eat"
+          "kind": "native",
+          "clip": "PAN-000057_natural_eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000057_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -14502,12 +14749,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000057_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000057_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -14525,7 +14772,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000058": {
       "species_id": "PAN-000058",
@@ -14545,20 +14792,28 @@
         "tail",
         "front_L",
         "front_lower_L",
+        "front_foot_L",
         "hind_L",
         "hind_lower_L",
+        "hind_foot_L",
         "front_R",
         "front_lower_R",
+        "front_foot_R",
         "hind_R",
-        "hind_lower_R"
+        "hind_lower_R",
+        "hind_foot_R"
       ],
       "native_clips": [
         "PAN-000058_idle",
         "PAN-000058_attention",
-        "PAN-000058_tail_sway"
+        "PAN-000058_tail_sway",
+        "PAN-000058_independent_walk",
+        "PAN-000058_independent_run",
+        "PAN-000058_natural_eat",
+        "PAN-000058_natural_drink"
       ],
       "profile": "grazer",
-      "sha256": "aa9fd8c15ada13331b0bbad9805a00b51d2740f4f957c37946a93f4c45beee81",
+      "sha256": "c709c0cd8821df304d38b37cd42f213df0becf815834a0257a49ac24ca323f4f",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -14571,16 +14826,16 @@
           "clip": "dead"
         },
         "drink": {
-          "kind": "authored",
-          "clip": "drink"
+          "kind": "native",
+          "clip": "PAN-000058_natural_drink"
         },
         "eat": {
-          "kind": "authored",
-          "clip": "eat"
+          "kind": "native",
+          "clip": "PAN-000058_natural_eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000058_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -14591,12 +14846,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "PAN-000058_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "PAN-000058_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -14614,7 +14869,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000059": {
       "species_id": "PAN-000059",
@@ -14632,13 +14887,25 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "wing_R",
+        "fish_0_body",
+        "fish_0_tail",
+        "fish_1_body",
+        "fish_1_tail",
+        "fish_2_body",
+        "fish_2_tail",
+        "fish_3_body",
+        "fish_3_tail",
+        "fish_4_body",
+        "fish_4_tail"
       ],
       "native_clips": [
-        "PAN-000059_behavior"
+        "PAN-000059_behavior",
+        "PAN-000059_natural_fast_swim",
+        "PAN-000059_natural_swim"
       ],
       "profile": "swimmer",
-      "sha256": "871d69c4891c84697c7663188757f621300509433fb7a9ea461d7810d0a2487e",
+      "sha256": "9839c3396e341366f23edf19e2c50b4e072cbc94a7929327210f77008207771d",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -14655,8 +14922,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000059_natural_fast_swim"
         },
         "idle": {
           "kind": "native",
@@ -14667,8 +14934,8 @@
           "clip": "rest"
         },
         "swim": {
-          "kind": "authored",
-          "clip": "swim"
+          "kind": "native",
+          "clip": "PAN-000059_natural_swim"
         }
       },
       "unsupported_fallback": {
@@ -14686,7 +14953,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000060": {
       "species_id": "PAN-000060",
@@ -14704,13 +14971,24 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "wing_R",
+        "bee_0_body",
+        "bee_0_wing_L",
+        "bee_0_wing_R",
+        "bee_1_body",
+        "bee_1_wing_L",
+        "bee_1_wing_R",
+        "bee_2_body",
+        "bee_2_wing_L",
+        "bee_2_wing_R"
       ],
       "native_clips": [
-        "PAN-000060_behavior"
+        "PAN-000060_behavior",
+        "PAN-000060_natural_fast_flight",
+        "PAN-000060_natural_flight"
       ],
       "profile": "bee_group",
-      "sha256": "871d69c4891c84697c7663188757f621300509433fb7a9ea461d7810d0a2487e",
+      "sha256": "9839c3396e341366f23edf19e2c50b4e072cbc94a7929327210f77008207771d",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -14723,12 +15001,12 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "PAN-000060_natural_fast_flight"
         },
         "fly": {
-          "kind": "authored",
-          "clip": "fly"
+          "kind": "native",
+          "clip": "PAN-000060_natural_flight"
         },
         "idle": {
           "kind": "native",
@@ -14754,7 +15032,7 @@
         "idle",
         "rest"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     }
   }
 }

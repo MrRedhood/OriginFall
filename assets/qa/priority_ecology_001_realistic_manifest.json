@@ -1,0 +1,427 @@
+{
+  "primary_count": 7,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000028",
+      "name": "Glimmerfin shoal",
+      "kind": "fish",
+      "scale": 0.38,
+      "triangles": {
+        "MASTER": 13410,
+        "R0": 1490,
+        "HQ": 8448,
+        "R1": 456,
+        "R2": 150
+      },
+      "native_clips": [
+        "PAN-000028_behavior",
+        "PAN-000028_natural_swim",
+        "PAN-000028_natural_fast_swim"
+      ]
+    },
+    {
+      "id": "PAN-000029",
+      "name": "Reefglide ray",
+      "kind": "ray",
+      "scale": 0.92,
+      "triangles": {
+        "MASTER": 2824,
+        "R0": 760,
+        "HQ": 2824,
+        "R1": 264,
+        "R2": 120
+      },
+      "native_clips": [
+        "PAN-000029_behavior",
+        "PAN-000029_natural_swim",
+        "PAN-000029_natural_fast_swim"
+      ]
+    },
+    {
+      "id": "PAN-000030",
+      "name": "Tidehorn crustacean",
+      "kind": "crab",
+      "scale": 0.42,
+      "triangles": {
+        "MASTER": 7544,
+        "R0": 1490,
+        "HQ": 7544,
+        "R1": 456,
+        "R2": 182
+      },
+      "native_clips": [
+        "PAN-000030_behavior",
+        "PAN-000030_natural_walk",
+        "PAN-000030_natural_run"
+      ]
+    },
+    {
+      "id": "PAN-000031",
+      "name": "Silkwing moth",
+      "kind": "moth",
+      "scale": 0.19,
+      "triangles": {
+        "MASTER": 4546,
+        "R0": 1490,
+        "HQ": 4546,
+        "R1": 456,
+        "R2": 168
+      },
+      "native_clips": [
+        "PAN-000031_behavior",
+        "PAN-000031_natural_flight",
+        "PAN-000031_natural_fast_flight"
+      ]
+    },
+    {
+      "id": "PAN-000032",
+      "name": "Lanternback beetle",
+      "kind": "beetle",
+      "scale": 0.12,
+      "triangles": {
+        "MASTER": 4042,
+        "R0": 1262,
+        "HQ": 4042,
+        "R1": 456,
+        "R2": 108
+      },
+      "native_clips": [
+        "PAN-000032_behavior",
+        "PAN-000032_natural_walk",
+        "PAN-000032_natural_run"
+      ]
+    },
+    {
+      "id": "PAN-000033",
+      "name": "Sparkspine salamander",
+      "kind": "salamander",
+      "scale": 0.43,
+      "triangles": {
+        "MASTER": 8064,
+        "R0": 1490,
+        "HQ": 8064,
+        "R1": 456,
+        "R2": 180
+      },
+      "native_clips": [
+        "PAN-000033_behavior",
+        "PAN-000033_natural_walk",
+        "PAN-000033_natural_run"
+      ]
+    },
+    {
+      "id": "PAN-000034",
+      "name": "Pollinating butterfly primary animal model",
+      "kind": "butterfly",
+      "scale": 0.11,
+      "triangles": {
+        "MASTER": 4966,
+        "R0": 1490,
+        "HQ": 4966,
+        "R1": 456,
+        "R2": 182
+      },
+      "native_clips": [
+        "PAN-000034_behavior",
+        "PAN-000034_natural_flight",
+        "PAN-000034_natural_fast_flight"
+      ]
+    }
+  ],
+  "added_gait_joints_and_native_actions": {
+    "PAN-000028": {
+      "added_bones": [
+        "fish_0_body",
+        "fish_0_tail",
+        "fish_1_body",
+        "fish_1_tail",
+        "fish_2_body",
+        "fish_2_tail",
+        "fish_3_body",
+        "fish_3_tail",
+        "fish_4_body",
+        "fish_4_tail"
+      ],
+      "native_clips": [
+        "PAN-000028_natural_fast_swim",
+        "PAN-000028_natural_swim"
+      ],
+      "action_mapping": {
+        "swim": "PAN-000028_natural_swim",
+        "flee": "PAN-000028_natural_fast_swim"
+      }
+    },
+    "PAN-000029": {
+      "added_bones": [],
+      "native_clips": [
+        "PAN-000029_natural_fast_swim",
+        "PAN-000029_natural_swim"
+      ],
+      "action_mapping": {
+        "swim": "PAN-000029_natural_swim",
+        "flee": "PAN-000029_natural_fast_swim"
+      }
+    },
+    "PAN-000030": {
+      "added_bones": [
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_L_3_upper",
+        "leg_L_3_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower",
+        "leg_R_3_upper",
+        "leg_R_3_lower"
+      ],
+      "native_clips": [
+        "PAN-000030_natural_run",
+        "PAN-000030_natural_walk"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000030_natural_walk",
+        "run": "PAN-000030_natural_run",
+        "flee": "PAN-000030_natural_run"
+      }
+    },
+    "PAN-000031": {
+      "added_bones": [
+        "hindwing_L",
+        "hindwing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower"
+      ],
+      "native_clips": [
+        "PAN-000031_natural_fast_flight",
+        "PAN-000031_natural_flight"
+      ],
+      "action_mapping": {
+        "fly": "PAN-000031_natural_flight",
+        "flee": "PAN-000031_natural_fast_flight"
+      }
+    },
+    "PAN-000032": {
+      "added_bones": [
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower"
+      ],
+      "native_clips": [
+        "PAN-000032_natural_run",
+        "PAN-000032_natural_walk"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000032_natural_walk",
+        "run": "PAN-000032_natural_run",
+        "flee": "PAN-000032_natural_run"
+      }
+    },
+    "PAN-000033": {
+      "added_bones": [
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower"
+      ],
+      "native_clips": [
+        "PAN-000033_natural_run",
+        "PAN-000033_natural_walk"
+      ],
+      "action_mapping": {
+        "walk": "PAN-000033_natural_walk",
+        "run": "PAN-000033_natural_run",
+        "flee": "PAN-000033_natural_run"
+      }
+    },
+    "PAN-000034": {
+      "added_bones": [
+        "hindwing_L",
+        "hindwing_R",
+        "leg_L_0_upper",
+        "leg_L_0_lower",
+        "leg_L_1_upper",
+        "leg_L_1_lower",
+        "leg_L_2_upper",
+        "leg_L_2_lower",
+        "leg_R_0_upper",
+        "leg_R_0_lower",
+        "leg_R_1_upper",
+        "leg_R_1_lower",
+        "leg_R_2_upper",
+        "leg_R_2_lower"
+      ],
+      "native_clips": [
+        "PAN-000034_natural_fast_flight",
+        "PAN-000034_natural_flight"
+      ],
+      "action_mapping": {
+        "fly": "PAN-000034_natural_flight",
+        "flee": "PAN-000034_natural_fast_flight"
+      }
+    }
+  },
+  "geometry_validation": {
+    "mobile_sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995",
+    "hq_sha256": "5dd4e31256e9fb1ce373ff303d63a5309064e878bc7395bb5af7405b3229d036",
+    "canonical_bind_rest_unchanged": true,
+    "zero_degenerate": true,
+    "reopened_source": {
+      "blender": "4.3.2",
+      "id_count": 7,
+      "meshes": 35,
+      "packed_images": 4,
+      "detail": {
+        "PAN-000028": {
+          "triangles": {
+            "MASTER": 13410,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 150
+          },
+          "bones": 15,
+          "native_nla_tracks": [
+            "PAN-000028_behavior",
+            "PAN-000028_natural_swim",
+            "PAN-000028_natural_fast_swim"
+          ]
+        },
+        "PAN-000029": {
+          "triangles": {
+            "MASTER": 2824,
+            "HQ": 2824,
+            "R0": 760,
+            "R1": 264,
+            "R2": 120
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "PAN-000029_behavior",
+            "PAN-000029_natural_swim",
+            "PAN-000029_natural_fast_swim"
+          ]
+        },
+        "PAN-000030": {
+          "triangles": {
+            "MASTER": 7544,
+            "HQ": 7544,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 21,
+          "native_nla_tracks": [
+            "PAN-000030_behavior",
+            "PAN-000030_natural_walk",
+            "PAN-000030_natural_run"
+          ]
+        },
+        "PAN-000031": {
+          "triangles": {
+            "MASTER": 4546,
+            "HQ": 4546,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 168
+          },
+          "bones": 19,
+          "native_nla_tracks": [
+            "PAN-000031_behavior",
+            "PAN-000031_natural_flight",
+            "PAN-000031_natural_fast_flight"
+          ]
+        },
+        "PAN-000032": {
+          "triangles": {
+            "MASTER": 4042,
+            "HQ": 4042,
+            "R0": 1262,
+            "R1": 456,
+            "R2": 108
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "PAN-000032_behavior",
+            "PAN-000032_natural_walk",
+            "PAN-000032_natural_run"
+          ]
+        },
+        "PAN-000033": {
+          "triangles": {
+            "MASTER": 8064,
+            "HQ": 8064,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 180
+          },
+          "bones": 13,
+          "native_nla_tracks": [
+            "PAN-000033_behavior",
+            "PAN-000033_natural_walk",
+            "PAN-000033_natural_run"
+          ]
+        },
+        "PAN-000034": {
+          "triangles": {
+            "MASTER": 4966,
+            "HQ": 4966,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 19,
+          "native_nla_tracks": [
+            "PAN-000034_behavior",
+            "PAN-000034_natural_flight",
+            "PAN-000034_natural_fast_flight"
+          ]
+        }
+      }
+    }
+  },
+  "actual_pose_qa": {
+    "samples": 189,
+    "max_stretch": 1.1259337911319063,
+    "over_2x": 0
+  },
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 106,
+    "fallbacks": 48,
+    "worst_near_edge_stretch_ratio": 1.1977281051683,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "limits": "Realistic original anatomical exterior improved; individual species art only. Actual pose and Godot surface-motion checks, no physics/physical Android FPS guarantee. HQ optional; base model count unchanged."
+}

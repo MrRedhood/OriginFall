@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ASYNC_WORLD_MENU checks=48 failed=0 timings={"random_ready_ms":9247.91,"random_reload_ready_ms":10427.302,"random_start_block_us":145132,"ref_ready_ms":6463.98,"ref_reload_ready_ms":7224.262,"ref_start_block_us":148894}

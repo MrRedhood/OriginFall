@@ -1,0 +1,22 @@
+{
+  "reconstruct_to": "Priority_Fictional_Grazers_Final_REALISTIC.blend",
+  "size": 7123906,
+  "sha256": "0d59f78e2bff7415d2e5a65f323e4ce47d94972ec988418da19a83bd8f9d3083",
+  "parts": [
+    {
+      "path": "Priority_Fictional_Grazers_Final_REALISTIC.blend.part01",
+      "size": 3400000,
+      "sha256": "7fdf310c44cf90b05b98911c0fd6fa0f315b1e6ddf61fac244bcb751321ae435"
+    },
+    {
+      "path": "Priority_Fictional_Grazers_Final_REALISTIC.blend.part02",
+      "size": 3400000,
+      "sha256": "b434fd9d5e157a11c2b920ffc8fa5b4cec2e0982df808efef2eef79222b3b99d"
+    },
+    {
+      "path": "Priority_Fictional_Grazers_Final_REALISTIC.blend.part03",
+      "size": 323906,
+      "sha256": "bd161ce8d615170c03965b8d7f81a8b606b4d533a425e769c5cb07404d6d5789"
+    }
+  ]
+}

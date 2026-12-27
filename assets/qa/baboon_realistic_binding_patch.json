@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult",
+  "runtime_path": "assets/runtime/fauna/Baboon_mobile.glb",
+  "old_mobile_sha256": "e8c1c9db75d3497f5395474992c75bbeaaa2ff6ffc15eadd19df71232147eb8f",
+  "new_mobile_sha256": "71f4ca686f4fb7b9ac88fcd70388c0838a6caeb4799266e619a8a69b4f895a84",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Baboon_HQ.glb",
+  "HQ_sha256": "864aaed2a3d86e642e2a908c1f35b8aae3444420ca9be4bc1ee952e03c051415",
+  "source": "assets/blender/fauna/Baboon_REALISTIC.blend.parts.json",
+  "source_sha256": "5e4823db65aa13948c06a0b2412b8b23bd091a5cf62343821ff99f16af7c2e33",
+  "affected_ids": [
+    "FAU-000013"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}
