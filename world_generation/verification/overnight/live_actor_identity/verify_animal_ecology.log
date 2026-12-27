@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FIXTURE TICK 1 predator=attack prey=0 carcass=640 feeding=0
+FIXTURE TICK 2 predator=eat prey=0 carcass=623 feeding=1
+FIXTURE TICK 3 predator=eat prey=0 carcass=606 feeding=2
+FIXTURE TICK 4 predator=eat prey=0 carcass=589 feeding=3
+FIXTURE TICK 5 predator=eat prey=0 carcass=572 feeding=4
+FIXTURE TICK 6 predator=eat prey=0 carcass=555 feeding=5
+FIXTURE TICK 7 predator=rest prey=0 carcass=555 feeding=5
+ANIMAL ECOLOGY initial=33 events={ "births": 0, "deaths": 1, "attacks": 1, "feeding": 7, "drinking": 0, "travel": 7 } hash=8c13b08d6c796ee0b388e40abdfa6f1100dfa084e6635ff91e8fbb30fbaad19e FAILURES=0

@@ -1,0 +1,18 @@
+{
+  "published_commit": {
+    "sha": "a280461eb120cca3ee6df24f14ee398a7d3ed4f3",
+    "tree": "d8249dd515094957bab2787f088b0f35ccdc4265"
+  },
+  "source_sha256": {
+    "planet_world.gd": "3c5c41185f3d1c44c2b7458e8f3b890e0efc089af63fddfd1588c98cd3e3caac",
+    "habitats.gd": "4502c26d31504645de844b57e891804d1ecad35e1c3889926bad64d8a8ab61ce",
+    "planet_features.gd": "9d1a77aa7a694228a7ea1a7c8eafece7264f9ec73c3455013722737472b9364e",
+    "planet_environment.gd": "8bc527f43b625519e73fd1b3da8c803024391e0a09db48954f8d3f7123920dd7",
+    "seeded_atlas.gd": "90040461f86ddc89af4f422b89338facc7092c624ecacabd17503e8897de6a6b",
+    "game/ui/menu_storage.gd": "30240eea4029d97155489ebe348a90e5012caeb4ecf2f5ccfc98fc5aa058d62c",
+    "game/scripts/animal_ecology.gd": "5ff4c74742cc0dd2a41aa2286affde54454368cf979bd38ac1c44ea7cce7c196",
+    "game/data/animal_species.json": "0a1582c8db9401d9362cab0f596e5bde25edee84a483a369127cbc156084b1f2",
+    "data/environment_profiles.json": "239d528f8f8d3d8d2403692e0146caaabadec75eddab54f3027e876d05cfc9bf"
+  },
+  "old_rev1_log_sha256": "8f0286fb51887dd32dc743cb7593663e4b91d2622c09e2e4a4e92d580833127f"
+}

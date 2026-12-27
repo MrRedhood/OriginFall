@@ -40,6 +40,7 @@ CORE = {
     "game/tests/verify_animal_proximity.gd": ("ANIMAL PROXIMITY ", 240),
     "game/tests/verify_animal_ecology.gd": ("ANIMAL ECOLOGY ", 240),
     "game/tests/verify_animal_survival_integrity.gd": ("ANIMAL SURVIVAL QA ", 180),
+    "game/tests/verify_live_identity.gd": ("LIVE_IDENTITY checks=20 errors=0", 360),
     "game/tests/test_lifecycle.gd": ("lifecycle checks passed", 180),
     "game/tests/verify_juvenile_expansion.gd": ("JUVENILE EXPANSION ", 180),
     "game/tests/verify_living_ecology.gd": ("LIVING ECOLOGY FAILURES=", 240),

@@ -1,0 +1,844 @@
+{
+  "published_core18": {
+    "sha": "a280461eb120cca3ee6df24f14ee398a7d3ed4f3",
+    "tree": "d8249dd515094957bab2787f088b0f35ccdc4265"
+  },
+  "scope": "Godot 4.8 Linux host independent developer data checks; no renderer/assets, no physical Android performance claim, no source changes",
+  "exact_source_verified_after_tests": true,
+  "seed_stress": {
+    "exit_code": 0,
+    "individual_assertions": 392127,
+    "failures": 0,
+    "count": 10,
+    "distinct_fingerprints": {
+      "atlas": 10,
+      "environment": 10,
+      "features": 10,
+      "samples": 10
+    },
+    "historical_rev1_geography_exact": true,
+    "all_rev0_1_2_and_repeat_rev2_exact": true,
+    "individual_seed_rows": [
+      {
+        "counts": [
+          375000,
+          25000,
+          35000,
+          65000
+        ],
+        "cross_revision_ms": 12797.141,
+        "generate_ms": 5846.157,
+        "habitat": {
+          "added_rev2_slots": 1,
+          "anchors": 13,
+          "primary_rows": 265,
+          "provinces": [
+            14,
+            2,
+            7,
+            32,
+            8,
+            1,
+            23,
+            44,
+            6,
+            17,
+            42,
+            47,
+            16
+          ],
+          "supplemental_rows": [
+            0,
+            14,
+            15
+          ],
+          "total_rows_compared": 824,
+          "woodland_ids": {
+            "158": 1
+          }
+        },
+        "hashes": {
+          "atlas": "7dc5bb043393820ceef15692d0d1f90a7c0af39ea6ee54f3d6dccd14a49b51a4",
+          "environment": "e3f5656d9e0ba43a55ff7db242e8a761cf5679847de6ad22935f6b924a3aed0d",
+          "features": "9fe09fac274602fcc64c8f19421d1e2b52b2e14d6a0b57fa8540c8aa55157a63",
+          "samples": "b6e175a10a4e351147ac967afc584a08c377e75ceeed33cb11c82234a18d51f0"
+        },
+        "replay_ms": 5147.915,
+        "seed": "1"
+      },
+      {
+        "counts": [
+          375000,
+          25000,
+          35000,
+          65000
+        ],
+        "cross_revision_ms": 11159.244,
+        "generate_ms": 5555.285,
+        "habitat": {
+          "added_rev2_slots": 3,
+          "anchors": 13,
+          "primary_rows": 244,
+          "provinces": [
+            16,
+            7,
+            32,
+            2,
+            8,
+            1,
+            14,
+            23,
+            6,
+            17,
+            44,
+            42,
+            47
+          ],
+          "supplemental_rows": [
+            0,
+            10,
+            13
+          ],
+          "total_rows_compared": 755,
+          "woodland_ids": {
+            "158": 3
+          }
+        },
+        "hashes": {
+          "atlas": "89cdfae24ee671ffcece14a4a97a67722e5d02455cdd92e689ab8286d2691da9",
+          "environment": "3087c28dafa537c820b5040293b6d2fce54148679cbd159f6f9b62f4c561ca20",
+          "features": "14722dc716381677931f63926856fb9ca98ab0a6ae3f7f0a96e6c51c7ac67fbb",
+          "samples": "812e2a509c0475ad5fc5371e2e637a2ac6142fca8caa90eab53921fdaf9afd7e"
+        },
+        "replay_ms": 5438.861,
+        "seed": "-1"
+      },
+      {
+        "counts": [
+          375000,
+          25000,
+          35000,
+          65000
+        ],
+        "cross_revision_ms": 11548.136,
+        "generate_ms": 6054.186,
+        "habitat": {
+          "added_rev2_slots": 1,
+          "anchors": 14,
+          "primary_rows": 251,
+          "provinces": [
+            14,
+            1,
+            1,
+            17,
+            8,
+            32,
+            2,
+            7,
+            44,
+            16,
+            6,
+            23,
+            42,
+            47
+          ],
+          "supplemental_rows": [
+            0,
+            19,
+            20
+          ],
+          "total_rows_compared": 792,
+          "woodland_ids": {
+            "150": 1,
+            "151": 1,
+            "158": 1
+          }
+        },
+        "hashes": {
+          "atlas": "b19357303a1f1cc6cc21fea753fd749b47ae17283db471d0eb406052c3d3ba87",
+          "environment": "37dd026f488466b4e7185b8751b0c563a2dae6668cda2aeec56b67e84beef8e5",
+          "features": "47fd1de23820aee2633eaad1031c6769e397af5e49d0bb36f411b3bb8e621427",
+          "samples": "f78c92cd4ae9c92b07979605117b525e59596285e57d7dd33dd6623c4845d04d"
+        },
+        "replay_ms": 5589.498,
+        "seed": "3"
+      },
+      {
+        "counts": [
+          375000,
+          25000,
+          35000,
+          65000
+        ],
+        "cross_revision_ms": 12048.337,
+        "generate_ms": 6038.589,
+        "habitat": {
+          "added_rev2_slots": 4,
+          "anchors": 14,
+          "primary_rows": 242,
+          "provinces": [
+            14,
+            7,
+            7,
+            32,
+            23,
+            6,
+            2,
+            1,
+            8,
+            16,
+            42,
+            44,
+            17,
+            47
+          ],
+          "supplemental_rows": [
+            0,
+            8,
+            12
+          ],
+          "total_rows_compared": 746,
+          "woodland_ids": {
+            "158": 4
+          }
+        },
+        "hashes": {
+          "atlas": "89562e68bcc380d9fa7b529749d6ec0a6129d8a0251e64edf020d041d6d3ffb9",
+          "environment": "6550d86c3af4ede5d00b092462648d532122817fcb5252a69c15bf46c5413f4e",
+          "features": "ed32b6cc66b9c78e4df87b4b23438130c40f627dfa429b40e34992f148c366d1",
+          "samples": "1ac1f921e96a8197386977b461d6c9564b2a0231068c6bcc3b20c116c26a6fc8"
+        },
+        "replay_ms": 5844.89,
+        "seed": "-3"
+      },
+      {
+        "counts": [
+          375000,
+          25000,
+          35000,
+          65000
+        ],
+        "cross_revision_ms": 11215.277,
+        "generate_ms": 5297.817,
+        "habitat": {
+          "added_rev2_slots": 9,
+          "anchors": 13,
+          "primary_rows": 210,
+          "provinces": [
+            14,
+            7,
+            32,
+            2,
+            1,
+            8,
+            23,
+            42,
+            6,
+            17,
+            16,
+            47,
+            44
+          ],
+          "supplemental_rows": [
+            0,
+            21,
+            30
+          ],
+          "total_rows_compared": 681,
+          "woodland_ids": {
+            "158": 9
+          }
+        },
+        "hashes": {
+          "atlas": "0678ba833156de43a4099271f4e0235467171683576af4a3750dae6e5d89a3f9",
+          "environment": "36c6f0864117a61732e298b016ef52f2ee93b6389914a12a21ee2ce0468ea7db",
+          "features": "29c150383a71e9e21e10f720f483f531e246f44df6af996618212dbf6854a907",
+          "samples": "41c66a3ce5f2d54f02a0fd46b5076534c15e18e28ae1b4f8405005025843d845"
+        },
+        "replay_ms": 5197.178,
+        "seed": "2147483647"
+      },
+      {
+        "counts": [
+          375000,
+          25000,
+          35000,
+          65000
+        ],
+        "cross_revision_ms": 11390.84,
+        "generate_ms": 5653.535,
+        "habitat": {
+          "added_rev2_slots": 0,
+          "anchors": 14,
+          "primary_rows": 268,
+          "provinces": [
+            7,
+            2,
+            7,
+            32,
+            6,
+            14,
+            1,
+            8,
+            42,
+            23,
+            17,
+            16,
+            44,
+            47
+          ],
+          "supplemental_rows": [
+            0,
+            11,
+            11
+          ],
+          "total_rows_compared": 826,
+          "woodland_ids": {
+            "150": 1,
+            "151": 1
+          }
+        },
+        "hashes": {
+          "atlas": "33ed7e7c67fe680d42bdbcfc17d0db7585dd1c326da5e69366e8785856361a9e",
+          "environment": "1a7e7d3442d2e670bc751423644ccff4ca795c1ead2e0a81685094f609e83cc2",
+          "features": "c9e5f9fddd8bdc7e12c0d2875900f3a1ac9be3b2126e4fdabbf0f9ec51484944",
+          "samples": "a3d8e7429e284b941ea7de011b000ccbc81ecd9e056917d44bb93c64899b2cc8"
+        },
+        "replay_ms": 5960.077,
+        "seed": "-2147483648"
+      },
+      {
+        "counts": [
+          375000,
+          25000,
+          35000,
+          65000
+        ],
+        "cross_revision_ms": 12312.072,
+        "generate_ms": 6299.23,
+        "habitat": {
+          "added_rev2_slots": 0,
+          "anchors": 15,
+          "primary_rows": 388,
+          "provinces": [
+            7,
+            32,
+            8,
+            2,
+            17,
+            1,
+            14,
+            7,
+            6,
+            6,
+            16,
+            23,
+            42,
+            47,
+            44
+          ],
+          "supplemental_rows": [
+            0,
+            9,
+            9
+          ],
+          "total_rows_compared": 1182,
+          "woodland_ids": {
+            "154": 1
+          }
+        },
+        "hashes": {
+          "atlas": "272fc933f3482c95eb61137b375b41e9f5fa7518ba514960b590bf64c42b029b",
+          "environment": "a31b6e826cfbb5b7e2b9659a1ba9b8ca1784856a73a7bc1a47543012fe8cfac5",
+          "features": "ccdc8078c9a87b3c2aadc6eb761d2346d668b544e153236a3aeacf7cbc185ba5",
+          "samples": "3d160d4ad68483e6a3223bae94e46e7682ec8a4e5495e260706ba214eeb73dd1"
+        },
+        "replay_ms": 5279.742,
+        "seed": "1800000000000123"
+      },
+      {
+        "counts": [
+          375000,
+          25000,
+          35000,
+          65000
+        ],
+        "cross_revision_ms": 11206.819,
+        "generate_ms": 5851.423,
+        "habitat": {
+          "added_rev2_slots": 1,
+          "anchors": 14,
+          "primary_rows": 355,
+          "provinces": [
+            14,
+            1,
+            7,
+            32,
+            2,
+            7,
+            6,
+            23,
+            16,
+            8,
+            17,
+            47,
+            42,
+            44
+          ],
+          "supplemental_rows": [
+            0,
+            15,
+            16
+          ],
+          "total_rows_compared": 1096,
+          "woodland_ids": {
+            "150": 1,
+            "154": 1,
+            "158": 1
+          }
+        },
+        "hashes": {
+          "atlas": "69d1db0fdc08917b5075cf26581691aab7b18e75ea7caa19105a058b3d76cbac",
+          "environment": "0183fe65be645a36ef139ba2a8a89e63e39eb729d156a918a5df5cc28a144e03",
+          "features": "525a4bd552fba2903c4ff35b8c4200c1a0409ebdecd3c14a8791d9f7383f4308",
+          "samples": "32e305d2e47b1c5f62645132677de8e56c643327a1bddb31d9cb58e0247fd2c6"
+        },
+        "replay_ms": 5042.433,
+        "seed": "1799999999999999"
+      },
+      {
+        "counts": [
+          375000,
+          25000,
+          35000,
+          65000
+        ],
+        "cross_revision_ms": 11978.371,
+        "generate_ms": 5553.86,
+        "habitat": {
+          "added_rev2_slots": 3,
+          "anchors": 13,
+          "primary_rows": 265,
+          "provinces": [
+            6,
+            32,
+            2,
+            1,
+            7,
+            14,
+            8,
+            16,
+            23,
+            17,
+            44,
+            42,
+            47
+          ],
+          "supplemental_rows": [
+            0,
+            8,
+            11
+          ],
+          "total_rows_compared": 814,
+          "woodland_ids": {
+            "154": 1,
+            "158": 3
+          }
+        },
+        "hashes": {
+          "atlas": "d1d8f426cf3fca6c2ff5f0a159f44999b081395ace79fa74baa9848e51ec1ebc",
+          "environment": "7025f788effe6492532bc9174253fbc91472c0988cd552288de66d993170b100",
+          "features": "098b7c166d3bfa4c865f2172e636cf89b516193398c2b5a23e79f5a137d544df",
+          "samples": "08380deaf0f4937668d599d82047c5299aebdaf5fb852ebec6adbb2dc3051d47"
+        },
+        "replay_ms": 5571.907,
+        "seed": "9223372036854775807"
+      },
+      {
+        "counts": [
+          375000,
+          25000,
+          35000,
+          65000
+        ],
+        "cross_revision_ms": 11136.155,
+        "generate_ms": 5711.71,
+        "habitat": {
+          "added_rev2_slots": 1,
+          "anchors": 13,
+          "primary_rows": 185,
+          "provinces": [
+            32,
+            7,
+            14,
+            1,
+            8,
+            2,
+            16,
+            6,
+            47,
+            42,
+            23,
+            44,
+            17
+          ],
+          "supplemental_rows": [
+            0,
+            18,
+            19
+          ],
+          "total_rows_compared": 592,
+          "woodland_ids": {
+            "150": 1,
+            "151": 2,
+            "154": 2,
+            "158": 1
+          }
+        },
+        "hashes": {
+          "atlas": "bd36ac31d235eb9e1027c2d5af7bc799f6d24c0b901f2ef8d6d260697a84eabb",
+          "environment": "6ca7351568646af37ad62df8b14aebcf2349c5885f75d1e9f2fa3c45b02da4a7",
+          "features": "56ba9fe24fcdf97ac0713cbae6c03f578242d3f511bdb29c8914836612ce9353",
+          "samples": "3da61c12b55f21b1bcee468076657fc45d481495b3b4a3594f501766c9af958b"
+        },
+        "replay_ms": 5404.792,
+        "seed": "-9223372036854775808"
+      }
+    ],
+    "generate_ms_range": [
+      5297.817,
+      6299.23
+    ],
+    "generate_ms_median": 5778.9335,
+    "replay_ms_range": [
+      5042.433,
+      5960.077
+    ]
+  },
+  "habitat_stress": {
+    "actual_anchors": 136,
+    "fauna_candidates_checked": 8524,
+    "primary_rows": 2673,
+    "supplemental_rows": [
+      0,
+      133,
+      156
+    ],
+    "woodland_counts": {
+      "150": 4,
+      "151": 4,
+      "154": 5,
+      "158": 23
+    },
+    "new_valid_rev2_supplemental_slots": 23,
+    "total_actual_natural_rows_across_revisions": 8308,
+    "scope": "Bounded actual local 128m chunks; not a census of all plants or animals. Fauna candidate checks are repeated evaluations, not distinct animals."
+  },
+  "feature_fidelity": {
+    "exit_code": 0,
+    "failures": 0,
+    "forest_types": {
+      "boreal conifer forest": 21898,
+      "coastal forest": 921,
+      "montane forest": 5785,
+      "temperate mixed forest": 13543,
+      "tropical rainforest": 6318,
+      "wetland forest": 8365
+    },
+    "ore_types": {
+      "aluminium": 850,
+      "copper": 1322,
+      "gold": 2913,
+      "iron": 25320,
+      "lead": 21376,
+      "molybdenum": 1382,
+      "tin": 2966,
+      "tungsten": 1344,
+      "zinc": 21467
+    },
+    "tests": 5208895,
+    "totals": {
+      "caves": 34520,
+      "deposits": 78940,
+      "forest_cells": 686313,
+      "forests": 56830,
+      "lakes": 8840,
+      "mountains": 3250,
+      "river_cells": 2596446,
+      "rocks": 59420
+    },
+    "individual_seed_rows": [
+      {
+        "atlas": "7dc5bb043393820ceef15692d0d1f90a7c0af39ea6ee54f3d6dccd14a49b51a4",
+        "deposit_types": {
+          "aluminium": 40,
+          "copper": 127,
+          "gold": 251,
+          "iron": 2511,
+          "lead": 2204,
+          "molybdenum": 110,
+          "tin": 274,
+          "tungsten": 140,
+          "zinc": 2237
+        },
+        "elapsed_ms": 5346.473,
+        "forest_cells": 69252,
+        "forest_size_count": 59,
+        "forest_types": {
+          "boreal conifer forest": 2253,
+          "coastal forest": 75,
+          "montane forest": 515,
+          "temperate mixed forest": 1296,
+          "tropical rainforest": 808,
+          "wetland forest": 736
+        },
+        "river_path_steps": 186075,
+        "seed": "1"
+      },
+      {
+        "atlas": "89cdfae24ee671ffcece14a4a97a67722e5d02455cdd92e689ab8286d2691da9",
+        "deposit_types": {
+          "aluminium": 65,
+          "copper": 114,
+          "gold": 283,
+          "iron": 2538,
+          "lead": 2185,
+          "molybdenum": 131,
+          "tin": 269,
+          "tungsten": 120,
+          "zinc": 2189
+        },
+        "elapsed_ms": 5480.865,
+        "forest_cells": 67477,
+        "forest_size_count": 63,
+        "forest_types": {
+          "boreal conifer forest": 2095,
+          "coastal forest": 101,
+          "montane forest": 535,
+          "temperate mixed forest": 1344,
+          "tropical rainforest": 722,
+          "wetland forest": 886
+        },
+        "river_path_steps": 206867,
+        "seed": "-1"
+      },
+      {
+        "atlas": "b19357303a1f1cc6cc21fea753fd749b47ae17283db471d0eb406052c3d3ba87",
+        "deposit_types": {
+          "aluminium": 101,
+          "copper": 147,
+          "gold": 302,
+          "iron": 2495,
+          "lead": 2138,
+          "molybdenum": 168,
+          "tin": 297,
+          "tungsten": 160,
+          "zinc": 2086
+        },
+        "elapsed_ms": 5383.501,
+        "forest_cells": 68679,
+        "forest_size_count": 63,
+        "forest_types": {
+          "boreal conifer forest": 2129,
+          "coastal forest": 115,
+          "montane forest": 510,
+          "temperate mixed forest": 1398,
+          "tropical rainforest": 769,
+          "wetland forest": 762
+        },
+        "river_path_steps": 203198,
+        "seed": "3"
+      },
+      {
+        "atlas": "89562e68bcc380d9fa7b529749d6ec0a6129d8a0251e64edf020d041d6d3ffb9",
+        "deposit_types": {
+          "aluminium": 99,
+          "copper": 134,
+          "gold": 263,
+          "iron": 2521,
+          "lead": 2136,
+          "molybdenum": 154,
+          "tin": 287,
+          "tungsten": 117,
+          "zinc": 2183
+        },
+        "elapsed_ms": 5935.018,
+        "forest_cells": 68371,
+        "forest_size_count": 59,
+        "forest_types": {
+          "boreal conifer forest": 2182,
+          "coastal forest": 90,
+          "montane forest": 595,
+          "temperate mixed forest": 1356,
+          "tropical rainforest": 509,
+          "wetland forest": 951
+        },
+        "river_path_steps": 300553,
+        "seed": "-3"
+      },
+      {
+        "atlas": "0678ba833156de43a4099271f4e0235467171683576af4a3750dae6e5d89a3f9",
+        "deposit_types": {
+          "aluminium": 102,
+          "copper": 156,
+          "gold": 292,
+          "iron": 2513,
+          "lead": 2144,
+          "molybdenum": 143,
+          "tin": 295,
+          "tungsten": 145,
+          "zinc": 2104
+        },
+        "elapsed_ms": 5519.883,
+        "forest_cells": 70657,
+        "forest_size_count": 62,
+        "forest_types": {
+          "boreal conifer forest": 2116,
+          "coastal forest": 86,
+          "montane forest": 510,
+          "temperate mixed forest": 1313,
+          "tropical rainforest": 759,
+          "wetland forest": 899
+        },
+        "river_path_steps": 197934,
+        "seed": "2147483647"
+      },
+      {
+        "atlas": "33ed7e7c67fe680d42bdbcfc17d0db7585dd1c326da5e69366e8785856361a9e",
+        "deposit_types": {
+          "aluminium": 79,
+          "copper": 111,
+          "gold": 312,
+          "iron": 2619,
+          "lead": 2075,
+          "molybdenum": 128,
+          "tin": 304,
+          "tungsten": 121,
+          "zinc": 2145
+        },
+        "elapsed_ms": 5717.805,
+        "forest_cells": 71524,
+        "forest_size_count": 63,
+        "forest_types": {
+          "boreal conifer forest": 2213,
+          "coastal forest": 77,
+          "montane forest": 591,
+          "temperate mixed forest": 1348,
+          "tropical rainforest": 478,
+          "wetland forest": 976
+        },
+        "river_path_steps": 283583,
+        "seed": "-2147483648"
+      },
+      {
+        "atlas": "272fc933f3482c95eb61137b375b41e9f5fa7518ba514960b590bf64c42b029b",
+        "deposit_types": {
+          "aluminium": 91,
+          "copper": 122,
+          "gold": 362,
+          "iron": 2561,
+          "lead": 2045,
+          "molybdenum": 147,
+          "tin": 330,
+          "tungsten": 123,
+          "zinc": 2113
+        },
+        "elapsed_ms": 5906.264,
+        "forest_cells": 58587,
+        "forest_size_count": 61,
+        "forest_types": {
+          "boreal conifer forest": 2450,
+          "coastal forest": 88,
+          "montane forest": 793,
+          "temperate mixed forest": 1344,
+          "tropical rainforest": 485,
+          "wetland forest": 523
+        },
+        "river_path_steps": 644852,
+        "seed": "1800000000000123"
+      },
+      {
+        "atlas": "69d1db0fdc08917b5075cf26581691aab7b18e75ea7caa19105a058b3d76cbac",
+        "deposit_types": {
+          "aluminium": 70,
+          "copper": 119,
+          "gold": 248,
+          "iron": 2505,
+          "lead": 2173,
+          "molybdenum": 127,
+          "tin": 283,
+          "tungsten": 135,
+          "zinc": 2234
+        },
+        "elapsed_ms": 5508.642,
+        "forest_cells": 69507,
+        "forest_size_count": 56,
+        "forest_types": {
+          "boreal conifer forest": 2113,
+          "coastal forest": 102,
+          "montane forest": 605,
+          "temperate mixed forest": 1416,
+          "tropical rainforest": 652,
+          "wetland forest": 795
+        },
+        "river_path_steps": 200229,
+        "seed": "1799999999999999"
+      },
+      {
+        "atlas": "d1d8f426cf3fca6c2ff5f0a159f44999b081395ace79fa74baa9848e51ec1ebc",
+        "deposit_types": {
+          "aluminium": 73,
+          "copper": 125,
+          "gold": 322,
+          "iron": 2540,
+          "lead": 2174,
+          "molybdenum": 124,
+          "tin": 332,
+          "tungsten": 137,
+          "zinc": 2067
+        },
+        "elapsed_ms": 5211.436,
+        "forest_cells": 71427,
+        "forest_size_count": 65,
+        "forest_types": {
+          "boreal conifer forest": 2234,
+          "coastal forest": 104,
+          "montane forest": 562,
+          "temperate mixed forest": 1322,
+          "tropical rainforest": 419,
+          "wetland forest": 1042
+        },
+        "river_path_steps": 167852,
+        "seed": "9223372036854775807"
+      },
+      {
+        "atlas": "bd36ac31d235eb9e1027c2d5af7bc799f6d24c0b901f2ef8d6d260697a84eabb",
+        "deposit_types": {
+          "aluminium": 130,
+          "copper": 167,
+          "gold": 278,
+          "iron": 2517,
+          "lead": 2102,
+          "molybdenum": 150,
+          "tin": 295,
+          "tungsten": 146,
+          "zinc": 2109
+        },
+        "elapsed_ms": 5556.888,
+        "forest_cells": 70832,
+        "forest_size_count": 59,
+        "forest_types": {
+          "boreal conifer forest": 2113,
+          "coastal forest": 83,
+          "montane forest": 569,
+          "temperate mixed forest": 1406,
+          "tropical rainforest": 717,
+          "wetland forest": 795
+        },
+        "river_path_steps": 205303,
+        "seed": "-9223372036854775808"
+      }
+    ],
+    "scope": "Terrain eligibility and conservation under authored approximate procedural rules; not scientific validation of a real planet."
+  }
+}

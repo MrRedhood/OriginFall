@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ACTUAL_FORGED_HOT_ID original=W:20261227:2046348:9508038:1 replacement=W:20261227:2046348:9508038:99 accepted=true status={ "code": "loaded_current", "message": "Current world restored", "restore_generation": "current" }
+ERROR: Forged impossible seeded resident ID rejected atomically
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] ck (res://game/tests/verify_live_identity.gd:11)
+       [1] run (res://game/tests/verify_live_identity.gd:52)
+LIVE_IDENTITY checks=8 errors=1

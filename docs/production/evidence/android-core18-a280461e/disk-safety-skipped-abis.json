@@ -1,0 +1,8 @@
+[
+  {
+    "abi": "x86_64",
+    "reason": "insufficient safety margin for another export",
+    "free_mib": 981,
+    "required_mib": 1024
+  }
+]

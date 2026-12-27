@@ -1117,7 +1117,7 @@ func _cold_patch_valid(id:String,row:Array,data:Dictionary,history:Dictionary)->
 	if tile(geo[0],geo[1])!=t or world.sample(geo[0],geo[1],180).water!="none":return false
 	return _patch_history_matches(t,bool(row[2]),func(actor_id:String)->bool:return data.entities.has(actor_id) or history.get("actors",{}).has(actor_id))
 
-func _cold_actor_id_valid(id:String,a:Dictionary,data:Dictionary,history:Dictionary,native_cache:Dictionary)->bool:
+func _saved_actor_id_valid(id:String,a:Dictionary,data:Dictionary,history:Dictionary,native_cache:Dictionary)->bool:
 	var prefix:=str(world.world_seed)+":"
 	if id.begins_with("W:"+prefix):
 		var parts:=id.split(":")
@@ -1154,7 +1154,7 @@ func _cold_actor_id_valid(id:String,a:Dictionary,data:Dictionary,history:Diction
 	return false
 
 func _cold_actor_valid(id:String,a:Dictionary,data:Dictionary,history:Dictionary,native_cache:Dictionary)->bool:
-	if data.entities.has(id) or a.get("id")!=id or not _terminal_actor(a) or not profiles.has(a.get("species_id")) or not a.get("tile") is String or not _cold_actor_id_valid(id,a,data,history,native_cache):return false
+	if data.entities.has(id) or a.get("id")!=id or not _terminal_actor(a) or not profiles.has(a.get("species_id")) or not a.get("tile") is String or not _saved_actor_id_valid(id,a,data,history,native_cache):return false
 	if not data.patches.has(a.tile) and not history.get("patches",{}).has(a.tile):return false
 	for field in ["lat","lon"]:
 		if typeof(a.get(field)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(a[field])):return false
@@ -1242,6 +1242,13 @@ func restore(data:Dictionary)->bool:
 	if not next_archive.restore(history,func(id:String,a:Dictionary)->bool:
 		if a.has("care"):archived_care[id]=a
 		return _cold_actor_valid(id,a,data,history,native_cache),func(id:String,row:Array)->bool:return _cold_patch_valid(id,row,data,history)):return false
+	# Resident actors must obey the same persisted native, birth and managed
+	# identity contract as archived terminal actors. Validate only after the
+	# archive structure has passed its own checks, sharing the bounded per-
+	# origin cohort cache. Otherwise a forged hot ID can bypass origin proof
+	# and produce duplicate or unreachable identities after later admission.
+	for id in data.entities:
+		if not id is String or not _saved_actor_id_valid(id,data.entities[id],data,history,native_cache):return false
 	if not _validate_care(data,next_archive,archived_care,maxi(fd,int(data.tick)/DAY_TICKS)):return false
 	if not history.is_empty():
 		var death_total:int=next_archive.dead_individuals
