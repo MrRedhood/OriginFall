@@ -1,0 +1,38 @@
+# OriginFall planet generation — geography milestone
+Owner authorized world creation on 27 December 2026, not the full game or OriginAI integration. This is the actual Godot 4 headless-verified world generator and regional presentation plus Blender source art. It does not ship cities, population simulation, construction, extraction, navigation, or an Android release APK.
+
+## Exact scale
+A spherical planet with 10,000,000,000,000 km² surface area. Radius 892,062,058.0763855 m; great-circle circumference about 5,604,991 km. One local terrain unit is one metre. "10 trillion² km" means 10 trillion square kilometres, not squaring the number. The three ocean labels have exactly 500,000,000,000 / 700,000,000,000 / 1,300,000,000,000 km²; non-ocean territory 7,500,000,000,000 km² includes inland freshwater and saline lakes. This enormous fictional world does not imply real-world gravity or geological feasibility for an ordinary rocky planet; those physics are not assumed or simulated.
+
+The global 1,000×500 equal-area atlas uses uniform longitude and sin(latitude), giving 20,000,000 km² per macro cell. It is 4,000,000 raw bytes; no billions of meshes or cells in memory. Coastal geography at this initial resolution is intentionally coarse; local 128 m patches with 8 m terrain vertices are sampled in physical metres via spherical geodesics. Double scalar coordinates stay outside Godot float32 render vectors; the view uses a local anchor and 25 nearby chunks. Surface distance and coordinates are real scale, not a miniature map. True coast refinement, globally detailed erosion and high-resolution hydrology remain future work.
+
+## Named geography, per seed
+| Type | Exact count / constraint |
+|---|---:|
+| Named ocean basins | 3 / exact areas above |
+| Major named mountain peaks | 325; maximum 230,000 m |
+| Named river headwaters/courses | 653 |
+| Named lakes | 884: 542 other/saline plus 342 freshwater |
+| Named forest regions | 5,683; largest connected region 500 macro cells = 10,000,000,000 km² |
+| Metal deposits | 7,894 |
+| Exterior cave entrances | 3,452 |
+| Named rock formations | 5,942; 10 m–9,000 m height |
+| Total named geographic features (incl oceans) | 24,836 |
+
+Local terrain can contain additional unnamed hills/woodland/vegetation and minor natural features, not additional catalogued major feature IDs. Each forest region is disjoint and connected, forest suitability includes tropical, temperate, boreal, coastal, wetland and montane types. Names are deterministic unique seed-generated names, including six seasonal labels. Rivers use a connected priority-flood downstream graph with seed-dependent route, width and bends; tributaries may share courses, so 653 headwaters are not 653 wholly disjoint channels. Lakes have per-seed shape, lobes, ellipse orientation and radius. Mountains and rock formations use metric relief; source heights are gameplay design values. Deposits have seed-selected eligible geological province, metal type, grade and depth; finite mining quantities/extraction are NOT implemented. Caves are mouth-only; no interior. 
+Native flora placement uses stable geographic identities and biome habitat pools referencing checked PLT asset IDs; cultivated crops are not arbitrarily spawned wild. Habitat rules cover all 96 previously validated real wildlife primaries. Species archetype rules distinguish climate, terrain, water access, altitude, moisture and salinity; initial candidate queries do not create animals in a persistent population, and no animals are spawned by the camera. The actual population registry, behavior, ecology/depletion, breeding and migration are separate future integration tasks. Habitat numerical envelopes are provisional balancing, not verified species science.
+ 
+## Two offline generation paths
+- Read fixed reference atlas: `OriginFallPlanet.load_atlas()`, seed 20261227. Source `tools/generate_planet.py --out data --seed 20261227` (Python development only).
+- New game: `OriginFallPlanet.new_world(seed)` (Godot GDScript, no Python/network at runtime). Seed-generated continental geometry, basin placement, climate, terrain and all named features are independent of the reference world. The priority-flood routes and ocean growth obey bounded grid size and exact quotas. Some seeds permit physically touching ocean labels while their areas remain separate; seed 987654321 verified 26 adjacent cross-label edges. Identical seed reproduces identical atlas. The optional bounded deterministic retry handles generation constraints.
+- Store the original seed and generator revision via `save_geography` / `load_geography`; restore verifies atlas SHA-256 before replacing state. This is geography descriptor persistence only, not mutable game state. Future save formats must persist edits and actual resource/animal populations separately. Do not change v1 generator semantics for existing saves.
+
+## Preview
+1. From repository root, run `python3 world_generation/tools/stage_natural_assets.py` to copy referenced already checked GLBs into ignored local staging. The full asset library is NOT bundled in memory or duplicated in the repository.
+2. `godot --path world_generation --editor`, then run project. The world-only preview has a map picker, touch/mouse pan, zoom, season button, and asynchronous New Planet button. It uses Compatibility/GLES3, 25×128 m chunks, indexed 512-triangle ground meshes, named R1 vegetation batched by MultiMesh, bounded mesh and pack caches and one water material. Godot export packaging must include the compressed atlas and JSON bindings; exclude Blender authoring and test/reference catalog files. No Android export or hardware FPS has been measured.
+3. Reproduce tests: `godot --headless --path world_generation --script tests/verify.gd`, then `tests/verify_extra.gd`; `tests/verify_assets.gd` tests representative staged exact GLB nodes after editor import. `tests/export_world_evidence.gd` exports query-derived QA datasets; compress with gzip for archives. See `verification/`.
+4. Blender: `blender/OriginFall_Planet_Globe.blend` is the actual packed-texture globe; the 10-unit display sphere is not the simulation scale. `blender/OriginFall_Planet_Globe.glb` exports the globe; `blender/OriginFall_Woodland_Region.blend.parts.json` and `blender/join_region.py` reconstruct the byte-identical 512×512 m sampled region with actual prior flora models and wet-surface geometry. Source generation scripts are in blender/. Rendered images are visual QA, not fabricated concept art. 
+5. Canonical `data/reference_features.json.gz` contains each generated geographic name and coordinates, path/area and geological metadata. `data/planet_named_atlas.jpg` is a labelled global overview. `data/planet_manifest.json` records exact ocean count and reference atlas checksum; original macro lake/river flags in the low-level atlas are opportunities for geography, not count of named features. The catalog, not flags, is the authoritative count.
+
+## Verified vs remaining
+Godot 4.8 headless: reference atlas, exact feature counts, unique names, eligible habitats, correct metre/geodesic distance, lake centers, river mouths, 230 km peak, disjoint forest regions, seed hash replay, distinct new seeds, merged ocean quotas, seed save/load, local cave entrance, real mesh import and preview startup. Local Blender 4.3.2 source generated and reopened. Photos/GLB/Blender cover exterior only. Actual 3 GB/API24 physical Android performance, game integration, all vegetation/animal model variations, detailed hydrological and climate physics, region ecology and geological resource extraction remain unverified/not implemented. No OriginAI changes.

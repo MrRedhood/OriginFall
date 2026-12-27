@@ -1,0 +1,32 @@
+{
+  "file": "OriginFall_Woodland_Region.blend",
+  "bytes": 7528177,
+  "sha256": "8644a893c8916e675aadef97e0dd37976cf089439e692a9f23c8b4914ba7d76f",
+  "parts": [
+    {
+      "name": "OriginFall_Woodland_Region.blend.part01",
+      "sha256": "5990d3da8d26418646836985353b9ea571076771bcab6b2a33009fc85b1fc912",
+      "bytes": 1800000
+    },
+    {
+      "name": "OriginFall_Woodland_Region.blend.part02",
+      "sha256": "274a0b26b7bfd74ce488bdb20691dfeb32d79b68606404408b9509385a55e19b",
+      "bytes": 1800000
+    },
+    {
+      "name": "OriginFall_Woodland_Region.blend.part03",
+      "sha256": "ca7b83220fbf87745760029a593d1852c0f9ace1c19f0e7cb64dd58c8a7bd247",
+      "bytes": 1800000
+    },
+    {
+      "name": "OriginFall_Woodland_Region.blend.part04",
+      "sha256": "a760dbcd4c34e5b90277e2b30cbd751b919a0023a4c31b186c526efca5e520ef",
+      "bytes": 1800000
+    },
+    {
+      "name": "OriginFall_Woodland_Region.blend.part05",
+      "sha256": "789dc127d90f7d4578ed177248931cfe1576a4affb199fdf117b9d1e3a3a656f",
+      "bytes": 328177
+    }
+  ]
+}

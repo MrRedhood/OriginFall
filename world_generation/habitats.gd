@@ -1,0 +1,66 @@
+class_name OriginFallHabitat
+extends RefCounted
+## Initial representative wildlife archetypes, not a reproductive/population simulation.
+## Temperature/height ranges are game-balancing habitat envelopes, not scientific claims.
+const RULES=[
+	# ids, biome ids, water category, min temperature, max, max altitude, min moisture
+	[[1,3,5,13,14,15,16,17,19],[4,5],"land",11,43,2600,.18],
+	[[2,4,11,12],[1,2,5],"land",12,39,2200,.42],
+	[[6,7,8,26,29,30,31,32],[2,3,4,7,9],"land",-26,32,4200,.14],
+	[[9],[7,8,12],"coastal_ice",-45,7,400,0.0],
+	[[10],[2,9],"land",-5,26,3800,.45],
+	[[18],[11,14,1,5],"fresh_or_near",12,43,1800,.48],
+	[[20],[4,6,13],"land",-26,42,3500,.0],
+	[[21],[5,6,13],"land",5,48,2000,.0],
+	[[22,23,24,25],[7,9,13],"land",-35,24,6500,.05],
+	[[27,28],[3,7,2],"land",-42,24,2600,.20],
+	[[33,34,42,43,55,125],[2,3,4,11,14],"fresh_or_near",-6,32,2800,.35],
+	[[35,36],[1,5,11,14],"fresh_or_near",14,42,1400,.42],
+	[[37,38,39],[1,5,6,13],"land",14,43,2300,.15],
+	[[41,45],[4,5,6,13],"land",8,43,2400,.10],
+	[[44,46,47,48,50,52,56],[1,2,3,4,11],"land",-10,35,3500,.23],
+	[[53],[1,5],"land",12,42,2000,.15],
+	[[57,58,59,61],[4,5,6,7,9,13],"land",-30,43,7000,.0],
+	[[60,66],[1,2,3],"land",-24,35,3500,.25],
+	[[63,64,65],[1,5],"land",14,38,2200,.35],
+	[[67,70,71],[4,5,11,12,14],"fresh_or_near",0,39,2200,.15],
+	[[72],[0,11,12,14],"coastal_water",-15,35,1000,0.0],
+	[[74],[0,7,8,12],"coastal_ice",-40,9,300,.0],
+	[[81,82,83,84,85,86,92,104,105,107],[0],"marine",-4,35,0,.0],
+	[[88,89,90,99,100,108,124],[0,12],"marine",10,36,0,.0],
+	[[91,112,113,114,116],[0],"marine",-2,33,0,.0],
+	[[109,111],[0,7,8,12],"coastal_ice",-40,10,300,.0],
+	[[93,95,96,98,123],[11,14,2,4,1],"fresh",1,31,2500,.0]
+]
+func eligible(sample:Dictionary,region:Dictionary)->Array[int]:
+	var result:Array[int]=[]
+	var water:String=sample.water
+	var ocean:bool=sample.ocean>0
+	var fresh:=water in ["freshwater lake","river"]
+	var coast:bool=sample.get("coast_distance_m",0.0 if region.flags&4 else INF)<10000
+	var near_fresh:bool=fresh or sample.get("freshwater_distance_m",0.0 if region.flags&3 else INF)<2200 or (sample.biome==11 and sample.moisture>.65)
+	# Regional wetland indicators allow terrestrial riparian species, never fish outside water.
+	for row in RULES:
+		if sample.temp<row[3] or sample.temp>row[4] or sample.height>row[5] or sample.moisture<row[6]:continue
+		var kind:String=row[2]
+		if kind=="land" and water!="none":continue
+		if kind=="marine" and not ocean:continue
+		if kind=="fresh" and not fresh:continue
+		if kind=="fresh_or_near" and not near_fresh:continue
+		if kind=="fresh_or_near" and water in ["ocean","saline lake"]:continue
+		if kind=="coastal_water" and not (ocean or coast or fresh):continue
+		if kind=="coastal_ice" and not (ocean or coast):continue
+		if not sample.biome in row[1] and not (kind in ["fresh","fresh_or_near"] and fresh):continue
+		for id in row[0]:result.append(id)
+	return result
+
+func initial_candidate(world,lat:float,lon:float,ordinal:int=0)->Dictionary:
+	# Stable initial-distribution query. Never creates stock on view/unload.
+	var s:Dictionary=world.sample(lat,lon,180)
+	var c:Vector2i=world.cell(lat,lon)
+	var r:Dictionary=world.field(c)
+	var pool:=eligible(s,r)
+	if pool.is_empty():return {}
+	var u:int=roundi((lat+PI/2)*1e8);var v:int=roundi(fposmod(lon+PI,TAU)*1e8)
+	var pick:float=world.lattice(u,v,ordinal,905)
+	return {"id":"WILD:%s:%s:%s:%s"%[world.world_seed,u,v,ordinal],"asset":"FAU-%06d"%pool[mini(pool.size()-1,int(pick*pool.size()))],"lat":lat,"lon":lon,"habitat":s.biome,"water":s.water,"initial_candidate":true}

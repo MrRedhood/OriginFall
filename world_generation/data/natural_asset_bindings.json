@@ -1,0 +1,247 @@
+[
+  {
+    "id": "PLT-000001",
+    "name": "Wild apple",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_001.glb"
+  },
+  {
+    "id": "PLT-000017",
+    "name": "Baobab fruit",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_002.glb"
+  },
+  {
+    "id": "PLT-000018",
+    "name": "Marula fruit",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_002.glb"
+  },
+  {
+    "id": "PLT-000020",
+    "name": "Wild mango",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_002.glb"
+  },
+  {
+    "id": "PLT-000021",
+    "name": "Breadfruit",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
+  },
+  {
+    "id": "PLT-000025",
+    "name": "Prickly pear fruit",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
+  },
+  {
+    "id": "PLT-000026",
+    "name": "Acorn",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
+  },
+  {
+    "id": "PLT-000028",
+    "name": "Beechnut",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
+  },
+  {
+    "id": "PLT-000031",
+    "name": "Pine nut",
+    "path": "assets/runtime/flora/Nut_Trees_Flora_004.glb"
+  },
+  {
+    "id": "PLT-000035",
+    "name": "Coconut",
+    "path": "assets/runtime/flora/Nut_Trees_Flora_004.glb"
+  },
+  {
+    "id": "PLT-000045",
+    "name": "Cattail rhizome",
+    "path": "assets/runtime/flora/Wild_Herbs_Flora_005.glb"
+  },
+  {
+    "id": "PLT-000052",
+    "name": "Fiddlehead fern",
+    "path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb"
+  },
+  {
+    "id": "PLT-000055",
+    "name": "Willow bark",
+    "path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb"
+  },
+  {
+    "id": "PLT-000065",
+    "name": "Aloe leaf",
+    "path": "assets/runtime/flora/Medicinal_Grains_Flora_007.glb"
+  },
+  {
+    "id": "PLT-000066",
+    "name": "Juniper berry",
+    "path": "assets/runtime/flora/Medicinal_Grains_Flora_007.glb"
+  },
+  {
+    "id": "PLT-000147",
+    "name": "Birch",
+    "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
+  },
+  {
+    "id": "PLT-000149",
+    "name": "Maple",
+    "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
+  },
+  {
+    "id": "PLT-000155",
+    "name": "Pine",
+    "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
+  },
+  {
+    "id": "PLT-000156",
+    "name": "Spruce",
+    "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
+  },
+  {
+    "id": "PLT-000157",
+    "name": "Fir",
+    "path": "assets/runtime/flora/Timber_Palm_Flora_016.glb"
+  },
+  {
+    "id": "PLT-000159",
+    "name": "Larch",
+    "path": "assets/runtime/flora/Timber_Palm_Flora_016.glb"
+  },
+  {
+    "id": "PLT-000163",
+    "name": "Bamboo",
+    "path": "assets/runtime/flora/Timber_Palm_Flora_016.glb"
+  },
+  {
+    "id": "PLT-000171",
+    "name": "Common reed",
+    "path": "assets/runtime/flora/Wetland_Marine_Flora_017.glb"
+  },
+  {
+    "id": "PLT-000175",
+    "name": "Sedge",
+    "path": "assets/runtime/flora/Wetland_Marine_Flora_017.glb"
+  },
+  {
+    "id": "PLT-000190",
+    "name": "Acacia",
+    "path": "assets/runtime/flora/Aquatic_Woodland_Flora_018.glb"
+  },
+  {
+    "id": "PLT-000195",
+    "name": "Mangrove red",
+    "path": "assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb"
+  },
+  {
+    "id": "PLT-000196",
+    "name": "Mangrove black",
+    "path": "assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb"
+  },
+  {
+    "id": "PLT-000211",
+    "name": "Saguaro cactus",
+    "path": "assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb"
+  },
+  {
+    "id": "PLT-000216",
+    "name": "Heather",
+    "path": "assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb"
+  },
+  {
+    "id": "PLT-000250",
+    "name": "Timothy grass",
+    "path": "assets/runtime/flora/Field_Forage_Vegetable_Flora_023.glb"
+  },
+  {
+    "id": "PLT-000251",
+    "name": "Ryegrass",
+    "path": "assets/runtime/flora/Energy_Aquatic_Flora_024.glb"
+  },
+  {
+    "id": "PLT-000252",
+    "name": "Switchgrass",
+    "path": "assets/runtime/flora/Energy_Aquatic_Flora_024.glb"
+  },
+  {
+    "id": "PLT-000270",
+    "name": "Moss cushion",
+    "path": "assets/runtime/flora/Wetland_Epiphyte_Bryophyte_Flora_025.glb"
+  },
+  {
+    "id": "PLT-000271",
+    "name": "Sphagnum moss",
+    "path": "assets/runtime/flora/Wetland_Epiphyte_Bryophyte_Flora_025.glb"
+  },
+  {
+    "id": "PLT-000274",
+    "name": "Tree fern",
+    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
+  },
+  {
+    "id": "PLT-000277",
+    "name": "Arctic willow",
+    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
+  },
+  {
+    "id": "PLT-000278",
+    "name": "Dwarf birch",
+    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
+  },
+  {
+    "id": "PLT-000280",
+    "name": "Snow grass",
+    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
+  },
+  {
+    "id": "PRS-000142",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000143",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000144",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000148",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000149",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000152",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000153",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000154",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000003",
+    "name": "Gold-bearing quartz vein outcrop",
+    "path": "assets/runtime/resources/Priority_Resources_Geology_001.glb"
+  },
+  {
+    "id": "PRS-000129",
+    "name": "Granite boulder stock",
+    "path": "assets/runtime/resources/Legacy_Rocks_010.glb"
+  },
+  {
+    "id": "TRN-000014",
+    "name": "Limestone cave karst entrance exterior",
+    "path": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb"
+  }
+]

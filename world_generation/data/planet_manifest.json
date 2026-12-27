@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "seed": 20261227,
+  "width": 1000,
+  "height": 500,
+  "record_bytes": 8,
+  "surface_area_km2": 10000000000000,
+  "radius_m": 892062058.0763855,
+  "area_per_cell_km2": 20000000,
+  "ocean_areas_km2": {
+    "Ocean A": 500000000000,
+    "Ocean B": 700000000000,
+    "Ocean C": 1300000000000
+  },
+  "non_ocean_area_km2": 7500000000000,
+  "biome_names": [
+    "ocean",
+    "tropical rainforest",
+    "temperate forest",
+    "boreal forest",
+    "grassland",
+    "savanna",
+    "desert",
+    "tundra",
+    "polar ice",
+    "mountains",
+    "volcanic land",
+    "wetlands",
+    "beach",
+    "rocky plateau",
+    "freshwater lake"
+  ],
+  "biome_cell_counts": {
+    "ocean": 125000,
+    "tropical rainforest": 20346,
+    "temperate forest": 28375,
+    "boreal forest": 29445,
+    "grassland": 48645,
+    "savanna": 36347,
+    "desert": 33899,
+    "tundra": 64922,
+    "polar ice": 46671,
+    "mountains": 26725,
+    "volcanic land": 5165,
+    "wetlands": 11489,
+    "beach": 2569,
+    "rocky plateau": 13997,
+    "freshwater lake": 6405
+  },
+  "river_cells": 18198,
+  "lake_cells": 6405,
+  "cave_candidate_cells": 29129,
+  "volcanic_cells": 5165,
+  "sha256": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+  "validation": {
+    "exact_area": true,
+    "three_separate_connected_oceans": true,
+    "all_land_drains_to_ocean": true
+  },
+  "units_note": "Non-ocean includes inland freshwater; lake/river flags are regional opportunities, not entire cell water coverage."
+}

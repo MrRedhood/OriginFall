@@ -1,0 +1,5 @@
+GLOBE REOPEN 10226 10000000000000 1
+Blender 4.3.2
+Read blend: "/workspace/scratch/df75830e3e3b/planet_work/world_generation/blender/OriginFall_Planet_Globe.blend"
+
+Blender quit

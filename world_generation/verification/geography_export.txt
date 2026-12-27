@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Exported named geography and actual sampled regional terrain4225points 516natural instances

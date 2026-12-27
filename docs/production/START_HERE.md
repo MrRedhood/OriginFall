@@ -1,5 +1,7 @@
 # OriginFall — Mandatory production playbook
 
+**Scope update — 27 December 2026:** Aman expressly authorized creation of the procedural OriginFall planet, its Blender globe and exterior environment assets, and seed-driven geography programming. See [verified world generation milestone](/world_generation/README.md) and [planetary source, data and tests](/world_generation/). This is the narrow world/geography exception to earlier art-only planning; civilization gameplay, OriginAI integration and a playable release remain outside that authorization. Minimum Android 7/3 GB, exterior-only including caves. Preserve 10 trillion km² area, exact three ocean quotas, 325 mountains, 653 rivers, 542 saline/other +342 freshwater lakes, 5,683 forests (largest 10 billion km²), 7,894 deposits, 3,452 cave mouths, 5,942 rock formations, seed-dependent names and suitability-based wildlife. Start from the versioned world generator rather than reinventing geography. The reference atlas and seed-replay tests are actual evidence; physical-phone FPS is unverified.
+
 **Status: asset creation authorized 26 December 2026.** Create original Blender exterior art, Android GLB exports, validation and status records only. Game code, playable scenes and APKs remain unauthorized. This is the first document Dot must read on every resumed OriginFall development session. It supplements the original master plan and existing catalog register. Latest owner instructions take precedence; never silently overwrite earlier source records.
 
 ## Locked product decisions

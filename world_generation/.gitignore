@@ -1,0 +1,9 @@
+.godot/
+natural_assets/
+data/planet_atlas.bin
+data/reference_features.json
+data/woodland_preview_samples.json
+blender/OriginFall_Woodland_Region.blend
+*.uid
+*.import
+*.blend1

@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Wild_Fruits_Flora_001.glb => PLT-000001_R1 surfaces=2
+Wild_Fruits_Flora_003.glb => PLT-000026_R1 surfaces=2
+Botanical_Herbs_Flora_006.glb => PLT-000055_R1 surfaces=2
+Fiber_Woodland_Flora_015.glb => PLT-000147_R1 surfaces=2
+Legacy_Natural_Terrain_014.glb => TRN-000014_R1 surfaces=1
+Legacy_Ores_011.glb => PRS-000144_R1 surfaces=1
+Legacy_Rocks_010.glb => PRS-000129_R1 surfaces=1
+Priority_Resources_Geology_001.glb => PRS-000003_R1 surfaces=1
+ASSET FAILURES=0
