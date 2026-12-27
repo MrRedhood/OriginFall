@@ -1,0 +1,500 @@
+{
+  "assets": [
+    {
+      "id": "PBL-000063",
+      "name": "Butcher and meat retailer",
+      "triangle_counts": {
+        "MASTER": 276,
+        "R0": 192,
+        "R1": 120,
+        "R2": 72
+      },
+      "nominal_width_depth_m": [
+        5.0,
+        4.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000064",
+      "name": "Fish and seafood retailer",
+      "triangle_counts": {
+        "MASTER": 320,
+        "R0": 236,
+        "R1": 188,
+        "R2": 92
+      },
+      "nominal_width_depth_m": [
+        5.5,
+        4.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000065",
+      "name": "Bakery and pastry shop",
+      "triangle_counts": {
+        "MASTER": 496,
+        "R0": 348,
+        "R1": 204,
+        "R2": 116
+      },
+      "nominal_width_depth_m": [
+        5.8,
+        4.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000066",
+      "name": "Noodle and ramen shop",
+      "triangle_counts": {
+        "MASTER": 340,
+        "R0": 256,
+        "R1": 136,
+        "R2": 112
+      },
+      "nominal_width_depth_m": [
+        3.7,
+        4.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000067",
+      "name": "Sushi takeaway",
+      "triangle_counts": {
+        "MASTER": 328,
+        "R0": 244,
+        "R1": 136,
+        "R2": 88
+      },
+      "nominal_width_depth_m": [
+        4.3,
+        3.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000068",
+      "name": "Pizza and pasta restaurant",
+      "triangle_counts": {
+        "MASTER": 496,
+        "R0": 348,
+        "R1": 220,
+        "R2": 104
+      },
+      "nominal_width_depth_m": [
+        7.3,
+        5.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000069",
+      "name": "Chinese dim sum shop",
+      "triangle_counts": {
+        "MASTER": 492,
+        "R0": 344,
+        "R1": 216,
+        "R2": 112
+      },
+      "nominal_width_depth_m": [
+        5.7,
+        4.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000070",
+      "name": "Kebab and shawarma shop",
+      "triangle_counts": {
+        "MASTER": 380,
+        "R0": 280,
+        "R1": 140,
+        "R2": 84
+      },
+      "nominal_width_depth_m": [
+        5.6,
+        4.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000071",
+      "name": "Modern supermarket food department",
+      "triangle_counts": {
+        "MASTER": 276,
+        "R0": 192,
+        "R1": 120,
+        "R2": 96
+      },
+      "nominal_width_depth_m": [
+        11.7,
+        8.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000072",
+      "name": "Wholesale food distribution market",
+      "triangle_counts": {
+        "MASTER": 308,
+        "R0": 224,
+        "R1": 176,
+        "R2": 116
+      },
+      "nominal_width_depth_m": [
+        13.4,
+        10.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000073",
+      "name": "Community canteen exterior",
+      "triangle_counts": {
+        "MASTER": 284,
+        "R0": 200,
+        "R1": 140,
+        "R2": 128
+      },
+      "nominal_width_depth_m": [
+        9.0,
+        6.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000074",
+      "name": "Seed and farm-supply shop",
+      "triangle_counts": {
+        "MASTER": 432,
+        "R0": 284,
+        "R1": 152,
+        "R2": 88
+      },
+      "nominal_width_depth_m": [
+        6.7,
+        5.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000075",
+      "name": "Village general store",
+      "triangle_counts": {
+        "MASTER": 400,
+        "R0": 316,
+        "R1": 208,
+        "R2": 136
+      },
+      "nominal_width_depth_m": [
+        6.5,
+        5.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000076",
+      "name": "Pottery and ceramic market shop",
+      "triangle_counts": {
+        "MASTER": 676,
+        "R0": 432,
+        "R1": 212,
+        "R2": 68
+      },
+      "nominal_width_depth_m": [
+        5.4,
+        4.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000077",
+      "name": "Modern pharmacy storefront",
+      "triangle_counts": {
+        "MASTER": 276,
+        "R0": 192,
+        "R1": 120,
+        "R2": 72
+      },
+      "nominal_width_depth_m": [
+        5.1,
+        4.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000078",
+      "name": "Hardware and equipment shop",
+      "triangle_counts": {
+        "MASTER": 320,
+        "R0": 236,
+        "R1": 116,
+        "R2": 80
+      },
+      "nominal_width_depth_m": [
+        6.8,
+        5.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000079",
+      "name": "Electronics and mobile phone store",
+      "triangle_counts": {
+        "MASTER": 320,
+        "R0": 236,
+        "R1": 164,
+        "R2": 104
+      },
+      "nominal_width_depth_m": [
+        6.8,
+        4.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000080",
+      "name": "Village cobbler shop exterior",
+      "triangle_counts": {
+        "MASTER": 388,
+        "R0": 304,
+        "R1": 196,
+        "R2": 136
+      },
+      "nominal_width_depth_m": [
+        4.7,
+        3.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000081",
+      "name": "Modern shoe retail storefront",
+      "triangle_counts": {
+        "MASTER": 392,
+        "R0": 308,
+        "R1": 236,
+        "R2": 104
+      },
+      "nominal_width_depth_m": [
+        6.5,
+        4.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000082",
+      "name": "Rubber tapping and collection shed",
+      "triangle_counts": {
+        "MASTER": 500,
+        "R0": 336,
+        "R1": 176,
+        "R2": 112
+      },
+      "nominal_width_depth_m": [
+        5.8,
+        4.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000083",
+      "name": "Leather goods merchant shop",
+      "triangle_counts": {
+        "MASTER": 396,
+        "R0": 312,
+        "R1": 144,
+        "R2": 84
+      },
+      "nominal_width_depth_m": [
+        5.2,
+        4.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000084",
+      "name": "Clothing and footwear department store",
+      "triangle_counts": {
+        "MASTER": 284,
+        "R0": 200,
+        "R1": 116,
+        "R2": 104
+      },
+      "nominal_width_depth_m": [
+        10.3,
+        8.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000085",
+      "name": "Protective workwear supply shop",
+      "triangle_counts": {
+        "MASTER": 348,
+        "R0": 264,
+        "R1": 144,
+        "R2": 108
+      },
+      "nominal_width_depth_m": [
+        6.6,
+        4.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000086",
+      "name": "Winter clothing outfitter shop",
+      "triangle_counts": {
+        "MASTER": 340,
+        "R0": 256,
+        "R1": 160,
+        "R2": 112
+      },
+      "nominal_width_depth_m": [
+        6.0,
+        4.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000087",
+      "name": "Travel and hiking equipment shop",
+      "triangle_counts": {
+        "MASTER": 284,
+        "R0": 200,
+        "R1": 152,
+        "R2": 92
+      },
+      "nominal_width_depth_m": [
+        6.7,
+        4.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000088",
+      "name": "Tailor and alterations workshop",
+      "triangle_counts": {
+        "MASTER": 296,
+        "R0": 212,
+        "R1": 116,
+        "R2": 80
+      },
+      "nominal_width_depth_m": [
+        4.5,
+        4.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000089",
+      "name": "Silk and fabric merchant stall",
+      "triangle_counts": {
+        "MASTER": 344,
+        "R0": 260,
+        "R1": 164,
+        "R2": 92
+      },
+      "nominal_width_depth_m": [
+        4.3,
+        3.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000090",
+      "name": "Rope and net supply shop",
+      "triangle_counts": {
+        "MASTER": 380,
+        "R0": 248,
+        "R1": 176,
+        "R2": 92
+      },
+      "nominal_width_depth_m": [
+        5.5,
+        4.3
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000091",
+      "name": "Carpet and rug workshop storefront",
+      "triangle_counts": {
+        "MASTER": 308,
+        "R0": 224,
+        "R1": 128,
+        "R2": 68
+      },
+      "nominal_width_depth_m": [
+        5.8,
+        4.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 29,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}

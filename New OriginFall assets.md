@@ -739,20 +739,10 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 22 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Mine ventilation fan and duct exterior | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 23 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Mine tailings and rehabilitation yard | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 24 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Barter trading stall | Stone / agricultural age onward (where suitable) | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 25 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Village general store | Geology always; extraction by technology | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 27 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Butcher and meat shop | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 28 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Fishmonger and seafood stall | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 29 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Bakery storefront | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 30 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Blacksmith tool shop | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 31 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Carpenter and timber merchant | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 32 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Pottery and ceramic market shop | Bronze / classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 33 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Textile and clothing shop | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 34 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Medicine and herbal apothecary | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 35 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Modern pharmacy storefront | Industrial onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 36 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Building materials supply yard | Stone / agricultural age onward (where suitable) | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 37 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Hardware and equipment shop | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 38 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Electronics and mobile phone store | Modern / digital onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 39 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Wholesale produce market | Industrial onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 40 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Logistics parcel pickup depot | Industrial onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 41 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Medicinal herb drying rack | Stone / agricultural age onward (where suitable) | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
 | 42 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Mortar and pestle medicine preparation set | Classical onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
@@ -1188,22 +1178,10 @@ Removed from active curated creation queue after confirming completed functional
 | 78 | Food processing and factories | Oilseed crushing and edible oil mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 84 | Food processing and factories | Bread bakery and dough mixing line | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 99 | Food shops and food service | Dosa and idli stall | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 108 | Food shops and food service | Butcher and meat retailer | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 109 | Food shops and food service | Fish and seafood retailer | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 110 | Food shops and food service | Bakery and pastry shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 113 | Food shops and food service | Noodle and ramen shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 114 | Food shops and food service | Sushi takeaway | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 115 | Food shops and food service | Pizza and pasta restaurant | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 116 | Food shops and food service | Chinese dim sum shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 117 | Food shops and food service | Kebab and shawarma shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 118 | Food shops and food service | Mexican taco stand | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 119 | Food shops and food service | African and regional food restaurant | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 120 | Food shops and food service | Modern supermarket food department | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 121 | Food shops and food service | Wholesale food distribution market | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 122 | Food shops and food service | Food truck mobile kitchen | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 123 | Food shops and food service | Community canteen exterior | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 124 | Food shops and food service | Cold-chain grocery pickup depot | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 125 | Food shops and food service | Seed and farm-supply shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 132 | Farm and processing machinery | Animal-drawn crop cart coupling | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 134 | Farm and processing machinery | Ox-drawn crop wagon loading attachment | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 135 | Farm and processing machinery | Horse-drawn field freight hitch | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
@@ -1389,10 +1367,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | 84 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Medical gauze roll | Healthcare consumable |
 | 85 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Protective aramid vest textile panel | Advanced safety gear |
 | 86 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Geotextile erosion-control roll | Road and embankment engineering |
-| 87 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Silk and fabric merchant stall | Sells textile materials |
-| 88 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Tailor and garment shop | Fits and sells clothing |
-| 89 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Rope and net supply shop | Fishing, ships and transport |
-| 90 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Carpet and rug workshop storefront | Home furnishing trade |
 | 91 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Textile wholesale warehouse | Bulk storage and shipping |
 | 92 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Clothing repair and mending kiosk | Repairs used garments |
 | 93 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Textile recycling collection point | Collects used fabric for reuse |
@@ -1543,18 +1517,8 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | 73 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Suede leather sheet | Soft footwear uppers |
 | 81 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Cork footbed sheet | Light cushioning |
 | 87 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Industrial adhesive container | Bonding and repair |
-| 111 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Village cobbler shop exterior | Makes and repairs shoes |
 | 112 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Footwear merchant stall | Sells sandals and shoes |
-| 113 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Modern shoe retail storefront | Sells modern footwear |
 | 114 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Bootmaker's workshop exterior | Makes specialized boots |
-| 116 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Rubber tapping and collection shed | Latex collection |
-| 118 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Leather goods merchant shop | Sells leather products |
-| 119 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Clothing and footwear department store | Broad retail |
-| 120 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Shoe repair kiosk exterior | Repairs worn shoes |
-| 121 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Protective workwear supply shop | Industrial safety retail |
-| 122 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Winter clothing outfitter shop | Cold-weather retail |
-| 123 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Travel and hiking equipment shop | Adventure retail |
-| 124 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Tailor and alterations workshop | Fits and repairs clothing |
 
 ### Full production and repair chains
 
@@ -2177,3 +2141,47 @@ Latest checked primary count: **2831**. These checked rows are no longer in the 
 | ✅ Reuse | Pakhala bhata | PFD-000060 | Same fermented rice serving; recipes remain separate. |
 
 Latest checked primary count: **2930**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority retail buildings 004
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Butcher and meat retailer | PBL-000063 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Fish and seafood retailer | PBL-000064 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Bakery and pastry shop | PBL-000065 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Noodle and ramen shop | PBL-000066 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Sushi takeaway | PBL-000067 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Pizza and pasta restaurant | PBL-000068 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Chinese dim sum shop | PBL-000069 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Kebab and shawarma shop | PBL-000070 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Modern supermarket food department | PBL-000071 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Wholesale food distribution market | PBL-000072 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Community canteen exterior | PBL-000073 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Seed and farm-supply shop | PBL-000074 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Village general store | PBL-000075 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Pottery and ceramic market shop | PBL-000076 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Modern pharmacy storefront | PBL-000077 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Hardware and equipment shop | PBL-000078 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Electronics and mobile phone store | PBL-000079 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Village cobbler shop exterior | PBL-000080 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Modern shoe retail storefront | PBL-000081 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Rubber tapping and collection shed | PBL-000082 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Leather goods merchant shop | PBL-000083 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Clothing and footwear department store | PBL-000084 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Protective workwear supply shop | PBL-000085 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Winter clothing outfitter shop | PBL-000086 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Travel and hiking equipment shop | PBL-000087 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Tailor and alterations workshop | PBL-000088 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Silk and fabric merchant stall | PBL-000089 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Rope and net supply shop | PBL-000090 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | Carpet and rug workshop storefront | PBL-000091 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ Reuse | Butcher and meat shop | PBL-000063 | Same named function as butcher and meat retailer; new storefront primary includes refrigerated-display representation. |
+| ✅ Reuse | Fishmonger and seafood stall | PBL-000064 | Same fish and seafood retailer purpose; exterior storage bins and shelter. |
+| ✅ Reuse | Bakery storefront | PBL-000065 | Same bakery/pastry exterior function; dedicated front display and chimney. |
+| ✅ Reuse | Wholesale produce market | PBL-000072 | Wholesale market loading bays, bulk-handling art; no separate visual needed. |
+| ✅ Reuse | Textile and clothing shop | PBL-000084 | Department shop glass front, broad clothing retail candidate; gameplay use separate. |
+| ✅ Reuse | Tailor and garment shop | PBL-000088 | Same tailor/alterations storefront purpose. |
+| ✅ Reuse | Shoe repair kiosk exterior | PBL-000080 | Cobbler shop with exterior service bench, same repair use; kiosk form variant could remain future. |
+
+Latest checked primary count: **2959**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

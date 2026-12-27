@@ -21,7 +21,7 @@
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 3 | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
 | Transport equipment | 11 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
-| Priority buildings | 62 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| Priority buildings | 91 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
@@ -30,7 +30,7 @@
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 99 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
-| **TOTAL** | **2930** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **2959** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3115,3 +3115,38 @@
 | ✅ | PFD-000098 | Chicken xacuti | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
 | ✅ | PFD-000099 | Vindaloo | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
 | ✅ | PFD-000100 | Bebinca | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+
+
+### Priority retail buildings 004 — 29 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PBL-000063 | Butcher and meat retailer | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000064 | Fish and seafood retailer | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000065 | Bakery and pastry shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000066 | Noodle and ramen shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000067 | Sushi takeaway | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000068 | Pizza and pasta restaurant | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000069 | Chinese dim sum shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000070 | Kebab and shawarma shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000071 | Modern supermarket food department | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000072 | Wholesale food distribution market | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000073 | Community canteen exterior | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000074 | Seed and farm-supply shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000075 | Village general store | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000076 | Pottery and ceramic market shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000077 | Modern pharmacy storefront | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000078 | Hardware and equipment shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000079 | Electronics and mobile phone store | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000080 | Village cobbler shop exterior | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000081 | Modern shoe retail storefront | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000082 | Rubber tapping and collection shed | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000083 | Leather goods merchant shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000084 | Clothing and footwear department store | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000085 | Protective workwear supply shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000086 | Winter clothing outfitter shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000087 | Travel and hiking equipment shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000088 | Tailor and alterations workshop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000089 | Silk and fabric merchant stall | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000090 | Rope and net supply shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| ✅ | PBL-000091 | Carpet and rug workshop storefront | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
