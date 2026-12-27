@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb": {
+      "manifest": "assets/qa/arctic_communal_lodge_160_manifest.json",
+      "node_evidence": "assets/qa/arctic_communal_lodge_160_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Earth_Block_Cottages_152.glb": {
+      "manifest": "assets/qa/earth_block_cottages_152_manifest.json",
+      "node_evidence": "assets/qa/earth_block_cottages_152_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Pastoral_Grass_Huts_151.glb": {
+      "manifest": "assets/qa/pastoral_grass_huts_151_manifest.json",
+      "node_evidence": "assets/qa/pastoral_grass_huts_151_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Peatland_Raised_Cottages_150.glb": {
+      "manifest": "assets/qa/peatland_raised_cottages_150_manifest.json",
+      "node_evidence": "assets/qa/peatland_raised_cottages_150_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Permafrost_Pile_Home_158.glb": {
+      "manifest": "assets/qa/permafrost_pile_home_158_manifest.json",
+      "node_evidence": "assets/qa/permafrost_pile_home_158_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Polar_Field_Cabin_159.glb": {
+      "manifest": "assets/qa/polar_field_cabin_159_manifest.json",
+      "node_evidence": "assets/qa/polar_field_cabin_159_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Prairie_Village_House_155.glb": {
+      "manifest": "assets/qa/prairie_village_house_155_manifest.json",
+      "node_evidence": "assets/qa/prairie_village_house_155_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Snow_Emergency_Shelter_157.glb": {
+      "manifest": "assets/qa/snow_emergency_shelter_157_manifest.json",
+      "node_evidence": "assets/qa/snow_emergency_shelter_157_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Steppe_Longhouses_153.glb": {
+      "manifest": "assets/qa/steppe_longhouses_153_manifest.json",
+      "node_evidence": "assets/qa/steppe_longhouses_153_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Turf_Insulated_House_156.glb": {
+      "manifest": "assets/qa/turf_insulated_house_156_manifest.json",
+      "node_evidence": "assets/qa/turf_insulated_house_156_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb": {
+      "manifest": "assets/qa/wind-sheltered_homestead_154_manifest.json",
+      "node_evidence": "assets/qa/wind-sheltered_homestead_154_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-001500": {
+      "lod_nodes": {
+        "R0": "BLD-001500_R0",
+        "R1": "BLD-001500_R1",
+        "R2": "BLD-001500_R2"
+      },
+      "name": "Tropical Lake Peatland Raised Cottage",
+      "runtime": "assets/runtime/buildings/Peatland_Raised_Cottages_150.glb",
+      "status": "resolved"
+    },
+    "BLD-001501": {
+      "lod_nodes": {
+        "R0": "BLD-001501_R0",
+        "R1": "BLD-001501_R1",
+        "R2": "BLD-001501_R2"
+      },
+      "name": "Temperate Prairie Pastoral Grass Hut",
+      "runtime": "assets/runtime/buildings/Pastoral_Grass_Huts_151.glb",
+      "status": "resolved"
+    },
+    "BLD-001502": {
+      "lod_nodes": {
+        "R0": "BLD-001502_R0",
+        "R1": "BLD-001502_R1",
+        "R2": "BLD-001502_R2"
+      },
+      "name": "Eurasian Steppe Pastoral Grass Hut",
+      "runtime": "assets/runtime/buildings/Pastoral_Grass_Huts_151.glb",
+      "status": "resolved"
+    },
+    "BLD-001503": {
+      "lod_nodes": {
+        "R0": "BLD-001503_R0",
+        "R1": "BLD-001503_R1",
+        "R2": "BLD-001503_R2"
+      },
+      "name": "Savanna Pastoral Grass Hut",
+      "runtime": "assets/runtime/buildings/Pastoral_Grass_Huts_151.glb",
+      "status": "resolved"
+    },
+    "BLD-001504": {
+      "lod_nodes": {
+        "R0": "BLD-001504_R0",
+        "R1": "BLD-001504_R1",
+        "R2": "BLD-001504_R2"
+      },
+      "name": "Flooded Grassland Pastoral Grass Hut",
+      "runtime": "assets/runtime/buildings/Pastoral_Grass_Huts_151.glb",
+      "status": "resolved"
+    },
+    "BLD-001505": {
+      "lod_nodes": {
+        "R0": "BLD-001505_R0",
+        "R1": "BLD-001505_R1",
+        "R2": "BLD-001505_R2"
+      },
+      "name": "Dry Grassland Pastoral Grass Hut",
+      "runtime": "assets/runtime/buildings/Pastoral_Grass_Huts_151.glb",
+      "status": "resolved"
+    },
+    "BLD-001506": {
+      "lod_nodes": {
+        "R0": "BLD-001506_R0",
+        "R1": "BLD-001506_R1",
+        "R2": "BLD-001506_R2"
+      },
+      "name": "Loess Plain Pastoral Grass Hut",
+      "runtime": "assets/runtime/buildings/Pastoral_Grass_Huts_151.glb",
+      "status": "resolved"
+    },
+    "BLD-001507": {
+      "lod_nodes": {
+        "R0": "BLD-001507_R0",
+        "R1": "BLD-001507_R1",
+        "R2": "BLD-001507_R2"
+      },
+      "name": "Alluvial Plain Pastoral Grass Hut",
+      "runtime": "assets/runtime/buildings/Pastoral_Grass_Huts_151.glb",
+      "status": "resolved"
+    },
+    "BLD-001508": {
+      "lod_nodes": {
+        "R0": "BLD-001508_R0",
+        "R1": "BLD-001508_R1",
+        "R2": "BLD-001508_R2"
+      },
+      "name": "High Grassland Pastoral Grass Hut",
+      "runtime": "assets/runtime/buildings/Pastoral_Grass_Huts_151.glb",
+      "status": "resolved"
+    },
+    "BLD-001509": {
+      "lod_nodes": {
+        "R0": "BLD-001509_R0",
+        "R1": "BLD-001509_R1",
+        "R2": "BLD-001509_R2"
+      },
+      "name": "Cold Steppe Pastoral Grass Hut",
+      "runtime": "assets/runtime/buildings/Pastoral_Grass_Huts_151.glb",
+      "status": "resolved"
+    },
+    "BLD-001510": {
+      "lod_nodes": {
+        "R0": "BLD-001510_R0",
+        "R1": "BLD-001510_R1",
+        "R2": "BLD-001510_R2"
+      },
+      "name": "Monsoon Plain Pastoral Grass Hut",
+      "runtime": "assets/runtime/buildings/Pastoral_Grass_Huts_151.glb",
+      "status": "resolved"
+    },
+    "BLD-001511": {
+      "lod_nodes": {
+        "R0": "BLD-001511_R0",
+        "R1": "BLD-001511_R1",
+        "R2": "BLD-001511_R2"
+      },
+      "name": "Temperate Prairie Earth Block Cottage",
+      "runtime": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+      "status": "resolved"
+    },
+    "BLD-001512": {
+      "lod_nodes": {
+        "R0": "BLD-001512_R0",
+        "R1": "BLD-001512_R1",
+        "R2": "BLD-001512_R2"
+      },
+      "name": "Eurasian Steppe Earth Block Cottage",
+      "runtime": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+      "status": "resolved"
+    },
+    "BLD-001513": {
+      "lod_nodes": {
+        "R0": "BLD-001513_R0",
+        "R1": "BLD-001513_R1",
+        "R2": "BLD-001513_R2"
+      },
+      "name": "Savanna Earth Block Cottage",
+      "runtime": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+      "status": "resolved"
+    },
+    "BLD-001514": {
+      "lod_nodes": {
+        "R0": "BLD-001514_R0",
+        "R1": "BLD-001514_R1",
+        "R2": "BLD-001514_R2"
+      },
+      "name": "Flooded Grassland Earth Block Cottage",
+      "runtime": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+      "status": "resolved"
+    },
+    "BLD-001515": {
+      "lod_nodes": {
+        "R0": "BLD-001515_R0",
+        "R1": "BLD-001515_R1",
+        "R2": "BLD-001515_R2"
+      },
+      "name": "Dry Grassland Earth Block Cottage",
+      "runtime": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+      "status": "resolved"
+    },
+    "BLD-001516": {
+      "lod_nodes": {
+        "R0": "BLD-001516_R0",
+        "R1": "BLD-001516_R1",
+        "R2": "BLD-001516_R2"
+      },
+      "name": "Loess Plain Earth Block Cottage",
+      "runtime": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+      "status": "resolved"
+    },
+    "BLD-001517": {
+      "lod_nodes": {
+        "R0": "BLD-001517_R0",
+        "R1": "BLD-001517_R1",
+        "R2": "BLD-001517_R2"
+      },
+      "name": "Alluvial Plain Earth Block Cottage",
+      "runtime": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+      "status": "resolved"
+    },
+    "BLD-001518": {
+      "lod_nodes": {
+        "R0": "BLD-001518_R0",
+        "R1": "BLD-001518_R1",
+        "R2": "BLD-001518_R2"
+      },
+      "name": "High Grassland Earth Block Cottage",
+      "runtime": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+      "status": "resolved"
+    },
+    "BLD-001519": {
+      "lod_nodes": {
+        "R0": "BLD-001519_R0",
+        "R1": "BLD-001519_R1",
+        "R2": "BLD-001519_R2"
+      },
+      "name": "Cold Steppe Earth Block Cottage",
+      "runtime": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+      "status": "resolved"
+    },
+    "BLD-001520": {
+      "lod_nodes": {
+        "R0": "BLD-001520_R0",
+        "R1": "BLD-001520_R1",
+        "R2": "BLD-001520_R2"
+      },
+      "name": "Monsoon Plain Earth Block Cottage",
+      "runtime": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+      "status": "resolved"
+    },
+    "BLD-001521": {
+      "lod_nodes": {
+        "R0": "BLD-001521_R0",
+        "R1": "BLD-001521_R1",
+        "R2": "BLD-001521_R2"
+      },
+      "name": "Temperate Prairie Steppe Longhouse",
+      "runtime": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+      "status": "resolved"
+    },
+    "BLD-001522": {
+      "lod_nodes": {
+        "R0": "BLD-001522_R0",
+        "R1": "BLD-001522_R1",
+        "R2": "BLD-001522_R2"
+      },
+      "name": "Eurasian Steppe Steppe Longhouse",
+      "runtime": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+      "status": "resolved"
+    },
+    "BLD-001523": {
+      "lod_nodes": {
+        "R0": "BLD-001523_R0",
+        "R1": "BLD-001523_R1",
+        "R2": "BLD-001523_R2"
+      },
+      "name": "Savanna Steppe Longhouse",
+      "runtime": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+      "status": "resolved"
+    },
+    "BLD-001524": {
+      "lod_nodes": {
+        "R0": "BLD-001524_R0",
+        "R1": "BLD-001524_R1",
+        "R2": "BLD-001524_R2"
+      },
+      "name": "Flooded Grassland Steppe Longhouse",
+      "runtime": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+      "status": "resolved"
+    },
+    "BLD-001525": {
+      "lod_nodes": {
+        "R0": "BLD-001525_R0",
+        "R1": "BLD-001525_R1",
+        "R2": "BLD-001525_R2"
+      },
+      "name": "Dry Grassland Steppe Longhouse",
+      "runtime": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+      "status": "resolved"
+    },
+    "BLD-001526": {
+      "lod_nodes": {
+        "R0": "BLD-001526_R0",
+        "R1": "BLD-001526_R1",
+        "R2": "BLD-001526_R2"
+      },
+      "name": "Loess Plain Steppe Longhouse",
+      "runtime": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+      "status": "resolved"
+    },
+    "BLD-001527": {
+      "lod_nodes": {
+        "R0": "BLD-001527_R0",
+        "R1": "BLD-001527_R1",
+        "R2": "BLD-001527_R2"
+      },
+      "name": "Alluvial Plain Steppe Longhouse",
+      "runtime": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+      "status": "resolved"
+    },
+    "BLD-001528": {
+      "lod_nodes": {
+        "R0": "BLD-001528_R0",
+        "R1": "BLD-001528_R1",
+        "R2": "BLD-001528_R2"
+      },
+      "name": "High Grassland Steppe Longhouse",
+      "runtime": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+      "status": "resolved"
+    },
+    "BLD-001529": {
+      "lod_nodes": {
+        "R0": "BLD-001529_R0",
+        "R1": "BLD-001529_R1",
+        "R2": "BLD-001529_R2"
+      },
+      "name": "Cold Steppe Steppe Longhouse",
+      "runtime": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+      "status": "resolved"
+    },
+    "BLD-001530": {
+      "lod_nodes": {
+        "R0": "BLD-001530_R0",
+        "R1": "BLD-001530_R1",
+        "R2": "BLD-001530_R2"
+      },
+      "name": "Monsoon Plain Steppe Longhouse",
+      "runtime": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+      "status": "resolved"
+    },
+    "BLD-001531": {
+      "lod_nodes": {
+        "R0": "BLD-001531_R0",
+        "R1": "BLD-001531_R1",
+        "R2": "BLD-001531_R2"
+      },
+      "name": "Temperate Prairie Wind-Sheltered Homestead",
+      "runtime": "assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb",
+      "status": "resolved"
+    },
+    "BLD-001532": {
+      "lod_nodes": {
+        "R0": "BLD-001532_R0",
+        "R1": "BLD-001532_R1",
+        "R2": "BLD-001532_R2"
+      },
+      "name": "Eurasian Steppe Wind-Sheltered Homestead",
+      "runtime": "assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb",
+      "status": "resolved"
+    },
+    "BLD-001533": {
+      "lod_nodes": {
+        "R0": "BLD-001533_R0",
+        "R1": "BLD-001533_R1",
+        "R2": "BLD-001533_R2"
+      },
+      "name": "Savanna Wind-Sheltered Homestead",
+      "runtime": "assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb",
+      "status": "resolved"
+    },
+    "BLD-001534": {
+      "lod_nodes": {
+        "R0": "BLD-001534_R0",
+        "R1": "BLD-001534_R1",
+        "R2": "BLD-001534_R2"
+      },
+      "name": "Flooded Grassland Wind-Sheltered Homestead",
+      "runtime": "assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb",
+      "status": "resolved"
+    },
+    "BLD-001535": {
+      "lod_nodes": {
+        "R0": "BLD-001535_R0",
+        "R1": "BLD-001535_R1",
+        "R2": "BLD-001535_R2"
+      },
+      "name": "Dry Grassland Wind-Sheltered Homestead",
+      "runtime": "assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb",
+      "status": "resolved"
+    },
+    "BLD-001536": {
+      "lod_nodes": {
+        "R0": "BLD-001536_R0",
+        "R1": "BLD-001536_R1",
+        "R2": "BLD-001536_R2"
+      },
+      "name": "Loess Plain Wind-Sheltered Homestead",
+      "runtime": "assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb",
+      "status": "resolved"
+    },
+    "BLD-001537": {
+      "lod_nodes": {
+        "R0": "BLD-001537_R0",
+        "R1": "BLD-001537_R1",
+        "R2": "BLD-001537_R2"
+      },
+      "name": "Alluvial Plain Wind-Sheltered Homestead",
+      "runtime": "assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb",
+      "status": "resolved"
+    },
+    "BLD-001538": {
+      "lod_nodes": {
+        "R0": "BLD-001538_R0",
+        "R1": "BLD-001538_R1",
+        "R2": "BLD-001538_R2"
+      },
+      "name": "High Grassland Wind-Sheltered Homestead",
+      "runtime": "assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb",
+      "status": "resolved"
+    },
+    "BLD-001539": {
+      "lod_nodes": {
+        "R0": "BLD-001539_R0",
+        "R1": "BLD-001539_R1",
+        "R2": "BLD-001539_R2"
+      },
+      "name": "Cold Steppe Wind-Sheltered Homestead",
+      "runtime": "assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb",
+      "status": "resolved"
+    },
+    "BLD-001540": {
+      "lod_nodes": {
+        "R0": "BLD-001540_R0",
+        "R1": "BLD-001540_R1",
+        "R2": "BLD-001540_R2"
+      },
+      "name": "Monsoon Plain Wind-Sheltered Homestead",
+      "runtime": "assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb",
+      "status": "resolved"
+    },
+    "BLD-001541": {
+      "lod_nodes": {
+        "R0": "BLD-001541_R0",
+        "R1": "BLD-001541_R1",
+        "R2": "BLD-001541_R2"
+      },
+      "name": "Temperate Prairie Prairie Village House",
+      "runtime": "assets/runtime/buildings/Prairie_Village_House_155.glb",
+      "status": "resolved"
+    },
+    "BLD-001542": {
+      "lod_nodes": {
+        "R0": "BLD-001542_R0",
+        "R1": "BLD-001542_R1",
+        "R2": "BLD-001542_R2"
+      },
+      "name": "Eurasian Steppe Prairie Village House",
+      "runtime": "assets/runtime/buildings/Prairie_Village_House_155.glb",
+      "status": "resolved"
+    },
+    "BLD-001543": {
+      "lod_nodes": {
+        "R0": "BLD-001543_R0",
+        "R1": "BLD-001543_R1",
+        "R2": "BLD-001543_R2"
+      },
+      "name": "Savanna Prairie Village House",
+      "runtime": "assets/runtime/buildings/Prairie_Village_House_155.glb",
+      "status": "resolved"
+    },
+    "BLD-001544": {
+      "lod_nodes": {
+        "R0": "BLD-001544_R0",
+        "R1": "BLD-001544_R1",
+        "R2": "BLD-001544_R2"
+      },
+      "name": "Flooded Grassland Prairie Village House",
+      "runtime": "assets/runtime/buildings/Prairie_Village_House_155.glb",
+      "status": "resolved"
+    },
+    "BLD-001545": {
+      "lod_nodes": {
+        "R0": "BLD-001545_R0",
+        "R1": "BLD-001545_R1",
+        "R2": "BLD-001545_R2"
+      },
+      "name": "Dry Grassland Prairie Village House",
+      "runtime": "assets/runtime/buildings/Prairie_Village_House_155.glb",
+      "status": "resolved"
+    },
+    "BLD-001546": {
+      "lod_nodes": {
+        "R0": "BLD-001546_R0",
+        "R1": "BLD-001546_R1",
+        "R2": "BLD-001546_R2"
+      },
+      "name": "Loess Plain Prairie Village House",
+      "runtime": "assets/runtime/buildings/Prairie_Village_House_155.glb",
+      "status": "resolved"
+    },
+    "BLD-001547": {
+      "lod_nodes": {
+        "R0": "BLD-001547_R0",
+        "R1": "BLD-001547_R1",
+        "R2": "BLD-001547_R2"
+      },
+      "name": "Alluvial Plain Prairie Village House",
+      "runtime": "assets/runtime/buildings/Prairie_Village_House_155.glb",
+      "status": "resolved"
+    },
+    "BLD-001548": {
+      "lod_nodes": {
+        "R0": "BLD-001548_R0",
+        "R1": "BLD-001548_R1",
+        "R2": "BLD-001548_R2"
+      },
+      "name": "High Grassland Prairie Village House",
+      "runtime": "assets/runtime/buildings/Prairie_Village_House_155.glb",
+      "status": "resolved"
+    },
+    "BLD-001549": {
+      "lod_nodes": {
+        "R0": "BLD-001549_R0",
+        "R1": "BLD-001549_R1",
+        "R2": "BLD-001549_R2"
+      },
+      "name": "Cold Steppe Prairie Village House",
+      "runtime": "assets/runtime/buildings/Prairie_Village_House_155.glb",
+      "status": "resolved"
+    },
+    "BLD-001550": {
+      "lod_nodes": {
+        "R0": "BLD-001550_R0",
+        "R1": "BLD-001550_R1",
+        "R2": "BLD-001550_R2"
+      },
+      "name": "Monsoon Plain Prairie Village House",
+      "runtime": "assets/runtime/buildings/Prairie_Village_House_155.glb",
+      "status": "resolved"
+    },
+    "BLD-001551": {
+      "lod_nodes": {
+        "R0": "BLD-001551_R0",
+        "R1": "BLD-001551_R1",
+        "R2": "BLD-001551_R2"
+      },
+      "name": "Coastal Tundra Turf Insulated House",
+      "runtime": "assets/runtime/buildings/Turf_Insulated_House_156.glb",
+      "status": "resolved"
+    },
+    "BLD-001552": {
+      "lod_nodes": {
+        "R0": "BLD-001552_R0",
+        "R1": "BLD-001552_R1",
+        "R2": "BLD-001552_R2"
+      },
+      "name": "Inland Tundra Turf Insulated House",
+      "runtime": "assets/runtime/buildings/Turf_Insulated_House_156.glb",
+      "status": "resolved"
+    },
+    "BLD-001553": {
+      "lod_nodes": {
+        "R0": "BLD-001553_R0",
+        "R1": "BLD-001553_R1",
+        "R2": "BLD-001553_R2"
+      },
+      "name": "Alpine Tundra Turf Insulated House",
+      "runtime": "assets/runtime/buildings/Turf_Insulated_House_156.glb",
+      "status": "resolved"
+    },
+    "BLD-001554": {
+      "lod_nodes": {
+        "R0": "BLD-001554_R0",
+        "R1": "BLD-001554_R1",
+        "R2": "BLD-001554_R2"
+      },
+      "name": "Permafrost Plain Turf Insulated House",
+      "runtime": "assets/runtime/buildings/Turf_Insulated_House_156.glb",
+      "status": "resolved"
+    },
+    "BLD-001555": {
+      "lod_nodes": {
+        "R0": "BLD-001555_R0",
+        "R1": "BLD-001555_R1",
+        "R2": "BLD-001555_R2"
+      },
+      "name": "Seasonal Snowfield Turf Insulated House",
+      "runtime": "assets/runtime/buildings/Turf_Insulated_House_156.glb",
+      "status": "resolved"
+    },
+    "BLD-001556": {
+      "lod_nodes": {
+        "R0": "BLD-001556_R0",
+        "R1": "BLD-001556_R1",
+        "R2": "BLD-001556_R2"
+      },
+      "name": "Polar Coast Turf Insulated House",
+      "runtime": "assets/runtime/buildings/Turf_Insulated_House_156.glb",
+      "status": "resolved"
+    },
+    "BLD-001557": {
+      "lod_nodes": {
+        "R0": "BLD-001557_R0",
+        "R1": "BLD-001557_R1",
+        "R2": "BLD-001557_R2"
+      },
+      "name": "Glacial Valley Turf Insulated House",
+      "runtime": "assets/runtime/buildings/Turf_Insulated_House_156.glb",
+      "status": "resolved"
+    },
+    "BLD-001558": {
+      "lod_nodes": {
+        "R0": "BLD-001558_R0",
+        "R1": "BLD-001558_R1",
+        "R2": "BLD-001558_R2"
+      },
+      "name": "Subarctic Forest Edge Turf Insulated House",
+      "runtime": "assets/runtime/buildings/Turf_Insulated_House_156.glb",
+      "status": "resolved"
+    },
+    "BLD-001559": {
+      "lod_nodes": {
+        "R0": "BLD-001559_R0",
+        "R1": "BLD-001559_R1",
+        "R2": "BLD-001559_R2"
+      },
+      "name": "Wind Scoured Plateau Turf Insulated House",
+      "runtime": "assets/runtime/buildings/Turf_Insulated_House_156.glb",
+      "status": "resolved"
+    },
+    "BLD-001560": {
+      "lod_nodes": {
+        "R0": "BLD-001560_R0",
+        "R1": "BLD-001560_R1",
+        "R2": "BLD-001560_R2"
+      },
+      "name": "Arctic Island Turf Insulated House",
+      "runtime": "assets/runtime/buildings/Turf_Insulated_House_156.glb",
+      "status": "resolved"
+    },
+    "BLD-001561": {
+      "lod_nodes": {
+        "R0": "BLD-001561_R0",
+        "R1": "BLD-001561_R1",
+        "R2": "BLD-001561_R2"
+      },
+      "name": "Coastal Tundra Snow Emergency Shelter",
+      "runtime": "assets/runtime/buildings/Snow_Emergency_Shelter_157.glb",
+      "status": "resolved"
+    },
+    "BLD-001562": {
+      "lod_nodes": {
+        "R0": "BLD-001562_R0",
+        "R1": "BLD-001562_R1",
+        "R2": "BLD-001562_R2"
+      },
+      "name": "Inland Tundra Snow Emergency Shelter",
+      "runtime": "assets/runtime/buildings/Snow_Emergency_Shelter_157.glb",
+      "status": "resolved"
+    },
+    "BLD-001563": {
+      "lod_nodes": {
+        "R0": "BLD-001563_R0",
+        "R1": "BLD-001563_R1",
+        "R2": "BLD-001563_R2"
+      },
+      "name": "Alpine Tundra Snow Emergency Shelter",
+      "runtime": "assets/runtime/buildings/Snow_Emergency_Shelter_157.glb",
+      "status": "resolved"
+    },
+    "BLD-001564": {
+      "lod_nodes": {
+        "R0": "BLD-001564_R0",
+        "R1": "BLD-001564_R1",
+        "R2": "BLD-001564_R2"
+      },
+      "name": "Permafrost Plain Snow Emergency Shelter",
+      "runtime": "assets/runtime/buildings/Snow_Emergency_Shelter_157.glb",
+      "status": "resolved"
+    },
+    "BLD-001565": {
+      "lod_nodes": {
+        "R0": "BLD-001565_R0",
+        "R1": "BLD-001565_R1",
+        "R2": "BLD-001565_R2"
+      },
+      "name": "Seasonal Snowfield Snow Emergency Shelter",
+      "runtime": "assets/runtime/buildings/Snow_Emergency_Shelter_157.glb",
+      "status": "resolved"
+    },
+    "BLD-001566": {
+      "lod_nodes": {
+        "R0": "BLD-001566_R0",
+        "R1": "BLD-001566_R1",
+        "R2": "BLD-001566_R2"
+      },
+      "name": "Polar Coast Snow Emergency Shelter",
+      "runtime": "assets/runtime/buildings/Snow_Emergency_Shelter_157.glb",
+      "status": "resolved"
+    },
+    "BLD-001567": {
+      "lod_nodes": {
+        "R0": "BLD-001567_R0",
+        "R1": "BLD-001567_R1",
+        "R2": "BLD-001567_R2"
+      },
+      "name": "Glacial Valley Snow Emergency Shelter",
+      "runtime": "assets/runtime/buildings/Snow_Emergency_Shelter_157.glb",
+      "status": "resolved"
+    },
+    "BLD-001568": {
+      "lod_nodes": {
+        "R0": "BLD-001568_R0",
+        "R1": "BLD-001568_R1",
+        "R2": "BLD-001568_R2"
+      },
+      "name": "Subarctic Forest Edge Snow Emergency Shelter",
+      "runtime": "assets/runtime/buildings/Snow_Emergency_Shelter_157.glb",
+      "status": "resolved"
+    },
+    "BLD-001569": {
+      "lod_nodes": {
+        "R0": "BLD-001569_R0",
+        "R1": "BLD-001569_R1",
+        "R2": "BLD-001569_R2"
+      },
+      "name": "Wind Scoured Plateau Snow Emergency Shelter",
+      "runtime": "assets/runtime/buildings/Snow_Emergency_Shelter_157.glb",
+      "status": "resolved"
+    },
+    "BLD-001570": {
+      "lod_nodes": {
+        "R0": "BLD-001570_R0",
+        "R1": "BLD-001570_R1",
+        "R2": "BLD-001570_R2"
+      },
+      "name": "Arctic Island Snow Emergency Shelter",
+      "runtime": "assets/runtime/buildings/Snow_Emergency_Shelter_157.glb",
+      "status": "resolved"
+    },
+    "BLD-001571": {
+      "lod_nodes": {
+        "R0": "BLD-001571_R0",
+        "R1": "BLD-001571_R1",
+        "R2": "BLD-001571_R2"
+      },
+      "name": "Coastal Tundra Permafrost Pile Home",
+      "runtime": "assets/runtime/buildings/Permafrost_Pile_Home_158.glb",
+      "status": "resolved"
+    },
+    "BLD-001572": {
+      "lod_nodes": {
+        "R0": "BLD-001572_R0",
+        "R1": "BLD-001572_R1",
+        "R2": "BLD-001572_R2"
+      },
+      "name": "Inland Tundra Permafrost Pile Home",
+      "runtime": "assets/runtime/buildings/Permafrost_Pile_Home_158.glb",
+      "status": "resolved"
+    },
+    "BLD-001573": {
+      "lod_nodes": {
+        "R0": "BLD-001573_R0",
+        "R1": "BLD-001573_R1",
+        "R2": "BLD-001573_R2"
+      },
+      "name": "Alpine Tundra Permafrost Pile Home",
+      "runtime": "assets/runtime/buildings/Permafrost_Pile_Home_158.glb",
+      "status": "resolved"
+    },
+    "BLD-001574": {
+      "lod_nodes": {
+        "R0": "BLD-001574_R0",
+        "R1": "BLD-001574_R1",
+        "R2": "BLD-001574_R2"
+      },
+      "name": "Permafrost Plain Permafrost Pile Home",
+      "runtime": "assets/runtime/buildings/Permafrost_Pile_Home_158.glb",
+      "status": "resolved"
+    },
+    "BLD-001575": {
+      "lod_nodes": {
+        "R0": "BLD-001575_R0",
+        "R1": "BLD-001575_R1",
+        "R2": "BLD-001575_R2"
+      },
+      "name": "Seasonal Snowfield Permafrost Pile Home",
+      "runtime": "assets/runtime/buildings/Permafrost_Pile_Home_158.glb",
+      "status": "resolved"
+    },
+    "BLD-001576": {
+      "lod_nodes": {
+        "R0": "BLD-001576_R0",
+        "R1": "BLD-001576_R1",
+        "R2": "BLD-001576_R2"
+      },
+      "name": "Polar Coast Permafrost Pile Home",
+      "runtime": "assets/runtime/buildings/Permafrost_Pile_Home_158.glb",
+      "status": "resolved"
+    },
+    "BLD-001577": {
+      "lod_nodes": {
+        "R0": "BLD-001577_R0",
+        "R1": "BLD-001577_R1",
+        "R2": "BLD-001577_R2"
+      },
+      "name": "Glacial Valley Permafrost Pile Home",
+      "runtime": "assets/runtime/buildings/Permafrost_Pile_Home_158.glb",
+      "status": "resolved"
+    },
+    "BLD-001578": {
+      "lod_nodes": {
+        "R0": "BLD-001578_R0",
+        "R1": "BLD-001578_R1",
+        "R2": "BLD-001578_R2"
+      },
+      "name": "Subarctic Forest Edge Permafrost Pile Home",
+      "runtime": "assets/runtime/buildings/Permafrost_Pile_Home_158.glb",
+      "status": "resolved"
+    },
+    "BLD-001579": {
+      "lod_nodes": {
+        "R0": "BLD-001579_R0",
+        "R1": "BLD-001579_R1",
+        "R2": "BLD-001579_R2"
+      },
+      "name": "Wind Scoured Plateau Permafrost Pile Home",
+      "runtime": "assets/runtime/buildings/Permafrost_Pile_Home_158.glb",
+      "status": "resolved"
+    },
+    "BLD-001580": {
+      "lod_nodes": {
+        "R0": "BLD-001580_R0",
+        "R1": "BLD-001580_R1",
+        "R2": "BLD-001580_R2"
+      },
+      "name": "Arctic Island Permafrost Pile Home",
+      "runtime": "assets/runtime/buildings/Permafrost_Pile_Home_158.glb",
+      "status": "resolved"
+    },
+    "BLD-001581": {
+      "lod_nodes": {
+        "R0": "BLD-001581_R0",
+        "R1": "BLD-001581_R1",
+        "R2": "BLD-001581_R2"
+      },
+      "name": "Coastal Tundra Polar Field Cabin",
+      "runtime": "assets/runtime/buildings/Polar_Field_Cabin_159.glb",
+      "status": "resolved"
+    },
+    "BLD-001582": {
+      "lod_nodes": {
+        "R0": "BLD-001582_R0",
+        "R1": "BLD-001582_R1",
+        "R2": "BLD-001582_R2"
+      },
+      "name": "Inland Tundra Polar Field Cabin",
+      "runtime": "assets/runtime/buildings/Polar_Field_Cabin_159.glb",
+      "status": "resolved"
+    },
+    "BLD-001583": {
+      "lod_nodes": {
+        "R0": "BLD-001583_R0",
+        "R1": "BLD-001583_R1",
+        "R2": "BLD-001583_R2"
+      },
+      "name": "Alpine Tundra Polar Field Cabin",
+      "runtime": "assets/runtime/buildings/Polar_Field_Cabin_159.glb",
+      "status": "resolved"
+    },
+    "BLD-001584": {
+      "lod_nodes": {
+        "R0": "BLD-001584_R0",
+        "R1": "BLD-001584_R1",
+        "R2": "BLD-001584_R2"
+      },
+      "name": "Permafrost Plain Polar Field Cabin",
+      "runtime": "assets/runtime/buildings/Polar_Field_Cabin_159.glb",
+      "status": "resolved"
+    },
+    "BLD-001585": {
+      "lod_nodes": {
+        "R0": "BLD-001585_R0",
+        "R1": "BLD-001585_R1",
+        "R2": "BLD-001585_R2"
+      },
+      "name": "Seasonal Snowfield Polar Field Cabin",
+      "runtime": "assets/runtime/buildings/Polar_Field_Cabin_159.glb",
+      "status": "resolved"
+    },
+    "BLD-001586": {
+      "lod_nodes": {
+        "R0": "BLD-001586_R0",
+        "R1": "BLD-001586_R1",
+        "R2": "BLD-001586_R2"
+      },
+      "name": "Polar Coast Polar Field Cabin",
+      "runtime": "assets/runtime/buildings/Polar_Field_Cabin_159.glb",
+      "status": "resolved"
+    },
+    "BLD-001587": {
+      "lod_nodes": {
+        "R0": "BLD-001587_R0",
+        "R1": "BLD-001587_R1",
+        "R2": "BLD-001587_R2"
+      },
+      "name": "Glacial Valley Polar Field Cabin",
+      "runtime": "assets/runtime/buildings/Polar_Field_Cabin_159.glb",
+      "status": "resolved"
+    },
+    "BLD-001588": {
+      "lod_nodes": {
+        "R0": "BLD-001588_R0",
+        "R1": "BLD-001588_R1",
+        "R2": "BLD-001588_R2"
+      },
+      "name": "Subarctic Forest Edge Polar Field Cabin",
+      "runtime": "assets/runtime/buildings/Polar_Field_Cabin_159.glb",
+      "status": "resolved"
+    },
+    "BLD-001589": {
+      "lod_nodes": {
+        "R0": "BLD-001589_R0",
+        "R1": "BLD-001589_R1",
+        "R2": "BLD-001589_R2"
+      },
+      "name": "Wind Scoured Plateau Polar Field Cabin",
+      "runtime": "assets/runtime/buildings/Polar_Field_Cabin_159.glb",
+      "status": "resolved"
+    },
+    "BLD-001590": {
+      "lod_nodes": {
+        "R0": "BLD-001590_R0",
+        "R1": "BLD-001590_R1",
+        "R2": "BLD-001590_R2"
+      },
+      "name": "Arctic Island Polar Field Cabin",
+      "runtime": "assets/runtime/buildings/Polar_Field_Cabin_159.glb",
+      "status": "resolved"
+    },
+    "BLD-001591": {
+      "lod_nodes": {
+        "R0": "BLD-001591_R0",
+        "R1": "BLD-001591_R1",
+        "R2": "BLD-001591_R2"
+      },
+      "name": "Coastal Tundra Arctic Communal Lodge",
+      "runtime": "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb",
+      "status": "resolved"
+    },
+    "BLD-001592": {
+      "lod_nodes": {
+        "R0": "BLD-001592_R0",
+        "R1": "BLD-001592_R1",
+        "R2": "BLD-001592_R2"
+      },
+      "name": "Inland Tundra Arctic Communal Lodge",
+      "runtime": "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb",
+      "status": "resolved"
+    },
+    "BLD-001593": {
+      "lod_nodes": {
+        "R0": "BLD-001593_R0",
+        "R1": "BLD-001593_R1",
+        "R2": "BLD-001593_R2"
+      },
+      "name": "Alpine Tundra Arctic Communal Lodge",
+      "runtime": "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb",
+      "status": "resolved"
+    },
+    "BLD-001594": {
+      "lod_nodes": {
+        "R0": "BLD-001594_R0",
+        "R1": "BLD-001594_R1",
+        "R2": "BLD-001594_R2"
+      },
+      "name": "Permafrost Plain Arctic Communal Lodge",
+      "runtime": "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb",
+      "status": "resolved"
+    },
+    "BLD-001595": {
+      "lod_nodes": {
+        "R0": "BLD-001595_R0",
+        "R1": "BLD-001595_R1",
+        "R2": "BLD-001595_R2"
+      },
+      "name": "Seasonal Snowfield Arctic Communal Lodge",
+      "runtime": "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb",
+      "status": "resolved"
+    },
+    "BLD-001596": {
+      "lod_nodes": {
+        "R0": "BLD-001596_R0",
+        "R1": "BLD-001596_R1",
+        "R2": "BLD-001596_R2"
+      },
+      "name": "Polar Coast Arctic Communal Lodge",
+      "runtime": "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb",
+      "status": "resolved"
+    },
+    "BLD-001597": {
+      "lod_nodes": {
+        "R0": "BLD-001597_R0",
+        "R1": "BLD-001597_R1",
+        "R2": "BLD-001597_R2"
+      },
+      "name": "Glacial Valley Arctic Communal Lodge",
+      "runtime": "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb",
+      "status": "resolved"
+    },
+    "BLD-001598": {
+      "lod_nodes": {
+        "R0": "BLD-001598_R0",
+        "R1": "BLD-001598_R1",
+        "R2": "BLD-001598_R2"
+      },
+      "name": "Subarctic Forest Edge Arctic Communal Lodge",
+      "runtime": "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb",
+      "status": "resolved"
+    },
+    "BLD-001599": {
+      "lod_nodes": {
+        "R0": "BLD-001599_R0",
+        "R1": "BLD-001599_R1",
+        "R2": "BLD-001599_R2"
+      },
+      "name": "Wind Scoured Plateau Arctic Communal Lodge",
+      "runtime": "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

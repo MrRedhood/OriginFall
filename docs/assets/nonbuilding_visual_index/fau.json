@@ -1,0 +1,2010 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "FAU-000001": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000001"
+   },
+   "id": "FAU-000001",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000001_R0"
+    ],
+    "R1": [
+     "FAU-000001_R1"
+    ]
+   },
+   "name": "Adult male African elephant",
+   "pack": "assets/runtime/fauna/African_Elephant_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000002": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000002"
+   },
+   "id": "FAU-000002",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000002_R0"
+    ],
+    "R1": [
+     "FAU-000002_R1"
+    ]
+   },
+   "name": "Adult male Asian elephant",
+   "pack": "assets/runtime/fauna/Asian_Elephant_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000003": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000003"
+   },
+   "id": "FAU-000003",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000003_R0"
+    ],
+    "R1": [
+     "FAU-000003_R1"
+    ]
+   },
+   "name": "Adult male African lion",
+   "pack": "assets/runtime/fauna/African_Lion_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000004": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000004"
+   },
+   "id": "FAU-000004",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000004_R0"
+    ],
+    "R1": [
+     "FAU-000004_R1"
+    ]
+   },
+   "name": "Adult Bengal tiger",
+   "pack": "assets/runtime/fauna/Bengal_Tiger_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000005": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000005"
+   },
+   "id": "FAU-000005",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000005_R0"
+    ],
+    "R1": [
+     "FAU-000005_R1"
+    ]
+   },
+   "name": "Adult African leopard",
+   "pack": "assets/runtime/fauna/African_Leopard_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000006": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000006"
+   },
+   "id": "FAU-000006",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000006_R0"
+    ],
+    "R1": [
+     "FAU-000006_R1"
+    ]
+   },
+   "name": "Adult Grey wolf",
+   "pack": "assets/runtime/fauna/Grey_Wolf_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000007": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000007"
+   },
+   "id": "FAU-000007",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000007_R0"
+    ],
+    "R1": [
+     "FAU-000007_R1"
+    ]
+   },
+   "name": "Adult Red fox",
+   "pack": "assets/runtime/fauna/Red_Fox_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000008": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000008"
+   },
+   "id": "FAU-000008",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000008_R0"
+    ],
+    "R1": [
+     "FAU-000008_R1"
+    ]
+   },
+   "name": "Adult Brown bear",
+   "pack": "assets/runtime/fauna/Brown_Bear_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000009": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000009"
+   },
+   "id": "FAU-000009",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000009_R0"
+    ],
+    "R1": [
+     "FAU-000009_R1"
+    ]
+   },
+   "name": "Adult Polar bear",
+   "pack": "assets/runtime/fauna/Polar_Bear_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000010": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000010"
+   },
+   "id": "FAU-000010",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000010_R0"
+    ],
+    "R1": [
+     "FAU-000010_R1"
+    ]
+   },
+   "name": "Adult Giant panda",
+   "pack": "assets/runtime/fauna/Giant_Panda_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000011": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000011"
+   },
+   "id": "FAU-000011",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000011_R0"
+    ],
+    "R1": [
+     "FAU-000011_R1"
+    ]
+   },
+   "name": "Adult Gorilla",
+   "pack": "assets/runtime/fauna/Gorilla_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000012": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000012"
+   },
+   "id": "FAU-000012",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000012_R0"
+    ],
+    "R1": [
+     "FAU-000012_R1"
+    ]
+   },
+   "name": "Adult Chimpanzee",
+   "pack": "assets/runtime/fauna/Chimpanzee_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000013": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000013"
+   },
+   "id": "FAU-000013",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000013_R0"
+    ],
+    "R1": [
+     "FAU-000013_R1"
+    ]
+   },
+   "name": "Adult Baboon",
+   "pack": "assets/runtime/fauna/Baboon_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000014": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000014"
+   },
+   "id": "FAU-000014",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000014_R0"
+    ],
+    "R1": [
+     "FAU-000014_R1"
+    ]
+   },
+   "name": "Adult giraffe",
+   "pack": "assets/runtime/fauna/Giraffe_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000015": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000015"
+   },
+   "id": "FAU-000015",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000015_R0"
+    ],
+    "R1": [
+     "FAU-000015_R1"
+    ]
+   },
+   "name": "Adult zebra",
+   "pack": "assets/runtime/fauna/Zebra_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000016": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000016"
+   },
+   "id": "FAU-000016",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000016_R0"
+    ],
+    "R1": [
+     "FAU-000016_R1"
+    ]
+   },
+   "name": "Adult Wildebeest",
+   "pack": "assets/runtime/fauna/Wildebeest_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000017": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000017"
+   },
+   "id": "FAU-000017",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000017_R0"
+    ],
+    "R1": [
+     "FAU-000017_R1"
+    ]
+   },
+   "name": "Adult Cape buffalo",
+   "pack": "assets/runtime/fauna/CapeBuffalo_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000018": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000018"
+   },
+   "id": "FAU-000018",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000018_R0"
+    ],
+    "R1": [
+     "FAU-000018_R1"
+    ]
+   },
+   "name": "Adult Hippopotamus",
+   "pack": "assets/runtime/fauna/Hippopotamus_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000019": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000019"
+   },
+   "id": "FAU-000019",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000019_R0"
+    ],
+    "R1": [
+     "FAU-000019_R1"
+    ]
+   },
+   "name": "Adult Rhinoceros (white representative)",
+   "pack": "assets/runtime/fauna/Rhinoceros_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000020": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000020"
+   },
+   "id": "FAU-000020",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000020_R0"
+    ],
+    "R1": [
+     "FAU-000020_R1"
+    ]
+   },
+   "name": "Adult Camel (Bactrian representative)",
+   "pack": "assets/runtime/fauna/Camel_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000021": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000021"
+   },
+   "id": "FAU-000021",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000021_R0"
+    ],
+    "R1": [
+     "FAU-000021_R1"
+    ]
+   },
+   "name": "Adult Dromedary",
+   "pack": "assets/runtime/fauna/Dromedary_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000022": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000022"
+   },
+   "id": "FAU-000022",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000022_R0"
+    ],
+    "R1": [
+     "FAU-000022_R1"
+    ]
+   },
+   "name": "Adult Yak",
+   "pack": "assets/runtime/fauna/Yak_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000023": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000023"
+   },
+   "id": "FAU-000023",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000023_R0"
+    ],
+    "R1": [
+     "FAU-000023_R1"
+    ]
+   },
+   "name": "Adult Mountain Goat",
+   "pack": "assets/runtime/fauna/MountainGoat_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000024": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000024"
+   },
+   "id": "FAU-000024",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000024_R0"
+    ],
+    "R1": [
+     "FAU-000024_R1"
+    ]
+   },
+   "name": "Adult Ibex",
+   "pack": "assets/runtime/fauna/Ibex_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000025": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000025"
+   },
+   "id": "FAU-000025",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000025_R0"
+    ],
+    "R1": [
+     "FAU-000025_R1"
+    ]
+   },
+   "name": "Adult Snow Leopard",
+   "pack": "assets/runtime/fauna/SnowLeopard_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000026": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000026"
+   },
+   "id": "FAU-000026",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000026_R0"
+    ],
+    "R1": [
+     "FAU-000026_R1"
+    ]
+   },
+   "name": "Adult Lynx",
+   "pack": "assets/runtime/fauna/Lynx_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000027": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000027"
+   },
+   "id": "FAU-000027",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000027_R0"
+    ],
+    "R1": [
+     "FAU-000027_R1"
+    ]
+   },
+   "name": "Adult Moose",
+   "pack": "assets/runtime/fauna/Moose_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000028": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000028"
+   },
+   "id": "FAU-000028",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000028_R0"
+    ],
+    "R1": [
+     "FAU-000028_R1"
+    ]
+   },
+   "name": "Adult Reindeer",
+   "pack": "assets/runtime/fauna/Reindeer_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000029": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000029"
+   },
+   "id": "FAU-000029",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000029_R0"
+    ],
+    "R1": [
+     "FAU-000029_R1"
+    ]
+   },
+   "name": "Adult Wild Boar",
+   "pack": "assets/runtime/fauna/WildBoar_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000030": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000030"
+   },
+   "id": "FAU-000030",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000030_R0"
+    ],
+    "R1": [
+     "FAU-000030_R1"
+    ]
+   },
+   "name": "Adult Deer",
+   "pack": "assets/runtime/fauna/Deer_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000031": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000031"
+   },
+   "id": "FAU-000031",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000031_R0"
+    ],
+    "R1": [
+     "FAU-000031_R1"
+    ]
+   },
+   "name": "Adult Rabbit",
+   "pack": "assets/runtime/fauna/Rabbit_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000032": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000032"
+   },
+   "id": "FAU-000032",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000032_R0"
+    ],
+    "R1": [
+     "FAU-000032_R1"
+    ]
+   },
+   "name": "Adult Hare",
+   "pack": "assets/runtime/fauna/Hare_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000033": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000033"
+   },
+   "id": "FAU-000033",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000033_R0"
+    ],
+    "R1": [
+     "FAU-000033_R1"
+    ]
+   },
+   "name": "Adult Beaver",
+   "pack": "assets/runtime/fauna/Beaver_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000034": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000034"
+   },
+   "id": "FAU-000034",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000034_R0"
+    ],
+    "R1": [
+     "FAU-000034_R1"
+    ]
+   },
+   "name": "Adult Otter",
+   "pack": "assets/runtime/fauna/Otter_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000035": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000035"
+   },
+   "id": "FAU-000035",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000035_R0"
+    ],
+    "R1": [
+     "FAU-000035_R1"
+    ]
+   },
+   "name": "Adult Crocodile",
+   "pack": "assets/runtime/fauna/Crocodile_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000036": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000036"
+   },
+   "id": "FAU-000036",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000036_R0"
+    ],
+    "R1": [
+     "FAU-000036_R1"
+    ]
+   },
+   "name": "Adult American Alligator",
+   "pack": "assets/runtime/fauna/Alligator_mobile.glb",
+   "source_status": "docs/assets/fauna_status.md",
+   "source_status_git_blob": "d47a7497a978482c4debff6bb079c798ba9588bd",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000037": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000037"
+   },
+   "id": "FAU-000037",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000037_R0"
+    ],
+    "R1": [
+     "FAU-000037_R1"
+    ],
+    "R2": [
+     "FAU-000037_R2"
+    ]
+   },
+   "name": "Komodo dragon — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000038": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000038"
+   },
+   "id": "FAU-000038",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000038_R0"
+    ],
+    "R1": [
+     "FAU-000038_R1"
+    ],
+    "R2": [
+     "FAU-000038_R2"
+    ]
+   },
+   "name": "Python — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000039": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000039"
+   },
+   "id": "FAU-000039",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000039_R0"
+    ],
+    "R1": [
+     "FAU-000039_R1"
+    ],
+    "R2": [
+     "FAU-000039_R2"
+    ]
+   },
+   "name": "Cobra — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000041": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000041"
+   },
+   "id": "FAU-000041",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000041_R0"
+    ],
+    "R1": [
+     "FAU-000041_R1"
+    ],
+    "R2": [
+     "FAU-000041_R2"
+    ]
+   },
+   "name": "Tortoise — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000042": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000042"
+   },
+   "id": "FAU-000042",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000042_R0"
+    ],
+    "R1": [
+     "FAU-000042_R1"
+    ],
+    "R2": [
+     "FAU-000042_R2"
+    ]
+   },
+   "name": "Frog — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000043": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000043"
+   },
+   "id": "FAU-000043",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000043_R0"
+    ],
+    "R1": [
+     "FAU-000043_R1"
+    ],
+    "R2": [
+     "FAU-000043_R2"
+    ]
+   },
+   "name": "Salamander — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000044": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000044"
+   },
+   "id": "FAU-000044",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000044_R0"
+    ],
+    "R1": [
+     "FAU-000044_R1"
+    ],
+    "R2": [
+     "FAU-000044_R2"
+    ]
+   },
+   "name": "Hedgehog — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000045": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000045"
+   },
+   "id": "FAU-000045",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000045_R0"
+    ],
+    "R1": [
+     "FAU-000045_R1"
+    ],
+    "R2": [
+     "FAU-000045_R2"
+    ]
+   },
+   "name": "Porcupine — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000046": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000046"
+   },
+   "id": "FAU-000046",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000046_R0"
+    ],
+    "R1": [
+     "FAU-000046_R1"
+    ],
+    "R2": [
+     "FAU-000046_R2"
+    ]
+   },
+   "name": "Mole — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000047": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000047"
+   },
+   "id": "FAU-000047",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000047_R0"
+    ],
+    "R1": [
+     "FAU-000047_R1"
+    ],
+    "R2": [
+     "FAU-000047_R2"
+    ]
+   },
+   "name": "Squirrel — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000048": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000048"
+   },
+   "id": "FAU-000048",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000048_R0"
+    ],
+    "R1": [
+     "FAU-000048_R1"
+    ],
+    "R2": [
+     "FAU-000048_R2"
+    ]
+   },
+   "name": "Rat — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000050": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000050"
+   },
+   "id": "FAU-000050",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000050_R0"
+    ],
+    "R1": [
+     "FAU-000050_R1"
+    ],
+    "R2": [
+     "FAU-000050_R2"
+    ]
+   },
+   "name": "Bat — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000052": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000052"
+   },
+   "id": "FAU-000052",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000052_R0"
+    ],
+    "R1": [
+     "FAU-000052_R1"
+    ],
+    "R2": [
+     "FAU-000052_R2"
+    ]
+   },
+   "name": "Ant — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000053": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000053"
+   },
+   "id": "FAU-000053",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000053_R0"
+    ],
+    "R1": [
+     "FAU-000053_R1"
+    ],
+    "R2": [
+     "FAU-000053_R2"
+    ]
+   },
+   "name": "Termite — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000055": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000055"
+   },
+   "id": "FAU-000055",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000055_R0"
+    ],
+    "R1": [
+     "FAU-000055_R1"
+    ],
+    "R2": [
+     "FAU-000055_R2"
+    ]
+   },
+   "name": "Dragonfly — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000056": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000056"
+   },
+   "id": "FAU-000056",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000056_R0"
+    ],
+    "R1": [
+     "FAU-000056_R1"
+    ],
+    "R2": [
+     "FAU-000056_R2"
+    ]
+   },
+   "name": "Earthworm — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000057": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000057"
+   },
+   "id": "FAU-000057",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000057_R0"
+    ],
+    "R1": [
+     "FAU-000057_R1"
+    ],
+    "R2": [
+     "FAU-000057_R2"
+    ]
+   },
+   "name": "Vulture — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000058": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000058"
+   },
+   "id": "FAU-000058",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000058_R0"
+    ],
+    "R1": [
+     "FAU-000058_R1"
+    ],
+    "R2": [
+     "FAU-000058_R2"
+    ]
+   },
+   "name": "Eagle — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000059": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000059"
+   },
+   "id": "FAU-000059",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000059_R0"
+    ],
+    "R1": [
+     "FAU-000059_R1"
+    ],
+    "R2": [
+     "FAU-000059_R2"
+    ]
+   },
+   "name": "Falcon — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000060": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000060"
+   },
+   "id": "FAU-000060",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000060_R0"
+    ],
+    "R1": [
+     "FAU-000060_R1"
+    ],
+    "R2": [
+     "FAU-000060_R2"
+    ]
+   },
+   "name": "Owl — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000061": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000061"
+   },
+   "id": "FAU-000061",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000061_R0"
+    ],
+    "R1": [
+     "FAU-000061_R1"
+    ],
+    "R2": [
+     "FAU-000061_R2"
+    ]
+   },
+   "name": "Raven — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000063": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000063"
+   },
+   "id": "FAU-000063",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000063_R0"
+    ],
+    "R1": [
+     "FAU-000063_R1"
+    ],
+    "R2": [
+     "FAU-000063_R2"
+    ]
+   },
+   "name": "Parrot — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000064": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000064"
+   },
+   "id": "FAU-000064",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000064_R0"
+    ],
+    "R1": [
+     "FAU-000064_R1"
+    ],
+    "R2": [
+     "FAU-000064_R2"
+    ]
+   },
+   "name": "Toucan — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000065": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000065"
+   },
+   "id": "FAU-000065",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000065_R0"
+    ],
+    "R1": [
+     "FAU-000065_R1"
+    ],
+    "R2": [
+     "FAU-000065_R2"
+    ]
+   },
+   "name": "Hummingbird — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000066": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000066"
+   },
+   "id": "FAU-000066",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000066_R0"
+    ],
+    "R1": [
+     "FAU-000066_R1"
+    ],
+    "R2": [
+     "FAU-000066_R2"
+    ]
+   },
+   "name": "Woodpecker — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000067": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000067"
+   },
+   "id": "FAU-000067",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000067_R0"
+    ],
+    "R1": [
+     "FAU-000067_R1"
+    ],
+    "R2": [
+     "FAU-000067_R2"
+    ]
+   },
+   "name": "Swan — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000070": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000070"
+   },
+   "id": "FAU-000070",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000070_R0"
+    ],
+    "R1": [
+     "FAU-000070_R1"
+    ],
+    "R2": [
+     "FAU-000070_R2"
+    ]
+   },
+   "name": "Flamingo — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000071": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000071"
+   },
+   "id": "FAU-000071",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000071_R0"
+    ],
+    "R1": [
+     "FAU-000071_R1"
+    ],
+    "R2": [
+     "FAU-000071_R2"
+    ]
+   },
+   "name": "Pelican — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000072": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000072"
+   },
+   "id": "FAU-000072",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000072_R0"
+    ],
+    "R1": [
+     "FAU-000072_R1"
+    ],
+    "R2": [
+     "FAU-000072_R2"
+    ]
+   },
+   "name": "Seagull — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000074": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000074"
+   },
+   "id": "FAU-000074",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000074_R0"
+    ],
+    "R1": [
+     "FAU-000074_R1"
+    ],
+    "R2": [
+     "FAU-000074_R2"
+    ]
+   },
+   "name": "Penguin — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000081": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000081"
+   },
+   "id": "FAU-000081",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000081_R0"
+    ],
+    "R1": [
+     "FAU-000081_R1"
+    ],
+    "R2": [
+     "FAU-000081_R2"
+    ]
+   },
+   "name": "Dolphin — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000082": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000082"
+   },
+   "id": "FAU-000082",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000082_R0"
+    ],
+    "R1": [
+     "FAU-000082_R1"
+    ],
+    "R2": [
+     "FAU-000082_R2"
+    ]
+   },
+   "name": "Orca — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000083": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000083"
+   },
+   "id": "FAU-000083",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000083_R0"
+    ],
+    "R1": [
+     "FAU-000083_R1"
+    ],
+    "R2": [
+     "FAU-000083_R2"
+    ]
+   },
+   "name": "Blue whale — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000084": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000084"
+   },
+   "id": "FAU-000084",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000084_R0"
+    ],
+    "R1": [
+     "FAU-000084_R1"
+    ],
+    "R2": [
+     "FAU-000084_R2"
+    ]
+   },
+   "name": "Humpback whale — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000085": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000085"
+   },
+   "id": "FAU-000085",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000085_R0"
+    ],
+    "R1": [
+     "FAU-000085_R1"
+    ],
+    "R2": [
+     "FAU-000085_R2"
+    ]
+   },
+   "name": "Sperm whale — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000086": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000086"
+   },
+   "id": "FAU-000086",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000086_R0"
+    ],
+    "R1": [
+     "FAU-000086_R1"
+    ],
+    "R2": [
+     "FAU-000086_R2"
+    ]
+   },
+   "name": "Great white shark — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000088": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000088"
+   },
+   "id": "FAU-000088",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000088_R0"
+    ],
+    "R1": [
+     "FAU-000088_R1"
+    ],
+    "R2": [
+     "FAU-000088_R2"
+    ]
+   },
+   "name": "Hammerhead shark — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000089": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000089"
+   },
+   "id": "FAU-000089",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000089_R0"
+    ],
+    "R1": [
+     "FAU-000089_R1"
+    ],
+    "R2": [
+     "FAU-000089_R2"
+    ]
+   },
+   "name": "Whale shark — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000090": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000090"
+   },
+   "id": "FAU-000090",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000090_R0"
+    ],
+    "R1": [
+     "FAU-000090_R1"
+    ],
+    "R2": [
+     "FAU-000090_R2"
+    ]
+   },
+   "name": "Manta ray — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000091": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000091"
+   },
+   "id": "FAU-000091",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000091_R0"
+    ],
+    "R1": [
+     "FAU-000091_R1"
+    ],
+    "R2": [
+     "FAU-000091_R2"
+    ]
+   },
+   "name": "Stingray — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000092": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000092"
+   },
+   "id": "FAU-000092",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000092_R0"
+    ],
+    "R1": [
+     "FAU-000092_R1"
+    ],
+    "R2": [
+     "FAU-000092_R2"
+    ]
+   },
+   "name": "Tuna — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000093": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000093"
+   },
+   "id": "FAU-000093",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000093_R0"
+    ],
+    "R1": [
+     "FAU-000093_R1"
+    ],
+    "R2": [
+     "FAU-000093_R2"
+    ]
+   },
+   "name": "Salmon — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000095": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000095"
+   },
+   "id": "FAU-000095",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000095_R0"
+    ],
+    "R1": [
+     "FAU-000095_R1"
+    ],
+    "R2": [
+     "FAU-000095_R2"
+    ]
+   },
+   "name": "Carp — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000096": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000096"
+   },
+   "id": "FAU-000096",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000096_R0"
+    ],
+    "R1": [
+     "FAU-000096_R1"
+    ],
+    "R2": [
+     "FAU-000096_R2"
+    ]
+   },
+   "name": "Catfish — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000098": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000098"
+   },
+   "id": "FAU-000098",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000098_R0"
+    ],
+    "R1": [
+     "FAU-000098_R1"
+    ],
+    "R2": [
+     "FAU-000098_R2"
+    ]
+   },
+   "name": "Electric eel — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000099": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000099"
+   },
+   "id": "FAU-000099",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000099_R0"
+    ],
+    "R1": [
+     "FAU-000099_R1"
+    ],
+    "R2": [
+     "FAU-000099_R2"
+    ]
+   },
+   "name": "Seahorse — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000100": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000100"
+   },
+   "id": "FAU-000100",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000100_R0"
+    ],
+    "R1": [
+     "FAU-000100_R1"
+    ],
+    "R2": [
+     "FAU-000100_R2"
+    ]
+   },
+   "name": "Clownfish — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000104": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000104"
+   },
+   "id": "FAU-000104",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000104_R0"
+    ],
+    "R1": [
+     "FAU-000104_R1"
+    ],
+    "R2": [
+     "FAU-000104_R2"
+    ]
+   },
+   "name": "Octopus — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000105": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000105"
+   },
+   "id": "FAU-000105",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000105_R0"
+    ],
+    "R1": [
+     "FAU-000105_R1"
+    ],
+    "R2": [
+     "FAU-000105_R2"
+    ]
+   },
+   "name": "Squid — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000107": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000107"
+   },
+   "id": "FAU-000107",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000107_R0"
+    ],
+    "R1": [
+     "FAU-000107_R1"
+    ],
+    "R2": [
+     "FAU-000107_R2"
+    ]
+   },
+   "name": "Jellyfish — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000108": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000108"
+   },
+   "id": "FAU-000108",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000108_R0"
+    ],
+    "R1": [
+     "FAU-000108_R1"
+    ],
+    "R2": [
+     "FAU-000108_R2"
+    ]
+   },
+   "name": "Sea turtle — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000109": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000109"
+   },
+   "id": "FAU-000109",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000109_R0"
+    ],
+    "R1": [
+     "FAU-000109_R1"
+    ],
+    "R2": [
+     "FAU-000109_R2"
+    ]
+   },
+   "name": "Seal — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_003.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000111": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000111"
+   },
+   "id": "FAU-000111",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000111_R0"
+    ],
+    "R1": [
+     "FAU-000111_R1"
+    ],
+    "R2": [
+     "FAU-000111_R2"
+    ]
+   },
+   "name": "Walrus — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_003.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000112": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000112"
+   },
+   "id": "FAU-000112",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000112_R0"
+    ],
+    "R1": [
+     "FAU-000112_R1"
+    ],
+    "R2": [
+     "FAU-000112_R2"
+    ]
+   },
+   "name": "Crab — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000113": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000113"
+   },
+   "id": "FAU-000113",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000113_R0"
+    ],
+    "R1": [
+     "FAU-000113_R1"
+    ],
+    "R2": [
+     "FAU-000113_R2"
+    ]
+   },
+   "name": "Lobster — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000114": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000114"
+   },
+   "id": "FAU-000114",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000114_R0"
+    ],
+    "R1": [
+     "FAU-000114_R1"
+    ],
+    "R2": [
+     "FAU-000114_R2"
+    ]
+   },
+   "name": "Shrimp — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000116": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000116"
+   },
+   "id": "FAU-000116",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000116_R0"
+    ],
+    "R1": [
+     "FAU-000116_R1"
+    ],
+    "R2": [
+     "FAU-000116_R2"
+    ]
+   },
+   "name": "Starfish — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000123": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000123"
+   },
+   "id": "FAU-000123",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000123_R0"
+    ],
+    "R1": [
+     "FAU-000123_R1"
+    ],
+    "R2": [
+     "FAU-000123_R2"
+    ]
+   },
+   "name": "Axolotl — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000124": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000124"
+   },
+   "id": "FAU-000124",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000124_R0"
+    ],
+    "R1": [
+     "FAU-000124_R1"
+    ],
+    "R2": [
+     "FAU-000124_R2"
+    ]
+   },
+   "name": "Manatee — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_003.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  },
+  "FAU-000125": {
+   "authority_refs": {
+    "animal_animation": "world_generation/game/data/animal_animation_bindings.json#/animals/FAU-000125"
+   },
+   "id": "FAU-000125",
+   "lod_nodes": {
+    "R0": [
+     "FAU-000125_R0"
+    ],
+    "R1": [
+     "FAU-000125_R1"
+    ],
+    "R2": [
+     "FAU-000125_R2"
+    ]
+   },
+   "name": "Platypus — real adult wildlife visual",
+   "pack": "assets/runtime/fauna/Wildlife_Aquatic_003.glb",
+   "source_status": "docs/assets/legacy_priority_real_wildlife_status.md",
+   "source_status_git_blob": "99b36bfca647675157ff3115ecc1eb8da7392f3e",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

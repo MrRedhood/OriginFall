@@ -37,3 +37,6 @@ The archive includes 10,000 BLD candidates; 8,024 subsystem profile IDs in 17 na
 
 Asset production is now active; use the [asset checklist](../assets/asset_status.md) to avoid repeated work. Actual playable game implementation remains paused until explicitly authorized. Once authorized, original source documents remain immutable, changes must be traceable, and measured tests are the definition of completion.
 
+## Current actual integration and rendering handoff (28 December 2026)
+
+Read [OriginAI integration readiness](originai_integration_readiness.md) before future native connection or visual redesign. Use the exact stable visual catalogs, read-only v1 presentation contracts, shared theme, actual independent local owners and verified regression runner; they are not a claim that OriginAI has been integrated or all gameplay is complete. Do not edit source plans merely to hide unmet requirements. Current art counts, tests and limitations are in [overnight ledger](overnight_20261228.md). After the current explicit overnight authorization expires, obtain new direction for further implementation; native OriginAI integration needs separate permission.

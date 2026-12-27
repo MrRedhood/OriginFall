@@ -1,0 +1,946 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "HUT-000006": {
+   "additional_mesh_names": [
+    "HUT-000006_damaged",
+    "HUT-000006_maintenance",
+    "HUT-000006_used"
+   ],
+   "id": "HUT-000006",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000006_R0"
+    ],
+    "R1": [
+     "HUT-000006_R1"
+    ],
+    "R2": [
+     "HUT-000006_R2"
+    ]
+   },
+   "name": "Portable camp toilet",
+   "pack": "assets/runtime/households/Household_Exterior_Hygiene_001.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000017": {
+   "additional_mesh_names": [
+    "HUT-000017_damaged",
+    "HUT-000017_maintenance",
+    "HUT-000017_used"
+   ],
+   "id": "HUT-000017",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000017_R0"
+    ],
+    "R1": [
+     "HUT-000017_R1"
+    ],
+    "R2": [
+     "HUT-000017_R2"
+    ]
+   },
+   "name": "River bathing platform",
+   "pack": "assets/runtime/households/Household_Exterior_Hygiene_001.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000018": {
+   "additional_mesh_names": [
+    "HUT-000018_damaged",
+    "HUT-000018_maintenance",
+    "HUT-000018_used"
+   ],
+   "id": "HUT-000018",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000018_R0"
+    ],
+    "R1": [
+     "HUT-000018_R1"
+    ],
+    "R2": [
+     "HUT-000018_R2"
+    ]
+   },
+   "name": "Stone wash basin",
+   "pack": "assets/runtime/households/Household_Exterior_Hygiene_001.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000019": {
+   "additional_mesh_names": [
+    "HUT-000019_damaged",
+    "HUT-000019_maintenance",
+    "HUT-000019_used"
+   ],
+   "id": "HUT-000019",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000019_R0"
+    ],
+    "R1": [
+     "HUT-000019_R1"
+    ],
+    "R2": [
+     "HUT-000019_R2"
+    ]
+   },
+   "name": "Wooden wash tub",
+   "pack": "assets/runtime/households/Household_Exterior_Hygiene_001.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000020": {
+   "additional_mesh_names": [
+    "HUT-000020_damaged",
+    "HUT-000020_maintenance",
+    "HUT-000020_used"
+   ],
+   "id": "HUT-000020",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000020_R0"
+    ],
+    "R1": [
+     "HUT-000020_R1"
+    ],
+    "R2": [
+     "HUT-000020_R2"
+    ]
+   },
+   "name": "Communal bathing pool",
+   "pack": "assets/runtime/households/Household_Exterior_Hygiene_001.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000023": {
+   "additional_mesh_names": [
+    "HUT-000023_damaged",
+    "HUT-000023_maintenance",
+    "HUT-000023_used"
+   ],
+   "id": "HUT-000023",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000023_R0"
+    ],
+    "R1": [
+     "HUT-000023_R1"
+    ],
+    "R2": [
+     "HUT-000023_R2"
+    ]
+   },
+   "name": "Hand-pump shower",
+   "pack": "assets/runtime/households/Household_Exterior_Hygiene_001.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000024": {
+   "additional_mesh_names": [
+    "HUT-000024_damaged",
+    "HUT-000024_maintenance",
+    "HUT-000024_used"
+   ],
+   "id": "HUT-000024",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000024_R0"
+    ],
+    "R1": [
+     "HUT-000024_R1"
+    ],
+    "R2": [
+     "HUT-000024_R2"
+    ]
+   },
+   "name": "Gravity-fed shower",
+   "pack": "assets/runtime/households/Household_Exterior_Hygiene_001.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000029": {
+   "additional_mesh_names": [
+    "HUT-000029_damaged",
+    "HUT-000029_maintenance",
+    "HUT-000029_used"
+   ],
+   "id": "HUT-000029",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000029_R0"
+    ],
+    "R1": [
+     "HUT-000029_R1"
+    ],
+    "R2": [
+     "HUT-000029_R2"
+    ]
+   },
+   "name": "Laundry washboard",
+   "pack": "assets/runtime/households/Household_Exterior_Hygiene_001.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000030": {
+   "additional_mesh_names": [
+    "HUT-000030_damaged",
+    "HUT-000030_maintenance",
+    "HUT-000030_used"
+   ],
+   "id": "HUT-000030",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000030_R0"
+    ],
+    "R1": [
+     "HUT-000030_R1"
+    ],
+    "R2": [
+     "HUT-000030_R2"
+    ]
+   },
+   "name": "Manual clothes wringer",
+   "pack": "assets/runtime/households/Household_Exterior_Hygiene_001.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000032": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/HUT-000032"
+   },
+   "id": "HUT-000032",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000032_R0_MAIN"
+    ],
+    "R1": [
+     "HUT-000032_R1_MAIN"
+    ],
+    "R2": [
+     "HUT-000032_R2_MAIN"
+    ]
+   },
+   "name": "Front-load water-efficient washer",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000033": {
+   "additional_mesh_names": [
+    "HUT-000033_damaged",
+    "HUT-000033_maintenance",
+    "HUT-000033_used"
+   ],
+   "id": "HUT-000033",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000033_R0"
+    ],
+    "R1": [
+     "HUT-000033_R1"
+    ],
+    "R2": [
+     "HUT-000033_R2"
+    ]
+   },
+   "name": "Clothes drying line",
+   "pack": "assets/runtime/households/Household_Exterior_Hygiene_001.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000034": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/HUT-000034"
+   },
+   "id": "HUT-000034",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000034_R0_MAIN"
+    ],
+    "R1": [
+     "HUT-000034_R1_MAIN"
+    ],
+    "R2": [
+     "HUT-000034_R2_MAIN"
+    ]
+   },
+   "name": "Heat-pump clothes dryer",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000035": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/HUT-000035"
+   },
+   "id": "HUT-000035",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000035_R0_MAIN"
+    ],
+    "R1": [
+     "HUT-000035_R1_MAIN"
+    ],
+    "R2": [
+     "HUT-000035_R2_MAIN"
+    ]
+   },
+   "name": "Personal hygiene dispenser",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000037": {
+   "additional_mesh_names": [
+    "HUT-000037_damaged",
+    "HUT-000037_maintenance",
+    "HUT-000037_used"
+   ],
+   "id": "HUT-000037",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000037_R0"
+    ],
+    "R1": [
+     "HUT-000037_R1"
+    ],
+    "R2": [
+     "HUT-000037_R2"
+    ]
+   },
+   "name": "Clay water jar",
+   "pack": "assets/runtime/households/Household_Water_Utility_002.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000039": {
+   "additional_mesh_names": [
+    "HUT-000039_damaged",
+    "HUT-000039_maintenance",
+    "HUT-000039_used"
+   ],
+   "id": "HUT-000039",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000039_R0"
+    ],
+    "R1": [
+     "HUT-000039_R1"
+    ],
+    "R2": [
+     "HUT-000039_R2"
+    ]
+   },
+   "name": "Household rain barrel",
+   "pack": "assets/runtime/households/Household_Water_Utility_002.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000046": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/HUT-000046"
+   },
+   "id": "HUT-000046",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000046_R0_MAIN"
+    ],
+    "R1": [
+     "HUT-000046_R1_MAIN"
+    ],
+    "R2": [
+     "HUT-000046_R2_MAIN"
+    ]
+   },
+   "name": "Touchless handwashing tap",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000053": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/HUT-000053"
+   },
+   "id": "HUT-000053",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000053_R0_MAIN"
+    ],
+    "R1": [
+     "HUT-000053_R1_MAIN"
+    ],
+    "R2": [
+     "HUT-000053_R2_MAIN"
+    ]
+   },
+   "name": "Electric dishwasher",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000055": {
+   "additional_mesh_names": [
+    "HUT-000055_damaged",
+    "HUT-000055_maintenance",
+    "HUT-000055_used"
+   ],
+   "id": "HUT-000055",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000055_R0"
+    ],
+    "R1": [
+     "HUT-000055_R1"
+    ],
+    "R2": [
+     "HUT-000055_R2"
+    ]
+   },
+   "name": "Hearth-heated water kettle",
+   "pack": "assets/runtime/households/Household_Water_Utility_002.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000056": {
+   "additional_mesh_names": [
+    "HUT-000056_damaged",
+    "HUT-000056_maintenance",
+    "HUT-000056_used"
+   ],
+   "id": "HUT-000056",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000056_R0"
+    ],
+    "R1": [
+     "HUT-000056_R1"
+    ],
+    "R2": [
+     "HUT-000056_R2"
+    ]
+   },
+   "name": "Wood-fired bath boiler",
+   "pack": "assets/runtime/households/Household_Water_Utility_002.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000058": {
+   "additional_mesh_names": [
+    "HUT-000058_damaged",
+    "HUT-000058_maintenance",
+    "HUT-000058_used"
+   ],
+   "id": "HUT-000058",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000058_R0"
+    ],
+    "R1": [
+     "HUT-000058_R1"
+    ],
+    "R2": [
+     "HUT-000058_R2"
+    ]
+   },
+   "name": "Gravity roof header tank",
+   "pack": "assets/runtime/households/Household_Water_Utility_002.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000060": {
+   "additional_mesh_names": [
+    "HUT-000060_damaged",
+    "HUT-000060_maintenance",
+    "HUT-000060_used"
+   ],
+   "id": "HUT-000060",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000060_R0"
+    ],
+    "R1": [
+     "HUT-000060_R1"
+    ],
+    "R2": [
+     "HUT-000060_R2"
+    ]
+   },
+   "name": "Manual water lift pump",
+   "pack": "assets/runtime/households/Household_Water_Utility_002.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000072": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/HUT-000072"
+   },
+   "id": "HUT-000072",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000072_R0_MAIN"
+    ],
+    "R1": [
+     "HUT-000072_R1_MAIN"
+    ],
+    "R2": [
+     "HUT-000072_R2_MAIN"
+    ]
+   },
+   "name": "Leak detection sensor",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000075": {
+   "additional_mesh_names": [
+    "HUT-000075_damaged",
+    "HUT-000075_maintenance",
+    "HUT-000075_used"
+   ],
+   "id": "HUT-000075",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000075_R0"
+    ],
+    "R1": [
+     "HUT-000075_R1"
+    ],
+    "R2": [
+     "HUT-000075_R2"
+    ]
+   },
+   "name": "Solar thermal water heater",
+   "pack": "assets/runtime/households/Household_Water_Utility_002.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000076": {
+   "additional_mesh_names": [
+    "HUT-000076_damaged",
+    "HUT-000076_maintenance",
+    "HUT-000076_used"
+   ],
+   "id": "HUT-000076",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000076_R0"
+    ],
+    "R1": [
+     "HUT-000076_R1"
+    ],
+    "R2": [
+     "HUT-000076_R2"
+    ]
+   },
+   "name": "Heat-pump water heater",
+   "pack": "assets/runtime/households/Household_Water_Utility_002.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000078": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/HUT-000078"
+   },
+   "id": "HUT-000078",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000078_R0_MAIN"
+    ],
+    "R1": [
+     "HUT-000078_R1_MAIN"
+    ],
+    "R2": [
+     "HUT-000078_R2_MAIN"
+    ]
+   },
+   "name": "Smart water meter",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000083": {
+   "additional_mesh_names": [
+    "HUT-000083_damaged",
+    "HUT-000083_maintenance",
+    "HUT-000083_used"
+   ],
+   "id": "HUT-000083",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000083_R0"
+    ],
+    "R1": [
+     "HUT-000083_R1"
+    ],
+    "R2": [
+     "HUT-000083_R2"
+    ]
+   },
+   "name": "Sealed holding tank",
+   "pack": "assets/runtime/households/Household_Water_Utility_002.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000086": {
+   "additional_mesh_names": [
+    "HUT-000086_damaged",
+    "HUT-000086_maintenance",
+    "HUT-000086_used"
+   ],
+   "id": "HUT-000086",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000086_R0"
+    ],
+    "R1": [
+     "HUT-000086_R1"
+    ],
+    "R2": [
+     "HUT-000086_R2"
+    ]
+   },
+   "name": "Sewer inspection chamber",
+   "pack": "assets/runtime/households/Household_Water_Utility_002.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000089": {
+   "additional_mesh_names": [
+    "HUT-000089_damaged",
+    "HUT-000089_maintenance",
+    "HUT-000089_used"
+   ],
+   "id": "HUT-000089",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000089_R0"
+    ],
+    "R1": [
+     "HUT-000089_R1"
+    ],
+    "R2": [
+     "HUT-000089_R2"
+    ]
+   },
+   "name": "Household greywater filter",
+   "pack": "assets/runtime/households/Household_Waste_Vent_Power_003.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000095": {
+   "additional_mesh_names": [
+    "HUT-000095_damaged",
+    "HUT-000095_maintenance",
+    "HUT-000095_used"
+   ],
+   "id": "HUT-000095",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000095_R0"
+    ],
+    "R1": [
+     "HUT-000095_R1"
+    ],
+    "R2": [
+     "HUT-000095_R2"
+    ]
+   },
+   "name": "Sewer odor control vent",
+   "pack": "assets/runtime/households/Household_Waste_Vent_Power_003.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000101": {
+   "additional_mesh_names": [
+    "HUT-000101_damaged",
+    "HUT-000101_maintenance",
+    "HUT-000101_used"
+   ],
+   "id": "HUT-000101",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000101_R0"
+    ],
+    "R1": [
+     "HUT-000101_R1"
+    ],
+    "R2": [
+     "HUT-000101_R2"
+    ]
+   },
+   "name": "Covered refuse barrel",
+   "pack": "assets/runtime/households/Household_Waste_Vent_Power_003.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000106": {
+   "additional_mesh_names": [
+    "HUT-000106_damaged",
+    "HUT-000106_maintenance",
+    "HUT-000106_used"
+   ],
+   "id": "HUT-000106",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000106_R0"
+    ],
+    "R1": [
+     "HUT-000106_R1"
+    ],
+    "R2": [
+     "HUT-000106_R2"
+    ]
+   },
+   "name": "Recycling sorting bench",
+   "pack": "assets/runtime/households/Household_Waste_Vent_Power_003.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000108": {
+   "additional_mesh_names": [
+    "HUT-000108_damaged",
+    "HUT-000108_maintenance",
+    "HUT-000108_used"
+   ],
+   "id": "HUT-000108",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000108_R0"
+    ],
+    "R1": [
+     "HUT-000108_R1"
+    ],
+    "R2": [
+     "HUT-000108_R2"
+    ]
+   },
+   "name": "Organic waste compost bin",
+   "pack": "assets/runtime/households/Household_Waste_Vent_Power_003.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000119": {
+   "additional_mesh_names": [
+    "HUT-000119_damaged",
+    "HUT-000119_maintenance",
+    "HUT-000119_used"
+   ],
+   "id": "HUT-000119",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000119_R0"
+    ],
+    "R1": [
+     "HUT-000119_R1"
+    ],
+    "R2": [
+     "HUT-000119_R2"
+    ]
+   },
+   "name": "Open hearth ventilation hood",
+   "pack": "assets/runtime/households/Household_Waste_Vent_Power_003.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000120": {
+   "additional_mesh_names": [
+    "HUT-000120_damaged",
+    "HUT-000120_maintenance",
+    "HUT-000120_used"
+   ],
+   "id": "HUT-000120",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000120_R0"
+    ],
+    "R1": [
+     "HUT-000120_R1"
+    ],
+    "R2": [
+     "HUT-000120_R2"
+    ]
+   },
+   "name": "Roof smoke vent",
+   "pack": "assets/runtime/households/Household_Waste_Vent_Power_003.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000130": {
+   "additional_mesh_names": [
+    "HUT-000130_damaged",
+    "HUT-000130_maintenance",
+    "HUT-000130_used"
+   ],
+   "id": "HUT-000130",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000130_R0"
+    ],
+    "R1": [
+     "HUT-000130_R1"
+    ],
+    "R2": [
+     "HUT-000130_R2"
+    ]
+   },
+   "name": "Room air conditioner",
+   "pack": "assets/runtime/households/Household_Waste_Vent_Power_003.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000135": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/HUT-000135"
+   },
+   "id": "HUT-000135",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000135_R0_MAIN"
+    ],
+    "R1": [
+     "HUT-000135_R1_MAIN"
+    ],
+    "R2": [
+     "HUT-000135_R2_MAIN"
+    ]
+   },
+   "name": "Household refrigerator",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000137": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/HUT-000137"
+   },
+   "id": "HUT-000137",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000137_R0_MAIN"
+    ],
+    "R1": [
+     "HUT-000137_R1_MAIN"
+    ],
+    "R2": [
+     "HUT-000137_R2_MAIN"
+    ]
+   },
+   "name": "Electric freezer",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000140": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/HUT-000140"
+   },
+   "id": "HUT-000140",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000140_R0_MAIN"
+    ],
+    "R1": [
+     "HUT-000140_R1_MAIN"
+    ],
+    "R2": [
+     "HUT-000140_R2_MAIN"
+    ]
+   },
+   "name": "Smart home utility controller",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000141": {
+   "additional_mesh_names": [
+    "HUT-000141_damaged",
+    "HUT-000141_maintenance",
+    "HUT-000141_used"
+   ],
+   "id": "HUT-000141",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000141_R0"
+    ],
+    "R1": [
+     "HUT-000141_R1"
+    ],
+    "R2": [
+     "HUT-000141_R2"
+    ]
+   },
+   "name": "Backup home battery cabinet",
+   "pack": "assets/runtime/households/Household_Waste_Vent_Power_003.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  },
+  "HUT-000142": {
+   "additional_mesh_names": [
+    "HUT-000142_damaged",
+    "HUT-000142_maintenance",
+    "HUT-000142_used"
+   ],
+   "id": "HUT-000142",
+   "lod_nodes": {
+    "R0": [
+     "HUT-000142_R0"
+    ],
+    "R1": [
+     "HUT-000142_R1"
+    ],
+    "R2": [
+     "HUT-000142_R2"
+    ]
+   },
+   "name": "Home emergency generator enclosure",
+   "pack": "assets/runtime/households/Household_Waste_Vent_Power_003.glb",
+   "source_status": "docs/assets/household_status.md",
+   "source_status_git_blob": "e4dd4e1d6f5fb6a52707f527541e617a3ec0554d",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

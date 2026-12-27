@@ -66,7 +66,7 @@ func run()->void:
 	catalog=Catalog.new();world=FixtureWorld.new()
 	check(catalog.valid,"valid production catalog")
 	check(prior.records.size()==49 and defs.records.slice(0,49)==prior.records,"49 predecessor rows unchanged exactly")
-	check(defs.records.size()==95 and report.recipe_station_coverage==453 and report.actual_station_types==73,"46 terrestrial additions and 453/457 exact station recipes")
+	check(defs.records.size()==95 and report.recipe_station_coverage==457 and report.total_recipes==catalog.list_recipes().size() and report.actual_station_types==73,"46 terrestrial additions and 457/461 exact station recipes")
 	var prod=Production.new(catalog);var c=new_construction(prod,defs)
 	var unique:Dictionary={}
 	for d in defs.records:
@@ -103,6 +103,22 @@ func run()->void:
 	var c2=new_construction(p2,defs)
 	check(c2.restore(c_save),"expanded construction save restores")
 	check(JSON.stringify(c2.snapshot())==JSON.stringify(c.snapshot()),"expanded exact restore")
+	# Actual construction owner tests future-eligible preservation routes. This
+	# controlled fixture intentionally supplies finite stock/era, not player unlocks.
+	var preservation_stock=Production.new(catalog);var preservation=new_construction(preservation_stock,defs)
+	var dryer:=build(preservation,preservation_stock,"BLD-000116",0.0002)
+	check(not dryer.is_empty(),"Construct actual herbal drying house for new preservation routes")
+	if dryer.is_empty():quit(1);return
+	for resource in ["crabapple","rose_hip"]:
+		check(preservation_stock.credit_external(resource,10,"fixture:finite:"+resource),"Explicit future fixture stock "+resource)
+	for recipe in ["dry_crabapple","dry_rose_hip"]:
+		var raw:String=catalog.recipe(recipe).inputs.keys()[0]
+		check(not preservation.recipe_quote(dryer,recipe,["stone_tools","food.preserve"],"Stone Age",2).ready,"Stone Age cannot bypass canonical Neolithic era "+recipe)
+		check(not preservation.recipe_quote(dryer,recipe,["stone_tools"],"Neolithic",2).ready,"Knowledge gate remains "+recipe)
+		var preservation_job:Dictionary=preservation.start_recipe(dryer,recipe,["stone_tools","food.preserve"],"Neolithic",2)
+		check(preservation_job.ok and preservation_stock.available(raw)==0,"Authorized owner finite escrow "+recipe)
+		check(advance(preservation,preservation.current_day()+1,200) and preservation_stock.job(preservation_job.job_id).status=="completed","Elapsed Neolithic work "+recipe)
+	check(preservation_stock.available("dried_fruit")==10 and preservation_stock.audit().valid and preservation_stock.audit().recipe_stock_loss_units==10,"Both future fruit routes conserve abstract stocks")
 	# Original predecessor mid-construction save migration with actual retained reservation.
 	var old_catalog=Catalog.new("res://tests/fixtures/production_catalog_364.json")
 	check(old_catalog.valid and old_catalog.digest!=catalog.digest,"genuine 364-recipe predecessor catalog loaded")
@@ -115,6 +131,7 @@ func run()->void:
 	var legacy_snapshot:Dictionary=oc.snapshot()
 	legacy_snapshot.schema_version=1
 	legacy_snapshot.world_seed=world.world_seed
+	for row in legacy_snapshot.buildings:row.erase("orientation_deg")
 	var oc_save:Dictionary=JSON.parse_string(JSON.stringify(legacy_snapshot))
 	check(str(oc_save.catalog_fingerprint)!=str(c_save.catalog_fingerprint),"actual distinct predecessor fingerprint")
 	var mp=Production.new(catalog);check(mp.restore(op_save),"predecessor stock restore")
@@ -135,12 +152,12 @@ func run()->void:
 	check(not mc2.restore(oc_save),"changed prior row invalidates reconstructed fingerprint")
 	var malformed:=defs.duplicate(true);malformed.compatible_prefix_counts=[49,49]
 	var invalid=Construction.new();check(not invalid.configure(world,Production.new(catalog),malformed,0,8),"malformed repeated prefix declaration rejected")
-	# Version-2 exact signed decimal seed check on both full 64-bit extremes.
+	# Version-3 exact signed decimal seed check on both full 64-bit extremes.
 	for seed_text in ["9223372036854775807","-9223372036854775808"]:
 		world.world_seed=seed_text.to_int()
 		var sp=Production.new(catalog);var sc=new_construction(sp,defs)
 		var exact:Dictionary=JSON.parse_string(JSON.stringify(sc.snapshot()))
-		check(exact.schema_version==2 and exact.world_seed==seed_text,"exact JSON signed 64-bit seed "+seed_text)
+		check(exact.schema_version==3 and exact.world_seed==seed_text,"exact JSON signed 64-bit seed "+seed_text)
 		var restore_seed=new_construction(Production.new(catalog),defs)
 		check(restore_seed.restore(exact),"exact seed world restored")
 		var ambiguous:=exact.duplicate(true);ambiguous.schema_version=1;ambiguous.world_seed=float(world.world_seed)
@@ -150,7 +167,7 @@ func run()->void:
 		var malformed_seed:=exact.duplicate(true);malformed_seed.world_seed="0"+seed_text
 		check(not restore_seed.restore(malformed_seed),"noncanonical decimal seed rejected")
 		var numeric_v2:=exact.duplicate(true);numeric_v2.world_seed=world.world_seed
-		check(not restore_seed.restore(numeric_v2),"v2 seed must be exact decimal string")
+		check(not restore_seed.restore(numeric_v2),"v3 seed must be exact decimal string")
 	world.world_seed=9007199254740991
 	var boundary=new_construction(Production.new(catalog),defs)
 	var old_boundary:Dictionary=boundary.snapshot();old_boundary.schema_version=1;old_boundary.world_seed=9007199254740991

@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Casting_Foundries_023.glb": {
+      "manifest": "assets/qa/casting_foundries_023_manifest.json",
+      "node_evidence": "assets/qa/casting_foundries_023_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Clay_Preparation_026.glb": {
+      "manifest": "assets/qa/clay_preparation_026_manifest.json",
+      "node_evidence": "assets/qa/clay_preparation_026_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Forging_Workshops_024.glb": {
+      "manifest": "assets/qa/forging_workshops_024_manifest.json",
+      "node_evidence": "assets/qa/forging_workshops_024_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Kiln_Complexes_027.glb": {
+      "manifest": "assets/qa/kiln_complexes_027_manifest.json",
+      "node_evidence": "assets/qa/kiln_complexes_027_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Masonry_Brickworks_028.glb": {
+      "manifest": "assets/qa/masonry_brickworks_028_manifest.json",
+      "node_evidence": "assets/qa/masonry_brickworks_028_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Masonry_Works_030.glb": {
+      "manifest": "assets/qa/masonry_works_030_manifest.json",
+      "node_evidence": "assets/qa/masonry_works_030_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Metal_Finishing_025.glb": {
+      "manifest": "assets/qa/metal_finishing_025_manifest.json",
+      "node_evidence": "assets/qa/metal_finishing_025_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Metal_Refining_022.glb": {
+      "manifest": "assets/qa/metal_refining_022_manifest.json",
+      "node_evidence": "assets/qa/metal_refining_022_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Metallurgy_Furnace_021.glb": {
+      "manifest": "assets/qa/metallurgy_furnace_021_manifest.json",
+      "node_evidence": "assets/qa/metallurgy_furnace_021_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Mineral_Workshops_020.glb": {
+      "manifest": "assets/qa/mineral_workshops_020_manifest.json",
+      "node_evidence": "assets/qa/mineral_workshops_020_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Tile_Workshops_029.glb": {
+      "manifest": "assets/qa/tile_workshops_029_manifest.json",
+      "node_evidence": "assets/qa/tile_workshops_029_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-000200": {
+      "lod_nodes": {
+        "R0": "BLD-000200_R0",
+        "R1": "BLD-000200_R1",
+        "R2": "BLD-000200_R2"
+      },
+      "name": "Mineral Concentrate Storage Depot",
+      "runtime": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "status": "resolved"
+    },
+    "BLD-000201": {
+      "lod_nodes": {
+        "R0": "BLD-000201_R0",
+        "R1": "BLD-000201_R1",
+        "R2": "BLD-000201_R2"
+      },
+      "name": "Copper Smelting Furnace",
+      "runtime": "assets/runtime/buildings/Metallurgy_Furnace_021.glb",
+      "status": "resolved"
+    },
+    "BLD-000202": {
+      "lod_nodes": {
+        "R0": "BLD-000202_R0",
+        "R1": "BLD-000202_R1",
+        "R2": "BLD-000202_R2"
+      },
+      "name": "Tin Smelting Furnace",
+      "runtime": "assets/runtime/buildings/Metallurgy_Furnace_021.glb",
+      "status": "resolved"
+    },
+    "BLD-000203": {
+      "lod_nodes": {
+        "R0": "BLD-000203_R0",
+        "R1": "BLD-000203_R1",
+        "R2": "BLD-000203_R2"
+      },
+      "name": "Bronze Smelting Furnace",
+      "runtime": "assets/runtime/buildings/Metallurgy_Furnace_021.glb",
+      "status": "resolved"
+    },
+    "BLD-000204": {
+      "lod_nodes": {
+        "R0": "BLD-000204_R0",
+        "R1": "BLD-000204_R1",
+        "R2": "BLD-000204_R2"
+      },
+      "name": "Iron Smelting Furnace",
+      "runtime": "assets/runtime/buildings/Metallurgy_Furnace_021.glb",
+      "status": "resolved"
+    },
+    "BLD-000205": {
+      "lod_nodes": {
+        "R0": "BLD-000205_R0",
+        "R1": "BLD-000205_R1",
+        "R2": "BLD-000205_R2"
+      },
+      "name": "Steel Smelting Furnace",
+      "runtime": "assets/runtime/buildings/Metallurgy_Furnace_021.glb",
+      "status": "resolved"
+    },
+    "BLD-000206": {
+      "lod_nodes": {
+        "R0": "BLD-000206_R0",
+        "R1": "BLD-000206_R1",
+        "R2": "BLD-000206_R2"
+      },
+      "name": "Lead Smelting Furnace",
+      "runtime": "assets/runtime/buildings/Metallurgy_Furnace_021.glb",
+      "status": "resolved"
+    },
+    "BLD-000207": {
+      "lod_nodes": {
+        "R0": "BLD-000207_R0",
+        "R1": "BLD-000207_R1",
+        "R2": "BLD-000207_R2"
+      },
+      "name": "Zinc Smelting Furnace",
+      "runtime": "assets/runtime/buildings/Metallurgy_Furnace_021.glb",
+      "status": "resolved"
+    },
+    "BLD-000208": {
+      "lod_nodes": {
+        "R0": "BLD-000208_R0",
+        "R1": "BLD-000208_R1",
+        "R2": "BLD-000208_R2"
+      },
+      "name": "Silver Smelting Furnace",
+      "runtime": "assets/runtime/buildings/Metallurgy_Furnace_021.glb",
+      "status": "resolved"
+    },
+    "BLD-000209": {
+      "lod_nodes": {
+        "R0": "BLD-000209_R0",
+        "R1": "BLD-000209_R1",
+        "R2": "BLD-000209_R2"
+      },
+      "name": "Gold Smelting Furnace",
+      "runtime": "assets/runtime/buildings/Metallurgy_Furnace_021.glb",
+      "status": "resolved"
+    },
+    "BLD-000210": {
+      "lod_nodes": {
+        "R0": "BLD-000210_R0",
+        "R1": "BLD-000210_R1",
+        "R2": "BLD-000210_R2"
+      },
+      "name": "Aluminum Smelting Furnace",
+      "runtime": "assets/runtime/buildings/Metallurgy_Furnace_021.glb",
+      "status": "resolved"
+    },
+    "BLD-000211": {
+      "lod_nodes": {
+        "R0": "BLD-000211_R0",
+        "R1": "BLD-000211_R1",
+        "R2": "BLD-000211_R2"
+      },
+      "name": "Copper Refining Works",
+      "runtime": "assets/runtime/buildings/Metal_Refining_022.glb",
+      "status": "resolved"
+    },
+    "BLD-000212": {
+      "lod_nodes": {
+        "R0": "BLD-000212_R0",
+        "R1": "BLD-000212_R1",
+        "R2": "BLD-000212_R2"
+      },
+      "name": "Tin Refining Works",
+      "runtime": "assets/runtime/buildings/Metal_Refining_022.glb",
+      "status": "resolved"
+    },
+    "BLD-000213": {
+      "lod_nodes": {
+        "R0": "BLD-000213_R0",
+        "R1": "BLD-000213_R1",
+        "R2": "BLD-000213_R2"
+      },
+      "name": "Bronze Refining Works",
+      "runtime": "assets/runtime/buildings/Metal_Refining_022.glb",
+      "status": "resolved"
+    },
+    "BLD-000214": {
+      "lod_nodes": {
+        "R0": "BLD-000214_R0",
+        "R1": "BLD-000214_R1",
+        "R2": "BLD-000214_R2"
+      },
+      "name": "Iron Refining Works",
+      "runtime": "assets/runtime/buildings/Metal_Refining_022.glb",
+      "status": "resolved"
+    },
+    "BLD-000215": {
+      "lod_nodes": {
+        "R0": "BLD-000215_R0",
+        "R1": "BLD-000215_R1",
+        "R2": "BLD-000215_R2"
+      },
+      "name": "Steel Refining Works",
+      "runtime": "assets/runtime/buildings/Metal_Refining_022.glb",
+      "status": "resolved"
+    },
+    "BLD-000216": {
+      "lod_nodes": {
+        "R0": "BLD-000216_R0",
+        "R1": "BLD-000216_R1",
+        "R2": "BLD-000216_R2"
+      },
+      "name": "Lead Refining Works",
+      "runtime": "assets/runtime/buildings/Metal_Refining_022.glb",
+      "status": "resolved"
+    },
+    "BLD-000217": {
+      "lod_nodes": {
+        "R0": "BLD-000217_R0",
+        "R1": "BLD-000217_R1",
+        "R2": "BLD-000217_R2"
+      },
+      "name": "Zinc Refining Works",
+      "runtime": "assets/runtime/buildings/Metal_Refining_022.glb",
+      "status": "resolved"
+    },
+    "BLD-000218": {
+      "lod_nodes": {
+        "R0": "BLD-000218_R0",
+        "R1": "BLD-000218_R1",
+        "R2": "BLD-000218_R2"
+      },
+      "name": "Silver Refining Works",
+      "runtime": "assets/runtime/buildings/Metal_Refining_022.glb",
+      "status": "resolved"
+    },
+    "BLD-000219": {
+      "lod_nodes": {
+        "R0": "BLD-000219_R0",
+        "R1": "BLD-000219_R1",
+        "R2": "BLD-000219_R2"
+      },
+      "name": "Gold Refining Works",
+      "runtime": "assets/runtime/buildings/Metal_Refining_022.glb",
+      "status": "resolved"
+    },
+    "BLD-000220": {
+      "lod_nodes": {
+        "R0": "BLD-000220_R0",
+        "R1": "BLD-000220_R1",
+        "R2": "BLD-000220_R2"
+      },
+      "name": "Aluminum Refining Works",
+      "runtime": "assets/runtime/buildings/Metal_Refining_022.glb",
+      "status": "resolved"
+    },
+    "BLD-000221": {
+      "lod_nodes": {
+        "R0": "BLD-000221_R0",
+        "R1": "BLD-000221_R1",
+        "R2": "BLD-000221_R2"
+      },
+      "name": "Copper Casting Foundry",
+      "runtime": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "status": "resolved"
+    },
+    "BLD-000222": {
+      "lod_nodes": {
+        "R0": "BLD-000222_R0",
+        "R1": "BLD-000222_R1",
+        "R2": "BLD-000222_R2"
+      },
+      "name": "Tin Casting Foundry",
+      "runtime": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "status": "resolved"
+    },
+    "BLD-000223": {
+      "lod_nodes": {
+        "R0": "BLD-000223_R0",
+        "R1": "BLD-000223_R1",
+        "R2": "BLD-000223_R2"
+      },
+      "name": "Bronze Casting Foundry",
+      "runtime": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "status": "resolved"
+    },
+    "BLD-000224": {
+      "lod_nodes": {
+        "R0": "BLD-000224_R0",
+        "R1": "BLD-000224_R1",
+        "R2": "BLD-000224_R2"
+      },
+      "name": "Iron Casting Foundry",
+      "runtime": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "status": "resolved"
+    },
+    "BLD-000225": {
+      "lod_nodes": {
+        "R0": "BLD-000225_R0",
+        "R1": "BLD-000225_R1",
+        "R2": "BLD-000225_R2"
+      },
+      "name": "Steel Casting Foundry",
+      "runtime": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "status": "resolved"
+    },
+    "BLD-000226": {
+      "lod_nodes": {
+        "R0": "BLD-000226_R0",
+        "R1": "BLD-000226_R1",
+        "R2": "BLD-000226_R2"
+      },
+      "name": "Lead Casting Foundry",
+      "runtime": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "status": "resolved"
+    },
+    "BLD-000227": {
+      "lod_nodes": {
+        "R0": "BLD-000227_R0",
+        "R1": "BLD-000227_R1",
+        "R2": "BLD-000227_R2"
+      },
+      "name": "Zinc Casting Foundry",
+      "runtime": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "status": "resolved"
+    },
+    "BLD-000228": {
+      "lod_nodes": {
+        "R0": "BLD-000228_R0",
+        "R1": "BLD-000228_R1",
+        "R2": "BLD-000228_R2"
+      },
+      "name": "Silver Casting Foundry",
+      "runtime": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "status": "resolved"
+    },
+    "BLD-000229": {
+      "lod_nodes": {
+        "R0": "BLD-000229_R0",
+        "R1": "BLD-000229_R1",
+        "R2": "BLD-000229_R2"
+      },
+      "name": "Gold Casting Foundry",
+      "runtime": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "status": "resolved"
+    },
+    "BLD-000230": {
+      "lod_nodes": {
+        "R0": "BLD-000230_R0",
+        "R1": "BLD-000230_R1",
+        "R2": "BLD-000230_R2"
+      },
+      "name": "Aluminum Casting Foundry",
+      "runtime": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "status": "resolved"
+    },
+    "BLD-000231": {
+      "lod_nodes": {
+        "R0": "BLD-000231_R0",
+        "R1": "BLD-000231_R1",
+        "R2": "BLD-000231_R2"
+      },
+      "name": "Copper Forging Workshop",
+      "runtime": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "status": "resolved"
+    },
+    "BLD-000232": {
+      "lod_nodes": {
+        "R0": "BLD-000232_R0",
+        "R1": "BLD-000232_R1",
+        "R2": "BLD-000232_R2"
+      },
+      "name": "Tin Forging Workshop",
+      "runtime": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "status": "resolved"
+    },
+    "BLD-000233": {
+      "lod_nodes": {
+        "R0": "BLD-000233_R0",
+        "R1": "BLD-000233_R1",
+        "R2": "BLD-000233_R2"
+      },
+      "name": "Bronze Forging Workshop",
+      "runtime": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "status": "resolved"
+    },
+    "BLD-000234": {
+      "lod_nodes": {
+        "R0": "BLD-000234_R0",
+        "R1": "BLD-000234_R1",
+        "R2": "BLD-000234_R2"
+      },
+      "name": "Iron Forging Workshop",
+      "runtime": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "status": "resolved"
+    },
+    "BLD-000235": {
+      "lod_nodes": {
+        "R0": "BLD-000235_R0",
+        "R1": "BLD-000235_R1",
+        "R2": "BLD-000235_R2"
+      },
+      "name": "Steel Forging Workshop",
+      "runtime": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "status": "resolved"
+    },
+    "BLD-000236": {
+      "lod_nodes": {
+        "R0": "BLD-000236_R0",
+        "R1": "BLD-000236_R1",
+        "R2": "BLD-000236_R2"
+      },
+      "name": "Lead Forging Workshop",
+      "runtime": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "status": "resolved"
+    },
+    "BLD-000237": {
+      "lod_nodes": {
+        "R0": "BLD-000237_R0",
+        "R1": "BLD-000237_R1",
+        "R2": "BLD-000237_R2"
+      },
+      "name": "Zinc Forging Workshop",
+      "runtime": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "status": "resolved"
+    },
+    "BLD-000238": {
+      "lod_nodes": {
+        "R0": "BLD-000238_R0",
+        "R1": "BLD-000238_R1",
+        "R2": "BLD-000238_R2"
+      },
+      "name": "Silver Forging Workshop",
+      "runtime": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "status": "resolved"
+    },
+    "BLD-000239": {
+      "lod_nodes": {
+        "R0": "BLD-000239_R0",
+        "R1": "BLD-000239_R1",
+        "R2": "BLD-000239_R2"
+      },
+      "name": "Gold Forging Workshop",
+      "runtime": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "status": "resolved"
+    },
+    "BLD-000240": {
+      "lod_nodes": {
+        "R0": "BLD-000240_R0",
+        "R1": "BLD-000240_R1",
+        "R2": "BLD-000240_R2"
+      },
+      "name": "Aluminum Forging Workshop",
+      "runtime": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "status": "resolved"
+    },
+    "BLD-000241": {
+      "lod_nodes": {
+        "R0": "BLD-000241_R0",
+        "R1": "BLD-000241_R1",
+        "R2": "BLD-000241_R2"
+      },
+      "name": "Copper Metal Finishing Works",
+      "runtime": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "status": "resolved"
+    },
+    "BLD-000242": {
+      "lod_nodes": {
+        "R0": "BLD-000242_R0",
+        "R1": "BLD-000242_R1",
+        "R2": "BLD-000242_R2"
+      },
+      "name": "Tin Metal Finishing Works",
+      "runtime": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "status": "resolved"
+    },
+    "BLD-000243": {
+      "lod_nodes": {
+        "R0": "BLD-000243_R0",
+        "R1": "BLD-000243_R1",
+        "R2": "BLD-000243_R2"
+      },
+      "name": "Bronze Metal Finishing Works",
+      "runtime": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "status": "resolved"
+    },
+    "BLD-000244": {
+      "lod_nodes": {
+        "R0": "BLD-000244_R0",
+        "R1": "BLD-000244_R1",
+        "R2": "BLD-000244_R2"
+      },
+      "name": "Iron Metal Finishing Works",
+      "runtime": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "status": "resolved"
+    },
+    "BLD-000245": {
+      "lod_nodes": {
+        "R0": "BLD-000245_R0",
+        "R1": "BLD-000245_R1",
+        "R2": "BLD-000245_R2"
+      },
+      "name": "Steel Metal Finishing Works",
+      "runtime": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "status": "resolved"
+    },
+    "BLD-000246": {
+      "lod_nodes": {
+        "R0": "BLD-000246_R0",
+        "R1": "BLD-000246_R1",
+        "R2": "BLD-000246_R2"
+      },
+      "name": "Lead Metal Finishing Works",
+      "runtime": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "status": "resolved"
+    },
+    "BLD-000247": {
+      "lod_nodes": {
+        "R0": "BLD-000247_R0",
+        "R1": "BLD-000247_R1",
+        "R2": "BLD-000247_R2"
+      },
+      "name": "Zinc Metal Finishing Works",
+      "runtime": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "status": "resolved"
+    },
+    "BLD-000248": {
+      "lod_nodes": {
+        "R0": "BLD-000248_R0",
+        "R1": "BLD-000248_R1",
+        "R2": "BLD-000248_R2"
+      },
+      "name": "Silver Metal Finishing Works",
+      "runtime": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "status": "resolved"
+    },
+    "BLD-000249": {
+      "lod_nodes": {
+        "R0": "BLD-000249_R0",
+        "R1": "BLD-000249_R1",
+        "R2": "BLD-000249_R2"
+      },
+      "name": "Gold Metal Finishing Works",
+      "runtime": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "status": "resolved"
+    },
+    "BLD-000250": {
+      "lod_nodes": {
+        "R0": "BLD-000250_R0",
+        "R1": "BLD-000250_R1",
+        "R2": "BLD-000250_R2"
+      },
+      "name": "Aluminum Metal Finishing Works",
+      "runtime": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "status": "resolved"
+    },
+    "BLD-000251": {
+      "lod_nodes": {
+        "R0": "BLD-000251_R0",
+        "R1": "BLD-000251_R1",
+        "R2": "BLD-000251_R2"
+      },
+      "name": "Adobe Clay Preparation Yard",
+      "runtime": "assets/runtime/buildings/Clay_Preparation_026.glb",
+      "status": "resolved"
+    },
+    "BLD-000252": {
+      "lod_nodes": {
+        "R0": "BLD-000252_R0",
+        "R1": "BLD-000252_R1",
+        "R2": "BLD-000252_R2"
+      },
+      "name": "Fired Clay Clay Preparation Yard",
+      "runtime": "assets/runtime/buildings/Clay_Preparation_026.glb",
+      "status": "resolved"
+    },
+    "BLD-000253": {
+      "lod_nodes": {
+        "R0": "BLD-000253_R0",
+        "R1": "BLD-000253_R1",
+        "R2": "BLD-000253_R2"
+      },
+      "name": "Terracotta Clay Preparation Yard",
+      "runtime": "assets/runtime/buildings/Clay_Preparation_026.glb",
+      "status": "resolved"
+    },
+    "BLD-000254": {
+      "lod_nodes": {
+        "R0": "BLD-000254_R0",
+        "R1": "BLD-000254_R1",
+        "R2": "BLD-000254_R2"
+      },
+      "name": "Stoneware Clay Preparation Yard",
+      "runtime": "assets/runtime/buildings/Clay_Preparation_026.glb",
+      "status": "resolved"
+    },
+    "BLD-000255": {
+      "lod_nodes": {
+        "R0": "BLD-000255_R0",
+        "R1": "BLD-000255_R1",
+        "R2": "BLD-000255_R2"
+      },
+      "name": "Porcelain Clay Preparation Yard",
+      "runtime": "assets/runtime/buildings/Clay_Preparation_026.glb",
+      "status": "resolved"
+    },
+    "BLD-000256": {
+      "lod_nodes": {
+        "R0": "BLD-000256_R0",
+        "R1": "BLD-000256_R1",
+        "R2": "BLD-000256_R2"
+      },
+      "name": "Refractory Clay Clay Preparation Yard",
+      "runtime": "assets/runtime/buildings/Clay_Preparation_026.glb",
+      "status": "resolved"
+    },
+    "BLD-000257": {
+      "lod_nodes": {
+        "R0": "BLD-000257_R0",
+        "R1": "BLD-000257_R1",
+        "R2": "BLD-000257_R2"
+      },
+      "name": "Lime Clay Preparation Yard",
+      "runtime": "assets/runtime/buildings/Clay_Preparation_026.glb",
+      "status": "resolved"
+    },
+    "BLD-000258": {
+      "lod_nodes": {
+        "R0": "BLD-000258_R0",
+        "R1": "BLD-000258_R1",
+        "R2": "BLD-000258_R2"
+      },
+      "name": "Gypsum Clay Preparation Yard",
+      "runtime": "assets/runtime/buildings/Clay_Preparation_026.glb",
+      "status": "resolved"
+    },
+    "BLD-000259": {
+      "lod_nodes": {
+        "R0": "BLD-000259_R0",
+        "R1": "BLD-000259_R1",
+        "R2": "BLD-000259_R2"
+      },
+      "name": "Concrete Clay Preparation Yard",
+      "runtime": "assets/runtime/buildings/Clay_Preparation_026.glb",
+      "status": "resolved"
+    },
+    "BLD-000260": {
+      "lod_nodes": {
+        "R0": "BLD-000260_R0",
+        "R1": "BLD-000260_R1",
+        "R2": "BLD-000260_R2"
+      },
+      "name": "Composite Masonry Clay Preparation Yard",
+      "runtime": "assets/runtime/buildings/Clay_Preparation_026.glb",
+      "status": "resolved"
+    },
+    "BLD-000261": {
+      "lod_nodes": {
+        "R0": "BLD-000261_R0",
+        "R1": "BLD-000261_R1",
+        "R2": "BLD-000261_R2"
+      },
+      "name": "Adobe Kiln Complex",
+      "runtime": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "status": "resolved"
+    },
+    "BLD-000262": {
+      "lod_nodes": {
+        "R0": "BLD-000262_R0",
+        "R1": "BLD-000262_R1",
+        "R2": "BLD-000262_R2"
+      },
+      "name": "Fired Clay Kiln Complex",
+      "runtime": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "status": "resolved"
+    },
+    "BLD-000263": {
+      "lod_nodes": {
+        "R0": "BLD-000263_R0",
+        "R1": "BLD-000263_R1",
+        "R2": "BLD-000263_R2"
+      },
+      "name": "Terracotta Kiln Complex",
+      "runtime": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "status": "resolved"
+    },
+    "BLD-000264": {
+      "lod_nodes": {
+        "R0": "BLD-000264_R0",
+        "R1": "BLD-000264_R1",
+        "R2": "BLD-000264_R2"
+      },
+      "name": "Stoneware Kiln Complex",
+      "runtime": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "status": "resolved"
+    },
+    "BLD-000265": {
+      "lod_nodes": {
+        "R0": "BLD-000265_R0",
+        "R1": "BLD-000265_R1",
+        "R2": "BLD-000265_R2"
+      },
+      "name": "Porcelain Kiln Complex",
+      "runtime": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "status": "resolved"
+    },
+    "BLD-000266": {
+      "lod_nodes": {
+        "R0": "BLD-000266_R0",
+        "R1": "BLD-000266_R1",
+        "R2": "BLD-000266_R2"
+      },
+      "name": "Refractory Kiln Complex",
+      "runtime": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "status": "resolved"
+    },
+    "BLD-000267": {
+      "lod_nodes": {
+        "R0": "BLD-000267_R0",
+        "R1": "BLD-000267_R1",
+        "R2": "BLD-000267_R2"
+      },
+      "name": "Lime Kiln Complex",
+      "runtime": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "status": "resolved"
+    },
+    "BLD-000268": {
+      "lod_nodes": {
+        "R0": "BLD-000268_R0",
+        "R1": "BLD-000268_R1",
+        "R2": "BLD-000268_R2"
+      },
+      "name": "Gypsum Kiln Complex",
+      "runtime": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "status": "resolved"
+    },
+    "BLD-000269": {
+      "lod_nodes": {
+        "R0": "BLD-000269_R0",
+        "R1": "BLD-000269_R1",
+        "R2": "BLD-000269_R2"
+      },
+      "name": "Concrete Kiln Complex",
+      "runtime": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "status": "resolved"
+    },
+    "BLD-000270": {
+      "lod_nodes": {
+        "R0": "BLD-000270_R0",
+        "R1": "BLD-000270_R1",
+        "R2": "BLD-000270_R2"
+      },
+      "name": "Composite Masonry Kiln Complex",
+      "runtime": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "status": "resolved"
+    },
+    "BLD-000271": {
+      "lod_nodes": {
+        "R0": "BLD-000271_R0",
+        "R1": "BLD-000271_R1",
+        "R2": "BLD-000271_R2"
+      },
+      "name": "Adobe Brickworks",
+      "runtime": "assets/runtime/buildings/Masonry_Brickworks_028.glb",
+      "status": "resolved"
+    },
+    "BLD-000272": {
+      "lod_nodes": {
+        "R0": "BLD-000272_R0",
+        "R1": "BLD-000272_R1",
+        "R2": "BLD-000272_R2"
+      },
+      "name": "Fired Clay Brickworks",
+      "runtime": "assets/runtime/buildings/Masonry_Brickworks_028.glb",
+      "status": "resolved"
+    },
+    "BLD-000273": {
+      "lod_nodes": {
+        "R0": "BLD-000273_R0",
+        "R1": "BLD-000273_R1",
+        "R2": "BLD-000273_R2"
+      },
+      "name": "Terracotta Brickworks",
+      "runtime": "assets/runtime/buildings/Masonry_Brickworks_028.glb",
+      "status": "resolved"
+    },
+    "BLD-000274": {
+      "lod_nodes": {
+        "R0": "BLD-000274_R0",
+        "R1": "BLD-000274_R1",
+        "R2": "BLD-000274_R2"
+      },
+      "name": "Stoneware Brickworks",
+      "runtime": "assets/runtime/buildings/Masonry_Brickworks_028.glb",
+      "status": "resolved"
+    },
+    "BLD-000275": {
+      "lod_nodes": {
+        "R0": "BLD-000275_R0",
+        "R1": "BLD-000275_R1",
+        "R2": "BLD-000275_R2"
+      },
+      "name": "Porcelain Brickworks",
+      "runtime": "assets/runtime/buildings/Masonry_Brickworks_028.glb",
+      "status": "resolved"
+    },
+    "BLD-000276": {
+      "lod_nodes": {
+        "R0": "BLD-000276_R0",
+        "R1": "BLD-000276_R1",
+        "R2": "BLD-000276_R2"
+      },
+      "name": "Refractory Brickworks",
+      "runtime": "assets/runtime/buildings/Masonry_Brickworks_028.glb",
+      "status": "resolved"
+    },
+    "BLD-000277": {
+      "lod_nodes": {
+        "R0": "BLD-000277_R0",
+        "R1": "BLD-000277_R1",
+        "R2": "BLD-000277_R2"
+      },
+      "name": "Lime Brickworks",
+      "runtime": "assets/runtime/buildings/Masonry_Brickworks_028.glb",
+      "status": "resolved"
+    },
+    "BLD-000278": {
+      "lod_nodes": {
+        "R0": "BLD-000278_R0",
+        "R1": "BLD-000278_R1",
+        "R2": "BLD-000278_R2"
+      },
+      "name": "Gypsum Brickworks",
+      "runtime": "assets/runtime/buildings/Masonry_Brickworks_028.glb",
+      "status": "resolved"
+    },
+    "BLD-000279": {
+      "lod_nodes": {
+        "R0": "BLD-000279_R0",
+        "R1": "BLD-000279_R1",
+        "R2": "BLD-000279_R2"
+      },
+      "name": "Concrete Brickworks",
+      "runtime": "assets/runtime/buildings/Masonry_Brickworks_028.glb",
+      "status": "resolved"
+    },
+    "BLD-000280": {
+      "lod_nodes": {
+        "R0": "BLD-000280_R0",
+        "R1": "BLD-000280_R1",
+        "R2": "BLD-000280_R2"
+      },
+      "name": "Composite Masonry Brickworks",
+      "runtime": "assets/runtime/buildings/Masonry_Brickworks_028.glb",
+      "status": "resolved"
+    },
+    "BLD-000281": {
+      "lod_nodes": {
+        "R0": "BLD-000281_R0",
+        "R1": "BLD-000281_R1",
+        "R2": "BLD-000281_R2"
+      },
+      "name": "Adobe Tile Workshop",
+      "runtime": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "status": "resolved"
+    },
+    "BLD-000282": {
+      "lod_nodes": {
+        "R0": "BLD-000282_R0",
+        "R1": "BLD-000282_R1",
+        "R2": "BLD-000282_R2"
+      },
+      "name": "Fired Clay Tile Workshop",
+      "runtime": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "status": "resolved"
+    },
+    "BLD-000283": {
+      "lod_nodes": {
+        "R0": "BLD-000283_R0",
+        "R1": "BLD-000283_R1",
+        "R2": "BLD-000283_R2"
+      },
+      "name": "Terracotta Tile Workshop",
+      "runtime": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "status": "resolved"
+    },
+    "BLD-000284": {
+      "lod_nodes": {
+        "R0": "BLD-000284_R0",
+        "R1": "BLD-000284_R1",
+        "R2": "BLD-000284_R2"
+      },
+      "name": "Stoneware Tile Workshop",
+      "runtime": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "status": "resolved"
+    },
+    "BLD-000285": {
+      "lod_nodes": {
+        "R0": "BLD-000285_R0",
+        "R1": "BLD-000285_R1",
+        "R2": "BLD-000285_R2"
+      },
+      "name": "Porcelain Tile Workshop",
+      "runtime": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "status": "resolved"
+    },
+    "BLD-000286": {
+      "lod_nodes": {
+        "R0": "BLD-000286_R0",
+        "R1": "BLD-000286_R1",
+        "R2": "BLD-000286_R2"
+      },
+      "name": "Refractory Tile Workshop",
+      "runtime": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "status": "resolved"
+    },
+    "BLD-000287": {
+      "lod_nodes": {
+        "R0": "BLD-000287_R0",
+        "R1": "BLD-000287_R1",
+        "R2": "BLD-000287_R2"
+      },
+      "name": "Lime Tile Workshop",
+      "runtime": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "status": "resolved"
+    },
+    "BLD-000288": {
+      "lod_nodes": {
+        "R0": "BLD-000288_R0",
+        "R1": "BLD-000288_R1",
+        "R2": "BLD-000288_R2"
+      },
+      "name": "Gypsum Tile Workshop",
+      "runtime": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "status": "resolved"
+    },
+    "BLD-000289": {
+      "lod_nodes": {
+        "R0": "BLD-000289_R0",
+        "R1": "BLD-000289_R1",
+        "R2": "BLD-000289_R2"
+      },
+      "name": "Concrete Tile Workshop",
+      "runtime": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "status": "resolved"
+    },
+    "BLD-000290": {
+      "lod_nodes": {
+        "R0": "BLD-000290_R0",
+        "R1": "BLD-000290_R1",
+        "R2": "BLD-000290_R2"
+      },
+      "name": "Composite Masonry Tile Workshop",
+      "runtime": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "status": "resolved"
+    },
+    "BLD-000291": {
+      "lod_nodes": {
+        "R0": "BLD-000291_R0",
+        "R1": "BLD-000291_R1",
+        "R2": "BLD-000291_R2"
+      },
+      "name": "Adobe Masonry Works",
+      "runtime": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "status": "resolved"
+    },
+    "BLD-000292": {
+      "lod_nodes": {
+        "R0": "BLD-000292_R0",
+        "R1": "BLD-000292_R1",
+        "R2": "BLD-000292_R2"
+      },
+      "name": "Fired Clay Masonry Works",
+      "runtime": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "status": "resolved"
+    },
+    "BLD-000293": {
+      "lod_nodes": {
+        "R0": "BLD-000293_R0",
+        "R1": "BLD-000293_R1",
+        "R2": "BLD-000293_R2"
+      },
+      "name": "Terracotta Masonry Works",
+      "runtime": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "status": "resolved"
+    },
+    "BLD-000294": {
+      "lod_nodes": {
+        "R0": "BLD-000294_R0",
+        "R1": "BLD-000294_R1",
+        "R2": "BLD-000294_R2"
+      },
+      "name": "Stoneware Masonry Works",
+      "runtime": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "status": "resolved"
+    },
+    "BLD-000295": {
+      "lod_nodes": {
+        "R0": "BLD-000295_R0",
+        "R1": "BLD-000295_R1",
+        "R2": "BLD-000295_R2"
+      },
+      "name": "Porcelain Masonry Works",
+      "runtime": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "status": "resolved"
+    },
+    "BLD-000296": {
+      "lod_nodes": {
+        "R0": "BLD-000296_R0",
+        "R1": "BLD-000296_R1",
+        "R2": "BLD-000296_R2"
+      },
+      "name": "Refractory Masonry Works",
+      "runtime": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "status": "resolved"
+    },
+    "BLD-000297": {
+      "lod_nodes": {
+        "R0": "BLD-000297_R0",
+        "R1": "BLD-000297_R1",
+        "R2": "BLD-000297_R2"
+      },
+      "name": "Lime Masonry Works",
+      "runtime": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "status": "resolved"
+    },
+    "BLD-000298": {
+      "lod_nodes": {
+        "R0": "BLD-000298_R0",
+        "R1": "BLD-000298_R1",
+        "R2": "BLD-000298_R2"
+      },
+      "name": "Gypsum Masonry Works",
+      "runtime": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "status": "resolved"
+    },
+    "BLD-000299": {
+      "lod_nodes": {
+        "R0": "BLD-000299_R0",
+        "R1": "BLD-000299_R1",
+        "R2": "BLD-000299_R2"
+      },
+      "name": "Concrete Masonry Works",
+      "runtime": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

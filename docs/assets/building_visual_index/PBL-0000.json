@@ -1,0 +1,1027 @@
+{
+  "packs": {
+    "assets/runtime/buildings/priority/Priority_Civic_003.glb": {
+      "manifest": "assets/qa/priority_civic_003_manifest.json",
+      "node_evidence": "assets/qa/priority_civic_003_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/priority_commercial_status_003.md"
+    },
+    "assets/runtime/buildings/priority/Priority_Commercial_001.glb": {
+      "manifest": "assets/qa/priority_commercial_001_manifest.json",
+      "node_evidence": "assets/qa/priority_commercial_001_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/priority_commercial_status_001.md"
+    },
+    "assets/runtime/buildings/priority/Priority_Husbandry_005.glb": {
+      "manifest": "assets/qa/priority_husbandry_005_manifest.json",
+      "node_evidence": "assets/qa/priority_husbandry_005_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/priority_commercial_status_005_006.md"
+    },
+    "assets/runtime/buildings/priority/Priority_Industrial_002.glb": {
+      "manifest": "assets/qa/priority_industrial_002_manifest.json",
+      "node_evidence": "assets/qa/priority_industrial_002_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/priority_commercial_status_002.md"
+    },
+    "assets/runtime/buildings/priority/Priority_Retail_004.glb": {
+      "manifest": "assets/qa/priority_retail_004_manifest.json",
+      "node_evidence": "assets/qa/priority_retail_004_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/priority_commercial_status_004.md"
+    }
+  },
+  "records": {
+    "PBL-000001": {
+      "lod_nodes": {
+        "R0": "PBL-000001_R0",
+        "R1": "PBL-000001_R1",
+        "R2": "PBL-000001_R2"
+      },
+      "name": "Indian thali restaurant exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Commercial_001.glb",
+      "status": "resolved"
+    },
+    "PBL-000002": {
+      "lod_nodes": {
+        "R0": "PBL-000002_R0",
+        "R1": "PBL-000002_R1",
+        "R2": "PBL-000002_R2"
+      },
+      "name": "South Indian tiffin shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Commercial_001.glb",
+      "status": "resolved"
+    },
+    "PBL-000003": {
+      "lod_nodes": {
+        "R0": "PBL-000003_R0",
+        "R1": "PBL-000003_R1",
+        "R2": "PBL-000003_R2"
+      },
+      "name": "Samosa and kachori shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Commercial_001.glb",
+      "status": "resolved"
+    },
+    "PBL-000004": {
+      "lod_nodes": {
+        "R0": "PBL-000004_R0",
+        "R1": "PBL-000004_R1",
+        "R2": "PBL-000004_R2"
+      },
+      "name": "Biryani kitchen and takeaway",
+      "runtime": "assets/runtime/buildings/priority/Priority_Commercial_001.glb",
+      "status": "resolved"
+    },
+    "PBL-000005": {
+      "lod_nodes": {
+        "R0": "PBL-000005_R0",
+        "R1": "PBL-000005_R1",
+        "R2": "PBL-000005_R2"
+      },
+      "name": "Sweet and mithai shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Commercial_001.glb",
+      "status": "resolved"
+    },
+    "PBL-000006": {
+      "lod_nodes": {
+        "R0": "PBL-000006_R0",
+        "R1": "PBL-000006_R1",
+        "R2": "PBL-000006_R2"
+      },
+      "name": "Tea and chai stall",
+      "runtime": "assets/runtime/buildings/priority/Priority_Commercial_001.glb",
+      "status": "resolved"
+    },
+    "PBL-000007": {
+      "lod_nodes": {
+        "R0": "PBL-000007_R0",
+        "R1": "PBL-000007_R1",
+        "R2": "PBL-000007_R2"
+      },
+      "name": "Fresh sugarcane juice stall",
+      "runtime": "assets/runtime/buildings/priority/Priority_Commercial_001.glb",
+      "status": "resolved"
+    },
+    "PBL-000008": {
+      "lod_nodes": {
+        "R0": "PBL-000008_R0",
+        "R1": "PBL-000008_R1",
+        "R2": "PBL-000008_R2"
+      },
+      "name": "Fruit and vegetable greengrocer",
+      "runtime": "assets/runtime/buildings/priority/Priority_Commercial_001.glb",
+      "status": "resolved"
+    },
+    "PBL-000009": {
+      "lod_nodes": {
+        "R0": "PBL-000009_R0",
+        "R1": "PBL-000009_R1",
+        "R2": "PBL-000009_R2"
+      },
+      "name": "Rice and grain merchant shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Commercial_001.glb",
+      "status": "resolved"
+    },
+    "PBL-000010": {
+      "lod_nodes": {
+        "R0": "PBL-000010_R0",
+        "R1": "PBL-000010_R1",
+        "R2": "PBL-000010_R2"
+      },
+      "name": "Spice and dry goods shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Commercial_001.glb",
+      "status": "resolved"
+    },
+    "PBL-000011": {
+      "lod_nodes": {
+        "R0": "PBL-000011_R0",
+        "R1": "PBL-000011_R1",
+        "R2": "PBL-000011_R2"
+      },
+      "name": "Dairy and milk booth",
+      "runtime": "assets/runtime/buildings/priority/Priority_Commercial_001.glb",
+      "status": "resolved"
+    },
+    "PBL-000012": {
+      "lod_nodes": {
+        "R0": "PBL-000012_R0",
+        "R1": "PBL-000012_R1",
+        "R2": "PBL-000012_R2"
+      },
+      "name": "Ice cream shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Commercial_001.glb",
+      "status": "resolved"
+    },
+    "PBL-000013": {
+      "lod_nodes": {
+        "R0": "PBL-000013_R0",
+        "R1": "PBL-000013_R1",
+        "R2": "PBL-000013_R2"
+      },
+      "name": "Jaggery boiling and moulding workshop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000014": {
+      "lod_nodes": {
+        "R0": "PBL-000014_R0",
+        "R1": "PBL-000014_R1",
+        "R2": "PBL-000014_R2"
+      },
+      "name": "Sugar mill factory exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000015": {
+      "lod_nodes": {
+        "R0": "PBL-000015_R0",
+        "R1": "PBL-000015_R1",
+        "R2": "PBL-000015_R2"
+      },
+      "name": "Sugar refinery exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000016": {
+      "lod_nodes": {
+        "R0": "PBL-000016_R0",
+        "R1": "PBL-000016_R1",
+        "R2": "PBL-000016_R2"
+      },
+      "name": "Ethanol distillery exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000017": {
+      "lod_nodes": {
+        "R0": "PBL-000017_R0",
+        "R1": "PBL-000017_R1",
+        "R2": "PBL-000017_R2"
+      },
+      "name": "Sugarcane residue composting yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000018": {
+      "lod_nodes": {
+        "R0": "PBL-000018_R0",
+        "R1": "PBL-000018_R1",
+        "R2": "PBL-000018_R2"
+      },
+      "name": "Spice grinding and packing workshop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000019": {
+      "lod_nodes": {
+        "R0": "PBL-000019_R0",
+        "R1": "PBL-000019_R1",
+        "R2": "PBL-000019_R2"
+      },
+      "name": "Fruit juice extraction and bottling plant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000020": {
+      "lod_nodes": {
+        "R0": "PBL-000020_R0",
+        "R1": "PBL-000020_R1",
+        "R2": "PBL-000020_R2"
+      },
+      "name": "Fruit jam and preserves workshop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000021": {
+      "lod_nodes": {
+        "R0": "PBL-000021_R0",
+        "R1": "PBL-000021_R1",
+        "R2": "PBL-000021_R2"
+      },
+      "name": "Vegetable dehydration plant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000022": {
+      "lod_nodes": {
+        "R0": "PBL-000022_R0",
+        "R1": "PBL-000022_R1",
+        "R2": "PBL-000022_R2"
+      },
+      "name": "Potato chips processing factory",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000023": {
+      "lod_nodes": {
+        "R0": "PBL-000023_R0",
+        "R1": "PBL-000023_R1",
+        "R2": "PBL-000023_R2"
+      },
+      "name": "Noodle and pasta processing factory",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000024": {
+      "lod_nodes": {
+        "R0": "PBL-000024_R0",
+        "R1": "PBL-000024_R1",
+        "R2": "PBL-000024_R2"
+      },
+      "name": "Dairy pasteurization and bottling plant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000025": {
+      "lod_nodes": {
+        "R0": "PBL-000025_R0",
+        "R1": "PBL-000025_R1",
+        "R2": "PBL-000025_R2"
+      },
+      "name": "Cheese and yogurt production house",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000026": {
+      "lod_nodes": {
+        "R0": "PBL-000026_R0",
+        "R1": "PBL-000026_R1",
+        "R2": "PBL-000026_R2"
+      },
+      "name": "Meat cold processing and packing plant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000027": {
+      "lod_nodes": {
+        "R0": "PBL-000027_R0",
+        "R1": "PBL-000027_R1",
+        "R2": "PBL-000027_R2"
+      },
+      "name": "Fish cleaning and freezing plant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000028": {
+      "lod_nodes": {
+        "R0": "PBL-000028_R0",
+        "R1": "PBL-000028_R1",
+        "R2": "PBL-000028_R2"
+      },
+      "name": "Tea leaf drying and grading factory",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000029": {
+      "lod_nodes": {
+        "R0": "PBL-000029_R0",
+        "R1": "PBL-000029_R1",
+        "R2": "PBL-000029_R2"
+      },
+      "name": "Coffee roasting and grinding plant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000030": {
+      "lod_nodes": {
+        "R0": "PBL-000030_R0",
+        "R1": "PBL-000030_R1",
+        "R2": "PBL-000030_R2"
+      },
+      "name": "Cocoa bean roasting and chocolate factory",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000031": {
+      "lod_nodes": {
+        "R0": "PBL-000031_R0",
+        "R1": "PBL-000031_R1",
+        "R2": "PBL-000031_R2"
+      },
+      "name": "Fermentation and pickle production house",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000032": {
+      "lod_nodes": {
+        "R0": "PBL-000032_R0",
+        "R1": "PBL-000032_R1",
+        "R2": "PBL-000032_R2"
+      },
+      "name": "Food quality testing laboratory exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000033": {
+      "lod_nodes": {
+        "R0": "PBL-000033_R0",
+        "R1": "PBL-000033_R1",
+        "R2": "PBL-000033_R2"
+      },
+      "name": "Food packaging and labelling factory",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000034": {
+      "lod_nodes": {
+        "R0": "PBL-000034_R0",
+        "R1": "PBL-000034_R1",
+        "R2": "PBL-000034_R2"
+      },
+      "name": "Cold-chain distribution warehouse",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000035": {
+      "lod_nodes": {
+        "R0": "PBL-000035_R0",
+        "R1": "PBL-000035_R1",
+        "R2": "PBL-000035_R2"
+      },
+      "name": "Seed bank exterior facility",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000036": {
+      "lod_nodes": {
+        "R0": "PBL-000036_R0",
+        "R1": "PBL-000036_R1",
+        "R2": "PBL-000036_R2"
+      },
+      "name": "Industrial footwear factory exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000037": {
+      "lod_nodes": {
+        "R0": "PBL-000037_R0",
+        "R1": "PBL-000037_R1",
+        "R2": "PBL-000037_R2"
+      },
+      "name": "Rubber processing factory exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000038": {
+      "lod_nodes": {
+        "R0": "PBL-000038_R0",
+        "R1": "PBL-000038_R1",
+        "R2": "PBL-000038_R2"
+      },
+      "name": "Textile and leather recycling depot",
+      "runtime": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "status": "resolved"
+    },
+    "PBL-000039": {
+      "lod_nodes": {
+        "R0": "PBL-000039_R0",
+        "R1": "PBL-000039_R1",
+        "R2": "PBL-000039_R2"
+      },
+      "name": "General hospital exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000040": {
+      "lod_nodes": {
+        "R0": "PBL-000040_R0",
+        "R1": "PBL-000040_R1",
+        "R2": "PBL-000040_R2"
+      },
+      "name": "Ambulance dispatch depot",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000041": {
+      "lod_nodes": {
+        "R0": "PBL-000041_R0",
+        "R1": "PBL-000041_R1",
+        "R2": "PBL-000041_R2"
+      },
+      "name": "Garbage truck loading and transfer depot",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000042": {
+      "lod_nodes": {
+        "R0": "PBL-000042_R0",
+        "R1": "PBL-000042_R1",
+        "R2": "PBL-000042_R2"
+      },
+      "name": "Emergency service vehicle depot",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000043": {
+      "lod_nodes": {
+        "R0": "PBL-000043_R0",
+        "R1": "PBL-000043_R1",
+        "R2": "PBL-000043_R2"
+      },
+      "name": "Electric fleet charging depot",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000044": {
+      "lod_nodes": {
+        "R0": "PBL-000044_R0",
+        "R1": "PBL-000044_R1",
+        "R2": "PBL-000044_R2"
+      },
+      "name": "Council gathering shelter",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000045": {
+      "lod_nodes": {
+        "R0": "PBL-000045_R0",
+        "R1": "PBL-000045_R1",
+        "R2": "PBL-000045_R2"
+      },
+      "name": "Schoolhouse with exterior yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000046": {
+      "lod_nodes": {
+        "R0": "PBL-000046_R0",
+        "R1": "PBL-000046_R1",
+        "R2": "PBL-000046_R2"
+      },
+      "name": "Technical college campus exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000047": {
+      "lod_nodes": {
+        "R0": "PBL-000047_R0",
+        "R1": "PBL-000047_R1",
+        "R2": "PBL-000047_R2"
+      },
+      "name": "University research campus exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000048": {
+      "lod_nodes": {
+        "R0": "PBL-000048_R0",
+        "R1": "PBL-000048_R1",
+        "R2": "PBL-000048_R2"
+      },
+      "name": "Bank and trade-finance office exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000049": {
+      "lod_nodes": {
+        "R0": "PBL-000049_R0",
+        "R1": "PBL-000049_R1",
+        "R2": "PBL-000049_R2"
+      },
+      "name": "Mixed-use commercial and residential tower",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000050": {
+      "lod_nodes": {
+        "R0": "PBL-000050_R0",
+        "R1": "PBL-000050_R1",
+        "R2": "PBL-000050_R2"
+      },
+      "name": "Advanced mega-skyscraper exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000051": {
+      "lod_nodes": {
+        "R0": "PBL-000051_R0",
+        "R1": "PBL-000051_R1",
+        "R2": "PBL-000051_R2"
+      },
+      "name": "High-rise emergency access and utility core exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000052": {
+      "lod_nodes": {
+        "R0": "PBL-000052_R0",
+        "R1": "PBL-000052_R1",
+        "R2": "PBL-000052_R2"
+      },
+      "name": "Astronomical observation platform",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000053": {
+      "lod_nodes": {
+        "R0": "PBL-000053_R0",
+        "R1": "PBL-000053_R1",
+        "R2": "PBL-000053_R2"
+      },
+      "name": "Data center exterior with cooling plant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000054": {
+      "lod_nodes": {
+        "R0": "PBL-000054_R0",
+        "R1": "PBL-000054_R1",
+        "R2": "PBL-000054_R2"
+      },
+      "name": "Quantum research facility exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000055": {
+      "lod_nodes": {
+        "R0": "PBL-000055_R0",
+        "R1": "PBL-000055_R1",
+        "R2": "PBL-000055_R2"
+      },
+      "name": "Robotics maintenance and automation depot",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000056": {
+      "lod_nodes": {
+        "R0": "PBL-000056_R0",
+        "R1": "PBL-000056_R1",
+        "R2": "PBL-000056_R2"
+      },
+      "name": "Advanced materials research plant exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000057": {
+      "lod_nodes": {
+        "R0": "PBL-000057_R0",
+        "R1": "PBL-000057_R1",
+        "R2": "PBL-000057_R2"
+      },
+      "name": "Rural postal and courier sorting office",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000058": {
+      "lod_nodes": {
+        "R0": "PBL-000058_R0",
+        "R1": "PBL-000058_R1",
+        "R2": "PBL-000058_R2"
+      },
+      "name": "Bonded customs warehouse exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000059": {
+      "lod_nodes": {
+        "R0": "PBL-000059_R0",
+        "R1": "PBL-000059_R1",
+        "R2": "PBL-000059_R2"
+      },
+      "name": "Municipal road maintenance yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000060": {
+      "lod_nodes": {
+        "R0": "PBL-000060_R0",
+        "R1": "PBL-000060_R1",
+        "R2": "PBL-000060_R2"
+      },
+      "name": "Industrial calibration and metrology laboratory exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000061": {
+      "lod_nodes": {
+        "R0": "PBL-000061_R0",
+        "R1": "PBL-000061_R1",
+        "R2": "PBL-000061_R2"
+      },
+      "name": "Automated warehouse robot charging depot",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000062": {
+      "lod_nodes": {
+        "R0": "PBL-000062_R0",
+        "R1": "PBL-000062_R1",
+        "R2": "PBL-000062_R2"
+      },
+      "name": "Fictional veterinary and ecology research station",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "status": "resolved"
+    },
+    "PBL-000063": {
+      "lod_nodes": {
+        "R0": "PBL-000063_R0",
+        "R1": "PBL-000063_R1",
+        "R2": "PBL-000063_R2"
+      },
+      "name": "Butcher and meat retailer",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000064": {
+      "lod_nodes": {
+        "R0": "PBL-000064_R0",
+        "R1": "PBL-000064_R1",
+        "R2": "PBL-000064_R2"
+      },
+      "name": "Fish and seafood retailer",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000065": {
+      "lod_nodes": {
+        "R0": "PBL-000065_R0",
+        "R1": "PBL-000065_R1",
+        "R2": "PBL-000065_R2"
+      },
+      "name": "Bakery and pastry shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000066": {
+      "lod_nodes": {
+        "R0": "PBL-000066_R0",
+        "R1": "PBL-000066_R1",
+        "R2": "PBL-000066_R2"
+      },
+      "name": "Noodle and ramen shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000067": {
+      "lod_nodes": {
+        "R0": "PBL-000067_R0",
+        "R1": "PBL-000067_R1",
+        "R2": "PBL-000067_R2"
+      },
+      "name": "Sushi takeaway",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000068": {
+      "lod_nodes": {
+        "R0": "PBL-000068_R0",
+        "R1": "PBL-000068_R1",
+        "R2": "PBL-000068_R2"
+      },
+      "name": "Pizza and pasta restaurant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000069": {
+      "lod_nodes": {
+        "R0": "PBL-000069_R0",
+        "R1": "PBL-000069_R1",
+        "R2": "PBL-000069_R2"
+      },
+      "name": "Chinese dim sum shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000070": {
+      "lod_nodes": {
+        "R0": "PBL-000070_R0",
+        "R1": "PBL-000070_R1",
+        "R2": "PBL-000070_R2"
+      },
+      "name": "Kebab and shawarma shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000071": {
+      "lod_nodes": {
+        "R0": "PBL-000071_R0",
+        "R1": "PBL-000071_R1",
+        "R2": "PBL-000071_R2"
+      },
+      "name": "Modern supermarket food department",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000072": {
+      "lod_nodes": {
+        "R0": "PBL-000072_R0",
+        "R1": "PBL-000072_R1",
+        "R2": "PBL-000072_R2"
+      },
+      "name": "Wholesale food distribution market",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000073": {
+      "lod_nodes": {
+        "R0": "PBL-000073_R0",
+        "R1": "PBL-000073_R1",
+        "R2": "PBL-000073_R2"
+      },
+      "name": "Community canteen exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000074": {
+      "lod_nodes": {
+        "R0": "PBL-000074_R0",
+        "R1": "PBL-000074_R1",
+        "R2": "PBL-000074_R2"
+      },
+      "name": "Seed and farm-supply shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000075": {
+      "lod_nodes": {
+        "R0": "PBL-000075_R0",
+        "R1": "PBL-000075_R1",
+        "R2": "PBL-000075_R2"
+      },
+      "name": "Village general store",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000076": {
+      "lod_nodes": {
+        "R0": "PBL-000076_R0",
+        "R1": "PBL-000076_R1",
+        "R2": "PBL-000076_R2"
+      },
+      "name": "Pottery and ceramic market shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000077": {
+      "lod_nodes": {
+        "R0": "PBL-000077_R0",
+        "R1": "PBL-000077_R1",
+        "R2": "PBL-000077_R2"
+      },
+      "name": "Modern pharmacy storefront",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000078": {
+      "lod_nodes": {
+        "R0": "PBL-000078_R0",
+        "R1": "PBL-000078_R1",
+        "R2": "PBL-000078_R2"
+      },
+      "name": "Hardware and equipment shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000079": {
+      "lod_nodes": {
+        "R0": "PBL-000079_R0",
+        "R1": "PBL-000079_R1",
+        "R2": "PBL-000079_R2"
+      },
+      "name": "Electronics and mobile phone store",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000080": {
+      "lod_nodes": {
+        "R0": "PBL-000080_R0",
+        "R1": "PBL-000080_R1",
+        "R2": "PBL-000080_R2"
+      },
+      "name": "Village cobbler shop exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000081": {
+      "lod_nodes": {
+        "R0": "PBL-000081_R0",
+        "R1": "PBL-000081_R1",
+        "R2": "PBL-000081_R2"
+      },
+      "name": "Modern shoe retail storefront",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000082": {
+      "lod_nodes": {
+        "R0": "PBL-000082_R0",
+        "R1": "PBL-000082_R1",
+        "R2": "PBL-000082_R2"
+      },
+      "name": "Rubber tapping and collection shed",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000083": {
+      "lod_nodes": {
+        "R0": "PBL-000083_R0",
+        "R1": "PBL-000083_R1",
+        "R2": "PBL-000083_R2"
+      },
+      "name": "Leather goods merchant shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000084": {
+      "lod_nodes": {
+        "R0": "PBL-000084_R0",
+        "R1": "PBL-000084_R1",
+        "R2": "PBL-000084_R2"
+      },
+      "name": "Clothing and footwear department store",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000085": {
+      "lod_nodes": {
+        "R0": "PBL-000085_R0",
+        "R1": "PBL-000085_R1",
+        "R2": "PBL-000085_R2"
+      },
+      "name": "Protective workwear supply shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000086": {
+      "lod_nodes": {
+        "R0": "PBL-000086_R0",
+        "R1": "PBL-000086_R1",
+        "R2": "PBL-000086_R2"
+      },
+      "name": "Winter clothing outfitter shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000087": {
+      "lod_nodes": {
+        "R0": "PBL-000087_R0",
+        "R1": "PBL-000087_R1",
+        "R2": "PBL-000087_R2"
+      },
+      "name": "Travel and hiking equipment shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000088": {
+      "lod_nodes": {
+        "R0": "PBL-000088_R0",
+        "R1": "PBL-000088_R1",
+        "R2": "PBL-000088_R2"
+      },
+      "name": "Tailor and alterations workshop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000089": {
+      "lod_nodes": {
+        "R0": "PBL-000089_R0",
+        "R1": "PBL-000089_R1",
+        "R2": "PBL-000089_R2"
+      },
+      "name": "Silk and fabric merchant stall",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000090": {
+      "lod_nodes": {
+        "R0": "PBL-000090_R0",
+        "R1": "PBL-000090_R1",
+        "R2": "PBL-000090_R2"
+      },
+      "name": "Rope and net supply shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000091": {
+      "lod_nodes": {
+        "R0": "PBL-000091_R0",
+        "R1": "PBL-000091_R1",
+        "R2": "PBL-000091_R2"
+      },
+      "name": "Carpet and rug workshop storefront",
+      "runtime": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "status": "resolved"
+    },
+    "PBL-000092": {
+      "lod_nodes": {
+        "R0": "PBL-000092_R0",
+        "R1": "PBL-000092_R1",
+        "R2": "PBL-000092_R2"
+      },
+      "name": "Turkey range shelter",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000093": {
+      "lod_nodes": {
+        "R0": "PBL-000093_R0",
+        "R1": "PBL-000093_R1",
+        "R2": "PBL-000093_R2"
+      },
+      "name": "Turkey breeding and nesting paddock",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000094": {
+      "lod_nodes": {
+        "R0": "PBL-000094_R0",
+        "R1": "PBL-000094_R1",
+        "R2": "PBL-000094_R2"
+      },
+      "name": "Quail multi-tier rearing enclosure",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000095": {
+      "lod_nodes": {
+        "R0": "PBL-000095_R0",
+        "R1": "PBL-000095_R1",
+        "R2": "PBL-000095_R2"
+      },
+      "name": "Guinea fowl roost and shelter",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000096": {
+      "lod_nodes": {
+        "R0": "PBL-000096_R0",
+        "R1": "PBL-000096_R1",
+        "R2": "PBL-000096_R2"
+      },
+      "name": "Pigeon loft and nesting tower",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000097": {
+      "lod_nodes": {
+        "R0": "PBL-000097_R0",
+        "R1": "PBL-000097_R1",
+        "R2": "PBL-000097_R2"
+      },
+      "name": "Peafowl aviary and display habitat",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000098": {
+      "lod_nodes": {
+        "R0": "PBL-000098_R0",
+        "R1": "PBL-000098_R1",
+        "R2": "PBL-000098_R2"
+      },
+      "name": "Ostrich fenced paddock and shade",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000099": {
+      "lod_nodes": {
+        "R0": "PBL-000099_R0",
+        "R1": "PBL-000099_R1",
+        "R2": "PBL-000099_R2"
+      },
+      "name": "Mobile pasture poultry tractor coop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

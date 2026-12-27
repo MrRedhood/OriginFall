@@ -1,4 +1,5 @@
 extends Node3D
+const UITheme=preload("res://game/ui/workbench_theme.gd")
 signal world_return
 signal world_saved(seed:int,game_day:int)
 const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
@@ -15,6 +16,7 @@ func set_graphics_preferences(preferences:Dictionary)->void:
 	if Graphics.is_valid(preferences):
 		graphics_preferences=Graphics.normalize(preferences)
 		if is_inside_tree() and camera!=null and living!=null:Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
+		_refresh_water_materials()
 		
 func set_requested_world(seed:int,restore:bool)->void:
 	# Controller configures this before adding the scene to the tree.
@@ -86,6 +88,8 @@ var target:=Vector3.ZERO
 var zoom:=260.0
 var material:=StandardMaterial3D.new()
 var water_material:=StandardMaterial3D.new()
+const WaterSurfaceShader=preload("res://water_surface.gdshader")
+var animated_water_material:=ShaderMaterial.new()
 var binds:Dictionary={}
 var meshes:Dictionary={}
 var pack_cache:Dictionary={}
@@ -116,10 +120,7 @@ func _ready()->void:
 	material.vertex_color_use_as_albedo=true
 	material.roughness=0.95
 	material.cull_mode=BaseMaterial3D.CULL_DISABLED
-	water_material.albedo_color=Color.WHITE
-	water_material.vertex_color_use_as_albedo=true
-	water_material.roughness=0.24
-	water_material.cull_mode=BaseMaterial3D.CULL_DISABLED
+	_configure_water_materials()
 	sun_light=DirectionalLight3D.new()
 	sun_light.rotation_degrees=Vector3(-42,-36,0);sun_light.light_energy=1.15
 	add_child(sun_light)
@@ -135,7 +136,7 @@ func _ready()->void:
 	camera.near=0.5;camera.far=2500.0;camera.fov=52
 	add_child(camera);camera.current=true
 	var layer:=CanvasLayer.new();add_child(layer)
-	var root:=Control.new();root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.mouse_filter=Control.MOUSE_FILTER_IGNORE;layer.add_child(root);ui_root=root
+	var root:=Control.new();root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.mouse_filter=Control.MOUSE_FILTER_IGNORE;root.theme=UITheme.create(false);layer.add_child(root);ui_root=root
 	living=Living.new();add_child(living);living.vegetation_changed.connect(_vegetation_changed);living.calendar_gate=_calendar_gate
 	Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
 	profile_catalog=Profiles.new(ProductionCatalog.new())
@@ -145,7 +146,7 @@ func _ready()->void:
 	construction_panel.offset_left=-390;construction_panel.offset_right=-12;construction_panel.offset_top=142;construction_panel.offset_bottom=-12
 	construction_panel.hide()
 	workshop_button=Button.new();workshop_button.text="Build & craft";workshop_button.position=Vector2(18,144);workshop_button.custom_minimum_size=Vector2(125,40);root.add_child(workshop_button);workshop_button.pressed.connect(_toggle_workshop)
-	workshop_status=Label.new();workshop_status.position=Vector2(445,153);workshop_status.add_theme_color_override("font_outline_color",Color("#17282b"));workshop_status.add_theme_constant_override("outline_size",5);root.add_child(workshop_status)
+	workshop_status=Label.new();workshop_status.position=Vector2(445,153);workshop_status.add_theme_color_override("font_outline_color",UITheme.OUTLINE);workshop_status.add_theme_constant_override("outline_size",5);root.add_child(workshop_status)
 	recipe_book=RecipeBook.new();root.add_child(recipe_book)
 	recipe_book.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	recipe_book.offset_left=-430;recipe_book.offset_right=-12;recipe_book.offset_top=142;recipe_book.offset_bottom=-12
@@ -160,7 +161,7 @@ func _ready()->void:
 	profile_panel=ProfilePanel.new();root.add_child(profile_panel)
 	var vb=JSON.parse_string(FileAccess.get_file_as_string("res://data/vegetation_motion_bindings.json"))
 	if vb is Dictionary:vegetation_bindings=vb
-	label=Label.new();label.position=Vector2(18,12);label.add_theme_font_size_override("font_size",18);label.add_theme_color_override("font_color",Color.WHITE);label.add_theme_color_override("font_outline_color",Color("#17282b"));label.add_theme_constant_override("outline_size",6);root.add_child(label)
+	label=Label.new();label.position=Vector2(18,12);label.add_theme_font_size_override("font_size",18);label.add_theme_color_override("font_color",Color.WHITE);label.add_theme_color_override("font_outline_color",UITheme.OUTLINE);label.add_theme_constant_override("outline_size",6);root.add_child(label)
 	var globe:=Button.new();globe.text="Planet map";globe.position=Vector2(18,76);root.add_child(globe);globe.pressed.connect(_toggle_map)
 	new_button=Button.new();new_button.text="New planet";new_button.position=Vector2(284,76);root.add_child(new_button);new_button.pressed.connect(_start_new)
 	new_button.visible=not menu_managed
@@ -174,7 +175,7 @@ func _ready()->void:
 	repair_dialog.get_ok_button().text="Save recovered";repair_dialog.confirmed.connect(func():repair_dialog.hide();workshop_save="save_recovered")
 	var days:=Button.new();days.text="+30 days";days.position=Vector2(710,76);root.add_child(days);days.pressed.connect(func():living.request_days(30))
 	var year:=Button.new();year.text="+1 year";year.position=Vector2(825,76);root.add_child(year);year.pressed.connect(func():living.request_days(365))
-	life_label=Label.new();life_label.position=Vector2(18,112);life_label.add_theme_color_override("font_outline_color",Color("#17282b"));life_label.add_theme_constant_override("outline_size",5);root.add_child(life_label)
+	life_label=Label.new();life_label.position=Vector2(18,112);life_label.add_theme_color_override("font_outline_color",UITheme.OUTLINE);life_label.add_theme_constant_override("outline_size",5);root.add_child(life_label)
 	if menu_managed:
 		menu_button=Button.new();menu_button.text="Menu";menu_button.position=Vector2(884,12);menu_button.custom_minimum_size=Vector2(60,42);root.add_child(menu_button)
 		leave_dialog=ConfirmationDialog.new();leave_dialog.title="Return to menu?";leave_dialog.dialog_text="Unsaved progress will be lost. Save world before leaving if you want to keep the current state.";root.add_child(leave_dialog)
@@ -187,7 +188,7 @@ func _ready()->void:
 	for speed in ["Paused","1×","8×","30×","120×"]:clock_picker.add_item(speed)
 	clock_picker.select(2);clock_bar.add_child(clock_picker)
 	clock_picker.item_selected.connect(func(i):living.game_speed=[0.0,1.0,8.0,30.0,120.0][i])
-	local_clock_label=Label.new();local_clock_label.add_theme_color_override("font_outline_color",Color("#17282b"));local_clock_label.add_theme_constant_override("outline_size",5);clock_bar.add_child(local_clock_label)
+	local_clock_label=Label.new();local_clock_label.add_theme_color_override("font_outline_color",UITheme.OUTLINE);local_clock_label.add_theme_constant_override("outline_size",5);clock_bar.add_child(local_clock_label)
 	map=TextureRect.new();map.position=Vector2(12,145);map.size=Vector2(490,245);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
 	atlas_panel=AtlasPanel.new();root.add_child(atlas_panel);atlas_panel.locate_requested.connect(_atlas_locate);atlas_panel.atlas_closed.connect(func():map_open=false;map.visible=false)
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://data/natural_asset_bindings.json"))
@@ -353,11 +354,29 @@ func _create_chunk(c:Vector2i,prepared:Dictionary)->void:
 	var ground:=MeshInstance3D.new();ground.mesh=world.mesh_from_prepared(prepared,false);ground.material_override=material;holder.add_child(ground)
 	var wm:=world.mesh_from_prepared(prepared,true)
 	if wm.get_surface_count()>0:
-		var water:=MeshInstance3D.new();water.mesh=wm;water.material_override=water_material;holder.add_child(water)
+		var water:=MeshInstance3D.new();water.name="WaterSurface";water.mesh=wm;water.material_override=_water_surface_material();holder.add_child(water)
 	chunk_natural[c]=prepared.natural
 	if living!=null:living.watch_chunk(c,prepared.natural)
 	for item in prepared.natural:plant_chunks[item.id]=c
 	_queue_life_decorations(c,holder)
+
+func _configure_water_materials()->void:
+	water_material.albedo_color=Color.WHITE
+	water_material.vertex_color_use_as_albedo=true
+	water_material.roughness=0.24
+	water_material.cull_mode=BaseMaterial3D.CULL_DISABLED
+	animated_water_material.shader=WaterSurfaceShader
+
+func _water_surface_material()->Material:
+	# Performance mode retains the exact original cheap static material.
+	return water_material if graphics_preferences.profile=="low" else animated_water_material
+
+func _refresh_water_materials()->void:
+	# Only at a valid graphics preference change. No per-frame traversal.
+	var selected:=_water_surface_material()
+	for holder in chunks.values():
+		var surface:=holder.get_node_or_null("WaterSurface") as MeshInstance3D
+		if surface!=null:surface.material_override=selected
 
 func _queue_life_decorations(c:Vector2i,holder:Node3D)->void:
 	var groups:Dictionary={}
@@ -518,23 +537,14 @@ func inspect_screen(pos:Vector2)->Dictionary:
 	var observed:Dictionary={}
 	var asset:String=hit.asset
 	if hit.kind=="animal":
-		for actor in living.actor_snapshots:
-			if actor.id!=hit.id:continue
-			observed={"Observed life stage":actor.get("life_stage","unknown"),"Activity":actor.get("action","unknown"),"Age (game days)":int(actor.get("age_days",0)),"Health":"%.0f%%"%(actor.get("health",0)/10.0)}
-			if actor.get("represented_count",1)>1:observed["Visible group represents"]=int(actor.represented_count)
-			break
+		if living!=null:observed=living.inspect_observed("animal",hit.id)
 		if profile_catalog.definition(asset).is_empty():asset=str(hit.get("adult",asset))
 	elif hit.kind=="building" and workshop!=null:
 		var state:Dictionary=workshop.construction.progress(hit.id)
 		observed={"Construction status":state.get("status","unknown"),"Current stage":state.get("stage_name",""),"Labor":"%d / %d"%[int(state.get("labor_done",0)),int(state.get("labor_total",0))],"Condition":"%.1f%%"%float(state.get("condition_percent",0))}
 	elif hit.kind=="natural":
 		observed["World object"]="Observed exterior at current location"
-		if living!=null and living.focus_job==null and living.plants!=null:
-			var row:Dictionary=living.plants.view(hit.id)
-			if not row.is_empty():
-				observed["Current growth stage"]=row.get("stage","unknown")
-				observed["Remaining edible units"]=int(row.get("edible",0))
-				observed["Remaining wood units"]=int(row.get("wood",0))
+		if living!=null:observed.merge(living.inspect_observed("natural",hit.id),true)
 		if str(hit.id).begins_with("DETAIL:"):observed["Availability"]="Decorative terrain; not an authoritative resource stock."
 	return profile_catalog.inspect(asset,hit.id,observed)
 
@@ -615,7 +625,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		var ctx:=_workshop_context()
 		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select an actual world location"}
 		# Ignore submitted actor/footprint coordinates; use trusted current context.
-		result=workshop.clear_site_obstruction(living.ecology,str(cmd.definition_id),float(ctx.lat),float(ctx.lon),str(cmd.source_id),float(ctx.lat),float(ctx.lon),_current_game_day())
+		result=workshop.clear_site_obstruction(living.ecology,str(cmd.definition_id),float(ctx.lat),float(ctx.lon),str(cmd.source_id),float(ctx.lat),float(ctx.lon),_current_game_day(),cmd.get("orientation_deg",0))
 		if result.ok:
 			living.accept_gather_visual(result.source_id,result.asset,result.kind)
 			living.message="Cleared actual tree; recovered %d %s units"%[int(result.units),str(result.resource_id)]

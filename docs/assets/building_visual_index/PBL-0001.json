@@ -1,0 +1,947 @@
+{
+  "packs": {
+    "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb": {
+      "manifest": "assets/qa/priority_civic_utilities_009_manifest.json",
+      "node_evidence": "assets/qa/priority_civic_utilities_009_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/priority_commercial_status_009_010.md"
+    },
+    "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb": {
+      "manifest": "assets/qa/priority_farm_plots_006_manifest.json",
+      "node_evidence": "assets/qa/priority_farm_plots_006_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/priority_commercial_status_005_006.md"
+    },
+    "assets/runtime/buildings/priority/Priority_Husbandry_005.glb": {
+      "manifest": "assets/qa/priority_husbandry_005_manifest.json",
+      "node_evidence": "assets/qa/priority_husbandry_005_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/priority_commercial_status_005_006.md"
+    },
+    "assets/runtime/buildings/priority/Priority_Resilience_008.glb": {
+      "manifest": "assets/qa/priority_resilience_008_manifest.json",
+      "node_evidence": "assets/qa/priority_resilience_008_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/priority_commercial_status_007_008.md"
+    },
+    "assets/runtime/buildings/priority/Priority_Utilities_007.glb": {
+      "manifest": "assets/qa/priority_utilities_007_manifest.json",
+      "node_evidence": "assets/qa/priority_utilities_007_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/priority_commercial_status_007_008.md"
+    }
+  },
+  "records": {
+    "PBL-000100": {
+      "lod_nodes": {
+        "R0": "PBL-000100_R0",
+        "R1": "PBL-000100_R1",
+        "R2": "PBL-000100_R2"
+      },
+      "name": "Chick brooder heat shelter",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000101": {
+      "lod_nodes": {
+        "R0": "PBL-000101_R0",
+        "R1": "PBL-000101_R1",
+        "R2": "PBL-000101_R2"
+      },
+      "name": "Poultry quarantine isolation pen",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000102": {
+      "lod_nodes": {
+        "R0": "PBL-000102_R0",
+        "R1": "PBL-000102_R1",
+        "R2": "PBL-000102_R2"
+      },
+      "name": "Predator-resistant run and mesh fencing",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000103": {
+      "lod_nodes": {
+        "R0": "PBL-000103_R0",
+        "R1": "PBL-000103_R1",
+        "R2": "PBL-000103_R2"
+      },
+      "name": "Poultry dust-bath and enrichment station",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000104": {
+      "lod_nodes": {
+        "R0": "PBL-000104_R0",
+        "R1": "PBL-000104_R1",
+        "R2": "PBL-000104_R2"
+      },
+      "name": "Rotational grazing paddock",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000105": {
+      "lod_nodes": {
+        "R0": "PBL-000105_R0",
+        "R1": "PBL-000105_R1",
+        "R2": "PBL-000105_R2"
+      },
+      "name": "Shearing and wool sorting yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000106": {
+      "lod_nodes": {
+        "R0": "PBL-000106_R0",
+        "R1": "PBL-000106_R1",
+        "R2": "PBL-000106_R2"
+      },
+      "name": "Veterinary field clinic exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000107": {
+      "lod_nodes": {
+        "R0": "PBL-000107_R0",
+        "R1": "PBL-000107_R1",
+        "R2": "PBL-000107_R2"
+      },
+      "name": "Livestock market pen and inspection gate",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000108": {
+      "lod_nodes": {
+        "R0": "PBL-000108_R0",
+        "R1": "PBL-000108_R1",
+        "R2": "PBL-000108_R2"
+      },
+      "name": "Greenhouse exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000109": {
+      "lod_nodes": {
+        "R0": "PBL-000109_R0",
+        "R1": "PBL-000109_R1",
+        "R2": "PBL-000109_R2"
+      },
+      "name": "Protected vegetable polytunnel",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000110": {
+      "lod_nodes": {
+        "R0": "PBL-000110_R0",
+        "R1": "PBL-000110_R1",
+        "R2": "PBL-000110_R2"
+      },
+      "name": "Orchard nursery",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000111": {
+      "lod_nodes": {
+        "R0": "PBL-000111_R0",
+        "R1": "PBL-000111_R1",
+        "R2": "PBL-000111_R2"
+      },
+      "name": "Threshing and winnowing yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000112": {
+      "lod_nodes": {
+        "R0": "PBL-000112_R0",
+        "R1": "PBL-000112_R1",
+        "R2": "PBL-000112_R2"
+      },
+      "name": "Lumber seasoning yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+      "status": "resolved"
+    },
+    "PBL-000113": {
+      "lod_nodes": {
+        "R0": "PBL-000113_R0",
+        "R1": "PBL-000113_R1",
+        "R2": "PBL-000113_R2"
+      },
+      "name": "Sugarcane irrigated field module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000114": {
+      "lod_nodes": {
+        "R0": "PBL-000114_R0",
+        "R1": "PBL-000114_R1",
+        "R2": "PBL-000114_R2"
+      },
+      "name": "Rice paddy field module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000115": {
+      "lod_nodes": {
+        "R0": "PBL-000115_R0",
+        "R1": "PBL-000115_R1",
+        "R2": "PBL-000115_R2"
+      },
+      "name": "Wheat dryland field module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000116": {
+      "lod_nodes": {
+        "R0": "PBL-000116_R0",
+        "R1": "PBL-000116_R1",
+        "R2": "PBL-000116_R2"
+      },
+      "name": "Maize row-crop field module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000117": {
+      "lod_nodes": {
+        "R0": "PBL-000117_R0",
+        "R1": "PBL-000117_R1",
+        "R2": "PBL-000117_R2"
+      },
+      "name": "Millet and sorghum dryland field module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000118": {
+      "lod_nodes": {
+        "R0": "PBL-000118_R0",
+        "R1": "PBL-000118_R1",
+        "R2": "PBL-000118_R2"
+      },
+      "name": "Pulse and legume rotation field",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000119": {
+      "lod_nodes": {
+        "R0": "PBL-000119_R0",
+        "R1": "PBL-000119_R1",
+        "R2": "PBL-000119_R2"
+      },
+      "name": "Mustard and oilseed field",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000120": {
+      "lod_nodes": {
+        "R0": "PBL-000120_R0",
+        "R1": "PBL-000120_R1",
+        "R2": "PBL-000120_R2"
+      },
+      "name": "Vegetable market-garden beds",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000121": {
+      "lod_nodes": {
+        "R0": "PBL-000121_R0",
+        "R1": "PBL-000121_R1",
+        "R2": "PBL-000121_R2"
+      },
+      "name": "Potato ridge field",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000122": {
+      "lod_nodes": {
+        "R0": "PBL-000122_R0",
+        "R1": "PBL-000122_R1",
+        "R2": "PBL-000122_R2"
+      },
+      "name": "Onion and garlic field",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000123": {
+      "lod_nodes": {
+        "R0": "PBL-000123_R0",
+        "R1": "PBL-000123_R1",
+        "R2": "PBL-000123_R2"
+      },
+      "name": "Spice and herb nursery",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000124": {
+      "lod_nodes": {
+        "R0": "PBL-000124_R0",
+        "R1": "PBL-000124_R1",
+        "R2": "PBL-000124_R2"
+      },
+      "name": "Banana plantation module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000125": {
+      "lod_nodes": {
+        "R0": "PBL-000125_R0",
+        "R1": "PBL-000125_R1",
+        "R2": "PBL-000125_R2"
+      },
+      "name": "Coconut grove module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000126": {
+      "lod_nodes": {
+        "R0": "PBL-000126_R0",
+        "R1": "PBL-000126_R1",
+        "R2": "PBL-000126_R2"
+      },
+      "name": "Mango orchard module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000127": {
+      "lod_nodes": {
+        "R0": "PBL-000127_R0",
+        "R1": "PBL-000127_R1",
+        "R2": "PBL-000127_R2"
+      },
+      "name": "Tea estate field module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000128": {
+      "lod_nodes": {
+        "R0": "PBL-000128_R0",
+        "R1": "PBL-000128_R1",
+        "R2": "PBL-000128_R2"
+      },
+      "name": "Coffee plantation module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000129": {
+      "lod_nodes": {
+        "R0": "PBL-000129_R0",
+        "R1": "PBL-000129_R1",
+        "R2": "PBL-000129_R2"
+      },
+      "name": "Cocoa plantation module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000130": {
+      "lod_nodes": {
+        "R0": "PBL-000130_R0",
+        "R1": "PBL-000130_R1",
+        "R2": "PBL-000130_R2"
+      },
+      "name": "Olive grove module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000131": {
+      "lod_nodes": {
+        "R0": "PBL-000131_R0",
+        "R1": "PBL-000131_R1",
+        "R2": "PBL-000131_R2"
+      },
+      "name": "Grape vineyard module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000132": {
+      "lod_nodes": {
+        "R0": "PBL-000132_R0",
+        "R1": "PBL-000132_R1",
+        "R2": "PBL-000132_R2"
+      },
+      "name": "Sugar beet field module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb",
+      "status": "resolved"
+    },
+    "PBL-000134": {
+      "lod_nodes": {
+        "R0": "PBL-000134_R0",
+        "R1": "PBL-000134_R1",
+        "R2": "PBL-000134_R2"
+      },
+      "name": "Fire watch and response station",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000135": {
+      "lod_nodes": {
+        "R0": "PBL-000135_R0",
+        "R1": "PBL-000135_R1",
+        "R2": "PBL-000135_R2"
+      },
+      "name": "Cement clinker works",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000136": {
+      "lod_nodes": {
+        "R0": "PBL-000136_R0",
+        "R1": "PBL-000136_R1",
+        "R2": "PBL-000136_R2"
+      },
+      "name": "Concrete batching yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000137": {
+      "lod_nodes": {
+        "R0": "PBL-000137_R0",
+        "R1": "PBL-000137_R1",
+        "R2": "PBL-000137_R2"
+      },
+      "name": "Glass furnace and annealing house",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000138": {
+      "lod_nodes": {
+        "R0": "PBL-000138_R0",
+        "R1": "PBL-000138_R1",
+        "R2": "PBL-000138_R2"
+      },
+      "name": "Blast furnace and steelworks exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000139": {
+      "lod_nodes": {
+        "R0": "PBL-000139_R0",
+        "R1": "PBL-000139_R1",
+        "R2": "PBL-000139_R2"
+      },
+      "name": "Metal scrap sorting yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000140": {
+      "lod_nodes": {
+        "R0": "PBL-000140_R0",
+        "R1": "PBL-000140_R1",
+        "R2": "PBL-000140_R2"
+      },
+      "name": "Biogas digester with generator",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000141": {
+      "lod_nodes": {
+        "R0": "PBL-000141_R0",
+        "R1": "PBL-000141_R1",
+        "R2": "PBL-000141_R2"
+      },
+      "name": "Recycling and material recovery yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000142": {
+      "lod_nodes": {
+        "R0": "PBL-000142_R0",
+        "R1": "PBL-000142_R1",
+        "R2": "PBL-000142_R2"
+      },
+      "name": "Engineered landfill and leachate treatment exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000143": {
+      "lod_nodes": {
+        "R0": "PBL-000143_R0",
+        "R1": "PBL-000143_R1",
+        "R2": "PBL-000143_R2"
+      },
+      "name": "Industrial hazardous-waste holding area",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000144": {
+      "lod_nodes": {
+        "R0": "PBL-000144_R0",
+        "R1": "PBL-000144_R1",
+        "R2": "PBL-000144_R2"
+      },
+      "name": "Roadside caravan rest station",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000145": {
+      "lod_nodes": {
+        "R0": "PBL-000145_R0",
+        "R1": "PBL-000145_R1",
+        "R2": "PBL-000145_R2"
+      },
+      "name": "Telecommunications exchange and tower",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000146": {
+      "lod_nodes": {
+        "R0": "PBL-000146_R0",
+        "R1": "PBL-000146_R1",
+        "R2": "PBL-000146_R2"
+      },
+      "name": "Apartment block with service connections",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000147": {
+      "lod_nodes": {
+        "R0": "PBL-000147_R0",
+        "R1": "PBL-000147_R1",
+        "R2": "PBL-000147_R2"
+      },
+      "name": "District heating/cooling utility plant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000148": {
+      "lod_nodes": {
+        "R0": "PBL-000148_R0",
+        "R1": "PBL-000148_R1",
+        "R2": "PBL-000148_R2"
+      },
+      "name": "Building materials supply yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000151": {
+      "lod_nodes": {
+        "R0": "PBL-000151_R0",
+        "R1": "PBL-000151_R1",
+        "R2": "PBL-000151_R2"
+      },
+      "name": "Steel rolling and fabrication works",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000152": {
+      "lod_nodes": {
+        "R0": "PBL-000152_R0",
+        "R1": "PBL-000152_R1",
+        "R2": "PBL-000152_R2"
+      },
+      "name": "Copper wire drawing works",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000153": {
+      "lod_nodes": {
+        "R0": "PBL-000153_R0",
+        "R1": "PBL-000153_R1",
+        "R2": "PBL-000153_R2"
+      },
+      "name": "Fertilizer blending plant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000154": {
+      "lod_nodes": {
+        "R0": "PBL-000154_R0",
+        "R1": "PBL-000154_R1",
+        "R2": "PBL-000154_R2"
+      },
+      "name": "Glass bottle and container factory",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000155": {
+      "lod_nodes": {
+        "R0": "PBL-000155_R0",
+        "R1": "PBL-000155_R1",
+        "R2": "PBL-000155_R2"
+      },
+      "name": "Flat glass sheet factory",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000156": {
+      "lod_nodes": {
+        "R0": "PBL-000156_R0",
+        "R1": "PBL-000156_R1",
+        "R2": "PBL-000156_R2"
+      },
+      "name": "Reinforced concrete component yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000157": {
+      "lod_nodes": {
+        "R0": "PBL-000157_R0",
+        "R1": "PBL-000157_R1",
+        "R2": "PBL-000157_R2"
+      },
+      "name": "Electronic circuit board assembly factory",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000158": {
+      "lod_nodes": {
+        "R0": "PBL-000158_R0",
+        "R1": "PBL-000158_R1",
+        "R2": "PBL-000158_R2"
+      },
+      "name": "Battery cell manufacturing plant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "status": "resolved"
+    },
+    "PBL-000159": {
+      "lod_nodes": {
+        "R0": "PBL-000159_R0",
+        "R1": "PBL-000159_R1",
+        "R2": "PBL-000159_R2"
+      },
+      "name": "Emergency food and water distribution depot",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000160": {
+      "lod_nodes": {
+        "R0": "PBL-000160_R0",
+        "R1": "PBL-000160_R1",
+        "R2": "PBL-000160_R2"
+      },
+      "name": "Earthquake-resistant emergency shelter exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000161": {
+      "lod_nodes": {
+        "R0": "PBL-000161_R0",
+        "R1": "PBL-000161_R1",
+        "R2": "PBL-000161_R2"
+      },
+      "name": "Community public notice board",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000162": {
+      "lod_nodes": {
+        "R0": "PBL-000162_R0",
+        "R1": "PBL-000162_R1",
+        "R2": "PBL-000162_R2"
+      },
+      "name": "Fishing harbor ice house",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000163": {
+      "lod_nodes": {
+        "R0": "PBL-000163_R0",
+        "R1": "PBL-000163_R1",
+        "R2": "PBL-000163_R2"
+      },
+      "name": "Construction equipment rental yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000164": {
+      "lod_nodes": {
+        "R0": "PBL-000164_R0",
+        "R1": "PBL-000164_R1",
+        "R2": "PBL-000164_R2"
+      },
+      "name": "Forest ranger patrol outpost",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000168": {
+      "lod_nodes": {
+        "R0": "PBL-000168_R0",
+        "R1": "PBL-000168_R1",
+        "R2": "PBL-000168_R2"
+      },
+      "name": "Public charging and device repair kiosk",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000169": {
+      "lod_nodes": {
+        "R0": "PBL-000169_R0",
+        "R1": "PBL-000169_R1",
+        "R2": "PBL-000169_R2"
+      },
+      "name": "Advanced disaster-resistant microgrid shelter",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000170": {
+      "lod_nodes": {
+        "R0": "PBL-000170_R0",
+        "R1": "PBL-000170_R1",
+        "R2": "PBL-000170_R2"
+      },
+      "name": "Animal fodder silo and mixing station",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000171": {
+      "lod_nodes": {
+        "R0": "PBL-000171_R0",
+        "R1": "PBL-000171_R1",
+        "R2": "PBL-000171_R2"
+      },
+      "name": "Fictional silkwing moth rearing house",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000172": {
+      "lod_nodes": {
+        "R0": "PBL-000172_R0",
+        "R1": "PBL-000172_R1",
+        "R2": "PBL-000172_R2"
+      },
+      "name": "Fictional luminous beetle habitat enclosure",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000173": {
+      "lod_nodes": {
+        "R0": "PBL-000173_R0",
+        "R1": "PBL-000173_R1",
+        "R2": "PBL-000173_R2"
+      },
+      "name": "Coconut coir collection yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000174": {
+      "lod_nodes": {
+        "R0": "PBL-000174_R0",
+        "R1": "PBL-000174_R1",
+        "R2": "PBL-000174_R2"
+      },
+      "name": "Waterfowl pond filtration module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+      "status": "resolved"
+    },
+    "PBL-000175": {
+      "lod_nodes": {
+        "R0": "PBL-000175_R0",
+        "R1": "PBL-000175_R1",
+        "R2": "PBL-000175_R2"
+      },
+      "name": "Brick drying and kiln yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000176": {
+      "lod_nodes": {
+        "R0": "PBL-000176_R0",
+        "R1": "PBL-000176_R1",
+        "R2": "PBL-000176_R2"
+      },
+      "name": "Limestone quarry and lime kiln",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000177": {
+      "lod_nodes": {
+        "R0": "PBL-000177_R0",
+        "R1": "PBL-000177_R1",
+        "R2": "PBL-000177_R2"
+      },
+      "name": "Iron bloomery and charcoal yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000178": {
+      "lod_nodes": {
+        "R0": "PBL-000178_R0",
+        "R1": "PBL-000178_R1",
+        "R2": "PBL-000178_R2"
+      },
+      "name": "Water treatment and distribution works",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000179": {
+      "lod_nodes": {
+        "R0": "PBL-000179_R0",
+        "R1": "PBL-000179_R1",
+        "R2": "PBL-000179_R2"
+      },
+      "name": "Sewer lift station",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000180": {
+      "lod_nodes": {
+        "R0": "PBL-000180_R0",
+        "R1": "PBL-000180_R1",
+        "R2": "PBL-000180_R2"
+      },
+      "name": "Wastewater treatment and sludge yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000181": {
+      "lod_nodes": {
+        "R0": "PBL-000181_R0",
+        "R1": "PBL-000181_R1",
+        "R2": "PBL-000181_R2"
+      },
+      "name": "Grid substation and transformer yard",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000182": {
+      "lod_nodes": {
+        "R0": "PBL-000182_R0",
+        "R1": "PBL-000182_R1",
+        "R2": "PBL-000182_R2"
+      },
+      "name": "Solar farm inverter and maintenance kiosk",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000183": {
+      "lod_nodes": {
+        "R0": "PBL-000183_R0",
+        "R1": "PBL-000183_R1",
+        "R2": "PBL-000183_R2"
+      },
+      "name": "Hydropower intake and penstock",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000184": {
+      "lod_nodes": {
+        "R0": "PBL-000184_R0",
+        "R1": "PBL-000184_R1",
+        "R2": "PBL-000184_R2"
+      },
+      "name": "Nuclear cooling and spent-fuel service exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000185": {
+      "lod_nodes": {
+        "R0": "PBL-000185_R0",
+        "R1": "PBL-000185_R1",
+        "R2": "PBL-000185_R2"
+      },
+      "name": "Refuse cart and sorting bay",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000186": {
+      "lod_nodes": {
+        "R0": "PBL-000186_R0",
+        "R1": "PBL-000186_R1",
+        "R2": "PBL-000186_R2"
+      },
+      "name": "Intermodal freight transfer terminal",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000187": {
+      "lod_nodes": {
+        "R0": "PBL-000187_R0",
+        "R1": "PBL-000187_R1",
+        "R2": "PBL-000187_R2"
+      },
+      "name": "Multi-family courtyard dwelling",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000188": {
+      "lod_nodes": {
+        "R0": "PBL-000188_R0",
+        "R1": "PBL-000188_R1",
+        "R2": "PBL-000188_R2"
+      },
+      "name": "Rare-earth mineral separation plant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000189": {
+      "lod_nodes": {
+        "R0": "PBL-000189_R0",
+        "R1": "PBL-000189_R1",
+        "R2": "PBL-000189_R2"
+      },
+      "name": "Blacksmith tool shop",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000190": {
+      "lod_nodes": {
+        "R0": "PBL-000190_R0",
+        "R1": "PBL-000190_R1",
+        "R2": "PBL-000190_R2"
+      },
+      "name": "Medicine manufacturing workshop exterior",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000191": {
+      "lod_nodes": {
+        "R0": "PBL-000191_R0",
+        "R1": "PBL-000191_R1",
+        "R2": "PBL-000191_R2"
+      },
+      "name": "Industrial chemical storage tank farm",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000192": {
+      "lod_nodes": {
+        "R0": "PBL-000192_R0",
+        "R1": "PBL-000192_R1",
+        "R2": "PBL-000192_R2"
+      },
+      "name": "Brick kiln and clay mixer",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000194": {
+      "lod_nodes": {
+        "R0": "PBL-000194_R0",
+        "R1": "PBL-000194_R1",
+        "R2": "PBL-000194_R2"
+      },
+      "name": "Civic election and public assembly plaza",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000195": {
+      "lod_nodes": {
+        "R0": "PBL-000195_R0",
+        "R1": "PBL-000195_R1",
+        "R2": "PBL-000195_R2"
+      },
+      "name": "Disaster evacuation assembly point",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000197": {
+      "lod_nodes": {
+        "R0": "PBL-000197_R0",
+        "R1": "PBL-000197_R1",
+        "R2": "PBL-000197_R2"
+      },
+      "name": "Wildfire lookout and firebreak access gate",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000198": {
+      "lod_nodes": {
+        "R0": "PBL-000198_R0",
+        "R1": "PBL-000198_R1",
+        "R2": "PBL-000198_R2"
+      },
+      "name": "Cemetery and memorial ground module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

@@ -23,7 +23,7 @@ fails when either expires.
   definitions at this checkpoint). IDs and roles remain stable.
 - Snapshot: `{"ok":true,"version":1,"world_seed":"…","rows":[…]}` with only
   stable `id`, `definition_id`, `status`, integer `condition` (0–10000),
-  `distance_m`, and an XYZ array of render-local metre coordinates. It is a
+  `distance_m`, integer cardinal `orientation_deg` (0, 90, 180, 270), and an XYZ array of render-local metre coordinates. Older conforming version-1 providers may omit orientation (authored default 0°); invalid explicit values fail closed. Rotation is clockwise from authored default, not a change in geographic position or editable authoritative state. It is a
   bounded nearest-48 view, maximum query radius 2,000 m, deterministic
   distance/ID ordering. Local coordinates are relative to the current
   render anchor, not authoritative movement. Cancelled sites are omitted.

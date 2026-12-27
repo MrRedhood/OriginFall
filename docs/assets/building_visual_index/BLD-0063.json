@@ -1,0 +1,33 @@
+{
+  "packs": {
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_002_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_002_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    }
+  },
+  "records": {
+    "BLD-006356": {
+      "lod_nodes": {
+        "R0": "BLD-006356_R0",
+        "R1": "BLD-006356_R1",
+        "R2": "BLD-006356_R2"
+      },
+      "name": "Rainforest biodiversity station",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-006396": {
+      "lod_nodes": {
+        "R0": "BLD-006396_R0",
+        "R1": "BLD-006396_R1",
+        "R2": "BLD-006396_R2"
+      },
+      "name": "Volcanic hazard observatory",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

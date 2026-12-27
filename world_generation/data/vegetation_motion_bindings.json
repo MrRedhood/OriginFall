@@ -9,7 +9,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000002": {
     "name": "Wild pear",
@@ -21,7 +23,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000003": {
     "name": "Crabapple",
@@ -33,7 +37,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000004": {
     "name": "Blackberry",
@@ -117,7 +123,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000011": {
     "name": "Rose hip",
@@ -177,7 +185,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000016": {
     "name": "Wild fig",
@@ -309,7 +319,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "copper"
   },
   "PLT-000027": {
     "name": "Hazelnut",
@@ -333,7 +345,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000029": {
     "name": "Chestnut",
@@ -345,7 +359,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000030": {
     "name": "Walnut",
@@ -357,7 +373,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000031": {
     "name": "Pine nut",
@@ -381,7 +399,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000033": {
     "name": "Pecan",
@@ -393,7 +413,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000035": {
     "name": "Coconut",
@@ -645,7 +667,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000056": {
     "name": "Peppermint leaf",
@@ -1377,7 +1401,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000117": {
     "name": "Pear tree",
@@ -1389,7 +1415,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000118": {
     "name": "Peach",
@@ -1401,7 +1429,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000119": {
     "name": "Plum",
@@ -1413,7 +1443,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000120": {
     "name": "Apricot",
@@ -1425,7 +1457,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000121": {
     "name": "Cherry",
@@ -1437,7 +1471,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000122": {
     "name": "Olive tree",
@@ -1725,7 +1761,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000149": {
     "name": "Maple",
@@ -1737,7 +1775,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "red"
   },
   "PLT-000150": {
     "name": "Ash",
@@ -1749,7 +1789,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000151": {
     "name": "Elm",
@@ -1761,7 +1803,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000154": {
     "name": "Poplar",
@@ -1773,7 +1817,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000155": {
     "name": "Pine",
@@ -1833,7 +1879,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000161": {
     "name": "Teak",
@@ -2217,7 +2265,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000198": {
     "name": "Aspen",
@@ -2229,7 +2279,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000199": {
     "name": "Sycamore",
@@ -2241,7 +2293,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "copper"
   },
   "PLT-000200": {
     "name": "Ginkgo",
@@ -2253,7 +2307,9 @@
       "seedling",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "PLT-000201": {
     "name": "Jacaranda",
@@ -3414,7 +3470,9 @@
       "stressed",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "CRP-000176": {
     "name": "Almond",
@@ -3429,7 +3487,9 @@
       "stressed",
       "harvested",
       "dead"
-    ]
+    ],
+    "phenology": "temperate_deciduous",
+    "autumn_palette": "gold"
   },
   "CRP-000178": {
     "name": "Sunflower",

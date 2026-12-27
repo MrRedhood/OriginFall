@@ -1,5 +1,6 @@
 class_name OriginFallConstructionPanel
 extends PanelContainer
+const UITheme=preload("res://game/ui/workbench_theme.gd")
 ## Scene-independent player interface. Reads copied snapshots, sends commands to
 ## injected authority/dispatcher; does not own inventory, clock or simulation.
 var _authority
@@ -12,6 +13,8 @@ var _instances:Array=[]
 var _jobs:Array=[]
 var _recipes:Array=[]
 var _def_picker:OptionButton
+var _orientation_picker:OptionButton
+var _orientation_deg:=0
 var _instance_picker:OptionButton
 var _recipe_picker:OptionButton
 var _job_picker:OptionButton
@@ -72,12 +75,16 @@ func _option(parent:Container,callback:Callable)->OptionButton:
 func _build_ui()->void:
 	_ready_ui=true
 	custom_minimum_size=Vector2(300,0)
-	var skin:=StyleBoxFlat.new();skin.bg_color=Color("#17232b");skin.border_color=Color("#466077");skin.set_border_width_all(1);skin.set_corner_radius_all(12);skin.content_margin_left=12;skin.content_margin_right=12;skin.content_margin_top=10;skin.content_margin_bottom=10
-	add_theme_stylebox_override("panel",skin)
+	add_theme_stylebox_override("panel",UITheme.panel_box(12,10))
 	var scroll:=ScrollContainer.new();scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;add_child(scroll)
 	var col:=VBoxContainer.new();col.size_flags_horizontal=Control.SIZE_EXPAND_FILL;col.add_theme_constant_override("separation",8);scroll.add_child(col)
 	_heading(col,"Construction")
 	_def_picker=_option(col,_select_def)
+	var orientation_row:=HBoxContainer.new();col.add_child(orientation_row)
+	var orientation_label:=Label.new();orientation_label.text="Orientation";orientation_row.add_child(orientation_label)
+	_orientation_picker=_option(orientation_row,_select_orientation)
+	for degree in [0,90,180,270]:_orientation_picker.add_item("%d°"%degree,degree)
+	_orientation_picker.select(0)
 	_site_label=_info(col,70)
 	_clearance_picker=_option(col,_select_clearance)
 	_clearance_detail=_info(col,42)
@@ -161,7 +168,7 @@ func refresh()->void:
 	_refresh_stock()
 	var workforce:Dictionary=_authority.workforce_snapshot()
 	_message.text="Day %s • Crew %s/%s\n%s"%[_authority.current_day(),workforce.used,workforce.capacity,_last_message]
-	_message.add_theme_color_override("font_color",Color("#e6f4e2") if _last_ok else Color("#ffd6a6"))
+	_message.add_theme_color_override("font_color",UITheme.SUCCESS if _last_ok else UITheme.WARNING)
 	_place.disabled=_place.disabled or _current_def.is_empty() or _authority.pending_work() or not current.has("lat") or not current.has("lon")
 
 func _refresh_stock()->void:
@@ -193,12 +200,12 @@ func _refresh_site()->void:
 		for k in st.materials:total[k]=int(total.get(k,0))+int(st.materials[k])
 	if not ctx.has("lat") or not ctx.has("lon"):
 		_site_label.text="Select a world location.\nTotal: "+str(hours)+" crew-hours\nMaterials: "+_resources(total,true);_place.disabled=true;return
-	var a:Dictionary=_authority.assess(_current_def,float(ctx.lat),float(ctx.lon),int(ctx.get("day",_authority.current_day())),ctx.get("techs",[]),str(ctx.get("era","Stone Age")))
+	var a:Dictionary=_authority.assess(_current_def,float(ctx.lat),float(ctx.lon),int(ctx.get("day",_authority.current_day())),ctx.get("techs",[]),str(ctx.get("era","Stone Age")),_orientation_deg)
 	var blockers:PackedStringArray=[]
 	for b in a.get("blockers",[]):blockers.append(str(b))
 	var cautions:PackedStringArray=[]
 	for b in a.get("cautions",[]):cautions.append(str(b))
-	_site_label.text="%s • %s° slope • %s\n%s × %s m • %s crew-hours\nMaterials: %s\nFirst stage missing: %s"%[str(a.get("result","unknown")).capitalize(),"%.1f"%float(a.get("slope_degrees",0)),a.get("landform",""),d.site_width_m,d.site_depth_m,hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
+	_site_label.text="%s • %s° slope • %s\n%s × %s m • %s crew-hours\nMaterials: %s\nFirst stage missing: %s"%[str(a.get("result","unknown")).capitalize(),"%.1f"%float(a.get("slope_degrees",0)),a.get("landform",""),a.get("site_width_m",d.site_width_m),a.get("site_depth_m",d.site_depth_m),hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
 	if not blockers.is_empty():_site_label.text+="\nBlocked: "+"; ".join(blockers)
 	if not cautions.is_empty():_site_label.text+="\nCaution: "+"; ".join(cautions)
 	var vegetation:Dictionary=a.get("vegetation",{})
@@ -224,6 +231,7 @@ func _refresh_instance()->void:
 	var p:Dictionary=_authority.progress(_current_instance)
 	_crew.value=int(b.crew)
 	_work_label.text="%s • %s\n%s/%s crew-hours • condition %.1f%%\nCrew: %s | Missing: %s"%[str(b.status).capitalize(),p.stage_name,p.labor_done,p.labor_total,p.condition_percent,b.crew,_resources(p.material_shortage)]
+	_work_label.text+="\nOrientation: %d°"%int(b.get("orientation_deg",0))
 	if not str(p.blocker).is_empty():_work_label.text+="\nBlocked: "+str(p.blocker)
 	_set_crew.disabled=b.status not in ["planned","building","repairing"] or _authority.pending_work()
 	_cancel.disabled=b.status not in ["planned","building"] or _authority.pending_work()
@@ -301,7 +309,12 @@ func _clear_selected()->void:
 	if _clearance_button.disabled or _selected_clearance.is_empty():return
 	var c:=_ctx()
 	if not c.has("lat") or not c.has("lon"):return
-	_send({"action":"clear_site_obstruction","definition_id":_current_def,"source_id":_selected_clearance,"lat":float(c.lat),"lon":float(c.lon),"day":int(c.get("day",_authority.current_day()))})
+	_send({"action":"clear_site_obstruction","definition_id":_current_def,"source_id":_selected_clearance,"orientation_deg":_orientation_deg,"lat":float(c.lat),"lon":float(c.lon),"day":int(c.get("day",_authority.current_day()))})
+
+func _select_orientation(i:int)->void:
+	if i<0 or i>=_orientation_picker.item_count:return
+	_orientation_deg=_orientation_picker.get_item_id(i)
+	_selected_clearance="";_condition.button_pressed=false;_refresh_site()
 
 func _select_def(i:int)->void:
 	if i>=0 and i<_defs.size():_current_def=str(_defs[i].id);_condition.button_pressed=false;_refresh_site()
@@ -329,7 +342,7 @@ func _send(action:Dictionary)->void:
 func _place_selected()->void:
 	var c:=_ctx()
 	if not c.has("lat") or not c.has("lon"):return
-	_send({"action":"place","definition_id":_current_def,"lat":float(c.lat),"lon":float(c.lon),"day":int(c.get("day",_authority.current_day())),"techs":c.get("techs",[]),"era":str(c.get("era","Stone Age")),"accept_conditional":_condition.button_pressed})
+	_send({"action":"place","definition_id":_current_def,"lat":float(c.lat),"lon":float(c.lon),"day":int(c.get("day",_authority.current_day())),"techs":c.get("techs",[]),"era":str(c.get("era","Stone Age")),"accept_conditional":_condition.button_pressed,"orientation_deg":_orientation_deg})
 func _apply_crew()->void:_send({"action":"set_crew","instance_id":_current_instance,"workers":int(_crew.value)})
 func _cancel_selected()->void:_send({"action":"cancel","instance_id":_current_instance})
 func _repair_selected()->void:_send({"action":"repair","instance_id":_current_instance})

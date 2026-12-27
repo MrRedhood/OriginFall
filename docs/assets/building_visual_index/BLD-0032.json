@@ -1,0 +1,23 @@
+{
+  "packs": {
+    "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_003.glb": {
+      "manifest": "assets/qa/late_era_exterior_buildings_003_manifest.json",
+      "node_evidence": "assets/qa/late_era_exterior_buildings_003_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/late_era_exteriors_status.md"
+    }
+  },
+  "records": {
+    "BLD-003286": {
+      "lod_nodes": {
+        "R0": "BLD-003286_R0",
+        "R1": "BLD-003286_R1",
+        "R2": "BLD-003286_R2"
+      },
+      "name": "Cold chain food terminal",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

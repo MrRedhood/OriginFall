@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb": {
+      "manifest": "assets/qa/animal_product_collection_houses_060_manifest.json",
+      "node_evidence": "assets/qa/animal_product_collection_houses_060_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb": {
+      "manifest": "assets/qa/aquatic_catch_processing_houses_064_manifest.json",
+      "node_evidence": "assets/qa/aquatic_catch_processing_houses_064_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb": {
+      "manifest": "assets/qa/aquatic_cold_storage_stations_065_manifest.json",
+      "node_evidence": "assets/qa/aquatic_cold_storage_stations_065_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb": {
+      "manifest": "assets/qa/aquatic_grow_out_facilities_063_manifest.json",
+      "node_evidence": "assets/qa/aquatic_grow_out_facilities_063_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Aquatic_Hatcheries_062.glb": {
+      "manifest": "assets/qa/aquatic_hatcheries_062_manifest.json",
+      "node_evidence": "assets/qa/aquatic_hatcheries_062_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Aquatic_Landing_Stations_061.glb": {
+      "manifest": "assets/qa/aquatic_landing_stations_061_manifest.json",
+      "node_evidence": "assets/qa/aquatic_landing_stations_061_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Water_Distribution_Hubs_070.glb": {
+      "manifest": "assets/qa/water_distribution_hubs_070_manifest.json",
+      "node_evidence": "assets/qa/water_distribution_hubs_070_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Water_Intake_Stations_066.glb": {
+      "manifest": "assets/qa/water_intake_stations_066_manifest.json",
+      "node_evidence": "assets/qa/water_intake_stations_066_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Water_Pumping_Stations_069.glb": {
+      "manifest": "assets/qa/water_pumping_stations_069_manifest.json",
+      "node_evidence": "assets/qa/water_pumping_stations_069_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Water_Storage_Reservoirs_068.glb": {
+      "manifest": "assets/qa/water_storage_reservoirs_068_manifest.json",
+      "node_evidence": "assets/qa/water_storage_reservoirs_068_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Water_Treatment_Works_067.glb": {
+      "manifest": "assets/qa/water_treatment_works_067_manifest.json",
+      "node_evidence": "assets/qa/water_treatment_works_067_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-000600": {
+      "lod_nodes": {
+        "R0": "BLD-000600_R0",
+        "R1": "BLD-000600_R1",
+        "R2": "BLD-000600_R2"
+      },
+      "name": "Buffalo Product Collection House",
+      "runtime": "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb",
+      "status": "resolved"
+    },
+    "BLD-000601": {
+      "lod_nodes": {
+        "R0": "BLD-000601_R0",
+        "R1": "BLD-000601_R1",
+        "R2": "BLD-000601_R2"
+      },
+      "name": "River Fish Landing Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Landing_Stations_061.glb",
+      "status": "resolved"
+    },
+    "BLD-000602": {
+      "lod_nodes": {
+        "R0": "BLD-000602_R0",
+        "R1": "BLD-000602_R1",
+        "R2": "BLD-000602_R2"
+      },
+      "name": "Lake Fish Landing Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Landing_Stations_061.glb",
+      "status": "resolved"
+    },
+    "BLD-000603": {
+      "lod_nodes": {
+        "R0": "BLD-000603_R0",
+        "R1": "BLD-000603_R1",
+        "R2": "BLD-000603_R2"
+      },
+      "name": "Coastal Fish Landing Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Landing_Stations_061.glb",
+      "status": "resolved"
+    },
+    "BLD-000604": {
+      "lod_nodes": {
+        "R0": "BLD-000604_R0",
+        "R1": "BLD-000604_R1",
+        "R2": "BLD-000604_R2"
+      },
+      "name": "Deepwater Fish Landing Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Landing_Stations_061.glb",
+      "status": "resolved"
+    },
+    "BLD-000605": {
+      "lod_nodes": {
+        "R0": "BLD-000605_R0",
+        "R1": "BLD-000605_R1",
+        "R2": "BLD-000605_R2"
+      },
+      "name": "Shrimp Landing Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Landing_Stations_061.glb",
+      "status": "resolved"
+    },
+    "BLD-000606": {
+      "lod_nodes": {
+        "R0": "BLD-000606_R0",
+        "R1": "BLD-000606_R1",
+        "R2": "BLD-000606_R2"
+      },
+      "name": "Crab Landing Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Landing_Stations_061.glb",
+      "status": "resolved"
+    },
+    "BLD-000607": {
+      "lod_nodes": {
+        "R0": "BLD-000607_R0",
+        "R1": "BLD-000607_R1",
+        "R2": "BLD-000607_R2"
+      },
+      "name": "Oyster Landing Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Landing_Stations_061.glb",
+      "status": "resolved"
+    },
+    "BLD-000608": {
+      "lod_nodes": {
+        "R0": "BLD-000608_R0",
+        "R1": "BLD-000608_R1",
+        "R2": "BLD-000608_R2"
+      },
+      "name": "Mussel Landing Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Landing_Stations_061.glb",
+      "status": "resolved"
+    },
+    "BLD-000609": {
+      "lod_nodes": {
+        "R0": "BLD-000609_R0",
+        "R1": "BLD-000609_R1",
+        "R2": "BLD-000609_R2"
+      },
+      "name": "Seaweed Landing Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Landing_Stations_061.glb",
+      "status": "resolved"
+    },
+    "BLD-000610": {
+      "lod_nodes": {
+        "R0": "BLD-000610_R0",
+        "R1": "BLD-000610_R1",
+        "R2": "BLD-000610_R2"
+      },
+      "name": "Freshwater Algae Landing Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Landing_Stations_061.glb",
+      "status": "resolved"
+    },
+    "BLD-000611": {
+      "lod_nodes": {
+        "R0": "BLD-000611_R0",
+        "R1": "BLD-000611_R1",
+        "R2": "BLD-000611_R2"
+      },
+      "name": "River Fish Hatchery",
+      "runtime": "assets/runtime/buildings/Aquatic_Hatcheries_062.glb",
+      "status": "resolved"
+    },
+    "BLD-000612": {
+      "lod_nodes": {
+        "R0": "BLD-000612_R0",
+        "R1": "BLD-000612_R1",
+        "R2": "BLD-000612_R2"
+      },
+      "name": "Lake Fish Hatchery",
+      "runtime": "assets/runtime/buildings/Aquatic_Hatcheries_062.glb",
+      "status": "resolved"
+    },
+    "BLD-000613": {
+      "lod_nodes": {
+        "R0": "BLD-000613_R0",
+        "R1": "BLD-000613_R1",
+        "R2": "BLD-000613_R2"
+      },
+      "name": "Coastal Fish Hatchery",
+      "runtime": "assets/runtime/buildings/Aquatic_Hatcheries_062.glb",
+      "status": "resolved"
+    },
+    "BLD-000614": {
+      "lod_nodes": {
+        "R0": "BLD-000614_R0",
+        "R1": "BLD-000614_R1",
+        "R2": "BLD-000614_R2"
+      },
+      "name": "Deepwater Fish Hatchery",
+      "runtime": "assets/runtime/buildings/Aquatic_Hatcheries_062.glb",
+      "status": "resolved"
+    },
+    "BLD-000615": {
+      "lod_nodes": {
+        "R0": "BLD-000615_R0",
+        "R1": "BLD-000615_R1",
+        "R2": "BLD-000615_R2"
+      },
+      "name": "Shrimp Hatchery",
+      "runtime": "assets/runtime/buildings/Aquatic_Hatcheries_062.glb",
+      "status": "resolved"
+    },
+    "BLD-000616": {
+      "lod_nodes": {
+        "R0": "BLD-000616_R0",
+        "R1": "BLD-000616_R1",
+        "R2": "BLD-000616_R2"
+      },
+      "name": "Crab Hatchery",
+      "runtime": "assets/runtime/buildings/Aquatic_Hatcheries_062.glb",
+      "status": "resolved"
+    },
+    "BLD-000617": {
+      "lod_nodes": {
+        "R0": "BLD-000617_R0",
+        "R1": "BLD-000617_R1",
+        "R2": "BLD-000617_R2"
+      },
+      "name": "Oyster Hatchery",
+      "runtime": "assets/runtime/buildings/Aquatic_Hatcheries_062.glb",
+      "status": "resolved"
+    },
+    "BLD-000618": {
+      "lod_nodes": {
+        "R0": "BLD-000618_R0",
+        "R1": "BLD-000618_R1",
+        "R2": "BLD-000618_R2"
+      },
+      "name": "Mussel Hatchery",
+      "runtime": "assets/runtime/buildings/Aquatic_Hatcheries_062.glb",
+      "status": "resolved"
+    },
+    "BLD-000619": {
+      "lod_nodes": {
+        "R0": "BLD-000619_R0",
+        "R1": "BLD-000619_R1",
+        "R2": "BLD-000619_R2"
+      },
+      "name": "Seaweed Hatchery",
+      "runtime": "assets/runtime/buildings/Aquatic_Hatcheries_062.glb",
+      "status": "resolved"
+    },
+    "BLD-000620": {
+      "lod_nodes": {
+        "R0": "BLD-000620_R0",
+        "R1": "BLD-000620_R1",
+        "R2": "BLD-000620_R2"
+      },
+      "name": "Freshwater Algae Hatchery",
+      "runtime": "assets/runtime/buildings/Aquatic_Hatcheries_062.glb",
+      "status": "resolved"
+    },
+    "BLD-000621": {
+      "lod_nodes": {
+        "R0": "BLD-000621_R0",
+        "R1": "BLD-000621_R1",
+        "R2": "BLD-000621_R2"
+      },
+      "name": "River Fish Grow-Out Facility",
+      "runtime": "assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb",
+      "status": "resolved"
+    },
+    "BLD-000622": {
+      "lod_nodes": {
+        "R0": "BLD-000622_R0",
+        "R1": "BLD-000622_R1",
+        "R2": "BLD-000622_R2"
+      },
+      "name": "Lake Fish Grow-Out Facility",
+      "runtime": "assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb",
+      "status": "resolved"
+    },
+    "BLD-000623": {
+      "lod_nodes": {
+        "R0": "BLD-000623_R0",
+        "R1": "BLD-000623_R1",
+        "R2": "BLD-000623_R2"
+      },
+      "name": "Coastal Fish Grow-Out Facility",
+      "runtime": "assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb",
+      "status": "resolved"
+    },
+    "BLD-000624": {
+      "lod_nodes": {
+        "R0": "BLD-000624_R0",
+        "R1": "BLD-000624_R1",
+        "R2": "BLD-000624_R2"
+      },
+      "name": "Deepwater Fish Grow-Out Facility",
+      "runtime": "assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb",
+      "status": "resolved"
+    },
+    "BLD-000625": {
+      "lod_nodes": {
+        "R0": "BLD-000625_R0",
+        "R1": "BLD-000625_R1",
+        "R2": "BLD-000625_R2"
+      },
+      "name": "Shrimp Grow-Out Facility",
+      "runtime": "assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb",
+      "status": "resolved"
+    },
+    "BLD-000626": {
+      "lod_nodes": {
+        "R0": "BLD-000626_R0",
+        "R1": "BLD-000626_R1",
+        "R2": "BLD-000626_R2"
+      },
+      "name": "Crab Grow-Out Facility",
+      "runtime": "assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb",
+      "status": "resolved"
+    },
+    "BLD-000627": {
+      "lod_nodes": {
+        "R0": "BLD-000627_R0",
+        "R1": "BLD-000627_R1",
+        "R2": "BLD-000627_R2"
+      },
+      "name": "Oyster Grow-Out Facility",
+      "runtime": "assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb",
+      "status": "resolved"
+    },
+    "BLD-000628": {
+      "lod_nodes": {
+        "R0": "BLD-000628_R0",
+        "R1": "BLD-000628_R1",
+        "R2": "BLD-000628_R2"
+      },
+      "name": "Mussel Grow-Out Facility",
+      "runtime": "assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb",
+      "status": "resolved"
+    },
+    "BLD-000629": {
+      "lod_nodes": {
+        "R0": "BLD-000629_R0",
+        "R1": "BLD-000629_R1",
+        "R2": "BLD-000629_R2"
+      },
+      "name": "Seaweed Grow-Out Facility",
+      "runtime": "assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb",
+      "status": "resolved"
+    },
+    "BLD-000630": {
+      "lod_nodes": {
+        "R0": "BLD-000630_R0",
+        "R1": "BLD-000630_R1",
+        "R2": "BLD-000630_R2"
+      },
+      "name": "Freshwater Algae Grow-Out Facility",
+      "runtime": "assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb",
+      "status": "resolved"
+    },
+    "BLD-000631": {
+      "lod_nodes": {
+        "R0": "BLD-000631_R0",
+        "R1": "BLD-000631_R1",
+        "R2": "BLD-000631_R2"
+      },
+      "name": "River Fish Catch Processing House",
+      "runtime": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "status": "resolved"
+    },
+    "BLD-000632": {
+      "lod_nodes": {
+        "R0": "BLD-000632_R0",
+        "R1": "BLD-000632_R1",
+        "R2": "BLD-000632_R2"
+      },
+      "name": "Lake Fish Catch Processing House",
+      "runtime": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "status": "resolved"
+    },
+    "BLD-000633": {
+      "lod_nodes": {
+        "R0": "BLD-000633_R0",
+        "R1": "BLD-000633_R1",
+        "R2": "BLD-000633_R2"
+      },
+      "name": "Coastal Fish Catch Processing House",
+      "runtime": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "status": "resolved"
+    },
+    "BLD-000634": {
+      "lod_nodes": {
+        "R0": "BLD-000634_R0",
+        "R1": "BLD-000634_R1",
+        "R2": "BLD-000634_R2"
+      },
+      "name": "Deepwater Fish Catch Processing House",
+      "runtime": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "status": "resolved"
+    },
+    "BLD-000635": {
+      "lod_nodes": {
+        "R0": "BLD-000635_R0",
+        "R1": "BLD-000635_R1",
+        "R2": "BLD-000635_R2"
+      },
+      "name": "Shrimp Catch Processing House",
+      "runtime": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "status": "resolved"
+    },
+    "BLD-000636": {
+      "lod_nodes": {
+        "R0": "BLD-000636_R0",
+        "R1": "BLD-000636_R1",
+        "R2": "BLD-000636_R2"
+      },
+      "name": "Crab Catch Processing House",
+      "runtime": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "status": "resolved"
+    },
+    "BLD-000637": {
+      "lod_nodes": {
+        "R0": "BLD-000637_R0",
+        "R1": "BLD-000637_R1",
+        "R2": "BLD-000637_R2"
+      },
+      "name": "Oyster Catch Processing House",
+      "runtime": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "status": "resolved"
+    },
+    "BLD-000638": {
+      "lod_nodes": {
+        "R0": "BLD-000638_R0",
+        "R1": "BLD-000638_R1",
+        "R2": "BLD-000638_R2"
+      },
+      "name": "Mussel Catch Processing House",
+      "runtime": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "status": "resolved"
+    },
+    "BLD-000639": {
+      "lod_nodes": {
+        "R0": "BLD-000639_R0",
+        "R1": "BLD-000639_R1",
+        "R2": "BLD-000639_R2"
+      },
+      "name": "Seaweed Catch Processing House",
+      "runtime": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "status": "resolved"
+    },
+    "BLD-000640": {
+      "lod_nodes": {
+        "R0": "BLD-000640_R0",
+        "R1": "BLD-000640_R1",
+        "R2": "BLD-000640_R2"
+      },
+      "name": "Freshwater Algae Catch Processing House",
+      "runtime": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "status": "resolved"
+    },
+    "BLD-000641": {
+      "lod_nodes": {
+        "R0": "BLD-000641_R0",
+        "R1": "BLD-000641_R1",
+        "R2": "BLD-000641_R2"
+      },
+      "name": "River Fish Cold Storage Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb",
+      "status": "resolved"
+    },
+    "BLD-000642": {
+      "lod_nodes": {
+        "R0": "BLD-000642_R0",
+        "R1": "BLD-000642_R1",
+        "R2": "BLD-000642_R2"
+      },
+      "name": "Lake Fish Cold Storage Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb",
+      "status": "resolved"
+    },
+    "BLD-000643": {
+      "lod_nodes": {
+        "R0": "BLD-000643_R0",
+        "R1": "BLD-000643_R1",
+        "R2": "BLD-000643_R2"
+      },
+      "name": "Coastal Fish Cold Storage Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb",
+      "status": "resolved"
+    },
+    "BLD-000644": {
+      "lod_nodes": {
+        "R0": "BLD-000644_R0",
+        "R1": "BLD-000644_R1",
+        "R2": "BLD-000644_R2"
+      },
+      "name": "Deepwater Fish Cold Storage Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb",
+      "status": "resolved"
+    },
+    "BLD-000645": {
+      "lod_nodes": {
+        "R0": "BLD-000645_R0",
+        "R1": "BLD-000645_R1",
+        "R2": "BLD-000645_R2"
+      },
+      "name": "Shrimp Cold Storage Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb",
+      "status": "resolved"
+    },
+    "BLD-000646": {
+      "lod_nodes": {
+        "R0": "BLD-000646_R0",
+        "R1": "BLD-000646_R1",
+        "R2": "BLD-000646_R2"
+      },
+      "name": "Crab Cold Storage Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb",
+      "status": "resolved"
+    },
+    "BLD-000647": {
+      "lod_nodes": {
+        "R0": "BLD-000647_R0",
+        "R1": "BLD-000647_R1",
+        "R2": "BLD-000647_R2"
+      },
+      "name": "Oyster Cold Storage Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb",
+      "status": "resolved"
+    },
+    "BLD-000648": {
+      "lod_nodes": {
+        "R0": "BLD-000648_R0",
+        "R1": "BLD-000648_R1",
+        "R2": "BLD-000648_R2"
+      },
+      "name": "Mussel Cold Storage Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb",
+      "status": "resolved"
+    },
+    "BLD-000649": {
+      "lod_nodes": {
+        "R0": "BLD-000649_R0",
+        "R1": "BLD-000649_R1",
+        "R2": "BLD-000649_R2"
+      },
+      "name": "Seaweed Cold Storage Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb",
+      "status": "resolved"
+    },
+    "BLD-000650": {
+      "lod_nodes": {
+        "R0": "BLD-000650_R0",
+        "R1": "BLD-000650_R1",
+        "R2": "BLD-000650_R2"
+      },
+      "name": "Freshwater Algae Cold Storage Station",
+      "runtime": "assets/runtime/buildings/Aquatic_Cold_Storage_Stations_065.glb",
+      "status": "resolved"
+    },
+    "BLD-000651": {
+      "lod_nodes": {
+        "R0": "BLD-000651_R0",
+        "R1": "BLD-000651_R1",
+        "R2": "BLD-000651_R2"
+      },
+      "name": "River Intake Station",
+      "runtime": "assets/runtime/buildings/Water_Intake_Stations_066.glb",
+      "status": "resolved"
+    },
+    "BLD-000652": {
+      "lod_nodes": {
+        "R0": "BLD-000652_R0",
+        "R1": "BLD-000652_R1",
+        "R2": "BLD-000652_R2"
+      },
+      "name": "Lake Intake Station",
+      "runtime": "assets/runtime/buildings/Water_Intake_Stations_066.glb",
+      "status": "resolved"
+    },
+    "BLD-000653": {
+      "lod_nodes": {
+        "R0": "BLD-000653_R0",
+        "R1": "BLD-000653_R1",
+        "R2": "BLD-000653_R2"
+      },
+      "name": "Groundwater Intake Station",
+      "runtime": "assets/runtime/buildings/Water_Intake_Stations_066.glb",
+      "status": "resolved"
+    },
+    "BLD-000654": {
+      "lod_nodes": {
+        "R0": "BLD-000654_R0",
+        "R1": "BLD-000654_R1",
+        "R2": "BLD-000654_R2"
+      },
+      "name": "Rainwater Intake Station",
+      "runtime": "assets/runtime/buildings/Water_Intake_Stations_066.glb",
+      "status": "resolved"
+    },
+    "BLD-000655": {
+      "lod_nodes": {
+        "R0": "BLD-000655_R0",
+        "R1": "BLD-000655_R1",
+        "R2": "BLD-000655_R2"
+      },
+      "name": "Spring Intake Station",
+      "runtime": "assets/runtime/buildings/Water_Intake_Stations_066.glb",
+      "status": "resolved"
+    },
+    "BLD-000656": {
+      "lod_nodes": {
+        "R0": "BLD-000656_R0",
+        "R1": "BLD-000656_R1",
+        "R2": "BLD-000656_R2"
+      },
+      "name": "Brackish Water Intake Station",
+      "runtime": "assets/runtime/buildings/Water_Intake_Stations_066.glb",
+      "status": "resolved"
+    },
+    "BLD-000657": {
+      "lod_nodes": {
+        "R0": "BLD-000657_R0",
+        "R1": "BLD-000657_R1",
+        "R2": "BLD-000657_R2"
+      },
+      "name": "Seawater Intake Station",
+      "runtime": "assets/runtime/buildings/Water_Intake_Stations_066.glb",
+      "status": "resolved"
+    },
+    "BLD-000658": {
+      "lod_nodes": {
+        "R0": "BLD-000658_R0",
+        "R1": "BLD-000658_R1",
+        "R2": "BLD-000658_R2"
+      },
+      "name": "Glacial Melt Intake Station",
+      "runtime": "assets/runtime/buildings/Water_Intake_Stations_066.glb",
+      "status": "resolved"
+    },
+    "BLD-000659": {
+      "lod_nodes": {
+        "R0": "BLD-000659_R0",
+        "R1": "BLD-000659_R1",
+        "R2": "BLD-000659_R2"
+      },
+      "name": "Reclaimed Water Intake Station",
+      "runtime": "assets/runtime/buildings/Water_Intake_Stations_066.glb",
+      "status": "resolved"
+    },
+    "BLD-000660": {
+      "lod_nodes": {
+        "R0": "BLD-000660_R0",
+        "R1": "BLD-000660_R1",
+        "R2": "BLD-000660_R2"
+      },
+      "name": "Stormwater Intake Station",
+      "runtime": "assets/runtime/buildings/Water_Intake_Stations_066.glb",
+      "status": "resolved"
+    },
+    "BLD-000661": {
+      "lod_nodes": {
+        "R0": "BLD-000661_R0",
+        "R1": "BLD-000661_R1",
+        "R2": "BLD-000661_R2"
+      },
+      "name": "River Treatment Works",
+      "runtime": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "status": "resolved"
+    },
+    "BLD-000662": {
+      "lod_nodes": {
+        "R0": "BLD-000662_R0",
+        "R1": "BLD-000662_R1",
+        "R2": "BLD-000662_R2"
+      },
+      "name": "Lake Treatment Works",
+      "runtime": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "status": "resolved"
+    },
+    "BLD-000663": {
+      "lod_nodes": {
+        "R0": "BLD-000663_R0",
+        "R1": "BLD-000663_R1",
+        "R2": "BLD-000663_R2"
+      },
+      "name": "Groundwater Treatment Works",
+      "runtime": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "status": "resolved"
+    },
+    "BLD-000664": {
+      "lod_nodes": {
+        "R0": "BLD-000664_R0",
+        "R1": "BLD-000664_R1",
+        "R2": "BLD-000664_R2"
+      },
+      "name": "Rainwater Treatment Works",
+      "runtime": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "status": "resolved"
+    },
+    "BLD-000665": {
+      "lod_nodes": {
+        "R0": "BLD-000665_R0",
+        "R1": "BLD-000665_R1",
+        "R2": "BLD-000665_R2"
+      },
+      "name": "Spring Treatment Works",
+      "runtime": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "status": "resolved"
+    },
+    "BLD-000666": {
+      "lod_nodes": {
+        "R0": "BLD-000666_R0",
+        "R1": "BLD-000666_R1",
+        "R2": "BLD-000666_R2"
+      },
+      "name": "Brackish Water Treatment Works",
+      "runtime": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "status": "resolved"
+    },
+    "BLD-000667": {
+      "lod_nodes": {
+        "R0": "BLD-000667_R0",
+        "R1": "BLD-000667_R1",
+        "R2": "BLD-000667_R2"
+      },
+      "name": "Seawater Treatment Works",
+      "runtime": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "status": "resolved"
+    },
+    "BLD-000668": {
+      "lod_nodes": {
+        "R0": "BLD-000668_R0",
+        "R1": "BLD-000668_R1",
+        "R2": "BLD-000668_R2"
+      },
+      "name": "Glacial Melt Treatment Works",
+      "runtime": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "status": "resolved"
+    },
+    "BLD-000669": {
+      "lod_nodes": {
+        "R0": "BLD-000669_R0",
+        "R1": "BLD-000669_R1",
+        "R2": "BLD-000669_R2"
+      },
+      "name": "Reclaimed Water Treatment Works",
+      "runtime": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "status": "resolved"
+    },
+    "BLD-000670": {
+      "lod_nodes": {
+        "R0": "BLD-000670_R0",
+        "R1": "BLD-000670_R1",
+        "R2": "BLD-000670_R2"
+      },
+      "name": "Stormwater Treatment Works",
+      "runtime": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "status": "resolved"
+    },
+    "BLD-000671": {
+      "lod_nodes": {
+        "R0": "BLD-000671_R0",
+        "R1": "BLD-000671_R1",
+        "R2": "BLD-000671_R2"
+      },
+      "name": "River Storage Reservoir",
+      "runtime": "assets/runtime/buildings/Water_Storage_Reservoirs_068.glb",
+      "status": "resolved"
+    },
+    "BLD-000672": {
+      "lod_nodes": {
+        "R0": "BLD-000672_R0",
+        "R1": "BLD-000672_R1",
+        "R2": "BLD-000672_R2"
+      },
+      "name": "Lake Storage Reservoir",
+      "runtime": "assets/runtime/buildings/Water_Storage_Reservoirs_068.glb",
+      "status": "resolved"
+    },
+    "BLD-000673": {
+      "lod_nodes": {
+        "R0": "BLD-000673_R0",
+        "R1": "BLD-000673_R1",
+        "R2": "BLD-000673_R2"
+      },
+      "name": "Groundwater Storage Reservoir",
+      "runtime": "assets/runtime/buildings/Water_Storage_Reservoirs_068.glb",
+      "status": "resolved"
+    },
+    "BLD-000674": {
+      "lod_nodes": {
+        "R0": "BLD-000674_R0",
+        "R1": "BLD-000674_R1",
+        "R2": "BLD-000674_R2"
+      },
+      "name": "Rainwater Storage Reservoir",
+      "runtime": "assets/runtime/buildings/Water_Storage_Reservoirs_068.glb",
+      "status": "resolved"
+    },
+    "BLD-000675": {
+      "lod_nodes": {
+        "R0": "BLD-000675_R0",
+        "R1": "BLD-000675_R1",
+        "R2": "BLD-000675_R2"
+      },
+      "name": "Spring Storage Reservoir",
+      "runtime": "assets/runtime/buildings/Water_Storage_Reservoirs_068.glb",
+      "status": "resolved"
+    },
+    "BLD-000676": {
+      "lod_nodes": {
+        "R0": "BLD-000676_R0",
+        "R1": "BLD-000676_R1",
+        "R2": "BLD-000676_R2"
+      },
+      "name": "Brackish Water Storage Reservoir",
+      "runtime": "assets/runtime/buildings/Water_Storage_Reservoirs_068.glb",
+      "status": "resolved"
+    },
+    "BLD-000677": {
+      "lod_nodes": {
+        "R0": "BLD-000677_R0",
+        "R1": "BLD-000677_R1",
+        "R2": "BLD-000677_R2"
+      },
+      "name": "Seawater Storage Reservoir",
+      "runtime": "assets/runtime/buildings/Water_Storage_Reservoirs_068.glb",
+      "status": "resolved"
+    },
+    "BLD-000678": {
+      "lod_nodes": {
+        "R0": "BLD-000678_R0",
+        "R1": "BLD-000678_R1",
+        "R2": "BLD-000678_R2"
+      },
+      "name": "Glacial Melt Storage Reservoir",
+      "runtime": "assets/runtime/buildings/Water_Storage_Reservoirs_068.glb",
+      "status": "resolved"
+    },
+    "BLD-000679": {
+      "lod_nodes": {
+        "R0": "BLD-000679_R0",
+        "R1": "BLD-000679_R1",
+        "R2": "BLD-000679_R2"
+      },
+      "name": "Reclaimed Water Storage Reservoir",
+      "runtime": "assets/runtime/buildings/Water_Storage_Reservoirs_068.glb",
+      "status": "resolved"
+    },
+    "BLD-000680": {
+      "lod_nodes": {
+        "R0": "BLD-000680_R0",
+        "R1": "BLD-000680_R1",
+        "R2": "BLD-000680_R2"
+      },
+      "name": "Stormwater Storage Reservoir",
+      "runtime": "assets/runtime/buildings/Water_Storage_Reservoirs_068.glb",
+      "status": "resolved"
+    },
+    "BLD-000681": {
+      "lod_nodes": {
+        "R0": "BLD-000681_R0",
+        "R1": "BLD-000681_R1",
+        "R2": "BLD-000681_R2"
+      },
+      "name": "River Pumping Station",
+      "runtime": "assets/runtime/buildings/Water_Pumping_Stations_069.glb",
+      "status": "resolved"
+    },
+    "BLD-000682": {
+      "lod_nodes": {
+        "R0": "BLD-000682_R0",
+        "R1": "BLD-000682_R1",
+        "R2": "BLD-000682_R2"
+      },
+      "name": "Lake Pumping Station",
+      "runtime": "assets/runtime/buildings/Water_Pumping_Stations_069.glb",
+      "status": "resolved"
+    },
+    "BLD-000683": {
+      "lod_nodes": {
+        "R0": "BLD-000683_R0",
+        "R1": "BLD-000683_R1",
+        "R2": "BLD-000683_R2"
+      },
+      "name": "Groundwater Pumping Station",
+      "runtime": "assets/runtime/buildings/Water_Pumping_Stations_069.glb",
+      "status": "resolved"
+    },
+    "BLD-000684": {
+      "lod_nodes": {
+        "R0": "BLD-000684_R0",
+        "R1": "BLD-000684_R1",
+        "R2": "BLD-000684_R2"
+      },
+      "name": "Rainwater Pumping Station",
+      "runtime": "assets/runtime/buildings/Water_Pumping_Stations_069.glb",
+      "status": "resolved"
+    },
+    "BLD-000685": {
+      "lod_nodes": {
+        "R0": "BLD-000685_R0",
+        "R1": "BLD-000685_R1",
+        "R2": "BLD-000685_R2"
+      },
+      "name": "Spring Pumping Station",
+      "runtime": "assets/runtime/buildings/Water_Pumping_Stations_069.glb",
+      "status": "resolved"
+    },
+    "BLD-000686": {
+      "lod_nodes": {
+        "R0": "BLD-000686_R0",
+        "R1": "BLD-000686_R1",
+        "R2": "BLD-000686_R2"
+      },
+      "name": "Brackish Water Pumping Station",
+      "runtime": "assets/runtime/buildings/Water_Pumping_Stations_069.glb",
+      "status": "resolved"
+    },
+    "BLD-000687": {
+      "lod_nodes": {
+        "R0": "BLD-000687_R0",
+        "R1": "BLD-000687_R1",
+        "R2": "BLD-000687_R2"
+      },
+      "name": "Seawater Pumping Station",
+      "runtime": "assets/runtime/buildings/Water_Pumping_Stations_069.glb",
+      "status": "resolved"
+    },
+    "BLD-000688": {
+      "lod_nodes": {
+        "R0": "BLD-000688_R0",
+        "R1": "BLD-000688_R1",
+        "R2": "BLD-000688_R2"
+      },
+      "name": "Glacial Melt Pumping Station",
+      "runtime": "assets/runtime/buildings/Water_Pumping_Stations_069.glb",
+      "status": "resolved"
+    },
+    "BLD-000689": {
+      "lod_nodes": {
+        "R0": "BLD-000689_R0",
+        "R1": "BLD-000689_R1",
+        "R2": "BLD-000689_R2"
+      },
+      "name": "Reclaimed Water Pumping Station",
+      "runtime": "assets/runtime/buildings/Water_Pumping_Stations_069.glb",
+      "status": "resolved"
+    },
+    "BLD-000690": {
+      "lod_nodes": {
+        "R0": "BLD-000690_R0",
+        "R1": "BLD-000690_R1",
+        "R2": "BLD-000690_R2"
+      },
+      "name": "Stormwater Pumping Station",
+      "runtime": "assets/runtime/buildings/Water_Pumping_Stations_069.glb",
+      "status": "resolved"
+    },
+    "BLD-000691": {
+      "lod_nodes": {
+        "R0": "BLD-000691_R0",
+        "R1": "BLD-000691_R1",
+        "R2": "BLD-000691_R2"
+      },
+      "name": "River Distribution Hub",
+      "runtime": "assets/runtime/buildings/Water_Distribution_Hubs_070.glb",
+      "status": "resolved"
+    },
+    "BLD-000692": {
+      "lod_nodes": {
+        "R0": "BLD-000692_R0",
+        "R1": "BLD-000692_R1",
+        "R2": "BLD-000692_R2"
+      },
+      "name": "Lake Distribution Hub",
+      "runtime": "assets/runtime/buildings/Water_Distribution_Hubs_070.glb",
+      "status": "resolved"
+    },
+    "BLD-000693": {
+      "lod_nodes": {
+        "R0": "BLD-000693_R0",
+        "R1": "BLD-000693_R1",
+        "R2": "BLD-000693_R2"
+      },
+      "name": "Groundwater Distribution Hub",
+      "runtime": "assets/runtime/buildings/Water_Distribution_Hubs_070.glb",
+      "status": "resolved"
+    },
+    "BLD-000694": {
+      "lod_nodes": {
+        "R0": "BLD-000694_R0",
+        "R1": "BLD-000694_R1",
+        "R2": "BLD-000694_R2"
+      },
+      "name": "Rainwater Distribution Hub",
+      "runtime": "assets/runtime/buildings/Water_Distribution_Hubs_070.glb",
+      "status": "resolved"
+    },
+    "BLD-000695": {
+      "lod_nodes": {
+        "R0": "BLD-000695_R0",
+        "R1": "BLD-000695_R1",
+        "R2": "BLD-000695_R2"
+      },
+      "name": "Spring Distribution Hub",
+      "runtime": "assets/runtime/buildings/Water_Distribution_Hubs_070.glb",
+      "status": "resolved"
+    },
+    "BLD-000696": {
+      "lod_nodes": {
+        "R0": "BLD-000696_R0",
+        "R1": "BLD-000696_R1",
+        "R2": "BLD-000696_R2"
+      },
+      "name": "Brackish Water Distribution Hub",
+      "runtime": "assets/runtime/buildings/Water_Distribution_Hubs_070.glb",
+      "status": "resolved"
+    },
+    "BLD-000697": {
+      "lod_nodes": {
+        "R0": "BLD-000697_R0",
+        "R1": "BLD-000697_R1",
+        "R2": "BLD-000697_R2"
+      },
+      "name": "Seawater Distribution Hub",
+      "runtime": "assets/runtime/buildings/Water_Distribution_Hubs_070.glb",
+      "status": "resolved"
+    },
+    "BLD-000698": {
+      "lod_nodes": {
+        "R0": "BLD-000698_R0",
+        "R1": "BLD-000698_R1",
+        "R2": "BLD-000698_R2"
+      },
+      "name": "Glacial Melt Distribution Hub",
+      "runtime": "assets/runtime/buildings/Water_Distribution_Hubs_070.glb",
+      "status": "resolved"
+    },
+    "BLD-000699": {
+      "lod_nodes": {
+        "R0": "BLD-000699_R0",
+        "R1": "BLD-000699_R1",
+        "R2": "BLD-000699_R2"
+      },
+      "name": "Reclaimed Water Distribution Hub",
+      "runtime": "assets/runtime/buildings/Water_Distribution_Hubs_070.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

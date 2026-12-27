@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Bamboo_Family_Houses_129.glb": {
+      "manifest": "assets/qa/bamboo_family_houses_129_manifest.json",
+      "node_evidence": "assets/qa/bamboo_family_houses_129_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Canopy_Platform_Dwellings_127.glb": {
+      "manifest": "assets/qa/canopy_platform_dwellings_127_manifest.json",
+      "node_evidence": "assets/qa/canopy_platform_dwellings_127_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Forest_Cabins_126.glb": {
+      "manifest": "assets/qa/forest_cabins_126_manifest.json",
+      "node_evidence": "assets/qa/forest_cabins_126_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Forest_Edge_Lodges_130.glb": {
+      "manifest": "assets/qa/forest_edge_lodges_130_manifest.json",
+      "node_evidence": "assets/qa/forest_edge_lodges_130_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Harbor_Residences_125.glb": {
+      "manifest": "assets/qa/harbor_residences_125_manifest.json",
+      "node_evidence": "assets/qa/harbor_residences_125_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Island_Longhouses_123.glb": {
+      "manifest": "assets/qa/island_longhouses_123_manifest.json",
+      "node_evidence": "assets/qa/island_longhouses_123_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Lagoon_Dwellings_124.glb": {
+      "manifest": "assets/qa/lagoon_dwellings_124_manifest.json",
+      "node_evidence": "assets/qa/lagoon_dwellings_124_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Maintenance_Bays_120.glb": {
+      "manifest": "assets/qa/maintenance_bays_120_manifest.json",
+      "node_evidence": "assets/qa/maintenance_bays_120_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Raised_Shore_Cottages_121.glb": {
+      "manifest": "assets/qa/raised_shore_cottages_121_manifest.json",
+      "node_evidence": "assets/qa/raised_shore_cottages_121_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Storm_Resistant_Houses_122.glb": {
+      "manifest": "assets/qa/storm_resistant_houses_122_manifest.json",
+      "node_evidence": "assets/qa/storm_resistant_houses_122_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Timber_Longhouses_128.glb": {
+      "manifest": "assets/qa/timber_longhouses_128_manifest.json",
+      "node_evidence": "assets/qa/timber_longhouses_128_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-001200": {
+      "lod_nodes": {
+        "R0": "BLD-001200_R0",
+        "R1": "BLD-001200_R1",
+        "R2": "BLD-001200_R2"
+      },
+      "name": "Closed Loop Maintenance Bay",
+      "runtime": "assets/runtime/buildings/Maintenance_Bays_120.glb",
+      "status": "resolved"
+    },
+    "BLD-001201": {
+      "lod_nodes": {
+        "R0": "BLD-001201_R0",
+        "R1": "BLD-001201_R1",
+        "R2": "BLD-001201_R2"
+      },
+      "name": "Tropical Palm Raised Shore Cottage",
+      "runtime": "assets/runtime/buildings/Raised_Shore_Cottages_121.glb",
+      "status": "resolved"
+    },
+    "BLD-001202": {
+      "lod_nodes": {
+        "R0": "BLD-001202_R0",
+        "R1": "BLD-001202_R1",
+        "R2": "BLD-001202_R2"
+      },
+      "name": "Temperate Timber Raised Shore Cottage",
+      "runtime": "assets/runtime/buildings/Raised_Shore_Cottages_121.glb",
+      "status": "resolved"
+    },
+    "BLD-001203": {
+      "lod_nodes": {
+        "R0": "BLD-001203_R0",
+        "R1": "BLD-001203_R1",
+        "R2": "BLD-001203_R2"
+      },
+      "name": "Coral-Lime Masonry Raised Shore Cottage",
+      "runtime": "assets/runtime/buildings/Raised_Shore_Cottages_121.glb",
+      "status": "resolved"
+    },
+    "BLD-001204": {
+      "lod_nodes": {
+        "R0": "BLD-001204_R0",
+        "R1": "BLD-001204_R1",
+        "R2": "BLD-001204_R2"
+      },
+      "name": "Volcanic Basalt Raised Shore Cottage",
+      "runtime": "assets/runtime/buildings/Raised_Shore_Cottages_121.glb",
+      "status": "resolved"
+    },
+    "BLD-001205": {
+      "lod_nodes": {
+        "R0": "BLD-001205_R0",
+        "R1": "BLD-001205_R1",
+        "R2": "BLD-001205_R2"
+      },
+      "name": "Mangrove Pile Raised Shore Cottage",
+      "runtime": "assets/runtime/buildings/Raised_Shore_Cottages_121.glb",
+      "status": "resolved"
+    },
+    "BLD-001206": {
+      "lod_nodes": {
+        "R0": "BLD-001206_R0",
+        "R1": "BLD-001206_R1",
+        "R2": "BLD-001206_R2"
+      },
+      "name": "Windward Island Raised Shore Cottage",
+      "runtime": "assets/runtime/buildings/Raised_Shore_Cottages_121.glb",
+      "status": "resolved"
+    },
+    "BLD-001207": {
+      "lod_nodes": {
+        "R0": "BLD-001207_R0",
+        "R1": "BLD-001207_R1",
+        "R2": "BLD-001207_R2"
+      },
+      "name": "Cyclone-Resistant Raised Shore Cottage",
+      "runtime": "assets/runtime/buildings/Raised_Shore_Cottages_121.glb",
+      "status": "resolved"
+    },
+    "BLD-001208": {
+      "lod_nodes": {
+        "R0": "BLD-001208_R0",
+        "R1": "BLD-001208_R1",
+        "R2": "BLD-001208_R2"
+      },
+      "name": "Tidal Lagoon Raised Shore Cottage",
+      "runtime": "assets/runtime/buildings/Raised_Shore_Cottages_121.glb",
+      "status": "resolved"
+    },
+    "BLD-001209": {
+      "lod_nodes": {
+        "R0": "BLD-001209_R0",
+        "R1": "BLD-001209_R1",
+        "R2": "BLD-001209_R2"
+      },
+      "name": "Cold Maritime Raised Shore Cottage",
+      "runtime": "assets/runtime/buildings/Raised_Shore_Cottages_121.glb",
+      "status": "resolved"
+    },
+    "BLD-001210": {
+      "lod_nodes": {
+        "R0": "BLD-001210_R0",
+        "R1": "BLD-001210_R1",
+        "R2": "BLD-001210_R2"
+      },
+      "name": "Salt-Resistant Modern Raised Shore Cottage",
+      "runtime": "assets/runtime/buildings/Raised_Shore_Cottages_121.glb",
+      "status": "resolved"
+    },
+    "BLD-001211": {
+      "lod_nodes": {
+        "R0": "BLD-001211_R0",
+        "R1": "BLD-001211_R1",
+        "R2": "BLD-001211_R2"
+      },
+      "name": "Tropical Palm Storm-Resistant House",
+      "runtime": "assets/runtime/buildings/Storm_Resistant_Houses_122.glb",
+      "status": "resolved"
+    },
+    "BLD-001212": {
+      "lod_nodes": {
+        "R0": "BLD-001212_R0",
+        "R1": "BLD-001212_R1",
+        "R2": "BLD-001212_R2"
+      },
+      "name": "Temperate Timber Storm-Resistant House",
+      "runtime": "assets/runtime/buildings/Storm_Resistant_Houses_122.glb",
+      "status": "resolved"
+    },
+    "BLD-001213": {
+      "lod_nodes": {
+        "R0": "BLD-001213_R0",
+        "R1": "BLD-001213_R1",
+        "R2": "BLD-001213_R2"
+      },
+      "name": "Coral-Lime Masonry Storm-Resistant House",
+      "runtime": "assets/runtime/buildings/Storm_Resistant_Houses_122.glb",
+      "status": "resolved"
+    },
+    "BLD-001214": {
+      "lod_nodes": {
+        "R0": "BLD-001214_R0",
+        "R1": "BLD-001214_R1",
+        "R2": "BLD-001214_R2"
+      },
+      "name": "Volcanic Basalt Storm-Resistant House",
+      "runtime": "assets/runtime/buildings/Storm_Resistant_Houses_122.glb",
+      "status": "resolved"
+    },
+    "BLD-001215": {
+      "lod_nodes": {
+        "R0": "BLD-001215_R0",
+        "R1": "BLD-001215_R1",
+        "R2": "BLD-001215_R2"
+      },
+      "name": "Mangrove Pile Storm-Resistant House",
+      "runtime": "assets/runtime/buildings/Storm_Resistant_Houses_122.glb",
+      "status": "resolved"
+    },
+    "BLD-001216": {
+      "lod_nodes": {
+        "R0": "BLD-001216_R0",
+        "R1": "BLD-001216_R1",
+        "R2": "BLD-001216_R2"
+      },
+      "name": "Windward Island Storm-Resistant House",
+      "runtime": "assets/runtime/buildings/Storm_Resistant_Houses_122.glb",
+      "status": "resolved"
+    },
+    "BLD-001217": {
+      "lod_nodes": {
+        "R0": "BLD-001217_R0",
+        "R1": "BLD-001217_R1",
+        "R2": "BLD-001217_R2"
+      },
+      "name": "Cyclone-Resistant Storm-Resistant House",
+      "runtime": "assets/runtime/buildings/Storm_Resistant_Houses_122.glb",
+      "status": "resolved"
+    },
+    "BLD-001218": {
+      "lod_nodes": {
+        "R0": "BLD-001218_R0",
+        "R1": "BLD-001218_R1",
+        "R2": "BLD-001218_R2"
+      },
+      "name": "Tidal Lagoon Storm-Resistant House",
+      "runtime": "assets/runtime/buildings/Storm_Resistant_Houses_122.glb",
+      "status": "resolved"
+    },
+    "BLD-001219": {
+      "lod_nodes": {
+        "R0": "BLD-001219_R0",
+        "R1": "BLD-001219_R1",
+        "R2": "BLD-001219_R2"
+      },
+      "name": "Cold Maritime Storm-Resistant House",
+      "runtime": "assets/runtime/buildings/Storm_Resistant_Houses_122.glb",
+      "status": "resolved"
+    },
+    "BLD-001220": {
+      "lod_nodes": {
+        "R0": "BLD-001220_R0",
+        "R1": "BLD-001220_R1",
+        "R2": "BLD-001220_R2"
+      },
+      "name": "Salt-Resistant Modern Storm-Resistant House",
+      "runtime": "assets/runtime/buildings/Storm_Resistant_Houses_122.glb",
+      "status": "resolved"
+    },
+    "BLD-001221": {
+      "lod_nodes": {
+        "R0": "BLD-001221_R0",
+        "R1": "BLD-001221_R1",
+        "R2": "BLD-001221_R2"
+      },
+      "name": "Tropical Palm Island Longhouse",
+      "runtime": "assets/runtime/buildings/Island_Longhouses_123.glb",
+      "status": "resolved"
+    },
+    "BLD-001222": {
+      "lod_nodes": {
+        "R0": "BLD-001222_R0",
+        "R1": "BLD-001222_R1",
+        "R2": "BLD-001222_R2"
+      },
+      "name": "Temperate Timber Island Longhouse",
+      "runtime": "assets/runtime/buildings/Island_Longhouses_123.glb",
+      "status": "resolved"
+    },
+    "BLD-001223": {
+      "lod_nodes": {
+        "R0": "BLD-001223_R0",
+        "R1": "BLD-001223_R1",
+        "R2": "BLD-001223_R2"
+      },
+      "name": "Coral-Lime Masonry Island Longhouse",
+      "runtime": "assets/runtime/buildings/Island_Longhouses_123.glb",
+      "status": "resolved"
+    },
+    "BLD-001224": {
+      "lod_nodes": {
+        "R0": "BLD-001224_R0",
+        "R1": "BLD-001224_R1",
+        "R2": "BLD-001224_R2"
+      },
+      "name": "Volcanic Basalt Island Longhouse",
+      "runtime": "assets/runtime/buildings/Island_Longhouses_123.glb",
+      "status": "resolved"
+    },
+    "BLD-001225": {
+      "lod_nodes": {
+        "R0": "BLD-001225_R0",
+        "R1": "BLD-001225_R1",
+        "R2": "BLD-001225_R2"
+      },
+      "name": "Mangrove Pile Island Longhouse",
+      "runtime": "assets/runtime/buildings/Island_Longhouses_123.glb",
+      "status": "resolved"
+    },
+    "BLD-001226": {
+      "lod_nodes": {
+        "R0": "BLD-001226_R0",
+        "R1": "BLD-001226_R1",
+        "R2": "BLD-001226_R2"
+      },
+      "name": "Windward Island Island Longhouse",
+      "runtime": "assets/runtime/buildings/Island_Longhouses_123.glb",
+      "status": "resolved"
+    },
+    "BLD-001227": {
+      "lod_nodes": {
+        "R0": "BLD-001227_R0",
+        "R1": "BLD-001227_R1",
+        "R2": "BLD-001227_R2"
+      },
+      "name": "Cyclone-Resistant Island Longhouse",
+      "runtime": "assets/runtime/buildings/Island_Longhouses_123.glb",
+      "status": "resolved"
+    },
+    "BLD-001228": {
+      "lod_nodes": {
+        "R0": "BLD-001228_R0",
+        "R1": "BLD-001228_R1",
+        "R2": "BLD-001228_R2"
+      },
+      "name": "Tidal Lagoon Island Longhouse",
+      "runtime": "assets/runtime/buildings/Island_Longhouses_123.glb",
+      "status": "resolved"
+    },
+    "BLD-001229": {
+      "lod_nodes": {
+        "R0": "BLD-001229_R0",
+        "R1": "BLD-001229_R1",
+        "R2": "BLD-001229_R2"
+      },
+      "name": "Cold Maritime Island Longhouse",
+      "runtime": "assets/runtime/buildings/Island_Longhouses_123.glb",
+      "status": "resolved"
+    },
+    "BLD-001230": {
+      "lod_nodes": {
+        "R0": "BLD-001230_R0",
+        "R1": "BLD-001230_R1",
+        "R2": "BLD-001230_R2"
+      },
+      "name": "Salt-Resistant Modern Island Longhouse",
+      "runtime": "assets/runtime/buildings/Island_Longhouses_123.glb",
+      "status": "resolved"
+    },
+    "BLD-001231": {
+      "lod_nodes": {
+        "R0": "BLD-001231_R0",
+        "R1": "BLD-001231_R1",
+        "R2": "BLD-001231_R2"
+      },
+      "name": "Tropical Palm Lagoon Dwelling",
+      "runtime": "assets/runtime/buildings/Lagoon_Dwellings_124.glb",
+      "status": "resolved"
+    },
+    "BLD-001232": {
+      "lod_nodes": {
+        "R0": "BLD-001232_R0",
+        "R1": "BLD-001232_R1",
+        "R2": "BLD-001232_R2"
+      },
+      "name": "Temperate Timber Lagoon Dwelling",
+      "runtime": "assets/runtime/buildings/Lagoon_Dwellings_124.glb",
+      "status": "resolved"
+    },
+    "BLD-001233": {
+      "lod_nodes": {
+        "R0": "BLD-001233_R0",
+        "R1": "BLD-001233_R1",
+        "R2": "BLD-001233_R2"
+      },
+      "name": "Coral-Lime Masonry Lagoon Dwelling",
+      "runtime": "assets/runtime/buildings/Lagoon_Dwellings_124.glb",
+      "status": "resolved"
+    },
+    "BLD-001234": {
+      "lod_nodes": {
+        "R0": "BLD-001234_R0",
+        "R1": "BLD-001234_R1",
+        "R2": "BLD-001234_R2"
+      },
+      "name": "Volcanic Basalt Lagoon Dwelling",
+      "runtime": "assets/runtime/buildings/Lagoon_Dwellings_124.glb",
+      "status": "resolved"
+    },
+    "BLD-001235": {
+      "lod_nodes": {
+        "R0": "BLD-001235_R0",
+        "R1": "BLD-001235_R1",
+        "R2": "BLD-001235_R2"
+      },
+      "name": "Mangrove Pile Lagoon Dwelling",
+      "runtime": "assets/runtime/buildings/Lagoon_Dwellings_124.glb",
+      "status": "resolved"
+    },
+    "BLD-001236": {
+      "lod_nodes": {
+        "R0": "BLD-001236_R0",
+        "R1": "BLD-001236_R1",
+        "R2": "BLD-001236_R2"
+      },
+      "name": "Windward Island Lagoon Dwelling",
+      "runtime": "assets/runtime/buildings/Lagoon_Dwellings_124.glb",
+      "status": "resolved"
+    },
+    "BLD-001237": {
+      "lod_nodes": {
+        "R0": "BLD-001237_R0",
+        "R1": "BLD-001237_R1",
+        "R2": "BLD-001237_R2"
+      },
+      "name": "Cyclone-Resistant Lagoon Dwelling",
+      "runtime": "assets/runtime/buildings/Lagoon_Dwellings_124.glb",
+      "status": "resolved"
+    },
+    "BLD-001238": {
+      "lod_nodes": {
+        "R0": "BLD-001238_R0",
+        "R1": "BLD-001238_R1",
+        "R2": "BLD-001238_R2"
+      },
+      "name": "Tidal Lagoon Lagoon Dwelling",
+      "runtime": "assets/runtime/buildings/Lagoon_Dwellings_124.glb",
+      "status": "resolved"
+    },
+    "BLD-001239": {
+      "lod_nodes": {
+        "R0": "BLD-001239_R0",
+        "R1": "BLD-001239_R1",
+        "R2": "BLD-001239_R2"
+      },
+      "name": "Cold Maritime Lagoon Dwelling",
+      "runtime": "assets/runtime/buildings/Lagoon_Dwellings_124.glb",
+      "status": "resolved"
+    },
+    "BLD-001240": {
+      "lod_nodes": {
+        "R0": "BLD-001240_R0",
+        "R1": "BLD-001240_R1",
+        "R2": "BLD-001240_R2"
+      },
+      "name": "Salt-Resistant Modern Lagoon Dwelling",
+      "runtime": "assets/runtime/buildings/Lagoon_Dwellings_124.glb",
+      "status": "resolved"
+    },
+    "BLD-001241": {
+      "lod_nodes": {
+        "R0": "BLD-001241_R0",
+        "R1": "BLD-001241_R1",
+        "R2": "BLD-001241_R2"
+      },
+      "name": "Tropical Palm Harbor Residence",
+      "runtime": "assets/runtime/buildings/Harbor_Residences_125.glb",
+      "status": "resolved"
+    },
+    "BLD-001242": {
+      "lod_nodes": {
+        "R0": "BLD-001242_R0",
+        "R1": "BLD-001242_R1",
+        "R2": "BLD-001242_R2"
+      },
+      "name": "Temperate Timber Harbor Residence",
+      "runtime": "assets/runtime/buildings/Harbor_Residences_125.glb",
+      "status": "resolved"
+    },
+    "BLD-001243": {
+      "lod_nodes": {
+        "R0": "BLD-001243_R0",
+        "R1": "BLD-001243_R1",
+        "R2": "BLD-001243_R2"
+      },
+      "name": "Coral-Lime Masonry Harbor Residence",
+      "runtime": "assets/runtime/buildings/Harbor_Residences_125.glb",
+      "status": "resolved"
+    },
+    "BLD-001244": {
+      "lod_nodes": {
+        "R0": "BLD-001244_R0",
+        "R1": "BLD-001244_R1",
+        "R2": "BLD-001244_R2"
+      },
+      "name": "Volcanic Basalt Harbor Residence",
+      "runtime": "assets/runtime/buildings/Harbor_Residences_125.glb",
+      "status": "resolved"
+    },
+    "BLD-001245": {
+      "lod_nodes": {
+        "R0": "BLD-001245_R0",
+        "R1": "BLD-001245_R1",
+        "R2": "BLD-001245_R2"
+      },
+      "name": "Mangrove Pile Harbor Residence",
+      "runtime": "assets/runtime/buildings/Harbor_Residences_125.glb",
+      "status": "resolved"
+    },
+    "BLD-001246": {
+      "lod_nodes": {
+        "R0": "BLD-001246_R0",
+        "R1": "BLD-001246_R1",
+        "R2": "BLD-001246_R2"
+      },
+      "name": "Windward Island Harbor Residence",
+      "runtime": "assets/runtime/buildings/Harbor_Residences_125.glb",
+      "status": "resolved"
+    },
+    "BLD-001247": {
+      "lod_nodes": {
+        "R0": "BLD-001247_R0",
+        "R1": "BLD-001247_R1",
+        "R2": "BLD-001247_R2"
+      },
+      "name": "Cyclone-Resistant Harbor Residence",
+      "runtime": "assets/runtime/buildings/Harbor_Residences_125.glb",
+      "status": "resolved"
+    },
+    "BLD-001248": {
+      "lod_nodes": {
+        "R0": "BLD-001248_R0",
+        "R1": "BLD-001248_R1",
+        "R2": "BLD-001248_R2"
+      },
+      "name": "Tidal Lagoon Harbor Residence",
+      "runtime": "assets/runtime/buildings/Harbor_Residences_125.glb",
+      "status": "resolved"
+    },
+    "BLD-001249": {
+      "lod_nodes": {
+        "R0": "BLD-001249_R0",
+        "R1": "BLD-001249_R1",
+        "R2": "BLD-001249_R2"
+      },
+      "name": "Cold Maritime Harbor Residence",
+      "runtime": "assets/runtime/buildings/Harbor_Residences_125.glb",
+      "status": "resolved"
+    },
+    "BLD-001250": {
+      "lod_nodes": {
+        "R0": "BLD-001250_R0",
+        "R1": "BLD-001250_R1",
+        "R2": "BLD-001250_R2"
+      },
+      "name": "Salt-Resistant Modern Harbor Residence",
+      "runtime": "assets/runtime/buildings/Harbor_Residences_125.glb",
+      "status": "resolved"
+    },
+    "BLD-001251": {
+      "lod_nodes": {
+        "R0": "BLD-001251_R0",
+        "R1": "BLD-001251_R1",
+        "R2": "BLD-001251_R2"
+      },
+      "name": "Temperate Deciduous Forest Cabin",
+      "runtime": "assets/runtime/buildings/Forest_Cabins_126.glb",
+      "status": "resolved"
+    },
+    "BLD-001252": {
+      "lod_nodes": {
+        "R0": "BLD-001252_R0",
+        "R1": "BLD-001252_R1",
+        "R2": "BLD-001252_R2"
+      },
+      "name": "Boreal Conifer Forest Cabin",
+      "runtime": "assets/runtime/buildings/Forest_Cabins_126.glb",
+      "status": "resolved"
+    },
+    "BLD-001253": {
+      "lod_nodes": {
+        "R0": "BLD-001253_R0",
+        "R1": "BLD-001253_R1",
+        "R2": "BLD-001253_R2"
+      },
+      "name": "Tropical Rainforest Forest Cabin",
+      "runtime": "assets/runtime/buildings/Forest_Cabins_126.glb",
+      "status": "resolved"
+    },
+    "BLD-001254": {
+      "lod_nodes": {
+        "R0": "BLD-001254_R0",
+        "R1": "BLD-001254_R1",
+        "R2": "BLD-001254_R2"
+      },
+      "name": "Monsoon Forest Forest Cabin",
+      "runtime": "assets/runtime/buildings/Forest_Cabins_126.glb",
+      "status": "resolved"
+    },
+    "BLD-001255": {
+      "lod_nodes": {
+        "R0": "BLD-001255_R0",
+        "R1": "BLD-001255_R1",
+        "R2": "BLD-001255_R2"
+      },
+      "name": "Bamboo Grove Forest Cabin",
+      "runtime": "assets/runtime/buildings/Forest_Cabins_126.glb",
+      "status": "resolved"
+    },
+    "BLD-001256": {
+      "lod_nodes": {
+        "R0": "BLD-001256_R0",
+        "R1": "BLD-001256_R1",
+        "R2": "BLD-001256_R2"
+      },
+      "name": "Cloud Forest Forest Cabin",
+      "runtime": "assets/runtime/buildings/Forest_Cabins_126.glb",
+      "status": "resolved"
+    },
+    "BLD-001257": {
+      "lod_nodes": {
+        "R0": "BLD-001257_R0",
+        "R1": "BLD-001257_R1",
+        "R2": "BLD-001257_R2"
+      },
+      "name": "Dry Woodland Forest Cabin",
+      "runtime": "assets/runtime/buildings/Forest_Cabins_126.glb",
+      "status": "resolved"
+    },
+    "BLD-001258": {
+      "lod_nodes": {
+        "R0": "BLD-001258_R0",
+        "R1": "BLD-001258_R1",
+        "R2": "BLD-001258_R2"
+      },
+      "name": "Flooded Forest Forest Cabin",
+      "runtime": "assets/runtime/buildings/Forest_Cabins_126.glb",
+      "status": "resolved"
+    },
+    "BLD-001259": {
+      "lod_nodes": {
+        "R0": "BLD-001259_R0",
+        "R1": "BLD-001259_R1",
+        "R2": "BLD-001259_R2"
+      },
+      "name": "Mountain Forest Forest Cabin",
+      "runtime": "assets/runtime/buildings/Forest_Cabins_126.glb",
+      "status": "resolved"
+    },
+    "BLD-001260": {
+      "lod_nodes": {
+        "R0": "BLD-001260_R0",
+        "R1": "BLD-001260_R1",
+        "R2": "BLD-001260_R2"
+      },
+      "name": "Fire-Adapted Woodland Forest Cabin",
+      "runtime": "assets/runtime/buildings/Forest_Cabins_126.glb",
+      "status": "resolved"
+    },
+    "BLD-001261": {
+      "lod_nodes": {
+        "R0": "BLD-001261_R0",
+        "R1": "BLD-001261_R1",
+        "R2": "BLD-001261_R2"
+      },
+      "name": "Temperate Deciduous Canopy Platform Dwelling",
+      "runtime": "assets/runtime/buildings/Canopy_Platform_Dwellings_127.glb",
+      "status": "resolved"
+    },
+    "BLD-001262": {
+      "lod_nodes": {
+        "R0": "BLD-001262_R0",
+        "R1": "BLD-001262_R1",
+        "R2": "BLD-001262_R2"
+      },
+      "name": "Boreal Conifer Canopy Platform Dwelling",
+      "runtime": "assets/runtime/buildings/Canopy_Platform_Dwellings_127.glb",
+      "status": "resolved"
+    },
+    "BLD-001263": {
+      "lod_nodes": {
+        "R0": "BLD-001263_R0",
+        "R1": "BLD-001263_R1",
+        "R2": "BLD-001263_R2"
+      },
+      "name": "Tropical Rainforest Canopy Platform Dwelling",
+      "runtime": "assets/runtime/buildings/Canopy_Platform_Dwellings_127.glb",
+      "status": "resolved"
+    },
+    "BLD-001264": {
+      "lod_nodes": {
+        "R0": "BLD-001264_R0",
+        "R1": "BLD-001264_R1",
+        "R2": "BLD-001264_R2"
+      },
+      "name": "Monsoon Forest Canopy Platform Dwelling",
+      "runtime": "assets/runtime/buildings/Canopy_Platform_Dwellings_127.glb",
+      "status": "resolved"
+    },
+    "BLD-001265": {
+      "lod_nodes": {
+        "R0": "BLD-001265_R0",
+        "R1": "BLD-001265_R1",
+        "R2": "BLD-001265_R2"
+      },
+      "name": "Bamboo Grove Canopy Platform Dwelling",
+      "runtime": "assets/runtime/buildings/Canopy_Platform_Dwellings_127.glb",
+      "status": "resolved"
+    },
+    "BLD-001266": {
+      "lod_nodes": {
+        "R0": "BLD-001266_R0",
+        "R1": "BLD-001266_R1",
+        "R2": "BLD-001266_R2"
+      },
+      "name": "Cloud Forest Canopy Platform Dwelling",
+      "runtime": "assets/runtime/buildings/Canopy_Platform_Dwellings_127.glb",
+      "status": "resolved"
+    },
+    "BLD-001267": {
+      "lod_nodes": {
+        "R0": "BLD-001267_R0",
+        "R1": "BLD-001267_R1",
+        "R2": "BLD-001267_R2"
+      },
+      "name": "Dry Woodland Canopy Platform Dwelling",
+      "runtime": "assets/runtime/buildings/Canopy_Platform_Dwellings_127.glb",
+      "status": "resolved"
+    },
+    "BLD-001268": {
+      "lod_nodes": {
+        "R0": "BLD-001268_R0",
+        "R1": "BLD-001268_R1",
+        "R2": "BLD-001268_R2"
+      },
+      "name": "Flooded Forest Canopy Platform Dwelling",
+      "runtime": "assets/runtime/buildings/Canopy_Platform_Dwellings_127.glb",
+      "status": "resolved"
+    },
+    "BLD-001269": {
+      "lod_nodes": {
+        "R0": "BLD-001269_R0",
+        "R1": "BLD-001269_R1",
+        "R2": "BLD-001269_R2"
+      },
+      "name": "Mountain Forest Canopy Platform Dwelling",
+      "runtime": "assets/runtime/buildings/Canopy_Platform_Dwellings_127.glb",
+      "status": "resolved"
+    },
+    "BLD-001270": {
+      "lod_nodes": {
+        "R0": "BLD-001270_R0",
+        "R1": "BLD-001270_R1",
+        "R2": "BLD-001270_R2"
+      },
+      "name": "Fire-Adapted Woodland Canopy Platform Dwelling",
+      "runtime": "assets/runtime/buildings/Canopy_Platform_Dwellings_127.glb",
+      "status": "resolved"
+    },
+    "BLD-001271": {
+      "lod_nodes": {
+        "R0": "BLD-001271_R0",
+        "R1": "BLD-001271_R1",
+        "R2": "BLD-001271_R2"
+      },
+      "name": "Temperate Deciduous Timber Longhouse",
+      "runtime": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+      "status": "resolved"
+    },
+    "BLD-001272": {
+      "lod_nodes": {
+        "R0": "BLD-001272_R0",
+        "R1": "BLD-001272_R1",
+        "R2": "BLD-001272_R2"
+      },
+      "name": "Boreal Conifer Timber Longhouse",
+      "runtime": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+      "status": "resolved"
+    },
+    "BLD-001273": {
+      "lod_nodes": {
+        "R0": "BLD-001273_R0",
+        "R1": "BLD-001273_R1",
+        "R2": "BLD-001273_R2"
+      },
+      "name": "Tropical Rainforest Timber Longhouse",
+      "runtime": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+      "status": "resolved"
+    },
+    "BLD-001274": {
+      "lod_nodes": {
+        "R0": "BLD-001274_R0",
+        "R1": "BLD-001274_R1",
+        "R2": "BLD-001274_R2"
+      },
+      "name": "Monsoon Forest Timber Longhouse",
+      "runtime": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+      "status": "resolved"
+    },
+    "BLD-001275": {
+      "lod_nodes": {
+        "R0": "BLD-001275_R0",
+        "R1": "BLD-001275_R1",
+        "R2": "BLD-001275_R2"
+      },
+      "name": "Bamboo Grove Timber Longhouse",
+      "runtime": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+      "status": "resolved"
+    },
+    "BLD-001276": {
+      "lod_nodes": {
+        "R0": "BLD-001276_R0",
+        "R1": "BLD-001276_R1",
+        "R2": "BLD-001276_R2"
+      },
+      "name": "Cloud Forest Timber Longhouse",
+      "runtime": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+      "status": "resolved"
+    },
+    "BLD-001277": {
+      "lod_nodes": {
+        "R0": "BLD-001277_R0",
+        "R1": "BLD-001277_R1",
+        "R2": "BLD-001277_R2"
+      },
+      "name": "Dry Woodland Timber Longhouse",
+      "runtime": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+      "status": "resolved"
+    },
+    "BLD-001278": {
+      "lod_nodes": {
+        "R0": "BLD-001278_R0",
+        "R1": "BLD-001278_R1",
+        "R2": "BLD-001278_R2"
+      },
+      "name": "Flooded Forest Timber Longhouse",
+      "runtime": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+      "status": "resolved"
+    },
+    "BLD-001279": {
+      "lod_nodes": {
+        "R0": "BLD-001279_R0",
+        "R1": "BLD-001279_R1",
+        "R2": "BLD-001279_R2"
+      },
+      "name": "Mountain Forest Timber Longhouse",
+      "runtime": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+      "status": "resolved"
+    },
+    "BLD-001280": {
+      "lod_nodes": {
+        "R0": "BLD-001280_R0",
+        "R1": "BLD-001280_R1",
+        "R2": "BLD-001280_R2"
+      },
+      "name": "Fire-Adapted Woodland Timber Longhouse",
+      "runtime": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+      "status": "resolved"
+    },
+    "BLD-001281": {
+      "lod_nodes": {
+        "R0": "BLD-001281_R0",
+        "R1": "BLD-001281_R1",
+        "R2": "BLD-001281_R2"
+      },
+      "name": "Temperate Deciduous Bamboo Family House",
+      "runtime": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",
+      "status": "resolved"
+    },
+    "BLD-001282": {
+      "lod_nodes": {
+        "R0": "BLD-001282_R0",
+        "R1": "BLD-001282_R1",
+        "R2": "BLD-001282_R2"
+      },
+      "name": "Boreal Conifer Bamboo Family House",
+      "runtime": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",
+      "status": "resolved"
+    },
+    "BLD-001283": {
+      "lod_nodes": {
+        "R0": "BLD-001283_R0",
+        "R1": "BLD-001283_R1",
+        "R2": "BLD-001283_R2"
+      },
+      "name": "Tropical Rainforest Bamboo Family House",
+      "runtime": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",
+      "status": "resolved"
+    },
+    "BLD-001284": {
+      "lod_nodes": {
+        "R0": "BLD-001284_R0",
+        "R1": "BLD-001284_R1",
+        "R2": "BLD-001284_R2"
+      },
+      "name": "Monsoon Forest Bamboo Family House",
+      "runtime": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",
+      "status": "resolved"
+    },
+    "BLD-001285": {
+      "lod_nodes": {
+        "R0": "BLD-001285_R0",
+        "R1": "BLD-001285_R1",
+        "R2": "BLD-001285_R2"
+      },
+      "name": "Bamboo Grove Bamboo Family House",
+      "runtime": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",
+      "status": "resolved"
+    },
+    "BLD-001286": {
+      "lod_nodes": {
+        "R0": "BLD-001286_R0",
+        "R1": "BLD-001286_R1",
+        "R2": "BLD-001286_R2"
+      },
+      "name": "Cloud Forest Bamboo Family House",
+      "runtime": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",
+      "status": "resolved"
+    },
+    "BLD-001287": {
+      "lod_nodes": {
+        "R0": "BLD-001287_R0",
+        "R1": "BLD-001287_R1",
+        "R2": "BLD-001287_R2"
+      },
+      "name": "Dry Woodland Bamboo Family House",
+      "runtime": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",
+      "status": "resolved"
+    },
+    "BLD-001288": {
+      "lod_nodes": {
+        "R0": "BLD-001288_R0",
+        "R1": "BLD-001288_R1",
+        "R2": "BLD-001288_R2"
+      },
+      "name": "Flooded Forest Bamboo Family House",
+      "runtime": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",
+      "status": "resolved"
+    },
+    "BLD-001289": {
+      "lod_nodes": {
+        "R0": "BLD-001289_R0",
+        "R1": "BLD-001289_R1",
+        "R2": "BLD-001289_R2"
+      },
+      "name": "Mountain Forest Bamboo Family House",
+      "runtime": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",
+      "status": "resolved"
+    },
+    "BLD-001290": {
+      "lod_nodes": {
+        "R0": "BLD-001290_R0",
+        "R1": "BLD-001290_R1",
+        "R2": "BLD-001290_R2"
+      },
+      "name": "Fire-Adapted Woodland Bamboo Family House",
+      "runtime": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",
+      "status": "resolved"
+    },
+    "BLD-001291": {
+      "lod_nodes": {
+        "R0": "BLD-001291_R0",
+        "R1": "BLD-001291_R1",
+        "R2": "BLD-001291_R2"
+      },
+      "name": "Temperate Deciduous Forest Edge Lodge",
+      "runtime": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+      "status": "resolved"
+    },
+    "BLD-001292": {
+      "lod_nodes": {
+        "R0": "BLD-001292_R0",
+        "R1": "BLD-001292_R1",
+        "R2": "BLD-001292_R2"
+      },
+      "name": "Boreal Conifer Forest Edge Lodge",
+      "runtime": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+      "status": "resolved"
+    },
+    "BLD-001293": {
+      "lod_nodes": {
+        "R0": "BLD-001293_R0",
+        "R1": "BLD-001293_R1",
+        "R2": "BLD-001293_R2"
+      },
+      "name": "Tropical Rainforest Forest Edge Lodge",
+      "runtime": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+      "status": "resolved"
+    },
+    "BLD-001294": {
+      "lod_nodes": {
+        "R0": "BLD-001294_R0",
+        "R1": "BLD-001294_R1",
+        "R2": "BLD-001294_R2"
+      },
+      "name": "Monsoon Forest Forest Edge Lodge",
+      "runtime": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+      "status": "resolved"
+    },
+    "BLD-001295": {
+      "lod_nodes": {
+        "R0": "BLD-001295_R0",
+        "R1": "BLD-001295_R1",
+        "R2": "BLD-001295_R2"
+      },
+      "name": "Bamboo Grove Forest Edge Lodge",
+      "runtime": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+      "status": "resolved"
+    },
+    "BLD-001296": {
+      "lod_nodes": {
+        "R0": "BLD-001296_R0",
+        "R1": "BLD-001296_R1",
+        "R2": "BLD-001296_R2"
+      },
+      "name": "Cloud Forest Forest Edge Lodge",
+      "runtime": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+      "status": "resolved"
+    },
+    "BLD-001297": {
+      "lod_nodes": {
+        "R0": "BLD-001297_R0",
+        "R1": "BLD-001297_R1",
+        "R2": "BLD-001297_R2"
+      },
+      "name": "Dry Woodland Forest Edge Lodge",
+      "runtime": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+      "status": "resolved"
+    },
+    "BLD-001298": {
+      "lod_nodes": {
+        "R0": "BLD-001298_R0",
+        "R1": "BLD-001298_R1",
+        "R2": "BLD-001298_R2"
+      },
+      "name": "Flooded Forest Forest Edge Lodge",
+      "runtime": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+      "status": "resolved"
+    },
+    "BLD-001299": {
+      "lod_nodes": {
+        "R0": "BLD-001299_R0",
+        "R1": "BLD-001299_R1",
+        "R2": "BLD-001299_R2"
+      },
+      "name": "Mountain Forest Forest Edge Lodge",
+      "runtime": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

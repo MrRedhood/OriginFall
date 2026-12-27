@@ -1,0 +1,99 @@
+{
+  "packs": {
+    "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb": {
+      "manifest": "assets/qa/late_era_exterior_buildings_001_manifest.json",
+      "node_evidence": "assets/qa/late_era_exterior_buildings_001_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/late_era_exteriors_status.md"
+    },
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_001_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_001_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_001.md"
+    }
+  },
+  "records": {
+    "BLD-005616": {
+      "lod_nodes": {
+        "R0": "BLD-005616_R0",
+        "R1": "BLD-005616_R1",
+        "R2": "BLD-005616_R2"
+      },
+      "name": "Aluminium smelter hall",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005621": {
+      "lod_nodes": {
+        "R0": "BLD-005621_R0",
+        "R1": "BLD-005621_R1",
+        "R2": "BLD-005621_R2"
+      },
+      "name": "Titanium refining works exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005641": {
+      "lod_nodes": {
+        "R0": "BLD-005641_R0",
+        "R1": "BLD-005641_R1",
+        "R2": "BLD-005641_R2"
+      },
+      "name": "Precision lathe workshop exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005651": {
+      "lod_nodes": {
+        "R0": "BLD-005651_R0",
+        "R1": "BLD-005651_R1",
+        "R2": "BLD-005651_R2"
+      },
+      "name": "Bearing and rotating-part factory",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005656": {
+      "lod_nodes": {
+        "R0": "BLD-005656_R0",
+        "R1": "BLD-005656_R1",
+        "R2": "BLD-005656_R2"
+      },
+      "name": "Fastener factory exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005661": {
+      "lod_nodes": {
+        "R0": "BLD-005661_R0",
+        "R1": "BLD-005661_R1",
+        "R2": "BLD-005661_R2"
+      },
+      "name": "Hydraulic component workshop exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005671": {
+      "lod_nodes": {
+        "R0": "BLD-005671_R0",
+        "R1": "BLD-005671_R1",
+        "R2": "BLD-005671_R2"
+      },
+      "name": "CNC machining center exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005676": {
+      "lod_nodes": {
+        "R0": "BLD-005676_R0",
+        "R1": "BLD-005676_R1",
+        "R2": "BLD-005676_R2"
+      },
+      "name": "Microfabrication workshop",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

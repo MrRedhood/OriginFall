@@ -1,0 +1,2827 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "VEH-000001": {
+   "additional_mesh_names": [
+    "VEH-000001_damaged",
+    "VEH-000001_maintenance",
+    "VEH-000001_used"
+   ],
+   "id": "VEH-000001",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000001_R0"
+    ],
+    "R1": [
+     "VEH-000001_R1"
+    ]
+   },
+   "name": "Foot courier litter — paired weathered timber poles supporting sagged woven hide sling and lash wraps",
+   "pack": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000002": {
+   "additional_mesh_names": [
+    "VEH-000002_damaged",
+    "VEH-000002_maintenance",
+    "VEH-000002_used"
+   ],
+   "id": "VEH-000002",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000002_R0"
+    ],
+    "R1": [
+     "VEH-000002_R1"
+    ]
+   },
+   "name": "Drag sledge — two rough timber runners with raised noses, cross slats and decorative rope loop",
+   "pack": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000003": {
+   "additional_mesh_names": [
+    "VEH-000003_damaged",
+    "VEH-000003_maintenance",
+    "VEH-000003_used"
+   ],
+   "id": "VEH-000003",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000003_R0"
+    ],
+    "R1": [
+     "VEH-000003_R1"
+    ]
+   },
+   "name": "Log roller hauler — rough-hewn timber platform above three visible rounded log rollers and long lever-like beam",
+   "pack": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000004": {
+   "additional_mesh_names": [
+    "VEH-000004_damaged",
+    "VEH-000004_maintenance",
+    "VEH-000004_used"
+   ],
+   "id": "VEH-000004",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000004_R0"
+    ],
+    "R1": [
+     "VEH-000004_R1"
+    ]
+   },
+   "name": "Hand barrow — woven open basket tray on two long timber carrying handles, no wheels",
+   "pack": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000005": {
+   "additional_mesh_names": [
+    "VEH-000005_damaged",
+    "VEH-000005_maintenance",
+    "VEH-000005_used"
+   ],
+   "id": "VEH-000005",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000005_R0"
+    ],
+    "R1": [
+     "VEH-000005_R1"
+    ]
+   },
+   "name": "Wheelbarrow — wooden tapering tray with one iron-rimmed spoked wheel and paired handles",
+   "pack": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000006": {
+   "additional_mesh_names": [
+    "VEH-000006_damaged",
+    "VEH-000006_maintenance",
+    "VEH-000006_used"
+   ],
+   "id": "VEH-000006",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000006_R0"
+    ],
+    "R1": [
+     "VEH-000006_R1"
+    ]
+   },
+   "name": "Cargo handcart — open slatted timber cargo box and two large iron-rimmed spoked wheels",
+   "pack": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000007": {
+   "additional_mesh_names": [
+    "VEH-000007_damaged",
+    "VEH-000007_maintenance",
+    "VEH-000007_used"
+   ],
+   "id": "VEH-000007",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000007_R0"
+    ],
+    "R1": [
+     "VEH-000007_R1"
+    ]
+   },
+   "name": "Kick scooter — slender dark deck, tall neutral T-bar exterior and two small rubber-looking wheels",
+   "pack": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000008": {
+   "additional_mesh_names": [
+    "VEH-000008_damaged",
+    "VEH-000008_maintenance",
+    "VEH-000008_used"
+   ],
+   "id": "VEH-000008",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000008_R0"
+    ],
+    "R1": [
+     "VEH-000008_R1"
+    ]
+   },
+   "name": "Wooden balance bicycle — thick timber frame beam, wooden solid wheels and simple dark saddle",
+   "pack": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000009": {
+   "additional_mesh_names": [
+    "VEH-000009_damaged",
+    "VEH-000009_maintenance",
+    "VEH-000009_used"
+   ],
+   "id": "VEH-000009",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000009_R0"
+    ],
+    "R1": [
+     "VEH-000009_R1"
+    ]
+   },
+   "name": "High-wheel pedal cycle — large spoked front wheel, small rear wheel, tall slender curved frame and saddle",
+   "pack": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000010": {
+   "additional_mesh_names": [
+    "VEH-000010_damaged",
+    "VEH-000010_maintenance",
+    "VEH-000010_used"
+   ],
+   "id": "VEH-000010",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000010_R0"
+    ],
+    "R1": [
+     "VEH-000010_R1"
+    ]
+   },
+   "name": "Safety bicycle — equal dark wheels, slender diamond-shaped frame, saddle and neutral handlebar",
+   "pack": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000011": {
+   "additional_mesh_names": [
+    "VEH-000011_damaged",
+    "VEH-000011_maintenance",
+    "VEH-000011_used"
+   ],
+   "id": "VEH-000011",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000011_R0"
+    ],
+    "R1": [
+     "VEH-000011_R1"
+    ]
+   },
+   "name": "Cargo bicycle — elongated low-front-box cycle with smaller forward wheel and dark rear saddle",
+   "pack": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000012": {
+   "additional_mesh_names": [
+    "VEH-000012_damaged",
+    "VEH-000012_maintenance",
+    "VEH-000012_used"
+   ],
+   "id": "VEH-000012",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000012_R0"
+    ],
+    "R1": [
+     "VEH-000012_R1"
+    ]
+   },
+   "name": "Mountain bicycle — reinforced angled frame, visibly thicker knobby-style tires and raised fork silhouette",
+   "pack": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000013": {
+   "additional_mesh_names": [
+    "VEH-000013_damaged",
+    "VEH-000013_maintenance",
+    "VEH-000013_used"
+   ],
+   "id": "VEH-000013",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000013_R0"
+    ],
+    "R1": [
+     "VEH-000013_R1"
+    ]
+   },
+   "name": "Road racing bicycle — slender long diamond frame, thin tires and curved drop-bar exterior",
+   "pack": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000014": {
+   "additional_mesh_names": [
+    "VEH-000014_damaged",
+    "VEH-000014_maintenance",
+    "VEH-000014_used"
+   ],
+   "id": "VEH-000014",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000014_R0"
+    ],
+    "R1": [
+     "VEH-000014_R1"
+    ]
+   },
+   "name": "Electric commuter bicycle — easy-step curved frame with closed opaque battery-like housing and rear rack",
+   "pack": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000015": {
+   "additional_mesh_names": [
+    "VEH-000015_damaged",
+    "VEH-000015_maintenance",
+    "VEH-000015_used"
+   ],
+   "id": "VEH-000015",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000015_R0"
+    ],
+    "R1": [
+     "VEH-000015_R1"
+    ]
+   },
+   "name": "Electric cargo tricycle — three-wheel cargo platform, compact upright front and closed cargo tray",
+   "pack": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000016": {
+   "additional_mesh_names": [
+    "VEH-000016_damaged",
+    "VEH-000016_maintenance",
+    "VEH-000016_used"
+   ],
+   "id": "VEH-000016",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000016_R0"
+    ],
+    "R1": [
+     "VEH-000016_R1"
+    ]
+   },
+   "name": "Adaptive handcycle — recumbent three-wheel silhouette with angled padded seat and neutral handhold",
+   "pack": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000017": {
+   "additional_mesh_names": [
+    "VEH-000017_damaged",
+    "VEH-000017_maintenance",
+    "VEH-000017_used"
+   ],
+   "id": "VEH-000017",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000017_R0"
+    ],
+    "R1": [
+     "VEH-000017_R1"
+    ]
+   },
+   "name": "Solar-assisted utility cycle — three-wheel weatherproof cargo shell and dark panel canopy, speculative appearance only",
+   "pack": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000018": {
+   "additional_mesh_names": [
+    "VEH-000018_damaged",
+    "VEH-000018_maintenance",
+    "VEH-000018_used"
+   ],
+   "id": "VEH-000018",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000018_R0"
+    ],
+    "R1": [
+     "VEH-000018_R1"
+    ]
+   },
+   "name": "Pack travois — long V-spreading timber poles with triangular hide webbing, no attached animal",
+   "pack": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000019": {
+   "additional_mesh_names": [
+    "VEH-000019_damaged",
+    "VEH-000019_maintenance",
+    "VEH-000019_used"
+   ],
+   "id": "VEH-000019",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000019_R0"
+    ],
+    "R1": [
+     "VEH-000019_R1"
+    ]
+   },
+   "name": "Donkey pack saddle — curved leather-like saddle pad and paired woven side pannier baskets, animal absent",
+   "pack": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000020": {
+   "additional_mesh_names": [
+    "VEH-000020_damaged",
+    "VEH-000020_maintenance",
+    "VEH-000020_used"
+   ],
+   "id": "VEH-000020",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000020_R0"
+    ],
+    "R1": [
+     "VEH-000020_R1"
+    ]
+   },
+   "name": "Ox cart — heavy high-sided wooden box, large paired spoked wheels and long decorative drawbar/yoke",
+   "pack": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000021": {
+   "additional_mesh_names": [
+    "VEH-000021_damaged",
+    "VEH-000021_maintenance",
+    "VEH-000021_used"
+   ],
+   "id": "VEH-000021",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000021_R0"
+    ],
+    "R1": [
+     "VEH-000021_R1"
+    ]
+   },
+   "name": "Horse wagon — open four-wheel timber wagon, slatted cargo bed",
+   "pack": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000022": {
+   "additional_mesh_names": [
+    "VEH-000022_damaged",
+    "VEH-000022_maintenance",
+    "VEH-000022_used"
+   ],
+   "id": "VEH-000022",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000022_R0"
+    ],
+    "R1": [
+     "VEH-000022_R1"
+    ]
+   },
+   "name": "Passenger carriage — enclosed curved-roof passenger cabin with exterior lanterns",
+   "pack": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000023": {
+   "additional_mesh_names": [
+    "VEH-000023_damaged",
+    "VEH-000023_maintenance",
+    "VEH-000023_used"
+   ],
+   "id": "VEH-000023",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000023_R0"
+    ],
+    "R1": [
+     "VEH-000023_R1"
+    ]
+   },
+   "name": "Mule mountain cart — compact narrow two-wheel cart with tapering slats and long twin timber stubs",
+   "pack": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000024": {
+   "additional_mesh_names": [
+    "VEH-000024_damaged",
+    "VEH-000024_maintenance",
+    "VEH-000024_used"
+   ],
+   "id": "VEH-000024",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000024_R0"
+    ],
+    "R1": [
+     "VEH-000024_R1"
+    ]
+   },
+   "name": "Horse-drawn tram — long urban passenger silhouette with clerestory roof and rows of dark windows",
+   "pack": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000025": {
+   "additional_mesh_names": [
+    "VEH-000025_damaged",
+    "VEH-000025_maintenance",
+    "VEH-000025_used"
+   ],
+   "id": "VEH-000025",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000025_R0"
+    ],
+    "R1": [
+     "VEH-000025_R1"
+    ]
+   },
+   "name": "Camel freight caravan cart — broad solid decorative wheels, arc cloth canopy and sand-colored textile",
+   "pack": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000026": {
+   "additional_mesh_names": [
+    "VEH-000026_damaged",
+    "VEH-000026_maintenance",
+    "VEH-000026_used"
+   ],
+   "id": "VEH-000026",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000026_R0"
+    ],
+    "R1": [
+     "VEH-000026_R1"
+    ]
+   },
+   "name": "Reed raft — pointed curving bundles of amber reeds and visible bands",
+   "pack": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000027": {
+   "additional_mesh_names": [
+    "VEH-000027_damaged",
+    "VEH-000027_maintenance",
+    "VEH-000027_used"
+   ],
+   "id": "VEH-000027",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000027_R0"
+    ],
+    "R1": [
+     "VEH-000027_R1"
+    ]
+   },
+   "name": "Log raft — irregular timber logs, bark detail and transverse ties",
+   "pack": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000028": {
+   "additional_mesh_names": [
+    "VEH-000028_damaged",
+    "VEH-000028_maintenance",
+    "VEH-000028_used"
+   ],
+   "id": "VEH-000028",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000028_R0"
+    ],
+    "R1": [
+     "VEH-000028_R1"
+    ]
+   },
+   "name": "Dugout canoe — elongated hollow-looking curved log shell, dark open top",
+   "pack": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000029": {
+   "additional_mesh_names": [
+    "VEH-000029_damaged",
+    "VEH-000029_maintenance",
+    "VEH-000029_used"
+   ],
+   "id": "VEH-000029",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000029_R0"
+    ],
+    "R1": [
+     "VEH-000029_R1"
+    ]
+   },
+   "name": "Outrigger canoe — slender canoe, narrow side float and compact triangular cloth sail",
+   "pack": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000030": {
+   "additional_mesh_names": [
+    "VEH-000030_damaged",
+    "VEH-000030_maintenance",
+    "VEH-000030_used"
+   ],
+   "id": "VEH-000030",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000030_R0"
+    ],
+    "R1": [
+     "VEH-000030_R1"
+    ]
+   },
+   "name": "River sailboat — broad curved timber shell and square textile sail",
+   "pack": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000032": {
+   "additional_mesh_names": [
+    "VEH-000032_damaged",
+    "VEH-000032_maintenance",
+    "VEH-000032_used"
+   ],
+   "id": "VEH-000032",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000032_R0"
+    ],
+    "R1": [
+     "VEH-000032_R1"
+    ]
+   },
+   "name": "Coastal fishing boat — broad traditional wooden hull, low cabin and folded net-like bundle",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000033": {
+   "additional_mesh_names": [
+    "VEH-000033_damaged",
+    "VEH-000033_maintenance",
+    "VEH-000033_used"
+   ],
+   "id": "VEH-000033",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000033_R0"
+    ],
+    "R1": [
+     "VEH-000033_R1"
+    ]
+   },
+   "name": "Ocean merchant sailing ship — bow and stern flare, three masts and distinct canvas rectangles",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000034": {
+   "additional_mesh_names": [
+    "VEH-000034_damaged",
+    "VEH-000034_maintenance",
+    "VEH-000034_used"
+   ],
+   "id": "VEH-000034",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000034_R0"
+    ],
+    "R1": [
+     "VEH-000034_R1"
+    ]
+   },
+   "name": "River barge — long low broad flat deck shell with recessed dark bulk cargo hold",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000035": {
+   "additional_mesh_names": [
+    "VEH-000035_damaged",
+    "VEH-000035_maintenance",
+    "VEH-000035_used"
+   ],
+   "id": "VEH-000035",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000035_R0"
+    ],
+    "R1": [
+     "VEH-000035_R1"
+    ]
+   },
+   "name": "Steam paddle ferry — long rounded multi-deck passenger shell, prominent ornamental side wheel circles and stack silhouette",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000036": {
+   "additional_mesh_names": [
+    "VEH-000036_damaged",
+    "VEH-000036_maintenance",
+    "VEH-000036_used"
+   ],
+   "id": "VEH-000036",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000036_R0"
+    ],
+    "R1": [
+     "VEH-000036_R1"
+    ]
+   },
+   "name": "Diesel fishing trawler — painted dark steel-like hull, forward wheelhouse, aft open working deck",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000037": {
+   "additional_mesh_names": [
+    "VEH-000037_damaged",
+    "VEH-000037_maintenance",
+    "VEH-000037_used"
+   ],
+   "id": "VEH-000037",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000037_R0"
+    ],
+    "R1": [
+     "VEH-000037_R1"
+    ]
+   },
+   "name": "Container cargo ship — large broad freighter shell and irregular stacked colored cargo rectangles",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000038": {
+   "additional_mesh_names": [
+    "VEH-000038_damaged",
+    "VEH-000038_maintenance",
+    "VEH-000038_used"
+   ],
+   "id": "VEH-000038",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000038_R0"
+    ],
+    "R1": [
+     "VEH-000038_R1"
+    ]
+   },
+   "name": "Oil product tanker — long low painted hull, flat sealed deck and aft cabin; exterior decorative shapes only",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000039": {
+   "additional_mesh_names": [
+    "VEH-000039_damaged",
+    "VEH-000039_maintenance",
+    "VEH-000039_used"
+   ],
+   "id": "VEH-000039",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000039_R0"
+    ],
+    "R1": [
+     "VEH-000039_R1"
+    ]
+   },
+   "name": "LNG carrier — broad hull and four domed opaque deck cover shapes, no functional equipment",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000040": {
+   "additional_mesh_names": [
+    "VEH-000040_damaged",
+    "VEH-000040_maintenance",
+    "VEH-000040_used"
+   ],
+   "id": "VEH-000040",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000040_R0"
+    ],
+    "R1": [
+     "VEH-000040_R1"
+    ]
+   },
+   "name": "Passenger ferry — stacked light passenger decks, rows of dark glazing and wide end platform",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000041": {
+   "additional_mesh_names": [
+    "VEH-000041_damaged",
+    "VEH-000041_maintenance",
+    "VEH-000041_used"
+   ],
+   "id": "VEH-000041",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000041_R0"
+    ],
+    "R1": [
+     "VEH-000041_R1"
+    ]
+   },
+   "name": "Rescue lifeboat — bright orange enclosed lifeboat silhouette with dark windows and curved raised bow",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000042": {
+   "additional_mesh_names": [
+    "VEH-000042_damaged",
+    "VEH-000042_maintenance",
+    "VEH-000042_used"
+   ],
+   "id": "VEH-000042",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000042_R0"
+    ],
+    "R1": [
+     "VEH-000042_R1"
+    ]
+   },
+   "name": "Hydrofoil commuter — sleek swept cabin exterior and inert stylized underside silhouette",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Transition_005.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000043": {
+   "additional_mesh_names": [
+    "VEH-000043_damaged",
+    "VEH-000043_maintenance",
+    "VEH-000043_used"
+   ],
+   "id": "VEH-000043",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000043_R0"
+    ],
+    "R1": [
+     "VEH-000043_R1"
+    ]
+   },
+   "name": "Electric river ferry — low broad twin hull with long glazed rectangular passenger cabin",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Transition_005.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000044": {
+   "additional_mesh_names": [
+    "VEH-000044_damaged",
+    "VEH-000044_maintenance",
+    "VEH-000044_used"
+   ],
+   "id": "VEH-000044",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000044_R0"
+    ],
+    "R1": [
+     "VEH-000044_R1"
+    ]
+   },
+   "name": "Autonomous survey vessel — small twin-hull civilian survey craft, sealed exterior mast shape",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Transition_005.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000045": {
+   "additional_mesh_names": [
+    "VEH-000045_damaged",
+    "VEH-000045_maintenance",
+    "VEH-000045_used"
+   ],
+   "id": "VEH-000045",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000045_R0"
+    ],
+    "R1": [
+     "VEH-000045_R1"
+    ]
+   },
+   "name": "Diving bell — rounded brass-toned hanging bell shell with dark base rim",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Transition_005.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000046": {
+   "additional_mesh_names": [
+    "VEH-000046_damaged",
+    "VEH-000046_maintenance",
+    "VEH-000046_used"
+   ],
+   "id": "VEH-000046",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000046_R0"
+    ],
+    "R1": [
+     "VEH-000046_R1"
+    ]
+   },
+   "name": "Hand-cranked submersible — historically inspired rounded rivet-like sealed capsule and small circular window",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Transition_005.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000049": {
+   "additional_mesh_names": [
+    "VEH-000049_damaged",
+    "VEH-000049_maintenance",
+    "VEH-000049_used"
+   ],
+   "id": "VEH-000049",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000049_R0"
+    ],
+    "R1": [
+     "VEH-000049_R1"
+    ]
+   },
+   "name": "Scientific research submersible — spherical pale research capsule, broad observation viewport",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Transition_005.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000050": {
+   "additional_mesh_names": [
+    "VEH-000050_damaged",
+    "VEH-000050_maintenance",
+    "VEH-000050_used"
+   ],
+   "id": "VEH-000050",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000050_R0"
+    ],
+    "R1": [
+     "VEH-000050_R1"
+    ]
+   },
+   "name": "Remotely operated underwater vehicle — small bright square art frame with opaque enclosed box and decorative lamp lenses",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Transition_005.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000052": {
+   "additional_mesh_names": [
+    "VEH-000052_damaged",
+    "VEH-000052_maintenance",
+    "VEH-000052_used"
+   ],
+   "id": "VEH-000052",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000052_R0"
+    ],
+    "R1": [
+     "VEH-000052_R1"
+    ]
+   },
+   "name": "Undersea cargo pod — wide squat closed cargo capsule with broad pale ring bands and rounded ends",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Transition_005.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000053": {
+   "additional_mesh_names": [
+    "VEH-000053_damaged",
+    "VEH-000053_maintenance",
+    "VEH-000053_used"
+   ],
+   "id": "VEH-000053",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000053_R0"
+    ],
+    "R1": [
+     "VEH-000053_R1"
+    ]
+   },
+   "name": "Steam road tractor — large exposed decorative iron wheel silhouette under dark cylindrical exterior body",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Transition_005.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000054": {
+   "additional_mesh_names": [
+    "VEH-000054_damaged",
+    "VEH-000054_maintenance",
+    "VEH-000054_used"
+   ],
+   "id": "VEH-000054",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000054_R0"
+    ],
+    "R1": [
+     "VEH-000054_R1"
+    ]
+   },
+   "name": "Early petrol motorcycle — historic bicycle-like open frame with dark wheels and sealed small body casing",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Transition_005.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000055": {
+   "additional_mesh_names": [
+    "VEH-000055_damaged",
+    "VEH-000055_maintenance",
+    "VEH-000055_used"
+   ],
+   "id": "VEH-000055",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000055_R0"
+    ],
+    "R1": [
+     "VEH-000055_R1"
+    ]
+   },
+   "name": "Early petrol automobile — open-top carriage body, upright old-style hood and brass-toned exterior lamps",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000056": {
+   "additional_mesh_names": [
+    "VEH-000056_damaged",
+    "VEH-000056_maintenance",
+    "VEH-000056_used"
+   ],
+   "id": "VEH-000056",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000056_R0"
+    ],
+    "R1": [
+     "VEH-000056_R1"
+    ]
+   },
+   "name": "Early delivery van — historic squared cargo box, old-style small cab and separated wheel silhouette",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000057": {
+   "additional_mesh_names": [
+    "VEH-000057_damaged",
+    "VEH-000057_maintenance",
+    "VEH-000057_used"
+   ],
+   "id": "VEH-000057",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000057_R0"
+    ],
+    "R1": [
+     "VEH-000057_R1"
+    ]
+   },
+   "name": "City motorcycle — compact curved body and prominent exposed wheels, sealed exterior casing",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000058": {
+   "additional_mesh_names": [
+    "VEH-000058_damaged",
+    "VEH-000058_maintenance",
+    "VEH-000058_used"
+   ],
+   "id": "VEH-000058",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000058_R0"
+    ],
+    "R1": [
+     "VEH-000058_R1"
+    ]
+   },
+   "name": "Electric scooter — low open step-through deck and upright slender handlebar silhouette",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000059": {
+   "additional_mesh_names": [
+    "VEH-000059_damaged",
+    "VEH-000059_maintenance",
+    "VEH-000059_used"
+   ],
+   "id": "VEH-000059",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000059_R0"
+    ],
+    "R1": [
+     "VEH-000059_R1"
+    ]
+   },
+   "name": "Commuter hatchback — compact rounded five-door passenger shell and sloping rear glazing",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000060": {
+   "additional_mesh_names": [
+    "VEH-000060_damaged",
+    "VEH-000060_maintenance",
+    "VEH-000060_used"
+   ],
+   "id": "VEH-000060",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000060_R0"
+    ],
+    "R1": [
+     "VEH-000060_R1"
+    ]
+   },
+   "name": "Family sedan — long three-volume body, low hood and broad passenger greenhouse",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000061": {
+   "additional_mesh_names": [
+    "VEH-000061_damaged",
+    "VEH-000061_maintenance",
+    "VEH-000061_used"
+   ],
+   "id": "VEH-000061",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000061_R0"
+    ],
+    "R1": [
+     "VEH-000061_R1"
+    ]
+   },
+   "name": "Utility pickup — civilian double cabin and empty rear open cargo bed",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000062": {
+   "additional_mesh_names": [
+    "VEH-000062_damaged",
+    "VEH-000062_maintenance",
+    "VEH-000062_used"
+   ],
+   "id": "VEH-000062",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000062_R0"
+    ],
+    "R1": [
+     "VEH-000062_R1"
+    ]
+   },
+   "name": "Off-road utility vehicle — civilian high-clearance squared adventure vehicle and tall glazed cabin",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000063": {
+   "additional_mesh_names": [
+    "VEH-000063_damaged",
+    "VEH-000063_maintenance",
+    "VEH-000063_used"
+   ],
+   "id": "VEH-000063",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000063_R0"
+    ],
+    "R1": [
+     "VEH-000063_R1"
+    ]
+   },
+   "name": "City bus — long low-floor-like exterior, large passenger doors and repeating side window rhythm",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000064": {
+   "additional_mesh_names": [
+    "VEH-000064_damaged",
+    "VEH-000064_maintenance",
+    "VEH-000064_used"
+   ],
+   "id": "VEH-000064",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000064_R0"
+    ],
+    "R1": [
+     "VEH-000064_R1"
+    ]
+   },
+   "name": "Intercity coach — tall rounded long-distance passenger shell, darker lower luggage-band exterior",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000065": {
+   "additional_mesh_names": [
+    "VEH-000065_damaged",
+    "VEH-000065_maintenance",
+    "VEH-000065_used"
+   ],
+   "id": "VEH-000065",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000065_R0"
+    ],
+    "R1": [
+     "VEH-000065_R1"
+    ]
+   },
+   "name": "Delivery box truck — modern compact flat-nose cab and tall rectangular urban freight box",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000066": {
+   "additional_mesh_names": [
+    "VEH-000066_damaged",
+    "VEH-000066_maintenance",
+    "VEH-000066_used"
+   ],
+   "id": "VEH-000066",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000066_R0"
+    ],
+    "R1": [
+     "VEH-000066_R1"
+    ]
+   },
+   "name": "Heavy articulated truck — elongated freight trailer and separately silhouetted tall cab, three paired wheel groups",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000067": {
+   "additional_mesh_names": [
+    "VEH-000067_damaged",
+    "VEH-000067_maintenance",
+    "VEH-000067_used"
+   ],
+   "id": "VEH-000067",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000067_R0"
+    ],
+    "R1": [
+     "VEH-000067_R1"
+    ]
+   },
+   "name": "Fuel road tanker — long civilian sealed rounded cylindrical trailer exterior, separated pale cab",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000068": {
+   "additional_mesh_names": [
+    "VEH-000068_damaged",
+    "VEH-000068_maintenance",
+    "VEH-000068_used"
+   ],
+   "id": "VEH-000068",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000068_R0"
+    ],
+    "R1": [
+     "VEH-000068_R1"
+    ]
+   },
+   "name": "Water tanker truck — short broad turquoise oval tank shell on compact civilian rigid truck silhouette",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000069": {
+   "additional_mesh_names": [
+    "VEH-000069_damaged",
+    "VEH-000069_maintenance",
+    "VEH-000069_used"
+   ],
+   "id": "VEH-000069",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000069_R0"
+    ],
+    "R1": [
+     "VEH-000069_R1"
+    ]
+   },
+   "name": "Fire engine — bright red civilian rescue vehicle, opaque exterior cabinet markings and rooftop light-like blocks",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000070": {
+   "additional_mesh_names": [
+    "VEH-000070_damaged",
+    "VEH-000070_maintenance",
+    "VEH-000070_used"
+   ],
+   "id": "VEH-000070",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000070_R0"
+    ],
+    "R1": [
+     "VEH-000070_R1"
+    ]
+   },
+   "name": "Ambulance — tall closed pale patient-transport van with teal side stripe and orange marker graphics",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000071": {
+   "additional_mesh_names": [
+    "VEH-000071_damaged",
+    "VEH-000071_maintenance",
+    "VEH-000071_used"
+   ],
+   "id": "VEH-000071",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000071_R0"
+    ],
+    "R1": [
+     "VEH-000071_R1"
+    ]
+   },
+   "name": "Electric compact car — smooth grille-free compact curved passenger shell and tall rounded window line",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000072": {
+   "additional_mesh_names": [
+    "VEH-000072_damaged",
+    "VEH-000072_maintenance",
+    "VEH-000072_used"
+   ],
+   "id": "VEH-000072",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000072_R0"
+    ],
+    "R1": [
+     "VEH-000072_R1"
+    ]
+   },
+   "name": "Hydrogen fuel-cell bus — long pale civilian bus and isolated broad roof cover silhouette; no fuel system",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000073": {
+   "additional_mesh_names": [
+    "VEH-000073_damaged",
+    "VEH-000073_maintenance",
+    "VEH-000073_used"
+   ],
+   "id": "VEH-000073",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000073_R0"
+    ],
+    "R1": [
+     "VEH-000073_R1"
+    ]
+   },
+   "name": "Autonomous electric shuttle — symmetric rounded small passenger pod, dark wraparound window graphics",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000074": {
+   "additional_mesh_names": [
+    "VEH-000074_damaged",
+    "VEH-000074_maintenance",
+    "VEH-000074_used"
+   ],
+   "id": "VEH-000074",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000074_R0"
+    ],
+    "R1": [
+     "VEH-000074_R1"
+    ]
+   },
+   "name": "Modular freight convoy pod — compact smooth rectangular cargo pod with rounded corners and wide shadow seals",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000075": {
+   "additional_mesh_names": [
+    "VEH-000075_damaged",
+    "VEH-000075_maintenance",
+    "VEH-000075_used"
+   ],
+   "id": "VEH-000075",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000075_R0"
+    ],
+    "R1": [
+     "VEH-000075_R1"
+    ]
+   },
+   "name": "Animal-drawn ard plow — simple long angular ancient timber implement, blunt broad dark share-like exterior",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Farm_008.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000076": {
+   "additional_mesh_names": [
+    "VEH-000076_damaged",
+    "VEH-000076_maintenance",
+    "VEH-000076_used"
+   ],
+   "id": "VEH-000076",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000076_R0"
+    ],
+    "R1": [
+     "VEH-000076_R1"
+    ]
+   },
+   "name": "Horse-drawn reaper — wide low timber platform and broad inert metal-like bar, old-style open wheel silhouette",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Farm_008.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000077": {
+   "additional_mesh_names": [
+    "VEH-000077_damaged",
+    "VEH-000077_maintenance",
+    "VEH-000077_used"
+   ],
+   "id": "VEH-000077",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000077_R0"
+    ],
+    "R1": [
+     "VEH-000077_R1"
+    ]
+   },
+   "name": "Steam traction plow engine — large dark cylindrical exterior, enclosed rear cab and broad iron wheel silhouette",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Farm_008.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000078": {
+   "additional_mesh_names": [
+    "VEH-000078_damaged",
+    "VEH-000078_maintenance",
+    "VEH-000078_used"
+   ],
+   "id": "VEH-000078",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000078_R0"
+    ],
+    "R1": [
+     "VEH-000078_R1"
+    ]
+   },
+   "name": "Small utility tractor — compact civilian open operator silhouette, short rounded hood and modest back wheels",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Farm_008.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000079": {
+   "additional_mesh_names": [
+    "VEH-000079_damaged",
+    "VEH-000079_maintenance",
+    "VEH-000079_used"
+   ],
+   "id": "VEH-000079",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000079_R0"
+    ],
+    "R1": [
+     "VEH-000079_R1"
+    ]
+   },
+   "name": "Row-crop tractor — tall rear wheel silhouette, narrow high hood and slim front wheels",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Farm_008.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000080": {
+   "additional_mesh_names": [
+    "VEH-000080_damaged",
+    "VEH-000080_maintenance",
+    "VEH-000080_used"
+   ],
+   "id": "VEH-000080",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000080_R0"
+    ],
+    "R1": [
+     "VEH-000080_R1"
+    ]
+   },
+   "name": "Heavy field tractor — wide high enclosed operator shell, oversized paired wheels and broad front/rear housings",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Farm_008.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000081": {
+   "additional_mesh_names": [
+    "VEH-000081_damaged",
+    "VEH-000081_maintenance",
+    "VEH-000081_used"
+   ],
+   "id": "VEH-000081",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000081_R0"
+    ],
+    "R1": [
+     "VEH-000081_R1"
+    ]
+   },
+   "name": "Combine harvester — wide rectangular front header cover and tall closed grain-bin-like rear silhouette",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Farm_008.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000082": {
+   "additional_mesh_names": [
+    "VEH-000082_damaged",
+    "VEH-000082_maintenance",
+    "VEH-000082_used"
+   ],
+   "id": "VEH-000082",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000082_R0"
+    ],
+    "R1": [
+     "VEH-000082_R1"
+    ]
+   },
+   "name": "Forage harvester — tall closed body, slender raised capped spout-like art and broad low pickup cover",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Farm_008.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000083": {
+   "additional_mesh_names": [
+    "VEH-000083_damaged",
+    "VEH-000083_maintenance",
+    "VEH-000083_used"
+   ],
+   "id": "VEH-000083",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000083_R0"
+    ],
+    "R1": [
+     "VEH-000083_R1"
+    ]
+   },
+   "name": "Rice transplanter — light small narrow wheel silhouette, sloped raised green seedling-like tray graphics",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Farm_008.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000084": {
+   "additional_mesh_names": [
+    "VEH-000084_damaged",
+    "VEH-000084_maintenance",
+    "VEH-000084_used"
+   ],
+   "id": "VEH-000084",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000084_R0"
+    ],
+    "R1": [
+     "VEH-000084_R1"
+    ]
+   },
+   "name": "Seed drill — wide low hopper exterior, blunt repeated lower tab shapes and two visible wheels",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Farm_008.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000085": {
+   "additional_mesh_names": [
+    "VEH-000085_damaged",
+    "VEH-000085_maintenance",
+    "VEH-000085_used"
+   ],
+   "id": "VEH-000085",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000085_R0"
+    ],
+    "R1": [
+     "VEH-000085_R1"
+    ]
+   },
+   "name": "Crop sprayer vehicle — high-clearance civilian agricultural shell, broad fixed opaque side bar silhouettes and rounded closed casing",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000086": {
+   "additional_mesh_names": [
+    "VEH-000086_damaged",
+    "VEH-000086_maintenance",
+    "VEH-000086_used"
+   ],
+   "id": "VEH-000086",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000086_R0"
+    ],
+    "R1": [
+     "VEH-000086_R1"
+    ]
+   },
+   "name": "Baler — longer squared olive field chamber and blunt rear cover with straw-colored exterior block",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000087": {
+   "additional_mesh_names": [
+    "VEH-000087_damaged",
+    "VEH-000087_maintenance",
+    "VEH-000087_used"
+   ],
+   "id": "VEH-000087",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000087_R0"
+    ],
+    "R1": [
+     "VEH-000087_R1"
+    ]
+   },
+   "name": "Electric orchard tractor — low narrow rounded hood and compact closed low-profile cab silhouette",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000088": {
+   "additional_mesh_names": [
+    "VEH-000088_damaged",
+    "VEH-000088_maintenance",
+    "VEH-000088_used"
+   ],
+   "id": "VEH-000088",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000088_R0"
+    ],
+    "R1": [
+     "VEH-000088_R1"
+    ]
+   },
+   "name": "Autonomous field rover — low rectangular agricultural field art pod with simple capped upright decorative shape",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000089": {
+   "additional_mesh_names": [
+    "VEH-000089_damaged",
+    "VEH-000089_maintenance",
+    "VEH-000089_used"
+   ],
+   "id": "VEH-000089",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000089_R0"
+    ],
+    "R1": [
+     "VEH-000089_R1"
+    ]
+   },
+   "name": "Modular robotic harvester — small broad field vehicle with rounded inert crop-facing silhouette and modular cover blocks",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000090": {
+   "additional_mesh_names": [
+    "VEH-000090_damaged",
+    "VEH-000090_maintenance",
+    "VEH-000090_used"
+   ],
+   "id": "VEH-000090",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000090_R0"
+    ],
+    "R1": [
+     "VEH-000090_R1"
+    ]
+   },
+   "name": "Mine hand-pushed wagon — small flared open-looking steel-like ore hopper on low paired rail wheel silhouettes",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000091": {
+   "additional_mesh_names": [
+    "VEH-000091_damaged",
+    "VEH-000091_maintenance",
+    "VEH-000091_used"
+   ],
+   "id": "VEH-000091",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000091_R0"
+    ],
+    "R1": [
+     "VEH-000091_R1"
+    ]
+   },
+   "name": "Steam freight locomotive — long dark cylindrical steam-era exterior and closed rear cab on three large wheel groups",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000092": {
+   "additional_mesh_names": [
+    "VEH-000092_damaged",
+    "VEH-000092_maintenance",
+    "VEH-000092_used"
+   ],
+   "id": "VEH-000092",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000092_R0"
+    ],
+    "R1": [
+     "VEH-000092_R1"
+    ]
+   },
+   "name": "Steam passenger train — short dark green historic engine silhouette followed by timber-like passenger coach",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000093": {
+   "additional_mesh_names": [
+    "VEH-000093_damaged",
+    "VEH-000093_maintenance",
+    "VEH-000093_used"
+   ],
+   "id": "VEH-000093",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000093_R0"
+    ],
+    "R1": [
+     "VEH-000093_R1"
+    ]
+   },
+   "name": "Diesel freight locomotive — elongated boxy dark hood and separate raised central cab, visible grouped wheels",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000094": {
+   "additional_mesh_names": [
+    "VEH-000094_damaged",
+    "VEH-000094_maintenance",
+    "VEH-000094_used"
+   ],
+   "id": "VEH-000094",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000094_R0"
+    ],
+    "R1": [
+     "VEH-000094_R1"
+    ]
+   },
+   "name": "Electric commuter train — two compact low passenger car bodies with dense door/window rhythm and inert roof silhouette",
+   "pack": "assets/runtime/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+   "source_status": "docs/assets/vehicle_status.md",
+   "source_status_git_blob": "eb298fdb803ece617e176bf7e3076ab78c0d8004",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000095": {
+   "id": "VEH-000095",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000095_R0"
+    ],
+    "R1": [
+     "VEH-000095_R1"
+    ],
+    "R2": [
+     "VEH-000095_R2"
+    ]
+   },
+   "name": "Metro subway train",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000096": {
+   "id": "VEH-000096",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000096_R0"
+    ],
+    "R1": [
+     "VEH-000096_R1"
+    ],
+    "R2": [
+     "VEH-000096_R2"
+    ]
+   },
+   "name": "High-speed electric train",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000098": {
+   "id": "VEH-000098",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000098_R0"
+    ],
+    "R1": [
+     "VEH-000098_R1"
+    ],
+    "R2": [
+     "VEH-000098_R2"
+    ]
+   },
+   "name": "Maglev express",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000099": {
+   "id": "VEH-000099",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000099_R0"
+    ],
+    "R1": [
+     "VEH-000099_R1"
+    ],
+    "R2": [
+     "VEH-000099_R2"
+    ]
+   },
+   "name": "Hot-air balloon",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000100": {
+   "id": "VEH-000100",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000100_R0"
+    ],
+    "R1": [
+     "VEH-000100_R1"
+    ],
+    "R2": [
+     "VEH-000100_R2"
+    ]
+   },
+   "name": "Hydrogen airship",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000101": {
+   "id": "VEH-000101",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000101_R0"
+    ],
+    "R1": [
+     "VEH-000101_R1"
+    ],
+    "R2": [
+     "VEH-000101_R2"
+    ]
+   },
+   "name": "Early biplane",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000102": {
+   "id": "VEH-000102",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000102_R0"
+    ],
+    "R1": [
+     "VEH-000102_R1"
+    ],
+    "R2": [
+     "VEH-000102_R2"
+    ]
+   },
+   "name": "Single-engine bush plane",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000103": {
+   "id": "VEH-000103",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000103_R0"
+    ],
+    "R1": [
+     "VEH-000103_R1"
+    ],
+    "R2": [
+     "VEH-000103_R2"
+    ]
+   },
+   "name": "Passenger turboprop aircraft",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000104": {
+   "id": "VEH-000104",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000104_R0"
+    ],
+    "R1": [
+     "VEH-000104_R1"
+    ],
+    "R2": [
+     "VEH-000104_R2"
+    ]
+   },
+   "name": "Jet passenger airliner",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000105": {
+   "id": "VEH-000105",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000105_R0"
+    ],
+    "R1": [
+     "VEH-000105_R1"
+    ],
+    "R2": [
+     "VEH-000105_R2"
+    ]
+   },
+   "name": "Heavy cargo airplane",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000106": {
+   "id": "VEH-000106",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000106_R0"
+    ],
+    "R1": [
+     "VEH-000106_R1"
+    ],
+    "R2": [
+     "VEH-000106_R2"
+    ]
+   },
+   "name": "Civilian helicopter",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000110": {
+   "id": "VEH-000110",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000110_R0"
+    ],
+    "R1": [
+     "VEH-000110_R1"
+    ],
+    "R2": [
+     "VEH-000110_R2"
+    ]
+   },
+   "name": "Electric vertical-lift air taxi",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000146": {
+   "id": "VEH-000146",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000146_R0"
+    ],
+    "R1": [
+     "VEH-000146_R1"
+    ],
+    "R2": [
+     "VEH-000146_R2"
+    ]
+   },
+   "name": "Recumbent touring tricycle",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000153": {
+   "id": "VEH-000153",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000153_R0"
+    ],
+    "R1": [
+     "VEH-000153_R1"
+    ],
+    "R2": [
+     "VEH-000153_R2"
+    ]
+   },
+   "name": "Three-wheeled passenger taxi",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000156": {
+   "id": "VEH-000156",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000156_R0"
+    ],
+    "R1": [
+     "VEH-000156_R1"
+    ],
+    "R2": [
+     "VEH-000156_R2"
+    ]
+   },
+   "name": "Accessible low-floor van",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000158": {
+   "id": "VEH-000158",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000158_R0"
+    ],
+    "R1": [
+     "VEH-000158_R1"
+    ],
+    "R2": [
+     "VEH-000158_R2"
+    ]
+   },
+   "name": "Livestock transport truck",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000159": {
+   "id": "VEH-000159",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000159_R0"
+    ],
+    "R1": [
+     "VEH-000159_R1"
+    ],
+    "R2": [
+     "VEH-000159_R2"
+    ]
+   },
+   "name": "Cement mixer truck",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000160": {
+   "id": "VEH-000160",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000160_R0"
+    ],
+    "R1": [
+     "VEH-000160_R1"
+    ],
+    "R2": [
+     "VEH-000160_R2"
+    ]
+   },
+   "name": "Waste collection truck",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000161": {
+   "id": "VEH-000161",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000161_R0"
+    ],
+    "R1": [
+     "VEH-000161_R1"
+    ],
+    "R2": [
+     "VEH-000161_R2"
+    ]
+   },
+   "name": "Mobile crane truck",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000162": {
+   "id": "VEH-000162",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000162_R0"
+    ],
+    "R1": [
+     "VEH-000162_R1"
+    ],
+    "R2": [
+     "VEH-000162_R2"
+    ]
+   },
+   "name": "Road grader",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000163": {
+   "id": "VEH-000163",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000163_R0"
+    ],
+    "R1": [
+     "VEH-000163_R1"
+    ],
+    "R2": [
+     "VEH-000163_R2"
+    ]
+   },
+   "name": "Tracked bulldozer",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000164": {
+   "id": "VEH-000164",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000164_R0"
+    ],
+    "R1": [
+     "VEH-000164_R1"
+    ],
+    "R2": [
+     "VEH-000164_R2"
+    ]
+   },
+   "name": "Hydraulic excavator",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000165": {
+   "id": "VEH-000165",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000165_R0"
+    ],
+    "R1": [
+     "VEH-000165_R1"
+    ],
+    "R2": [
+     "VEH-000165_R2"
+    ]
+   },
+   "name": "Forklift loader",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000166": {
+   "id": "VEH-000166",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000166_R0"
+    ],
+    "R1": [
+     "VEH-000166_R1"
+    ],
+    "R2": [
+     "VEH-000166_R2"
+    ]
+   },
+   "name": "Electric warehouse tug",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000167": {
+   "id": "VEH-000167",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000167_R0"
+    ],
+    "R1": [
+     "VEH-000167_R1"
+    ],
+    "R2": [
+     "VEH-000167_R2"
+    ]
+   },
+   "name": "Rotary tiller attachment",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000169": {
+   "id": "VEH-000169",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000169_R0"
+    ],
+    "R1": [
+     "VEH-000169_R1"
+    ],
+    "R2": [
+     "VEH-000169_R2"
+    ]
+   },
+   "name": "Disc harrow attachment",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000172": {
+   "id": "VEH-000172",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000172_R0"
+    ],
+    "R1": [
+     "VEH-000172_R1"
+    ],
+    "R2": [
+     "VEH-000172_R2"
+    ]
+   },
+   "name": "Cotton picker",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000173": {
+   "id": "VEH-000173",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000173_R0"
+    ],
+    "R1": [
+     "VEH-000173_R1"
+    ],
+    "R2": [
+     "VEH-000173_R2"
+    ]
+   },
+   "name": "Olive shaker harvester",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000176": {
+   "id": "VEH-000176",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000176_R0"
+    ],
+    "R1": [
+     "VEH-000176_R1"
+    ],
+    "R2": [
+     "VEH-000176_R2"
+    ]
+   },
+   "name": "Irrigation reel trailer",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000177": {
+   "id": "VEH-000177",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000177_R0"
+    ],
+    "R1": [
+     "VEH-000177_R1"
+    ],
+    "R2": [
+     "VEH-000177_R2"
+    ]
+   },
+   "name": "Coracle river skiff",
+   "pack": "assets/runtime/transport/Legacy_Water_003.glb",
+   "source_status": "docs/assets/legacy_priority_watercraft_003.md",
+   "source_status_git_blob": "c57981ad8a7bf3f559e4d126a1962a677e569079",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000178": {
+   "id": "VEH-000178",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000178_R0"
+    ],
+    "R1": [
+     "VEH-000178_R1"
+    ],
+    "R2": [
+     "VEH-000178_R2"
+    ]
+   },
+   "name": "Fishing catamaran",
+   "pack": "assets/runtime/transport/Legacy_Water_003.glb",
+   "source_status": "docs/assets/legacy_priority_watercraft_003.md",
+   "source_status_git_blob": "c57981ad8a7bf3f559e4d126a1962a677e569079",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000179": {
+   "id": "VEH-000179",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000179_R0"
+    ],
+    "R1": [
+     "VEH-000179_R1"
+    ],
+    "R2": [
+     "VEH-000179_R2"
+    ]
+   },
+   "name": "Car ferry",
+   "pack": "assets/runtime/transport/Legacy_Water_003.glb",
+   "source_status": "docs/assets/legacy_priority_watercraft_003.md",
+   "source_status_git_blob": "c57981ad8a7bf3f559e4d126a1962a677e569079",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000180": {
+   "id": "VEH-000180",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000180_R0"
+    ],
+    "R1": [
+     "VEH-000180_R1"
+    ],
+    "R2": [
+     "VEH-000180_R2"
+    ]
+   },
+   "name": "Harbor tugboat",
+   "pack": "assets/runtime/transport/Legacy_Water_003.glb",
+   "source_status": "docs/assets/legacy_priority_watercraft_003.md",
+   "source_status_git_blob": "c57981ad8a7bf3f559e4d126a1962a677e569079",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000181": {
+   "id": "VEH-000181",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000181_R0"
+    ],
+    "R1": [
+     "VEH-000181_R1"
+    ],
+    "R2": [
+     "VEH-000181_R2"
+    ]
+   },
+   "name": "Dredging vessel",
+   "pack": "assets/runtime/transport/Legacy_Water_003.glb",
+   "source_status": "docs/assets/legacy_priority_watercraft_003.md",
+   "source_status_git_blob": "c57981ad8a7bf3f559e4d126a1962a677e569079",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000182": {
+   "id": "VEH-000182",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000182_R0"
+    ],
+    "R1": [
+     "VEH-000182_R1"
+    ],
+    "R2": [
+     "VEH-000182_R2"
+    ]
+   },
+   "name": "Firefighting vessel",
+   "pack": "assets/runtime/transport/Legacy_Water_003.glb",
+   "source_status": "docs/assets/legacy_priority_watercraft_003.md",
+   "source_status_git_blob": "c57981ad8a7bf3f559e4d126a1962a677e569079",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000183": {
+   "id": "VEH-000183",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000183_R0"
+    ],
+    "R1": [
+     "VEH-000183_R1"
+    ],
+    "R2": [
+     "VEH-000183_R2"
+    ]
+   },
+   "name": "Icebreaker ship",
+   "pack": "assets/runtime/transport/Legacy_Water_003.glb",
+   "source_status": "docs/assets/legacy_priority_watercraft_003.md",
+   "source_status_git_blob": "c57981ad8a7bf3f559e4d126a1962a677e569079",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000184": {
+   "id": "VEH-000184",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000184_R0"
+    ],
+    "R1": [
+     "VEH-000184_R1"
+    ],
+    "R2": [
+     "VEH-000184_R2"
+    ]
+   },
+   "name": "Research oceanographic ship",
+   "pack": "assets/runtime/transport/Legacy_Water_003.glb",
+   "source_status": "docs/assets/legacy_priority_watercraft_003.md",
+   "source_status_git_blob": "c57981ad8a7bf3f559e4d126a1962a677e569079",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000185": {
+   "id": "VEH-000185",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000185_R0"
+    ],
+    "R1": [
+     "VEH-000185_R1"
+    ],
+    "R2": [
+     "VEH-000185_R2"
+    ]
+   },
+   "name": "Sail-powered cargo clipper",
+   "pack": "assets/runtime/transport/Legacy_Water_003.glb",
+   "source_status": "docs/assets/legacy_priority_watercraft_003.md",
+   "source_status_git_blob": "c57981ad8a7bf3f559e4d126a1962a677e569079",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000186": {
+   "id": "VEH-000186",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000186_R0"
+    ],
+    "R1": [
+     "VEH-000186_R1"
+    ],
+    "R2": [
+     "VEH-000186_R2"
+    ]
+   },
+   "name": "Floating river ambulance",
+   "pack": "assets/runtime/transport/Legacy_Water_003.glb",
+   "source_status": "docs/assets/legacy_priority_watercraft_003.md",
+   "source_status_git_blob": "c57981ad8a7bf3f559e4d126a1962a677e569079",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000187": {
+   "id": "VEH-000187",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000187_R0"
+    ],
+    "R1": [
+     "VEH-000187_R1"
+    ],
+    "R2": [
+     "VEH-000187_R2"
+    ]
+   },
+   "name": "Tourist observation submarine",
+   "pack": "assets/runtime/transport/Legacy_Water_003.glb",
+   "source_status": "docs/assets/legacy_priority_watercraft_003.md",
+   "source_status_git_blob": "c57981ad8a7bf3f559e4d126a1962a677e569079",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000192": {
+   "id": "VEH-000192",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000192_R0"
+    ],
+    "R1": [
+     "VEH-000192_R1"
+    ],
+    "R2": [
+     "VEH-000192_R2"
+    ]
+   },
+   "name": "Rail maintenance trolley",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000193": {
+   "id": "VEH-000193",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000193_R0"
+    ],
+    "R1": [
+     "VEH-000193_R1"
+    ],
+    "R2": [
+     "VEH-000193_R2"
+    ]
+   },
+   "name": "Double-deck commuter train",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000194": {
+   "id": "VEH-000194",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000194_R0"
+    ],
+    "R1": [
+     "VEH-000194_R1"
+    ],
+    "R2": [
+     "VEH-000194_R2"
+    ]
+   },
+   "name": "Intermodal freight train",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000195": {
+   "id": "VEH-000195",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000195_R0"
+    ],
+    "R1": [
+     "VEH-000195_R1"
+    ],
+    "R2": [
+     "VEH-000195_R2"
+    ]
+   },
+   "name": "Automated airport people mover",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000197": {
+   "id": "VEH-000197",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000197_R0"
+    ],
+    "R1": [
+     "VEH-000197_R1"
+    ],
+    "R2": [
+     "VEH-000197_R2"
+    ]
+   },
+   "name": "Training glider",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000198": {
+   "id": "VEH-000198",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000198_R0"
+    ],
+    "R1": [
+     "VEH-000198_R1"
+    ],
+    "R2": [
+     "VEH-000198_R2"
+    ]
+   },
+   "name": "Firefighting water bomber",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000199": {
+   "id": "VEH-000199",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000199_R0"
+    ],
+    "R1": [
+     "VEH-000199_R1"
+    ],
+    "R2": [
+     "VEH-000199_R2"
+    ]
+   },
+   "name": "Air ambulance plane",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000218": {
+   "id": "VEH-000218",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000218_R0"
+    ],
+    "R1": [
+     "VEH-000218_R1"
+    ],
+    "R2": [
+     "VEH-000218_R2"
+    ]
+   },
+   "name": "Self-driving municipal snowplow",
+   "pack": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+   "source_status": "docs/assets/legacy_priority_road_agri_002.md",
+   "source_status_git_blob": "4177c72c3c2e06c6729729acafcaa436b3d26dc8",
+   "status": "exact_visual_observed"
+  },
+  "VEH-000222": {
+   "id": "VEH-000222",
+   "lod_nodes": {
+    "R0": [
+     "VEH-000222_R0"
+    ],
+    "R1": [
+     "VEH-000222_R1"
+    ],
+    "R2": [
+     "VEH-000222_R2"
+    ]
+   },
+   "name": "Modular mountain cable pod",
+   "pack": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+   "source_status": "docs/assets/legacy_priority_air_rail_001.md",
+   "source_status_git_blob": "d96fd52ebc5103c55ba17306ab8ffd7e16096bdf",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

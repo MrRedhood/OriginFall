@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Canal-Side_Residences_144.glb": {
+      "manifest": "assets/qa/canal-side_residences_144_manifest.json",
+      "node_evidence": "assets/qa/canal-side_residences_144_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Delta_Cluster_Houses_143.glb": {
+      "manifest": "assets/qa/delta_cluster_houses_143_manifest.json",
+      "node_evidence": "assets/qa/delta_cluster_houses_143_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Floating_Mooring_Homes_149.glb": {
+      "manifest": "assets/qa/floating_mooring_homes_149_manifest.json",
+      "node_evidence": "assets/qa/floating_mooring_homes_149_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Floodplain_Stilt_Homes_142.glb": {
+      "manifest": "assets/qa/floodplain_stilt_homes_142_manifest.json",
+      "node_evidence": "assets/qa/floodplain_stilt_homes_142_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Highland_Communal_Houses_140.glb": {
+      "manifest": "assets/qa/highland_communal_houses_140_manifest.json",
+      "node_evidence": "assets/qa/highland_communal_houses_140_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Lake_Stilt_Homes_147.glb": {
+      "manifest": "assets/qa/lake_stilt_homes_147_manifest.json",
+      "node_evidence": "assets/qa/lake_stilt_homes_147_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Lakeshore_Cabins_146.glb": {
+      "manifest": "assets/qa/lakeshore_cabins_146_manifest.json",
+      "node_evidence": "assets/qa/lakeshore_cabins_146_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Marsh_Reed_Houses_148.glb": {
+      "manifest": "assets/qa/marsh_reed_houses_148_manifest.json",
+      "node_evidence": "assets/qa/marsh_reed_houses_148_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Peatland_Raised_Cottages_150.glb": {
+      "manifest": "assets/qa/peatland_raised_cottages_150_manifest.json",
+      "node_evidence": "assets/qa/peatland_raised_cottages_150_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/River_Trading_Houses_145.glb": {
+      "manifest": "assets/qa/river_trading_houses_145_manifest.json",
+      "node_evidence": "assets/qa/river_trading_houses_145_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Riverbank_Cottages_141.glb": {
+      "manifest": "assets/qa/riverbank_cottages_141_manifest.json",
+      "node_evidence": "assets/qa/riverbank_cottages_141_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-001400": {
+      "lod_nodes": {
+        "R0": "BLD-001400_R0",
+        "R1": "BLD-001400_R1",
+        "R2": "BLD-001400_R2"
+      },
+      "name": "Steep Terrace Highland Communal House",
+      "runtime": "assets/runtime/buildings/Highland_Communal_Houses_140.glb",
+      "status": "resolved"
+    },
+    "BLD-001401": {
+      "lod_nodes": {
+        "R0": "BLD-001401_R0",
+        "R1": "BLD-001401_R1",
+        "R2": "BLD-001401_R2"
+      },
+      "name": "Braided River Riverbank Cottage",
+      "runtime": "assets/runtime/buildings/Riverbank_Cottages_141.glb",
+      "status": "resolved"
+    },
+    "BLD-001402": {
+      "lod_nodes": {
+        "R0": "BLD-001402_R0",
+        "R1": "BLD-001402_R1",
+        "R2": "BLD-001402_R2"
+      },
+      "name": "Meandering River Riverbank Cottage",
+      "runtime": "assets/runtime/buildings/Riverbank_Cottages_141.glb",
+      "status": "resolved"
+    },
+    "BLD-001403": {
+      "lod_nodes": {
+        "R0": "BLD-001403_R0",
+        "R1": "BLD-001403_R1",
+        "R2": "BLD-001403_R2"
+      },
+      "name": "Tropical Delta Riverbank Cottage",
+      "runtime": "assets/runtime/buildings/Riverbank_Cottages_141.glb",
+      "status": "resolved"
+    },
+    "BLD-001404": {
+      "lod_nodes": {
+        "R0": "BLD-001404_R0",
+        "R1": "BLD-001404_R1",
+        "R2": "BLD-001404_R2"
+      },
+      "name": "Temperate Delta Riverbank Cottage",
+      "runtime": "assets/runtime/buildings/Riverbank_Cottages_141.glb",
+      "status": "resolved"
+    },
+    "BLD-001405": {
+      "lod_nodes": {
+        "R0": "BLD-001405_R0",
+        "R1": "BLD-001405_R1",
+        "R2": "BLD-001405_R2"
+      },
+      "name": "Seasonal Floodplain Riverbank Cottage",
+      "runtime": "assets/runtime/buildings/Riverbank_Cottages_141.glb",
+      "status": "resolved"
+    },
+    "BLD-001406": {
+      "lod_nodes": {
+        "R0": "BLD-001406_R0",
+        "R1": "BLD-001406_R1",
+        "R2": "BLD-001406_R2"
+      },
+      "name": "High Sediment River Riverbank Cottage",
+      "runtime": "assets/runtime/buildings/Riverbank_Cottages_141.glb",
+      "status": "resolved"
+    },
+    "BLD-001407": {
+      "lod_nodes": {
+        "R0": "BLD-001407_R0",
+        "R1": "BLD-001407_R1",
+        "R2": "BLD-001407_R2"
+      },
+      "name": "Cold River Riverbank Cottage",
+      "runtime": "assets/runtime/buildings/Riverbank_Cottages_141.glb",
+      "status": "resolved"
+    },
+    "BLD-001408": {
+      "lod_nodes": {
+        "R0": "BLD-001408_R0",
+        "R1": "BLD-001408_R1",
+        "R2": "BLD-001408_R2"
+      },
+      "name": "Reed-Fringed Bank Riverbank Cottage",
+      "runtime": "assets/runtime/buildings/Riverbank_Cottages_141.glb",
+      "status": "resolved"
+    },
+    "BLD-001409": {
+      "lod_nodes": {
+        "R0": "BLD-001409_R0",
+        "R1": "BLD-001409_R1",
+        "R2": "BLD-001409_R2"
+      },
+      "name": "Urban Canal Riverbank Cottage",
+      "runtime": "assets/runtime/buildings/Riverbank_Cottages_141.glb",
+      "status": "resolved"
+    },
+    "BLD-001410": {
+      "lod_nodes": {
+        "R0": "BLD-001410_R0",
+        "R1": "BLD-001410_R1",
+        "R2": "BLD-001410_R2"
+      },
+      "name": "Mountain River Riverbank Cottage",
+      "runtime": "assets/runtime/buildings/Riverbank_Cottages_141.glb",
+      "status": "resolved"
+    },
+    "BLD-001411": {
+      "lod_nodes": {
+        "R0": "BLD-001411_R0",
+        "R1": "BLD-001411_R1",
+        "R2": "BLD-001411_R2"
+      },
+      "name": "Braided River Floodplain Stilt Home",
+      "runtime": "assets/runtime/buildings/Floodplain_Stilt_Homes_142.glb",
+      "status": "resolved"
+    },
+    "BLD-001412": {
+      "lod_nodes": {
+        "R0": "BLD-001412_R0",
+        "R1": "BLD-001412_R1",
+        "R2": "BLD-001412_R2"
+      },
+      "name": "Meandering River Floodplain Stilt Home",
+      "runtime": "assets/runtime/buildings/Floodplain_Stilt_Homes_142.glb",
+      "status": "resolved"
+    },
+    "BLD-001413": {
+      "lod_nodes": {
+        "R0": "BLD-001413_R0",
+        "R1": "BLD-001413_R1",
+        "R2": "BLD-001413_R2"
+      },
+      "name": "Tropical Delta Floodplain Stilt Home",
+      "runtime": "assets/runtime/buildings/Floodplain_Stilt_Homes_142.glb",
+      "status": "resolved"
+    },
+    "BLD-001414": {
+      "lod_nodes": {
+        "R0": "BLD-001414_R0",
+        "R1": "BLD-001414_R1",
+        "R2": "BLD-001414_R2"
+      },
+      "name": "Temperate Delta Floodplain Stilt Home",
+      "runtime": "assets/runtime/buildings/Floodplain_Stilt_Homes_142.glb",
+      "status": "resolved"
+    },
+    "BLD-001415": {
+      "lod_nodes": {
+        "R0": "BLD-001415_R0",
+        "R1": "BLD-001415_R1",
+        "R2": "BLD-001415_R2"
+      },
+      "name": "Seasonal Floodplain Floodplain Stilt Home",
+      "runtime": "assets/runtime/buildings/Floodplain_Stilt_Homes_142.glb",
+      "status": "resolved"
+    },
+    "BLD-001416": {
+      "lod_nodes": {
+        "R0": "BLD-001416_R0",
+        "R1": "BLD-001416_R1",
+        "R2": "BLD-001416_R2"
+      },
+      "name": "High Sediment River Floodplain Stilt Home",
+      "runtime": "assets/runtime/buildings/Floodplain_Stilt_Homes_142.glb",
+      "status": "resolved"
+    },
+    "BLD-001417": {
+      "lod_nodes": {
+        "R0": "BLD-001417_R0",
+        "R1": "BLD-001417_R1",
+        "R2": "BLD-001417_R2"
+      },
+      "name": "Cold River Floodplain Stilt Home",
+      "runtime": "assets/runtime/buildings/Floodplain_Stilt_Homes_142.glb",
+      "status": "resolved"
+    },
+    "BLD-001418": {
+      "lod_nodes": {
+        "R0": "BLD-001418_R0",
+        "R1": "BLD-001418_R1",
+        "R2": "BLD-001418_R2"
+      },
+      "name": "Reed-Fringed Bank Floodplain Stilt Home",
+      "runtime": "assets/runtime/buildings/Floodplain_Stilt_Homes_142.glb",
+      "status": "resolved"
+    },
+    "BLD-001419": {
+      "lod_nodes": {
+        "R0": "BLD-001419_R0",
+        "R1": "BLD-001419_R1",
+        "R2": "BLD-001419_R2"
+      },
+      "name": "Urban Canal Floodplain Stilt Home",
+      "runtime": "assets/runtime/buildings/Floodplain_Stilt_Homes_142.glb",
+      "status": "resolved"
+    },
+    "BLD-001420": {
+      "lod_nodes": {
+        "R0": "BLD-001420_R0",
+        "R1": "BLD-001420_R1",
+        "R2": "BLD-001420_R2"
+      },
+      "name": "Mountain River Floodplain Stilt Home",
+      "runtime": "assets/runtime/buildings/Floodplain_Stilt_Homes_142.glb",
+      "status": "resolved"
+    },
+    "BLD-001421": {
+      "lod_nodes": {
+        "R0": "BLD-001421_R0",
+        "R1": "BLD-001421_R1",
+        "R2": "BLD-001421_R2"
+      },
+      "name": "Braided River Delta Cluster House",
+      "runtime": "assets/runtime/buildings/Delta_Cluster_Houses_143.glb",
+      "status": "resolved"
+    },
+    "BLD-001422": {
+      "lod_nodes": {
+        "R0": "BLD-001422_R0",
+        "R1": "BLD-001422_R1",
+        "R2": "BLD-001422_R2"
+      },
+      "name": "Meandering River Delta Cluster House",
+      "runtime": "assets/runtime/buildings/Delta_Cluster_Houses_143.glb",
+      "status": "resolved"
+    },
+    "BLD-001423": {
+      "lod_nodes": {
+        "R0": "BLD-001423_R0",
+        "R1": "BLD-001423_R1",
+        "R2": "BLD-001423_R2"
+      },
+      "name": "Tropical Delta Delta Cluster House",
+      "runtime": "assets/runtime/buildings/Delta_Cluster_Houses_143.glb",
+      "status": "resolved"
+    },
+    "BLD-001424": {
+      "lod_nodes": {
+        "R0": "BLD-001424_R0",
+        "R1": "BLD-001424_R1",
+        "R2": "BLD-001424_R2"
+      },
+      "name": "Temperate Delta Delta Cluster House",
+      "runtime": "assets/runtime/buildings/Delta_Cluster_Houses_143.glb",
+      "status": "resolved"
+    },
+    "BLD-001425": {
+      "lod_nodes": {
+        "R0": "BLD-001425_R0",
+        "R1": "BLD-001425_R1",
+        "R2": "BLD-001425_R2"
+      },
+      "name": "Seasonal Floodplain Delta Cluster House",
+      "runtime": "assets/runtime/buildings/Delta_Cluster_Houses_143.glb",
+      "status": "resolved"
+    },
+    "BLD-001426": {
+      "lod_nodes": {
+        "R0": "BLD-001426_R0",
+        "R1": "BLD-001426_R1",
+        "R2": "BLD-001426_R2"
+      },
+      "name": "High Sediment River Delta Cluster House",
+      "runtime": "assets/runtime/buildings/Delta_Cluster_Houses_143.glb",
+      "status": "resolved"
+    },
+    "BLD-001427": {
+      "lod_nodes": {
+        "R0": "BLD-001427_R0",
+        "R1": "BLD-001427_R1",
+        "R2": "BLD-001427_R2"
+      },
+      "name": "Cold River Delta Cluster House",
+      "runtime": "assets/runtime/buildings/Delta_Cluster_Houses_143.glb",
+      "status": "resolved"
+    },
+    "BLD-001428": {
+      "lod_nodes": {
+        "R0": "BLD-001428_R0",
+        "R1": "BLD-001428_R1",
+        "R2": "BLD-001428_R2"
+      },
+      "name": "Reed-Fringed Bank Delta Cluster House",
+      "runtime": "assets/runtime/buildings/Delta_Cluster_Houses_143.glb",
+      "status": "resolved"
+    },
+    "BLD-001429": {
+      "lod_nodes": {
+        "R0": "BLD-001429_R0",
+        "R1": "BLD-001429_R1",
+        "R2": "BLD-001429_R2"
+      },
+      "name": "Urban Canal Delta Cluster House",
+      "runtime": "assets/runtime/buildings/Delta_Cluster_Houses_143.glb",
+      "status": "resolved"
+    },
+    "BLD-001430": {
+      "lod_nodes": {
+        "R0": "BLD-001430_R0",
+        "R1": "BLD-001430_R1",
+        "R2": "BLD-001430_R2"
+      },
+      "name": "Mountain River Delta Cluster House",
+      "runtime": "assets/runtime/buildings/Delta_Cluster_Houses_143.glb",
+      "status": "resolved"
+    },
+    "BLD-001431": {
+      "lod_nodes": {
+        "R0": "BLD-001431_R0",
+        "R1": "BLD-001431_R1",
+        "R2": "BLD-001431_R2"
+      },
+      "name": "Braided River Canal-Side Residence",
+      "runtime": "assets/runtime/buildings/Canal-Side_Residences_144.glb",
+      "status": "resolved"
+    },
+    "BLD-001432": {
+      "lod_nodes": {
+        "R0": "BLD-001432_R0",
+        "R1": "BLD-001432_R1",
+        "R2": "BLD-001432_R2"
+      },
+      "name": "Meandering River Canal-Side Residence",
+      "runtime": "assets/runtime/buildings/Canal-Side_Residences_144.glb",
+      "status": "resolved"
+    },
+    "BLD-001433": {
+      "lod_nodes": {
+        "R0": "BLD-001433_R0",
+        "R1": "BLD-001433_R1",
+        "R2": "BLD-001433_R2"
+      },
+      "name": "Tropical Delta Canal-Side Residence",
+      "runtime": "assets/runtime/buildings/Canal-Side_Residences_144.glb",
+      "status": "resolved"
+    },
+    "BLD-001434": {
+      "lod_nodes": {
+        "R0": "BLD-001434_R0",
+        "R1": "BLD-001434_R1",
+        "R2": "BLD-001434_R2"
+      },
+      "name": "Temperate Delta Canal-Side Residence",
+      "runtime": "assets/runtime/buildings/Canal-Side_Residences_144.glb",
+      "status": "resolved"
+    },
+    "BLD-001435": {
+      "lod_nodes": {
+        "R0": "BLD-001435_R0",
+        "R1": "BLD-001435_R1",
+        "R2": "BLD-001435_R2"
+      },
+      "name": "Seasonal Floodplain Canal-Side Residence",
+      "runtime": "assets/runtime/buildings/Canal-Side_Residences_144.glb",
+      "status": "resolved"
+    },
+    "BLD-001436": {
+      "lod_nodes": {
+        "R0": "BLD-001436_R0",
+        "R1": "BLD-001436_R1",
+        "R2": "BLD-001436_R2"
+      },
+      "name": "High Sediment River Canal-Side Residence",
+      "runtime": "assets/runtime/buildings/Canal-Side_Residences_144.glb",
+      "status": "resolved"
+    },
+    "BLD-001437": {
+      "lod_nodes": {
+        "R0": "BLD-001437_R0",
+        "R1": "BLD-001437_R1",
+        "R2": "BLD-001437_R2"
+      },
+      "name": "Cold River Canal-Side Residence",
+      "runtime": "assets/runtime/buildings/Canal-Side_Residences_144.glb",
+      "status": "resolved"
+    },
+    "BLD-001438": {
+      "lod_nodes": {
+        "R0": "BLD-001438_R0",
+        "R1": "BLD-001438_R1",
+        "R2": "BLD-001438_R2"
+      },
+      "name": "Reed-Fringed Bank Canal-Side Residence",
+      "runtime": "assets/runtime/buildings/Canal-Side_Residences_144.glb",
+      "status": "resolved"
+    },
+    "BLD-001439": {
+      "lod_nodes": {
+        "R0": "BLD-001439_R0",
+        "R1": "BLD-001439_R1",
+        "R2": "BLD-001439_R2"
+      },
+      "name": "Urban Canal Canal-Side Residence",
+      "runtime": "assets/runtime/buildings/Canal-Side_Residences_144.glb",
+      "status": "resolved"
+    },
+    "BLD-001440": {
+      "lod_nodes": {
+        "R0": "BLD-001440_R0",
+        "R1": "BLD-001440_R1",
+        "R2": "BLD-001440_R2"
+      },
+      "name": "Mountain River Canal-Side Residence",
+      "runtime": "assets/runtime/buildings/Canal-Side_Residences_144.glb",
+      "status": "resolved"
+    },
+    "BLD-001441": {
+      "lod_nodes": {
+        "R0": "BLD-001441_R0",
+        "R1": "BLD-001441_R1",
+        "R2": "BLD-001441_R2"
+      },
+      "name": "Braided River River Trading House",
+      "runtime": "assets/runtime/buildings/River_Trading_Houses_145.glb",
+      "status": "resolved"
+    },
+    "BLD-001442": {
+      "lod_nodes": {
+        "R0": "BLD-001442_R0",
+        "R1": "BLD-001442_R1",
+        "R2": "BLD-001442_R2"
+      },
+      "name": "Meandering River River Trading House",
+      "runtime": "assets/runtime/buildings/River_Trading_Houses_145.glb",
+      "status": "resolved"
+    },
+    "BLD-001443": {
+      "lod_nodes": {
+        "R0": "BLD-001443_R0",
+        "R1": "BLD-001443_R1",
+        "R2": "BLD-001443_R2"
+      },
+      "name": "Tropical Delta River Trading House",
+      "runtime": "assets/runtime/buildings/River_Trading_Houses_145.glb",
+      "status": "resolved"
+    },
+    "BLD-001444": {
+      "lod_nodes": {
+        "R0": "BLD-001444_R0",
+        "R1": "BLD-001444_R1",
+        "R2": "BLD-001444_R2"
+      },
+      "name": "Temperate Delta River Trading House",
+      "runtime": "assets/runtime/buildings/River_Trading_Houses_145.glb",
+      "status": "resolved"
+    },
+    "BLD-001445": {
+      "lod_nodes": {
+        "R0": "BLD-001445_R0",
+        "R1": "BLD-001445_R1",
+        "R2": "BLD-001445_R2"
+      },
+      "name": "Seasonal Floodplain River Trading House",
+      "runtime": "assets/runtime/buildings/River_Trading_Houses_145.glb",
+      "status": "resolved"
+    },
+    "BLD-001446": {
+      "lod_nodes": {
+        "R0": "BLD-001446_R0",
+        "R1": "BLD-001446_R1",
+        "R2": "BLD-001446_R2"
+      },
+      "name": "High Sediment River River Trading House",
+      "runtime": "assets/runtime/buildings/River_Trading_Houses_145.glb",
+      "status": "resolved"
+    },
+    "BLD-001447": {
+      "lod_nodes": {
+        "R0": "BLD-001447_R0",
+        "R1": "BLD-001447_R1",
+        "R2": "BLD-001447_R2"
+      },
+      "name": "Cold River River Trading House",
+      "runtime": "assets/runtime/buildings/River_Trading_Houses_145.glb",
+      "status": "resolved"
+    },
+    "BLD-001448": {
+      "lod_nodes": {
+        "R0": "BLD-001448_R0",
+        "R1": "BLD-001448_R1",
+        "R2": "BLD-001448_R2"
+      },
+      "name": "Reed-Fringed Bank River Trading House",
+      "runtime": "assets/runtime/buildings/River_Trading_Houses_145.glb",
+      "status": "resolved"
+    },
+    "BLD-001449": {
+      "lod_nodes": {
+        "R0": "BLD-001449_R0",
+        "R1": "BLD-001449_R1",
+        "R2": "BLD-001449_R2"
+      },
+      "name": "Urban Canal River Trading House",
+      "runtime": "assets/runtime/buildings/River_Trading_Houses_145.glb",
+      "status": "resolved"
+    },
+    "BLD-001450": {
+      "lod_nodes": {
+        "R0": "BLD-001450_R0",
+        "R1": "BLD-001450_R1",
+        "R2": "BLD-001450_R2"
+      },
+      "name": "Mountain River River Trading House",
+      "runtime": "assets/runtime/buildings/River_Trading_Houses_145.glb",
+      "status": "resolved"
+    },
+    "BLD-001451": {
+      "lod_nodes": {
+        "R0": "BLD-001451_R0",
+        "R1": "BLD-001451_R1",
+        "R2": "BLD-001451_R2"
+      },
+      "name": "Freshwater Lake Lakeshore Cabin",
+      "runtime": "assets/runtime/buildings/Lakeshore_Cabins_146.glb",
+      "status": "resolved"
+    },
+    "BLD-001452": {
+      "lod_nodes": {
+        "R0": "BLD-001452_R0",
+        "R1": "BLD-001452_R1",
+        "R2": "BLD-001452_R2"
+      },
+      "name": "Alkaline Lake Lakeshore Cabin",
+      "runtime": "assets/runtime/buildings/Lakeshore_Cabins_146.glb",
+      "status": "resolved"
+    },
+    "BLD-001453": {
+      "lod_nodes": {
+        "R0": "BLD-001453_R0",
+        "R1": "BLD-001453_R1",
+        "R2": "BLD-001453_R2"
+      },
+      "name": "Glacial Lake Lakeshore Cabin",
+      "runtime": "assets/runtime/buildings/Lakeshore_Cabins_146.glb",
+      "status": "resolved"
+    },
+    "BLD-001454": {
+      "lod_nodes": {
+        "R0": "BLD-001454_R0",
+        "R1": "BLD-001454_R1",
+        "R2": "BLD-001454_R2"
+      },
+      "name": "Crater Lake Lakeshore Cabin",
+      "runtime": "assets/runtime/buildings/Lakeshore_Cabins_146.glb",
+      "status": "resolved"
+    },
+    "BLD-001455": {
+      "lod_nodes": {
+        "R0": "BLD-001455_R0",
+        "R1": "BLD-001455_R1",
+        "R2": "BLD-001455_R2"
+      },
+      "name": "Shallow Marsh Lakeshore Cabin",
+      "runtime": "assets/runtime/buildings/Lakeshore_Cabins_146.glb",
+      "status": "resolved"
+    },
+    "BLD-001456": {
+      "lod_nodes": {
+        "R0": "BLD-001456_R0",
+        "R1": "BLD-001456_R1",
+        "R2": "BLD-001456_R2"
+      },
+      "name": "Deep Marsh Lakeshore Cabin",
+      "runtime": "assets/runtime/buildings/Lakeshore_Cabins_146.glb",
+      "status": "resolved"
+    },
+    "BLD-001457": {
+      "lod_nodes": {
+        "R0": "BLD-001457_R0",
+        "R1": "BLD-001457_R1",
+        "R2": "BLD-001457_R2"
+      },
+      "name": "Reedbed Lakeshore Cabin",
+      "runtime": "assets/runtime/buildings/Lakeshore_Cabins_146.glb",
+      "status": "resolved"
+    },
+    "BLD-001458": {
+      "lod_nodes": {
+        "R0": "BLD-001458_R0",
+        "R1": "BLD-001458_R1",
+        "R2": "BLD-001458_R2"
+      },
+      "name": "Peat Bog Lakeshore Cabin",
+      "runtime": "assets/runtime/buildings/Lakeshore_Cabins_146.glb",
+      "status": "resolved"
+    },
+    "BLD-001459": {
+      "lod_nodes": {
+        "R0": "BLD-001459_R0",
+        "R1": "BLD-001459_R1",
+        "R2": "BLD-001459_R2"
+      },
+      "name": "Seasonal Lake Lakeshore Cabin",
+      "runtime": "assets/runtime/buildings/Lakeshore_Cabins_146.glb",
+      "status": "resolved"
+    },
+    "BLD-001460": {
+      "lod_nodes": {
+        "R0": "BLD-001460_R0",
+        "R1": "BLD-001460_R1",
+        "R2": "BLD-001460_R2"
+      },
+      "name": "Tropical Lake Lakeshore Cabin",
+      "runtime": "assets/runtime/buildings/Lakeshore_Cabins_146.glb",
+      "status": "resolved"
+    },
+    "BLD-001461": {
+      "lod_nodes": {
+        "R0": "BLD-001461_R0",
+        "R1": "BLD-001461_R1",
+        "R2": "BLD-001461_R2"
+      },
+      "name": "Freshwater Lake Lake Stilt Home",
+      "runtime": "assets/runtime/buildings/Lake_Stilt_Homes_147.glb",
+      "status": "resolved"
+    },
+    "BLD-001462": {
+      "lod_nodes": {
+        "R0": "BLD-001462_R0",
+        "R1": "BLD-001462_R1",
+        "R2": "BLD-001462_R2"
+      },
+      "name": "Alkaline Lake Lake Stilt Home",
+      "runtime": "assets/runtime/buildings/Lake_Stilt_Homes_147.glb",
+      "status": "resolved"
+    },
+    "BLD-001463": {
+      "lod_nodes": {
+        "R0": "BLD-001463_R0",
+        "R1": "BLD-001463_R1",
+        "R2": "BLD-001463_R2"
+      },
+      "name": "Glacial Lake Lake Stilt Home",
+      "runtime": "assets/runtime/buildings/Lake_Stilt_Homes_147.glb",
+      "status": "resolved"
+    },
+    "BLD-001464": {
+      "lod_nodes": {
+        "R0": "BLD-001464_R0",
+        "R1": "BLD-001464_R1",
+        "R2": "BLD-001464_R2"
+      },
+      "name": "Crater Lake Lake Stilt Home",
+      "runtime": "assets/runtime/buildings/Lake_Stilt_Homes_147.glb",
+      "status": "resolved"
+    },
+    "BLD-001465": {
+      "lod_nodes": {
+        "R0": "BLD-001465_R0",
+        "R1": "BLD-001465_R1",
+        "R2": "BLD-001465_R2"
+      },
+      "name": "Shallow Marsh Lake Stilt Home",
+      "runtime": "assets/runtime/buildings/Lake_Stilt_Homes_147.glb",
+      "status": "resolved"
+    },
+    "BLD-001466": {
+      "lod_nodes": {
+        "R0": "BLD-001466_R0",
+        "R1": "BLD-001466_R1",
+        "R2": "BLD-001466_R2"
+      },
+      "name": "Deep Marsh Lake Stilt Home",
+      "runtime": "assets/runtime/buildings/Lake_Stilt_Homes_147.glb",
+      "status": "resolved"
+    },
+    "BLD-001467": {
+      "lod_nodes": {
+        "R0": "BLD-001467_R0",
+        "R1": "BLD-001467_R1",
+        "R2": "BLD-001467_R2"
+      },
+      "name": "Reedbed Lake Stilt Home",
+      "runtime": "assets/runtime/buildings/Lake_Stilt_Homes_147.glb",
+      "status": "resolved"
+    },
+    "BLD-001468": {
+      "lod_nodes": {
+        "R0": "BLD-001468_R0",
+        "R1": "BLD-001468_R1",
+        "R2": "BLD-001468_R2"
+      },
+      "name": "Peat Bog Lake Stilt Home",
+      "runtime": "assets/runtime/buildings/Lake_Stilt_Homes_147.glb",
+      "status": "resolved"
+    },
+    "BLD-001469": {
+      "lod_nodes": {
+        "R0": "BLD-001469_R0",
+        "R1": "BLD-001469_R1",
+        "R2": "BLD-001469_R2"
+      },
+      "name": "Seasonal Lake Lake Stilt Home",
+      "runtime": "assets/runtime/buildings/Lake_Stilt_Homes_147.glb",
+      "status": "resolved"
+    },
+    "BLD-001470": {
+      "lod_nodes": {
+        "R0": "BLD-001470_R0",
+        "R1": "BLD-001470_R1",
+        "R2": "BLD-001470_R2"
+      },
+      "name": "Tropical Lake Lake Stilt Home",
+      "runtime": "assets/runtime/buildings/Lake_Stilt_Homes_147.glb",
+      "status": "resolved"
+    },
+    "BLD-001471": {
+      "lod_nodes": {
+        "R0": "BLD-001471_R0",
+        "R1": "BLD-001471_R1",
+        "R2": "BLD-001471_R2"
+      },
+      "name": "Freshwater Lake Marsh Reed House",
+      "runtime": "assets/runtime/buildings/Marsh_Reed_Houses_148.glb",
+      "status": "resolved"
+    },
+    "BLD-001472": {
+      "lod_nodes": {
+        "R0": "BLD-001472_R0",
+        "R1": "BLD-001472_R1",
+        "R2": "BLD-001472_R2"
+      },
+      "name": "Alkaline Lake Marsh Reed House",
+      "runtime": "assets/runtime/buildings/Marsh_Reed_Houses_148.glb",
+      "status": "resolved"
+    },
+    "BLD-001473": {
+      "lod_nodes": {
+        "R0": "BLD-001473_R0",
+        "R1": "BLD-001473_R1",
+        "R2": "BLD-001473_R2"
+      },
+      "name": "Glacial Lake Marsh Reed House",
+      "runtime": "assets/runtime/buildings/Marsh_Reed_Houses_148.glb",
+      "status": "resolved"
+    },
+    "BLD-001474": {
+      "lod_nodes": {
+        "R0": "BLD-001474_R0",
+        "R1": "BLD-001474_R1",
+        "R2": "BLD-001474_R2"
+      },
+      "name": "Crater Lake Marsh Reed House",
+      "runtime": "assets/runtime/buildings/Marsh_Reed_Houses_148.glb",
+      "status": "resolved"
+    },
+    "BLD-001475": {
+      "lod_nodes": {
+        "R0": "BLD-001475_R0",
+        "R1": "BLD-001475_R1",
+        "R2": "BLD-001475_R2"
+      },
+      "name": "Shallow Marsh Marsh Reed House",
+      "runtime": "assets/runtime/buildings/Marsh_Reed_Houses_148.glb",
+      "status": "resolved"
+    },
+    "BLD-001476": {
+      "lod_nodes": {
+        "R0": "BLD-001476_R0",
+        "R1": "BLD-001476_R1",
+        "R2": "BLD-001476_R2"
+      },
+      "name": "Deep Marsh Marsh Reed House",
+      "runtime": "assets/runtime/buildings/Marsh_Reed_Houses_148.glb",
+      "status": "resolved"
+    },
+    "BLD-001477": {
+      "lod_nodes": {
+        "R0": "BLD-001477_R0",
+        "R1": "BLD-001477_R1",
+        "R2": "BLD-001477_R2"
+      },
+      "name": "Reedbed Marsh Reed House",
+      "runtime": "assets/runtime/buildings/Marsh_Reed_Houses_148.glb",
+      "status": "resolved"
+    },
+    "BLD-001478": {
+      "lod_nodes": {
+        "R0": "BLD-001478_R0",
+        "R1": "BLD-001478_R1",
+        "R2": "BLD-001478_R2"
+      },
+      "name": "Peat Bog Marsh Reed House",
+      "runtime": "assets/runtime/buildings/Marsh_Reed_Houses_148.glb",
+      "status": "resolved"
+    },
+    "BLD-001479": {
+      "lod_nodes": {
+        "R0": "BLD-001479_R0",
+        "R1": "BLD-001479_R1",
+        "R2": "BLD-001479_R2"
+      },
+      "name": "Seasonal Lake Marsh Reed House",
+      "runtime": "assets/runtime/buildings/Marsh_Reed_Houses_148.glb",
+      "status": "resolved"
+    },
+    "BLD-001480": {
+      "lod_nodes": {
+        "R0": "BLD-001480_R0",
+        "R1": "BLD-001480_R1",
+        "R2": "BLD-001480_R2"
+      },
+      "name": "Tropical Lake Marsh Reed House",
+      "runtime": "assets/runtime/buildings/Marsh_Reed_Houses_148.glb",
+      "status": "resolved"
+    },
+    "BLD-001481": {
+      "lod_nodes": {
+        "R0": "BLD-001481_R0",
+        "R1": "BLD-001481_R1",
+        "R2": "BLD-001481_R2"
+      },
+      "name": "Freshwater Lake Floating Mooring Home",
+      "runtime": "assets/runtime/buildings/Floating_Mooring_Homes_149.glb",
+      "status": "resolved"
+    },
+    "BLD-001482": {
+      "lod_nodes": {
+        "R0": "BLD-001482_R0",
+        "R1": "BLD-001482_R1",
+        "R2": "BLD-001482_R2"
+      },
+      "name": "Alkaline Lake Floating Mooring Home",
+      "runtime": "assets/runtime/buildings/Floating_Mooring_Homes_149.glb",
+      "status": "resolved"
+    },
+    "BLD-001483": {
+      "lod_nodes": {
+        "R0": "BLD-001483_R0",
+        "R1": "BLD-001483_R1",
+        "R2": "BLD-001483_R2"
+      },
+      "name": "Glacial Lake Floating Mooring Home",
+      "runtime": "assets/runtime/buildings/Floating_Mooring_Homes_149.glb",
+      "status": "resolved"
+    },
+    "BLD-001484": {
+      "lod_nodes": {
+        "R0": "BLD-001484_R0",
+        "R1": "BLD-001484_R1",
+        "R2": "BLD-001484_R2"
+      },
+      "name": "Crater Lake Floating Mooring Home",
+      "runtime": "assets/runtime/buildings/Floating_Mooring_Homes_149.glb",
+      "status": "resolved"
+    },
+    "BLD-001485": {
+      "lod_nodes": {
+        "R0": "BLD-001485_R0",
+        "R1": "BLD-001485_R1",
+        "R2": "BLD-001485_R2"
+      },
+      "name": "Shallow Marsh Floating Mooring Home",
+      "runtime": "assets/runtime/buildings/Floating_Mooring_Homes_149.glb",
+      "status": "resolved"
+    },
+    "BLD-001486": {
+      "lod_nodes": {
+        "R0": "BLD-001486_R0",
+        "R1": "BLD-001486_R1",
+        "R2": "BLD-001486_R2"
+      },
+      "name": "Deep Marsh Floating Mooring Home",
+      "runtime": "assets/runtime/buildings/Floating_Mooring_Homes_149.glb",
+      "status": "resolved"
+    },
+    "BLD-001487": {
+      "lod_nodes": {
+        "R0": "BLD-001487_R0",
+        "R1": "BLD-001487_R1",
+        "R2": "BLD-001487_R2"
+      },
+      "name": "Reedbed Floating Mooring Home",
+      "runtime": "assets/runtime/buildings/Floating_Mooring_Homes_149.glb",
+      "status": "resolved"
+    },
+    "BLD-001488": {
+      "lod_nodes": {
+        "R0": "BLD-001488_R0",
+        "R1": "BLD-001488_R1",
+        "R2": "BLD-001488_R2"
+      },
+      "name": "Peat Bog Floating Mooring Home",
+      "runtime": "assets/runtime/buildings/Floating_Mooring_Homes_149.glb",
+      "status": "resolved"
+    },
+    "BLD-001489": {
+      "lod_nodes": {
+        "R0": "BLD-001489_R0",
+        "R1": "BLD-001489_R1",
+        "R2": "BLD-001489_R2"
+      },
+      "name": "Seasonal Lake Floating Mooring Home",
+      "runtime": "assets/runtime/buildings/Floating_Mooring_Homes_149.glb",
+      "status": "resolved"
+    },
+    "BLD-001490": {
+      "lod_nodes": {
+        "R0": "BLD-001490_R0",
+        "R1": "BLD-001490_R1",
+        "R2": "BLD-001490_R2"
+      },
+      "name": "Tropical Lake Floating Mooring Home",
+      "runtime": "assets/runtime/buildings/Floating_Mooring_Homes_149.glb",
+      "status": "resolved"
+    },
+    "BLD-001491": {
+      "lod_nodes": {
+        "R0": "BLD-001491_R0",
+        "R1": "BLD-001491_R1",
+        "R2": "BLD-001491_R2"
+      },
+      "name": "Freshwater Lake Peatland Raised Cottage",
+      "runtime": "assets/runtime/buildings/Peatland_Raised_Cottages_150.glb",
+      "status": "resolved"
+    },
+    "BLD-001492": {
+      "lod_nodes": {
+        "R0": "BLD-001492_R0",
+        "R1": "BLD-001492_R1",
+        "R2": "BLD-001492_R2"
+      },
+      "name": "Alkaline Lake Peatland Raised Cottage",
+      "runtime": "assets/runtime/buildings/Peatland_Raised_Cottages_150.glb",
+      "status": "resolved"
+    },
+    "BLD-001493": {
+      "lod_nodes": {
+        "R0": "BLD-001493_R0",
+        "R1": "BLD-001493_R1",
+        "R2": "BLD-001493_R2"
+      },
+      "name": "Glacial Lake Peatland Raised Cottage",
+      "runtime": "assets/runtime/buildings/Peatland_Raised_Cottages_150.glb",
+      "status": "resolved"
+    },
+    "BLD-001494": {
+      "lod_nodes": {
+        "R0": "BLD-001494_R0",
+        "R1": "BLD-001494_R1",
+        "R2": "BLD-001494_R2"
+      },
+      "name": "Crater Lake Peatland Raised Cottage",
+      "runtime": "assets/runtime/buildings/Peatland_Raised_Cottages_150.glb",
+      "status": "resolved"
+    },
+    "BLD-001495": {
+      "lod_nodes": {
+        "R0": "BLD-001495_R0",
+        "R1": "BLD-001495_R1",
+        "R2": "BLD-001495_R2"
+      },
+      "name": "Shallow Marsh Peatland Raised Cottage",
+      "runtime": "assets/runtime/buildings/Peatland_Raised_Cottages_150.glb",
+      "status": "resolved"
+    },
+    "BLD-001496": {
+      "lod_nodes": {
+        "R0": "BLD-001496_R0",
+        "R1": "BLD-001496_R1",
+        "R2": "BLD-001496_R2"
+      },
+      "name": "Deep Marsh Peatland Raised Cottage",
+      "runtime": "assets/runtime/buildings/Peatland_Raised_Cottages_150.glb",
+      "status": "resolved"
+    },
+    "BLD-001497": {
+      "lod_nodes": {
+        "R0": "BLD-001497_R0",
+        "R1": "BLD-001497_R1",
+        "R2": "BLD-001497_R2"
+      },
+      "name": "Reedbed Peatland Raised Cottage",
+      "runtime": "assets/runtime/buildings/Peatland_Raised_Cottages_150.glb",
+      "status": "resolved"
+    },
+    "BLD-001498": {
+      "lod_nodes": {
+        "R0": "BLD-001498_R0",
+        "R1": "BLD-001498_R1",
+        "R2": "BLD-001498_R2"
+      },
+      "name": "Peat Bog Peatland Raised Cottage",
+      "runtime": "assets/runtime/buildings/Peatland_Raised_Cottages_150.glb",
+      "status": "resolved"
+    },
+    "BLD-001499": {
+      "lod_nodes": {
+        "R0": "BLD-001499_R0",
+        "R1": "BLD-001499_R1",
+        "R2": "BLD-001499_R2"
+      },
+      "name": "Seasonal Lake Peatland Raised Cottage",
+      "runtime": "assets/runtime/buildings/Peatland_Raised_Cottages_150.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

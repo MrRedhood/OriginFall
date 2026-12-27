@@ -1,0 +1,209 @@
+{
+  "active_manifest": "world_generation/game/data/building_asset_manifest.json",
+  "bucket_divisor": 100,
+  "checked_count": 2146,
+  "kind": "checked visual primaries only; not gameplay availability",
+  "resolved_count": 2146,
+  "schema": 1,
+  "shards": {
+    "BLD-0000": {
+      "count": 99,
+      "file": "BLD-0000.json"
+    },
+    "BLD-0001": {
+      "count": 100,
+      "file": "BLD-0001.json"
+    },
+    "BLD-0002": {
+      "count": 100,
+      "file": "BLD-0002.json"
+    },
+    "BLD-0003": {
+      "count": 100,
+      "file": "BLD-0003.json"
+    },
+    "BLD-0004": {
+      "count": 100,
+      "file": "BLD-0004.json"
+    },
+    "BLD-0005": {
+      "count": 100,
+      "file": "BLD-0005.json"
+    },
+    "BLD-0006": {
+      "count": 100,
+      "file": "BLD-0006.json"
+    },
+    "BLD-0007": {
+      "count": 100,
+      "file": "BLD-0007.json"
+    },
+    "BLD-0008": {
+      "count": 100,
+      "file": "BLD-0008.json"
+    },
+    "BLD-0009": {
+      "count": 100,
+      "file": "BLD-0009.json"
+    },
+    "BLD-0010": {
+      "count": 100,
+      "file": "BLD-0010.json"
+    },
+    "BLD-0011": {
+      "count": 100,
+      "file": "BLD-0011.json"
+    },
+    "BLD-0012": {
+      "count": 100,
+      "file": "BLD-0012.json"
+    },
+    "BLD-0013": {
+      "count": 100,
+      "file": "BLD-0013.json"
+    },
+    "BLD-0014": {
+      "count": 100,
+      "file": "BLD-0014.json"
+    },
+    "BLD-0015": {
+      "count": 100,
+      "file": "BLD-0015.json"
+    },
+    "BLD-0016": {
+      "count": 100,
+      "file": "BLD-0016.json"
+    },
+    "BLD-0017": {
+      "count": 100,
+      "file": "BLD-0017.json"
+    },
+    "BLD-0018": {
+      "count": 31,
+      "file": "BLD-0018.json"
+    },
+    "BLD-0024": {
+      "count": 1,
+      "file": "BLD-0024.json"
+    },
+    "BLD-0025": {
+      "count": 1,
+      "file": "BLD-0025.json"
+    },
+    "BLD-0026": {
+      "count": 1,
+      "file": "BLD-0026.json"
+    },
+    "BLD-0030": {
+      "count": 4,
+      "file": "BLD-0030.json"
+    },
+    "BLD-0031": {
+      "count": 1,
+      "file": "BLD-0031.json"
+    },
+    "BLD-0032": {
+      "count": 1,
+      "file": "BLD-0032.json"
+    },
+    "BLD-0034": {
+      "count": 1,
+      "file": "BLD-0034.json"
+    },
+    "BLD-0035": {
+      "count": 2,
+      "file": "BLD-0035.json"
+    },
+    "BLD-0037": {
+      "count": 2,
+      "file": "BLD-0037.json"
+    },
+    "BLD-0038": {
+      "count": 2,
+      "file": "BLD-0038.json"
+    },
+    "BLD-0039": {
+      "count": 2,
+      "file": "BLD-0039.json"
+    },
+    "BLD-0056": {
+      "count": 8,
+      "file": "BLD-0056.json"
+    },
+    "BLD-0057": {
+      "count": 8,
+      "file": "BLD-0057.json"
+    },
+    "BLD-0058": {
+      "count": 8,
+      "file": "BLD-0058.json"
+    },
+    "BLD-0059": {
+      "count": 5,
+      "file": "BLD-0059.json"
+    },
+    "BLD-0060": {
+      "count": 4,
+      "file": "BLD-0060.json"
+    },
+    "BLD-0061": {
+      "count": 4,
+      "file": "BLD-0061.json"
+    },
+    "BLD-0062": {
+      "count": 4,
+      "file": "BLD-0062.json"
+    },
+    "BLD-0063": {
+      "count": 2,
+      "file": "BLD-0063.json"
+    },
+    "BLD-0064": {
+      "count": 5,
+      "file": "BLD-0064.json"
+    },
+    "BLD-0065": {
+      "count": 6,
+      "file": "BLD-0065.json"
+    },
+    "BLD-0066": {
+      "count": 2,
+      "file": "BLD-0066.json"
+    },
+    "BLD-0067": {
+      "count": 1,
+      "file": "BLD-0067.json"
+    },
+    "BLD-0068": {
+      "count": 5,
+      "file": "BLD-0068.json"
+    },
+    "BLD-0069": {
+      "count": 11,
+      "file": "BLD-0069.json"
+    },
+    "BLD-0070": {
+      "count": 13,
+      "file": "BLD-0070.json"
+    },
+    "BLD-0071": {
+      "count": 8,
+      "file": "BLD-0071.json"
+    },
+    "PBL-0000": {
+      "count": 99,
+      "file": "PBL-0000.json"
+    },
+    "PBL-0001": {
+      "count": 91,
+      "file": "PBL-0001.json"
+    },
+    "PBL-0002": {
+      "count": 14,
+      "file": "PBL-0002.json"
+    }
+  },
+  "source_commit": "9ca9cdbe8ccd710f461c313deb2c2a27eb42d093",
+  "source_register": "completed assets.md",
+  "unresolved_count": 0
+}

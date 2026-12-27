@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Bark_Preparation_Shed_178.glb": {
+      "manifest": "assets/qa/bark_preparation_shed_178_manifest.json",
+      "node_evidence": "assets/qa/bark_preparation_shed_178_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Botanical_Resource_Depot_170.glb": {
+      "manifest": "assets/qa/botanical_resource_depot_170_manifest.json",
+      "node_evidence": "assets/qa/botanical_resource_depot_170_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb": {
+      "manifest": "assets/qa/drying_and_stockpile_shelter_174_manifest.json",
+      "node_evidence": "assets/qa/drying_and_stockpile_shelter_174_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Field_Washing_Station_173.glb": {
+      "manifest": "assets/qa/field_washing_station_173_manifest.json",
+      "node_evidence": "assets/qa/field_washing_station_173_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Forest_Harvest_Shelter_176.glb": {
+      "manifest": "assets/qa/forest_harvest_shelter_176_manifest.json",
+      "node_evidence": "assets/qa/forest_harvest_shelter_176_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Forest_Product_Store_180.glb": {
+      "manifest": "assets/qa/forest_product_store_180_manifest.json",
+      "node_evidence": "assets/qa/forest_product_store_180_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb": {
+      "manifest": "assets/qa/hand_tool_extraction_station_175_manifest.json",
+      "node_evidence": "assets/qa/hand_tool_extraction_station_175_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Material_Grading_Yard_172.glb": {
+      "manifest": "assets/qa/material_grading_yard_172_manifest.json",
+      "node_evidence": "assets/qa/material_grading_yard_172_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Sap_Collection_Yard_177.glb": {
+      "manifest": "assets/qa/sap_collection_yard_177_manifest.json",
+      "node_evidence": "assets/qa/sap_collection_yard_177_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Surface_Collection_Camp_171.glb": {
+      "manifest": "assets/qa/surface_collection_camp_171_manifest.json",
+      "node_evidence": "assets/qa/surface_collection_camp_171_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb": {
+      "manifest": "assets/qa/wild_product_drying_hut_179_manifest.json",
+      "node_evidence": "assets/qa/wild_product_drying_hut_179_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-001700": {
+      "lod_nodes": {
+        "R0": "BLD-001700_R0",
+        "R1": "BLD-001700_R1",
+        "R2": "BLD-001700_R2"
+      },
+      "name": "Riverbank Medicinals Botanical Resource Depot",
+      "runtime": "assets/runtime/buildings/Botanical_Resource_Depot_170.glb",
+      "status": "resolved"
+    },
+    "BLD-001701": {
+      "lod_nodes": {
+        "R0": "BLD-001701_R0",
+        "R1": "BLD-001701_R1",
+        "R2": "BLD-001701_R2"
+      },
+      "name": "Flint Nodules Surface Collection Camp",
+      "runtime": "assets/runtime/buildings/Surface_Collection_Camp_171.glb",
+      "status": "resolved"
+    },
+    "BLD-001702": {
+      "lod_nodes": {
+        "R0": "BLD-001702_R0",
+        "R1": "BLD-001702_R1",
+        "R2": "BLD-001702_R2"
+      },
+      "name": "Chert Pebbles Surface Collection Camp",
+      "runtime": "assets/runtime/buildings/Surface_Collection_Camp_171.glb",
+      "status": "resolved"
+    },
+    "BLD-001703": {
+      "lod_nodes": {
+        "R0": "BLD-001703_R0",
+        "R1": "BLD-001703_R1",
+        "R2": "BLD-001703_R2"
+      },
+      "name": "Obsidian Fragments Surface Collection Camp",
+      "runtime": "assets/runtime/buildings/Surface_Collection_Camp_171.glb",
+      "status": "resolved"
+    },
+    "BLD-001704": {
+      "lod_nodes": {
+        "R0": "BLD-001704_R0",
+        "R1": "BLD-001704_R1",
+        "R2": "BLD-001704_R2"
+      },
+      "name": "River Gravel Surface Collection Camp",
+      "runtime": "assets/runtime/buildings/Surface_Collection_Camp_171.glb",
+      "status": "resolved"
+    },
+    "BLD-001705": {
+      "lod_nodes": {
+        "R0": "BLD-001705_R0",
+        "R1": "BLD-001705_R1",
+        "R2": "BLD-001705_R2"
+      },
+      "name": "Beach Pebbles Surface Collection Camp",
+      "runtime": "assets/runtime/buildings/Surface_Collection_Camp_171.glb",
+      "status": "resolved"
+    },
+    "BLD-001706": {
+      "lod_nodes": {
+        "R0": "BLD-001706_R0",
+        "R1": "BLD-001706_R1",
+        "R2": "BLD-001706_R2"
+      },
+      "name": "Clay Soil Surface Collection Camp",
+      "runtime": "assets/runtime/buildings/Surface_Collection_Camp_171.glb",
+      "status": "resolved"
+    },
+    "BLD-001707": {
+      "lod_nodes": {
+        "R0": "BLD-001707_R0",
+        "R1": "BLD-001707_R1",
+        "R2": "BLD-001707_R2"
+      },
+      "name": "Kaolin Clay Surface Collection Camp",
+      "runtime": "assets/runtime/buildings/Surface_Collection_Camp_171.glb",
+      "status": "resolved"
+    },
+    "BLD-001708": {
+      "lod_nodes": {
+        "R0": "BLD-001708_R0",
+        "R1": "BLD-001708_R1",
+        "R2": "BLD-001708_R2"
+      },
+      "name": "Sand Deposits Surface Collection Camp",
+      "runtime": "assets/runtime/buildings/Surface_Collection_Camp_171.glb",
+      "status": "resolved"
+    },
+    "BLD-001709": {
+      "lod_nodes": {
+        "R0": "BLD-001709_R0",
+        "R1": "BLD-001709_R1",
+        "R2": "BLD-001709_R2"
+      },
+      "name": "Limestone Rubble Surface Collection Camp",
+      "runtime": "assets/runtime/buildings/Surface_Collection_Camp_171.glb",
+      "status": "resolved"
+    },
+    "BLD-001710": {
+      "lod_nodes": {
+        "R0": "BLD-001710_R0",
+        "R1": "BLD-001710_R1",
+        "R2": "BLD-001710_R2"
+      },
+      "name": "Volcanic Pumice Surface Collection Camp",
+      "runtime": "assets/runtime/buildings/Surface_Collection_Camp_171.glb",
+      "status": "resolved"
+    },
+    "BLD-001711": {
+      "lod_nodes": {
+        "R0": "BLD-001711_R0",
+        "R1": "BLD-001711_R1",
+        "R2": "BLD-001711_R2"
+      },
+      "name": "Flint Nodules Material Grading Yard",
+      "runtime": "assets/runtime/buildings/Material_Grading_Yard_172.glb",
+      "status": "resolved"
+    },
+    "BLD-001712": {
+      "lod_nodes": {
+        "R0": "BLD-001712_R0",
+        "R1": "BLD-001712_R1",
+        "R2": "BLD-001712_R2"
+      },
+      "name": "Chert Pebbles Material Grading Yard",
+      "runtime": "assets/runtime/buildings/Material_Grading_Yard_172.glb",
+      "status": "resolved"
+    },
+    "BLD-001713": {
+      "lod_nodes": {
+        "R0": "BLD-001713_R0",
+        "R1": "BLD-001713_R1",
+        "R2": "BLD-001713_R2"
+      },
+      "name": "Obsidian Fragments Material Grading Yard",
+      "runtime": "assets/runtime/buildings/Material_Grading_Yard_172.glb",
+      "status": "resolved"
+    },
+    "BLD-001714": {
+      "lod_nodes": {
+        "R0": "BLD-001714_R0",
+        "R1": "BLD-001714_R1",
+        "R2": "BLD-001714_R2"
+      },
+      "name": "River Gravel Material Grading Yard",
+      "runtime": "assets/runtime/buildings/Material_Grading_Yard_172.glb",
+      "status": "resolved"
+    },
+    "BLD-001715": {
+      "lod_nodes": {
+        "R0": "BLD-001715_R0",
+        "R1": "BLD-001715_R1",
+        "R2": "BLD-001715_R2"
+      },
+      "name": "Beach Pebbles Material Grading Yard",
+      "runtime": "assets/runtime/buildings/Material_Grading_Yard_172.glb",
+      "status": "resolved"
+    },
+    "BLD-001716": {
+      "lod_nodes": {
+        "R0": "BLD-001716_R0",
+        "R1": "BLD-001716_R1",
+        "R2": "BLD-001716_R2"
+      },
+      "name": "Clay Soil Material Grading Yard",
+      "runtime": "assets/runtime/buildings/Material_Grading_Yard_172.glb",
+      "status": "resolved"
+    },
+    "BLD-001717": {
+      "lod_nodes": {
+        "R0": "BLD-001717_R0",
+        "R1": "BLD-001717_R1",
+        "R2": "BLD-001717_R2"
+      },
+      "name": "Kaolin Clay Material Grading Yard",
+      "runtime": "assets/runtime/buildings/Material_Grading_Yard_172.glb",
+      "status": "resolved"
+    },
+    "BLD-001718": {
+      "lod_nodes": {
+        "R0": "BLD-001718_R0",
+        "R1": "BLD-001718_R1",
+        "R2": "BLD-001718_R2"
+      },
+      "name": "Sand Deposits Material Grading Yard",
+      "runtime": "assets/runtime/buildings/Material_Grading_Yard_172.glb",
+      "status": "resolved"
+    },
+    "BLD-001719": {
+      "lod_nodes": {
+        "R0": "BLD-001719_R0",
+        "R1": "BLD-001719_R1",
+        "R2": "BLD-001719_R2"
+      },
+      "name": "Limestone Rubble Material Grading Yard",
+      "runtime": "assets/runtime/buildings/Material_Grading_Yard_172.glb",
+      "status": "resolved"
+    },
+    "BLD-001720": {
+      "lod_nodes": {
+        "R0": "BLD-001720_R0",
+        "R1": "BLD-001720_R1",
+        "R2": "BLD-001720_R2"
+      },
+      "name": "Volcanic Pumice Material Grading Yard",
+      "runtime": "assets/runtime/buildings/Material_Grading_Yard_172.glb",
+      "status": "resolved"
+    },
+    "BLD-001721": {
+      "lod_nodes": {
+        "R0": "BLD-001721_R0",
+        "R1": "BLD-001721_R1",
+        "R2": "BLD-001721_R2"
+      },
+      "name": "Flint Nodules Field Washing Station",
+      "runtime": "assets/runtime/buildings/Field_Washing_Station_173.glb",
+      "status": "resolved"
+    },
+    "BLD-001722": {
+      "lod_nodes": {
+        "R0": "BLD-001722_R0",
+        "R1": "BLD-001722_R1",
+        "R2": "BLD-001722_R2"
+      },
+      "name": "Chert Pebbles Field Washing Station",
+      "runtime": "assets/runtime/buildings/Field_Washing_Station_173.glb",
+      "status": "resolved"
+    },
+    "BLD-001723": {
+      "lod_nodes": {
+        "R0": "BLD-001723_R0",
+        "R1": "BLD-001723_R1",
+        "R2": "BLD-001723_R2"
+      },
+      "name": "Obsidian Fragments Field Washing Station",
+      "runtime": "assets/runtime/buildings/Field_Washing_Station_173.glb",
+      "status": "resolved"
+    },
+    "BLD-001724": {
+      "lod_nodes": {
+        "R0": "BLD-001724_R0",
+        "R1": "BLD-001724_R1",
+        "R2": "BLD-001724_R2"
+      },
+      "name": "River Gravel Field Washing Station",
+      "runtime": "assets/runtime/buildings/Field_Washing_Station_173.glb",
+      "status": "resolved"
+    },
+    "BLD-001725": {
+      "lod_nodes": {
+        "R0": "BLD-001725_R0",
+        "R1": "BLD-001725_R1",
+        "R2": "BLD-001725_R2"
+      },
+      "name": "Beach Pebbles Field Washing Station",
+      "runtime": "assets/runtime/buildings/Field_Washing_Station_173.glb",
+      "status": "resolved"
+    },
+    "BLD-001726": {
+      "lod_nodes": {
+        "R0": "BLD-001726_R0",
+        "R1": "BLD-001726_R1",
+        "R2": "BLD-001726_R2"
+      },
+      "name": "Clay Soil Field Washing Station",
+      "runtime": "assets/runtime/buildings/Field_Washing_Station_173.glb",
+      "status": "resolved"
+    },
+    "BLD-001727": {
+      "lod_nodes": {
+        "R0": "BLD-001727_R0",
+        "R1": "BLD-001727_R1",
+        "R2": "BLD-001727_R2"
+      },
+      "name": "Kaolin Clay Field Washing Station",
+      "runtime": "assets/runtime/buildings/Field_Washing_Station_173.glb",
+      "status": "resolved"
+    },
+    "BLD-001728": {
+      "lod_nodes": {
+        "R0": "BLD-001728_R0",
+        "R1": "BLD-001728_R1",
+        "R2": "BLD-001728_R2"
+      },
+      "name": "Sand Deposits Field Washing Station",
+      "runtime": "assets/runtime/buildings/Field_Washing_Station_173.glb",
+      "status": "resolved"
+    },
+    "BLD-001729": {
+      "lod_nodes": {
+        "R0": "BLD-001729_R0",
+        "R1": "BLD-001729_R1",
+        "R2": "BLD-001729_R2"
+      },
+      "name": "Limestone Rubble Field Washing Station",
+      "runtime": "assets/runtime/buildings/Field_Washing_Station_173.glb",
+      "status": "resolved"
+    },
+    "BLD-001730": {
+      "lod_nodes": {
+        "R0": "BLD-001730_R0",
+        "R1": "BLD-001730_R1",
+        "R2": "BLD-001730_R2"
+      },
+      "name": "Volcanic Pumice Field Washing Station",
+      "runtime": "assets/runtime/buildings/Field_Washing_Station_173.glb",
+      "status": "resolved"
+    },
+    "BLD-001731": {
+      "lod_nodes": {
+        "R0": "BLD-001731_R0",
+        "R1": "BLD-001731_R1",
+        "R2": "BLD-001731_R2"
+      },
+      "name": "Flint Nodules Drying & Stockpile Shelter",
+      "runtime": "assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb",
+      "status": "resolved"
+    },
+    "BLD-001732": {
+      "lod_nodes": {
+        "R0": "BLD-001732_R0",
+        "R1": "BLD-001732_R1",
+        "R2": "BLD-001732_R2"
+      },
+      "name": "Chert Pebbles Drying & Stockpile Shelter",
+      "runtime": "assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb",
+      "status": "resolved"
+    },
+    "BLD-001733": {
+      "lod_nodes": {
+        "R0": "BLD-001733_R0",
+        "R1": "BLD-001733_R1",
+        "R2": "BLD-001733_R2"
+      },
+      "name": "Obsidian Fragments Drying & Stockpile Shelter",
+      "runtime": "assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb",
+      "status": "resolved"
+    },
+    "BLD-001734": {
+      "lod_nodes": {
+        "R0": "BLD-001734_R0",
+        "R1": "BLD-001734_R1",
+        "R2": "BLD-001734_R2"
+      },
+      "name": "River Gravel Drying & Stockpile Shelter",
+      "runtime": "assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb",
+      "status": "resolved"
+    },
+    "BLD-001735": {
+      "lod_nodes": {
+        "R0": "BLD-001735_R0",
+        "R1": "BLD-001735_R1",
+        "R2": "BLD-001735_R2"
+      },
+      "name": "Beach Pebbles Drying & Stockpile Shelter",
+      "runtime": "assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb",
+      "status": "resolved"
+    },
+    "BLD-001736": {
+      "lod_nodes": {
+        "R0": "BLD-001736_R0",
+        "R1": "BLD-001736_R1",
+        "R2": "BLD-001736_R2"
+      },
+      "name": "Clay Soil Drying & Stockpile Shelter",
+      "runtime": "assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb",
+      "status": "resolved"
+    },
+    "BLD-001737": {
+      "lod_nodes": {
+        "R0": "BLD-001737_R0",
+        "R1": "BLD-001737_R1",
+        "R2": "BLD-001737_R2"
+      },
+      "name": "Kaolin Clay Drying & Stockpile Shelter",
+      "runtime": "assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb",
+      "status": "resolved"
+    },
+    "BLD-001738": {
+      "lod_nodes": {
+        "R0": "BLD-001738_R0",
+        "R1": "BLD-001738_R1",
+        "R2": "BLD-001738_R2"
+      },
+      "name": "Sand Deposits Drying & Stockpile Shelter",
+      "runtime": "assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb",
+      "status": "resolved"
+    },
+    "BLD-001739": {
+      "lod_nodes": {
+        "R0": "BLD-001739_R0",
+        "R1": "BLD-001739_R1",
+        "R2": "BLD-001739_R2"
+      },
+      "name": "Limestone Rubble Drying & Stockpile Shelter",
+      "runtime": "assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb",
+      "status": "resolved"
+    },
+    "BLD-001740": {
+      "lod_nodes": {
+        "R0": "BLD-001740_R0",
+        "R1": "BLD-001740_R1",
+        "R2": "BLD-001740_R2"
+      },
+      "name": "Volcanic Pumice Drying & Stockpile Shelter",
+      "runtime": "assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb",
+      "status": "resolved"
+    },
+    "BLD-001741": {
+      "lod_nodes": {
+        "R0": "BLD-001741_R0",
+        "R1": "BLD-001741_R1",
+        "R2": "BLD-001741_R2"
+      },
+      "name": "Flint Nodules Hand Tool Extraction Station",
+      "runtime": "assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb",
+      "status": "resolved"
+    },
+    "BLD-001742": {
+      "lod_nodes": {
+        "R0": "BLD-001742_R0",
+        "R1": "BLD-001742_R1",
+        "R2": "BLD-001742_R2"
+      },
+      "name": "Chert Pebbles Hand Tool Extraction Station",
+      "runtime": "assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb",
+      "status": "resolved"
+    },
+    "BLD-001743": {
+      "lod_nodes": {
+        "R0": "BLD-001743_R0",
+        "R1": "BLD-001743_R1",
+        "R2": "BLD-001743_R2"
+      },
+      "name": "Obsidian Fragments Hand Tool Extraction Station",
+      "runtime": "assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb",
+      "status": "resolved"
+    },
+    "BLD-001744": {
+      "lod_nodes": {
+        "R0": "BLD-001744_R0",
+        "R1": "BLD-001744_R1",
+        "R2": "BLD-001744_R2"
+      },
+      "name": "River Gravel Hand Tool Extraction Station",
+      "runtime": "assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb",
+      "status": "resolved"
+    },
+    "BLD-001745": {
+      "lod_nodes": {
+        "R0": "BLD-001745_R0",
+        "R1": "BLD-001745_R1",
+        "R2": "BLD-001745_R2"
+      },
+      "name": "Beach Pebbles Hand Tool Extraction Station",
+      "runtime": "assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb",
+      "status": "resolved"
+    },
+    "BLD-001746": {
+      "lod_nodes": {
+        "R0": "BLD-001746_R0",
+        "R1": "BLD-001746_R1",
+        "R2": "BLD-001746_R2"
+      },
+      "name": "Clay Soil Hand Tool Extraction Station",
+      "runtime": "assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb",
+      "status": "resolved"
+    },
+    "BLD-001747": {
+      "lod_nodes": {
+        "R0": "BLD-001747_R0",
+        "R1": "BLD-001747_R1",
+        "R2": "BLD-001747_R2"
+      },
+      "name": "Kaolin Clay Hand Tool Extraction Station",
+      "runtime": "assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb",
+      "status": "resolved"
+    },
+    "BLD-001748": {
+      "lod_nodes": {
+        "R0": "BLD-001748_R0",
+        "R1": "BLD-001748_R1",
+        "R2": "BLD-001748_R2"
+      },
+      "name": "Sand Deposits Hand Tool Extraction Station",
+      "runtime": "assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb",
+      "status": "resolved"
+    },
+    "BLD-001749": {
+      "lod_nodes": {
+        "R0": "BLD-001749_R0",
+        "R1": "BLD-001749_R1",
+        "R2": "BLD-001749_R2"
+      },
+      "name": "Limestone Rubble Hand Tool Extraction Station",
+      "runtime": "assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb",
+      "status": "resolved"
+    },
+    "BLD-001750": {
+      "lod_nodes": {
+        "R0": "BLD-001750_R0",
+        "R1": "BLD-001750_R1",
+        "R2": "BLD-001750_R2"
+      },
+      "name": "Volcanic Pumice Hand Tool Extraction Station",
+      "runtime": "assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb",
+      "status": "resolved"
+    },
+    "BLD-001751": {
+      "lod_nodes": {
+        "R0": "BLD-001751_R0",
+        "R1": "BLD-001751_R1",
+        "R2": "BLD-001751_R2"
+      },
+      "name": "Pine Resin Forest Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Forest_Harvest_Shelter_176.glb",
+      "status": "resolved"
+    },
+    "BLD-001752": {
+      "lod_nodes": {
+        "R0": "BLD-001752_R0",
+        "R1": "BLD-001752_R1",
+        "R2": "BLD-001752_R2"
+      },
+      "name": "Maple Sap Forest Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Forest_Harvest_Shelter_176.glb",
+      "status": "resolved"
+    },
+    "BLD-001753": {
+      "lod_nodes": {
+        "R0": "BLD-001753_R0",
+        "R1": "BLD-001753_R1",
+        "R2": "BLD-001753_R2"
+      },
+      "name": "Birch Sap Forest Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Forest_Harvest_Shelter_176.glb",
+      "status": "resolved"
+    },
+    "BLD-001754": {
+      "lod_nodes": {
+        "R0": "BLD-001754_R0",
+        "R1": "BLD-001754_R1",
+        "R2": "BLD-001754_R2"
+      },
+      "name": "Cork Bark Forest Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Forest_Harvest_Shelter_176.glb",
+      "status": "resolved"
+    },
+    "BLD-001755": {
+      "lod_nodes": {
+        "R0": "BLD-001755_R0",
+        "R1": "BLD-001755_R1",
+        "R2": "BLD-001755_R2"
+      },
+      "name": "Tannin Bark Forest Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Forest_Harvest_Shelter_176.glb",
+      "status": "resolved"
+    },
+    "BLD-001756": {
+      "lod_nodes": {
+        "R0": "BLD-001756_R0",
+        "R1": "BLD-001756_R1",
+        "R2": "BLD-001756_R2"
+      },
+      "name": "Wild Mushrooms Forest Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Forest_Harvest_Shelter_176.glb",
+      "status": "resolved"
+    },
+    "BLD-001757": {
+      "lod_nodes": {
+        "R0": "BLD-001757_R0",
+        "R1": "BLD-001757_R1",
+        "R2": "BLD-001757_R2"
+      },
+      "name": "Forest Nuts Forest Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Forest_Harvest_Shelter_176.glb",
+      "status": "resolved"
+    },
+    "BLD-001758": {
+      "lod_nodes": {
+        "R0": "BLD-001758_R0",
+        "R1": "BLD-001758_R1",
+        "R2": "BLD-001758_R2"
+      },
+      "name": "Tree Gums Forest Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Forest_Harvest_Shelter_176.glb",
+      "status": "resolved"
+    },
+    "BLD-001759": {
+      "lod_nodes": {
+        "R0": "BLD-001759_R0",
+        "R1": "BLD-001759_R1",
+        "R2": "BLD-001759_R2"
+      },
+      "name": "Medicinal Bark Forest Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Forest_Harvest_Shelter_176.glb",
+      "status": "resolved"
+    },
+    "BLD-001760": {
+      "lod_nodes": {
+        "R0": "BLD-001760_R0",
+        "R1": "BLD-001760_R1",
+        "R2": "BLD-001760_R2"
+      },
+      "name": "Forest Honey Forest Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Forest_Harvest_Shelter_176.glb",
+      "status": "resolved"
+    },
+    "BLD-001761": {
+      "lod_nodes": {
+        "R0": "BLD-001761_R0",
+        "R1": "BLD-001761_R1",
+        "R2": "BLD-001761_R2"
+      },
+      "name": "Pine Resin Sap Collection Yard",
+      "runtime": "assets/runtime/buildings/Sap_Collection_Yard_177.glb",
+      "status": "resolved"
+    },
+    "BLD-001762": {
+      "lod_nodes": {
+        "R0": "BLD-001762_R0",
+        "R1": "BLD-001762_R1",
+        "R2": "BLD-001762_R2"
+      },
+      "name": "Maple Sap Sap Collection Yard",
+      "runtime": "assets/runtime/buildings/Sap_Collection_Yard_177.glb",
+      "status": "resolved"
+    },
+    "BLD-001763": {
+      "lod_nodes": {
+        "R0": "BLD-001763_R0",
+        "R1": "BLD-001763_R1",
+        "R2": "BLD-001763_R2"
+      },
+      "name": "Birch Sap Sap Collection Yard",
+      "runtime": "assets/runtime/buildings/Sap_Collection_Yard_177.glb",
+      "status": "resolved"
+    },
+    "BLD-001764": {
+      "lod_nodes": {
+        "R0": "BLD-001764_R0",
+        "R1": "BLD-001764_R1",
+        "R2": "BLD-001764_R2"
+      },
+      "name": "Cork Bark Sap Collection Yard",
+      "runtime": "assets/runtime/buildings/Sap_Collection_Yard_177.glb",
+      "status": "resolved"
+    },
+    "BLD-001765": {
+      "lod_nodes": {
+        "R0": "BLD-001765_R0",
+        "R1": "BLD-001765_R1",
+        "R2": "BLD-001765_R2"
+      },
+      "name": "Tannin Bark Sap Collection Yard",
+      "runtime": "assets/runtime/buildings/Sap_Collection_Yard_177.glb",
+      "status": "resolved"
+    },
+    "BLD-001766": {
+      "lod_nodes": {
+        "R0": "BLD-001766_R0",
+        "R1": "BLD-001766_R1",
+        "R2": "BLD-001766_R2"
+      },
+      "name": "Wild Mushrooms Sap Collection Yard",
+      "runtime": "assets/runtime/buildings/Sap_Collection_Yard_177.glb",
+      "status": "resolved"
+    },
+    "BLD-001767": {
+      "lod_nodes": {
+        "R0": "BLD-001767_R0",
+        "R1": "BLD-001767_R1",
+        "R2": "BLD-001767_R2"
+      },
+      "name": "Forest Nuts Sap Collection Yard",
+      "runtime": "assets/runtime/buildings/Sap_Collection_Yard_177.glb",
+      "status": "resolved"
+    },
+    "BLD-001768": {
+      "lod_nodes": {
+        "R0": "BLD-001768_R0",
+        "R1": "BLD-001768_R1",
+        "R2": "BLD-001768_R2"
+      },
+      "name": "Tree Gums Sap Collection Yard",
+      "runtime": "assets/runtime/buildings/Sap_Collection_Yard_177.glb",
+      "status": "resolved"
+    },
+    "BLD-001769": {
+      "lod_nodes": {
+        "R0": "BLD-001769_R0",
+        "R1": "BLD-001769_R1",
+        "R2": "BLD-001769_R2"
+      },
+      "name": "Medicinal Bark Sap Collection Yard",
+      "runtime": "assets/runtime/buildings/Sap_Collection_Yard_177.glb",
+      "status": "resolved"
+    },
+    "BLD-001770": {
+      "lod_nodes": {
+        "R0": "BLD-001770_R0",
+        "R1": "BLD-001770_R1",
+        "R2": "BLD-001770_R2"
+      },
+      "name": "Forest Honey Sap Collection Yard",
+      "runtime": "assets/runtime/buildings/Sap_Collection_Yard_177.glb",
+      "status": "resolved"
+    },
+    "BLD-001771": {
+      "lod_nodes": {
+        "R0": "BLD-001771_R0",
+        "R1": "BLD-001771_R1",
+        "R2": "BLD-001771_R2"
+      },
+      "name": "Pine Resin Bark Preparation Shed",
+      "runtime": "assets/runtime/buildings/Bark_Preparation_Shed_178.glb",
+      "status": "resolved"
+    },
+    "BLD-001772": {
+      "lod_nodes": {
+        "R0": "BLD-001772_R0",
+        "R1": "BLD-001772_R1",
+        "R2": "BLD-001772_R2"
+      },
+      "name": "Maple Sap Bark Preparation Shed",
+      "runtime": "assets/runtime/buildings/Bark_Preparation_Shed_178.glb",
+      "status": "resolved"
+    },
+    "BLD-001773": {
+      "lod_nodes": {
+        "R0": "BLD-001773_R0",
+        "R1": "BLD-001773_R1",
+        "R2": "BLD-001773_R2"
+      },
+      "name": "Birch Sap Bark Preparation Shed",
+      "runtime": "assets/runtime/buildings/Bark_Preparation_Shed_178.glb",
+      "status": "resolved"
+    },
+    "BLD-001774": {
+      "lod_nodes": {
+        "R0": "BLD-001774_R0",
+        "R1": "BLD-001774_R1",
+        "R2": "BLD-001774_R2"
+      },
+      "name": "Cork Bark Bark Preparation Shed",
+      "runtime": "assets/runtime/buildings/Bark_Preparation_Shed_178.glb",
+      "status": "resolved"
+    },
+    "BLD-001775": {
+      "lod_nodes": {
+        "R0": "BLD-001775_R0",
+        "R1": "BLD-001775_R1",
+        "R2": "BLD-001775_R2"
+      },
+      "name": "Tannin Bark Bark Preparation Shed",
+      "runtime": "assets/runtime/buildings/Bark_Preparation_Shed_178.glb",
+      "status": "resolved"
+    },
+    "BLD-001776": {
+      "lod_nodes": {
+        "R0": "BLD-001776_R0",
+        "R1": "BLD-001776_R1",
+        "R2": "BLD-001776_R2"
+      },
+      "name": "Wild Mushrooms Bark Preparation Shed",
+      "runtime": "assets/runtime/buildings/Bark_Preparation_Shed_178.glb",
+      "status": "resolved"
+    },
+    "BLD-001777": {
+      "lod_nodes": {
+        "R0": "BLD-001777_R0",
+        "R1": "BLD-001777_R1",
+        "R2": "BLD-001777_R2"
+      },
+      "name": "Forest Nuts Bark Preparation Shed",
+      "runtime": "assets/runtime/buildings/Bark_Preparation_Shed_178.glb",
+      "status": "resolved"
+    },
+    "BLD-001778": {
+      "lod_nodes": {
+        "R0": "BLD-001778_R0",
+        "R1": "BLD-001778_R1",
+        "R2": "BLD-001778_R2"
+      },
+      "name": "Tree Gums Bark Preparation Shed",
+      "runtime": "assets/runtime/buildings/Bark_Preparation_Shed_178.glb",
+      "status": "resolved"
+    },
+    "BLD-001779": {
+      "lod_nodes": {
+        "R0": "BLD-001779_R0",
+        "R1": "BLD-001779_R1",
+        "R2": "BLD-001779_R2"
+      },
+      "name": "Medicinal Bark Bark Preparation Shed",
+      "runtime": "assets/runtime/buildings/Bark_Preparation_Shed_178.glb",
+      "status": "resolved"
+    },
+    "BLD-001780": {
+      "lod_nodes": {
+        "R0": "BLD-001780_R0",
+        "R1": "BLD-001780_R1",
+        "R2": "BLD-001780_R2"
+      },
+      "name": "Forest Honey Bark Preparation Shed",
+      "runtime": "assets/runtime/buildings/Bark_Preparation_Shed_178.glb",
+      "status": "resolved"
+    },
+    "BLD-001781": {
+      "lod_nodes": {
+        "R0": "BLD-001781_R0",
+        "R1": "BLD-001781_R1",
+        "R2": "BLD-001781_R2"
+      },
+      "name": "Pine Resin Wild Product Drying Hut",
+      "runtime": "assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb",
+      "status": "resolved"
+    },
+    "BLD-001782": {
+      "lod_nodes": {
+        "R0": "BLD-001782_R0",
+        "R1": "BLD-001782_R1",
+        "R2": "BLD-001782_R2"
+      },
+      "name": "Maple Sap Wild Product Drying Hut",
+      "runtime": "assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb",
+      "status": "resolved"
+    },
+    "BLD-001783": {
+      "lod_nodes": {
+        "R0": "BLD-001783_R0",
+        "R1": "BLD-001783_R1",
+        "R2": "BLD-001783_R2"
+      },
+      "name": "Birch Sap Wild Product Drying Hut",
+      "runtime": "assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb",
+      "status": "resolved"
+    },
+    "BLD-001784": {
+      "lod_nodes": {
+        "R0": "BLD-001784_R0",
+        "R1": "BLD-001784_R1",
+        "R2": "BLD-001784_R2"
+      },
+      "name": "Cork Bark Wild Product Drying Hut",
+      "runtime": "assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb",
+      "status": "resolved"
+    },
+    "BLD-001785": {
+      "lod_nodes": {
+        "R0": "BLD-001785_R0",
+        "R1": "BLD-001785_R1",
+        "R2": "BLD-001785_R2"
+      },
+      "name": "Tannin Bark Wild Product Drying Hut",
+      "runtime": "assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb",
+      "status": "resolved"
+    },
+    "BLD-001786": {
+      "lod_nodes": {
+        "R0": "BLD-001786_R0",
+        "R1": "BLD-001786_R1",
+        "R2": "BLD-001786_R2"
+      },
+      "name": "Wild Mushrooms Wild Product Drying Hut",
+      "runtime": "assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb",
+      "status": "resolved"
+    },
+    "BLD-001787": {
+      "lod_nodes": {
+        "R0": "BLD-001787_R0",
+        "R1": "BLD-001787_R1",
+        "R2": "BLD-001787_R2"
+      },
+      "name": "Forest Nuts Wild Product Drying Hut",
+      "runtime": "assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb",
+      "status": "resolved"
+    },
+    "BLD-001788": {
+      "lod_nodes": {
+        "R0": "BLD-001788_R0",
+        "R1": "BLD-001788_R1",
+        "R2": "BLD-001788_R2"
+      },
+      "name": "Tree Gums Wild Product Drying Hut",
+      "runtime": "assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb",
+      "status": "resolved"
+    },
+    "BLD-001789": {
+      "lod_nodes": {
+        "R0": "BLD-001789_R0",
+        "R1": "BLD-001789_R1",
+        "R2": "BLD-001789_R2"
+      },
+      "name": "Medicinal Bark Wild Product Drying Hut",
+      "runtime": "assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb",
+      "status": "resolved"
+    },
+    "BLD-001790": {
+      "lod_nodes": {
+        "R0": "BLD-001790_R0",
+        "R1": "BLD-001790_R1",
+        "R2": "BLD-001790_R2"
+      },
+      "name": "Forest Honey Wild Product Drying Hut",
+      "runtime": "assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb",
+      "status": "resolved"
+    },
+    "BLD-001791": {
+      "lod_nodes": {
+        "R0": "BLD-001791_R0",
+        "R1": "BLD-001791_R1",
+        "R2": "BLD-001791_R2"
+      },
+      "name": "Pine Resin Forest Product Store",
+      "runtime": "assets/runtime/buildings/Forest_Product_Store_180.glb",
+      "status": "resolved"
+    },
+    "BLD-001792": {
+      "lod_nodes": {
+        "R0": "BLD-001792_R0",
+        "R1": "BLD-001792_R1",
+        "R2": "BLD-001792_R2"
+      },
+      "name": "Maple Sap Forest Product Store",
+      "runtime": "assets/runtime/buildings/Forest_Product_Store_180.glb",
+      "status": "resolved"
+    },
+    "BLD-001793": {
+      "lod_nodes": {
+        "R0": "BLD-001793_R0",
+        "R1": "BLD-001793_R1",
+        "R2": "BLD-001793_R2"
+      },
+      "name": "Birch Sap Forest Product Store",
+      "runtime": "assets/runtime/buildings/Forest_Product_Store_180.glb",
+      "status": "resolved"
+    },
+    "BLD-001794": {
+      "lod_nodes": {
+        "R0": "BLD-001794_R0",
+        "R1": "BLD-001794_R1",
+        "R2": "BLD-001794_R2"
+      },
+      "name": "Cork Bark Forest Product Store",
+      "runtime": "assets/runtime/buildings/Forest_Product_Store_180.glb",
+      "status": "resolved"
+    },
+    "BLD-001795": {
+      "lod_nodes": {
+        "R0": "BLD-001795_R0",
+        "R1": "BLD-001795_R1",
+        "R2": "BLD-001795_R2"
+      },
+      "name": "Tannin Bark Forest Product Store",
+      "runtime": "assets/runtime/buildings/Forest_Product_Store_180.glb",
+      "status": "resolved"
+    },
+    "BLD-001796": {
+      "lod_nodes": {
+        "R0": "BLD-001796_R0",
+        "R1": "BLD-001796_R1",
+        "R2": "BLD-001796_R2"
+      },
+      "name": "Wild Mushrooms Forest Product Store",
+      "runtime": "assets/runtime/buildings/Forest_Product_Store_180.glb",
+      "status": "resolved"
+    },
+    "BLD-001797": {
+      "lod_nodes": {
+        "R0": "BLD-001797_R0",
+        "R1": "BLD-001797_R1",
+        "R2": "BLD-001797_R2"
+      },
+      "name": "Forest Nuts Forest Product Store",
+      "runtime": "assets/runtime/buildings/Forest_Product_Store_180.glb",
+      "status": "resolved"
+    },
+    "BLD-001798": {
+      "lod_nodes": {
+        "R0": "BLD-001798_R0",
+        "R1": "BLD-001798_R1",
+        "R2": "BLD-001798_R2"
+      },
+      "name": "Tree Gums Forest Product Store",
+      "runtime": "assets/runtime/buildings/Forest_Product_Store_180.glb",
+      "status": "resolved"
+    },
+    "BLD-001799": {
+      "lod_nodes": {
+        "R0": "BLD-001799_R0",
+        "R1": "BLD-001799_R1",
+        "R2": "BLD-001799_R2"
+      },
+      "name": "Medicinal Bark Forest Product Store",
+      "runtime": "assets/runtime/buildings/Forest_Product_Store_180.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

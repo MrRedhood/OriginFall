@@ -1,0 +1,53 @@
+{
+  "packs": {
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_002_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_002_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    }
+  },
+  "records": {
+    "BLD-006016": {
+      "lod_nodes": {
+        "R0": "BLD-006016_R0",
+        "R1": "BLD-006016_R1",
+        "R2": "BLD-006016_R2"
+      },
+      "name": "Seaweed cultivation field",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-006021": {
+      "lod_nodes": {
+        "R0": "BLD-006021_R0",
+        "R1": "BLD-006021_R1",
+        "R2": "BLD-006021_R2"
+      },
+      "name": "Shellfish nursery rafts",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-006061": {
+      "lod_nodes": {
+        "R0": "BLD-006061_R0",
+        "R1": "BLD-006061_R1",
+        "R2": "BLD-006061_R2"
+      },
+      "name": "Pulp mill exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-006066": {
+      "lod_nodes": {
+        "R0": "BLD-006066_R0",
+        "R1": "BLD-006066_R1",
+        "R2": "BLD-006066_R2"
+      },
+      "name": "Paper mill exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

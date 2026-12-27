@@ -48,17 +48,19 @@ func _run()->void:
 	scene._toggle_workshop()
 	var panel=scene.construction_panel
 	ck(panel.visible and panel.select_building_definition("BLD-000001"),"real construction UI selected shelter at exact location")
+	panel._orientation_picker.select(1);panel._orientation_picker.item_selected.emit(1)
+	ck(panel._orientation_deg==90,"real preview cardinal option selected")
 	var deadline:=Time.get_ticks_msec()+15000
 	var assessed:Dictionary={}
 	while Time.get_ticks_msec()<deadline:
 		var c:Dictionary=scene._workshop_context()
-		assessed=scene.workshop.construction.assess("BLD-000001",c.lat,c.lon,scene._current_game_day(),Session.TECHS,Session.ERA)
+		assessed=scene.workshop.construction.assess("BLD-000001",c.lat,c.lon,scene._current_game_day(),Session.TECHS,Session.ERA,90)
 		if assessed.get("reason")=="vegetation_clearance_required":break
 		await create_timer(.05).timeout
 	ck(assessed.get("reason")=="vegetation_clearance_required" and not assessed.ok,"real async clearance result blocks proposed placement")
 	if assessed.get("reason")!="vegetation_clearance_required":print(assessed);quit(1);return
 	panel.refresh()
-	ck(panel._clearance_picker.visible and panel._place.disabled,"actual panel blocks placement and lists obstruction")
+	ck(panel._clearance_picker.visible and panel._place.disabled and assessed.vegetation.site_width_m==scene.workshop.construction.definition("BLD-000001").site_depth_m,"actual rotated panel blocks placement and lists obstruction")
 	var index:=-1
 	for i in range(panel._clearance_rows.size()):
 		if panel._clearance_rows[i].id==MAPLE_ID:index=i;break
@@ -73,7 +75,7 @@ func _run()->void:
 	ck(not panel._place.disabled,"real UI re-assesses cleared site")
 	panel._condition.button_pressed=true
 	panel._place.pressed.emit()
-	ck(scene.workshop.construction.list_instances().size()==1 and scene.workshop.construction.list_instances()[0].status=="planned","actual root UI places planned structure only after clear")
+	ck(scene.workshop.construction.list_instances().size()==1 and scene.workshop.construction.list_instances()[0].status=="planned" and scene.workshop.construction.list_instances()[0].orientation_deg==90,"actual root UI places rotated planned structure only after clear")
 	# A new remote assessment triggers immutable async work; ordinary menu return must join it.
 	var adapter=scene.workshop.site_clearance
 	var launched:=false

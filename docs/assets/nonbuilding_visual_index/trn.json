@@ -1,0 +1,389 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "TRN-000001": {
+   "id": "TRN-000001",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000001_R0"
+    ],
+    "R1": [
+     "TRN-000001_R1"
+    ],
+    "R2": [
+     "TRN-000001_R2"
+    ]
+   },
+   "name": "Watershed outlet and stream junction",
+   "pack": "assets/runtime/terrain/Priority_Terrain_001.glb",
+   "source_status": "docs/assets/priority_terrain_status.md",
+   "source_status_git_blob": "b2ab560f5f032415836de254ae0ff17d41975fdf",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000002": {
+   "id": "TRN-000002",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000002_R0"
+    ],
+    "R1": [
+     "TRN-000002_R1"
+    ],
+    "R2": [
+     "TRN-000002_R2"
+    ]
+   },
+   "name": "Coastal tidal inlet",
+   "pack": "assets/runtime/terrain/Priority_Terrain_001.glb",
+   "source_status": "docs/assets/priority_terrain_status.md",
+   "source_status_git_blob": "b2ab560f5f032415836de254ae0ff17d41975fdf",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000003": {
+   "id": "TRN-000003",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000003_R0"
+    ],
+    "R1": [
+     "TRN-000003_R1"
+    ],
+    "R2": [
+     "TRN-000003_R2"
+    ]
+   },
+   "name": "Terraced hillside field",
+   "pack": "assets/runtime/terrain/Priority_Terrain_001.glb",
+   "source_status": "docs/assets/priority_terrain_status.md",
+   "source_status_git_blob": "b2ab560f5f032415836de254ae0ff17d41975fdf",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000004": {
+   "id": "TRN-000004",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000004_R0"
+    ],
+    "R1": [
+     "TRN-000004_R1"
+    ],
+    "R2": [
+     "TRN-000004_R2"
+    ]
+   },
+   "name": "Rockfall and landslide scar",
+   "pack": "assets/runtime/terrain/Priority_Terrain_Natural_005.glb",
+   "source_status": "docs/assets/priority_terrain_status_002.md",
+   "source_status_git_blob": "4cff1c76e64fb4d8cb3813617999e5c46c727fc0",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000005": {
+   "id": "TRN-000005",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000005_R0"
+    ],
+    "R1": [
+     "TRN-000005_R1"
+    ],
+    "R2": [
+     "TRN-000005_R2"
+    ]
+   },
+   "name": "Wetland reedbed habitat",
+   "pack": "assets/runtime/terrain/Priority_Terrain_Natural_005.glb",
+   "source_status": "docs/assets/priority_terrain_status_002.md",
+   "source_status_git_blob": "4cff1c76e64fb4d8cb3813617999e5c46c727fc0",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000006": {
+   "id": "TRN-000006",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000006_R0"
+    ],
+    "R1": [
+     "TRN-000006_R1"
+    ],
+    "R2": [
+     "TRN-000006_R2"
+    ]
+   },
+   "name": "Alluvial floodplain delta terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000007": {
+   "id": "TRN-000007",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000007_R0"
+    ],
+    "R1": [
+     "TRN-000007_R1"
+    ],
+    "R2": [
+     "TRN-000007_R2"
+    ]
+   },
+   "name": "Loess erosion bluff terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000008": {
+   "id": "TRN-000008",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000008_R0"
+    ],
+    "R1": [
+     "TRN-000008_R1"
+    ],
+    "R2": [
+     "TRN-000008_R2"
+    ]
+   },
+   "name": "Glacial moraine terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000009": {
+   "id": "TRN-000009",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000009_R0"
+    ],
+    "R1": [
+     "TRN-000009_R1"
+    ],
+    "R2": [
+     "TRN-000009_R2"
+    ]
+   },
+   "name": "River placer sandbar terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000010": {
+   "id": "TRN-000010",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000010_R0"
+    ],
+    "R1": [
+     "TRN-000010_R1"
+    ],
+    "R2": [
+     "TRN-000010_R2"
+    ]
+   },
+   "name": "Volcanic black-sand coast terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000011": {
+   "id": "TRN-000011",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000011_R0"
+    ],
+    "R1": [
+     "TRN-000011_R1"
+    ],
+    "R2": [
+     "TRN-000011_R2"
+    ]
+   },
+   "name": "Carbonate coral-sand shoreline terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000012": {
+   "id": "TRN-000012",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000012_R0"
+    ],
+    "R1": [
+     "TRN-000012_R1"
+    ],
+    "R2": [
+     "TRN-000012_R2"
+    ]
+   },
+   "name": "Desert dune field terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000013": {
+   "id": "TRN-000013",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000013_R0"
+    ],
+    "R1": [
+     "TRN-000013_R1"
+    ],
+    "R2": [
+     "TRN-000013_R2"
+    ]
+   },
+   "name": "Volcanic ash and lava field terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000014": {
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=TRN-000014"
+   },
+   "id": "TRN-000014",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000014_R0"
+    ],
+    "R1": [
+     "TRN-000014_R1"
+    ],
+    "R2": [
+     "TRN-000014_R2"
+    ]
+   },
+   "name": "Limestone cave karst entrance exterior",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000015": {
+   "id": "TRN-000015",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000015_R0"
+    ],
+    "R1": [
+     "TRN-000015_R1"
+    ],
+    "R2": [
+     "TRN-000015_R2"
+    ]
+   },
+   "name": "Volcanic lava-tube entrance exterior",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000016": {
+   "id": "TRN-000016",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000016_R0"
+    ],
+    "R1": [
+     "TRN-000016_R1"
+    ],
+    "R2": [
+     "TRN-000016_R2"
+    ]
+   },
+   "name": "Granite mountain ridge terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000017": {
+   "id": "TRN-000017",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000017_R0"
+    ],
+    "R1": [
+     "TRN-000017_R1"
+    ],
+    "R2": [
+     "TRN-000017_R2"
+    ]
+   },
+   "name": "Layered sedimentary basin terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000018": {
+   "id": "TRN-000018",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000018_R0"
+    ],
+    "R1": [
+     "TRN-000018_R1"
+    ],
+    "R2": [
+     "TRN-000018_R2"
+    ]
+   },
+   "name": "Natural salt-flat terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000019": {
+   "id": "TRN-000019",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000019_R0"
+    ],
+    "R1": [
+     "TRN-000019_R1"
+    ],
+    "R2": [
+     "TRN-000019_R2"
+    ]
+   },
+   "name": "Natural meteorite impact crater terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  },
+  "TRN-000020": {
+   "id": "TRN-000020",
+   "lod_nodes": {
+    "R0": [
+     "TRN-000020_R0"
+    ],
+    "R1": [
+     "TRN-000020_R1"
+    ],
+    "R2": [
+     "TRN-000020_R2"
+    ]
+   },
+   "name": "Desert oasis terrain",
+   "pack": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+   "source_status": "docs/assets/legacy_priority_terrain_014.md",
+   "source_status_git_blob": "b33f7ab82f509113acc53ee58e7d931cc785aa24",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

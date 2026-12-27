@@ -15,9 +15,9 @@ func run()->void:
 	check(data.valid,"Catalog validation: "+str(data.errors))
 	if not data.valid:quit(1);return
 	check(data.resource_ids().size()==2368,"Exact canonical catalog IDs")
-	check(data.list_recipes().size()==457,"Actual 457 recipe count")
+	check(data.list_recipes().size()==461,"Exact authored 461 recipes")
 	check(data.recipes_for_output("flatbread").size()==9,"Output query")
-	check(data.list_recipes("Stone Age","BLD-000133").size()==14,"Era/station query")
+	check(data.list_recipes("Stone Age","BLD-000133").size()==15,"Era/station query")
 	check(data.list_recipes("Industrial","PBL-000018").size()==11 and data.workstation("PBL-000157").name=="Electronic circuit board assembly factory","Checked priority industrial station query")
 	check(data.resource("oak_log").name=="Oak log" and data.resource("oak_log").has("uses"),"Exact metadata")
 	check(data.dependency_report().cycles.is_empty(),"No cycles")
@@ -104,7 +104,7 @@ func run()->void:
 			check(fixture.available(id)==int(r.outputs[id]),"Exact output "+r.id+" / "+id)
 		check(fixture.audit().valid,"Reconciliation "+r.id)
 		executed+=1;eras[r.era]=int(eras.get(r.era,0))+1
-	check(executed==457 and eras.size()==11,"All recipe reference fixtures and 11 eras exercised")
+	check(executed==data.list_recipes().size() and eras.size()==11,"All recipe reference fixtures and 11 eras exercised")
 	var chain=Production.new(data)
 	check(chain.credit_external("bread_wheat",20,"farm:harvest:1"),"Chain wheat")
 	check(chain.credit_external("spring_water",10,"well:bucket:1"),"Chain water")
@@ -123,5 +123,5 @@ func run()->void:
 	var empty=Production.new(data)
 	var result=empty.advance_budget(100,3)
 	check(result.clock==3 and result.work==3 and not result.complete,"Empty clock bounded")
-	print("PRODUCTION_QA: 2368 canonical resources; 457 recipes, 332 products, 0 dependency cycles; era/tech/station, finite stock, external receipts, construction escrow, bounded labor, pause/cancel, blocked capacity, deterministic partial save and corruption checks.")
+	print("PRODUCTION_QA: 2368 canonical resources; ",data.list_recipes().size()," recipes, ",data.dependency_report().unique_products," products, 0 dependency cycles; era/tech/station, finite stock, external receipts, construction escrow, bounded labor, pause/cancel, blocked capacity, deterministic partial save and corruption checks.")
 	quit(1 if failures else 0)

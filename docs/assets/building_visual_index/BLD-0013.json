@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb": {
+      "manifest": "assets/qa/adobe_courtyard_homes_131_manifest.json",
+      "node_evidence": "assets/qa/adobe_courtyard_homes_131_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb": {
+      "manifest": "assets/qa/alpine_stone_cottages_136_manifest.json",
+      "node_evidence": "assets/qa/alpine_stone_cottages_136_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Cliff_Anchored_Houses_139.glb": {
+      "manifest": "assets/qa/cliff_anchored_houses_139_manifest.json",
+      "node_evidence": "assets/qa/cliff_anchored_houses_139_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Earth-Sheltered_Houses_134.glb": {
+      "manifest": "assets/qa/earth-sheltered_houses_134_manifest.json",
+      "node_evidence": "assets/qa/earth-sheltered_houses_134_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Forest_Edge_Lodges_130.glb": {
+      "manifest": "assets/qa/forest_edge_lodges_130_manifest.json",
+      "node_evidence": "assets/qa/forest_edge_lodges_130_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Highland_Communal_Houses_140.glb": {
+      "manifest": "assets/qa/highland_communal_houses_140_manifest.json",
+      "node_evidence": "assets/qa/highland_communal_houses_140_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Nomadic_Seasonal_Residences_135.glb": {
+      "manifest": "assets/qa/nomadic_seasonal_residences_135_manifest.json",
+      "node_evidence": "assets/qa/nomadic_seasonal_residences_135_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Oasis_Family_Houses_132.glb": {
+      "manifest": "assets/qa/oasis_family_houses_132_manifest.json",
+      "node_evidence": "assets/qa/oasis_family_houses_132_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Snow-Shedding_Lodges_138.glb": {
+      "manifest": "assets/qa/snow-shedding_lodges_138_manifest.json",
+      "node_evidence": "assets/qa/snow-shedding_lodges_138_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Stone_Desert_Dwellings_133.glb": {
+      "manifest": "assets/qa/stone_desert_dwellings_133_manifest.json",
+      "node_evidence": "assets/qa/stone_desert_dwellings_133_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Terraced_Hillside_Homes_137.glb": {
+      "manifest": "assets/qa/terraced_hillside_homes_137_manifest.json",
+      "node_evidence": "assets/qa/terraced_hillside_homes_137_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-001300": {
+      "lod_nodes": {
+        "R0": "BLD-001300_R0",
+        "R1": "BLD-001300_R1",
+        "R2": "BLD-001300_R2"
+      },
+      "name": "Fire-Adapted Woodland Forest Edge Lodge",
+      "runtime": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+      "status": "resolved"
+    },
+    "BLD-001301": {
+      "lod_nodes": {
+        "R0": "BLD-001301_R0",
+        "R1": "BLD-001301_R1",
+        "R2": "BLD-001301_R2"
+      },
+      "name": "Hot Sand Desert Adobe Courtyard Home",
+      "runtime": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "status": "resolved"
+    },
+    "BLD-001302": {
+      "lod_nodes": {
+        "R0": "BLD-001302_R0",
+        "R1": "BLD-001302_R1",
+        "R2": "BLD-001302_R2"
+      },
+      "name": "Rocky Desert Adobe Courtyard Home",
+      "runtime": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "status": "resolved"
+    },
+    "BLD-001303": {
+      "lod_nodes": {
+        "R0": "BLD-001303_R0",
+        "R1": "BLD-001303_R1",
+        "R2": "BLD-001303_R2"
+      },
+      "name": "Cold Desert Adobe Courtyard Home",
+      "runtime": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "status": "resolved"
+    },
+    "BLD-001304": {
+      "lod_nodes": {
+        "R0": "BLD-001304_R0",
+        "R1": "BLD-001304_R1",
+        "R2": "BLD-001304_R2"
+      },
+      "name": "Salt Desert Adobe Courtyard Home",
+      "runtime": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "status": "resolved"
+    },
+    "BLD-001305": {
+      "lod_nodes": {
+        "R0": "BLD-001305_R0",
+        "R1": "BLD-001305_R1",
+        "R2": "BLD-001305_R2"
+      },
+      "name": "Oasis Margin Adobe Courtyard Home",
+      "runtime": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "status": "resolved"
+    },
+    "BLD-001306": {
+      "lod_nodes": {
+        "R0": "BLD-001306_R0",
+        "R1": "BLD-001306_R1",
+        "R2": "BLD-001306_R2"
+      },
+      "name": "Wadi Terrace Adobe Courtyard Home",
+      "runtime": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "status": "resolved"
+    },
+    "BLD-001307": {
+      "lod_nodes": {
+        "R0": "BLD-001307_R0",
+        "R1": "BLD-001307_R1",
+        "R2": "BLD-001307_R2"
+      },
+      "name": "Semi-Arid Steppe Adobe Courtyard Home",
+      "runtime": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "status": "resolved"
+    },
+    "BLD-001308": {
+      "lod_nodes": {
+        "R0": "BLD-001308_R0",
+        "R1": "BLD-001308_R1",
+        "R2": "BLD-001308_R2"
+      },
+      "name": "High Plateau Adobe Courtyard Home",
+      "runtime": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "status": "resolved"
+    },
+    "BLD-001309": {
+      "lod_nodes": {
+        "R0": "BLD-001309_R0",
+        "R1": "BLD-001309_R1",
+        "R2": "BLD-001309_R2"
+      },
+      "name": "Coastal Arid Adobe Courtyard Home",
+      "runtime": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "status": "resolved"
+    },
+    "BLD-001310": {
+      "lod_nodes": {
+        "R0": "BLD-001310_R0",
+        "R1": "BLD-001310_R1",
+        "R2": "BLD-001310_R2"
+      },
+      "name": "Desert Mountain Adobe Courtyard Home",
+      "runtime": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "status": "resolved"
+    },
+    "BLD-001311": {
+      "lod_nodes": {
+        "R0": "BLD-001311_R0",
+        "R1": "BLD-001311_R1",
+        "R2": "BLD-001311_R2"
+      },
+      "name": "Hot Sand Desert Oasis Family House",
+      "runtime": "assets/runtime/buildings/Oasis_Family_Houses_132.glb",
+      "status": "resolved"
+    },
+    "BLD-001312": {
+      "lod_nodes": {
+        "R0": "BLD-001312_R0",
+        "R1": "BLD-001312_R1",
+        "R2": "BLD-001312_R2"
+      },
+      "name": "Rocky Desert Oasis Family House",
+      "runtime": "assets/runtime/buildings/Oasis_Family_Houses_132.glb",
+      "status": "resolved"
+    },
+    "BLD-001313": {
+      "lod_nodes": {
+        "R0": "BLD-001313_R0",
+        "R1": "BLD-001313_R1",
+        "R2": "BLD-001313_R2"
+      },
+      "name": "Cold Desert Oasis Family House",
+      "runtime": "assets/runtime/buildings/Oasis_Family_Houses_132.glb",
+      "status": "resolved"
+    },
+    "BLD-001314": {
+      "lod_nodes": {
+        "R0": "BLD-001314_R0",
+        "R1": "BLD-001314_R1",
+        "R2": "BLD-001314_R2"
+      },
+      "name": "Salt Desert Oasis Family House",
+      "runtime": "assets/runtime/buildings/Oasis_Family_Houses_132.glb",
+      "status": "resolved"
+    },
+    "BLD-001315": {
+      "lod_nodes": {
+        "R0": "BLD-001315_R0",
+        "R1": "BLD-001315_R1",
+        "R2": "BLD-001315_R2"
+      },
+      "name": "Oasis Margin Oasis Family House",
+      "runtime": "assets/runtime/buildings/Oasis_Family_Houses_132.glb",
+      "status": "resolved"
+    },
+    "BLD-001316": {
+      "lod_nodes": {
+        "R0": "BLD-001316_R0",
+        "R1": "BLD-001316_R1",
+        "R2": "BLD-001316_R2"
+      },
+      "name": "Wadi Terrace Oasis Family House",
+      "runtime": "assets/runtime/buildings/Oasis_Family_Houses_132.glb",
+      "status": "resolved"
+    },
+    "BLD-001317": {
+      "lod_nodes": {
+        "R0": "BLD-001317_R0",
+        "R1": "BLD-001317_R1",
+        "R2": "BLD-001317_R2"
+      },
+      "name": "Semi-Arid Steppe Oasis Family House",
+      "runtime": "assets/runtime/buildings/Oasis_Family_Houses_132.glb",
+      "status": "resolved"
+    },
+    "BLD-001318": {
+      "lod_nodes": {
+        "R0": "BLD-001318_R0",
+        "R1": "BLD-001318_R1",
+        "R2": "BLD-001318_R2"
+      },
+      "name": "High Plateau Oasis Family House",
+      "runtime": "assets/runtime/buildings/Oasis_Family_Houses_132.glb",
+      "status": "resolved"
+    },
+    "BLD-001319": {
+      "lod_nodes": {
+        "R0": "BLD-001319_R0",
+        "R1": "BLD-001319_R1",
+        "R2": "BLD-001319_R2"
+      },
+      "name": "Coastal Arid Oasis Family House",
+      "runtime": "assets/runtime/buildings/Oasis_Family_Houses_132.glb",
+      "status": "resolved"
+    },
+    "BLD-001320": {
+      "lod_nodes": {
+        "R0": "BLD-001320_R0",
+        "R1": "BLD-001320_R1",
+        "R2": "BLD-001320_R2"
+      },
+      "name": "Desert Mountain Oasis Family House",
+      "runtime": "assets/runtime/buildings/Oasis_Family_Houses_132.glb",
+      "status": "resolved"
+    },
+    "BLD-001321": {
+      "lod_nodes": {
+        "R0": "BLD-001321_R0",
+        "R1": "BLD-001321_R1",
+        "R2": "BLD-001321_R2"
+      },
+      "name": "Hot Sand Desert Stone Desert Dwelling",
+      "runtime": "assets/runtime/buildings/Stone_Desert_Dwellings_133.glb",
+      "status": "resolved"
+    },
+    "BLD-001322": {
+      "lod_nodes": {
+        "R0": "BLD-001322_R0",
+        "R1": "BLD-001322_R1",
+        "R2": "BLD-001322_R2"
+      },
+      "name": "Rocky Desert Stone Desert Dwelling",
+      "runtime": "assets/runtime/buildings/Stone_Desert_Dwellings_133.glb",
+      "status": "resolved"
+    },
+    "BLD-001323": {
+      "lod_nodes": {
+        "R0": "BLD-001323_R0",
+        "R1": "BLD-001323_R1",
+        "R2": "BLD-001323_R2"
+      },
+      "name": "Cold Desert Stone Desert Dwelling",
+      "runtime": "assets/runtime/buildings/Stone_Desert_Dwellings_133.glb",
+      "status": "resolved"
+    },
+    "BLD-001324": {
+      "lod_nodes": {
+        "R0": "BLD-001324_R0",
+        "R1": "BLD-001324_R1",
+        "R2": "BLD-001324_R2"
+      },
+      "name": "Salt Desert Stone Desert Dwelling",
+      "runtime": "assets/runtime/buildings/Stone_Desert_Dwellings_133.glb",
+      "status": "resolved"
+    },
+    "BLD-001325": {
+      "lod_nodes": {
+        "R0": "BLD-001325_R0",
+        "R1": "BLD-001325_R1",
+        "R2": "BLD-001325_R2"
+      },
+      "name": "Oasis Margin Stone Desert Dwelling",
+      "runtime": "assets/runtime/buildings/Stone_Desert_Dwellings_133.glb",
+      "status": "resolved"
+    },
+    "BLD-001326": {
+      "lod_nodes": {
+        "R0": "BLD-001326_R0",
+        "R1": "BLD-001326_R1",
+        "R2": "BLD-001326_R2"
+      },
+      "name": "Wadi Terrace Stone Desert Dwelling",
+      "runtime": "assets/runtime/buildings/Stone_Desert_Dwellings_133.glb",
+      "status": "resolved"
+    },
+    "BLD-001327": {
+      "lod_nodes": {
+        "R0": "BLD-001327_R0",
+        "R1": "BLD-001327_R1",
+        "R2": "BLD-001327_R2"
+      },
+      "name": "Semi-Arid Steppe Stone Desert Dwelling",
+      "runtime": "assets/runtime/buildings/Stone_Desert_Dwellings_133.glb",
+      "status": "resolved"
+    },
+    "BLD-001328": {
+      "lod_nodes": {
+        "R0": "BLD-001328_R0",
+        "R1": "BLD-001328_R1",
+        "R2": "BLD-001328_R2"
+      },
+      "name": "High Plateau Stone Desert Dwelling",
+      "runtime": "assets/runtime/buildings/Stone_Desert_Dwellings_133.glb",
+      "status": "resolved"
+    },
+    "BLD-001329": {
+      "lod_nodes": {
+        "R0": "BLD-001329_R0",
+        "R1": "BLD-001329_R1",
+        "R2": "BLD-001329_R2"
+      },
+      "name": "Coastal Arid Stone Desert Dwelling",
+      "runtime": "assets/runtime/buildings/Stone_Desert_Dwellings_133.glb",
+      "status": "resolved"
+    },
+    "BLD-001330": {
+      "lod_nodes": {
+        "R0": "BLD-001330_R0",
+        "R1": "BLD-001330_R1",
+        "R2": "BLD-001330_R2"
+      },
+      "name": "Desert Mountain Stone Desert Dwelling",
+      "runtime": "assets/runtime/buildings/Stone_Desert_Dwellings_133.glb",
+      "status": "resolved"
+    },
+    "BLD-001331": {
+      "lod_nodes": {
+        "R0": "BLD-001331_R0",
+        "R1": "BLD-001331_R1",
+        "R2": "BLD-001331_R2"
+      },
+      "name": "Hot Sand Desert Earth-Sheltered House",
+      "runtime": "assets/runtime/buildings/Earth-Sheltered_Houses_134.glb",
+      "status": "resolved"
+    },
+    "BLD-001332": {
+      "lod_nodes": {
+        "R0": "BLD-001332_R0",
+        "R1": "BLD-001332_R1",
+        "R2": "BLD-001332_R2"
+      },
+      "name": "Rocky Desert Earth-Sheltered House",
+      "runtime": "assets/runtime/buildings/Earth-Sheltered_Houses_134.glb",
+      "status": "resolved"
+    },
+    "BLD-001333": {
+      "lod_nodes": {
+        "R0": "BLD-001333_R0",
+        "R1": "BLD-001333_R1",
+        "R2": "BLD-001333_R2"
+      },
+      "name": "Cold Desert Earth-Sheltered House",
+      "runtime": "assets/runtime/buildings/Earth-Sheltered_Houses_134.glb",
+      "status": "resolved"
+    },
+    "BLD-001334": {
+      "lod_nodes": {
+        "R0": "BLD-001334_R0",
+        "R1": "BLD-001334_R1",
+        "R2": "BLD-001334_R2"
+      },
+      "name": "Salt Desert Earth-Sheltered House",
+      "runtime": "assets/runtime/buildings/Earth-Sheltered_Houses_134.glb",
+      "status": "resolved"
+    },
+    "BLD-001335": {
+      "lod_nodes": {
+        "R0": "BLD-001335_R0",
+        "R1": "BLD-001335_R1",
+        "R2": "BLD-001335_R2"
+      },
+      "name": "Oasis Margin Earth-Sheltered House",
+      "runtime": "assets/runtime/buildings/Earth-Sheltered_Houses_134.glb",
+      "status": "resolved"
+    },
+    "BLD-001336": {
+      "lod_nodes": {
+        "R0": "BLD-001336_R0",
+        "R1": "BLD-001336_R1",
+        "R2": "BLD-001336_R2"
+      },
+      "name": "Wadi Terrace Earth-Sheltered House",
+      "runtime": "assets/runtime/buildings/Earth-Sheltered_Houses_134.glb",
+      "status": "resolved"
+    },
+    "BLD-001337": {
+      "lod_nodes": {
+        "R0": "BLD-001337_R0",
+        "R1": "BLD-001337_R1",
+        "R2": "BLD-001337_R2"
+      },
+      "name": "Semi-Arid Steppe Earth-Sheltered House",
+      "runtime": "assets/runtime/buildings/Earth-Sheltered_Houses_134.glb",
+      "status": "resolved"
+    },
+    "BLD-001338": {
+      "lod_nodes": {
+        "R0": "BLD-001338_R0",
+        "R1": "BLD-001338_R1",
+        "R2": "BLD-001338_R2"
+      },
+      "name": "High Plateau Earth-Sheltered House",
+      "runtime": "assets/runtime/buildings/Earth-Sheltered_Houses_134.glb",
+      "status": "resolved"
+    },
+    "BLD-001339": {
+      "lod_nodes": {
+        "R0": "BLD-001339_R0",
+        "R1": "BLD-001339_R1",
+        "R2": "BLD-001339_R2"
+      },
+      "name": "Coastal Arid Earth-Sheltered House",
+      "runtime": "assets/runtime/buildings/Earth-Sheltered_Houses_134.glb",
+      "status": "resolved"
+    },
+    "BLD-001340": {
+      "lod_nodes": {
+        "R0": "BLD-001340_R0",
+        "R1": "BLD-001340_R1",
+        "R2": "BLD-001340_R2"
+      },
+      "name": "Desert Mountain Earth-Sheltered House",
+      "runtime": "assets/runtime/buildings/Earth-Sheltered_Houses_134.glb",
+      "status": "resolved"
+    },
+    "BLD-001341": {
+      "lod_nodes": {
+        "R0": "BLD-001341_R0",
+        "R1": "BLD-001341_R1",
+        "R2": "BLD-001341_R2"
+      },
+      "name": "Hot Sand Desert Nomadic Seasonal Residence",
+      "runtime": "assets/runtime/buildings/Nomadic_Seasonal_Residences_135.glb",
+      "status": "resolved"
+    },
+    "BLD-001342": {
+      "lod_nodes": {
+        "R0": "BLD-001342_R0",
+        "R1": "BLD-001342_R1",
+        "R2": "BLD-001342_R2"
+      },
+      "name": "Rocky Desert Nomadic Seasonal Residence",
+      "runtime": "assets/runtime/buildings/Nomadic_Seasonal_Residences_135.glb",
+      "status": "resolved"
+    },
+    "BLD-001343": {
+      "lod_nodes": {
+        "R0": "BLD-001343_R0",
+        "R1": "BLD-001343_R1",
+        "R2": "BLD-001343_R2"
+      },
+      "name": "Cold Desert Nomadic Seasonal Residence",
+      "runtime": "assets/runtime/buildings/Nomadic_Seasonal_Residences_135.glb",
+      "status": "resolved"
+    },
+    "BLD-001344": {
+      "lod_nodes": {
+        "R0": "BLD-001344_R0",
+        "R1": "BLD-001344_R1",
+        "R2": "BLD-001344_R2"
+      },
+      "name": "Salt Desert Nomadic Seasonal Residence",
+      "runtime": "assets/runtime/buildings/Nomadic_Seasonal_Residences_135.glb",
+      "status": "resolved"
+    },
+    "BLD-001345": {
+      "lod_nodes": {
+        "R0": "BLD-001345_R0",
+        "R1": "BLD-001345_R1",
+        "R2": "BLD-001345_R2"
+      },
+      "name": "Oasis Margin Nomadic Seasonal Residence",
+      "runtime": "assets/runtime/buildings/Nomadic_Seasonal_Residences_135.glb",
+      "status": "resolved"
+    },
+    "BLD-001346": {
+      "lod_nodes": {
+        "R0": "BLD-001346_R0",
+        "R1": "BLD-001346_R1",
+        "R2": "BLD-001346_R2"
+      },
+      "name": "Wadi Terrace Nomadic Seasonal Residence",
+      "runtime": "assets/runtime/buildings/Nomadic_Seasonal_Residences_135.glb",
+      "status": "resolved"
+    },
+    "BLD-001347": {
+      "lod_nodes": {
+        "R0": "BLD-001347_R0",
+        "R1": "BLD-001347_R1",
+        "R2": "BLD-001347_R2"
+      },
+      "name": "Semi-Arid Steppe Nomadic Seasonal Residence",
+      "runtime": "assets/runtime/buildings/Nomadic_Seasonal_Residences_135.glb",
+      "status": "resolved"
+    },
+    "BLD-001348": {
+      "lod_nodes": {
+        "R0": "BLD-001348_R0",
+        "R1": "BLD-001348_R1",
+        "R2": "BLD-001348_R2"
+      },
+      "name": "High Plateau Nomadic Seasonal Residence",
+      "runtime": "assets/runtime/buildings/Nomadic_Seasonal_Residences_135.glb",
+      "status": "resolved"
+    },
+    "BLD-001349": {
+      "lod_nodes": {
+        "R0": "BLD-001349_R0",
+        "R1": "BLD-001349_R1",
+        "R2": "BLD-001349_R2"
+      },
+      "name": "Coastal Arid Nomadic Seasonal Residence",
+      "runtime": "assets/runtime/buildings/Nomadic_Seasonal_Residences_135.glb",
+      "status": "resolved"
+    },
+    "BLD-001350": {
+      "lod_nodes": {
+        "R0": "BLD-001350_R0",
+        "R1": "BLD-001350_R1",
+        "R2": "BLD-001350_R2"
+      },
+      "name": "Desert Mountain Nomadic Seasonal Residence",
+      "runtime": "assets/runtime/buildings/Nomadic_Seasonal_Residences_135.glb",
+      "status": "resolved"
+    },
+    "BLD-001351": {
+      "lod_nodes": {
+        "R0": "BLD-001351_R0",
+        "R1": "BLD-001351_R1",
+        "R2": "BLD-001351_R2"
+      },
+      "name": "Granite Highlands Alpine Stone Cottage",
+      "runtime": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "status": "resolved"
+    },
+    "BLD-001352": {
+      "lod_nodes": {
+        "R0": "BLD-001352_R0",
+        "R1": "BLD-001352_R1",
+        "R2": "BLD-001352_R2"
+      },
+      "name": "Limestone Ridge Alpine Stone Cottage",
+      "runtime": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "status": "resolved"
+    },
+    "BLD-001353": {
+      "lod_nodes": {
+        "R0": "BLD-001353_R0",
+        "R1": "BLD-001353_R1",
+        "R2": "BLD-001353_R2"
+      },
+      "name": "Alpine Meadow Alpine Stone Cottage",
+      "runtime": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "status": "resolved"
+    },
+    "BLD-001354": {
+      "lod_nodes": {
+        "R0": "BLD-001354_R0",
+        "R1": "BLD-001354_R1",
+        "R2": "BLD-001354_R2"
+      },
+      "name": "Subalpine Forest Alpine Stone Cottage",
+      "runtime": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "status": "resolved"
+    },
+    "BLD-001355": {
+      "lod_nodes": {
+        "R0": "BLD-001355_R0",
+        "R1": "BLD-001355_R1",
+        "R2": "BLD-001355_R2"
+      },
+      "name": "Permafrost Mountain Alpine Stone Cottage",
+      "runtime": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "status": "resolved"
+    },
+    "BLD-001356": {
+      "lod_nodes": {
+        "R0": "BLD-001356_R0",
+        "R1": "BLD-001356_R1",
+        "R2": "BLD-001356_R2"
+      },
+      "name": "Rainy Highland Alpine Stone Cottage",
+      "runtime": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "status": "resolved"
+    },
+    "BLD-001357": {
+      "lod_nodes": {
+        "R0": "BLD-001357_R0",
+        "R1": "BLD-001357_R1",
+        "R2": "BLD-001357_R2"
+      },
+      "name": "Seismic Mountain Alpine Stone Cottage",
+      "runtime": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "status": "resolved"
+    },
+    "BLD-001358": {
+      "lod_nodes": {
+        "R0": "BLD-001358_R0",
+        "R1": "BLD-001358_R1",
+        "R2": "BLD-001358_R2"
+      },
+      "name": "Volcanic Highland Alpine Stone Cottage",
+      "runtime": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "status": "resolved"
+    },
+    "BLD-001359": {
+      "lod_nodes": {
+        "R0": "BLD-001359_R0",
+        "R1": "BLD-001359_R1",
+        "R2": "BLD-001359_R2"
+      },
+      "name": "Windy Pass Alpine Stone Cottage",
+      "runtime": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "status": "resolved"
+    },
+    "BLD-001360": {
+      "lod_nodes": {
+        "R0": "BLD-001360_R0",
+        "R1": "BLD-001360_R1",
+        "R2": "BLD-001360_R2"
+      },
+      "name": "Steep Terrace Alpine Stone Cottage",
+      "runtime": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "status": "resolved"
+    },
+    "BLD-001361": {
+      "lod_nodes": {
+        "R0": "BLD-001361_R0",
+        "R1": "BLD-001361_R1",
+        "R2": "BLD-001361_R2"
+      },
+      "name": "Granite Highlands Terraced Hillside Home",
+      "runtime": "assets/runtime/buildings/Terraced_Hillside_Homes_137.glb",
+      "status": "resolved"
+    },
+    "BLD-001362": {
+      "lod_nodes": {
+        "R0": "BLD-001362_R0",
+        "R1": "BLD-001362_R1",
+        "R2": "BLD-001362_R2"
+      },
+      "name": "Limestone Ridge Terraced Hillside Home",
+      "runtime": "assets/runtime/buildings/Terraced_Hillside_Homes_137.glb",
+      "status": "resolved"
+    },
+    "BLD-001363": {
+      "lod_nodes": {
+        "R0": "BLD-001363_R0",
+        "R1": "BLD-001363_R1",
+        "R2": "BLD-001363_R2"
+      },
+      "name": "Alpine Meadow Terraced Hillside Home",
+      "runtime": "assets/runtime/buildings/Terraced_Hillside_Homes_137.glb",
+      "status": "resolved"
+    },
+    "BLD-001364": {
+      "lod_nodes": {
+        "R0": "BLD-001364_R0",
+        "R1": "BLD-001364_R1",
+        "R2": "BLD-001364_R2"
+      },
+      "name": "Subalpine Forest Terraced Hillside Home",
+      "runtime": "assets/runtime/buildings/Terraced_Hillside_Homes_137.glb",
+      "status": "resolved"
+    },
+    "BLD-001365": {
+      "lod_nodes": {
+        "R0": "BLD-001365_R0",
+        "R1": "BLD-001365_R1",
+        "R2": "BLD-001365_R2"
+      },
+      "name": "Permafrost Mountain Terraced Hillside Home",
+      "runtime": "assets/runtime/buildings/Terraced_Hillside_Homes_137.glb",
+      "status": "resolved"
+    },
+    "BLD-001366": {
+      "lod_nodes": {
+        "R0": "BLD-001366_R0",
+        "R1": "BLD-001366_R1",
+        "R2": "BLD-001366_R2"
+      },
+      "name": "Rainy Highland Terraced Hillside Home",
+      "runtime": "assets/runtime/buildings/Terraced_Hillside_Homes_137.glb",
+      "status": "resolved"
+    },
+    "BLD-001367": {
+      "lod_nodes": {
+        "R0": "BLD-001367_R0",
+        "R1": "BLD-001367_R1",
+        "R2": "BLD-001367_R2"
+      },
+      "name": "Seismic Mountain Terraced Hillside Home",
+      "runtime": "assets/runtime/buildings/Terraced_Hillside_Homes_137.glb",
+      "status": "resolved"
+    },
+    "BLD-001368": {
+      "lod_nodes": {
+        "R0": "BLD-001368_R0",
+        "R1": "BLD-001368_R1",
+        "R2": "BLD-001368_R2"
+      },
+      "name": "Volcanic Highland Terraced Hillside Home",
+      "runtime": "assets/runtime/buildings/Terraced_Hillside_Homes_137.glb",
+      "status": "resolved"
+    },
+    "BLD-001369": {
+      "lod_nodes": {
+        "R0": "BLD-001369_R0",
+        "R1": "BLD-001369_R1",
+        "R2": "BLD-001369_R2"
+      },
+      "name": "Windy Pass Terraced Hillside Home",
+      "runtime": "assets/runtime/buildings/Terraced_Hillside_Homes_137.glb",
+      "status": "resolved"
+    },
+    "BLD-001370": {
+      "lod_nodes": {
+        "R0": "BLD-001370_R0",
+        "R1": "BLD-001370_R1",
+        "R2": "BLD-001370_R2"
+      },
+      "name": "Steep Terrace Terraced Hillside Home",
+      "runtime": "assets/runtime/buildings/Terraced_Hillside_Homes_137.glb",
+      "status": "resolved"
+    },
+    "BLD-001371": {
+      "lod_nodes": {
+        "R0": "BLD-001371_R0",
+        "R1": "BLD-001371_R1",
+        "R2": "BLD-001371_R2"
+      },
+      "name": "Granite Highlands Snow-Shedding Lodge",
+      "runtime": "assets/runtime/buildings/Snow-Shedding_Lodges_138.glb",
+      "status": "resolved"
+    },
+    "BLD-001372": {
+      "lod_nodes": {
+        "R0": "BLD-001372_R0",
+        "R1": "BLD-001372_R1",
+        "R2": "BLD-001372_R2"
+      },
+      "name": "Limestone Ridge Snow-Shedding Lodge",
+      "runtime": "assets/runtime/buildings/Snow-Shedding_Lodges_138.glb",
+      "status": "resolved"
+    },
+    "BLD-001373": {
+      "lod_nodes": {
+        "R0": "BLD-001373_R0",
+        "R1": "BLD-001373_R1",
+        "R2": "BLD-001373_R2"
+      },
+      "name": "Alpine Meadow Snow-Shedding Lodge",
+      "runtime": "assets/runtime/buildings/Snow-Shedding_Lodges_138.glb",
+      "status": "resolved"
+    },
+    "BLD-001374": {
+      "lod_nodes": {
+        "R0": "BLD-001374_R0",
+        "R1": "BLD-001374_R1",
+        "R2": "BLD-001374_R2"
+      },
+      "name": "Subalpine Forest Snow-Shedding Lodge",
+      "runtime": "assets/runtime/buildings/Snow-Shedding_Lodges_138.glb",
+      "status": "resolved"
+    },
+    "BLD-001375": {
+      "lod_nodes": {
+        "R0": "BLD-001375_R0",
+        "R1": "BLD-001375_R1",
+        "R2": "BLD-001375_R2"
+      },
+      "name": "Permafrost Mountain Snow-Shedding Lodge",
+      "runtime": "assets/runtime/buildings/Snow-Shedding_Lodges_138.glb",
+      "status": "resolved"
+    },
+    "BLD-001376": {
+      "lod_nodes": {
+        "R0": "BLD-001376_R0",
+        "R1": "BLD-001376_R1",
+        "R2": "BLD-001376_R2"
+      },
+      "name": "Rainy Highland Snow-Shedding Lodge",
+      "runtime": "assets/runtime/buildings/Snow-Shedding_Lodges_138.glb",
+      "status": "resolved"
+    },
+    "BLD-001377": {
+      "lod_nodes": {
+        "R0": "BLD-001377_R0",
+        "R1": "BLD-001377_R1",
+        "R2": "BLD-001377_R2"
+      },
+      "name": "Seismic Mountain Snow-Shedding Lodge",
+      "runtime": "assets/runtime/buildings/Snow-Shedding_Lodges_138.glb",
+      "status": "resolved"
+    },
+    "BLD-001378": {
+      "lod_nodes": {
+        "R0": "BLD-001378_R0",
+        "R1": "BLD-001378_R1",
+        "R2": "BLD-001378_R2"
+      },
+      "name": "Volcanic Highland Snow-Shedding Lodge",
+      "runtime": "assets/runtime/buildings/Snow-Shedding_Lodges_138.glb",
+      "status": "resolved"
+    },
+    "BLD-001379": {
+      "lod_nodes": {
+        "R0": "BLD-001379_R0",
+        "R1": "BLD-001379_R1",
+        "R2": "BLD-001379_R2"
+      },
+      "name": "Windy Pass Snow-Shedding Lodge",
+      "runtime": "assets/runtime/buildings/Snow-Shedding_Lodges_138.glb",
+      "status": "resolved"
+    },
+    "BLD-001380": {
+      "lod_nodes": {
+        "R0": "BLD-001380_R0",
+        "R1": "BLD-001380_R1",
+        "R2": "BLD-001380_R2"
+      },
+      "name": "Steep Terrace Snow-Shedding Lodge",
+      "runtime": "assets/runtime/buildings/Snow-Shedding_Lodges_138.glb",
+      "status": "resolved"
+    },
+    "BLD-001381": {
+      "lod_nodes": {
+        "R0": "BLD-001381_R0",
+        "R1": "BLD-001381_R1",
+        "R2": "BLD-001381_R2"
+      },
+      "name": "Granite Highlands Cliff Anchored House",
+      "runtime": "assets/runtime/buildings/Cliff_Anchored_Houses_139.glb",
+      "status": "resolved"
+    },
+    "BLD-001382": {
+      "lod_nodes": {
+        "R0": "BLD-001382_R0",
+        "R1": "BLD-001382_R1",
+        "R2": "BLD-001382_R2"
+      },
+      "name": "Limestone Ridge Cliff Anchored House",
+      "runtime": "assets/runtime/buildings/Cliff_Anchored_Houses_139.glb",
+      "status": "resolved"
+    },
+    "BLD-001383": {
+      "lod_nodes": {
+        "R0": "BLD-001383_R0",
+        "R1": "BLD-001383_R1",
+        "R2": "BLD-001383_R2"
+      },
+      "name": "Alpine Meadow Cliff Anchored House",
+      "runtime": "assets/runtime/buildings/Cliff_Anchored_Houses_139.glb",
+      "status": "resolved"
+    },
+    "BLD-001384": {
+      "lod_nodes": {
+        "R0": "BLD-001384_R0",
+        "R1": "BLD-001384_R1",
+        "R2": "BLD-001384_R2"
+      },
+      "name": "Subalpine Forest Cliff Anchored House",
+      "runtime": "assets/runtime/buildings/Cliff_Anchored_Houses_139.glb",
+      "status": "resolved"
+    },
+    "BLD-001385": {
+      "lod_nodes": {
+        "R0": "BLD-001385_R0",
+        "R1": "BLD-001385_R1",
+        "R2": "BLD-001385_R2"
+      },
+      "name": "Permafrost Mountain Cliff Anchored House",
+      "runtime": "assets/runtime/buildings/Cliff_Anchored_Houses_139.glb",
+      "status": "resolved"
+    },
+    "BLD-001386": {
+      "lod_nodes": {
+        "R0": "BLD-001386_R0",
+        "R1": "BLD-001386_R1",
+        "R2": "BLD-001386_R2"
+      },
+      "name": "Rainy Highland Cliff Anchored House",
+      "runtime": "assets/runtime/buildings/Cliff_Anchored_Houses_139.glb",
+      "status": "resolved"
+    },
+    "BLD-001387": {
+      "lod_nodes": {
+        "R0": "BLD-001387_R0",
+        "R1": "BLD-001387_R1",
+        "R2": "BLD-001387_R2"
+      },
+      "name": "Seismic Mountain Cliff Anchored House",
+      "runtime": "assets/runtime/buildings/Cliff_Anchored_Houses_139.glb",
+      "status": "resolved"
+    },
+    "BLD-001388": {
+      "lod_nodes": {
+        "R0": "BLD-001388_R0",
+        "R1": "BLD-001388_R1",
+        "R2": "BLD-001388_R2"
+      },
+      "name": "Volcanic Highland Cliff Anchored House",
+      "runtime": "assets/runtime/buildings/Cliff_Anchored_Houses_139.glb",
+      "status": "resolved"
+    },
+    "BLD-001389": {
+      "lod_nodes": {
+        "R0": "BLD-001389_R0",
+        "R1": "BLD-001389_R1",
+        "R2": "BLD-001389_R2"
+      },
+      "name": "Windy Pass Cliff Anchored House",
+      "runtime": "assets/runtime/buildings/Cliff_Anchored_Houses_139.glb",
+      "status": "resolved"
+    },
+    "BLD-001390": {
+      "lod_nodes": {
+        "R0": "BLD-001390_R0",
+        "R1": "BLD-001390_R1",
+        "R2": "BLD-001390_R2"
+      },
+      "name": "Steep Terrace Cliff Anchored House",
+      "runtime": "assets/runtime/buildings/Cliff_Anchored_Houses_139.glb",
+      "status": "resolved"
+    },
+    "BLD-001391": {
+      "lod_nodes": {
+        "R0": "BLD-001391_R0",
+        "R1": "BLD-001391_R1",
+        "R2": "BLD-001391_R2"
+      },
+      "name": "Granite Highlands Highland Communal House",
+      "runtime": "assets/runtime/buildings/Highland_Communal_Houses_140.glb",
+      "status": "resolved"
+    },
+    "BLD-001392": {
+      "lod_nodes": {
+        "R0": "BLD-001392_R0",
+        "R1": "BLD-001392_R1",
+        "R2": "BLD-001392_R2"
+      },
+      "name": "Limestone Ridge Highland Communal House",
+      "runtime": "assets/runtime/buildings/Highland_Communal_Houses_140.glb",
+      "status": "resolved"
+    },
+    "BLD-001393": {
+      "lod_nodes": {
+        "R0": "BLD-001393_R0",
+        "R1": "BLD-001393_R1",
+        "R2": "BLD-001393_R2"
+      },
+      "name": "Alpine Meadow Highland Communal House",
+      "runtime": "assets/runtime/buildings/Highland_Communal_Houses_140.glb",
+      "status": "resolved"
+    },
+    "BLD-001394": {
+      "lod_nodes": {
+        "R0": "BLD-001394_R0",
+        "R1": "BLD-001394_R1",
+        "R2": "BLD-001394_R2"
+      },
+      "name": "Subalpine Forest Highland Communal House",
+      "runtime": "assets/runtime/buildings/Highland_Communal_Houses_140.glb",
+      "status": "resolved"
+    },
+    "BLD-001395": {
+      "lod_nodes": {
+        "R0": "BLD-001395_R0",
+        "R1": "BLD-001395_R1",
+        "R2": "BLD-001395_R2"
+      },
+      "name": "Permafrost Mountain Highland Communal House",
+      "runtime": "assets/runtime/buildings/Highland_Communal_Houses_140.glb",
+      "status": "resolved"
+    },
+    "BLD-001396": {
+      "lod_nodes": {
+        "R0": "BLD-001396_R0",
+        "R1": "BLD-001396_R1",
+        "R2": "BLD-001396_R2"
+      },
+      "name": "Rainy Highland Highland Communal House",
+      "runtime": "assets/runtime/buildings/Highland_Communal_Houses_140.glb",
+      "status": "resolved"
+    },
+    "BLD-001397": {
+      "lod_nodes": {
+        "R0": "BLD-001397_R0",
+        "R1": "BLD-001397_R1",
+        "R2": "BLD-001397_R2"
+      },
+      "name": "Seismic Mountain Highland Communal House",
+      "runtime": "assets/runtime/buildings/Highland_Communal_Houses_140.glb",
+      "status": "resolved"
+    },
+    "BLD-001398": {
+      "lod_nodes": {
+        "R0": "BLD-001398_R0",
+        "R1": "BLD-001398_R1",
+        "R2": "BLD-001398_R2"
+      },
+      "name": "Volcanic Highland Highland Communal House",
+      "runtime": "assets/runtime/buildings/Highland_Communal_Houses_140.glb",
+      "status": "resolved"
+    },
+    "BLD-001399": {
+      "lod_nodes": {
+        "R0": "BLD-001399_R0",
+        "R1": "BLD-001399_R1",
+        "R2": "BLD-001399_R2"
+      },
+      "name": "Windy Pass Highland Communal House",
+      "runtime": "assets/runtime/buildings/Highland_Communal_Houses_140.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

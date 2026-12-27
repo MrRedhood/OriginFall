@@ -3,7 +3,8 @@ extends RefCounted
 ## Replaceable local construction authority. No Node, rendering, network or NPC simulation.
 ## Quantities are canonical abstract stock units; labor by explicitly allocated player crew.
 const SCHEMA := 1 # catalog and command schema
-const SAVE_SCHEMA := 2 # exact signed integer seed encoded as decimal string
+const SAVE_SCHEMA := 3 # cardinal orientation, exact signed decimal seed
+const CARDINAL_ORIENTATIONS := [0,90,180,270]
 const MAX_INSTANCES := 1024
 # Cartesian sphere buckets: maximum site half-diagonal 1415m + canopy 128m
 # < 4096m cell, so a 27-cell query is conservative across poles/date line.
@@ -98,8 +99,11 @@ func vegetation_occupation(lat:float,lon:float,radius:float)->String:
 					if dist>_radius(def)+radius:continue
 					var dl:=fposmod(lon-float(row.lon)+PI,TAU)-PI
 					var bearing:=atan2(sin(dl)*cos(lat),cos(float(row.lat))*sin(lat)-sin(float(row.lat))*cos(lat)*cos(dl))
-					var dx:=maxf(0.0,absf(dist*sin(bearing))-float(def.site_width_m)/2.0)
-					var dz:=maxf(0.0,absf(dist*cos(bearing))-float(def.site_depth_m)/2.0)
+					var quarter_turn:bool=int(row.orientation_deg) in [90,270]
+					var half_width:float=float(def.site_depth_m if quarter_turn else def.site_width_m)/2.0
+					var half_depth:float=float(def.site_width_m if quarter_turn else def.site_depth_m)/2.0
+					var dx:=maxf(0.0,absf(dist*sin(bearing))-half_width)
+					var dz:=maxf(0.0,absf(dist*cos(bearing))-half_depth)
 					if dx*dx+dz*dz<=radius*radius and (blocker.is_empty() or str(id)<blocker):blocker=str(id)
 	return blocker
 
@@ -159,6 +163,15 @@ func _result(ok:bool, reason:String="", extra:Dictionary={})->Dictionary:
 
 func _coord_valid(lat:float,lon:float)->bool:return is_finite(lat) and is_finite(lon) and absf(lat)<=PI/2 and lon>=-PI and lon<=PI
 func _radius(d:Dictionary)->float:return sqrt(float(d.site_width_m)*float(d.site_width_m)+float(d.site_depth_m)*float(d.site_depth_m))/2.0
+
+func valid_orientation(value:Variant)->bool:
+	return _whole(value) and int(value) in CARDINAL_ORIENTATIONS
+
+func _site_dimensions(d:Dictionary,orientation_deg:int)->Array:
+	# Width lies east-west in the authored default; depth lies north-south.
+	# Cardinal turns preserve the existing conservative terrain/spacing radius.
+	var dims:Array=[float(d.site_depth_m),float(d.site_width_m)] if orientation_deg in [90,270] else [float(d.site_width_m),float(d.site_depth_m)]
+	return dims
 func _missing(requirements:Dictionary)->Dictionary:
 	var lacking:Dictionary={}
 	for k in requirements:
@@ -166,10 +179,12 @@ func _missing(requirements:Dictionary)->Dictionary:
 		if deficit>0:lacking[k]=deficit
 	return lacking
 
-func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:String="Stone Age")->Dictionary:
+func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:String="Stone Age",orientation_deg:Variant=0)->Dictionary:
+	if not valid_orientation(orientation_deg):return _result(false,"invalid_orientation",{"result":"prohibited","blockers":["invalid_orientation"]})
 	if not _defs.has(definition_id) or _world==null or not _coord_valid(lat,lon) or day<0 or day>SAFE_NUMBER:
 		return _result(false,"invalid_definition_or_location",{"result":"prohibited","blockers":["invalid_definition_or_location"]})
 	var d:Dictionary=_defs[definition_id]
+	var dims:=_site_dimensions(d,int(orientation_deg))
 	var radius:=_radius(d)
 	var site:Dictionary=_world.assess_site(lat,lon,radius*2.0,day)
 	var sample:Dictionary=_world.sample(lat,lon,day)
@@ -215,7 +230,7 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 		if float(_world.distance_m(lat,lon,float(a.lat),float(a.lon)))<radius+_radius(other)+1.0:
 			blockers.append("overlaps "+str(a.id));break
 	var decision:="prohibited" if not blockers.is_empty() else "conditional" if not cautions.is_empty() else "suitable"
-	var result:Dictionary={"result":decision,"blockers":blockers,"cautions":cautions,"slope_degrees":float(site.get("slope_degrees",0)),"submerged":bool(site.get("submerged",false)),"material_shortage":_missing(d.stages[0].materials),"height_m":float(sample.get("height",0.0)),"soil":str(site.get("soil","unknown")),"landform":str(site.get("landform","terrain")),"site_rule":d.site_rule}
+	var result:Dictionary={"result":decision,"blockers":blockers,"cautions":cautions,"slope_degrees":float(site.get("slope_degrees",0)),"submerged":bool(site.get("submerged",false)),"material_shortage":_missing(d.stages[0].materials),"height_m":float(sample.get("height",0.0)),"soil":str(site.get("soil","unknown")),"landform":str(site.get("landform","terrain")),"site_rule":d.site_rule,"orientation_deg":int(orientation_deg),"site_width_m":float(dims[0]),"site_depth_m":float(dims[1])}
 	if _site_clearance_required:
 		# Do not invite vegetation clearing where terrain, technology or occupied buildings already prohibit placement.
 		if decision=="prohibited":
@@ -223,7 +238,7 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 		else:
 			var assessment:Dictionary={"ok":false,"status":"unavailable","reason":"Authoritative vegetation source is not ready","obstruction_count":0,"obstructions":[]}
 			if _site_clearance.is_valid():
-				var raw=_site_clearance.call(lat,lon,float(d.site_width_m),float(d.site_depth_m),day)
+				var raw=_site_clearance.call(lat,lon,float(dims[0]),float(dims[1]),day)
 				if raw is Dictionary:assessment=raw
 			result["vegetation"]=assessment
 			if not bool(assessment.get("ok",false)):
@@ -247,17 +262,17 @@ func _sum_crew(except_id:String="")->int:
 		if k!=except_id and _records[k].status in ["planned","building","repairing"]:n+=int(_records[k].crew)
 	return n
 
-func place(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],accept_conditional:bool=false,era:String="Stone Age")->Dictionary:
+func place(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],accept_conditional:bool=false,era:String="Stone Age",orientation_deg:Variant=0)->Dictionary:
 	if pending_work() or day!=_day:return _result(false,"clock_busy_or_day_mismatch")
 	if not _valid_techs(techs):return _result(false,"invalid_technology_list")
 	if _records.size()>=MAX_INSTANCES:return _result(false,"building_record_capacity")
-	var s:=assess(definition_id,lat,lon,day,techs,era)
+	var s:=assess(definition_id,lat,lon,day,techs,era,orientation_deg)
 	if not s.ok:return s
 	if s.result=="conditional" and not accept_conditional:return _result(false,"conditional_site_requires_confirmation",{"assessment":s})
 	_serial+=1
 	var id:="BUILD-%08d"%_serial
 	var d:Dictionary=_defs[definition_id]
-	_records[id]={"id":id,"definition_id":definition_id,"lat":lat,"lon":lon,"height_m":s.height_m,"created_day":_day,"last_day":_day,"status":"planned","stage_index":0,"stage_labor":0,"crew":mini(1,maxi(0,_crew_total-_sum_crew())),"condition":MAX_CONDITION,"repair_serial":0,"repair_active":false,"repair_labor":0,"repair_log":[],"receipt":"","blocker":"","cancelled_stage":-1,"cancelled_receipt_status":"","site_conditional":s.result=="conditional","accepted_techs":techs.duplicate(),"construction_era":era}
+	_records[id]={"id":id,"definition_id":definition_id,"lat":lat,"lon":lon,"height_m":s.height_m,"created_day":_day,"last_day":_day,"status":"planned","stage_index":0,"stage_labor":0,"crew":mini(1,maxi(0,_crew_total-_sum_crew())),"condition":MAX_CONDITION,"repair_serial":0,"repair_active":false,"repair_labor":0,"repair_log":[],"receipt":"","blocker":"","cancelled_stage":-1,"cancelled_receipt_status":"","site_conditional":s.result=="conditional","orientation_deg":int(orientation_deg),"accepted_techs":techs.duplicate(),"construction_era":era}
 	_index_occupation(id)
 	return _result(true,"",{"instance":get_instance(id),"assessment":s})
 
@@ -284,7 +299,7 @@ func building_view_rows()->Array:
 	var out:Array=[]
 	for r in _records.values():
 		if r.status=="cancelled":continue
-		out.append({"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"lat":float(r.lat),"lon":float(r.lon),"height_m":float(r.height_m)})
+		out.append({"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"lat":float(r.lat),"lon":float(r.lon),"height_m":float(r.height_m),"orientation_deg":int(r.orientation_deg)})
 	return out
 
 func set_crew(id:String,count:int)->Dictionary:
@@ -500,7 +515,7 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 	return true
 
 func _save_seed_matches(value,version:int)->bool:
-	if version==SAVE_SCHEMA:
+	if version>=2:
 		return value is String and value.length()<=20 and value.is_valid_int() and str(value.to_int())==value and value.to_int()==_world_seed
 	# Version 1 used JSON numbers. Reject every legacy value that could have
 	# been rounded during serialization/parsing, including values beyond 2^53-1.
@@ -512,7 +527,7 @@ func _save_seed_matches(value,version:int)->bool:
 func restore(data:Dictionary)->bool:
 	# Validate incoming building state and existing production escrow without changing either.
 	# Caller must configure same world and restore production before construction.
-	if _world==null or _stock==null or not _whole(data.get("schema_version",null)) or int(data.schema_version) not in [1,SAVE_SCHEMA]:return false
+	if _world==null or _stock==null or not _whole(data.get("schema_version",null)) or int(data.schema_version) not in [1,2,SAVE_SCHEMA]:return false
 	var incoming_fingerprint:=str(data.get("catalog_fingerprint",""))
 	var predecessor_ids:Dictionary={}
 	if incoming_fingerprint!=catalog_fingerprint():
@@ -529,7 +544,10 @@ func restore(data:Dictionary)->bool:
 	for r in data.buildings:
 		if not r is Dictionary or not _valid_record(r,day,int(data.serial)) or records.has(r.id):return false
 		if not predecessor_ids.is_empty() and not predecessor_ids.has(r.definition_id):return false
+		var orientation:Variant=r.get("orientation_deg",0)
+		if not valid_orientation(orientation) or (int(data.schema_version)==SAVE_SCHEMA and not r.has("orientation_deg")) or (int(data.schema_version)<SAVE_SCHEMA and int(orientation)!=0):return false
 		var copy:Dictionary=r.duplicate(true)
+		copy["orientation_deg"]=int(orientation)
 		for key in ["created_day","last_day","stage_index","stage_labor","crew","condition","repair_serial","repair_labor","cancelled_stage"]:copy[key]=int(copy[key])
 		for key in ["lat","lon","height_m"]:copy[key]=float(copy[key])
 		for event in copy.repair_log:event.serial=int(event.serial);event.day=int(event.day)
@@ -673,7 +691,7 @@ func execute_command(cmd:Dictionary)->Dictionary:
 	match str(cmd.get("action","")):
 		"place":
 			if not _valid_techs(cmd.get("techs",null)) or not cmd.get("accept_conditional",false) is bool or not cmd.get("definition_id",null) is String or not cmd.get("era","Stone Age") is String or not _whole(cmd.get("day",null)) or not (cmd.get("lat",null) is int or cmd.get("lat",null) is float) or not (cmd.get("lon",null) is int or cmd.get("lon",null) is float):return _result(false,"invalid_command")
-			return place(str(cmd.get("definition_id","")),float(cmd.lat),float(cmd.lon),int(cmd.day),cmd.techs,bool(cmd.get("accept_conditional",false)),str(cmd.get("era","Stone Age")))
+			return place(str(cmd.get("definition_id","")),float(cmd.lat),float(cmd.lon),int(cmd.day),cmd.techs,bool(cmd.get("accept_conditional",false)),str(cmd.get("era","Stone Age")),cmd.get("orientation_deg",0))
 		"set_crew":
 			if not _whole(cmd.get("workers",null)):return _result(false,"invalid_command")
 			return set_crew(str(cmd.get("instance_id","")),int(cmd.workers))

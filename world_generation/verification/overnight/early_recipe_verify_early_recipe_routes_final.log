@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+EARLY_ROUTE_QA checks=57 failures=0 whole_reeds=21 twigs=10 stock={ "alluvial_clay": 17, "common_reed": 1, "oak_branch": 2, "oak_log": 230, "river_gravel": 10, "river_pebble": 3, "green_firewood": 8, "common_reed_fiber": 3, "common_reed_thatch": 9 } loss=10

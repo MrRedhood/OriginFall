@@ -876,13 +876,23 @@ func advance_to(target_tick:int,budget:int)->Dictionary:
 			pending.clear();cursor=0;tick+=1
 	return {"tick":tick,"work":work,"pending":pending.size()-cursor}
 
-func visible_snapshots(lat:float,lon:float,radius_m:float=450.0,limit:int=24)->Array[Dictionary]:
+## Legacy full value copies are retained for compatibility. The visual host
+## uses the same selection/action logic but projects only the necessary
+## scalars, so private simulation state and nested care/lifecycle records
+## never leave the owner through the render path.
+func visible_snapshots(lat:float,lon:float,radius_m:float=450.0,limit:int=24,render_only:bool=false)->Array[Dictionary]:
 	var result:Array[Dictionary]=[]
 	var a:={"id":"","lat":lat,"lon":lon}
 	for row in _nearby(a,minf(radius_m,650)):
 		var entity:Dictionary=entities[row.id]
 		if not entity.alive and entity.carcass_remaining<=0:continue
-		var copy:Dictionary=entity.duplicate(true)
+		var copy:Dictionary={}
+		if render_only:
+			copy={"id":str(entity.id),"lat":float(entity.lat),"lon":float(entity.lon),"bearing":float(entity.bearing),
+				"action":str(entity.action),"life_stage":str(entity.life_stage),"age_days":int(entity.get("age_days",0)),
+				"health":int(entity.get("health",0)),"represented_count":int(entity.get("represented_count",1)),
+				"visual_domain":str(profiles.get(entity.species_id,{}).get("domain",""))}
+		else:copy=entity.duplicate(true)
 		copy.species_id=entity.model_id # exact visual asset, not taxon ID
 		copy.taxon_model_id=entity.species_id
 		var life:Dictionary=entity.get("lifecycle",{})

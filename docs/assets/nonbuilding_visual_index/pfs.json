@@ -1,0 +1,1963 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "PFS-000001": {
+   "id": "PFS-000001",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000001_R0"
+    ],
+    "R1": [
+     "PFS-000001_R1"
+    ],
+    "R2": [
+     "PFS-000001_R2"
+    ]
+   },
+   "name": "Apple harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000002": {
+   "id": "PFS-000002",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000002_R0"
+    ],
+    "R1": [
+     "PFS-000002_R1"
+    ],
+    "R2": [
+     "PFS-000002_R2"
+    ]
+   },
+   "name": "Pear harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000003": {
+   "id": "PFS-000003",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000003_R0"
+    ],
+    "R1": [
+     "PFS-000003_R1"
+    ],
+    "R2": [
+     "PFS-000003_R2"
+    ]
+   },
+   "name": "Blackberry harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000004": {
+   "id": "PFS-000004",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000004_R0"
+    ],
+    "R1": [
+     "PFS-000004_R1"
+    ],
+    "R2": [
+     "PFS-000004_R2"
+    ]
+   },
+   "name": "Blueberry harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000005": {
+   "id": "PFS-000005",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000005_R0"
+    ],
+    "R1": [
+     "PFS-000005_R1"
+    ],
+    "R2": [
+     "PFS-000005_R2"
+    ]
+   },
+   "name": "Strawberry harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000006": {
+   "id": "PFS-000006",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000006_R0"
+    ],
+    "R1": [
+     "PFS-000006_R1"
+    ],
+    "R2": [
+     "PFS-000006_R2"
+    ]
+   },
+   "name": "Fig harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000007": {
+   "id": "PFS-000007",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000007_R0"
+    ],
+    "R1": [
+     "PFS-000007_R1"
+    ],
+    "R2": [
+     "PFS-000007_R2"
+    ]
+   },
+   "name": "Baobab pod harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000008": {
+   "id": "PFS-000008",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000008_R0"
+    ],
+    "R1": [
+     "PFS-000008_R1"
+    ],
+    "R2": [
+     "PFS-000008_R2"
+    ]
+   },
+   "name": "Tamarind pod harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000009": {
+   "id": "PFS-000009",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000009_R0"
+    ],
+    "R1": [
+     "PFS-000009_R1"
+    ],
+    "R2": [
+     "PFS-000009_R2"
+    ]
+   },
+   "name": "Mango harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000010": {
+   "id": "PFS-000010",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000010_R0"
+    ],
+    "R1": [
+     "PFS-000010_R1"
+    ],
+    "R2": [
+     "PFS-000010_R2"
+    ]
+   },
+   "name": "Breadfruit harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000011": {
+   "id": "PFS-000011",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000011_R0"
+    ],
+    "R1": [
+     "PFS-000011_R1"
+    ],
+    "R2": [
+     "PFS-000011_R2"
+    ]
+   },
+   "name": "Jackfruit harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000012": {
+   "id": "PFS-000012",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000012_R0"
+    ],
+    "R1": [
+     "PFS-000012_R1"
+    ],
+    "R2": [
+     "PFS-000012_R2"
+    ]
+   },
+   "name": "Guava harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000013": {
+   "id": "PFS-000013",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000013_R0"
+    ],
+    "R1": [
+     "PFS-000013_R1"
+    ],
+    "R2": [
+     "PFS-000013_R2"
+    ]
+   },
+   "name": "Passion fruit harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000014": {
+   "id": "PFS-000014",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000014_R0"
+    ],
+    "R1": [
+     "PFS-000014_R1"
+    ],
+    "R2": [
+     "PFS-000014_R2"
+    ]
+   },
+   "name": "Prickly pear harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000015": {
+   "id": "PFS-000015",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000015_R0"
+    ],
+    "R1": [
+     "PFS-000015_R1"
+    ],
+    "R2": [
+     "PFS-000015_R2"
+    ]
+   },
+   "name": "Peach harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000016": {
+   "id": "PFS-000016",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000016_R0"
+    ],
+    "R1": [
+     "PFS-000016_R1"
+    ],
+    "R2": [
+     "PFS-000016_R2"
+    ]
+   },
+   "name": "Cherry harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000017": {
+   "id": "PFS-000017",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000017_R0"
+    ],
+    "R1": [
+     "PFS-000017_R1"
+    ],
+    "R2": [
+     "PFS-000017_R2"
+    ]
+   },
+   "name": "Olive harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000018": {
+   "id": "PFS-000018",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000018_R0"
+    ],
+    "R1": [
+     "PFS-000018_R1"
+    ],
+    "R2": [
+     "PFS-000018_R2"
+    ]
+   },
+   "name": "Date fruit harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000019": {
+   "id": "PFS-000019",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000019_R0"
+    ],
+    "R1": [
+     "PFS-000019_R1"
+    ],
+    "R2": [
+     "PFS-000019_R2"
+    ]
+   },
+   "name": "Banana fruit bunch",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000020": {
+   "id": "PFS-000020",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000020_R0"
+    ],
+    "R1": [
+     "PFS-000020_R1"
+    ],
+    "R2": [
+     "PFS-000020_R2"
+    ]
+   },
+   "name": "Orange harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_001_020.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000021": {
+   "id": "PFS-000021",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000021_R0"
+    ],
+    "R1": [
+     "PFS-000021_R1"
+    ],
+    "R2": [
+     "PFS-000021_R2"
+    ]
+   },
+   "name": "Lemon harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000022": {
+   "id": "PFS-000022",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000022_R0"
+    ],
+    "R1": [
+     "PFS-000022_R1"
+    ],
+    "R2": [
+     "PFS-000022_R2"
+    ]
+   },
+   "name": "Grape bunch harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000023": {
+   "id": "PFS-000023",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000023_R0"
+    ],
+    "R1": [
+     "PFS-000023_R1"
+    ],
+    "R2": [
+     "PFS-000023_R2"
+    ]
+   },
+   "name": "Pomegranate harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000024": {
+   "id": "PFS-000024",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000024_R0"
+    ],
+    "R1": [
+     "PFS-000024_R1"
+    ],
+    "R2": [
+     "PFS-000024_R2"
+    ]
+   },
+   "name": "Pineapple harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000025": {
+   "id": "PFS-000025",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000025_R0"
+    ],
+    "R1": [
+     "PFS-000025_R1"
+    ],
+    "R2": [
+     "PFS-000025_R2"
+    ]
+   },
+   "name": "Cocoa bean stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000026": {
+   "id": "PFS-000026",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000026_R0"
+    ],
+    "R1": [
+     "PFS-000026_R1"
+    ],
+    "R2": [
+     "PFS-000026_R2"
+    ]
+   },
+   "name": "Coffee cherry harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000027": {
+   "id": "PFS-000027",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000027_R0"
+    ],
+    "R1": [
+     "PFS-000027_R1"
+    ],
+    "R2": [
+     "PFS-000027_R2"
+    ]
+   },
+   "name": "Tea leaf harvested stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000028": {
+   "id": "PFS-000028",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000028_R0"
+    ],
+    "R1": [
+     "PFS-000028_R1"
+    ],
+    "R2": [
+     "PFS-000028_R2"
+    ]
+   },
+   "name": "Coconut harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000029": {
+   "id": "PFS-000029",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000029_R0"
+    ],
+    "R1": [
+     "PFS-000029_R1"
+    ],
+    "R2": [
+     "PFS-000029_R2"
+    ]
+   },
+   "name": "Hazelnut stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000030": {
+   "id": "PFS-000030",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000030_R0"
+    ],
+    "R1": [
+     "PFS-000030_R1"
+    ],
+    "R2": [
+     "PFS-000030_R2"
+    ]
+   },
+   "name": "Chestnut stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000031": {
+   "id": "PFS-000031",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000031_R0"
+    ],
+    "R1": [
+     "PFS-000031_R1"
+    ],
+    "R2": [
+     "PFS-000031_R2"
+    ]
+   },
+   "name": "Walnut stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000032": {
+   "id": "PFS-000032",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000032_R0"
+    ],
+    "R1": [
+     "PFS-000032_R1"
+    ],
+    "R2": [
+     "PFS-000032_R2"
+    ]
+   },
+   "name": "Pine nut stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000033": {
+   "id": "PFS-000033",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000033_R0"
+    ],
+    "R1": [
+     "PFS-000033_R1"
+    ],
+    "R2": [
+     "PFS-000033_R2"
+    ]
+   },
+   "name": "Pecan stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000034": {
+   "id": "PFS-000034",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000034_R0"
+    ],
+    "R1": [
+     "PFS-000034_R1"
+    ],
+    "R2": [
+     "PFS-000034_R2"
+    ]
+   },
+   "name": "Cashew nut stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000035": {
+   "id": "PFS-000035",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000035_R0"
+    ],
+    "R1": [
+     "PFS-000035_R1"
+    ],
+    "R2": [
+     "PFS-000035_R2"
+    ]
+   },
+   "name": "Brazil nut stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000036": {
+   "id": "PFS-000036",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000036_R0"
+    ],
+    "R1": [
+     "PFS-000036_R1"
+    ],
+    "R2": [
+     "PFS-000036_R2"
+    ]
+   },
+   "name": "Harvested chanterelle mushrooms",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000037": {
+   "id": "PFS-000037",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000037_R0"
+    ],
+    "R1": [
+     "PFS-000037_R1"
+    ],
+    "R2": [
+     "PFS-000037_R2"
+    ]
+   },
+   "name": "Harvested porcini mushrooms",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000038": {
+   "id": "PFS-000038",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000038_R0"
+    ],
+    "R1": [
+     "PFS-000038_R1"
+    ],
+    "R2": [
+     "PFS-000038_R2"
+    ]
+   },
+   "name": "Harvested morel mushrooms",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000039": {
+   "id": "PFS-000039",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000039_R0"
+    ],
+    "R1": [
+     "PFS-000039_R1"
+    ],
+    "R2": [
+     "PFS-000039_R2"
+    ]
+   },
+   "name": "Harvested oyster mushrooms",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000040": {
+   "id": "PFS-000040",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000040_R0"
+    ],
+    "R1": [
+     "PFS-000040_R1"
+    ],
+    "R2": [
+     "PFS-000040_R2"
+    ]
+   },
+   "name": "Harvested shiitake mushrooms",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_021_040.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000041": {
+   "id": "PFS-000041",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000041_R0"
+    ],
+    "R1": [
+     "PFS-000041_R1"
+    ],
+    "R2": [
+     "PFS-000041_R2"
+    ]
+   },
+   "name": "Harvested lion’s mane mushrooms",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000042": {
+   "id": "PFS-000042",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000042_R0"
+    ],
+    "R1": [
+     "PFS-000042_R1"
+    ],
+    "R2": [
+     "PFS-000042_R2"
+    ]
+   },
+   "name": "Sweet potato root harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000043": {
+   "id": "PFS-000043",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000043_R0"
+    ],
+    "R1": [
+     "PFS-000043_R1"
+    ],
+    "R2": [
+     "PFS-000043_R2"
+    ]
+   },
+   "name": "Cassava root harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000044": {
+   "id": "PFS-000044",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000044_R0"
+    ],
+    "R1": [
+     "PFS-000044_R1"
+    ],
+    "R2": [
+     "PFS-000044_R2"
+    ]
+   },
+   "name": "Yam tuber harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000045": {
+   "id": "PFS-000045",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000045_R0"
+    ],
+    "R1": [
+     "PFS-000045_R1"
+    ],
+    "R2": [
+     "PFS-000045_R2"
+    ]
+   },
+   "name": "Carrot root harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000046": {
+   "id": "PFS-000046",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000046_R0"
+    ],
+    "R1": [
+     "PFS-000046_R1"
+    ],
+    "R2": [
+     "PFS-000046_R2"
+    ]
+   },
+   "name": "Turnip root harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000047": {
+   "id": "PFS-000047",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000047_R0"
+    ],
+    "R1": [
+     "PFS-000047_R1"
+    ],
+    "R2": [
+     "PFS-000047_R2"
+    ]
+   },
+   "name": "Beetroot harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000048": {
+   "id": "PFS-000048",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000048_R0"
+    ],
+    "R1": [
+     "PFS-000048_R1"
+    ],
+    "R2": [
+     "PFS-000048_R2"
+    ]
+   },
+   "name": "Parsnip root harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000049": {
+   "id": "PFS-000049",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000049_R0"
+    ],
+    "R1": [
+     "PFS-000049_R1"
+    ],
+    "R2": [
+     "PFS-000049_R2"
+    ]
+   },
+   "name": "Radish harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000050": {
+   "id": "PFS-000050",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000050_R0"
+    ],
+    "R1": [
+     "PFS-000050_R1"
+    ],
+    "R2": [
+     "PFS-000050_R2"
+    ]
+   },
+   "name": "Onion bulb harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000051": {
+   "id": "PFS-000051",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000051_R0"
+    ],
+    "R1": [
+     "PFS-000051_R1"
+    ],
+    "R2": [
+     "PFS-000051_R2"
+    ]
+   },
+   "name": "Leek harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000052": {
+   "id": "PFS-000052",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000052_R0"
+    ],
+    "R1": [
+     "PFS-000052_R1"
+    ],
+    "R2": [
+     "PFS-000052_R2"
+    ]
+   },
+   "name": "Cabbage head harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000053": {
+   "id": "PFS-000053",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000053_R0"
+    ],
+    "R1": [
+     "PFS-000053_R1"
+    ],
+    "R2": [
+     "PFS-000053_R2"
+    ]
+   },
+   "name": "Lettuce head harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000054": {
+   "id": "PFS-000054",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000054_R0"
+    ],
+    "R1": [
+     "PFS-000054_R1"
+    ],
+    "R2": [
+     "PFS-000054_R2"
+    ]
+   },
+   "name": "Cucumber fruit harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000055": {
+   "id": "PFS-000055",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000055_R0"
+    ],
+    "R1": [
+     "PFS-000055_R1"
+    ],
+    "R2": [
+     "PFS-000055_R2"
+    ]
+   },
+   "name": "Pumpkin harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000056": {
+   "id": "PFS-000056",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000056_R0"
+    ],
+    "R1": [
+     "PFS-000056_R1"
+    ],
+    "R2": [
+     "PFS-000056_R2"
+    ]
+   },
+   "name": "Squash harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000057": {
+   "id": "PFS-000057",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000057_R0"
+    ],
+    "R1": [
+     "PFS-000057_R1"
+    ],
+    "R2": [
+     "PFS-000057_R2"
+    ]
+   },
+   "name": "Tomato fruit harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000058": {
+   "id": "PFS-000058",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000058_R0"
+    ],
+    "R1": [
+     "PFS-000058_R1"
+    ],
+    "R2": [
+     "PFS-000058_R2"
+    ]
+   },
+   "name": "Eggplant harvest stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000059": {
+   "id": "PFS-000059",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000059_R0"
+    ],
+    "R1": [
+     "PFS-000059_R1"
+    ],
+    "R2": [
+     "PFS-000059_R2"
+    ]
+   },
+   "name": "Okra pod harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000060": {
+   "id": "PFS-000060",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000060_R0"
+    ],
+    "R1": [
+     "PFS-000060_R1"
+    ],
+    "R2": [
+     "PFS-000060_R2"
+    ]
+   },
+   "name": "Spinach leaf harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_041_060.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000061": {
+   "id": "PFS-000061",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000061_R0"
+    ],
+    "R1": [
+     "PFS-000061_R1"
+    ],
+    "R2": [
+     "PFS-000061_R2"
+    ]
+   },
+   "name": "Sugarcane harvested cane bundle",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000062": {
+   "id": "PFS-000062",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000062_R0"
+    ],
+    "R1": [
+     "PFS-000062_R1"
+    ],
+    "R2": [
+     "PFS-000062_R2"
+    ]
+   },
+   "name": "Sugar beet root harvest",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000063": {
+   "id": "PFS-000063",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000063_R0"
+    ],
+    "R1": [
+     "PFS-000063_R1"
+    ],
+    "R2": [
+     "PFS-000063_R2"
+    ]
+   },
+   "name": "Wheat flour stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000064": {
+   "id": "PFS-000064",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000064_R0"
+    ],
+    "R1": [
+     "PFS-000064_R1"
+    ],
+    "R2": [
+     "PFS-000064_R2"
+    ]
+   },
+   "name": "Wheat bran stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000065": {
+   "id": "PFS-000065",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000065_R0"
+    ],
+    "R1": [
+     "PFS-000065_R1"
+    ],
+    "R2": [
+     "PFS-000065_R2"
+    ]
+   },
+   "name": "Grain flake stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000066": {
+   "id": "PFS-000066",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000066_R0"
+    ],
+    "R1": [
+     "PFS-000066_R1"
+    ],
+    "R2": [
+     "PFS-000066_R2"
+    ]
+   },
+   "name": "Puffed grain stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000067": {
+   "id": "PFS-000067",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000067_R0"
+    ],
+    "R1": [
+     "PFS-000067_R1"
+    ],
+    "R2": [
+     "PFS-000067_R2"
+    ]
+   },
+   "name": "Sprouted grain food stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000068": {
+   "id": "PFS-000068",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000068_R0"
+    ],
+    "R1": [
+     "PFS-000068_R1"
+    ],
+    "R2": [
+     "PFS-000068_R2"
+    ]
+   },
+   "name": "Dry noodle bundle",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000069": {
+   "id": "PFS-000069",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000069_R0"
+    ],
+    "R1": [
+     "PFS-000069_R1"
+    ],
+    "R2": [
+     "PFS-000069_R2"
+    ]
+   },
+   "name": "Fresh noodle nests",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000070": {
+   "id": "PFS-000070",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000070_R0"
+    ],
+    "R1": [
+     "PFS-000070_R1"
+    ],
+    "R2": [
+     "PFS-000070_R2"
+    ]
+   },
+   "name": "Refined sugar crystals",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000071": {
+   "id": "PFS-000071",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000071_R0"
+    ],
+    "R1": [
+     "PFS-000071_R1"
+    ],
+    "R2": [
+     "PFS-000071_R2"
+    ]
+   },
+   "name": "Molasses stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000072": {
+   "id": "PFS-000072",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000072_R0"
+    ],
+    "R1": [
+     "PFS-000072_R1"
+    ],
+    "R2": [
+     "PFS-000072_R2"
+    ]
+   },
+   "name": "Dried fruit stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000073": {
+   "id": "PFS-000073",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000073_R0"
+    ],
+    "R1": [
+     "PFS-000073_R1"
+    ],
+    "R2": [
+     "PFS-000073_R2"
+    ]
+   },
+   "name": "Fruit jam stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000074": {
+   "id": "PFS-000074",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000074_R0"
+    ],
+    "R1": [
+     "PFS-000074_R1"
+    ],
+    "R2": [
+     "PFS-000074_R2"
+    ]
+   },
+   "name": "Pickled vegetable stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000075": {
+   "id": "PFS-000075",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000075_R0"
+    ],
+    "R1": [
+     "PFS-000075_R1"
+    ],
+    "R2": [
+     "PFS-000075_R2"
+    ]
+   },
+   "name": "Canned bean stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000076": {
+   "id": "PFS-000076",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000076_R0"
+    ],
+    "R1": [
+     "PFS-000076_R1"
+    ],
+    "R2": [
+     "PFS-000076_R2"
+    ]
+   },
+   "name": "Canned fish stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000077": {
+   "id": "PFS-000077",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000077_R0"
+    ],
+    "R1": [
+     "PFS-000077_R1"
+    ],
+    "R2": [
+     "PFS-000077_R2"
+    ]
+   },
+   "name": "Edible oil bottle",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000078": {
+   "id": "PFS-000078",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000078_R0"
+    ],
+    "R1": [
+     "PFS-000078_R1"
+    ],
+    "R2": [
+     "PFS-000078_R2"
+    ]
+   },
+   "name": "Milk powder stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000079": {
+   "id": "PFS-000079",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000079_R0"
+    ],
+    "R1": [
+     "PFS-000079_R1"
+    ],
+    "R2": [
+     "PFS-000079_R2"
+    ]
+   },
+   "name": "Chocolate bar stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000080": {
+   "id": "PFS-000080",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000080_R0"
+    ],
+    "R1": [
+     "PFS-000080_R1"
+    ],
+    "R2": [
+     "PFS-000080_R2"
+    ]
+   },
+   "name": "Roasted coffee bean stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_061_080.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000081": {
+   "id": "PFS-000081",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000081_R0"
+    ],
+    "R1": [
+     "PFS-000081_R1"
+    ],
+    "R2": [
+     "PFS-000081_R2"
+    ]
+   },
+   "name": "Cheese wheel and wedge",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000082": {
+   "id": "PFS-000082",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000082_R0"
+    ],
+    "R1": [
+     "PFS-000082_R1"
+    ],
+    "R2": [
+     "PFS-000082_R2"
+    ]
+   },
+   "name": "Butter block stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000083": {
+   "id": "PFS-000083",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000083_R0"
+    ],
+    "R1": [
+     "PFS-000083_R1"
+    ],
+    "R2": [
+     "PFS-000083_R2"
+    ]
+   },
+   "name": "Honeycomb honey stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000084": {
+   "id": "PFS-000084",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000084_R0"
+    ],
+    "R1": [
+     "PFS-000084_R1"
+    ],
+    "R2": [
+     "PFS-000084_R2"
+    ]
+   },
+   "name": "Cow milk stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000085": {
+   "id": "PFS-000085",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000085_R0"
+    ],
+    "R1": [
+     "PFS-000085_R1"
+    ],
+    "R2": [
+     "PFS-000085_R2"
+    ]
+   },
+   "name": "Beef raw cut stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000086": {
+   "id": "PFS-000086",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000086_R0"
+    ],
+    "R1": [
+     "PFS-000086_R1"
+    ],
+    "R2": [
+     "PFS-000086_R2"
+    ]
+   },
+   "name": "Smoked beef stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000087": {
+   "id": "PFS-000087",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000087_R0"
+    ],
+    "R1": [
+     "PFS-000087_R1"
+    ],
+    "R2": [
+     "PFS-000087_R2"
+    ]
+   },
+   "name": "Meat jerky stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000088": {
+   "id": "PFS-000088",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000088_R0"
+    ],
+    "R1": [
+     "PFS-000088_R1"
+    ],
+    "R2": [
+     "PFS-000088_R2"
+    ]
+   },
+   "name": "Gelatin stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000089": {
+   "id": "PFS-000089",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000089_R0"
+    ],
+    "R1": [
+     "PFS-000089_R1"
+    ],
+    "R2": [
+     "PFS-000089_R2"
+    ]
+   },
+   "name": "Meat broth stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000090": {
+   "id": "PFS-000090",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000090_R0"
+    ],
+    "R1": [
+     "PFS-000090_R1"
+    ],
+    "R2": [
+     "PFS-000090_R2"
+    ]
+   },
+   "name": "Cod fillet stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000091": {
+   "id": "PFS-000091",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000091_R0"
+    ],
+    "R1": [
+     "PFS-000091_R1"
+    ],
+    "R2": [
+     "PFS-000091_R2"
+    ]
+   },
+   "name": "Salmon fillet stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000092": {
+   "id": "PFS-000092",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000092_R0"
+    ],
+    "R1": [
+     "PFS-000092_R1"
+    ],
+    "R2": [
+     "PFS-000092_R2"
+    ]
+   },
+   "name": "Dried split cod stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000093": {
+   "id": "PFS-000093",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000093_R0"
+    ],
+    "R1": [
+     "PFS-000093_R1"
+    ],
+    "R2": [
+     "PFS-000093_R2"
+    ]
+   },
+   "name": "Fish roe stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000094": {
+   "id": "PFS-000094",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000094_R0"
+    ],
+    "R1": [
+     "PFS-000094_R1"
+    ],
+    "R2": [
+     "PFS-000094_R2"
+    ]
+   },
+   "name": "Dried nori sheet stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000095": {
+   "id": "PFS-000095",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000095_R0"
+    ],
+    "R1": [
+     "PFS-000095_R1"
+    ],
+    "R2": [
+     "PFS-000095_R2"
+    ]
+   },
+   "name": "Harvested kelp bundle",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000096": {
+   "id": "PFS-000096",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000096_R0"
+    ],
+    "R1": [
+     "PFS-000096_R1"
+    ],
+    "R2": [
+     "PFS-000096_R2"
+    ]
+   },
+   "name": "Scallop food stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000097": {
+   "id": "PFS-000097",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000097_R0"
+    ],
+    "R1": [
+     "PFS-000097_R1"
+    ],
+    "R2": [
+     "PFS-000097_R2"
+    ]
+   },
+   "name": "Oyster food stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000098": {
+   "id": "PFS-000098",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000098_R0"
+    ],
+    "R1": [
+     "PFS-000098_R1"
+    ],
+    "R2": [
+     "PFS-000098_R2"
+    ]
+   },
+   "name": "Mussel food stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000099": {
+   "id": "PFS-000099",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000099_R0"
+    ],
+    "R1": [
+     "PFS-000099_R1"
+    ],
+    "R2": [
+     "PFS-000099_R2"
+    ]
+   },
+   "name": "Shrimp food stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000100": {
+   "id": "PFS-000100",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000100_R0"
+    ],
+    "R1": [
+     "PFS-000100_R1"
+    ],
+    "R2": [
+     "PFS-000100_R2"
+    ]
+   },
+   "name": "Lobster tail stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000101": {
+   "id": "PFS-000101",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000101_R0"
+    ],
+    "R1": [
+     "PFS-000101_R1"
+    ],
+    "R2": [
+     "PFS-000101_R2"
+    ]
+   },
+   "name": "Squid ring food stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000102": {
+   "id": "PFS-000102",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000102_R0"
+    ],
+    "R1": [
+     "PFS-000102_R1"
+    ],
+    "R2": [
+     "PFS-000102_R2"
+    ]
+   },
+   "name": "Crab meat food stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  },
+  "PFS-000103": {
+   "id": "PFS-000103",
+   "lod_nodes": {
+    "R0": [
+     "PFS-000103_R0"
+    ],
+    "R1": [
+     "PFS-000103_R1"
+    ],
+    "R2": [
+     "PFS-000103_R2"
+    ]
+   },
+   "name": "Clam food stock",
+   "pack": "assets/runtime/food_stocks/Priority_Ingredient_Stocks_081_103.glb",
+   "source_status": "docs/assets/priority_food_stocks_status.md",
+   "source_status_git_blob": "514ee4f6e10b7d98ccdbd2fdaff491b47c585621",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

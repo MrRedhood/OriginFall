@@ -1,0 +1,660 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "FOD-000003": {
+   "id": "FOD-000003",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000003_R0"
+    ],
+    "R1": [
+     "FOD-000003_R1"
+    ]
+   },
+   "name": "Earth oven",
+   "pack": "assets/runtime/food/Food_Exterior_Props_001.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000004": {
+   "id": "FOD-000004",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000004_R0"
+    ],
+    "R1": [
+     "FOD-000004_R1"
+    ]
+   },
+   "name": "Hot-stone boiling basket",
+   "pack": "assets/runtime/food/Food_Exterior_Props_001.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000005": {
+   "id": "FOD-000005",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000005_R0"
+    ],
+    "R1": [
+     "FOD-000005_R1"
+    ]
+   },
+   "name": "Clay cooking pot",
+   "pack": "assets/runtime/food/Food_Exterior_Props_001.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000006": {
+   "id": "FOD-000006",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000006_R0"
+    ],
+    "R1": [
+     "FOD-000006_R1"
+    ]
+   },
+   "name": "Stone grinding slab",
+   "pack": "assets/runtime/food/Food_Exterior_Props_001.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000007": {
+   "id": "FOD-000007",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000007_R0"
+    ],
+    "R1": [
+     "FOD-000007_R1"
+    ]
+   },
+   "name": "Hand quern",
+   "pack": "assets/runtime/food/Food_Exterior_Props_001.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000010": {
+   "id": "FOD-000010",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000010_R0"
+    ],
+    "R1": [
+     "FOD-000010_R1"
+    ]
+   },
+   "name": "Fermentation vessel",
+   "pack": "assets/runtime/food/Food_Exterior_Props_001.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000012": {
+   "id": "FOD-000012",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000012_R0"
+    ],
+    "R1": [
+     "FOD-000012_R1"
+    ]
+   },
+   "name": "Clay griddle",
+   "pack": "assets/runtime/food/Food_Exterior_Props_001.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000013": {
+   "id": "FOD-000013",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000013_R0"
+    ],
+    "R1": [
+     "FOD-000013_R1"
+    ]
+   },
+   "name": "Spit roasting frame",
+   "pack": "assets/runtime/food/Food_Exterior_Props_001.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000015": {
+   "id": "FOD-000015",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000015_R0"
+    ],
+    "R1": [
+     "FOD-000015_R1"
+    ]
+   },
+   "name": "Woven food basket",
+   "pack": "assets/runtime/food/Food_Exterior_Props_001.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000016": {
+   "id": "FOD-000016",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000016_R0"
+    ],
+    "R1": [
+     "FOD-000016_R1"
+    ]
+   },
+   "name": "Mortar and pestle",
+   "pack": "assets/runtime/food/Food_Exterior_Props_001.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000018": {
+   "id": "FOD-000018",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000018_R0"
+    ],
+    "R1": [
+     "FOD-000018_R1"
+    ]
+   },
+   "name": "Winnowing station",
+   "pack": "assets/runtime/food/Food_Exterior_Processing_002.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000025": {
+   "id": "FOD-000025",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000025_R0"
+    ],
+    "R1": [
+     "FOD-000025_R1"
+    ]
+   },
+   "name": "Oilseed hand press",
+   "pack": "assets/runtime/food/Food_Exterior_Processing_002.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000027": {
+   "id": "FOD-000027",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000027_R0"
+    ],
+    "R1": [
+     "FOD-000027_R1"
+    ]
+   },
+   "name": "Sugarcane crusher",
+   "pack": "assets/runtime/food/Food_Exterior_Processing_002.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000029": {
+   "id": "FOD-000029",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000029_R0"
+    ],
+    "R1": [
+     "FOD-000029_R1"
+    ]
+   },
+   "name": "Salt evaporation pans",
+   "pack": "assets/runtime/food/Food_Exterior_Processing_002.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000033": {
+   "id": "FOD-000033",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000033_R0"
+    ],
+    "R1": [
+     "FOD-000033_R1"
+    ]
+   },
+   "name": "Fruit grading station",
+   "pack": "assets/runtime/food/Food_Exterior_Processing_002.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000034": {
+   "id": "FOD-000034",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000034_R0"
+    ],
+    "R1": [
+     "FOD-000034_R1"
+    ]
+   },
+   "name": "Vegetable washing line",
+   "pack": "assets/runtime/food/Food_Exterior_Processing_002.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000037": {
+   "id": "FOD-000037",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000037_R0"
+    ],
+    "R1": [
+     "FOD-000037_R1"
+    ]
+   },
+   "name": "Butchery block",
+   "pack": "assets/runtime/food/Food_Exterior_Processing_002.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000046": {
+   "id": "FOD-000046",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000046_R0"
+    ],
+    "R1": [
+     "FOD-000046_R1"
+    ]
+   },
+   "name": "Shellfish purification facility",
+   "pack": "assets/runtime/food/Food_Exterior_Processing_002.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000048": {
+   "id": "FOD-000048",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000048_R0"
+    ],
+    "R1": [
+     "FOD-000048_R1"
+    ]
+   },
+   "name": "Milk cooling station",
+   "pack": "assets/runtime/food/Food_Exterior_Processing_002.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000053": {
+   "id": "FOD-000053",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000053_R0"
+    ],
+    "R1": [
+     "FOD-000053_R1"
+    ]
+   },
+   "name": "Egg washing and grading station",
+   "pack": "assets/runtime/food/Food_Exterior_Processing_002.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000082": {
+   "id": "FOD-000082",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000082_R0"
+    ],
+    "R1": [
+     "FOD-000082_R1"
+    ]
+   },
+   "name": "Refrigerated transport container",
+   "pack": "assets/runtime/food/Food_Storage_Service_Objects_003.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000090": {
+   "id": "FOD-000090",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000090_R0"
+    ],
+    "R1": [
+     "FOD-000090_R1"
+    ]
+   },
+   "name": "Smart food-storage module",
+   "pack": "assets/runtime/food/Food_Storage_Service_Objects_003.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000094": {
+   "id": "FOD-000094",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000094_R0"
+    ],
+    "R1": [
+     "FOD-000094_R1"
+    ]
+   },
+   "name": "Street-food stall",
+   "pack": "assets/runtime/food/Food_Storage_Service_Objects_003.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000099": {
+   "id": "FOD-000099",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000099_R0"
+    ],
+    "R1": [
+     "FOD-000099_R1"
+    ]
+   },
+   "name": "Military field kitchen",
+   "pack": "assets/runtime/food/Food_Storage_Service_Objects_003.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000109": {
+   "id": "FOD-000109",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000109_R0"
+    ],
+    "R1": [
+     "FOD-000109_R1"
+    ]
+   },
+   "name": "Cast-iron cooking pan",
+   "pack": "assets/runtime/food/Food_Storage_Service_Objects_003.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000110": {
+   "id": "FOD-000110",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000110_R0"
+    ],
+    "R1": [
+     "FOD-000110_R1"
+    ]
+   },
+   "name": "Covered stew cauldron",
+   "pack": "assets/runtime/food/Food_Storage_Service_Objects_003.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000111": {
+   "id": "FOD-000111",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000111_R0"
+    ],
+    "R1": [
+     "FOD-000111_R1"
+    ]
+   },
+   "name": "Bread kneading table",
+   "pack": "assets/runtime/food/Food_Storage_Service_Objects_003.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000112": {
+   "id": "FOD-000112",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000112_R0"
+    ],
+    "R1": [
+     "FOD-000112_R1"
+    ]
+   },
+   "name": "Hand-cranked dough mixer",
+   "pack": "assets/runtime/food/Food_Storage_Service_Objects_003.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000113": {
+   "id": "FOD-000113",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000113_R0"
+    ],
+    "R1": [
+     "FOD-000113_R1"
+    ]
+   },
+   "name": "Mechanical grain grinder",
+   "pack": "assets/runtime/food/Food_Storage_Service_Objects_003.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000114": {
+   "id": "FOD-000114",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000114_R0"
+    ],
+    "R1": [
+     "FOD-000114_R1"
+    ]
+   },
+   "name": "Pressure cooking vessel",
+   "pack": "assets/runtime/food/Food_Storage_Service_Objects_003.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000117": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/FOD-000117"
+   },
+   "id": "FOD-000117",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000117_R0_MAIN"
+    ],
+    "R1": [
+     "FOD-000117_R1_MAIN"
+    ],
+    "R2": [
+     "FOD-000117_R2_MAIN"
+    ]
+   },
+   "name": "Induction cooker",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000119": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/FOD-000119"
+   },
+   "id": "FOD-000119",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000119_R0_MAIN"
+    ],
+    "R1": [
+     "FOD-000119_R1_MAIN"
+    ],
+    "R2": [
+     "FOD-000119_R2_MAIN"
+    ]
+   },
+   "name": "Microwave oven",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000120": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/FOD-000120"
+   },
+   "id": "FOD-000120",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000120_R0_MAIN"
+    ],
+    "R1": [
+     "FOD-000120_R1_MAIN"
+    ],
+    "R2": [
+     "FOD-000120_R2_MAIN"
+    ]
+   },
+   "name": "Electric rice cooker",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000121": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/FOD-000121"
+   },
+   "id": "FOD-000121",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000121_R0_MAIN"
+    ],
+    "R1": [
+     "FOD-000121_R1_MAIN"
+    ],
+    "R2": [
+     "FOD-000121_R2_MAIN"
+    ]
+   },
+   "name": "Food processor",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000122": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/FOD-000122"
+   },
+   "id": "FOD-000122",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000122_R0_MAIN"
+    ],
+    "R1": [
+     "FOD-000122_R1_MAIN"
+    ],
+    "R2": [
+     "FOD-000122_R2_MAIN"
+    ]
+   },
+   "name": "Electric blender",
+   "pack": "assets/runtime/advanced/Civilian_Utility_Appliances_001.glb",
+   "source_status": "docs/assets/civilian_utility_appliances_001_status.md",
+   "source_status_git_blob": "6f465d55189325c67ae840e1fd02bc43325f99a0",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000125": {
+   "id": "FOD-000125",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000125_R0"
+    ],
+    "R1": [
+     "FOD-000125_R1"
+    ]
+   },
+   "name": "Refrigerated display counter",
+   "pack": "assets/runtime/food/Food_Public_Service_004.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000132": {
+   "id": "FOD-000132",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000132_R0"
+    ],
+    "R1": [
+     "FOD-000132_R1"
+    ]
+   },
+   "name": "Fruit juice press",
+   "pack": "assets/runtime/food/Food_Public_Service_004.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000136": {
+   "id": "FOD-000136",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000136_R0"
+    ],
+    "R1": [
+     "FOD-000136_R1"
+    ]
+   },
+   "name": "Public drinking-water fountain",
+   "pack": "assets/runtime/food/Food_Public_Service_004.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  },
+  "FOD-000147": {
+   "id": "FOD-000147",
+   "lod_nodes": {
+    "R0": [
+     "FOD-000147_R0"
+    ],
+    "R1": [
+     "FOD-000147_R1"
+    ]
+   },
+   "name": "Solar thermal community kitchen",
+   "pack": "assets/runtime/food/Food_Public_Service_004.glb",
+   "source_status": "docs/assets/food_status.md",
+   "source_status_git_blob": "0081414fb0b49abe1ae1bf132ba2b218b5d7f07e",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

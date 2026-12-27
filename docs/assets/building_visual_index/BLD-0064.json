@@ -1,0 +1,69 @@
+{
+  "packs": {
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_002_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_002_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    },
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_003_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_003_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    }
+  },
+  "records": {
+    "BLD-006411": {
+      "lod_nodes": {
+        "R0": "BLD-006411_R0",
+        "R1": "BLD-006411_R1",
+        "R2": "BLD-006411_R2"
+      },
+      "name": "Sand filtration waterworks",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-006451": {
+      "lod_nodes": {
+        "R0": "BLD-006451_R0",
+        "R1": "BLD-006451_R1",
+        "R2": "BLD-006451_R2"
+      },
+      "name": "Reed-bed water treatment wetland",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006471": {
+      "lod_nodes": {
+        "R0": "BLD-006471_R0",
+        "R1": "BLD-006471_R1",
+        "R2": "BLD-006471_R2"
+      },
+      "name": "Nutrient recovery facility exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006476": {
+      "lod_nodes": {
+        "R0": "BLD-006476_R0",
+        "R1": "BLD-006476_R1",
+        "R2": "BLD-006476_R2"
+      },
+      "name": "Closed-loop water reclamation plant exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006496": {
+      "lod_nodes": {
+        "R0": "BLD-006496_R0",
+        "R1": "BLD-006496_R1",
+        "R2": "BLD-006496_R2"
+      },
+      "name": "Glass recycling yard exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

@@ -1,0 +1,99 @@
+{
+  "packs": {
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_001_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_001_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_001.md"
+    },
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_002_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_002_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    }
+  },
+  "records": {
+    "BLD-005806": {
+      "lod_nodes": {
+        "R0": "BLD-005806_R0",
+        "R1": "BLD-005806_R1",
+        "R2": "BLD-005806_R2"
+      },
+      "name": "Industrial cotton spinning mill",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005821": {
+      "lod_nodes": {
+        "R0": "BLD-005821_R0",
+        "R1": "BLD-005821_R1",
+        "R2": "BLD-005821_R2"
+      },
+      "name": "Silk reeling workshop exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005826": {
+      "lod_nodes": {
+        "R0": "BLD-005826_R0",
+        "R1": "BLD-005826_R1",
+        "R2": "BLD-005826_R2"
+      },
+      "name": "Industrial textile dye house",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005861": {
+      "lod_nodes": {
+        "R0": "BLD-005861_R0",
+        "R1": "BLD-005861_R1",
+        "R2": "BLD-005861_R2"
+      },
+      "name": "Canning factory exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005871": {
+      "lod_nodes": {
+        "R0": "BLD-005871_R0",
+        "R1": "BLD-005871_R1",
+        "R2": "BLD-005871_R2"
+      },
+      "name": "Freeze-drying food facility",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005886": {
+      "lod_nodes": {
+        "R0": "BLD-005886_R0",
+        "R1": "BLD-005886_R1",
+        "R2": "BLD-005886_R2"
+      },
+      "name": "Animal-powered grain mill shelter",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005891": {
+      "lod_nodes": {
+        "R0": "BLD-005891_R0",
+        "R1": "BLD-005891_R1",
+        "R2": "BLD-005891_R2"
+      },
+      "name": "Water-powered grain mill",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-005896": {
+      "lod_nodes": {
+        "R0": "BLD-005896_R0",
+        "R1": "BLD-005896_R1",
+        "R2": "BLD-005896_R2"
+      },
+      "name": "Wind-powered grain mill",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

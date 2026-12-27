@@ -1,0 +1,63 @@
+{
+  "packs": {
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_002_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_002_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    }
+  },
+  "records": {
+    "BLD-005901": {
+      "lod_nodes": {
+        "R0": "BLD-005901_R0",
+        "R1": "BLD-005901_R1",
+        "R2": "BLD-005901_R2"
+      },
+      "name": "Steam flour mill",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-005916": {
+      "lod_nodes": {
+        "R0": "BLD-005916_R0",
+        "R1": "BLD-005916_R1",
+        "R2": "BLD-005916_R2"
+      },
+      "name": "Industrial bread factory",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-005966": {
+      "lod_nodes": {
+        "R0": "BLD-005966_R0",
+        "R1": "BLD-005966_R1",
+        "R2": "BLD-005966_R2"
+      },
+      "name": "Cheese aging cellars exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-005981": {
+      "lod_nodes": {
+        "R0": "BLD-005981_R0",
+        "R1": "BLD-005981_R1",
+        "R2": "BLD-005981_R2"
+      },
+      "name": "Bone meal processing exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-005991": {
+      "lod_nodes": {
+        "R0": "BLD-005991_R0",
+        "R1": "BLD-005991_R1",
+        "R2": "BLD-005991_R2"
+      },
+      "name": "Feather processing plant exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

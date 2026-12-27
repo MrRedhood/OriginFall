@@ -1,5 +1,5 @@
 extends SceneTree
-const OLD="res://tests/fixtures/production_catalog_364.json"
+const ANCESTORS={"res://tests/fixtures/production_catalog_364.json":[364,"032a1f127a2531c7b76b74d6687bc2ccf9519533e9c7d968f69ffd6eb7f3b20e"],"res://tests/fixtures/production_catalog_457.json":[457,"389a5a40d7d250843e6fe6a47c209342ffcc2e9e1e731e5b4bb63aa296cddafb"]}
 const OUT="res://data/production_compatibility.json"
 const FIELDS=["id","name","inputs","outputs","loss_units","era","tech","workstation","min_hours","labor_hours","max_workers"]
 func _semantic(r:Dictionary)->Dictionary:
@@ -13,14 +13,18 @@ func _semantic(r:Dictionary)->Dictionary:
 		else:result[field]=r[field]
 	return result
 func _initialize()->void:
-	var old=JSON.parse_string(FileAccess.get_file_as_string(OLD))
-	if not old is Dictionary or FileAccess.get_sha256(OLD)!="032a1f127a2531c7b76b74d6687bc2ccf9519533e9c7d968f69ffd6eb7f3b20e" or old.recipes.size()!=364:quit(1);return
-	var fingerprints:Dictionary={}
-	for r in old.recipes:fingerprints[r.id]=JSON.stringify(_semantic(r),"",true,true).sha256_text()
-	var record={"digest":FileAccess.get_sha256(OLD),"recipe_count":old.recipes.size(),"recipe_fingerprints":fingerprints,"resource_digest":JSON.stringify(old.resources,"",true,true).sha256_text(),"source_digest":old.source_sha256,"schema":int(old.schema),"ledger_unit":old.ledger_unit,"clock_unit":old.clock_unit,"eras":old.eras,"workstations":old.workstations,"workstation_sources":old.workstation_sources,"technologies":old.technologies}
-	var manifest={"schema":1,"kind":"verified_additive_ancestors","ancestors":[record]}
+	var records:Array=[]
+	for path in ANCESTORS:
+		var expected:Array=ANCESTORS[path]
+		var old=JSON.parse_string(FileAccess.get_file_as_string(path))
+		if not old is Dictionary or FileAccess.get_sha256(path)!=expected[1] or old.recipes.size()!=expected[0]:quit(1);return
+		var fingerprints:Dictionary={}
+		for r in old.recipes:fingerprints[r.id]=JSON.stringify(_semantic(r),"",true,true).sha256_text()
+		var record={"digest":FileAccess.get_sha256(path),"recipe_count":old.recipes.size(),"recipe_fingerprints":fingerprints,"resource_digest":JSON.stringify(old.resources,"",true,true).sha256_text(),"source_digest":old.source_sha256,"schema":int(old.schema),"ledger_unit":old.ledger_unit,"clock_unit":old.clock_unit,"eras":old.eras,"workstations":old.workstations,"workstation_sources":old.workstation_sources,"technologies":old.technologies}
+		records.append(record)
+	var manifest={"schema":1,"kind":"verified_additive_ancestors","ancestors":records}
 	var f=FileAccess.open(OUT,FileAccess.WRITE)
 	if f==null:quit(1);return
 	f.store_string(JSON.stringify(manifest,"",true,true));f.close()
-	print("Compatibility manifest ",FileAccess.get_sha256(OUT)," resource fingerprint ",record.resource_digest," ancestors ",manifest.ancestors.size()," recipes ",fingerprints.size())
+	print("Compatibility manifest ",FileAccess.get_sha256(OUT)," ancestors ",manifest.ancestors.size())
 	quit(0)

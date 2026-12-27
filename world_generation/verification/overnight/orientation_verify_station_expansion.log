@@ -1,0 +1,187 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS valid production catalog
+PASS 49 predecessor rows unchanged exactly
+PASS 46 terrestrial additions and 453/457 exact station recipes
+PASS configured 95 exact definitions
+PASS unique definition BLD-000001
+PASS unique definition BLD-000002
+PASS unique definition BLD-000003
+PASS unique definition BLD-000004
+PASS unique definition BLD-000005
+PASS unique definition BLD-000008
+PASS unique definition BLD-000010
+PASS unique definition BLD-000011
+PASS unique definition BLD-000012
+PASS unique definition BLD-000013
+PASS unique definition BLD-000014
+PASS unique definition BLD-000015
+PASS unique definition BLD-000016
+PASS unique definition BLD-000017
+PASS unique definition BLD-000019
+PASS unique definition BLD-000021
+PASS unique definition BLD-000023
+PASS unique definition BLD-000024
+PASS unique definition BLD-000025
+PASS unique definition BLD-000027
+PASS unique definition BLD-000031
+PASS unique definition BLD-000032
+PASS unique definition BLD-000034
+PASS unique definition BLD-000037
+PASS unique definition BLD-000040
+PASS unique definition BLD-000064
+PASS unique definition BLD-000075
+PASS unique definition BLD-000076
+PASS unique definition BLD-000077
+PASS unique definition BLD-000078
+PASS unique definition BLD-000085
+PASS unique definition BLD-000116
+PASS unique definition BLD-000118
+PASS unique definition BLD-000119
+PASS unique definition BLD-000120
+PASS unique definition BLD-000132
+PASS unique definition BLD-000133
+PASS unique definition BLD-000195
+PASS unique definition BLD-000197
+PASS unique definition PBL-000014
+PASS unique definition PBL-000018
+PASS unique definition PBL-000020
+PASS unique definition PBL-000023
+PASS unique definition PBL-000024
+PASS unique definition PBL-000029
+PASS unique definition PBL-000030
+PASS unique definition PBL-000033
+PASS unique definition PBL-000151
+PASS unique definition PBL-000157
+PASS unique definition BLD-000094
+PASS unique definition BLD-000095
+PASS unique definition BLD-000100
+PASS unique definition BLD-000103
+PASS unique definition BLD-000104
+PASS unique definition BLD-000106
+PASS unique definition BLD-000112
+PASS unique definition BLD-000114
+PASS unique definition BLD-000117
+PASS unique definition BLD-000139
+PASS unique definition BLD-000158
+PASS unique definition BLD-000159
+PASS unique definition BLD-000196
+PASS unique definition BLD-000221
+PASS unique definition BLD-000223
+PASS unique definition BLD-000225
+PASS unique definition BLD-000234
+PASS unique definition BLD-000235
+PASS unique definition BLD-000241
+PASS unique definition BLD-000262
+PASS unique definition BLD-000282
+PASS unique definition BLD-000298
+PASS unique definition BLD-000299
+PASS unique definition BLD-000311
+PASS unique definition BLD-000313
+PASS unique definition BLD-000314
+PASS unique definition BLD-000315
+PASS unique definition BLD-000317
+PASS unique definition BLD-000318
+PASS unique definition BLD-000319
+PASS unique definition BLD-000331
+PASS unique definition BLD-000341
+PASS unique definition BLD-000405
+PASS unique definition BLD-000411
+PASS unique definition BLD-000413
+PASS unique definition BLD-000414
+PASS unique definition BLD-000421
+PASS unique definition BLD-000423
+PASS unique definition BLD-000424
+PASS unique definition BLD-000631
+PASS unique definition BLD-000928
+PASS unique definition BLD-000929
+PASS unique definition PBL-000135
+PASS unique definition PBL-000155
+PASS unique definition BLD-000661
+PASS unique definition BLD-000662
+PASS off-world/unsealed station stays unavailable BLD-001161
+PASS off-world/unsealed station stays unavailable BLD-001167
+PASS off-world/unsealed station stays unavailable BLD-001170
+PASS off-world/unsealed station stays unavailable BLD-001181
+PASS river treatment placement refuses distant freshwater
+PASS river treatment placement accepts near freshwater only
+PASS stage stock river_gravel
+PASS stage stock limestone
+PASS stage stock oak_log
+PASS stage stock common_reed_thatch
+PASS stage stock granite
+PASS stage stock oak_branch
+PASS valid terrestrial construction placement BLD-000311
+PASS allocate finite worker pool
+PASS bounded construction calendar for BLD-000311
+PASS complete structurally operational BLD-000311
+PASS finite completed-stage receipt BLD-000311/0
+PASS finite completed-stage receipt BLD-000311/1
+PASS finite completed-stage receipt BLD-000311/2
+PASS eligible mill has no free feedstock
+PASS credit finite grain
+PASS actual exact constructed station recipe eligible
+PASS recipe input escrow and actual job
+PASS run production for one day
+PASS real conserved 8 flour + 1 bran output
+PASS stage stock concrete_mix
+PASS stage stock fired_brick
+PASS stage stock structural_steel_beam
+PASS stage stock steel_rebar
+PASS stage stock glass_pane
+PASS valid terrestrial construction placement BLD-000139
+PASS allocate finite worker pool
+PASS bounded construction calendar for BLD-000139
+PASS complete structurally operational BLD-000139
+PASS finite completed-stage receipt BLD-000139/0
+PASS finite completed-stage receipt BLD-000139/1
+PASS finite completed-stage receipt BLD-000139/2
+PASS credit exact sawmill feedstock
+PASS constructed electric sawmill requires actual electricity
+PASS blocked powered recipe cannot debit or create resources
+PASS combined actual ledger conserved
+PASS actual expanded production save restores
+PASS configured 95 exact definitions
+PASS expanded construction save restores
+PASS expanded exact restore
+PASS genuine 364-recipe predecessor catalog loaded
+PASS configured 49 exact definitions
+PASS stage stock river_pebble
+PASS stage stock oak_log
+PASS stage stock oak_branch
+PASS predecessor placement
+PASS predecessor first day
+PASS actual distinct predecessor fingerprint
+PASS predecessor stock restore
+PASS configured 95 exact definitions
+PASS append-only exact predecessor hash accepted
+PASS migrated identity and stage state preserved
+PASS migrated and original continue
+PASS no changed old mechanics, equal actual ledger after catalog upgrade
+PASS next save uses new fingerprint
+PASS new-definition records cannot masquerade as predecessor
+PASS fixture stock restore again
+PASS configured 95 exact definitions
+PASS changed prior row invalidates reconstructed fingerprint
+PASS malformed repeated prefix declaration rejected
+PASS configured 95 exact definitions
+PASS exact JSON signed 64-bit seed 9223372036854775807
+PASS configured 95 exact definitions
+PASS exact seed world restored
+PASS ambiguous numeric legacy seed rejected
+PASS wrong exact signed seed rejected
+PASS noncanonical decimal seed rejected
+PASS v3 seed must be exact decimal string
+PASS configured 95 exact definitions
+PASS exact JSON signed 64-bit seed -9223372036854775808
+PASS configured 95 exact definitions
+PASS exact seed world restored
+PASS ambiguous numeric legacy seed rejected
+PASS wrong exact signed seed rejected
+PASS noncanonical decimal seed rejected
+PASS v3 seed must be exact decimal string
+PASS configured 95 exact definitions
+PASS largest safe legacy JSON integer accepted
+PASS configured 95 exact definitions
+PASS first unsafe legacy integer rejected
+STATION_EXPANSION_CHECKS 184 FAILURES 0

@@ -1,0 +1,59 @@
+{
+  "packs": {
+    "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_004.glb": {
+      "manifest": "assets/qa/late_era_exterior_buildings_004_manifest.json",
+      "node_evidence": "assets/qa/late_era_exterior_buildings_004_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/civic_late_exteriors_status.md"
+    },
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_002_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_002_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    }
+  },
+  "records": {
+    "BLD-006211": {
+      "lod_nodes": {
+        "R0": "BLD-006211_R0",
+        "R1": "BLD-006211_R1",
+        "R2": "BLD-006211_R2"
+      },
+      "name": "Floating service pontoon",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-006216": {
+      "lod_nodes": {
+        "R0": "BLD-006216_R0",
+        "R1": "BLD-006216_R1",
+        "R2": "BLD-006216_R2"
+      },
+      "name": "River ferry terminal",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-006221": {
+      "lod_nodes": {
+        "R0": "BLD-006221_R0",
+        "R1": "BLD-006221_R1",
+        "R2": "BLD-006221_R2"
+      },
+      "name": "Flood refuge elevated hall",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-006296": {
+      "lod_nodes": {
+        "R0": "BLD-006296_R0",
+        "R1": "BLD-006296_R1",
+        "R2": "BLD-006296_R2"
+      },
+      "name": "Permafrost research station",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

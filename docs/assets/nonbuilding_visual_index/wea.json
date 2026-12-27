@@ -1,0 +1,2921 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "WEA-000001": {
+   "id": "WEA-000001",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000001_R0_L",
+     "WEA-000001_R0_R"
+    ],
+    "R1": [
+     "WEA-000001_R1_L",
+     "WEA-000001_R1_R"
+    ],
+    "R2": [
+     "WEA-000001_R2_L",
+     "WEA-000001_R2_R"
+    ]
+   },
+   "name": "Barefoot wrap and footcloth",
+   "pack": "assets/runtime/wearables/Priority_Footwear_001_010.glb",
+   "source_status": "docs/assets/priority_wearables_status_001.md",
+   "source_status_git_blob": "59d8b3c0a5b2ab77f0f64a457ecd42032bb80637",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000002": {
+   "id": "WEA-000002",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000002_R0_L",
+     "WEA-000002_R0_R"
+    ],
+    "R1": [
+     "WEA-000002_R1_L",
+     "WEA-000002_R1_R"
+    ],
+    "R2": [
+     "WEA-000002_R2_L",
+     "WEA-000002_R2_R"
+    ]
+   },
+   "name": "Woven grass sandals",
+   "pack": "assets/runtime/wearables/Priority_Footwear_001_010.glb",
+   "source_status": "docs/assets/priority_wearables_status_001.md",
+   "source_status_git_blob": "59d8b3c0a5b2ab77f0f64a457ecd42032bb80637",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000003": {
+   "id": "WEA-000003",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000003_R0_L",
+     "WEA-000003_R0_R"
+    ],
+    "R1": [
+     "WEA-000003_R1_L",
+     "WEA-000003_R1_R"
+    ],
+    "R2": [
+     "WEA-000003_R2_L",
+     "WEA-000003_R2_R"
+    ]
+   },
+   "name": "Bark sandals",
+   "pack": "assets/runtime/wearables/Priority_Footwear_001_010.glb",
+   "source_status": "docs/assets/priority_wearables_status_001.md",
+   "source_status_git_blob": "59d8b3c0a5b2ab77f0f64a457ecd42032bb80637",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000004": {
+   "id": "WEA-000004",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000004_R0_L",
+     "WEA-000004_R0_R"
+    ],
+    "R1": [
+     "WEA-000004_R1_L",
+     "WEA-000004_R1_R"
+    ],
+    "R2": [
+     "WEA-000004_R2_L",
+     "WEA-000004_R2_R"
+    ]
+   },
+   "name": "Leather thong sandals",
+   "pack": "assets/runtime/wearables/Priority_Footwear_001_010.glb",
+   "source_status": "docs/assets/priority_wearables_status_001.md",
+   "source_status_git_blob": "59d8b3c0a5b2ab77f0f64a457ecd42032bb80637",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000005": {
+   "id": "WEA-000005",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000005_R0_L",
+     "WEA-000005_R0_R"
+    ],
+    "R1": [
+     "WEA-000005_R1_L",
+     "WEA-000005_R1_R"
+    ],
+    "R2": [
+     "WEA-000005_R2_L",
+     "WEA-000005_R2_R"
+    ]
+   },
+   "name": "Wooden clogs",
+   "pack": "assets/runtime/wearables/Priority_Footwear_001_010.glb",
+   "source_status": "docs/assets/priority_wearables_status_001.md",
+   "source_status_git_blob": "59d8b3c0a5b2ab77f0f64a457ecd42032bb80637",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000006": {
+   "id": "WEA-000006",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000006_R0_L",
+     "WEA-000006_R0_R"
+    ],
+    "R1": [
+     "WEA-000006_R1_L",
+     "WEA-000006_R1_R"
+    ],
+    "R2": [
+     "WEA-000006_R2_L",
+     "WEA-000006_R2_R"
+    ]
+   },
+   "name": "Leather moccasins",
+   "pack": "assets/runtime/wearables/Priority_Footwear_001_010.glb",
+   "source_status": "docs/assets/priority_wearables_status_001.md",
+   "source_status_git_blob": "59d8b3c0a5b2ab77f0f64a457ecd42032bb80637",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000007": {
+   "id": "WEA-000007",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000007_R0_L",
+     "WEA-000007_R0_R"
+    ],
+    "R1": [
+     "WEA-000007_R1_L",
+     "WEA-000007_R1_R"
+    ],
+    "R2": [
+     "WEA-000007_R2_L",
+     "WEA-000007_R2_R"
+    ]
+   },
+   "name": "Leather ankle boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_001_010.glb",
+   "source_status": "docs/assets/priority_wearables_status_001.md",
+   "source_status_git_blob": "59d8b3c0a5b2ab77f0f64a457ecd42032bb80637",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000008": {
+   "id": "WEA-000008",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000008_R0_L",
+     "WEA-000008_R0_R"
+    ],
+    "R1": [
+     "WEA-000008_R1_L",
+     "WEA-000008_R1_R"
+    ],
+    "R2": [
+     "WEA-000008_R2_L",
+     "WEA-000008_R2_R"
+    ]
+   },
+   "name": "Leather knee-high boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_001_010.glb",
+   "source_status": "docs/assets/priority_wearables_status_001.md",
+   "source_status_git_blob": "59d8b3c0a5b2ab77f0f64a457ecd42032bb80637",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000009": {
+   "id": "WEA-000009",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000009_R0_L",
+     "WEA-000009_R0_R"
+    ],
+    "R1": [
+     "WEA-000009_R1_L",
+     "WEA-000009_R1_R"
+    ],
+    "R2": [
+     "WEA-000009_R2_L",
+     "WEA-000009_R2_R"
+    ]
+   },
+   "name": "Fur-lined winter boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_001_010.glb",
+   "source_status": "docs/assets/priority_wearables_status_001.md",
+   "source_status_git_blob": "59d8b3c0a5b2ab77f0f64a457ecd42032bb80637",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000010": {
+   "id": "WEA-000010",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000010_R0_L",
+     "WEA-000010_R0_R"
+    ],
+    "R1": [
+     "WEA-000010_R1_L",
+     "WEA-000010_R1_R"
+    ],
+    "R2": [
+     "WEA-000010_R2_L",
+     "WEA-000010_R2_R"
+    ]
+   },
+   "name": "Sheepskin snow boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_001_010.glb",
+   "source_status": "docs/assets/priority_wearables_status_001.md",
+   "source_status_git_blob": "59d8b3c0a5b2ab77f0f64a457ecd42032bb80637",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000011": {
+   "id": "WEA-000011",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000011_R0_L",
+     "WEA-000011_R0_R"
+    ],
+    "R1": [
+     "WEA-000011_R1_L",
+     "WEA-000011_R1_R"
+    ],
+    "R2": [
+     "WEA-000011_R2_L",
+     "WEA-000011_R2_R"
+    ]
+   },
+   "name": "Rainproof rubber boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_011_020.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000012": {
+   "id": "WEA-000012",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000012_R0_L",
+     "WEA-000012_R0_R"
+    ],
+    "R1": [
+     "WEA-000012_R1_L",
+     "WEA-000012_R1_R"
+    ],
+    "R2": [
+     "WEA-000012_R2_L",
+     "WEA-000012_R2_R"
+    ]
+   },
+   "name": "Farm work boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_011_020.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000013": {
+   "id": "WEA-000013",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000013_R0_L",
+     "WEA-000013_R0_R"
+    ],
+    "R1": [
+     "WEA-000013_R1_L",
+     "WEA-000013_R1_R"
+    ],
+    "R2": [
+     "WEA-000013_R2_L",
+     "WEA-000013_R2_R"
+    ]
+   },
+   "name": "Steel-toe safety boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_011_020.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000014": {
+   "id": "WEA-000014",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000014_R0_L",
+     "WEA-000014_R0_R"
+    ],
+    "R1": [
+     "WEA-000014_R1_L",
+     "WEA-000014_R1_R"
+    ],
+    "R2": [
+     "WEA-000014_R2_L",
+     "WEA-000014_R2_R"
+    ]
+   },
+   "name": "Mining safety boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_011_020.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000015": {
+   "id": "WEA-000015",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000015_R0_L",
+     "WEA-000015_R0_R"
+    ],
+    "R1": [
+     "WEA-000015_R1_L",
+     "WEA-000015_R1_R"
+    ],
+    "R2": [
+     "WEA-000015_R2_L",
+     "WEA-000015_R2_R"
+    ]
+   },
+   "name": "Fire-resistant forge boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_011_020.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000016": {
+   "id": "WEA-000016",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000016_R0_L",
+     "WEA-000016_R0_R"
+    ],
+    "R1": [
+     "WEA-000016_R1_L",
+     "WEA-000016_R1_R"
+    ],
+    "R2": [
+     "WEA-000016_R2_L",
+     "WEA-000016_R2_R"
+    ]
+   },
+   "name": "Non-slip kitchen shoes",
+   "pack": "assets/runtime/wearables/Priority_Footwear_011_020.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000017": {
+   "id": "WEA-000017",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000017_R0_L",
+     "WEA-000017_R0_R"
+    ],
+    "R1": [
+     "WEA-000017_R1_L",
+     "WEA-000017_R1_R"
+    ],
+    "R2": [
+     "WEA-000017_R2_L",
+     "WEA-000017_R2_R"
+    ]
+   },
+   "name": "Medical work clogs",
+   "pack": "assets/runtime/wearables/Priority_Footwear_011_020.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000018": {
+   "id": "WEA-000018",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000018_R0_L",
+     "WEA-000018_R0_R"
+    ],
+    "R1": [
+     "WEA-000018_R1_L",
+     "WEA-000018_R1_R"
+    ],
+    "R2": [
+     "WEA-000018_R2_L",
+     "WEA-000018_R2_R"
+    ]
+   },
+   "name": "Riding boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_011_020.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000019": {
+   "id": "WEA-000019",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000019_R0_L",
+     "WEA-000019_R0_R"
+    ],
+    "R1": [
+     "WEA-000019_R1_L",
+     "WEA-000019_R1_R"
+    ],
+    "R2": [
+     "WEA-000019_R2_L",
+     "WEA-000019_R2_R"
+    ]
+   },
+   "name": "Desert travel boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_011_020.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000020": {
+   "id": "WEA-000020",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000020_R0_L",
+     "WEA-000020_R0_R"
+    ],
+    "R1": [
+     "WEA-000020_R1_L",
+     "WEA-000020_R1_R"
+    ],
+    "R2": [
+     "WEA-000020_R2_L",
+     "WEA-000020_R2_R"
+    ]
+   },
+   "name": "Mountain hiking boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_011_020.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000021": {
+   "id": "WEA-000021",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000021_R0_L",
+     "WEA-000021_R0_R"
+    ],
+    "R1": [
+     "WEA-000021_R1_L",
+     "WEA-000021_R1_R"
+    ],
+    "R2": [
+     "WEA-000021_R2_L",
+     "WEA-000021_R2_R"
+    ]
+   },
+   "name": "Climbing approach shoes",
+   "pack": "assets/runtime/wearables/Priority_Footwear_021_030.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000022": {
+   "id": "WEA-000022",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000022_R0_L",
+     "WEA-000022_R0_R"
+    ],
+    "R1": [
+     "WEA-000022_R1_L",
+     "WEA-000022_R1_R"
+    ],
+    "R2": [
+     "WEA-000022_R2_L",
+     "WEA-000022_R2_R"
+    ]
+   },
+   "name": "Military marching boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_021_030.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000024": {
+   "id": "WEA-000024",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000024_R0_L",
+     "WEA-000024_R0_R"
+    ],
+    "R1": [
+     "WEA-000024_R1_L",
+     "WEA-000024_R1_R"
+    ],
+    "R2": [
+     "WEA-000024_R2_L",
+     "WEA-000024_R2_R"
+    ]
+   },
+   "name": "Urban leather dress shoes",
+   "pack": "assets/runtime/wearables/Priority_Footwear_021_030.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000025": {
+   "id": "WEA-000025",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000025_R0_L",
+     "WEA-000025_R0_R"
+    ],
+    "R1": [
+     "WEA-000025_R1_L",
+     "WEA-000025_R1_R"
+    ],
+    "R2": [
+     "WEA-000025_R2_L",
+     "WEA-000025_R2_R"
+    ]
+   },
+   "name": "Canvas sneakers",
+   "pack": "assets/runtime/wearables/Priority_Footwear_021_030.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000026": {
+   "id": "WEA-000026",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000026_R0_L",
+     "WEA-000026_R0_R"
+    ],
+    "R1": [
+     "WEA-000026_R1_L",
+     "WEA-000026_R1_R"
+    ],
+    "R2": [
+     "WEA-000026_R2_L",
+     "WEA-000026_R2_R"
+    ]
+   },
+   "name": "Running shoes",
+   "pack": "assets/runtime/wearables/Priority_Footwear_021_030.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000027": {
+   "id": "WEA-000027",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000027_R0_L",
+     "WEA-000027_R0_R"
+    ],
+    "R1": [
+     "WEA-000027_R1_L",
+     "WEA-000027_R1_R"
+    ],
+    "R2": [
+     "WEA-000027_R2_L",
+     "WEA-000027_R2_R"
+    ]
+   },
+   "name": "Sports cleats",
+   "pack": "assets/runtime/wearables/Priority_Footwear_021_030.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000028": {
+   "id": "WEA-000028",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000028_R0_L",
+     "WEA-000028_R0_R"
+    ],
+    "R1": [
+     "WEA-000028_R1_L",
+     "WEA-000028_R1_R"
+    ],
+    "R2": [
+     "WEA-000028_R2_L",
+     "WEA-000028_R2_R"
+    ]
+   },
+   "name": "Dance slippers",
+   "pack": "assets/runtime/wearables/Priority_Footwear_021_030.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000029": {
+   "id": "WEA-000029",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000029_R0_L",
+     "WEA-000029_R0_R"
+    ],
+    "R1": [
+     "WEA-000029_R1_L",
+     "WEA-000029_R1_R"
+    ],
+    "R2": [
+     "WEA-000029_R2_L",
+     "WEA-000029_R2_R"
+    ]
+   },
+   "name": "Children's shoes",
+   "pack": "assets/runtime/wearables/Priority_Footwear_021_030.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000030": {
+   "id": "WEA-000030",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000030_R0_L",
+     "WEA-000030_R0_R"
+    ],
+    "R1": [
+     "WEA-000030_R1_L",
+     "WEA-000030_R1_R"
+    ],
+    "R2": [
+     "WEA-000030_R2_L",
+     "WEA-000030_R2_R"
+    ]
+   },
+   "name": "Infant soft booties",
+   "pack": "assets/runtime/wearables/Priority_Footwear_021_030.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000031": {
+   "id": "WEA-000031",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000031_R0_L",
+     "WEA-000031_R0_R"
+    ],
+    "R1": [
+     "WEA-000031_R1_L",
+     "WEA-000031_R1_R"
+    ],
+    "R2": [
+     "WEA-000031_R2_L",
+     "WEA-000031_R2_R"
+    ]
+   },
+   "name": "Ceremonial embroidered jutti",
+   "pack": "assets/runtime/wearables/Priority_Footwear_031_040.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000032": {
+   "id": "WEA-000032",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000032_R0_L",
+     "WEA-000032_R0_R"
+    ],
+    "R1": [
+     "WEA-000032_R1_L",
+     "WEA-000032_R1_R"
+    ],
+    "R2": [
+     "WEA-000032_R2_L",
+     "WEA-000032_R2_R"
+    ]
+   },
+   "name": "Kolhapuri leather chappals",
+   "pack": "assets/runtime/wearables/Priority_Footwear_031_040.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000033": {
+   "id": "WEA-000033",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000033_R0_L",
+     "WEA-000033_R0_R"
+    ],
+    "R1": [
+     "WEA-000033_R1_L",
+     "WEA-000033_R1_R"
+    ],
+    "R2": [
+     "WEA-000033_R2_L",
+     "WEA-000033_R2_R"
+    ]
+   },
+   "name": "Peshawari sandals",
+   "pack": "assets/runtime/wearables/Priority_Footwear_031_040.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000034": {
+   "id": "WEA-000034",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000034_R0_L",
+     "WEA-000034_R0_R"
+    ],
+    "R1": [
+     "WEA-000034_R1_L",
+     "WEA-000034_R1_R"
+    ],
+    "R2": [
+     "WEA-000034_R2_L",
+     "WEA-000034_R2_R"
+    ]
+   },
+   "name": "Rubber flip-flops",
+   "pack": "assets/runtime/wearables/Priority_Footwear_031_040.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000035": {
+   "id": "WEA-000035",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000035_R0_L",
+     "WEA-000035_R0_R"
+    ],
+    "R1": [
+     "WEA-000035_R1_L",
+     "WEA-000035_R1_R"
+    ],
+    "R2": [
+     "WEA-000035_R2_L",
+     "WEA-000035_R2_R"
+    ]
+   },
+   "name": "Fishing wading boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_031_040.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000036": {
+   "id": "WEA-000036",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000036_R0_L",
+     "WEA-000036_R0_R"
+    ],
+    "R1": [
+     "WEA-000036_R1_L",
+     "WEA-000036_R1_R"
+    ],
+    "R2": [
+     "WEA-000036_R2_L",
+     "WEA-000036_R2_R"
+    ]
+   },
+   "name": "Insulated electrician boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_031_040.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000038": {
+   "id": "WEA-000038",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000038_R0_L",
+     "WEA-000038_R0_R"
+    ],
+    "R1": [
+     "WEA-000038_R1_L",
+     "WEA-000038_R1_R"
+    ],
+    "R2": [
+     "WEA-000038_R2_L",
+     "WEA-000038_R2_R"
+    ]
+   },
+   "name": "Hazardous-weather rescue boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_031_040.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000039": {
+   "id": "WEA-000039",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000039_R0_L",
+     "WEA-000039_R0_R"
+    ],
+    "R1": [
+     "WEA-000039_R1_L",
+     "WEA-000039_R1_R"
+    ],
+    "R2": [
+     "WEA-000039_R2_L",
+     "WEA-000039_R2_R"
+    ]
+   },
+   "name": "Astronaut-style pressure boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_031_040.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000040": {
+   "id": "WEA-000040",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000040_R0_L",
+     "WEA-000040_R0_R"
+    ],
+    "R1": [
+     "WEA-000040_R1_L",
+     "WEA-000040_R1_R"
+    ],
+    "R2": [
+     "WEA-000040_R2_L",
+     "WEA-000040_R2_R"
+    ]
+   },
+   "name": "Fictional Aetherite light-load boots",
+   "pack": "assets/runtime/wearables/Priority_Footwear_031_040.glb",
+   "source_status": "docs/assets/priority_wearables_status_002_004.md",
+   "source_status_git_blob": "fa148398b025bb39de3bd242e2d993c528a280a5",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000041": {
+   "id": "WEA-000041",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000041_R0_L",
+     "WEA-000041_R0_R"
+    ],
+    "R1": [
+     "WEA-000041_R1_L",
+     "WEA-000041_R1_R"
+    ],
+    "R2": [
+     "WEA-000041_R2_L",
+     "WEA-000041_R2_R"
+    ]
+   },
+   "name": "Cotton socks",
+   "pack": "assets/runtime/wearables/Priority_Apparel_041_050.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000042": {
+   "id": "WEA-000042",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000042_R0_L",
+     "WEA-000042_R0_R"
+    ],
+    "R1": [
+     "WEA-000042_R1_L",
+     "WEA-000042_R1_R"
+    ],
+    "R2": [
+     "WEA-000042_R2_L",
+     "WEA-000042_R2_R"
+    ]
+   },
+   "name": "Wool thermal socks",
+   "pack": "assets/runtime/wearables/Priority_Apparel_041_050.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000043": {
+   "id": "WEA-000043",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000043_R0_L",
+     "WEA-000043_R0_R"
+    ],
+    "R1": [
+     "WEA-000043_R1_L",
+     "WEA-000043_R1_R"
+    ],
+    "R2": [
+     "WEA-000043_R2_L",
+     "WEA-000043_R2_R"
+    ]
+   },
+   "name": "Silk stockings",
+   "pack": "assets/runtime/wearables/Priority_Apparel_041_050.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000044": {
+   "id": "WEA-000044",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000044_R0_L",
+     "WEA-000044_R0_R"
+    ],
+    "R1": [
+     "WEA-000044_R1_L",
+     "WEA-000044_R1_R"
+    ],
+    "R2": [
+     "WEA-000044_R2_L",
+     "WEA-000044_R2_R"
+    ]
+   },
+   "name": "Compression work socks",
+   "pack": "assets/runtime/wearables/Priority_Wearables_044_extra.glb",
+   "source_status": "docs/assets/priority_wearables_status_010.md",
+   "source_status_git_blob": "a2939d64b1f8036dae4e9450c2cffb5790a82edf",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000045": {
+   "id": "WEA-000045",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000045_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000045_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000045_R2_MAIN"
+    ]
+   },
+   "name": "Leather belt",
+   "pack": "assets/runtime/wearables/Priority_Apparel_041_050.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000046": {
+   "id": "WEA-000046",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000046_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000046_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000046_R2_MAIN"
+    ]
+   },
+   "name": "Canvas utility belt",
+   "pack": "assets/runtime/wearables/Priority_Apparel_041_050.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000047": {
+   "id": "WEA-000047",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000047_R0_L",
+     "WEA-000047_R0_R"
+    ],
+    "R1": [
+     "WEA-000047_R1_L",
+     "WEA-000047_R1_R"
+    ],
+    "R2": [
+     "WEA-000047_R2_L",
+     "WEA-000047_R2_R"
+    ]
+   },
+   "name": "Leather work gloves",
+   "pack": "assets/runtime/wearables/Priority_Apparel_041_050.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000048": {
+   "id": "WEA-000048",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000048_R0_L",
+     "WEA-000048_R0_R"
+    ],
+    "R1": [
+     "WEA-000048_R1_L",
+     "WEA-000048_R1_R"
+    ],
+    "R2": [
+     "WEA-000048_R2_L",
+     "WEA-000048_R2_R"
+    ]
+   },
+   "name": "Heat-resistant forge gloves",
+   "pack": "assets/runtime/wearables/Priority_Apparel_041_050.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000049": {
+   "id": "WEA-000049",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000049_R0_L",
+     "WEA-000049_R0_R"
+    ],
+    "R1": [
+     "WEA-000049_R1_L",
+     "WEA-000049_R1_R"
+    ],
+    "R2": [
+     "WEA-000049_R2_L",
+     "WEA-000049_R2_R"
+    ]
+   },
+   "name": "Cold-weather mittens",
+   "pack": "assets/runtime/wearables/Priority_Apparel_041_050.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000050": {
+   "id": "WEA-000050",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000050_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000050_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000050_R2_MAIN"
+    ]
+   },
+   "name": "Waterproof raincoat",
+   "pack": "assets/runtime/wearables/Priority_Apparel_041_050.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000051": {
+   "id": "WEA-000051",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000051_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000051_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000051_R2_MAIN"
+    ]
+   },
+   "name": "Wool winter coat",
+   "pack": "assets/runtime/wearables/Priority_Apparel_051_060.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000052": {
+   "id": "WEA-000052",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000052_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000052_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000052_R2_MAIN"
+    ]
+   },
+   "name": "Cotton tunic",
+   "pack": "assets/runtime/wearables/Priority_Apparel_051_060.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000053": {
+   "id": "WEA-000053",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000053_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000053_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000053_R2_MAIN"
+    ]
+   },
+   "name": "Linen shirt",
+   "pack": "assets/runtime/wearables/Priority_Apparel_051_060.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000054": {
+   "id": "WEA-000054",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000054_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000054_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000054_R2_MAIN"
+    ]
+   },
+   "name": "Silk kurta",
+   "pack": "assets/runtime/wearables/Priority_Apparel_051_060.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000055": {
+   "id": "WEA-000055",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000055_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000055_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000055_R2_MAIN"
+    ]
+   },
+   "name": "Cotton saree",
+   "pack": "assets/runtime/wearables/Priority_Apparel_051_060.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000057": {
+   "id": "WEA-000057",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000057_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000057_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000057_R2_MAIN"
+    ]
+   },
+   "name": "Dhoti garment",
+   "pack": "assets/runtime/wearables/Priority_Apparel_051_060.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000058": {
+   "id": "WEA-000058",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000058_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000058_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000058_R2_MAIN"
+    ]
+   },
+   "name": "Salwar kameez set",
+   "pack": "assets/runtime/wearables/Priority_Apparel_051_060.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000059": {
+   "id": "WEA-000059",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000059_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000059_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000059_R2_MAIN"
+    ]
+   },
+   "name": "Headscarf and shawl",
+   "pack": "assets/runtime/wearables/Priority_Apparel_051_060.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000060": {
+   "id": "WEA-000060",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000060_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000060_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000060_R2_MAIN"
+    ]
+   },
+   "name": "Turban wrap",
+   "pack": "assets/runtime/wearables/Priority_Apparel_051_060.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000061": {
+   "id": "WEA-000061",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000061_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000061_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000061_R2_MAIN"
+    ]
+   },
+   "name": "Straw sunhat",
+   "pack": "assets/runtime/wearables/Priority_Apparel_061_070.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000062": {
+   "id": "WEA-000062",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000062_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000062_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000062_R2_MAIN"
+    ]
+   },
+   "name": "Leather brimmed hat",
+   "pack": "assets/runtime/wearables/Priority_Apparel_061_070.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000063": {
+   "id": "WEA-000063",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000063_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000063_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000063_R2_MAIN"
+    ]
+   },
+   "name": "Rain poncho",
+   "pack": "assets/runtime/wearables/Priority_Apparel_061_070.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000064": {
+   "id": "WEA-000064",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000064_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000064_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000064_R2_MAIN"
+    ]
+   },
+   "name": "Apron and tool pockets",
+   "pack": "assets/runtime/wearables/Priority_Apparel_061_070.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000065": {
+   "id": "WEA-000065",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000065_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000065_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000065_R2_MAIN"
+    ]
+   },
+   "name": "High-visibility vest",
+   "pack": "assets/runtime/wearables/Priority_Apparel_061_070.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000066": {
+   "id": "WEA-000066",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000066_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000066_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000066_R2_MAIN"
+    ]
+   },
+   "name": "Protective hard hat",
+   "pack": "assets/runtime/wearables/Priority_Apparel_061_070.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000067": {
+   "id": "WEA-000067",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000067_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000067_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000067_R2_MAIN"
+    ]
+   },
+   "name": "Protective goggles",
+   "pack": "assets/runtime/wearables/Priority_Apparel_061_070.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000068": {
+   "id": "WEA-000068",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000068_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000068_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000068_R2_MAIN"
+    ]
+   },
+   "name": "Respirator face mask",
+   "pack": "assets/runtime/wearables/Priority_Apparel_061_070.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000069": {
+   "id": "WEA-000069",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000069_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000069_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000069_R2_MAIN"
+    ]
+   },
+   "name": "Backpack and shoulder straps",
+   "pack": "assets/runtime/wearables/Priority_Apparel_061_070.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000070": {
+   "id": "WEA-000070",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000070_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000070_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000070_R2_MAIN"
+    ]
+   },
+   "name": "Leather satchel",
+   "pack": "assets/runtime/wearables/Priority_Apparel_061_070.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000071": {
+   "id": "WEA-000071",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000071_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000071_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000071_R2_MAIN"
+    ]
+   },
+   "name": "Tanned leather sheet",
+   "pack": "assets/runtime/wearables/Priority_Components_071_080.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000072": {
+   "id": "WEA-000072",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000072_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000072_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000072_R2_MAIN"
+    ]
+   },
+   "name": "Rawhide strip bundle",
+   "pack": "assets/runtime/wearables/Priority_Components_071_080.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000074": {
+   "id": "WEA-000074",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000074_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000074_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000074_R2_MAIN"
+    ]
+   },
+   "name": "Wool felt roll",
+   "pack": "assets/runtime/wearables/Priority_Components_071_080.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000075": {
+   "id": "WEA-000075",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000075_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000075_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000075_R2_MAIN"
+    ]
+   },
+   "name": "Fur lining bundle",
+   "pack": "assets/runtime/wearables/Priority_Components_071_080.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000076": {
+   "id": "WEA-000076",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000076_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000076_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000076_R2_MAIN"
+    ]
+   },
+   "name": "Cotton canvas roll",
+   "pack": "assets/runtime/wearables/Priority_Components_071_080.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000077": {
+   "id": "WEA-000077",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000077_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000077_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000077_R2_MAIN"
+    ]
+   },
+   "name": "Jute woven sheet",
+   "pack": "assets/runtime/wearables/Priority_Components_071_080.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000078": {
+   "id": "WEA-000078",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000078_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000078_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000078_R2_MAIN"
+    ]
+   },
+   "name": "Natural rubber latex stock",
+   "pack": "assets/runtime/wearables/Priority_Components_071_080.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000079": {
+   "id": "WEA-000079",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000079_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000079_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000079_R2_MAIN"
+    ]
+   },
+   "name": "Vulcanized rubber sole blank",
+   "pack": "assets/runtime/wearables/Priority_Components_071_080.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000080": {
+   "id": "WEA-000080",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000080_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000080_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000080_R2_MAIN"
+    ]
+   },
+   "name": "Wooden sole blank",
+   "pack": "assets/runtime/wearables/Priority_Components_071_080.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000081": {
+   "id": "WEA-000081",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000081_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000081_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000081_R2_MAIN"
+    ]
+   },
+   "name": "Cork footbed sheet",
+   "pack": "assets/runtime/wearables/Priority_Wearables_081_087_extra.glb",
+   "source_status": "docs/assets/priority_wearables_status_010.md",
+   "source_status_git_blob": "a2939d64b1f8036dae4e9450c2cffb5790a82edf",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000082": {
+   "id": "WEA-000082",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000082_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000082_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000082_R2_MAIN"
+    ]
+   },
+   "name": "Leather insole blank",
+   "pack": "assets/runtime/wearables/Priority_Components_081_090.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000083": {
+   "id": "WEA-000083",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000083_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000083_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000083_R2_MAIN"
+    ]
+   },
+   "name": "Shoe lace spool",
+   "pack": "assets/runtime/wearables/Priority_Components_081_090.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000084": {
+   "id": "WEA-000084",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000084_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000084_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000084_R2_MAIN"
+    ]
+   },
+   "name": "Metal eyelet and hook set",
+   "pack": "assets/runtime/wearables/Priority_Components_081_090.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000085": {
+   "id": "WEA-000085",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000085_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000085_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000085_R2_MAIN"
+    ]
+   },
+   "name": "Shoe buckle and strap set",
+   "pack": "assets/runtime/wearables/Priority_Components_081_090.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000086": {
+   "id": "WEA-000086",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000086_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000086_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000086_R2_MAIN"
+    ]
+   },
+   "name": "Sewing thread spool",
+   "pack": "assets/runtime/wearables/Priority_Components_081_090.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000087": {
+   "id": "WEA-000087",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000087_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000087_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000087_R2_MAIN"
+    ]
+   },
+   "name": "Industrial adhesive container",
+   "pack": "assets/runtime/wearables/Priority_Wearables_081_087_extra.glb",
+   "source_status": "docs/assets/priority_wearables_status_010.md",
+   "source_status_git_blob": "a2939d64b1f8036dae4e9450c2cffb5790a82edf",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000088": {
+   "id": "WEA-000088",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000088_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000088_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000088_R2_MAIN"
+    ]
+   },
+   "name": "Protective toe-cap insert",
+   "pack": "assets/runtime/wearables/Priority_Components_081_090.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000089": {
+   "id": "WEA-000089",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000089_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000089_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000089_R2_MAIN"
+    ]
+   },
+   "name": "Tread outsole mould",
+   "pack": "assets/runtime/wearables/Priority_Components_081_090.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000090": {
+   "id": "WEA-000090",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000090_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000090_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000090_R2_MAIN"
+    ]
+   },
+   "name": "Shoe polish and wax tin",
+   "pack": "assets/runtime/wearables/Priority_Components_081_090.glb",
+   "source_status": "docs/assets/priority_wearables_status_005_009.md",
+   "source_status_git_blob": "7ffc9e460cff7446983f59f090242657f2059a2d",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000101": {
+   "id": "WEA-000101",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000101_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000101_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000101_R2_MAIN"
+    ]
+   },
+   "name": "Silk saree product display",
+   "pack": "assets/runtime/wearables/Priority_Wearables_101_107.glb",
+   "source_status": "docs/assets/priority_wearables_status_010.md",
+   "source_status_git_blob": "a2939d64b1f8036dae4e9450c2cffb5790a82edf",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000102": {
+   "id": "WEA-000102",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000102_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000102_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000102_R2_MAIN"
+    ]
+   },
+   "name": "Silk scarf and shawl inventory",
+   "pack": "assets/runtime/wearables/Priority_Wearables_101_107.glb",
+   "source_status": "docs/assets/priority_wearables_status_010.md",
+   "source_status_git_blob": "a2939d64b1f8036dae4e9450c2cffb5790a82edf",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000103": {
+   "id": "WEA-000103",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000103_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000103_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000103_R2_MAIN"
+    ]
+   },
+   "name": "Cotton garment bundle",
+   "pack": "assets/runtime/wearables/Priority_Wearables_101_107.glb",
+   "source_status": "docs/assets/priority_wearables_status_010.md",
+   "source_status_git_blob": "a2939d64b1f8036dae4e9450c2cffb5790a82edf",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000104": {
+   "id": "WEA-000104",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000104_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000104_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000104_R2_MAIN"
+    ]
+   },
+   "name": "Wool blanket bundle",
+   "pack": "assets/runtime/wearables/Priority_Wearables_101_107.glb",
+   "source_status": "docs/assets/priority_wearables_status_010.md",
+   "source_status_git_blob": "a2939d64b1f8036dae4e9450c2cffb5790a82edf",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000105": {
+   "id": "WEA-000105",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000105_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000105_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000105_R2_MAIN"
+    ]
+   },
+   "name": "Jute sack bundle",
+   "pack": "assets/runtime/wearables/Priority_Wearables_101_107.glb",
+   "source_status": "docs/assets/priority_wearables_status_010.md",
+   "source_status_git_blob": "a2939d64b1f8036dae4e9450c2cffb5790a82edf",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000106": {
+   "id": "WEA-000106",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000106_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000106_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000106_R2_MAIN"
+    ]
+   },
+   "name": "Coir floor mat",
+   "pack": "assets/runtime/wearables/Priority_Wearables_101_107.glb",
+   "source_status": "docs/assets/priority_wearables_status_010.md",
+   "source_status_git_blob": "a2939d64b1f8036dae4e9450c2cffb5790a82edf",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000107": {
+   "id": "WEA-000107",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000107_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000107_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000107_R2_MAIN"
+    ]
+   },
+   "name": "Medical gauze roll",
+   "pack": "assets/runtime/wearables/Priority_Wearables_101_107.glb",
+   "source_status": "docs/assets/priority_wearables_status_010.md",
+   "source_status_git_blob": "a2939d64b1f8036dae4e9450c2cffb5790a82edf",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000108": {
+   "id": "WEA-000108",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000108_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000108_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000108_R2_MAIN"
+    ]
+   },
+   "name": "Raw hide shoulder wrap",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_108_117.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000109": {
+   "id": "WEA-000109",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000109_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000109_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000109_R2_MAIN"
+    ]
+   },
+   "name": "Scraped fur winter cloak",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_108_117.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000110": {
+   "id": "WEA-000110",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000110_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000110_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000110_R2_MAIN"
+    ]
+   },
+   "name": "Hide waist covering",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_108_117.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000111": {
+   "id": "WEA-000111",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000111_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000111_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000111_R2_MAIN"
+    ]
+   },
+   "name": "Woven grass rain cape",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_108_117.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000112": {
+   "id": "WEA-000112",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000112_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000112_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000112_R2_MAIN"
+    ]
+   },
+   "name": "Bark fiber cord belt",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_108_117.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000113": {
+   "id": "WEA-000113",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000113_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000113_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000113_R2_MAIN"
+    ]
+   },
+   "name": "Bone needle sewing kit",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_108_117.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000114": {
+   "id": "WEA-000114",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000114_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000114_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000114_R2_MAIN"
+    ]
+   },
+   "name": "Hide scraping frame",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_108_117.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000115": {
+   "id": "WEA-000115",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000115_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000115_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000115_R2_MAIN"
+    ]
+   },
+   "name": "Stone awl and punch",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_108_117.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000116": {
+   "id": "WEA-000116",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000116_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000116_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000116_R2_MAIN"
+    ]
+   },
+   "name": "Fur-lined sleeping mantle",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_108_117.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000117": {
+   "id": "WEA-000117",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000117_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000117_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000117_R2_MAIN"
+    ]
+   },
+   "name": "Leather water-resistant pouch",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_108_117.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000118": {
+   "id": "WEA-000118",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000118_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000118_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000118_R2_MAIN"
+    ]
+   },
+   "name": "Early woven loincloth",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_118_127.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000119": {
+   "id": "WEA-000119",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000119_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000119_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000119_R2_MAIN"
+    ]
+   },
+   "name": "Hemp fiber comb",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_118_127.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000120": {
+   "id": "WEA-000120",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000120_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000120_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000120_R2_MAIN"
+    ]
+   },
+   "name": "Wool shearing shears",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_118_127.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000121": {
+   "id": "WEA-000121",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000121_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000121_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000121_R2_MAIN"
+    ]
+   },
+   "name": "Carding comb pair",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_118_127.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000122": {
+   "id": "WEA-000122",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000122_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000122_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000122_R2_MAIN"
+    ]
+   },
+   "name": "Hand knitting needles",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_118_127.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000123": {
+   "id": "WEA-000123",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000123_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000123_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000123_R2_MAIN"
+    ]
+   },
+   "name": "Crochet hook",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_118_127.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000124": {
+   "id": "WEA-000124",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000124_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000124_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000124_R2_MAIN"
+    ]
+   },
+   "name": "Wrapped skirt",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_118_127.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000125": {
+   "id": "WEA-000125",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000125_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000125_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000125_R2_MAIN"
+    ]
+   },
+   "name": "Wool trousers",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_118_127.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000126": {
+   "id": "WEA-000126",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000126_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000126_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000126_R2_MAIN"
+    ]
+   },
+   "name": "Cotton dress",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_118_127.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000127": {
+   "id": "WEA-000127",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000127_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000127_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000127_R2_MAIN"
+    ]
+   },
+   "name": "Leather vest",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_118_127.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000128": {
+   "id": "WEA-000128",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000128_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000128_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000128_R2_MAIN"
+    ]
+   },
+   "name": "Work overalls",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_128_137.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000129": {
+   "id": "WEA-000129",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000129_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000129_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000129_R2_MAIN"
+    ]
+   },
+   "name": "Formal robe",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_128_137.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000130": {
+   "id": "WEA-000130",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000130_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000130_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000130_R2_MAIN"
+    ]
+   },
+   "name": "Tailored jacket",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_128_137.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000131": {
+   "id": "WEA-000131",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000131_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000131_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000131_R2_MAIN"
+    ]
+   },
+   "name": "Children’s growth-adjustable outfit",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_128_137.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000132": {
+   "id": "WEA-000132",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000132_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000132_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000132_R2_MAIN"
+    ]
+   },
+   "name": "Maternity-adjustable garment",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_128_137.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000133": {
+   "id": "WEA-000133",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000133_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000133_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000133_R2_MAIN"
+    ]
+   },
+   "name": "Warm knitted sweater",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_128_137.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000134": {
+   "id": "WEA-000134",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000134_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000134_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000134_R2_MAIN"
+    ]
+   },
+   "name": "Breathable summer outfit",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_128_137.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000135": {
+   "id": "WEA-000135",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000135_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000135_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000135_R2_MAIN"
+    ]
+   },
+   "name": "Insulated parka",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_128_137.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000136": {
+   "id": "WEA-000136",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000136_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000136_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000136_R2_MAIN"
+    ]
+   },
+   "name": "Modern casual shirt",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_128_137.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000137": {
+   "id": "WEA-000137",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000137_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000137_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000137_R2_MAIN"
+    ]
+   },
+   "name": "Modern denim-style trousers",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_128_137.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000138": {
+   "id": "WEA-000138",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000138_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000138_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000138_R2_MAIN"
+    ]
+   },
+   "name": "Modular future dailywear",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_138_147.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000139": {
+   "id": "WEA-000139",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000139_R0_L",
+     "WEA-000139_R0_R"
+    ],
+    "R1": [
+     "WEA-000139_R1_L",
+     "WEA-000139_R1_R"
+    ],
+    "R2": [
+     "WEA-000139_R2_L",
+     "WEA-000139_R2_R"
+    ]
+   },
+   "name": "Orthopedic support shoe",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_138_147.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000140": {
+   "id": "WEA-000140",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000140_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000140_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000140_R2_MAIN"
+    ]
+   },
+   "name": "Wool cap",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_138_147.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000141": {
+   "id": "WEA-000141",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000141_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000141_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000141_R2_MAIN"
+    ]
+   },
+   "name": "Miner hard helmet",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_138_147.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000142": {
+   "id": "WEA-000142",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000142_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000142_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000142_R2_MAIN"
+    ]
+   },
+   "name": "Firefighter protective coat",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_138_147.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000143": {
+   "id": "WEA-000143",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000143_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000143_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000143_R2_MAIN"
+    ]
+   },
+   "name": "Firefighter breathing apparatus",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_138_147.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000144": {
+   "id": "WEA-000144",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000144_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000144_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000144_R2_MAIN"
+    ]
+   },
+   "name": "Medical protective gown",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_138_147.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000145": {
+   "id": "WEA-000145",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000145_R0_L",
+     "WEA-000145_R0_R"
+    ],
+    "R1": [
+     "WEA-000145_R1_L",
+     "WEA-000145_R1_R"
+    ],
+    "R2": [
+     "WEA-000145_R2_L",
+     "WEA-000145_R2_R"
+    ]
+   },
+   "name": "Medical glove",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_138_147.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000146": {
+   "id": "WEA-000146",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000146_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000146_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000146_R2_MAIN"
+    ]
+   },
+   "name": "Laboratory coat",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_138_147.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000147": {
+   "id": "WEA-000147",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000147_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000147_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000147_R2_MAIN"
+    ]
+   },
+   "name": "Chemical splash suit",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_138_147.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000148": {
+   "id": "WEA-000148",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000148_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000148_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000148_R2_MAIN"
+    ]
+   },
+   "name": "Waterproof fishing suit",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000149": {
+   "id": "WEA-000149",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000149_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000149_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000149_R2_MAIN"
+    ]
+   },
+   "name": "Cold-weather expedition suit",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000150": {
+   "id": "WEA-000150",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000150_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000150_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000150_R2_MAIN"
+    ]
+   },
+   "name": "Industrial hearing protector",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000151": {
+   "id": "WEA-000151",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000151_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000151_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000151_R2_MAIN"
+    ]
+   },
+   "name": "Welding face shield",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000152": {
+   "id": "WEA-000152",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000152_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000152_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000152_R2_MAIN"
+    ]
+   },
+   "name": "Space-rated pressure suit",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000153": {
+   "id": "WEA-000153",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000153_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000153_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000153_R2_MAIN"
+    ]
+   },
+   "name": "Tailor measurement tape",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000154": {
+   "id": "WEA-000154",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000154_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000154_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000154_R2_MAIN"
+    ]
+   },
+   "name": "Hand sewing needle set",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000155": {
+   "id": "WEA-000155",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000155_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000155_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000155_R2_MAIN"
+    ]
+   },
+   "name": "Clothing pattern archive",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000156": {
+   "id": "WEA-000156",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000156_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000156_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000156_R2_MAIN"
+    ]
+   },
+   "name": "Embroidery frame",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000157": {
+   "id": "WEA-000157",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000157_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000157_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000157_R2_MAIN"
+    ]
+   },
+   "name": "Garment pressing iron",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000158": {
+   "id": "WEA-000158",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000158_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000158_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000158_R2_MAIN"
+    ]
+   },
+   "name": "Clothing display rack",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_158_160.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000159": {
+   "id": "WEA-000159",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000159_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000159_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000159_R2_MAIN"
+    ]
+   },
+   "name": "Wearable medical sensor shirt",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_158_160.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  },
+  "WEA-000160": {
+   "id": "WEA-000160",
+   "lod_nodes": {
+    "R0": [
+     "WEA-000160_R0_MAIN"
+    ],
+    "R1": [
+     "WEA-000160_R1_MAIN"
+    ],
+    "R2": [
+     "WEA-000160_R2_MAIN"
+    ]
+   },
+   "name": "Modular spacesuit repair kit",
+   "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_158_160.glb",
+   "source_status": "docs/assets/legacy_priority_wearables_status.md",
+   "source_status_git_blob": "bbf85c8049bfdecf213b2e5206fcfcd90d9a085b",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

@@ -1,0 +1,33 @@
+{
+  "packs": {
+    "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb": {
+      "manifest": "assets/qa/late_era_exterior_buildings_005_manifest.json",
+      "node_evidence": "assets/qa/late_era_exterior_buildings_005_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/civic_late_exteriors_status.md"
+    }
+  },
+  "records": {
+    "BLD-003946": {
+      "lod_nodes": {
+        "R0": "BLD-003946_R0",
+        "R1": "BLD-003946_R1",
+        "R2": "BLD-003946_R2"
+      },
+      "name": "Interplanetary transit terminal",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb",
+      "status": "resolved"
+    },
+    "BLD-003971": {
+      "lod_nodes": {
+        "R0": "BLD-003971_R0",
+        "R1": "BLD-003971_R1",
+        "R2": "BLD-003971_R2"
+      },
+      "name": "Closed-loop biosphere laboratory",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

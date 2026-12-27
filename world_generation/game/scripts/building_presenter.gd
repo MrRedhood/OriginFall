@@ -95,12 +95,14 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 		if not _valid_number(r.get("condition")) or float(r.condition)!=floorf(float(r.condition)) or int(r.condition)<0 or int(r.condition)>10000:return {"ok":false}
 		if not _valid_number(r.get("distance_m")) or float(r.distance_m)<0 or float(r.distance_m)>max_distance_m:return {"ok":false}
 		if not r.get("position") is Array or r.position.size()!=3:return {"ok":false}
+		var orientation:Variant=r.get("orientation_deg",0)
+		if not _valid_number(orientation) or float(orientation)<0 or float(orientation)>270 or float(orientation)!=floorf(float(orientation)) or int(orientation) not in [0,90,180,270]:return {"ok":false}
 		var pos:Array=[]
 		for scalar in r.position:
 			if not _valid_number(scalar) or absf(float(scalar))>10000000.0:return {"ok":false}
 			pos.append(float(scalar))
 		seen[id]=true
-		rows.append({"id":id,"definition_id":r.definition_id,"status":r.status,"condition":int(r.condition),"distance_m":float(r.distance_m),"position":pos})
+		rows.append({"id":id,"definition_id":r.definition_id,"status":r.status,"condition":int(r.condition),"distance_m":float(r.distance_m),"position":pos,"orientation_deg":int(orientation)})
 	rows.sort_custom(func(a,b):return a.distance_m<b.distance_m if a.distance_m!=b.distance_m else str(a.id)<str(b.id))
 	return {"ok":true,"rows":rows}
 
@@ -227,14 +229,15 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		var state:=_view_state(row,d)
 		wanted[key]=true
 		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
+		var yaw:float=-deg_to_rad(float(row.orientation_deg))
 		# Existing current-signature mesh survives pack eviction; don't reload it.
 		if _visible_nodes.has(key) and str(_last.get(key,""))==asset_id:
-			_visible_nodes[key].position=pos
+			_visible_nodes[key].position=pos;_visible_nodes[key].rotation.y=yaw
 			if str(_last_state.get(key,""))!=state:_apply_state(_visible_nodes[key],state);_last_state[key]=state
 			continue
 		if not _cache.has(pack):
 			_queue(pack);unresolved+=1
-			if _visible_nodes.has(key):_visible_nodes[key].position=pos
+			if _visible_nodes.has(key):_visible_nodes[key].position=pos;_visible_nodes[key].rotation.y=yaw
 			continue
 		_touch(pack)
 		var mesh:Mesh=_cache[pack].get(asset_id,null)
@@ -243,7 +246,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		if _visible_nodes.has(key):instance=_visible_nodes[key]
 		else:
 			instance=MeshInstance3D.new();instance.name=key;add_child(instance);_visible_nodes[key]=instance
-		instance.mesh=mesh;instance.position=pos;_last[key]=asset_id;_apply_state(instance,state);_last_state[key]=state
+		instance.mesh=mesh;instance.position=pos;instance.rotation.y=yaw;_last[key]=asset_id;_apply_state(instance,state);_last_state[key]=state
 		# Models are authored exterior shells at nominal size, no need to scale
 		# or duplicate their whole collection/import transforms.
 	for key in _visible_nodes.keys():
@@ -255,7 +258,7 @@ func view_snapshot()->Dictionary:
 	var meshes:Dictionary={}
 	for key in _visible_nodes:
 		var n:MeshInstance3D=_visible_nodes[key]
-		meshes[key]={"mesh":str(_last[key]),"visual_state":str(_last_state[key]),"position":[n.position.x,n.position.y,n.position.z],"surface_count":n.mesh.get_surface_count()}
+		meshes[key]={"mesh":str(_last[key]),"visual_state":str(_last_state[key]),"position":[n.position.x,n.position.y,n.position.z],"surface_count":n.mesh.get_surface_count(),"orientation_deg":posmod(roundi(-rad_to_deg(n.rotation.y)),360)}
 	return {"meshes":meshes,"cached_packs":_cache.size(),"pending_packs":_pending_count(),"failed_packs":_failed.duplicate(true)}
 
 ## Scene picking reads only rendered geometry and stable projection identities.

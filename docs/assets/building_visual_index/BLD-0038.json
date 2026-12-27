@@ -1,0 +1,33 @@
+{
+  "packs": {
+    "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb": {
+      "manifest": "assets/qa/late_era_exterior_buildings_005_manifest.json",
+      "node_evidence": "assets/qa/late_era_exterior_buildings_005_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/civic_late_exteriors_status.md"
+    }
+  },
+  "records": {
+    "BLD-003831": {
+      "lod_nodes": {
+        "R0": "BLD-003831_R0",
+        "R1": "BLD-003831_R1",
+        "R2": "BLD-003831_R2"
+      },
+      "name": "Air quality monitoring station",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb",
+      "status": "resolved"
+    },
+    "BLD-003896": {
+      "lod_nodes": {
+        "R0": "BLD-003896_R0",
+        "R1": "BLD-003896_R1",
+        "R2": "BLD-003896_R2"
+      },
+      "name": "Planetary impact monitoring center",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

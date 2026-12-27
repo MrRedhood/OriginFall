@@ -1,0 +1,630 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "ENG-000008": {
+   "additional_mesh_names": [
+    "ENG-000008_damaged",
+    "ENG-000008_maintenance",
+    "ENG-000008_used"
+   ],
+   "id": "ENG-000008",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000008_R0"
+    ],
+    "R1": [
+     "ENG-000008_R1"
+    ],
+    "R2": [
+     "ENG-000008_R2"
+    ]
+   },
+   "name": "Industrial waste-heat recovery — closed exterior radiator bank and sealed service housing",
+   "pack": "assets/runtime/energy/Energy_Exterior_001.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000009": {
+   "additional_mesh_names": [
+    "ENG-000009_damaged",
+    "ENG-000009_maintenance",
+    "ENG-000009_used"
+   ],
+   "id": "ENG-000009",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000009_R0"
+    ],
+    "R1": [
+     "ENG-000009_R1"
+    ],
+    "R2": [
+     "ENG-000009_R2"
+    ]
+   },
+   "name": "Human treadwheel — wide timber treadwheel drum and upright outer frame",
+   "pack": "assets/runtime/energy/Energy_Exterior_001.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000024": {
+   "additional_mesh_names": [
+    "ENG-000024_damaged",
+    "ENG-000024_maintenance",
+    "ENG-000024_used"
+   ],
+   "id": "ENG-000024",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000024_R0"
+    ],
+    "R1": [
+     "ENG-000024_R1"
+    ],
+    "R2": [
+     "ENG-000024_R2"
+    ]
+   },
+   "name": "Onshore wind turbine — tapered modern mast and three-blade exterior rotor",
+   "pack": "assets/runtime/energy/Energy_Exterior_001.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000028": {
+   "additional_mesh_names": [
+    "ENG-000028_damaged",
+    "ENG-000028_maintenance",
+    "ENG-000028_used"
+   ],
+   "id": "ENG-000028",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000028_R0"
+    ],
+    "R1": [
+     "ENG-000028_R1"
+    ],
+    "R2": [
+     "ENG-000028_R2"
+    ]
+   },
+   "name": "Solar thermal tower — closed square receiver-head tower exterior module",
+   "pack": "assets/runtime/energy/Energy_Exterior_001.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000031": {
+   "additional_mesh_names": [
+    "ENG-000031_damaged",
+    "ENG-000031_maintenance",
+    "ENG-000031_used"
+   ],
+   "id": "ENG-000031",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000031_R0"
+    ],
+    "R1": [
+     "ENG-000031_R1"
+    ],
+    "R2": [
+     "ENG-000031_R2"
+    ]
+   },
+   "name": "Tidal-stream turbine — inert submerged-style shrouded rotor exterior on low pedestal",
+   "pack": "assets/runtime/energy/Energy_Exterior_001.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000032": {
+   "additional_mesh_names": [
+    "ENG-000032_damaged",
+    "ENG-000032_maintenance",
+    "ENG-000032_used"
+   ],
+   "id": "ENG-000032",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000032_R0"
+    ],
+    "R1": [
+     "ENG-000032_R1"
+    ],
+    "R2": [
+     "ENG-000032_R2"
+    ]
+   },
+   "name": "Wave-energy converter — three sealed floating shell modules with exterior links",
+   "pack": "assets/runtime/energy/Energy_Exterior_001.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000037": {
+   "additional_mesh_names": [
+    "ENG-000037_damaged",
+    "ENG-000037_maintenance",
+    "ENG-000037_used"
+   ],
+   "id": "ENG-000037",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000037_R0"
+    ],
+    "R1": [
+     "ENG-000037_R1"
+    ],
+    "R2": [
+     "ENG-000037_R2"
+    ]
+   },
+   "name": "Orbital solar collector — closed central exterior box with paired panel wings",
+   "pack": "assets/runtime/energy/Energy_Exterior_001.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000038": {
+   "additional_mesh_names": [
+    "ENG-000038_damaged",
+    "ENG-000038_maintenance",
+    "ENG-000038_used"
+   ],
+   "id": "ENG-000038",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000038_R0"
+    ],
+    "R1": [
+     "ENG-000038_R1"
+    ],
+    "R2": [
+     "ENG-000038_R2"
+    ]
+   },
+   "name": "Space solar power receiver — speculative wide shallow receiver dish exterior on support",
+   "pack": "assets/runtime/energy/Energy_Exterior_001.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000047": {
+   "additional_mesh_names": [
+    "ENG-000047_damaged",
+    "ENG-000047_maintenance",
+    "ENG-000047_used"
+   ],
+   "id": "ENG-000047",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000047_R0"
+    ],
+    "R1": [
+     "ENG-000047_R1"
+    ],
+    "R2": [
+     "ENG-000047_R2"
+    ]
+   },
+   "name": "Distribution transformer kiosk — closed pad-mounted service cabinet with external cooling ribs",
+   "pack": "assets/runtime/energy/Energy_Exterior_001.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000048": {
+   "additional_mesh_names": [
+    "ENG-000048_damaged",
+    "ENG-000048_maintenance",
+    "ENG-000048_used"
+   ],
+   "id": "ENG-000048",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000048_R0"
+    ],
+    "R1": [
+     "ENG-000048_R1"
+    ],
+    "R2": [
+     "ENG-000048_R2"
+    ]
+   },
+   "name": "High-voltage transmission line — decorative lattice tower and sagging exterior line segment",
+   "pack": "assets/runtime/energy/Energy_Exterior_001.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000070": {
+   "additional_mesh_names": [
+    "ENG-000070_damaged",
+    "ENG-000070_maintenance",
+    "ENG-000070_used"
+   ],
+   "id": "ENG-000070",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000070_R0"
+    ],
+    "R1": [
+     "ENG-000070_R1"
+    ],
+    "R2": [
+     "ENG-000070_R2"
+    ]
+   },
+   "name": "Roadside gasoline filling station — brand-free forecourt canopy and closed decorative service plinths",
+   "pack": "assets/runtime/energy/Energy_Exterior_002.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000076": {
+   "additional_mesh_names": [
+    "ENG-000076_damaged",
+    "ENG-000076_maintenance",
+    "ENG-000076_used"
+   ],
+   "id": "ENG-000076",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000076_R0"
+    ],
+    "R1": [
+     "ENG-000076_R1"
+    ],
+    "R2": [
+     "ENG-000076_R2"
+    ]
+   },
+   "name": "Roadside EV slow charger — rounded freestanding public pedestal with dark display and hanging decorative cable",
+   "pack": "assets/runtime/energy/Energy_Exterior_002.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000078": {
+   "additional_mesh_names": [
+    "ENG-000078_damaged",
+    "ENG-000078_maintenance",
+    "ENG-000078_used"
+   ],
+   "id": "ENG-000078",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000078_R0"
+    ],
+    "R1": [
+     "ENG-000078_R1"
+    ],
+    "R2": [
+     "ENG-000078_R2"
+    ]
+   },
+   "name": "Home EV charging point — compact enclosed rounded wall-mounted charger with decorative cable loop",
+   "pack": "assets/runtime/energy/Energy_Exterior_002.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000079": {
+   "additional_mesh_names": [
+    "ENG-000079_damaged",
+    "ENG-000079_maintenance",
+    "ENG-000079_used"
+   ],
+   "id": "ENG-000079",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000079_R0"
+    ],
+    "R1": [
+     "ENG-000079_R1"
+    ],
+    "R2": [
+     "ENG-000079_R2"
+    ]
+   },
+   "name": "Electric bus depot chargers — commercial overhead rectangular arch with closed hanging service head",
+   "pack": "assets/runtime/energy/Energy_Exterior_002.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000081": {
+   "additional_mesh_names": [
+    "ENG-000081_damaged",
+    "ENG-000081_maintenance",
+    "ENG-000081_used"
+   ],
+   "id": "ENG-000081",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000081_R0"
+    ],
+    "R1": [
+     "ENG-000081_R1"
+    ],
+    "R2": [
+     "ENG-000081_R2"
+    ]
+   },
+   "name": "Battery swap station — wide closed exchange kiosk with staggered exterior access panels",
+   "pack": "assets/runtime/energy/Energy_Exterior_002.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000091": {
+   "additional_mesh_names": [
+    "ENG-000091_damaged",
+    "ENG-000091_maintenance",
+    "ENG-000091_used"
+   ],
+   "id": "ENG-000091",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000091_R0"
+    ],
+    "R1": [
+     "ENG-000091_R1"
+    ],
+    "R2": [
+     "ENG-000091_R2"
+    ]
+   },
+   "name": "Portable field charging trailer — closed painted utility trailer silhouette with wheels and raised exterior panel",
+   "pack": "assets/runtime/energy/Energy_Exterior_002.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000093": {
+   "additional_mesh_names": [
+    "ENG-000093_damaged",
+    "ENG-000093_maintenance",
+    "ENG-000093_used"
+   ],
+   "id": "ENG-000093",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000093_R0"
+    ],
+    "R1": [
+     "ENG-000093_R1"
+    ],
+    "R2": [
+     "ENG-000093_R2"
+    ]
+   },
+   "name": "Solar microgrid charging canopy — sloping photovoltaic shade roof on angled support and inert service kiosk",
+   "pack": "assets/runtime/energy/Energy_Exterior_002.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000101": {
+   "additional_mesh_names": [
+    "ENG-000101_damaged",
+    "ENG-000101_maintenance",
+    "ENG-000101_used"
+   ],
+   "id": "ENG-000101",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000101_R0"
+    ],
+    "R1": [
+     "ENG-000101_R1"
+    ],
+    "R2": [
+     "ENG-000101_R2"
+    ]
+   },
+   "name": "Urban e-bike charging locker — tall street-level multi-door bicycle accessory locker exterior",
+   "pack": "assets/runtime/energy/Energy_Exterior_002.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000108": {
+   "additional_mesh_names": [
+    "ENG-000108_damaged",
+    "ENG-000108_maintenance",
+    "ENG-000108_used"
+   ],
+   "id": "ENG-000108",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000108_R0"
+    ],
+    "R1": [
+     "ENG-000108_R1"
+    ],
+    "R2": [
+     "ENG-000108_R2"
+    ]
+   },
+   "name": "Primitive solar thermal cooker — small reflective dish with dark closed pot silhouette on timber stand",
+   "pack": "assets/runtime/energy/Energy_Exterior_003.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000113": {
+   "additional_mesh_names": [
+    "ENG-000113_damaged",
+    "ENG-000113_maintenance",
+    "ENG-000113_used"
+   ],
+   "id": "ENG-000113",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000113_R0"
+    ],
+    "R1": [
+     "ENG-000113_R1"
+    ],
+    "R2": [
+     "ENG-000113_R2"
+    ]
+   },
+   "name": "Thin-film flexible solar sheet — partly unfurled dark matte flexible sheet with rolled end",
+   "pack": "assets/runtime/energy/Energy_Exterior_003.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000121": {
+   "additional_mesh_names": [
+    "ENG-000121_damaged",
+    "ENG-000121_maintenance",
+    "ENG-000121_used"
+   ],
+   "id": "ENG-000121",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000121_R0"
+    ],
+    "R1": [
+     "ENG-000121_R1"
+    ],
+    "R2": [
+     "ENG-000121_R2"
+    ]
+   },
+   "name": "Solar thermal trough field — broad curved reflective exterior surface and angled end supports; inert module",
+   "pack": "assets/runtime/energy/Energy_Exterior_003.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000122": {
+   "additional_mesh_names": [
+    "ENG-000122_damaged",
+    "ENG-000122_maintenance",
+    "ENG-000122_used"
+   ],
+   "id": "ENG-000122",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000122_R0"
+    ],
+    "R1": [
+     "ENG-000122_R1"
+    ],
+    "R2": [
+     "ENG-000122_R2"
+    ]
+   },
+   "name": "Portable folding PV charger — three hinged fabric-style rectangular dark panels and closed pouch",
+   "pack": "assets/runtime/energy/Energy_Exterior_003.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000136": {
+   "additional_mesh_names": [
+    "ENG-000136_damaged",
+    "ENG-000136_maintenance",
+    "ENG-000136_used"
+   ],
+   "id": "ENG-000136",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000136_R0"
+    ],
+    "R1": [
+     "ENG-000136_R1"
+    ],
+    "R2": [
+     "ENG-000136_R2"
+    ]
+   },
+   "name": "Swappable electric scooter pack — upright closed portable carry cassette with recessed face and carry handle",
+   "pack": "assets/runtime/energy/Energy_Exterior_003.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000148": {
+   "additional_mesh_names": [
+    "ENG-000148_damaged",
+    "ENG-000148_maintenance",
+    "ENG-000148_used"
+   ],
+   "id": "ENG-000148",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000148_R0"
+    ],
+    "R1": [
+     "ENG-000148_R1"
+    ],
+    "R2": [
+     "ENG-000148_R2"
+    ]
+   },
+   "name": "Hand-crank emergency dynamo — compact enclosed hand-powered device silhouette with exterior folding crank",
+   "pack": "assets/runtime/energy/Energy_Exterior_003.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000149": {
+   "additional_mesh_names": [
+    "ENG-000149_damaged",
+    "ENG-000149_maintenance",
+    "ENG-000149_used"
+   ],
+   "id": "ENG-000149",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000149_R0"
+    ],
+    "R1": [
+     "ENG-000149_R1"
+    ],
+    "R2": [
+     "ENG-000149_R2"
+    ]
+   },
+   "name": "Bicycle pedal generator — stationary bicycle-shaped exterior stand and closed neutral accessory housing",
+   "pack": "assets/runtime/energy/Energy_Exterior_003.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  },
+  "ENG-000152": {
+   "additional_mesh_names": [
+    "ENG-000152_damaged",
+    "ENG-000152_maintenance",
+    "ENG-000152_used"
+   ],
+   "id": "ENG-000152",
+   "lod_nodes": {
+    "R0": [
+     "ENG-000152_R0"
+    ],
+    "R1": [
+     "ENG-000152_R1"
+    ],
+    "R2": [
+     "ENG-000152_R2"
+    ]
+   },
+   "name": "Portable petrol generator — small closed mobile utility case in external frame with decorative wheels",
+   "pack": "assets/runtime/energy/Energy_Exterior_003.glb",
+   "source_status": "docs/assets/energy_status.md",
+   "source_status_git_blob": "763b6b6a2e2a05a55dedc892850f6a1483b0c6be",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

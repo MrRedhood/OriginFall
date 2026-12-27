@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Animal_Breeding_Shelters_056.glb": {
+      "manifest": "assets/qa/animal_breeding_shelters_056_manifest.json",
+      "node_evidence": "assets/qa/animal_breeding_shelters_056_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb": {
+      "manifest": "assets/qa/animal_feed_preparation_houses_057_manifest.json",
+      "node_evidence": "assets/qa/animal_feed_preparation_houses_057_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Animal_Housing_Facilities_058.glb": {
+      "manifest": "assets/qa/animal_housing_facilities_058_manifest.json",
+      "node_evidence": "assets/qa/animal_housing_facilities_058_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb": {
+      "manifest": "assets/qa/animal_product_collection_houses_060_manifest.json",
+      "node_evidence": "assets/qa/animal_product_collection_houses_060_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Animal_Veterinary_Stations_059.glb": {
+      "manifest": "assets/qa/animal_veterinary_stations_059_manifest.json",
+      "node_evidence": "assets/qa/animal_veterinary_stations_059_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Crop_Cultivation_Stations_053.glb": {
+      "manifest": "assets/qa/crop_cultivation_stations_053_manifest.json",
+      "node_evidence": "assets/qa/crop_cultivation_stations_053_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb": {
+      "manifest": "assets/qa/crop_harvest_handling_yards_054_manifest.json",
+      "node_evidence": "assets/qa/crop_harvest_handling_yards_054_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Crop_Nurseries_052.glb": {
+      "manifest": "assets/qa/crop_nurseries_052_manifest.json",
+      "node_evidence": "assets/qa/crop_nurseries_052_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Crop_Storage_Facilities_055.glb": {
+      "manifest": "assets/qa/crop_storage_facilities_055_manifest.json",
+      "node_evidence": "assets/qa/crop_storage_facilities_055_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Seed_Selection_Houses_051.glb": {
+      "manifest": "assets/qa/seed_selection_houses_051_manifest.json",
+      "node_evidence": "assets/qa/seed_selection_houses_051_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Wood_Biomass_Plants_050.glb": {
+      "manifest": "assets/qa/wood_biomass_plants_050_manifest.json",
+      "node_evidence": "assets/qa/wood_biomass_plants_050_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-000500": {
+      "lod_nodes": {
+        "R0": "BLD-000500_R0",
+        "R1": "BLD-000500_R1",
+        "R2": "BLD-000500_R2"
+      },
+      "name": "Recycled Wood Biomass Conversion Plant",
+      "runtime": "assets/runtime/buildings/Wood_Biomass_Plants_050.glb",
+      "status": "resolved"
+    },
+    "BLD-000501": {
+      "lod_nodes": {
+        "R0": "BLD-000501_R0",
+        "R1": "BLD-000501_R1",
+        "R2": "BLD-000501_R2"
+      },
+      "name": "Wheat Seed Selection House",
+      "runtime": "assets/runtime/buildings/Seed_Selection_Houses_051.glb",
+      "status": "resolved"
+    },
+    "BLD-000502": {
+      "lod_nodes": {
+        "R0": "BLD-000502_R0",
+        "R1": "BLD-000502_R1",
+        "R2": "BLD-000502_R2"
+      },
+      "name": "Rice Seed Selection House",
+      "runtime": "assets/runtime/buildings/Seed_Selection_Houses_051.glb",
+      "status": "resolved"
+    },
+    "BLD-000503": {
+      "lod_nodes": {
+        "R0": "BLD-000503_R0",
+        "R1": "BLD-000503_R1",
+        "R2": "BLD-000503_R2"
+      },
+      "name": "Maize Seed Selection House",
+      "runtime": "assets/runtime/buildings/Seed_Selection_Houses_051.glb",
+      "status": "resolved"
+    },
+    "BLD-000504": {
+      "lod_nodes": {
+        "R0": "BLD-000504_R0",
+        "R1": "BLD-000504_R1",
+        "R2": "BLD-000504_R2"
+      },
+      "name": "Barley Seed Selection House",
+      "runtime": "assets/runtime/buildings/Seed_Selection_Houses_051.glb",
+      "status": "resolved"
+    },
+    "BLD-000505": {
+      "lod_nodes": {
+        "R0": "BLD-000505_R0",
+        "R1": "BLD-000505_R1",
+        "R2": "BLD-000505_R2"
+      },
+      "name": "Millet Seed Selection House",
+      "runtime": "assets/runtime/buildings/Seed_Selection_Houses_051.glb",
+      "status": "resolved"
+    },
+    "BLD-000506": {
+      "lod_nodes": {
+        "R0": "BLD-000506_R0",
+        "R1": "BLD-000506_R1",
+        "R2": "BLD-000506_R2"
+      },
+      "name": "Potato Seed Selection House",
+      "runtime": "assets/runtime/buildings/Seed_Selection_Houses_051.glb",
+      "status": "resolved"
+    },
+    "BLD-000507": {
+      "lod_nodes": {
+        "R0": "BLD-000507_R0",
+        "R1": "BLD-000507_R1",
+        "R2": "BLD-000507_R2"
+      },
+      "name": "Legume Seed Selection House",
+      "runtime": "assets/runtime/buildings/Seed_Selection_Houses_051.glb",
+      "status": "resolved"
+    },
+    "BLD-000508": {
+      "lod_nodes": {
+        "R0": "BLD-000508_R0",
+        "R1": "BLD-000508_R1",
+        "R2": "BLD-000508_R2"
+      },
+      "name": "Cotton Seed Selection House",
+      "runtime": "assets/runtime/buildings/Seed_Selection_Houses_051.glb",
+      "status": "resolved"
+    },
+    "BLD-000509": {
+      "lod_nodes": {
+        "R0": "BLD-000509_R0",
+        "R1": "BLD-000509_R1",
+        "R2": "BLD-000509_R2"
+      },
+      "name": "Flax Seed Selection House",
+      "runtime": "assets/runtime/buildings/Seed_Selection_Houses_051.glb",
+      "status": "resolved"
+    },
+    "BLD-000510": {
+      "lod_nodes": {
+        "R0": "BLD-000510_R0",
+        "R1": "BLD-000510_R1",
+        "R2": "BLD-000510_R2"
+      },
+      "name": "Vegetable Seed Selection House",
+      "runtime": "assets/runtime/buildings/Seed_Selection_Houses_051.glb",
+      "status": "resolved"
+    },
+    "BLD-000511": {
+      "lod_nodes": {
+        "R0": "BLD-000511_R0",
+        "R1": "BLD-000511_R1",
+        "R2": "BLD-000511_R2"
+      },
+      "name": "Wheat Crop Nursery",
+      "runtime": "assets/runtime/buildings/Crop_Nurseries_052.glb",
+      "status": "resolved"
+    },
+    "BLD-000512": {
+      "lod_nodes": {
+        "R0": "BLD-000512_R0",
+        "R1": "BLD-000512_R1",
+        "R2": "BLD-000512_R2"
+      },
+      "name": "Rice Crop Nursery",
+      "runtime": "assets/runtime/buildings/Crop_Nurseries_052.glb",
+      "status": "resolved"
+    },
+    "BLD-000513": {
+      "lod_nodes": {
+        "R0": "BLD-000513_R0",
+        "R1": "BLD-000513_R1",
+        "R2": "BLD-000513_R2"
+      },
+      "name": "Maize Crop Nursery",
+      "runtime": "assets/runtime/buildings/Crop_Nurseries_052.glb",
+      "status": "resolved"
+    },
+    "BLD-000514": {
+      "lod_nodes": {
+        "R0": "BLD-000514_R0",
+        "R1": "BLD-000514_R1",
+        "R2": "BLD-000514_R2"
+      },
+      "name": "Barley Crop Nursery",
+      "runtime": "assets/runtime/buildings/Crop_Nurseries_052.glb",
+      "status": "resolved"
+    },
+    "BLD-000515": {
+      "lod_nodes": {
+        "R0": "BLD-000515_R0",
+        "R1": "BLD-000515_R1",
+        "R2": "BLD-000515_R2"
+      },
+      "name": "Millet Crop Nursery",
+      "runtime": "assets/runtime/buildings/Crop_Nurseries_052.glb",
+      "status": "resolved"
+    },
+    "BLD-000516": {
+      "lod_nodes": {
+        "R0": "BLD-000516_R0",
+        "R1": "BLD-000516_R1",
+        "R2": "BLD-000516_R2"
+      },
+      "name": "Potato Crop Nursery",
+      "runtime": "assets/runtime/buildings/Crop_Nurseries_052.glb",
+      "status": "resolved"
+    },
+    "BLD-000517": {
+      "lod_nodes": {
+        "R0": "BLD-000517_R0",
+        "R1": "BLD-000517_R1",
+        "R2": "BLD-000517_R2"
+      },
+      "name": "Legume Crop Nursery",
+      "runtime": "assets/runtime/buildings/Crop_Nurseries_052.glb",
+      "status": "resolved"
+    },
+    "BLD-000518": {
+      "lod_nodes": {
+        "R0": "BLD-000518_R0",
+        "R1": "BLD-000518_R1",
+        "R2": "BLD-000518_R2"
+      },
+      "name": "Cotton Crop Nursery",
+      "runtime": "assets/runtime/buildings/Crop_Nurseries_052.glb",
+      "status": "resolved"
+    },
+    "BLD-000519": {
+      "lod_nodes": {
+        "R0": "BLD-000519_R0",
+        "R1": "BLD-000519_R1",
+        "R2": "BLD-000519_R2"
+      },
+      "name": "Flax Crop Nursery",
+      "runtime": "assets/runtime/buildings/Crop_Nurseries_052.glb",
+      "status": "resolved"
+    },
+    "BLD-000520": {
+      "lod_nodes": {
+        "R0": "BLD-000520_R0",
+        "R1": "BLD-000520_R1",
+        "R2": "BLD-000520_R2"
+      },
+      "name": "Vegetable Crop Nursery",
+      "runtime": "assets/runtime/buildings/Crop_Nurseries_052.glb",
+      "status": "resolved"
+    },
+    "BLD-000521": {
+      "lod_nodes": {
+        "R0": "BLD-000521_R0",
+        "R1": "BLD-000521_R1",
+        "R2": "BLD-000521_R2"
+      },
+      "name": "Wheat Cultivation Station",
+      "runtime": "assets/runtime/buildings/Crop_Cultivation_Stations_053.glb",
+      "status": "resolved"
+    },
+    "BLD-000522": {
+      "lod_nodes": {
+        "R0": "BLD-000522_R0",
+        "R1": "BLD-000522_R1",
+        "R2": "BLD-000522_R2"
+      },
+      "name": "Rice Cultivation Station",
+      "runtime": "assets/runtime/buildings/Crop_Cultivation_Stations_053.glb",
+      "status": "resolved"
+    },
+    "BLD-000523": {
+      "lod_nodes": {
+        "R0": "BLD-000523_R0",
+        "R1": "BLD-000523_R1",
+        "R2": "BLD-000523_R2"
+      },
+      "name": "Maize Cultivation Station",
+      "runtime": "assets/runtime/buildings/Crop_Cultivation_Stations_053.glb",
+      "status": "resolved"
+    },
+    "BLD-000524": {
+      "lod_nodes": {
+        "R0": "BLD-000524_R0",
+        "R1": "BLD-000524_R1",
+        "R2": "BLD-000524_R2"
+      },
+      "name": "Barley Cultivation Station",
+      "runtime": "assets/runtime/buildings/Crop_Cultivation_Stations_053.glb",
+      "status": "resolved"
+    },
+    "BLD-000525": {
+      "lod_nodes": {
+        "R0": "BLD-000525_R0",
+        "R1": "BLD-000525_R1",
+        "R2": "BLD-000525_R2"
+      },
+      "name": "Millet Cultivation Station",
+      "runtime": "assets/runtime/buildings/Crop_Cultivation_Stations_053.glb",
+      "status": "resolved"
+    },
+    "BLD-000526": {
+      "lod_nodes": {
+        "R0": "BLD-000526_R0",
+        "R1": "BLD-000526_R1",
+        "R2": "BLD-000526_R2"
+      },
+      "name": "Potato Cultivation Station",
+      "runtime": "assets/runtime/buildings/Crop_Cultivation_Stations_053.glb",
+      "status": "resolved"
+    },
+    "BLD-000527": {
+      "lod_nodes": {
+        "R0": "BLD-000527_R0",
+        "R1": "BLD-000527_R1",
+        "R2": "BLD-000527_R2"
+      },
+      "name": "Legume Cultivation Station",
+      "runtime": "assets/runtime/buildings/Crop_Cultivation_Stations_053.glb",
+      "status": "resolved"
+    },
+    "BLD-000528": {
+      "lod_nodes": {
+        "R0": "BLD-000528_R0",
+        "R1": "BLD-000528_R1",
+        "R2": "BLD-000528_R2"
+      },
+      "name": "Cotton Cultivation Station",
+      "runtime": "assets/runtime/buildings/Crop_Cultivation_Stations_053.glb",
+      "status": "resolved"
+    },
+    "BLD-000529": {
+      "lod_nodes": {
+        "R0": "BLD-000529_R0",
+        "R1": "BLD-000529_R1",
+        "R2": "BLD-000529_R2"
+      },
+      "name": "Flax Cultivation Station",
+      "runtime": "assets/runtime/buildings/Crop_Cultivation_Stations_053.glb",
+      "status": "resolved"
+    },
+    "BLD-000530": {
+      "lod_nodes": {
+        "R0": "BLD-000530_R0",
+        "R1": "BLD-000530_R1",
+        "R2": "BLD-000530_R2"
+      },
+      "name": "Vegetable Cultivation Station",
+      "runtime": "assets/runtime/buildings/Crop_Cultivation_Stations_053.glb",
+      "status": "resolved"
+    },
+    "BLD-000531": {
+      "lod_nodes": {
+        "R0": "BLD-000531_R0",
+        "R1": "BLD-000531_R1",
+        "R2": "BLD-000531_R2"
+      },
+      "name": "Wheat Harvest Handling Yard",
+      "runtime": "assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb",
+      "status": "resolved"
+    },
+    "BLD-000532": {
+      "lod_nodes": {
+        "R0": "BLD-000532_R0",
+        "R1": "BLD-000532_R1",
+        "R2": "BLD-000532_R2"
+      },
+      "name": "Rice Harvest Handling Yard",
+      "runtime": "assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb",
+      "status": "resolved"
+    },
+    "BLD-000533": {
+      "lod_nodes": {
+        "R0": "BLD-000533_R0",
+        "R1": "BLD-000533_R1",
+        "R2": "BLD-000533_R2"
+      },
+      "name": "Maize Harvest Handling Yard",
+      "runtime": "assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb",
+      "status": "resolved"
+    },
+    "BLD-000534": {
+      "lod_nodes": {
+        "R0": "BLD-000534_R0",
+        "R1": "BLD-000534_R1",
+        "R2": "BLD-000534_R2"
+      },
+      "name": "Barley Harvest Handling Yard",
+      "runtime": "assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb",
+      "status": "resolved"
+    },
+    "BLD-000535": {
+      "lod_nodes": {
+        "R0": "BLD-000535_R0",
+        "R1": "BLD-000535_R1",
+        "R2": "BLD-000535_R2"
+      },
+      "name": "Millet Harvest Handling Yard",
+      "runtime": "assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb",
+      "status": "resolved"
+    },
+    "BLD-000536": {
+      "lod_nodes": {
+        "R0": "BLD-000536_R0",
+        "R1": "BLD-000536_R1",
+        "R2": "BLD-000536_R2"
+      },
+      "name": "Potato Harvest Handling Yard",
+      "runtime": "assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb",
+      "status": "resolved"
+    },
+    "BLD-000537": {
+      "lod_nodes": {
+        "R0": "BLD-000537_R0",
+        "R1": "BLD-000537_R1",
+        "R2": "BLD-000537_R2"
+      },
+      "name": "Legume Harvest Handling Yard",
+      "runtime": "assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb",
+      "status": "resolved"
+    },
+    "BLD-000538": {
+      "lod_nodes": {
+        "R0": "BLD-000538_R0",
+        "R1": "BLD-000538_R1",
+        "R2": "BLD-000538_R2"
+      },
+      "name": "Cotton Harvest Handling Yard",
+      "runtime": "assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb",
+      "status": "resolved"
+    },
+    "BLD-000539": {
+      "lod_nodes": {
+        "R0": "BLD-000539_R0",
+        "R1": "BLD-000539_R1",
+        "R2": "BLD-000539_R2"
+      },
+      "name": "Flax Harvest Handling Yard",
+      "runtime": "assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb",
+      "status": "resolved"
+    },
+    "BLD-000540": {
+      "lod_nodes": {
+        "R0": "BLD-000540_R0",
+        "R1": "BLD-000540_R1",
+        "R2": "BLD-000540_R2"
+      },
+      "name": "Vegetable Harvest Handling Yard",
+      "runtime": "assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb",
+      "status": "resolved"
+    },
+    "BLD-000541": {
+      "lod_nodes": {
+        "R0": "BLD-000541_R0",
+        "R1": "BLD-000541_R1",
+        "R2": "BLD-000541_R2"
+      },
+      "name": "Wheat Crop Storage Facility",
+      "runtime": "assets/runtime/buildings/Crop_Storage_Facilities_055.glb",
+      "status": "resolved"
+    },
+    "BLD-000542": {
+      "lod_nodes": {
+        "R0": "BLD-000542_R0",
+        "R1": "BLD-000542_R1",
+        "R2": "BLD-000542_R2"
+      },
+      "name": "Rice Crop Storage Facility",
+      "runtime": "assets/runtime/buildings/Crop_Storage_Facilities_055.glb",
+      "status": "resolved"
+    },
+    "BLD-000543": {
+      "lod_nodes": {
+        "R0": "BLD-000543_R0",
+        "R1": "BLD-000543_R1",
+        "R2": "BLD-000543_R2"
+      },
+      "name": "Maize Crop Storage Facility",
+      "runtime": "assets/runtime/buildings/Crop_Storage_Facilities_055.glb",
+      "status": "resolved"
+    },
+    "BLD-000544": {
+      "lod_nodes": {
+        "R0": "BLD-000544_R0",
+        "R1": "BLD-000544_R1",
+        "R2": "BLD-000544_R2"
+      },
+      "name": "Barley Crop Storage Facility",
+      "runtime": "assets/runtime/buildings/Crop_Storage_Facilities_055.glb",
+      "status": "resolved"
+    },
+    "BLD-000545": {
+      "lod_nodes": {
+        "R0": "BLD-000545_R0",
+        "R1": "BLD-000545_R1",
+        "R2": "BLD-000545_R2"
+      },
+      "name": "Millet Crop Storage Facility",
+      "runtime": "assets/runtime/buildings/Crop_Storage_Facilities_055.glb",
+      "status": "resolved"
+    },
+    "BLD-000546": {
+      "lod_nodes": {
+        "R0": "BLD-000546_R0",
+        "R1": "BLD-000546_R1",
+        "R2": "BLD-000546_R2"
+      },
+      "name": "Potato Crop Storage Facility",
+      "runtime": "assets/runtime/buildings/Crop_Storage_Facilities_055.glb",
+      "status": "resolved"
+    },
+    "BLD-000547": {
+      "lod_nodes": {
+        "R0": "BLD-000547_R0",
+        "R1": "BLD-000547_R1",
+        "R2": "BLD-000547_R2"
+      },
+      "name": "Legume Crop Storage Facility",
+      "runtime": "assets/runtime/buildings/Crop_Storage_Facilities_055.glb",
+      "status": "resolved"
+    },
+    "BLD-000548": {
+      "lod_nodes": {
+        "R0": "BLD-000548_R0",
+        "R1": "BLD-000548_R1",
+        "R2": "BLD-000548_R2"
+      },
+      "name": "Cotton Crop Storage Facility",
+      "runtime": "assets/runtime/buildings/Crop_Storage_Facilities_055.glb",
+      "status": "resolved"
+    },
+    "BLD-000549": {
+      "lod_nodes": {
+        "R0": "BLD-000549_R0",
+        "R1": "BLD-000549_R1",
+        "R2": "BLD-000549_R2"
+      },
+      "name": "Flax Crop Storage Facility",
+      "runtime": "assets/runtime/buildings/Crop_Storage_Facilities_055.glb",
+      "status": "resolved"
+    },
+    "BLD-000550": {
+      "lod_nodes": {
+        "R0": "BLD-000550_R0",
+        "R1": "BLD-000550_R1",
+        "R2": "BLD-000550_R2"
+      },
+      "name": "Vegetable Crop Storage Facility",
+      "runtime": "assets/runtime/buildings/Crop_Storage_Facilities_055.glb",
+      "status": "resolved"
+    },
+    "BLD-000551": {
+      "lod_nodes": {
+        "R0": "BLD-000551_R0",
+        "R1": "BLD-000551_R1",
+        "R2": "BLD-000551_R2"
+      },
+      "name": "Cattle Breeding Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Breeding_Shelters_056.glb",
+      "status": "resolved"
+    },
+    "BLD-000552": {
+      "lod_nodes": {
+        "R0": "BLD-000552_R0",
+        "R1": "BLD-000552_R1",
+        "R2": "BLD-000552_R2"
+      },
+      "name": "Sheep Breeding Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Breeding_Shelters_056.glb",
+      "status": "resolved"
+    },
+    "BLD-000553": {
+      "lod_nodes": {
+        "R0": "BLD-000553_R0",
+        "R1": "BLD-000553_R1",
+        "R2": "BLD-000553_R2"
+      },
+      "name": "Goat Breeding Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Breeding_Shelters_056.glb",
+      "status": "resolved"
+    },
+    "BLD-000554": {
+      "lod_nodes": {
+        "R0": "BLD-000554_R0",
+        "R1": "BLD-000554_R1",
+        "R2": "BLD-000554_R2"
+      },
+      "name": "Pig Breeding Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Breeding_Shelters_056.glb",
+      "status": "resolved"
+    },
+    "BLD-000555": {
+      "lod_nodes": {
+        "R0": "BLD-000555_R0",
+        "R1": "BLD-000555_R1",
+        "R2": "BLD-000555_R2"
+      },
+      "name": "Chicken Breeding Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Breeding_Shelters_056.glb",
+      "status": "resolved"
+    },
+    "BLD-000556": {
+      "lod_nodes": {
+        "R0": "BLD-000556_R0",
+        "R1": "BLD-000556_R1",
+        "R2": "BLD-000556_R2"
+      },
+      "name": "Duck Breeding Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Breeding_Shelters_056.glb",
+      "status": "resolved"
+    },
+    "BLD-000557": {
+      "lod_nodes": {
+        "R0": "BLD-000557_R0",
+        "R1": "BLD-000557_R1",
+        "R2": "BLD-000557_R2"
+      },
+      "name": "Horse Breeding Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Breeding_Shelters_056.glb",
+      "status": "resolved"
+    },
+    "BLD-000558": {
+      "lod_nodes": {
+        "R0": "BLD-000558_R0",
+        "R1": "BLD-000558_R1",
+        "R2": "BLD-000558_R2"
+      },
+      "name": "Camel Breeding Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Breeding_Shelters_056.glb",
+      "status": "resolved"
+    },
+    "BLD-000559": {
+      "lod_nodes": {
+        "R0": "BLD-000559_R0",
+        "R1": "BLD-000559_R1",
+        "R2": "BLD-000559_R2"
+      },
+      "name": "Yak Breeding Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Breeding_Shelters_056.glb",
+      "status": "resolved"
+    },
+    "BLD-000560": {
+      "lod_nodes": {
+        "R0": "BLD-000560_R0",
+        "R1": "BLD-000560_R1",
+        "R2": "BLD-000560_R2"
+      },
+      "name": "Buffalo Breeding Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Breeding_Shelters_056.glb",
+      "status": "resolved"
+    },
+    "BLD-000561": {
+      "lod_nodes": {
+        "R0": "BLD-000561_R0",
+        "R1": "BLD-000561_R1",
+        "R2": "BLD-000561_R2"
+      },
+      "name": "Cattle Feed Preparation House",
+      "runtime": "assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb",
+      "status": "resolved"
+    },
+    "BLD-000562": {
+      "lod_nodes": {
+        "R0": "BLD-000562_R0",
+        "R1": "BLD-000562_R1",
+        "R2": "BLD-000562_R2"
+      },
+      "name": "Sheep Feed Preparation House",
+      "runtime": "assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb",
+      "status": "resolved"
+    },
+    "BLD-000563": {
+      "lod_nodes": {
+        "R0": "BLD-000563_R0",
+        "R1": "BLD-000563_R1",
+        "R2": "BLD-000563_R2"
+      },
+      "name": "Goat Feed Preparation House",
+      "runtime": "assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb",
+      "status": "resolved"
+    },
+    "BLD-000564": {
+      "lod_nodes": {
+        "R0": "BLD-000564_R0",
+        "R1": "BLD-000564_R1",
+        "R2": "BLD-000564_R2"
+      },
+      "name": "Pig Feed Preparation House",
+      "runtime": "assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb",
+      "status": "resolved"
+    },
+    "BLD-000565": {
+      "lod_nodes": {
+        "R0": "BLD-000565_R0",
+        "R1": "BLD-000565_R1",
+        "R2": "BLD-000565_R2"
+      },
+      "name": "Chicken Feed Preparation House",
+      "runtime": "assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb",
+      "status": "resolved"
+    },
+    "BLD-000566": {
+      "lod_nodes": {
+        "R0": "BLD-000566_R0",
+        "R1": "BLD-000566_R1",
+        "R2": "BLD-000566_R2"
+      },
+      "name": "Duck Feed Preparation House",
+      "runtime": "assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb",
+      "status": "resolved"
+    },
+    "BLD-000567": {
+      "lod_nodes": {
+        "R0": "BLD-000567_R0",
+        "R1": "BLD-000567_R1",
+        "R2": "BLD-000567_R2"
+      },
+      "name": "Horse Feed Preparation House",
+      "runtime": "assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb",
+      "status": "resolved"
+    },
+    "BLD-000568": {
+      "lod_nodes": {
+        "R0": "BLD-000568_R0",
+        "R1": "BLD-000568_R1",
+        "R2": "BLD-000568_R2"
+      },
+      "name": "Camel Feed Preparation House",
+      "runtime": "assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb",
+      "status": "resolved"
+    },
+    "BLD-000569": {
+      "lod_nodes": {
+        "R0": "BLD-000569_R0",
+        "R1": "BLD-000569_R1",
+        "R2": "BLD-000569_R2"
+      },
+      "name": "Yak Feed Preparation House",
+      "runtime": "assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb",
+      "status": "resolved"
+    },
+    "BLD-000570": {
+      "lod_nodes": {
+        "R0": "BLD-000570_R0",
+        "R1": "BLD-000570_R1",
+        "R2": "BLD-000570_R2"
+      },
+      "name": "Buffalo Feed Preparation House",
+      "runtime": "assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb",
+      "status": "resolved"
+    },
+    "BLD-000571": {
+      "lod_nodes": {
+        "R0": "BLD-000571_R0",
+        "R1": "BLD-000571_R1",
+        "R2": "BLD-000571_R2"
+      },
+      "name": "Cattle Animal Housing Facility",
+      "runtime": "assets/runtime/buildings/Animal_Housing_Facilities_058.glb",
+      "status": "resolved"
+    },
+    "BLD-000572": {
+      "lod_nodes": {
+        "R0": "BLD-000572_R0",
+        "R1": "BLD-000572_R1",
+        "R2": "BLD-000572_R2"
+      },
+      "name": "Sheep Animal Housing Facility",
+      "runtime": "assets/runtime/buildings/Animal_Housing_Facilities_058.glb",
+      "status": "resolved"
+    },
+    "BLD-000573": {
+      "lod_nodes": {
+        "R0": "BLD-000573_R0",
+        "R1": "BLD-000573_R1",
+        "R2": "BLD-000573_R2"
+      },
+      "name": "Goat Animal Housing Facility",
+      "runtime": "assets/runtime/buildings/Animal_Housing_Facilities_058.glb",
+      "status": "resolved"
+    },
+    "BLD-000574": {
+      "lod_nodes": {
+        "R0": "BLD-000574_R0",
+        "R1": "BLD-000574_R1",
+        "R2": "BLD-000574_R2"
+      },
+      "name": "Pig Animal Housing Facility",
+      "runtime": "assets/runtime/buildings/Animal_Housing_Facilities_058.glb",
+      "status": "resolved"
+    },
+    "BLD-000575": {
+      "lod_nodes": {
+        "R0": "BLD-000575_R0",
+        "R1": "BLD-000575_R1",
+        "R2": "BLD-000575_R2"
+      },
+      "name": "Chicken Animal Housing Facility",
+      "runtime": "assets/runtime/buildings/Animal_Housing_Facilities_058.glb",
+      "status": "resolved"
+    },
+    "BLD-000576": {
+      "lod_nodes": {
+        "R0": "BLD-000576_R0",
+        "R1": "BLD-000576_R1",
+        "R2": "BLD-000576_R2"
+      },
+      "name": "Duck Animal Housing Facility",
+      "runtime": "assets/runtime/buildings/Animal_Housing_Facilities_058.glb",
+      "status": "resolved"
+    },
+    "BLD-000577": {
+      "lod_nodes": {
+        "R0": "BLD-000577_R0",
+        "R1": "BLD-000577_R1",
+        "R2": "BLD-000577_R2"
+      },
+      "name": "Horse Animal Housing Facility",
+      "runtime": "assets/runtime/buildings/Animal_Housing_Facilities_058.glb",
+      "status": "resolved"
+    },
+    "BLD-000578": {
+      "lod_nodes": {
+        "R0": "BLD-000578_R0",
+        "R1": "BLD-000578_R1",
+        "R2": "BLD-000578_R2"
+      },
+      "name": "Camel Animal Housing Facility",
+      "runtime": "assets/runtime/buildings/Animal_Housing_Facilities_058.glb",
+      "status": "resolved"
+    },
+    "BLD-000579": {
+      "lod_nodes": {
+        "R0": "BLD-000579_R0",
+        "R1": "BLD-000579_R1",
+        "R2": "BLD-000579_R2"
+      },
+      "name": "Yak Animal Housing Facility",
+      "runtime": "assets/runtime/buildings/Animal_Housing_Facilities_058.glb",
+      "status": "resolved"
+    },
+    "BLD-000580": {
+      "lod_nodes": {
+        "R0": "BLD-000580_R0",
+        "R1": "BLD-000580_R1",
+        "R2": "BLD-000580_R2"
+      },
+      "name": "Buffalo Animal Housing Facility",
+      "runtime": "assets/runtime/buildings/Animal_Housing_Facilities_058.glb",
+      "status": "resolved"
+    },
+    "BLD-000581": {
+      "lod_nodes": {
+        "R0": "BLD-000581_R0",
+        "R1": "BLD-000581_R1",
+        "R2": "BLD-000581_R2"
+      },
+      "name": "Cattle Veterinary Station",
+      "runtime": "assets/runtime/buildings/Animal_Veterinary_Stations_059.glb",
+      "status": "resolved"
+    },
+    "BLD-000582": {
+      "lod_nodes": {
+        "R0": "BLD-000582_R0",
+        "R1": "BLD-000582_R1",
+        "R2": "BLD-000582_R2"
+      },
+      "name": "Sheep Veterinary Station",
+      "runtime": "assets/runtime/buildings/Animal_Veterinary_Stations_059.glb",
+      "status": "resolved"
+    },
+    "BLD-000583": {
+      "lod_nodes": {
+        "R0": "BLD-000583_R0",
+        "R1": "BLD-000583_R1",
+        "R2": "BLD-000583_R2"
+      },
+      "name": "Goat Veterinary Station",
+      "runtime": "assets/runtime/buildings/Animal_Veterinary_Stations_059.glb",
+      "status": "resolved"
+    },
+    "BLD-000584": {
+      "lod_nodes": {
+        "R0": "BLD-000584_R0",
+        "R1": "BLD-000584_R1",
+        "R2": "BLD-000584_R2"
+      },
+      "name": "Pig Veterinary Station",
+      "runtime": "assets/runtime/buildings/Animal_Veterinary_Stations_059.glb",
+      "status": "resolved"
+    },
+    "BLD-000585": {
+      "lod_nodes": {
+        "R0": "BLD-000585_R0",
+        "R1": "BLD-000585_R1",
+        "R2": "BLD-000585_R2"
+      },
+      "name": "Chicken Veterinary Station",
+      "runtime": "assets/runtime/buildings/Animal_Veterinary_Stations_059.glb",
+      "status": "resolved"
+    },
+    "BLD-000586": {
+      "lod_nodes": {
+        "R0": "BLD-000586_R0",
+        "R1": "BLD-000586_R1",
+        "R2": "BLD-000586_R2"
+      },
+      "name": "Duck Veterinary Station",
+      "runtime": "assets/runtime/buildings/Animal_Veterinary_Stations_059.glb",
+      "status": "resolved"
+    },
+    "BLD-000587": {
+      "lod_nodes": {
+        "R0": "BLD-000587_R0",
+        "R1": "BLD-000587_R1",
+        "R2": "BLD-000587_R2"
+      },
+      "name": "Horse Veterinary Station",
+      "runtime": "assets/runtime/buildings/Animal_Veterinary_Stations_059.glb",
+      "status": "resolved"
+    },
+    "BLD-000588": {
+      "lod_nodes": {
+        "R0": "BLD-000588_R0",
+        "R1": "BLD-000588_R1",
+        "R2": "BLD-000588_R2"
+      },
+      "name": "Camel Veterinary Station",
+      "runtime": "assets/runtime/buildings/Animal_Veterinary_Stations_059.glb",
+      "status": "resolved"
+    },
+    "BLD-000589": {
+      "lod_nodes": {
+        "R0": "BLD-000589_R0",
+        "R1": "BLD-000589_R1",
+        "R2": "BLD-000589_R2"
+      },
+      "name": "Yak Veterinary Station",
+      "runtime": "assets/runtime/buildings/Animal_Veterinary_Stations_059.glb",
+      "status": "resolved"
+    },
+    "BLD-000590": {
+      "lod_nodes": {
+        "R0": "BLD-000590_R0",
+        "R1": "BLD-000590_R1",
+        "R2": "BLD-000590_R2"
+      },
+      "name": "Buffalo Veterinary Station",
+      "runtime": "assets/runtime/buildings/Animal_Veterinary_Stations_059.glb",
+      "status": "resolved"
+    },
+    "BLD-000591": {
+      "lod_nodes": {
+        "R0": "BLD-000591_R0",
+        "R1": "BLD-000591_R1",
+        "R2": "BLD-000591_R2"
+      },
+      "name": "Cattle Product Collection House",
+      "runtime": "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb",
+      "status": "resolved"
+    },
+    "BLD-000592": {
+      "lod_nodes": {
+        "R0": "BLD-000592_R0",
+        "R1": "BLD-000592_R1",
+        "R2": "BLD-000592_R2"
+      },
+      "name": "Sheep Product Collection House",
+      "runtime": "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb",
+      "status": "resolved"
+    },
+    "BLD-000593": {
+      "lod_nodes": {
+        "R0": "BLD-000593_R0",
+        "R1": "BLD-000593_R1",
+        "R2": "BLD-000593_R2"
+      },
+      "name": "Goat Product Collection House",
+      "runtime": "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb",
+      "status": "resolved"
+    },
+    "BLD-000594": {
+      "lod_nodes": {
+        "R0": "BLD-000594_R0",
+        "R1": "BLD-000594_R1",
+        "R2": "BLD-000594_R2"
+      },
+      "name": "Pig Product Collection House",
+      "runtime": "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb",
+      "status": "resolved"
+    },
+    "BLD-000595": {
+      "lod_nodes": {
+        "R0": "BLD-000595_R0",
+        "R1": "BLD-000595_R1",
+        "R2": "BLD-000595_R2"
+      },
+      "name": "Chicken Product Collection House",
+      "runtime": "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb",
+      "status": "resolved"
+    },
+    "BLD-000596": {
+      "lod_nodes": {
+        "R0": "BLD-000596_R0",
+        "R1": "BLD-000596_R1",
+        "R2": "BLD-000596_R2"
+      },
+      "name": "Duck Product Collection House",
+      "runtime": "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb",
+      "status": "resolved"
+    },
+    "BLD-000597": {
+      "lod_nodes": {
+        "R0": "BLD-000597_R0",
+        "R1": "BLD-000597_R1",
+        "R2": "BLD-000597_R2"
+      },
+      "name": "Horse Product Collection House",
+      "runtime": "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb",
+      "status": "resolved"
+    },
+    "BLD-000598": {
+      "lod_nodes": {
+        "R0": "BLD-000598_R0",
+        "R1": "BLD-000598_R1",
+        "R2": "BLD-000598_R2"
+      },
+      "name": "Camel Product Collection House",
+      "runtime": "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb",
+      "status": "resolved"
+    },
+    "BLD-000599": {
+      "lod_nodes": {
+        "R0": "BLD-000599_R0",
+        "R1": "BLD-000599_R1",
+        "R2": "BLD-000599_R2"
+      },
+      "name": "Yak Product Collection House",
+      "runtime": "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

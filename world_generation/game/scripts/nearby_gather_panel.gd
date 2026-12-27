@@ -1,5 +1,6 @@
 class_name OriginFallNearbyGatherPanel
 extends PanelContainer
+const UITheme=preload("res://game/ui/workbench_theme.gd")
 ## Pure UI for bounded manual source discovery. Discovery itself is read-only.
 var rows:Array=[]
 var list:ItemList
@@ -12,8 +13,7 @@ var catalog
 signal collect_requested(id:String)
 signal refresh_requested
 func _ready()->void:
-	var style:=StyleBoxFlat.new();style.bg_color=Color("#172b2e");style.border_color=Color("#82b5a1");style.set_border_width_all(1);style.set_corner_radius_all(12)
-	style.content_margin_left=12;style.content_margin_right=12;style.content_margin_top=10;style.content_margin_bottom=10;add_theme_stylebox_override("panel",style)
+	add_theme_stylebox_override("panel",UITheme.panel_box(12,10))
 	var box:=VBoxContainer.new();add_child(box)
 	var h:=HBoxContainer.new();box.add_child(h)
 	var title:=Label.new();title.text="Gather nearby";title.add_theme_font_size_override("font_size",20);title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;h.add_child(title)

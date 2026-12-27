@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Apprenticeship_Workshops_087.glb": {
+      "manifest": "assets/qa/apprenticeship_workshops_087_manifest.json",
+      "node_evidence": "assets/qa/apprenticeship_workshops_087_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Care_Shelters_081.glb": {
+      "manifest": "assets/qa/care_shelters_081_manifest.json",
+      "node_evidence": "assets/qa/care_shelters_081_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Diagnostic_Laboratories_084.glb": {
+      "manifest": "assets/qa/diagnostic_laboratories_084_manifest.json",
+      "node_evidence": "assets/qa/diagnostic_laboratories_084_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Dispatch_Centers_080.glb": {
+      "manifest": "assets/qa/dispatch_centers_080_manifest.json",
+      "node_evidence": "assets/qa/dispatch_centers_080_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Knowledge_Archives_090.glb": {
+      "manifest": "assets/qa/knowledge_archives_090_manifest.json",
+      "node_evidence": "assets/qa/knowledge_archives_090_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Learning_Halls_088.glb": {
+      "manifest": "assets/qa/learning_halls_088_manifest.json",
+      "node_evidence": "assets/qa/learning_halls_088_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Medical_Supply_Facilities_085.glb": {
+      "manifest": "assets/qa/medical_supply_facilities_085_manifest.json",
+      "node_evidence": "assets/qa/medical_supply_facilities_085_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Specialist_Centers_083.glb": {
+      "manifest": "assets/qa/specialist_centers_083_manifest.json",
+      "node_evidence": "assets/qa/specialist_centers_083_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Teaching_Shelters_086.glb": {
+      "manifest": "assets/qa/teaching_shelters_086_manifest.json",
+      "node_evidence": "assets/qa/teaching_shelters_086_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Technical_Schools_089.glb": {
+      "manifest": "assets/qa/technical_schools_089_manifest.json",
+      "node_evidence": "assets/qa/technical_schools_089_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Treatment_Clinics_082.glb": {
+      "manifest": "assets/qa/treatment_clinics_082_manifest.json",
+      "node_evidence": "assets/qa/treatment_clinics_082_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-000800": {
+      "lod_nodes": {
+        "R0": "BLD-000800_R0",
+        "R1": "BLD-000800_R1",
+        "R2": "BLD-000800_R2"
+      },
+      "name": "Orbital Cargo Dispatch Center",
+      "runtime": "assets/runtime/buildings/Dispatch_Centers_080.glb",
+      "status": "resolved"
+    },
+    "BLD-000801": {
+      "lod_nodes": {
+        "R0": "BLD-000801_R0",
+        "R1": "BLD-000801_R1",
+        "R2": "BLD-000801_R2"
+      },
+      "name": "Herbal Care Care Shelter",
+      "runtime": "assets/runtime/buildings/Care_Shelters_081.glb",
+      "status": "resolved"
+    },
+    "BLD-000802": {
+      "lod_nodes": {
+        "R0": "BLD-000802_R0",
+        "R1": "BLD-000802_R1",
+        "R2": "BLD-000802_R2"
+      },
+      "name": "Midwifery Care Shelter",
+      "runtime": "assets/runtime/buildings/Care_Shelters_081.glb",
+      "status": "resolved"
+    },
+    "BLD-000803": {
+      "lod_nodes": {
+        "R0": "BLD-000803_R0",
+        "R1": "BLD-000803_R1",
+        "R2": "BLD-000803_R2"
+      },
+      "name": "Trauma Care Care Shelter",
+      "runtime": "assets/runtime/buildings/Care_Shelters_081.glb",
+      "status": "resolved"
+    },
+    "BLD-000804": {
+      "lod_nodes": {
+        "R0": "BLD-000804_R0",
+        "R1": "BLD-000804_R1",
+        "R2": "BLD-000804_R2"
+      },
+      "name": "Infection Control Care Shelter",
+      "runtime": "assets/runtime/buildings/Care_Shelters_081.glb",
+      "status": "resolved"
+    },
+    "BLD-000805": {
+      "lod_nodes": {
+        "R0": "BLD-000805_R0",
+        "R1": "BLD-000805_R1",
+        "R2": "BLD-000805_R2"
+      },
+      "name": "Dentistry Care Shelter",
+      "runtime": "assets/runtime/buildings/Care_Shelters_081.glb",
+      "status": "resolved"
+    },
+    "BLD-000806": {
+      "lod_nodes": {
+        "R0": "BLD-000806_R0",
+        "R1": "BLD-000806_R1",
+        "R2": "BLD-000806_R2"
+      },
+      "name": "Surgery Care Shelter",
+      "runtime": "assets/runtime/buildings/Care_Shelters_081.glb",
+      "status": "resolved"
+    },
+    "BLD-000807": {
+      "lod_nodes": {
+        "R0": "BLD-000807_R0",
+        "R1": "BLD-000807_R1",
+        "R2": "BLD-000807_R2"
+      },
+      "name": "Maternal Care Care Shelter",
+      "runtime": "assets/runtime/buildings/Care_Shelters_081.glb",
+      "status": "resolved"
+    },
+    "BLD-000808": {
+      "lod_nodes": {
+        "R0": "BLD-000808_R0",
+        "R1": "BLD-000808_R1",
+        "R2": "BLD-000808_R2"
+      },
+      "name": "Pediatrics Care Shelter",
+      "runtime": "assets/runtime/buildings/Care_Shelters_081.glb",
+      "status": "resolved"
+    },
+    "BLD-000809": {
+      "lod_nodes": {
+        "R0": "BLD-000809_R0",
+        "R1": "BLD-000809_R1",
+        "R2": "BLD-000809_R2"
+      },
+      "name": "Rehabilitation Care Shelter",
+      "runtime": "assets/runtime/buildings/Care_Shelters_081.glb",
+      "status": "resolved"
+    },
+    "BLD-000810": {
+      "lod_nodes": {
+        "R0": "BLD-000810_R0",
+        "R1": "BLD-000810_R1",
+        "R2": "BLD-000810_R2"
+      },
+      "name": "Emergency Care Care Shelter",
+      "runtime": "assets/runtime/buildings/Care_Shelters_081.glb",
+      "status": "resolved"
+    },
+    "BLD-000811": {
+      "lod_nodes": {
+        "R0": "BLD-000811_R0",
+        "R1": "BLD-000811_R1",
+        "R2": "BLD-000811_R2"
+      },
+      "name": "Herbal Care Treatment Clinic",
+      "runtime": "assets/runtime/buildings/Treatment_Clinics_082.glb",
+      "status": "resolved"
+    },
+    "BLD-000812": {
+      "lod_nodes": {
+        "R0": "BLD-000812_R0",
+        "R1": "BLD-000812_R1",
+        "R2": "BLD-000812_R2"
+      },
+      "name": "Midwifery Treatment Clinic",
+      "runtime": "assets/runtime/buildings/Treatment_Clinics_082.glb",
+      "status": "resolved"
+    },
+    "BLD-000813": {
+      "lod_nodes": {
+        "R0": "BLD-000813_R0",
+        "R1": "BLD-000813_R1",
+        "R2": "BLD-000813_R2"
+      },
+      "name": "Trauma Care Treatment Clinic",
+      "runtime": "assets/runtime/buildings/Treatment_Clinics_082.glb",
+      "status": "resolved"
+    },
+    "BLD-000814": {
+      "lod_nodes": {
+        "R0": "BLD-000814_R0",
+        "R1": "BLD-000814_R1",
+        "R2": "BLD-000814_R2"
+      },
+      "name": "Infection Control Treatment Clinic",
+      "runtime": "assets/runtime/buildings/Treatment_Clinics_082.glb",
+      "status": "resolved"
+    },
+    "BLD-000815": {
+      "lod_nodes": {
+        "R0": "BLD-000815_R0",
+        "R1": "BLD-000815_R1",
+        "R2": "BLD-000815_R2"
+      },
+      "name": "Dentistry Treatment Clinic",
+      "runtime": "assets/runtime/buildings/Treatment_Clinics_082.glb",
+      "status": "resolved"
+    },
+    "BLD-000816": {
+      "lod_nodes": {
+        "R0": "BLD-000816_R0",
+        "R1": "BLD-000816_R1",
+        "R2": "BLD-000816_R2"
+      },
+      "name": "Surgery Treatment Clinic",
+      "runtime": "assets/runtime/buildings/Treatment_Clinics_082.glb",
+      "status": "resolved"
+    },
+    "BLD-000817": {
+      "lod_nodes": {
+        "R0": "BLD-000817_R0",
+        "R1": "BLD-000817_R1",
+        "R2": "BLD-000817_R2"
+      },
+      "name": "Maternal Care Treatment Clinic",
+      "runtime": "assets/runtime/buildings/Treatment_Clinics_082.glb",
+      "status": "resolved"
+    },
+    "BLD-000818": {
+      "lod_nodes": {
+        "R0": "BLD-000818_R0",
+        "R1": "BLD-000818_R1",
+        "R2": "BLD-000818_R2"
+      },
+      "name": "Pediatrics Treatment Clinic",
+      "runtime": "assets/runtime/buildings/Treatment_Clinics_082.glb",
+      "status": "resolved"
+    },
+    "BLD-000819": {
+      "lod_nodes": {
+        "R0": "BLD-000819_R0",
+        "R1": "BLD-000819_R1",
+        "R2": "BLD-000819_R2"
+      },
+      "name": "Rehabilitation Treatment Clinic",
+      "runtime": "assets/runtime/buildings/Treatment_Clinics_082.glb",
+      "status": "resolved"
+    },
+    "BLD-000820": {
+      "lod_nodes": {
+        "R0": "BLD-000820_R0",
+        "R1": "BLD-000820_R1",
+        "R2": "BLD-000820_R2"
+      },
+      "name": "Emergency Care Treatment Clinic",
+      "runtime": "assets/runtime/buildings/Treatment_Clinics_082.glb",
+      "status": "resolved"
+    },
+    "BLD-000821": {
+      "lod_nodes": {
+        "R0": "BLD-000821_R0",
+        "R1": "BLD-000821_R1",
+        "R2": "BLD-000821_R2"
+      },
+      "name": "Herbal Care Specialist Center",
+      "runtime": "assets/runtime/buildings/Specialist_Centers_083.glb",
+      "status": "resolved"
+    },
+    "BLD-000822": {
+      "lod_nodes": {
+        "R0": "BLD-000822_R0",
+        "R1": "BLD-000822_R1",
+        "R2": "BLD-000822_R2"
+      },
+      "name": "Midwifery Specialist Center",
+      "runtime": "assets/runtime/buildings/Specialist_Centers_083.glb",
+      "status": "resolved"
+    },
+    "BLD-000823": {
+      "lod_nodes": {
+        "R0": "BLD-000823_R0",
+        "R1": "BLD-000823_R1",
+        "R2": "BLD-000823_R2"
+      },
+      "name": "Trauma Care Specialist Center",
+      "runtime": "assets/runtime/buildings/Specialist_Centers_083.glb",
+      "status": "resolved"
+    },
+    "BLD-000824": {
+      "lod_nodes": {
+        "R0": "BLD-000824_R0",
+        "R1": "BLD-000824_R1",
+        "R2": "BLD-000824_R2"
+      },
+      "name": "Infection Control Specialist Center",
+      "runtime": "assets/runtime/buildings/Specialist_Centers_083.glb",
+      "status": "resolved"
+    },
+    "BLD-000825": {
+      "lod_nodes": {
+        "R0": "BLD-000825_R0",
+        "R1": "BLD-000825_R1",
+        "R2": "BLD-000825_R2"
+      },
+      "name": "Dentistry Specialist Center",
+      "runtime": "assets/runtime/buildings/Specialist_Centers_083.glb",
+      "status": "resolved"
+    },
+    "BLD-000826": {
+      "lod_nodes": {
+        "R0": "BLD-000826_R0",
+        "R1": "BLD-000826_R1",
+        "R2": "BLD-000826_R2"
+      },
+      "name": "Surgery Specialist Center",
+      "runtime": "assets/runtime/buildings/Specialist_Centers_083.glb",
+      "status": "resolved"
+    },
+    "BLD-000827": {
+      "lod_nodes": {
+        "R0": "BLD-000827_R0",
+        "R1": "BLD-000827_R1",
+        "R2": "BLD-000827_R2"
+      },
+      "name": "Maternal Care Specialist Center",
+      "runtime": "assets/runtime/buildings/Specialist_Centers_083.glb",
+      "status": "resolved"
+    },
+    "BLD-000828": {
+      "lod_nodes": {
+        "R0": "BLD-000828_R0",
+        "R1": "BLD-000828_R1",
+        "R2": "BLD-000828_R2"
+      },
+      "name": "Pediatrics Specialist Center",
+      "runtime": "assets/runtime/buildings/Specialist_Centers_083.glb",
+      "status": "resolved"
+    },
+    "BLD-000829": {
+      "lod_nodes": {
+        "R0": "BLD-000829_R0",
+        "R1": "BLD-000829_R1",
+        "R2": "BLD-000829_R2"
+      },
+      "name": "Rehabilitation Specialist Center",
+      "runtime": "assets/runtime/buildings/Specialist_Centers_083.glb",
+      "status": "resolved"
+    },
+    "BLD-000830": {
+      "lod_nodes": {
+        "R0": "BLD-000830_R0",
+        "R1": "BLD-000830_R1",
+        "R2": "BLD-000830_R2"
+      },
+      "name": "Emergency Care Specialist Center",
+      "runtime": "assets/runtime/buildings/Specialist_Centers_083.glb",
+      "status": "resolved"
+    },
+    "BLD-000831": {
+      "lod_nodes": {
+        "R0": "BLD-000831_R0",
+        "R1": "BLD-000831_R1",
+        "R2": "BLD-000831_R2"
+      },
+      "name": "Herbal Care Diagnostic Laboratory",
+      "runtime": "assets/runtime/buildings/Diagnostic_Laboratories_084.glb",
+      "status": "resolved"
+    },
+    "BLD-000832": {
+      "lod_nodes": {
+        "R0": "BLD-000832_R0",
+        "R1": "BLD-000832_R1",
+        "R2": "BLD-000832_R2"
+      },
+      "name": "Midwifery Diagnostic Laboratory",
+      "runtime": "assets/runtime/buildings/Diagnostic_Laboratories_084.glb",
+      "status": "resolved"
+    },
+    "BLD-000833": {
+      "lod_nodes": {
+        "R0": "BLD-000833_R0",
+        "R1": "BLD-000833_R1",
+        "R2": "BLD-000833_R2"
+      },
+      "name": "Trauma Care Diagnostic Laboratory",
+      "runtime": "assets/runtime/buildings/Diagnostic_Laboratories_084.glb",
+      "status": "resolved"
+    },
+    "BLD-000834": {
+      "lod_nodes": {
+        "R0": "BLD-000834_R0",
+        "R1": "BLD-000834_R1",
+        "R2": "BLD-000834_R2"
+      },
+      "name": "Infection Control Diagnostic Laboratory",
+      "runtime": "assets/runtime/buildings/Diagnostic_Laboratories_084.glb",
+      "status": "resolved"
+    },
+    "BLD-000835": {
+      "lod_nodes": {
+        "R0": "BLD-000835_R0",
+        "R1": "BLD-000835_R1",
+        "R2": "BLD-000835_R2"
+      },
+      "name": "Dentistry Diagnostic Laboratory",
+      "runtime": "assets/runtime/buildings/Diagnostic_Laboratories_084.glb",
+      "status": "resolved"
+    },
+    "BLD-000836": {
+      "lod_nodes": {
+        "R0": "BLD-000836_R0",
+        "R1": "BLD-000836_R1",
+        "R2": "BLD-000836_R2"
+      },
+      "name": "Surgery Diagnostic Laboratory",
+      "runtime": "assets/runtime/buildings/Diagnostic_Laboratories_084.glb",
+      "status": "resolved"
+    },
+    "BLD-000837": {
+      "lod_nodes": {
+        "R0": "BLD-000837_R0",
+        "R1": "BLD-000837_R1",
+        "R2": "BLD-000837_R2"
+      },
+      "name": "Maternal Care Diagnostic Laboratory",
+      "runtime": "assets/runtime/buildings/Diagnostic_Laboratories_084.glb",
+      "status": "resolved"
+    },
+    "BLD-000838": {
+      "lod_nodes": {
+        "R0": "BLD-000838_R0",
+        "R1": "BLD-000838_R1",
+        "R2": "BLD-000838_R2"
+      },
+      "name": "Pediatrics Diagnostic Laboratory",
+      "runtime": "assets/runtime/buildings/Diagnostic_Laboratories_084.glb",
+      "status": "resolved"
+    },
+    "BLD-000839": {
+      "lod_nodes": {
+        "R0": "BLD-000839_R0",
+        "R1": "BLD-000839_R1",
+        "R2": "BLD-000839_R2"
+      },
+      "name": "Rehabilitation Diagnostic Laboratory",
+      "runtime": "assets/runtime/buildings/Diagnostic_Laboratories_084.glb",
+      "status": "resolved"
+    },
+    "BLD-000840": {
+      "lod_nodes": {
+        "R0": "BLD-000840_R0",
+        "R1": "BLD-000840_R1",
+        "R2": "BLD-000840_R2"
+      },
+      "name": "Emergency Care Diagnostic Laboratory",
+      "runtime": "assets/runtime/buildings/Diagnostic_Laboratories_084.glb",
+      "status": "resolved"
+    },
+    "BLD-000841": {
+      "lod_nodes": {
+        "R0": "BLD-000841_R0",
+        "R1": "BLD-000841_R1",
+        "R2": "BLD-000841_R2"
+      },
+      "name": "Herbal Care Medical Supply Facility",
+      "runtime": "assets/runtime/buildings/Medical_Supply_Facilities_085.glb",
+      "status": "resolved"
+    },
+    "BLD-000842": {
+      "lod_nodes": {
+        "R0": "BLD-000842_R0",
+        "R1": "BLD-000842_R1",
+        "R2": "BLD-000842_R2"
+      },
+      "name": "Midwifery Medical Supply Facility",
+      "runtime": "assets/runtime/buildings/Medical_Supply_Facilities_085.glb",
+      "status": "resolved"
+    },
+    "BLD-000843": {
+      "lod_nodes": {
+        "R0": "BLD-000843_R0",
+        "R1": "BLD-000843_R1",
+        "R2": "BLD-000843_R2"
+      },
+      "name": "Trauma Care Medical Supply Facility",
+      "runtime": "assets/runtime/buildings/Medical_Supply_Facilities_085.glb",
+      "status": "resolved"
+    },
+    "BLD-000844": {
+      "lod_nodes": {
+        "R0": "BLD-000844_R0",
+        "R1": "BLD-000844_R1",
+        "R2": "BLD-000844_R2"
+      },
+      "name": "Infection Control Medical Supply Facility",
+      "runtime": "assets/runtime/buildings/Medical_Supply_Facilities_085.glb",
+      "status": "resolved"
+    },
+    "BLD-000845": {
+      "lod_nodes": {
+        "R0": "BLD-000845_R0",
+        "R1": "BLD-000845_R1",
+        "R2": "BLD-000845_R2"
+      },
+      "name": "Dentistry Medical Supply Facility",
+      "runtime": "assets/runtime/buildings/Medical_Supply_Facilities_085.glb",
+      "status": "resolved"
+    },
+    "BLD-000846": {
+      "lod_nodes": {
+        "R0": "BLD-000846_R0",
+        "R1": "BLD-000846_R1",
+        "R2": "BLD-000846_R2"
+      },
+      "name": "Surgery Medical Supply Facility",
+      "runtime": "assets/runtime/buildings/Medical_Supply_Facilities_085.glb",
+      "status": "resolved"
+    },
+    "BLD-000847": {
+      "lod_nodes": {
+        "R0": "BLD-000847_R0",
+        "R1": "BLD-000847_R1",
+        "R2": "BLD-000847_R2"
+      },
+      "name": "Maternal Care Medical Supply Facility",
+      "runtime": "assets/runtime/buildings/Medical_Supply_Facilities_085.glb",
+      "status": "resolved"
+    },
+    "BLD-000848": {
+      "lod_nodes": {
+        "R0": "BLD-000848_R0",
+        "R1": "BLD-000848_R1",
+        "R2": "BLD-000848_R2"
+      },
+      "name": "Pediatrics Medical Supply Facility",
+      "runtime": "assets/runtime/buildings/Medical_Supply_Facilities_085.glb",
+      "status": "resolved"
+    },
+    "BLD-000849": {
+      "lod_nodes": {
+        "R0": "BLD-000849_R0",
+        "R1": "BLD-000849_R1",
+        "R2": "BLD-000849_R2"
+      },
+      "name": "Rehabilitation Medical Supply Facility",
+      "runtime": "assets/runtime/buildings/Medical_Supply_Facilities_085.glb",
+      "status": "resolved"
+    },
+    "BLD-000850": {
+      "lod_nodes": {
+        "R0": "BLD-000850_R0",
+        "R1": "BLD-000850_R1",
+        "R2": "BLD-000850_R2"
+      },
+      "name": "Emergency Care Medical Supply Facility",
+      "runtime": "assets/runtime/buildings/Medical_Supply_Facilities_085.glb",
+      "status": "resolved"
+    },
+    "BLD-000851": {
+      "lod_nodes": {
+        "R0": "BLD-000851_R0",
+        "R1": "BLD-000851_R1",
+        "R2": "BLD-000851_R2"
+      },
+      "name": "Literacy Teaching Shelter",
+      "runtime": "assets/runtime/buildings/Teaching_Shelters_086.glb",
+      "status": "resolved"
+    },
+    "BLD-000852": {
+      "lod_nodes": {
+        "R0": "BLD-000852_R0",
+        "R1": "BLD-000852_R1",
+        "R2": "BLD-000852_R2"
+      },
+      "name": "Numeracy Teaching Shelter",
+      "runtime": "assets/runtime/buildings/Teaching_Shelters_086.glb",
+      "status": "resolved"
+    },
+    "BLD-000853": {
+      "lod_nodes": {
+        "R0": "BLD-000853_R0",
+        "R1": "BLD-000853_R1",
+        "R2": "BLD-000853_R2"
+      },
+      "name": "Agronomy Teaching Shelter",
+      "runtime": "assets/runtime/buildings/Teaching_Shelters_086.glb",
+      "status": "resolved"
+    },
+    "BLD-000854": {
+      "lod_nodes": {
+        "R0": "BLD-000854_R0",
+        "R1": "BLD-000854_R1",
+        "R2": "BLD-000854_R2"
+      },
+      "name": "Carpentry Teaching Shelter",
+      "runtime": "assets/runtime/buildings/Teaching_Shelters_086.glb",
+      "status": "resolved"
+    },
+    "BLD-000855": {
+      "lod_nodes": {
+        "R0": "BLD-000855_R0",
+        "R1": "BLD-000855_R1",
+        "R2": "BLD-000855_R2"
+      },
+      "name": "Masonry Teaching Shelter",
+      "runtime": "assets/runtime/buildings/Teaching_Shelters_086.glb",
+      "status": "resolved"
+    },
+    "BLD-000856": {
+      "lod_nodes": {
+        "R0": "BLD-000856_R0",
+        "R1": "BLD-000856_R1",
+        "R2": "BLD-000856_R2"
+      },
+      "name": "Metallurgy Teaching Shelter",
+      "runtime": "assets/runtime/buildings/Teaching_Shelters_086.glb",
+      "status": "resolved"
+    },
+    "BLD-000857": {
+      "lod_nodes": {
+        "R0": "BLD-000857_R0",
+        "R1": "BLD-000857_R1",
+        "R2": "BLD-000857_R2"
+      },
+      "name": "Navigation Teaching Shelter",
+      "runtime": "assets/runtime/buildings/Teaching_Shelters_086.glb",
+      "status": "resolved"
+    },
+    "BLD-000858": {
+      "lod_nodes": {
+        "R0": "BLD-000858_R0",
+        "R1": "BLD-000858_R1",
+        "R2": "BLD-000858_R2"
+      },
+      "name": "Medicine Teaching Shelter",
+      "runtime": "assets/runtime/buildings/Teaching_Shelters_086.glb",
+      "status": "resolved"
+    },
+    "BLD-000859": {
+      "lod_nodes": {
+        "R0": "BLD-000859_R0",
+        "R1": "BLD-000859_R1",
+        "R2": "BLD-000859_R2"
+      },
+      "name": "Engineering Teaching Shelter",
+      "runtime": "assets/runtime/buildings/Teaching_Shelters_086.glb",
+      "status": "resolved"
+    },
+    "BLD-000860": {
+      "lod_nodes": {
+        "R0": "BLD-000860_R0",
+        "R1": "BLD-000860_R1",
+        "R2": "BLD-000860_R2"
+      },
+      "name": "Computing Teaching Shelter",
+      "runtime": "assets/runtime/buildings/Teaching_Shelters_086.glb",
+      "status": "resolved"
+    },
+    "BLD-000861": {
+      "lod_nodes": {
+        "R0": "BLD-000861_R0",
+        "R1": "BLD-000861_R1",
+        "R2": "BLD-000861_R2"
+      },
+      "name": "Literacy Apprenticeship Workshop",
+      "runtime": "assets/runtime/buildings/Apprenticeship_Workshops_087.glb",
+      "status": "resolved"
+    },
+    "BLD-000862": {
+      "lod_nodes": {
+        "R0": "BLD-000862_R0",
+        "R1": "BLD-000862_R1",
+        "R2": "BLD-000862_R2"
+      },
+      "name": "Numeracy Apprenticeship Workshop",
+      "runtime": "assets/runtime/buildings/Apprenticeship_Workshops_087.glb",
+      "status": "resolved"
+    },
+    "BLD-000863": {
+      "lod_nodes": {
+        "R0": "BLD-000863_R0",
+        "R1": "BLD-000863_R1",
+        "R2": "BLD-000863_R2"
+      },
+      "name": "Agronomy Apprenticeship Workshop",
+      "runtime": "assets/runtime/buildings/Apprenticeship_Workshops_087.glb",
+      "status": "resolved"
+    },
+    "BLD-000864": {
+      "lod_nodes": {
+        "R0": "BLD-000864_R0",
+        "R1": "BLD-000864_R1",
+        "R2": "BLD-000864_R2"
+      },
+      "name": "Carpentry Apprenticeship Workshop",
+      "runtime": "assets/runtime/buildings/Apprenticeship_Workshops_087.glb",
+      "status": "resolved"
+    },
+    "BLD-000865": {
+      "lod_nodes": {
+        "R0": "BLD-000865_R0",
+        "R1": "BLD-000865_R1",
+        "R2": "BLD-000865_R2"
+      },
+      "name": "Masonry Apprenticeship Workshop",
+      "runtime": "assets/runtime/buildings/Apprenticeship_Workshops_087.glb",
+      "status": "resolved"
+    },
+    "BLD-000866": {
+      "lod_nodes": {
+        "R0": "BLD-000866_R0",
+        "R1": "BLD-000866_R1",
+        "R2": "BLD-000866_R2"
+      },
+      "name": "Metallurgy Apprenticeship Workshop",
+      "runtime": "assets/runtime/buildings/Apprenticeship_Workshops_087.glb",
+      "status": "resolved"
+    },
+    "BLD-000867": {
+      "lod_nodes": {
+        "R0": "BLD-000867_R0",
+        "R1": "BLD-000867_R1",
+        "R2": "BLD-000867_R2"
+      },
+      "name": "Navigation Apprenticeship Workshop",
+      "runtime": "assets/runtime/buildings/Apprenticeship_Workshops_087.glb",
+      "status": "resolved"
+    },
+    "BLD-000868": {
+      "lod_nodes": {
+        "R0": "BLD-000868_R0",
+        "R1": "BLD-000868_R1",
+        "R2": "BLD-000868_R2"
+      },
+      "name": "Medicine Apprenticeship Workshop",
+      "runtime": "assets/runtime/buildings/Apprenticeship_Workshops_087.glb",
+      "status": "resolved"
+    },
+    "BLD-000869": {
+      "lod_nodes": {
+        "R0": "BLD-000869_R0",
+        "R1": "BLD-000869_R1",
+        "R2": "BLD-000869_R2"
+      },
+      "name": "Engineering Apprenticeship Workshop",
+      "runtime": "assets/runtime/buildings/Apprenticeship_Workshops_087.glb",
+      "status": "resolved"
+    },
+    "BLD-000870": {
+      "lod_nodes": {
+        "R0": "BLD-000870_R0",
+        "R1": "BLD-000870_R1",
+        "R2": "BLD-000870_R2"
+      },
+      "name": "Computing Apprenticeship Workshop",
+      "runtime": "assets/runtime/buildings/Apprenticeship_Workshops_087.glb",
+      "status": "resolved"
+    },
+    "BLD-000871": {
+      "lod_nodes": {
+        "R0": "BLD-000871_R0",
+        "R1": "BLD-000871_R1",
+        "R2": "BLD-000871_R2"
+      },
+      "name": "Literacy Learning Hall",
+      "runtime": "assets/runtime/buildings/Learning_Halls_088.glb",
+      "status": "resolved"
+    },
+    "BLD-000872": {
+      "lod_nodes": {
+        "R0": "BLD-000872_R0",
+        "R1": "BLD-000872_R1",
+        "R2": "BLD-000872_R2"
+      },
+      "name": "Numeracy Learning Hall",
+      "runtime": "assets/runtime/buildings/Learning_Halls_088.glb",
+      "status": "resolved"
+    },
+    "BLD-000873": {
+      "lod_nodes": {
+        "R0": "BLD-000873_R0",
+        "R1": "BLD-000873_R1",
+        "R2": "BLD-000873_R2"
+      },
+      "name": "Agronomy Learning Hall",
+      "runtime": "assets/runtime/buildings/Learning_Halls_088.glb",
+      "status": "resolved"
+    },
+    "BLD-000874": {
+      "lod_nodes": {
+        "R0": "BLD-000874_R0",
+        "R1": "BLD-000874_R1",
+        "R2": "BLD-000874_R2"
+      },
+      "name": "Carpentry Learning Hall",
+      "runtime": "assets/runtime/buildings/Learning_Halls_088.glb",
+      "status": "resolved"
+    },
+    "BLD-000875": {
+      "lod_nodes": {
+        "R0": "BLD-000875_R0",
+        "R1": "BLD-000875_R1",
+        "R2": "BLD-000875_R2"
+      },
+      "name": "Masonry Learning Hall",
+      "runtime": "assets/runtime/buildings/Learning_Halls_088.glb",
+      "status": "resolved"
+    },
+    "BLD-000876": {
+      "lod_nodes": {
+        "R0": "BLD-000876_R0",
+        "R1": "BLD-000876_R1",
+        "R2": "BLD-000876_R2"
+      },
+      "name": "Metallurgy Learning Hall",
+      "runtime": "assets/runtime/buildings/Learning_Halls_088.glb",
+      "status": "resolved"
+    },
+    "BLD-000877": {
+      "lod_nodes": {
+        "R0": "BLD-000877_R0",
+        "R1": "BLD-000877_R1",
+        "R2": "BLD-000877_R2"
+      },
+      "name": "Navigation Learning Hall",
+      "runtime": "assets/runtime/buildings/Learning_Halls_088.glb",
+      "status": "resolved"
+    },
+    "BLD-000878": {
+      "lod_nodes": {
+        "R0": "BLD-000878_R0",
+        "R1": "BLD-000878_R1",
+        "R2": "BLD-000878_R2"
+      },
+      "name": "Medicine Learning Hall",
+      "runtime": "assets/runtime/buildings/Learning_Halls_088.glb",
+      "status": "resolved"
+    },
+    "BLD-000879": {
+      "lod_nodes": {
+        "R0": "BLD-000879_R0",
+        "R1": "BLD-000879_R1",
+        "R2": "BLD-000879_R2"
+      },
+      "name": "Engineering Learning Hall",
+      "runtime": "assets/runtime/buildings/Learning_Halls_088.glb",
+      "status": "resolved"
+    },
+    "BLD-000880": {
+      "lod_nodes": {
+        "R0": "BLD-000880_R0",
+        "R1": "BLD-000880_R1",
+        "R2": "BLD-000880_R2"
+      },
+      "name": "Computing Learning Hall",
+      "runtime": "assets/runtime/buildings/Learning_Halls_088.glb",
+      "status": "resolved"
+    },
+    "BLD-000881": {
+      "lod_nodes": {
+        "R0": "BLD-000881_R0",
+        "R1": "BLD-000881_R1",
+        "R2": "BLD-000881_R2"
+      },
+      "name": "Literacy Technical School",
+      "runtime": "assets/runtime/buildings/Technical_Schools_089.glb",
+      "status": "resolved"
+    },
+    "BLD-000882": {
+      "lod_nodes": {
+        "R0": "BLD-000882_R0",
+        "R1": "BLD-000882_R1",
+        "R2": "BLD-000882_R2"
+      },
+      "name": "Numeracy Technical School",
+      "runtime": "assets/runtime/buildings/Technical_Schools_089.glb",
+      "status": "resolved"
+    },
+    "BLD-000883": {
+      "lod_nodes": {
+        "R0": "BLD-000883_R0",
+        "R1": "BLD-000883_R1",
+        "R2": "BLD-000883_R2"
+      },
+      "name": "Agronomy Technical School",
+      "runtime": "assets/runtime/buildings/Technical_Schools_089.glb",
+      "status": "resolved"
+    },
+    "BLD-000884": {
+      "lod_nodes": {
+        "R0": "BLD-000884_R0",
+        "R1": "BLD-000884_R1",
+        "R2": "BLD-000884_R2"
+      },
+      "name": "Carpentry Technical School",
+      "runtime": "assets/runtime/buildings/Technical_Schools_089.glb",
+      "status": "resolved"
+    },
+    "BLD-000885": {
+      "lod_nodes": {
+        "R0": "BLD-000885_R0",
+        "R1": "BLD-000885_R1",
+        "R2": "BLD-000885_R2"
+      },
+      "name": "Masonry Technical School",
+      "runtime": "assets/runtime/buildings/Technical_Schools_089.glb",
+      "status": "resolved"
+    },
+    "BLD-000886": {
+      "lod_nodes": {
+        "R0": "BLD-000886_R0",
+        "R1": "BLD-000886_R1",
+        "R2": "BLD-000886_R2"
+      },
+      "name": "Metallurgy Technical School",
+      "runtime": "assets/runtime/buildings/Technical_Schools_089.glb",
+      "status": "resolved"
+    },
+    "BLD-000887": {
+      "lod_nodes": {
+        "R0": "BLD-000887_R0",
+        "R1": "BLD-000887_R1",
+        "R2": "BLD-000887_R2"
+      },
+      "name": "Navigation Technical School",
+      "runtime": "assets/runtime/buildings/Technical_Schools_089.glb",
+      "status": "resolved"
+    },
+    "BLD-000888": {
+      "lod_nodes": {
+        "R0": "BLD-000888_R0",
+        "R1": "BLD-000888_R1",
+        "R2": "BLD-000888_R2"
+      },
+      "name": "Medicine Technical School",
+      "runtime": "assets/runtime/buildings/Technical_Schools_089.glb",
+      "status": "resolved"
+    },
+    "BLD-000889": {
+      "lod_nodes": {
+        "R0": "BLD-000889_R0",
+        "R1": "BLD-000889_R1",
+        "R2": "BLD-000889_R2"
+      },
+      "name": "Engineering Technical School",
+      "runtime": "assets/runtime/buildings/Technical_Schools_089.glb",
+      "status": "resolved"
+    },
+    "BLD-000890": {
+      "lod_nodes": {
+        "R0": "BLD-000890_R0",
+        "R1": "BLD-000890_R1",
+        "R2": "BLD-000890_R2"
+      },
+      "name": "Computing Technical School",
+      "runtime": "assets/runtime/buildings/Technical_Schools_089.glb",
+      "status": "resolved"
+    },
+    "BLD-000891": {
+      "lod_nodes": {
+        "R0": "BLD-000891_R0",
+        "R1": "BLD-000891_R1",
+        "R2": "BLD-000891_R2"
+      },
+      "name": "Literacy Knowledge Archive",
+      "runtime": "assets/runtime/buildings/Knowledge_Archives_090.glb",
+      "status": "resolved"
+    },
+    "BLD-000892": {
+      "lod_nodes": {
+        "R0": "BLD-000892_R0",
+        "R1": "BLD-000892_R1",
+        "R2": "BLD-000892_R2"
+      },
+      "name": "Numeracy Knowledge Archive",
+      "runtime": "assets/runtime/buildings/Knowledge_Archives_090.glb",
+      "status": "resolved"
+    },
+    "BLD-000893": {
+      "lod_nodes": {
+        "R0": "BLD-000893_R0",
+        "R1": "BLD-000893_R1",
+        "R2": "BLD-000893_R2"
+      },
+      "name": "Agronomy Knowledge Archive",
+      "runtime": "assets/runtime/buildings/Knowledge_Archives_090.glb",
+      "status": "resolved"
+    },
+    "BLD-000894": {
+      "lod_nodes": {
+        "R0": "BLD-000894_R0",
+        "R1": "BLD-000894_R1",
+        "R2": "BLD-000894_R2"
+      },
+      "name": "Carpentry Knowledge Archive",
+      "runtime": "assets/runtime/buildings/Knowledge_Archives_090.glb",
+      "status": "resolved"
+    },
+    "BLD-000895": {
+      "lod_nodes": {
+        "R0": "BLD-000895_R0",
+        "R1": "BLD-000895_R1",
+        "R2": "BLD-000895_R2"
+      },
+      "name": "Masonry Knowledge Archive",
+      "runtime": "assets/runtime/buildings/Knowledge_Archives_090.glb",
+      "status": "resolved"
+    },
+    "BLD-000896": {
+      "lod_nodes": {
+        "R0": "BLD-000896_R0",
+        "R1": "BLD-000896_R1",
+        "R2": "BLD-000896_R2"
+      },
+      "name": "Metallurgy Knowledge Archive",
+      "runtime": "assets/runtime/buildings/Knowledge_Archives_090.glb",
+      "status": "resolved"
+    },
+    "BLD-000897": {
+      "lod_nodes": {
+        "R0": "BLD-000897_R0",
+        "R1": "BLD-000897_R1",
+        "R2": "BLD-000897_R2"
+      },
+      "name": "Navigation Knowledge Archive",
+      "runtime": "assets/runtime/buildings/Knowledge_Archives_090.glb",
+      "status": "resolved"
+    },
+    "BLD-000898": {
+      "lod_nodes": {
+        "R0": "BLD-000898_R0",
+        "R1": "BLD-000898_R1",
+        "R2": "BLD-000898_R2"
+      },
+      "name": "Medicine Knowledge Archive",
+      "runtime": "assets/runtime/buildings/Knowledge_Archives_090.glb",
+      "status": "resolved"
+    },
+    "BLD-000899": {
+      "lod_nodes": {
+        "R0": "BLD-000899_R0",
+        "R1": "BLD-000899_R1",
+        "R2": "BLD-000899_R2"
+      },
+      "name": "Engineering Knowledge Archive",
+      "runtime": "assets/runtime/buildings/Knowledge_Archives_090.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

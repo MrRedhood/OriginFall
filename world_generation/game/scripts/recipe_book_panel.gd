@@ -1,5 +1,6 @@
 class_name OriginFallRecipeBookPanel
 extends PanelContainer
+const UITheme=preload("res://game/ui/workbench_theme.gd")
 ## Browsable reference for the entire independent catalog including locked
 ## content. Read-only; never grants tech, stock, station or production rights.
 const PAGE_SIZE:=50
@@ -41,8 +42,7 @@ func bind(data)->void:
 
 func _ready()->void:
 	ready_ui=true
-	var skin:=StyleBoxFlat.new();skin.bg_color=Color("#172b2e");skin.border_color=Color("#82b5a1");skin.set_border_width_all(1);skin.set_corner_radius_all(12)
-	skin.content_margin_left=12;skin.content_margin_right=12;skin.content_margin_top=10;skin.content_margin_bottom=10;add_theme_stylebox_override("panel",skin)
+	add_theme_stylebox_override("panel",UITheme.panel_box(12,10))
 	var col:=VBoxContainer.new();col.add_theme_constant_override("separation",6);add_child(col)
 	var header:=HBoxContainer.new();col.add_child(header)
 	var title:=Label.new();title.text="World reference guide";title.add_theme_font_size_override("font_size",21);title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;header.add_child(title)

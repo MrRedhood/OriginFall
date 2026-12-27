@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb": {
+      "manifest": "assets/qa/arctic_communal_lodge_160_manifest.json",
+      "node_evidence": "assets/qa/arctic_communal_lodge_160_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Ash-Resistant_Cottage_162.glb": {
+      "manifest": "assets/qa/ash-resistant_cottage_162_manifest.json",
+      "node_evidence": "assets/qa/ash-resistant_cottage_162_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Basalt_Stone_Home_161.glb": {
+      "manifest": "assets/qa/basalt_stone_home_161_manifest.json",
+      "node_evidence": "assets/qa/basalt_stone_home_161_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Botanical_Resource_Depot_170.glb": {
+      "manifest": "assets/qa/botanical_resource_depot_170_manifest.json",
+      "node_evidence": "assets/qa/botanical_resource_depot_170_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Geothermal_Village_House_163.glb": {
+      "manifest": "assets/qa/geothermal_village_house_163_manifest.json",
+      "node_evidence": "assets/qa/geothermal_village_house_163_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb": {
+      "manifest": "assets/qa/lava-field_edge_shelter_164_manifest.json",
+      "node_evidence": "assets/qa/lava-field_edge_shelter_164_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Plant_Sorting_Shelter_167.glb": {
+      "manifest": "assets/qa/plant_sorting_shelter_167_manifest.json",
+      "node_evidence": "assets/qa/plant_sorting_shelter_167_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb": {
+      "manifest": "assets/qa/seasonal_foraging_camp_166_manifest.json",
+      "node_evidence": "assets/qa/seasonal_foraging_camp_166_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Seed_Collection_Station_168.glb": {
+      "manifest": "assets/qa/seed_collection_station_168_manifest.json",
+      "node_evidence": "assets/qa/seed_collection_station_168_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Volcanic_Terrace_Home_165.glb": {
+      "manifest": "assets/qa/volcanic_terrace_home_165_manifest.json",
+      "node_evidence": "assets/qa/volcanic_terrace_home_165_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb": {
+      "manifest": "assets/qa/wild_fiber_harvest_yard_169_manifest.json",
+      "node_evidence": "assets/qa/wild_fiber_harvest_yard_169_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-001600": {
+      "lod_nodes": {
+        "R0": "BLD-001600_R0",
+        "R1": "BLD-001600_R1",
+        "R2": "BLD-001600_R2"
+      },
+      "name": "Arctic Island Arctic Communal Lodge",
+      "runtime": "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb",
+      "status": "resolved"
+    },
+    "BLD-001601": {
+      "lod_nodes": {
+        "R0": "BLD-001601_R0",
+        "R1": "BLD-001601_R1",
+        "R2": "BLD-001601_R2"
+      },
+      "name": "Dormant Basalt Field Basalt Stone Home",
+      "runtime": "assets/runtime/buildings/Basalt_Stone_Home_161.glb",
+      "status": "resolved"
+    },
+    "BLD-001602": {
+      "lod_nodes": {
+        "R0": "BLD-001602_R0",
+        "R1": "BLD-001602_R1",
+        "R2": "BLD-001602_R2"
+      },
+      "name": "Old Lava Plateau Basalt Stone Home",
+      "runtime": "assets/runtime/buildings/Basalt_Stone_Home_161.glb",
+      "status": "resolved"
+    },
+    "BLD-001603": {
+      "lod_nodes": {
+        "R0": "BLD-001603_R0",
+        "R1": "BLD-001603_R1",
+        "R2": "BLD-001603_R2"
+      },
+      "name": "Volcanic Island Basalt Stone Home",
+      "runtime": "assets/runtime/buildings/Basalt_Stone_Home_161.glb",
+      "status": "resolved"
+    },
+    "BLD-001604": {
+      "lod_nodes": {
+        "R0": "BLD-001604_R0",
+        "R1": "BLD-001604_R1",
+        "R2": "BLD-001604_R2"
+      },
+      "name": "Geothermal Valley Basalt Stone Home",
+      "runtime": "assets/runtime/buildings/Basalt_Stone_Home_161.glb",
+      "status": "resolved"
+    },
+    "BLD-001605": {
+      "lod_nodes": {
+        "R0": "BLD-001605_R0",
+        "R1": "BLD-001605_R1",
+        "R2": "BLD-001605_R2"
+      },
+      "name": "Ashfall Region Basalt Stone Home",
+      "runtime": "assets/runtime/buildings/Basalt_Stone_Home_161.glb",
+      "status": "resolved"
+    },
+    "BLD-001606": {
+      "lod_nodes": {
+        "R0": "BLD-001606_R0",
+        "R1": "BLD-001606_R1",
+        "R2": "BLD-001606_R2"
+      },
+      "name": "Pumice Plain Basalt Stone Home",
+      "runtime": "assets/runtime/buildings/Basalt_Stone_Home_161.glb",
+      "status": "resolved"
+    },
+    "BLD-001607": {
+      "lod_nodes": {
+        "R0": "BLD-001607_R0",
+        "R1": "BLD-001607_R1",
+        "R2": "BLD-001607_R2"
+      },
+      "name": "Volcanic Highlands Basalt Stone Home",
+      "runtime": "assets/runtime/buildings/Basalt_Stone_Home_161.glb",
+      "status": "resolved"
+    },
+    "BLD-001608": {
+      "lod_nodes": {
+        "R0": "BLD-001608_R0",
+        "R1": "BLD-001608_R1",
+        "R2": "BLD-001608_R2"
+      },
+      "name": "Tuff Plateau Basalt Stone Home",
+      "runtime": "assets/runtime/buildings/Basalt_Stone_Home_161.glb",
+      "status": "resolved"
+    },
+    "BLD-001609": {
+      "lod_nodes": {
+        "R0": "BLD-001609_R0",
+        "R1": "BLD-001609_R1",
+        "R2": "BLD-001609_R2"
+      },
+      "name": "Caldera Rim Safe Zone Basalt Stone Home",
+      "runtime": "assets/runtime/buildings/Basalt_Stone_Home_161.glb",
+      "status": "resolved"
+    },
+    "BLD-001610": {
+      "lod_nodes": {
+        "R0": "BLD-001610_R0",
+        "R1": "BLD-001610_R1",
+        "R2": "BLD-001610_R2"
+      },
+      "name": "Volcanic Coastal Shelf Basalt Stone Home",
+      "runtime": "assets/runtime/buildings/Basalt_Stone_Home_161.glb",
+      "status": "resolved"
+    },
+    "BLD-001611": {
+      "lod_nodes": {
+        "R0": "BLD-001611_R0",
+        "R1": "BLD-001611_R1",
+        "R2": "BLD-001611_R2"
+      },
+      "name": "Dormant Basalt Field Ash-Resistant Cottage",
+      "runtime": "assets/runtime/buildings/Ash-Resistant_Cottage_162.glb",
+      "status": "resolved"
+    },
+    "BLD-001612": {
+      "lod_nodes": {
+        "R0": "BLD-001612_R0",
+        "R1": "BLD-001612_R1",
+        "R2": "BLD-001612_R2"
+      },
+      "name": "Old Lava Plateau Ash-Resistant Cottage",
+      "runtime": "assets/runtime/buildings/Ash-Resistant_Cottage_162.glb",
+      "status": "resolved"
+    },
+    "BLD-001613": {
+      "lod_nodes": {
+        "R0": "BLD-001613_R0",
+        "R1": "BLD-001613_R1",
+        "R2": "BLD-001613_R2"
+      },
+      "name": "Volcanic Island Ash-Resistant Cottage",
+      "runtime": "assets/runtime/buildings/Ash-Resistant_Cottage_162.glb",
+      "status": "resolved"
+    },
+    "BLD-001614": {
+      "lod_nodes": {
+        "R0": "BLD-001614_R0",
+        "R1": "BLD-001614_R1",
+        "R2": "BLD-001614_R2"
+      },
+      "name": "Geothermal Valley Ash-Resistant Cottage",
+      "runtime": "assets/runtime/buildings/Ash-Resistant_Cottage_162.glb",
+      "status": "resolved"
+    },
+    "BLD-001615": {
+      "lod_nodes": {
+        "R0": "BLD-001615_R0",
+        "R1": "BLD-001615_R1",
+        "R2": "BLD-001615_R2"
+      },
+      "name": "Ashfall Region Ash-Resistant Cottage",
+      "runtime": "assets/runtime/buildings/Ash-Resistant_Cottage_162.glb",
+      "status": "resolved"
+    },
+    "BLD-001616": {
+      "lod_nodes": {
+        "R0": "BLD-001616_R0",
+        "R1": "BLD-001616_R1",
+        "R2": "BLD-001616_R2"
+      },
+      "name": "Pumice Plain Ash-Resistant Cottage",
+      "runtime": "assets/runtime/buildings/Ash-Resistant_Cottage_162.glb",
+      "status": "resolved"
+    },
+    "BLD-001617": {
+      "lod_nodes": {
+        "R0": "BLD-001617_R0",
+        "R1": "BLD-001617_R1",
+        "R2": "BLD-001617_R2"
+      },
+      "name": "Volcanic Highlands Ash-Resistant Cottage",
+      "runtime": "assets/runtime/buildings/Ash-Resistant_Cottage_162.glb",
+      "status": "resolved"
+    },
+    "BLD-001618": {
+      "lod_nodes": {
+        "R0": "BLD-001618_R0",
+        "R1": "BLD-001618_R1",
+        "R2": "BLD-001618_R2"
+      },
+      "name": "Tuff Plateau Ash-Resistant Cottage",
+      "runtime": "assets/runtime/buildings/Ash-Resistant_Cottage_162.glb",
+      "status": "resolved"
+    },
+    "BLD-001619": {
+      "lod_nodes": {
+        "R0": "BLD-001619_R0",
+        "R1": "BLD-001619_R1",
+        "R2": "BLD-001619_R2"
+      },
+      "name": "Caldera Rim Safe Zone Ash-Resistant Cottage",
+      "runtime": "assets/runtime/buildings/Ash-Resistant_Cottage_162.glb",
+      "status": "resolved"
+    },
+    "BLD-001620": {
+      "lod_nodes": {
+        "R0": "BLD-001620_R0",
+        "R1": "BLD-001620_R1",
+        "R2": "BLD-001620_R2"
+      },
+      "name": "Volcanic Coastal Shelf Ash-Resistant Cottage",
+      "runtime": "assets/runtime/buildings/Ash-Resistant_Cottage_162.glb",
+      "status": "resolved"
+    },
+    "BLD-001621": {
+      "lod_nodes": {
+        "R0": "BLD-001621_R0",
+        "R1": "BLD-001621_R1",
+        "R2": "BLD-001621_R2"
+      },
+      "name": "Dormant Basalt Field Geothermal Village House",
+      "runtime": "assets/runtime/buildings/Geothermal_Village_House_163.glb",
+      "status": "resolved"
+    },
+    "BLD-001622": {
+      "lod_nodes": {
+        "R0": "BLD-001622_R0",
+        "R1": "BLD-001622_R1",
+        "R2": "BLD-001622_R2"
+      },
+      "name": "Old Lava Plateau Geothermal Village House",
+      "runtime": "assets/runtime/buildings/Geothermal_Village_House_163.glb",
+      "status": "resolved"
+    },
+    "BLD-001623": {
+      "lod_nodes": {
+        "R0": "BLD-001623_R0",
+        "R1": "BLD-001623_R1",
+        "R2": "BLD-001623_R2"
+      },
+      "name": "Volcanic Island Geothermal Village House",
+      "runtime": "assets/runtime/buildings/Geothermal_Village_House_163.glb",
+      "status": "resolved"
+    },
+    "BLD-001624": {
+      "lod_nodes": {
+        "R0": "BLD-001624_R0",
+        "R1": "BLD-001624_R1",
+        "R2": "BLD-001624_R2"
+      },
+      "name": "Geothermal Valley Geothermal Village House",
+      "runtime": "assets/runtime/buildings/Geothermal_Village_House_163.glb",
+      "status": "resolved"
+    },
+    "BLD-001625": {
+      "lod_nodes": {
+        "R0": "BLD-001625_R0",
+        "R1": "BLD-001625_R1",
+        "R2": "BLD-001625_R2"
+      },
+      "name": "Ashfall Region Geothermal Village House",
+      "runtime": "assets/runtime/buildings/Geothermal_Village_House_163.glb",
+      "status": "resolved"
+    },
+    "BLD-001626": {
+      "lod_nodes": {
+        "R0": "BLD-001626_R0",
+        "R1": "BLD-001626_R1",
+        "R2": "BLD-001626_R2"
+      },
+      "name": "Pumice Plain Geothermal Village House",
+      "runtime": "assets/runtime/buildings/Geothermal_Village_House_163.glb",
+      "status": "resolved"
+    },
+    "BLD-001627": {
+      "lod_nodes": {
+        "R0": "BLD-001627_R0",
+        "R1": "BLD-001627_R1",
+        "R2": "BLD-001627_R2"
+      },
+      "name": "Volcanic Highlands Geothermal Village House",
+      "runtime": "assets/runtime/buildings/Geothermal_Village_House_163.glb",
+      "status": "resolved"
+    },
+    "BLD-001628": {
+      "lod_nodes": {
+        "R0": "BLD-001628_R0",
+        "R1": "BLD-001628_R1",
+        "R2": "BLD-001628_R2"
+      },
+      "name": "Tuff Plateau Geothermal Village House",
+      "runtime": "assets/runtime/buildings/Geothermal_Village_House_163.glb",
+      "status": "resolved"
+    },
+    "BLD-001629": {
+      "lod_nodes": {
+        "R0": "BLD-001629_R0",
+        "R1": "BLD-001629_R1",
+        "R2": "BLD-001629_R2"
+      },
+      "name": "Caldera Rim Safe Zone Geothermal Village House",
+      "runtime": "assets/runtime/buildings/Geothermal_Village_House_163.glb",
+      "status": "resolved"
+    },
+    "BLD-001630": {
+      "lod_nodes": {
+        "R0": "BLD-001630_R0",
+        "R1": "BLD-001630_R1",
+        "R2": "BLD-001630_R2"
+      },
+      "name": "Volcanic Coastal Shelf Geothermal Village House",
+      "runtime": "assets/runtime/buildings/Geothermal_Village_House_163.glb",
+      "status": "resolved"
+    },
+    "BLD-001631": {
+      "lod_nodes": {
+        "R0": "BLD-001631_R0",
+        "R1": "BLD-001631_R1",
+        "R2": "BLD-001631_R2"
+      },
+      "name": "Dormant Basalt Field Lava-Field Edge Shelter",
+      "runtime": "assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb",
+      "status": "resolved"
+    },
+    "BLD-001632": {
+      "lod_nodes": {
+        "R0": "BLD-001632_R0",
+        "R1": "BLD-001632_R1",
+        "R2": "BLD-001632_R2"
+      },
+      "name": "Old Lava Plateau Lava-Field Edge Shelter",
+      "runtime": "assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb",
+      "status": "resolved"
+    },
+    "BLD-001633": {
+      "lod_nodes": {
+        "R0": "BLD-001633_R0",
+        "R1": "BLD-001633_R1",
+        "R2": "BLD-001633_R2"
+      },
+      "name": "Volcanic Island Lava-Field Edge Shelter",
+      "runtime": "assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb",
+      "status": "resolved"
+    },
+    "BLD-001634": {
+      "lod_nodes": {
+        "R0": "BLD-001634_R0",
+        "R1": "BLD-001634_R1",
+        "R2": "BLD-001634_R2"
+      },
+      "name": "Geothermal Valley Lava-Field Edge Shelter",
+      "runtime": "assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb",
+      "status": "resolved"
+    },
+    "BLD-001635": {
+      "lod_nodes": {
+        "R0": "BLD-001635_R0",
+        "R1": "BLD-001635_R1",
+        "R2": "BLD-001635_R2"
+      },
+      "name": "Ashfall Region Lava-Field Edge Shelter",
+      "runtime": "assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb",
+      "status": "resolved"
+    },
+    "BLD-001636": {
+      "lod_nodes": {
+        "R0": "BLD-001636_R0",
+        "R1": "BLD-001636_R1",
+        "R2": "BLD-001636_R2"
+      },
+      "name": "Pumice Plain Lava-Field Edge Shelter",
+      "runtime": "assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb",
+      "status": "resolved"
+    },
+    "BLD-001637": {
+      "lod_nodes": {
+        "R0": "BLD-001637_R0",
+        "R1": "BLD-001637_R1",
+        "R2": "BLD-001637_R2"
+      },
+      "name": "Volcanic Highlands Lava-Field Edge Shelter",
+      "runtime": "assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb",
+      "status": "resolved"
+    },
+    "BLD-001638": {
+      "lod_nodes": {
+        "R0": "BLD-001638_R0",
+        "R1": "BLD-001638_R1",
+        "R2": "BLD-001638_R2"
+      },
+      "name": "Tuff Plateau Lava-Field Edge Shelter",
+      "runtime": "assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb",
+      "status": "resolved"
+    },
+    "BLD-001639": {
+      "lod_nodes": {
+        "R0": "BLD-001639_R0",
+        "R1": "BLD-001639_R1",
+        "R2": "BLD-001639_R2"
+      },
+      "name": "Caldera Rim Safe Zone Lava-Field Edge Shelter",
+      "runtime": "assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb",
+      "status": "resolved"
+    },
+    "BLD-001640": {
+      "lod_nodes": {
+        "R0": "BLD-001640_R0",
+        "R1": "BLD-001640_R1",
+        "R2": "BLD-001640_R2"
+      },
+      "name": "Volcanic Coastal Shelf Lava-Field Edge Shelter",
+      "runtime": "assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb",
+      "status": "resolved"
+    },
+    "BLD-001641": {
+      "lod_nodes": {
+        "R0": "BLD-001641_R0",
+        "R1": "BLD-001641_R1",
+        "R2": "BLD-001641_R2"
+      },
+      "name": "Dormant Basalt Field Volcanic Terrace Home",
+      "runtime": "assets/runtime/buildings/Volcanic_Terrace_Home_165.glb",
+      "status": "resolved"
+    },
+    "BLD-001642": {
+      "lod_nodes": {
+        "R0": "BLD-001642_R0",
+        "R1": "BLD-001642_R1",
+        "R2": "BLD-001642_R2"
+      },
+      "name": "Old Lava Plateau Volcanic Terrace Home",
+      "runtime": "assets/runtime/buildings/Volcanic_Terrace_Home_165.glb",
+      "status": "resolved"
+    },
+    "BLD-001643": {
+      "lod_nodes": {
+        "R0": "BLD-001643_R0",
+        "R1": "BLD-001643_R1",
+        "R2": "BLD-001643_R2"
+      },
+      "name": "Volcanic Island Volcanic Terrace Home",
+      "runtime": "assets/runtime/buildings/Volcanic_Terrace_Home_165.glb",
+      "status": "resolved"
+    },
+    "BLD-001644": {
+      "lod_nodes": {
+        "R0": "BLD-001644_R0",
+        "R1": "BLD-001644_R1",
+        "R2": "BLD-001644_R2"
+      },
+      "name": "Geothermal Valley Volcanic Terrace Home",
+      "runtime": "assets/runtime/buildings/Volcanic_Terrace_Home_165.glb",
+      "status": "resolved"
+    },
+    "BLD-001645": {
+      "lod_nodes": {
+        "R0": "BLD-001645_R0",
+        "R1": "BLD-001645_R1",
+        "R2": "BLD-001645_R2"
+      },
+      "name": "Ashfall Region Volcanic Terrace Home",
+      "runtime": "assets/runtime/buildings/Volcanic_Terrace_Home_165.glb",
+      "status": "resolved"
+    },
+    "BLD-001646": {
+      "lod_nodes": {
+        "R0": "BLD-001646_R0",
+        "R1": "BLD-001646_R1",
+        "R2": "BLD-001646_R2"
+      },
+      "name": "Pumice Plain Volcanic Terrace Home",
+      "runtime": "assets/runtime/buildings/Volcanic_Terrace_Home_165.glb",
+      "status": "resolved"
+    },
+    "BLD-001647": {
+      "lod_nodes": {
+        "R0": "BLD-001647_R0",
+        "R1": "BLD-001647_R1",
+        "R2": "BLD-001647_R2"
+      },
+      "name": "Volcanic Highlands Volcanic Terrace Home",
+      "runtime": "assets/runtime/buildings/Volcanic_Terrace_Home_165.glb",
+      "status": "resolved"
+    },
+    "BLD-001648": {
+      "lod_nodes": {
+        "R0": "BLD-001648_R0",
+        "R1": "BLD-001648_R1",
+        "R2": "BLD-001648_R2"
+      },
+      "name": "Tuff Plateau Volcanic Terrace Home",
+      "runtime": "assets/runtime/buildings/Volcanic_Terrace_Home_165.glb",
+      "status": "resolved"
+    },
+    "BLD-001649": {
+      "lod_nodes": {
+        "R0": "BLD-001649_R0",
+        "R1": "BLD-001649_R1",
+        "R2": "BLD-001649_R2"
+      },
+      "name": "Caldera Rim Safe Zone Volcanic Terrace Home",
+      "runtime": "assets/runtime/buildings/Volcanic_Terrace_Home_165.glb",
+      "status": "resolved"
+    },
+    "BLD-001650": {
+      "lod_nodes": {
+        "R0": "BLD-001650_R0",
+        "R1": "BLD-001650_R1",
+        "R2": "BLD-001650_R2"
+      },
+      "name": "Volcanic Coastal Shelf Volcanic Terrace Home",
+      "runtime": "assets/runtime/buildings/Volcanic_Terrace_Home_165.glb",
+      "status": "resolved"
+    },
+    "BLD-001651": {
+      "lod_nodes": {
+        "R0": "BLD-001651_R0",
+        "R1": "BLD-001651_R1",
+        "R2": "BLD-001651_R2"
+      },
+      "name": "Forest Berries Seasonal Foraging Camp",
+      "runtime": "assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb",
+      "status": "resolved"
+    },
+    "BLD-001652": {
+      "lod_nodes": {
+        "R0": "BLD-001652_R0",
+        "R1": "BLD-001652_R1",
+        "R2": "BLD-001652_R2"
+      },
+      "name": "Grassland Seeds Seasonal Foraging Camp",
+      "runtime": "assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb",
+      "status": "resolved"
+    },
+    "BLD-001653": {
+      "lod_nodes": {
+        "R0": "BLD-001653_R0",
+        "R1": "BLD-001653_R1",
+        "R2": "BLD-001653_R2"
+      },
+      "name": "Wetland Reeds Seasonal Foraging Camp",
+      "runtime": "assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb",
+      "status": "resolved"
+    },
+    "BLD-001654": {
+      "lod_nodes": {
+        "R0": "BLD-001654_R0",
+        "R1": "BLD-001654_R1",
+        "R2": "BLD-001654_R2"
+      },
+      "name": "Desert Succulents Seasonal Foraging Camp",
+      "runtime": "assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb",
+      "status": "resolved"
+    },
+    "BLD-001655": {
+      "lod_nodes": {
+        "R0": "BLD-001655_R0",
+        "R1": "BLD-001655_R1",
+        "R2": "BLD-001655_R2"
+      },
+      "name": "Mountain Herbs Seasonal Foraging Camp",
+      "runtime": "assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb",
+      "status": "resolved"
+    },
+    "BLD-001656": {
+      "lod_nodes": {
+        "R0": "BLD-001656_R0",
+        "R1": "BLD-001656_R1",
+        "R2": "BLD-001656_R2"
+      },
+      "name": "Tropical Fruits Seasonal Foraging Camp",
+      "runtime": "assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb",
+      "status": "resolved"
+    },
+    "BLD-001657": {
+      "lod_nodes": {
+        "R0": "BLD-001657_R0",
+        "R1": "BLD-001657_R1",
+        "R2": "BLD-001657_R2"
+      },
+      "name": "Coastal Halophytes Seasonal Foraging Camp",
+      "runtime": "assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb",
+      "status": "resolved"
+    },
+    "BLD-001658": {
+      "lod_nodes": {
+        "R0": "BLD-001658_R0",
+        "R1": "BLD-001658_R1",
+        "R2": "BLD-001658_R2"
+      },
+      "name": "Savanna Tubers Seasonal Foraging Camp",
+      "runtime": "assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb",
+      "status": "resolved"
+    },
+    "BLD-001659": {
+      "lod_nodes": {
+        "R0": "BLD-001659_R0",
+        "R1": "BLD-001659_R1",
+        "R2": "BLD-001659_R2"
+      },
+      "name": "Tundra Berries Seasonal Foraging Camp",
+      "runtime": "assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb",
+      "status": "resolved"
+    },
+    "BLD-001660": {
+      "lod_nodes": {
+        "R0": "BLD-001660_R0",
+        "R1": "BLD-001660_R1",
+        "R2": "BLD-001660_R2"
+      },
+      "name": "Riverbank Medicinals Seasonal Foraging Camp",
+      "runtime": "assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb",
+      "status": "resolved"
+    },
+    "BLD-001661": {
+      "lod_nodes": {
+        "R0": "BLD-001661_R0",
+        "R1": "BLD-001661_R1",
+        "R2": "BLD-001661_R2"
+      },
+      "name": "Forest Berries Plant Sorting Shelter",
+      "runtime": "assets/runtime/buildings/Plant_Sorting_Shelter_167.glb",
+      "status": "resolved"
+    },
+    "BLD-001662": {
+      "lod_nodes": {
+        "R0": "BLD-001662_R0",
+        "R1": "BLD-001662_R1",
+        "R2": "BLD-001662_R2"
+      },
+      "name": "Grassland Seeds Plant Sorting Shelter",
+      "runtime": "assets/runtime/buildings/Plant_Sorting_Shelter_167.glb",
+      "status": "resolved"
+    },
+    "BLD-001663": {
+      "lod_nodes": {
+        "R0": "BLD-001663_R0",
+        "R1": "BLD-001663_R1",
+        "R2": "BLD-001663_R2"
+      },
+      "name": "Wetland Reeds Plant Sorting Shelter",
+      "runtime": "assets/runtime/buildings/Plant_Sorting_Shelter_167.glb",
+      "status": "resolved"
+    },
+    "BLD-001664": {
+      "lod_nodes": {
+        "R0": "BLD-001664_R0",
+        "R1": "BLD-001664_R1",
+        "R2": "BLD-001664_R2"
+      },
+      "name": "Desert Succulents Plant Sorting Shelter",
+      "runtime": "assets/runtime/buildings/Plant_Sorting_Shelter_167.glb",
+      "status": "resolved"
+    },
+    "BLD-001665": {
+      "lod_nodes": {
+        "R0": "BLD-001665_R0",
+        "R1": "BLD-001665_R1",
+        "R2": "BLD-001665_R2"
+      },
+      "name": "Mountain Herbs Plant Sorting Shelter",
+      "runtime": "assets/runtime/buildings/Plant_Sorting_Shelter_167.glb",
+      "status": "resolved"
+    },
+    "BLD-001666": {
+      "lod_nodes": {
+        "R0": "BLD-001666_R0",
+        "R1": "BLD-001666_R1",
+        "R2": "BLD-001666_R2"
+      },
+      "name": "Tropical Fruits Plant Sorting Shelter",
+      "runtime": "assets/runtime/buildings/Plant_Sorting_Shelter_167.glb",
+      "status": "resolved"
+    },
+    "BLD-001667": {
+      "lod_nodes": {
+        "R0": "BLD-001667_R0",
+        "R1": "BLD-001667_R1",
+        "R2": "BLD-001667_R2"
+      },
+      "name": "Coastal Halophytes Plant Sorting Shelter",
+      "runtime": "assets/runtime/buildings/Plant_Sorting_Shelter_167.glb",
+      "status": "resolved"
+    },
+    "BLD-001668": {
+      "lod_nodes": {
+        "R0": "BLD-001668_R0",
+        "R1": "BLD-001668_R1",
+        "R2": "BLD-001668_R2"
+      },
+      "name": "Savanna Tubers Plant Sorting Shelter",
+      "runtime": "assets/runtime/buildings/Plant_Sorting_Shelter_167.glb",
+      "status": "resolved"
+    },
+    "BLD-001669": {
+      "lod_nodes": {
+        "R0": "BLD-001669_R0",
+        "R1": "BLD-001669_R1",
+        "R2": "BLD-001669_R2"
+      },
+      "name": "Tundra Berries Plant Sorting Shelter",
+      "runtime": "assets/runtime/buildings/Plant_Sorting_Shelter_167.glb",
+      "status": "resolved"
+    },
+    "BLD-001670": {
+      "lod_nodes": {
+        "R0": "BLD-001670_R0",
+        "R1": "BLD-001670_R1",
+        "R2": "BLD-001670_R2"
+      },
+      "name": "Riverbank Medicinals Plant Sorting Shelter",
+      "runtime": "assets/runtime/buildings/Plant_Sorting_Shelter_167.glb",
+      "status": "resolved"
+    },
+    "BLD-001671": {
+      "lod_nodes": {
+        "R0": "BLD-001671_R0",
+        "R1": "BLD-001671_R1",
+        "R2": "BLD-001671_R2"
+      },
+      "name": "Forest Berries Seed Collection Station",
+      "runtime": "assets/runtime/buildings/Seed_Collection_Station_168.glb",
+      "status": "resolved"
+    },
+    "BLD-001672": {
+      "lod_nodes": {
+        "R0": "BLD-001672_R0",
+        "R1": "BLD-001672_R1",
+        "R2": "BLD-001672_R2"
+      },
+      "name": "Grassland Seeds Seed Collection Station",
+      "runtime": "assets/runtime/buildings/Seed_Collection_Station_168.glb",
+      "status": "resolved"
+    },
+    "BLD-001673": {
+      "lod_nodes": {
+        "R0": "BLD-001673_R0",
+        "R1": "BLD-001673_R1",
+        "R2": "BLD-001673_R2"
+      },
+      "name": "Wetland Reeds Seed Collection Station",
+      "runtime": "assets/runtime/buildings/Seed_Collection_Station_168.glb",
+      "status": "resolved"
+    },
+    "BLD-001674": {
+      "lod_nodes": {
+        "R0": "BLD-001674_R0",
+        "R1": "BLD-001674_R1",
+        "R2": "BLD-001674_R2"
+      },
+      "name": "Desert Succulents Seed Collection Station",
+      "runtime": "assets/runtime/buildings/Seed_Collection_Station_168.glb",
+      "status": "resolved"
+    },
+    "BLD-001675": {
+      "lod_nodes": {
+        "R0": "BLD-001675_R0",
+        "R1": "BLD-001675_R1",
+        "R2": "BLD-001675_R2"
+      },
+      "name": "Mountain Herbs Seed Collection Station",
+      "runtime": "assets/runtime/buildings/Seed_Collection_Station_168.glb",
+      "status": "resolved"
+    },
+    "BLD-001676": {
+      "lod_nodes": {
+        "R0": "BLD-001676_R0",
+        "R1": "BLD-001676_R1",
+        "R2": "BLD-001676_R2"
+      },
+      "name": "Tropical Fruits Seed Collection Station",
+      "runtime": "assets/runtime/buildings/Seed_Collection_Station_168.glb",
+      "status": "resolved"
+    },
+    "BLD-001677": {
+      "lod_nodes": {
+        "R0": "BLD-001677_R0",
+        "R1": "BLD-001677_R1",
+        "R2": "BLD-001677_R2"
+      },
+      "name": "Coastal Halophytes Seed Collection Station",
+      "runtime": "assets/runtime/buildings/Seed_Collection_Station_168.glb",
+      "status": "resolved"
+    },
+    "BLD-001678": {
+      "lod_nodes": {
+        "R0": "BLD-001678_R0",
+        "R1": "BLD-001678_R1",
+        "R2": "BLD-001678_R2"
+      },
+      "name": "Savanna Tubers Seed Collection Station",
+      "runtime": "assets/runtime/buildings/Seed_Collection_Station_168.glb",
+      "status": "resolved"
+    },
+    "BLD-001679": {
+      "lod_nodes": {
+        "R0": "BLD-001679_R0",
+        "R1": "BLD-001679_R1",
+        "R2": "BLD-001679_R2"
+      },
+      "name": "Tundra Berries Seed Collection Station",
+      "runtime": "assets/runtime/buildings/Seed_Collection_Station_168.glb",
+      "status": "resolved"
+    },
+    "BLD-001680": {
+      "lod_nodes": {
+        "R0": "BLD-001680_R0",
+        "R1": "BLD-001680_R1",
+        "R2": "BLD-001680_R2"
+      },
+      "name": "Riverbank Medicinals Seed Collection Station",
+      "runtime": "assets/runtime/buildings/Seed_Collection_Station_168.glb",
+      "status": "resolved"
+    },
+    "BLD-001681": {
+      "lod_nodes": {
+        "R0": "BLD-001681_R0",
+        "R1": "BLD-001681_R1",
+        "R2": "BLD-001681_R2"
+      },
+      "name": "Forest Berries Wild Fiber Harvest Yard",
+      "runtime": "assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb",
+      "status": "resolved"
+    },
+    "BLD-001682": {
+      "lod_nodes": {
+        "R0": "BLD-001682_R0",
+        "R1": "BLD-001682_R1",
+        "R2": "BLD-001682_R2"
+      },
+      "name": "Grassland Seeds Wild Fiber Harvest Yard",
+      "runtime": "assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb",
+      "status": "resolved"
+    },
+    "BLD-001683": {
+      "lod_nodes": {
+        "R0": "BLD-001683_R0",
+        "R1": "BLD-001683_R1",
+        "R2": "BLD-001683_R2"
+      },
+      "name": "Wetland Reeds Wild Fiber Harvest Yard",
+      "runtime": "assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb",
+      "status": "resolved"
+    },
+    "BLD-001684": {
+      "lod_nodes": {
+        "R0": "BLD-001684_R0",
+        "R1": "BLD-001684_R1",
+        "R2": "BLD-001684_R2"
+      },
+      "name": "Desert Succulents Wild Fiber Harvest Yard",
+      "runtime": "assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb",
+      "status": "resolved"
+    },
+    "BLD-001685": {
+      "lod_nodes": {
+        "R0": "BLD-001685_R0",
+        "R1": "BLD-001685_R1",
+        "R2": "BLD-001685_R2"
+      },
+      "name": "Mountain Herbs Wild Fiber Harvest Yard",
+      "runtime": "assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb",
+      "status": "resolved"
+    },
+    "BLD-001686": {
+      "lod_nodes": {
+        "R0": "BLD-001686_R0",
+        "R1": "BLD-001686_R1",
+        "R2": "BLD-001686_R2"
+      },
+      "name": "Tropical Fruits Wild Fiber Harvest Yard",
+      "runtime": "assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb",
+      "status": "resolved"
+    },
+    "BLD-001687": {
+      "lod_nodes": {
+        "R0": "BLD-001687_R0",
+        "R1": "BLD-001687_R1",
+        "R2": "BLD-001687_R2"
+      },
+      "name": "Coastal Halophytes Wild Fiber Harvest Yard",
+      "runtime": "assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb",
+      "status": "resolved"
+    },
+    "BLD-001688": {
+      "lod_nodes": {
+        "R0": "BLD-001688_R0",
+        "R1": "BLD-001688_R1",
+        "R2": "BLD-001688_R2"
+      },
+      "name": "Savanna Tubers Wild Fiber Harvest Yard",
+      "runtime": "assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb",
+      "status": "resolved"
+    },
+    "BLD-001689": {
+      "lod_nodes": {
+        "R0": "BLD-001689_R0",
+        "R1": "BLD-001689_R1",
+        "R2": "BLD-001689_R2"
+      },
+      "name": "Tundra Berries Wild Fiber Harvest Yard",
+      "runtime": "assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb",
+      "status": "resolved"
+    },
+    "BLD-001690": {
+      "lod_nodes": {
+        "R0": "BLD-001690_R0",
+        "R1": "BLD-001690_R1",
+        "R2": "BLD-001690_R2"
+      },
+      "name": "Riverbank Medicinals Wild Fiber Harvest Yard",
+      "runtime": "assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb",
+      "status": "resolved"
+    },
+    "BLD-001691": {
+      "lod_nodes": {
+        "R0": "BLD-001691_R0",
+        "R1": "BLD-001691_R1",
+        "R2": "BLD-001691_R2"
+      },
+      "name": "Forest Berries Botanical Resource Depot",
+      "runtime": "assets/runtime/buildings/Botanical_Resource_Depot_170.glb",
+      "status": "resolved"
+    },
+    "BLD-001692": {
+      "lod_nodes": {
+        "R0": "BLD-001692_R0",
+        "R1": "BLD-001692_R1",
+        "R2": "BLD-001692_R2"
+      },
+      "name": "Grassland Seeds Botanical Resource Depot",
+      "runtime": "assets/runtime/buildings/Botanical_Resource_Depot_170.glb",
+      "status": "resolved"
+    },
+    "BLD-001693": {
+      "lod_nodes": {
+        "R0": "BLD-001693_R0",
+        "R1": "BLD-001693_R1",
+        "R2": "BLD-001693_R2"
+      },
+      "name": "Wetland Reeds Botanical Resource Depot",
+      "runtime": "assets/runtime/buildings/Botanical_Resource_Depot_170.glb",
+      "status": "resolved"
+    },
+    "BLD-001694": {
+      "lod_nodes": {
+        "R0": "BLD-001694_R0",
+        "R1": "BLD-001694_R1",
+        "R2": "BLD-001694_R2"
+      },
+      "name": "Desert Succulents Botanical Resource Depot",
+      "runtime": "assets/runtime/buildings/Botanical_Resource_Depot_170.glb",
+      "status": "resolved"
+    },
+    "BLD-001695": {
+      "lod_nodes": {
+        "R0": "BLD-001695_R0",
+        "R1": "BLD-001695_R1",
+        "R2": "BLD-001695_R2"
+      },
+      "name": "Mountain Herbs Botanical Resource Depot",
+      "runtime": "assets/runtime/buildings/Botanical_Resource_Depot_170.glb",
+      "status": "resolved"
+    },
+    "BLD-001696": {
+      "lod_nodes": {
+        "R0": "BLD-001696_R0",
+        "R1": "BLD-001696_R1",
+        "R2": "BLD-001696_R2"
+      },
+      "name": "Tropical Fruits Botanical Resource Depot",
+      "runtime": "assets/runtime/buildings/Botanical_Resource_Depot_170.glb",
+      "status": "resolved"
+    },
+    "BLD-001697": {
+      "lod_nodes": {
+        "R0": "BLD-001697_R0",
+        "R1": "BLD-001697_R1",
+        "R2": "BLD-001697_R2"
+      },
+      "name": "Coastal Halophytes Botanical Resource Depot",
+      "runtime": "assets/runtime/buildings/Botanical_Resource_Depot_170.glb",
+      "status": "resolved"
+    },
+    "BLD-001698": {
+      "lod_nodes": {
+        "R0": "BLD-001698_R0",
+        "R1": "BLD-001698_R1",
+        "R2": "BLD-001698_R2"
+      },
+      "name": "Savanna Tubers Botanical Resource Depot",
+      "runtime": "assets/runtime/buildings/Botanical_Resource_Depot_170.glb",
+      "status": "resolved"
+    },
+    "BLD-001699": {
+      "lod_nodes": {
+        "R0": "BLD-001699_R0",
+        "R1": "BLD-001699_R1",
+        "R2": "BLD-001699_R2"
+      },
+      "name": "Tundra Berries Botanical Resource Depot",
+      "runtime": "assets/runtime/buildings/Botanical_Resource_Depot_170.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

@@ -1,0 +1,99 @@
+{
+  "packs": {
+    "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb": {
+      "manifest": "assets/qa/late_era_exterior_buildings_002_manifest.json",
+      "node_evidence": "assets/qa/late_era_exterior_buildings_002_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/late_era_exteriors_status.md"
+    },
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_004_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_004_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    }
+  },
+  "records": {
+    "BLD-007106": {
+      "lod_nodes": {
+        "R0": "BLD-007106_R0",
+        "R1": "BLD-007106_R1",
+        "R2": "BLD-007106_R2"
+      },
+      "name": "Edge computing station exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007126": {
+      "lod_nodes": {
+        "R0": "BLD-007126_R0",
+        "R1": "BLD-007126_R1",
+        "R2": "BLD-007126_R2"
+      },
+      "name": "Space greenhouse exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007131": {
+      "lod_nodes": {
+        "R0": "BLD-007131_R0",
+        "R1": "BLD-007131_R1",
+        "R2": "BLD-007131_R2"
+      },
+      "name": "Regolith-shielded habitat exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007136": {
+      "lod_nodes": {
+        "R0": "BLD-007136_R0",
+        "R1": "BLD-007136_R1",
+        "R2": "BLD-007136_R2"
+      },
+      "name": "Lunar water processing station",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-007151": {
+      "lod_nodes": {
+        "R0": "BLD-007151_R0",
+        "R1": "BLD-007151_R1",
+        "R2": "BLD-007151_R2"
+      },
+      "name": "Rotating space settlement exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007166": {
+      "lod_nodes": {
+        "R0": "BLD-007166_R0",
+        "R1": "BLD-007166_R1",
+        "R2": "BLD-007166_R2"
+      },
+      "name": "Superconductor fabrication laboratory",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-007176": {
+      "lod_nodes": {
+        "R0": "BLD-007176_R0",
+        "R1": "BLD-007176_R1",
+        "R2": "BLD-007176_R2"
+      },
+      "name": "Advanced battery materials plant",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-007181": {
+      "lod_nodes": {
+        "R0": "BLD-007181_R0",
+        "R1": "BLD-007181_R1",
+        "R2": "BLD-007181_R2"
+      },
+      "name": "Metamaterial fabrication center",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

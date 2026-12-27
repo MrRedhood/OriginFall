@@ -16,9 +16,17 @@ uniform vec2 wind_direction = vec2(1.0, 0.0);
 uniform float wind_m_s = 0.0;
 uniform float visual_seconds = 0.0;
 uniform bool moving = true;
+// Only validated deciduous foliage surfaces opt in. Existing shared material
+// and MultiMesh instance phase are reused; opaque bark never disappears.
+uniform bool seasonal_canopy = false;
+uniform float canopy_fraction = 1.0;
+uniform float autumn_amount = 0.0;
+uniform vec3 autumn_pigment = vec3(1.42,0.82,0.24);
+varying float instance_leaf_phase;
 void vertex() {
     float h = clamp((VERTEX.y - plant_bottom)/max(plant_height,0.001),0.0,1.0);
     float strength = clamp(wind_m_s/24.0,0.0,1.0);
+    instance_leaf_phase = INSTANCE_CUSTOM.x;
     float phase = INSTANCE_CUSTOM.x * 6.2831853;
     float t = visual_seconds;
     vec3 local_wind = vec3(1.0,0.0,0.0);
@@ -35,6 +43,13 @@ void fragment() {
     vec4 tex = texture(base_texture,UV)*base_color;
     if (vertex_color) { tex *= COLOR; }
     if (cutout && tex.a < cutoff) { discard; }
+    if (seasonal_canopy) {
+        // Stagger complete individual canopies deterministically over several
+        // game weeks. No transparent materials or per-plant draw calls.
+        if (canopy_fraction <= 0.0 || (canopy_fraction < 1.0 && instance_leaf_phase >= canopy_fraction)) { discard; }
+        float luminance = dot(tex.rgb,vec3(0.2126,0.7152,0.0722));
+        tex.rgb = mix(tex.rgb,clamp(luminance * autumn_pigment,vec3(0.0),vec3(1.0)),autumn_amount);
+    }
     ALBEDO = tex.rgb;
     ROUGHNESS = roughness_value;
     METALLIC = metallic_value;

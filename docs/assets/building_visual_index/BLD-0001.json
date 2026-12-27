@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Dairy_Food_011.glb": {
+      "manifest": "assets/qa/dairy_food_011_manifest.json",
+      "node_evidence": "assets/qa/dairy_food_011_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Forest_Gathering_013.glb": {
+      "manifest": "assets/qa/forest_gathering_013_manifest.json",
+      "node_evidence": "assets/qa/forest_gathering_013_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Fuel_Biomass_015.glb": {
+      "manifest": "assets/qa/fuel_biomass_015_manifest.json",
+      "node_evidence": "assets/qa/fuel_biomass_015_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Geological_Gathering_017.glb": {
+      "manifest": "assets/qa/geological_gathering_017_manifest.json",
+      "node_evidence": "assets/qa/geological_gathering_017_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Hide_Textiles_010.glb": {
+      "manifest": "assets/qa/hide_textiles_010_manifest.json",
+      "node_evidence": "assets/qa/hide_textiles_010_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Mineral_Workshops_020.glb": {
+      "manifest": "assets/qa/mineral_workshops_020_manifest.json",
+      "node_evidence": "assets/qa/mineral_workshops_020_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Mining_Exteriors_019.glb": {
+      "manifest": "assets/qa/mining_exteriors_019_manifest.json",
+      "node_evidence": "assets/qa/mining_exteriors_019_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Plant_Processing_012.glb": {
+      "manifest": "assets/qa/plant_processing_012_manifest.json",
+      "node_evidence": "assets/qa/plant_processing_012_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Quarry_Exteriors_018.glb": {
+      "manifest": "assets/qa/quarry_exteriors_018_manifest.json",
+      "node_evidence": "assets/qa/quarry_exteriors_018_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Timber_Sawmills_014.glb": {
+      "manifest": "assets/qa/timber_sawmills_014_manifest.json",
+      "node_evidence": "assets/qa/timber_sawmills_014_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb": {
+      "manifest": "assets/qa/woodcraft_manufacturing_016_manifest.json",
+      "node_evidence": "assets/qa/woodcraft_manufacturing_016_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-000100": {
+      "lod_nodes": {
+        "R0": "BLD-000100_R0",
+        "R1": "BLD-000100_R1",
+        "R2": "BLD-000100_R2"
+      },
+      "name": "Felt-Making Workshop",
+      "runtime": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "status": "resolved"
+    },
+    "BLD-000101": {
+      "lod_nodes": {
+        "R0": "BLD-000101_R0",
+        "R1": "BLD-000101_R1",
+        "R2": "BLD-000101_R2"
+      },
+      "name": "Milking Shelter",
+      "runtime": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "status": "resolved"
+    },
+    "BLD-000102": {
+      "lod_nodes": {
+        "R0": "BLD-000102_R0",
+        "R1": "BLD-000102_R1",
+        "R2": "BLD-000102_R2"
+      },
+      "name": "Milk Collection House",
+      "runtime": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "status": "resolved"
+    },
+    "BLD-000103": {
+      "lod_nodes": {
+        "R0": "BLD-000103_R0",
+        "R1": "BLD-000103_R1",
+        "R2": "BLD-000103_R2"
+      },
+      "name": "Butter-Churning Hut",
+      "runtime": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "status": "resolved"
+    },
+    "BLD-000104": {
+      "lod_nodes": {
+        "R0": "BLD-000104_R0",
+        "R1": "BLD-000104_R1",
+        "R2": "BLD-000104_R2"
+      },
+      "name": "Cheesemaking Hut",
+      "runtime": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "status": "resolved"
+    },
+    "BLD-000105": {
+      "lod_nodes": {
+        "R0": "BLD-000105_R0",
+        "R1": "BLD-000105_R1",
+        "R2": "BLD-000105_R2"
+      },
+      "name": "Creamery",
+      "runtime": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "status": "resolved"
+    },
+    "BLD-000106": {
+      "lod_nodes": {
+        "R0": "BLD-000106_R0",
+        "R1": "BLD-000106_R1",
+        "R2": "BLD-000106_R2"
+      },
+      "name": "Dairy Processing House",
+      "runtime": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "status": "resolved"
+    },
+    "BLD-000107": {
+      "lod_nodes": {
+        "R0": "BLD-000107_R0",
+        "R1": "BLD-000107_R1",
+        "R2": "BLD-000107_R2"
+      },
+      "name": "Honey Extraction Hut",
+      "runtime": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "status": "resolved"
+    },
+    "BLD-000108": {
+      "lod_nodes": {
+        "R0": "BLD-000108_R0",
+        "R1": "BLD-000108_R1",
+        "R2": "BLD-000108_R2"
+      },
+      "name": "Beeswax Workshop",
+      "runtime": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "status": "resolved"
+    },
+    "BLD-000109": {
+      "lod_nodes": {
+        "R0": "BLD-000109_R0",
+        "R1": "BLD-000109_R1",
+        "R2": "BLD-000109_R2"
+      },
+      "name": "Fish Cleaning Station",
+      "runtime": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "status": "resolved"
+    },
+    "BLD-000110": {
+      "lod_nodes": {
+        "R0": "BLD-000110_R0",
+        "R1": "BLD-000110_R1",
+        "R2": "BLD-000110_R2"
+      },
+      "name": "Fish Smoking House",
+      "runtime": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "status": "resolved"
+    },
+    "BLD-000111": {
+      "lod_nodes": {
+        "R0": "BLD-000111_R0",
+        "R1": "BLD-000111_R1",
+        "R2": "BLD-000111_R2"
+      },
+      "name": "Fiber Retting Station",
+      "runtime": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "status": "resolved"
+    },
+    "BLD-000112": {
+      "lod_nodes": {
+        "R0": "BLD-000112_R0",
+        "R1": "BLD-000112_R1",
+        "R2": "BLD-000112_R2"
+      },
+      "name": "Flax Breaking Workshop",
+      "runtime": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "status": "resolved"
+    },
+    "BLD-000113": {
+      "lod_nodes": {
+        "R0": "BLD-000113_R0",
+        "R1": "BLD-000113_R1",
+        "R2": "BLD-000113_R2"
+      },
+      "name": "Hemp Fiber Workshop",
+      "runtime": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "status": "resolved"
+    },
+    "BLD-000114": {
+      "lod_nodes": {
+        "R0": "BLD-000114_R0",
+        "R1": "BLD-000114_R1",
+        "R2": "BLD-000114_R2"
+      },
+      "name": "Cotton Ginning Workshop",
+      "runtime": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "status": "resolved"
+    },
+    "BLD-000115": {
+      "lod_nodes": {
+        "R0": "BLD-000115_R0",
+        "R1": "BLD-000115_R1",
+        "R2": "BLD-000115_R2"
+      },
+      "name": "Oilseed Pressing Hut",
+      "runtime": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "status": "resolved"
+    },
+    "BLD-000116": {
+      "lod_nodes": {
+        "R0": "BLD-000116_R0",
+        "R1": "BLD-000116_R1",
+        "R2": "BLD-000116_R2"
+      },
+      "name": "Herbal Drying House",
+      "runtime": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "status": "resolved"
+    },
+    "BLD-000117": {
+      "lod_nodes": {
+        "R0": "BLD-000117_R0",
+        "R1": "BLD-000117_R1",
+        "R2": "BLD-000117_R2"
+      },
+      "name": "Dye Extraction Workshop",
+      "runtime": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "status": "resolved"
+    },
+    "BLD-000118": {
+      "lod_nodes": {
+        "R0": "BLD-000118_R0",
+        "R1": "BLD-000118_R1",
+        "R2": "BLD-000118_R2"
+      },
+      "name": "Basket Weaving Hut",
+      "runtime": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "status": "resolved"
+    },
+    "BLD-000119": {
+      "lod_nodes": {
+        "R0": "BLD-000119_R0",
+        "R1": "BLD-000119_R1",
+        "R2": "BLD-000119_R2"
+      },
+      "name": "Rope-Making Workshop",
+      "runtime": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "status": "resolved"
+    },
+    "BLD-000120": {
+      "lod_nodes": {
+        "R0": "BLD-000120_R0",
+        "R1": "BLD-000120_R1",
+        "R2": "BLD-000120_R2"
+      },
+      "name": "Plant Starch Processing Hut",
+      "runtime": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "status": "resolved"
+    },
+    "BLD-000121": {
+      "lod_nodes": {
+        "R0": "BLD-000121_R0",
+        "R1": "BLD-000121_R1",
+        "R2": "BLD-000121_R2"
+      },
+      "name": "Primitive Wood Gathering Camp",
+      "runtime": "assets/runtime/buildings/Forest_Gathering_013.glb",
+      "status": "resolved"
+    },
+    "BLD-000122": {
+      "lod_nodes": {
+        "R0": "BLD-000122_R0",
+        "R1": "BLD-000122_R1",
+        "R2": "BLD-000122_R2"
+      },
+      "name": "Forest Logging Shelter",
+      "runtime": "assets/runtime/buildings/Forest_Gathering_013.glb",
+      "status": "resolved"
+    },
+    "BLD-000123": {
+      "lod_nodes": {
+        "R0": "BLD-000123_R0",
+        "R1": "BLD-000123_R1",
+        "R2": "BLD-000123_R2"
+      },
+      "name": "Woodland Resource Depot",
+      "runtime": "assets/runtime/buildings/Forest_Gathering_013.glb",
+      "status": "resolved"
+    },
+    "BLD-000124": {
+      "lod_nodes": {
+        "R0": "BLD-000124_R0",
+        "R1": "BLD-000124_R1",
+        "R2": "BLD-000124_R2"
+      },
+      "name": "Tree Felling Station",
+      "runtime": "assets/runtime/buildings/Forest_Gathering_013.glb",
+      "status": "resolved"
+    },
+    "BLD-000125": {
+      "lod_nodes": {
+        "R0": "BLD-000125_R0",
+        "R1": "BLD-000125_R1",
+        "R2": "BLD-000125_R2"
+      },
+      "name": "Forest Survey Hut",
+      "runtime": "assets/runtime/buildings/Forest_Gathering_013.glb",
+      "status": "resolved"
+    },
+    "BLD-000126": {
+      "lod_nodes": {
+        "R0": "BLD-000126_R0",
+        "R1": "BLD-000126_R1",
+        "R2": "BLD-000126_R2"
+      },
+      "name": "Bark Harvesting Shelter",
+      "runtime": "assets/runtime/buildings/Forest_Gathering_013.glb",
+      "status": "resolved"
+    },
+    "BLD-000127": {
+      "lod_nodes": {
+        "R0": "BLD-000127_R0",
+        "R1": "BLD-000127_R1",
+        "R2": "BLD-000127_R2"
+      },
+      "name": "Tree Resin Collection Station",
+      "runtime": "assets/runtime/buildings/Forest_Gathering_013.glb",
+      "status": "resolved"
+    },
+    "BLD-000128": {
+      "lod_nodes": {
+        "R0": "BLD-000128_R0",
+        "R1": "BLD-000128_R1",
+        "R2": "BLD-000128_R2"
+      },
+      "name": "Tree Sap Collection Hut",
+      "runtime": "assets/runtime/buildings/Forest_Gathering_013.glb",
+      "status": "resolved"
+    },
+    "BLD-000129": {
+      "lod_nodes": {
+        "R0": "BLD-000129_R0",
+        "R1": "BLD-000129_R1",
+        "R2": "BLD-000129_R2"
+      },
+      "name": "Forest Mushroom Gathering Camp",
+      "runtime": "assets/runtime/buildings/Forest_Gathering_013.glb",
+      "status": "resolved"
+    },
+    "BLD-000130": {
+      "lod_nodes": {
+        "R0": "BLD-000130_R0",
+        "R1": "BLD-000130_R1",
+        "R2": "BLD-000130_R2"
+      },
+      "name": "Forest Fruit and Nut Gathering Hut",
+      "runtime": "assets/runtime/buildings/Forest_Gathering_013.glb",
+      "status": "resolved"
+    },
+    "BLD-000131": {
+      "lod_nodes": {
+        "R0": "BLD-000131_R0",
+        "R1": "BLD-000131_R1",
+        "R2": "BLD-000131_R2"
+      },
+      "name": "Log Sorting Yard",
+      "runtime": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "status": "resolved"
+    },
+    "BLD-000132": {
+      "lod_nodes": {
+        "R0": "BLD-000132_R0",
+        "R1": "BLD-000132_R1",
+        "R2": "BLD-000132_R2"
+      },
+      "name": "Timber Drying Shelter",
+      "runtime": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "status": "resolved"
+    },
+    "BLD-000133": {
+      "lod_nodes": {
+        "R0": "BLD-000133_R0",
+        "R1": "BLD-000133_R1",
+        "R2": "BLD-000133_R2"
+      },
+      "name": "Primitive Wood Splitting Yard",
+      "runtime": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "status": "resolved"
+    },
+    "BLD-000134": {
+      "lod_nodes": {
+        "R0": "BLD-000134_R0",
+        "R1": "BLD-000134_R1",
+        "R2": "BLD-000134_R2"
+      },
+      "name": "Hand-Sawing Workshop",
+      "runtime": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "status": "resolved"
+    },
+    "BLD-000135": {
+      "lod_nodes": {
+        "R0": "BLD-000135_R0",
+        "R1": "BLD-000135_R1",
+        "R2": "BLD-000135_R2"
+      },
+      "name": "Pit-Sawing Station",
+      "runtime": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "status": "resolved"
+    },
+    "BLD-000136": {
+      "lod_nodes": {
+        "R0": "BLD-000136_R0",
+        "R1": "BLD-000136_R1",
+        "R2": "BLD-000136_R2"
+      },
+      "name": "Water-Powered Sawmill",
+      "runtime": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "status": "resolved"
+    },
+    "BLD-000137": {
+      "lod_nodes": {
+        "R0": "BLD-000137_R0",
+        "R1": "BLD-000137_R1",
+        "R2": "BLD-000137_R2"
+      },
+      "name": "Wind-Powered Sawmill",
+      "runtime": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "status": "resolved"
+    },
+    "BLD-000138": {
+      "lod_nodes": {
+        "R0": "BLD-000138_R0",
+        "R1": "BLD-000138_R1",
+        "R2": "BLD-000138_R2"
+      },
+      "name": "Steam-Powered Sawmill",
+      "runtime": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "status": "resolved"
+    },
+    "BLD-000139": {
+      "lod_nodes": {
+        "R0": "BLD-000139_R0",
+        "R1": "BLD-000139_R1",
+        "R2": "BLD-000139_R2"
+      },
+      "name": "Electric Sawmill",
+      "runtime": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "status": "resolved"
+    },
+    "BLD-000140": {
+      "lod_nodes": {
+        "R0": "BLD-000140_R0",
+        "R1": "BLD-000140_R1",
+        "R2": "BLD-000140_R2"
+      },
+      "name": "Industrial Timber Processing Complex",
+      "runtime": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "status": "resolved"
+    },
+    "BLD-000141": {
+      "lod_nodes": {
+        "R0": "BLD-000141_R0",
+        "R1": "BLD-000141_R1",
+        "R2": "BLD-000141_R2"
+      },
+      "name": "Primitive Charcoal Pit",
+      "runtime": "assets/runtime/buildings/Fuel_Biomass_015.glb",
+      "status": "resolved"
+    },
+    "BLD-000142": {
+      "lod_nodes": {
+        "R0": "BLD-000142_R0",
+        "R1": "BLD-000142_R1",
+        "R2": "BLD-000142_R2"
+      },
+      "name": "Earthen Charcoal Mound",
+      "runtime": "assets/runtime/buildings/Fuel_Biomass_015.glb",
+      "status": "resolved"
+    },
+    "BLD-000143": {
+      "lod_nodes": {
+        "R0": "BLD-000143_R0",
+        "R1": "BLD-000143_R1",
+        "R2": "BLD-000143_R2"
+      },
+      "name": "Clay Charcoal Kiln",
+      "runtime": "assets/runtime/buildings/Fuel_Biomass_015.glb",
+      "status": "resolved"
+    },
+    "BLD-000144": {
+      "lod_nodes": {
+        "R0": "BLD-000144_R0",
+        "R1": "BLD-000144_R1",
+        "R2": "BLD-000144_R2"
+      },
+      "name": "Brick Charcoal Kiln",
+      "runtime": "assets/runtime/buildings/Fuel_Biomass_015.glb",
+      "status": "resolved"
+    },
+    "BLD-000145": {
+      "lod_nodes": {
+        "R0": "BLD-000145_R0",
+        "R1": "BLD-000145_R1",
+        "R2": "BLD-000145_R2"
+      },
+      "name": "Industrial Charcoal Retort",
+      "runtime": "assets/runtime/buildings/Fuel_Biomass_015.glb",
+      "status": "resolved"
+    },
+    "BLD-000146": {
+      "lod_nodes": {
+        "R0": "BLD-000146_R0",
+        "R1": "BLD-000146_R1",
+        "R2": "BLD-000146_R2"
+      },
+      "name": "Firewood Cutting Yard",
+      "runtime": "assets/runtime/buildings/Fuel_Biomass_015.glb",
+      "status": "resolved"
+    },
+    "BLD-000147": {
+      "lod_nodes": {
+        "R0": "BLD-000147_R0",
+        "R1": "BLD-000147_R1",
+        "R2": "BLD-000147_R2"
+      },
+      "name": "Woodchip Production Workshop",
+      "runtime": "assets/runtime/buildings/Fuel_Biomass_015.glb",
+      "status": "resolved"
+    },
+    "BLD-000148": {
+      "lod_nodes": {
+        "R0": "BLD-000148_R0",
+        "R1": "BLD-000148_R1",
+        "R2": "BLD-000148_R2"
+      },
+      "name": "Wood Pellet Factory",
+      "runtime": "assets/runtime/buildings/Fuel_Biomass_015.glb",
+      "status": "resolved"
+    },
+    "BLD-000149": {
+      "lod_nodes": {
+        "R0": "BLD-000149_R0",
+        "R1": "BLD-000149_R1",
+        "R2": "BLD-000149_R2"
+      },
+      "name": "Wood Ash Collection and Processing Yard",
+      "runtime": "assets/runtime/buildings/Fuel_Biomass_015.glb",
+      "status": "resolved"
+    },
+    "BLD-000150": {
+      "lod_nodes": {
+        "R0": "BLD-000150_R0",
+        "R1": "BLD-000150_R1",
+        "R2": "BLD-000150_R2"
+      },
+      "name": "Wood Tar and Pitch Production Kiln",
+      "runtime": "assets/runtime/buildings/Fuel_Biomass_015.glb",
+      "status": "resolved"
+    },
+    "BLD-000151": {
+      "lod_nodes": {
+        "R0": "BLD-000151_R0",
+        "R1": "BLD-000151_R1",
+        "R2": "BLD-000151_R2"
+      },
+      "name": "Primitive Woodworking Shelter",
+      "runtime": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "status": "resolved"
+    },
+    "BLD-000152": {
+      "lod_nodes": {
+        "R0": "BLD-000152_R0",
+        "R1": "BLD-000152_R1",
+        "R2": "BLD-000152_R2"
+      },
+      "name": "Carpenter's Workshop",
+      "runtime": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "status": "resolved"
+    },
+    "BLD-000153": {
+      "lod_nodes": {
+        "R0": "BLD-000153_R0",
+        "R1": "BLD-000153_R1",
+        "R2": "BLD-000153_R2"
+      },
+      "name": "Wooden Tool Workshop",
+      "runtime": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "status": "resolved"
+    },
+    "BLD-000154": {
+      "lod_nodes": {
+        "R0": "BLD-000154_R0",
+        "R1": "BLD-000154_R1",
+        "R2": "BLD-000154_R2"
+      },
+      "name": "Furniture Workshop",
+      "runtime": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "status": "resolved"
+    },
+    "BLD-000155": {
+      "lod_nodes": {
+        "R0": "BLD-000155_R0",
+        "R1": "BLD-000155_R1",
+        "R2": "BLD-000155_R2"
+      },
+      "name": "Wooden Container Workshop",
+      "runtime": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "status": "resolved"
+    },
+    "BLD-000156": {
+      "lod_nodes": {
+        "R0": "BLD-000156_R0",
+        "R1": "BLD-000156_R1",
+        "R2": "BLD-000156_R2"
+      },
+      "name": "Cart and Wagon Workshop",
+      "runtime": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "status": "resolved"
+    },
+    "BLD-000157": {
+      "lod_nodes": {
+        "R0": "BLD-000157_R0",
+        "R1": "BLD-000157_R1",
+        "R2": "BLD-000157_R2"
+      },
+      "name": "Wooden Boatbuilding Yard",
+      "runtime": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "status": "resolved"
+    },
+    "BLD-000158": {
+      "lod_nodes": {
+        "R0": "BLD-000158_R0",
+        "R1": "BLD-000158_R1",
+        "R2": "BLD-000158_R2"
+      },
+      "name": "Timber Frame Construction Workshop",
+      "runtime": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "status": "resolved"
+    },
+    "BLD-000159": {
+      "lod_nodes": {
+        "R0": "BLD-000159_R0",
+        "R1": "BLD-000159_R1",
+        "R2": "BLD-000159_R2"
+      },
+      "name": "Plywood and Veneer Factory",
+      "runtime": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "status": "resolved"
+    },
+    "BLD-000160": {
+      "lod_nodes": {
+        "R0": "BLD-000160_R0",
+        "R1": "BLD-000160_R1",
+        "R2": "BLD-000160_R2"
+      },
+      "name": "Engineered Timber Manufacturing Plant",
+      "runtime": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "status": "resolved"
+    },
+    "BLD-000161": {
+      "lod_nodes": {
+        "R0": "BLD-000161_R0",
+        "R1": "BLD-000161_R1",
+        "R2": "BLD-000161_R2"
+      },
+      "name": "Surface Stone Gathering Camp",
+      "runtime": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "status": "resolved"
+    },
+    "BLD-000162": {
+      "lod_nodes": {
+        "R0": "BLD-000162_R0",
+        "R1": "BLD-000162_R1",
+        "R2": "BLD-000162_R2"
+      },
+      "name": "River Pebble Collection Station",
+      "runtime": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "status": "resolved"
+    },
+    "BLD-000163": {
+      "lod_nodes": {
+        "R0": "BLD-000163_R0",
+        "R1": "BLD-000163_R1",
+        "R2": "BLD-000163_R2"
+      },
+      "name": "Flint Nodule Gathering Shelter",
+      "runtime": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "status": "resolved"
+    },
+    "BLD-000164": {
+      "lod_nodes": {
+        "R0": "BLD-000164_R0",
+        "R1": "BLD-000164_R1",
+        "R2": "BLD-000164_R2"
+      },
+      "name": "Obsidian Collection Camp",
+      "runtime": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "status": "resolved"
+    },
+    "BLD-000165": {
+      "lod_nodes": {
+        "R0": "BLD-000165_R0",
+        "R1": "BLD-000165_R1",
+        "R2": "BLD-000165_R2"
+      },
+      "name": "Coastal Cobble Sorting Yard",
+      "runtime": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "status": "resolved"
+    },
+    "BLD-000166": {
+      "lod_nodes": {
+        "R0": "BLD-000166_R0",
+        "R1": "BLD-000166_R1",
+        "R2": "BLD-000166_R2"
+      },
+      "name": "Desert Surface Mineral Camp",
+      "runtime": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "status": "resolved"
+    },
+    "BLD-000167": {
+      "lod_nodes": {
+        "R0": "BLD-000167_R0",
+        "R1": "BLD-000167_R1",
+        "R2": "BLD-000167_R2"
+      },
+      "name": "Mountain Scree Collection Shelter",
+      "runtime": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "status": "resolved"
+    },
+    "BLD-000168": {
+      "lod_nodes": {
+        "R0": "BLD-000168_R0",
+        "R1": "BLD-000168_R1",
+        "R2": "BLD-000168_R2"
+      },
+      "name": "Clay Hand-Digging Pit",
+      "runtime": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "status": "resolved"
+    },
+    "BLD-000169": {
+      "lod_nodes": {
+        "R0": "BLD-000169_R0",
+        "R1": "BLD-000169_R1",
+        "R2": "BLD-000169_R2"
+      },
+      "name": "River Sand Gathering Yard",
+      "runtime": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "status": "resolved"
+    },
+    "BLD-000170": {
+      "lod_nodes": {
+        "R0": "BLD-000170_R0",
+        "R1": "BLD-000170_R1",
+        "R2": "BLD-000170_R2"
+      },
+      "name": "Salt Flat Harvesting Station",
+      "runtime": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "status": "resolved"
+    },
+    "BLD-000171": {
+      "lod_nodes": {
+        "R0": "BLD-000171_R0",
+        "R1": "BLD-000171_R1",
+        "R2": "BLD-000171_R2"
+      },
+      "name": "Primitive Bedrock Quarry",
+      "runtime": "assets/runtime/buildings/Quarry_Exteriors_018.glb",
+      "status": "resolved"
+    },
+    "BLD-000172": {
+      "lod_nodes": {
+        "R0": "BLD-000172_R0",
+        "R1": "BLD-000172_R1",
+        "R2": "BLD-000172_R2"
+      },
+      "name": "Limestone Quarry",
+      "runtime": "assets/runtime/buildings/Quarry_Exteriors_018.glb",
+      "status": "resolved"
+    },
+    "BLD-000173": {
+      "lod_nodes": {
+        "R0": "BLD-000173_R0",
+        "R1": "BLD-000173_R1",
+        "R2": "BLD-000173_R2"
+      },
+      "name": "Sandstone Quarry",
+      "runtime": "assets/runtime/buildings/Quarry_Exteriors_018.glb",
+      "status": "resolved"
+    },
+    "BLD-000174": {
+      "lod_nodes": {
+        "R0": "BLD-000174_R0",
+        "R1": "BLD-000174_R1",
+        "R2": "BLD-000174_R2"
+      },
+      "name": "Granite Quarry",
+      "runtime": "assets/runtime/buildings/Quarry_Exteriors_018.glb",
+      "status": "resolved"
+    },
+    "BLD-000175": {
+      "lod_nodes": {
+        "R0": "BLD-000175_R0",
+        "R1": "BLD-000175_R1",
+        "R2": "BLD-000175_R2"
+      },
+      "name": "Marble Quarry",
+      "runtime": "assets/runtime/buildings/Quarry_Exteriors_018.glb",
+      "status": "resolved"
+    },
+    "BLD-000176": {
+      "lod_nodes": {
+        "R0": "BLD-000176_R0",
+        "R1": "BLD-000176_R1",
+        "R2": "BLD-000176_R2"
+      },
+      "name": "Slate Quarry",
+      "runtime": "assets/runtime/buildings/Quarry_Exteriors_018.glb",
+      "status": "resolved"
+    },
+    "BLD-000177": {
+      "lod_nodes": {
+        "R0": "BLD-000177_R0",
+        "R1": "BLD-000177_R1",
+        "R2": "BLD-000177_R2"
+      },
+      "name": "Basalt Quarry",
+      "runtime": "assets/runtime/buildings/Quarry_Exteriors_018.glb",
+      "status": "resolved"
+    },
+    "BLD-000178": {
+      "lod_nodes": {
+        "R0": "BLD-000178_R0",
+        "R1": "BLD-000178_R1",
+        "R2": "BLD-000178_R2"
+      },
+      "name": "Gypsum Extraction Pit",
+      "runtime": "assets/runtime/buildings/Quarry_Exteriors_018.glb",
+      "status": "resolved"
+    },
+    "BLD-000179": {
+      "lod_nodes": {
+        "R0": "BLD-000179_R0",
+        "R1": "BLD-000179_R1",
+        "R2": "BLD-000179_R2"
+      },
+      "name": "Chalk Quarry",
+      "runtime": "assets/runtime/buildings/Quarry_Exteriors_018.glb",
+      "status": "resolved"
+    },
+    "BLD-000180": {
+      "lod_nodes": {
+        "R0": "BLD-000180_R0",
+        "R1": "BLD-000180_R1",
+        "R2": "BLD-000180_R2"
+      },
+      "name": "Industrial Aggregate Quarry",
+      "runtime": "assets/runtime/buildings/Quarry_Exteriors_018.glb",
+      "status": "resolved"
+    },
+    "BLD-000181": {
+      "lod_nodes": {
+        "R0": "BLD-000181_R0",
+        "R1": "BLD-000181_R1",
+        "R2": "BLD-000181_R2"
+      },
+      "name": "Alluvial Gold Panning Camp",
+      "runtime": "assets/runtime/buildings/Mining_Exteriors_019.glb",
+      "status": "resolved"
+    },
+    "BLD-000182": {
+      "lod_nodes": {
+        "R0": "BLD-000182_R0",
+        "R1": "BLD-000182_R1",
+        "R2": "BLD-000182_R2"
+      },
+      "name": "Shallow Copper Ore Pit",
+      "runtime": "assets/runtime/buildings/Mining_Exteriors_019.glb",
+      "status": "resolved"
+    },
+    "BLD-000183": {
+      "lod_nodes": {
+        "R0": "BLD-000183_R0",
+        "R1": "BLD-000183_R1",
+        "R2": "BLD-000183_R2"
+      },
+      "name": "Tin Ore Streamworks",
+      "runtime": "assets/runtime/buildings/Mining_Exteriors_019.glb",
+      "status": "resolved"
+    },
+    "BLD-000184": {
+      "lod_nodes": {
+        "R0": "BLD-000184_R0",
+        "R1": "BLD-000184_R1",
+        "R2": "BLD-000184_R2"
+      },
+      "name": "Iron Ore Surface Mine",
+      "runtime": "assets/runtime/buildings/Mining_Exteriors_019.glb",
+      "status": "resolved"
+    },
+    "BLD-000185": {
+      "lod_nodes": {
+        "R0": "BLD-000185_R0",
+        "R1": "BLD-000185_R1",
+        "R2": "BLD-000185_R2"
+      },
+      "name": "Coal Drift Mine",
+      "runtime": "assets/runtime/buildings/Mining_Exteriors_019.glb",
+      "status": "resolved"
+    },
+    "BLD-000186": {
+      "lod_nodes": {
+        "R0": "BLD-000186_R0",
+        "R1": "BLD-000186_R1",
+        "R2": "BLD-000186_R2"
+      },
+      "name": "Primitive Shaft Mine",
+      "runtime": "assets/runtime/buildings/Mining_Exteriors_019.glb",
+      "status": "resolved"
+    },
+    "BLD-000187": {
+      "lod_nodes": {
+        "R0": "BLD-000187_R0",
+        "R1": "BLD-000187_R1",
+        "R2": "BLD-000187_R2"
+      },
+      "name": "Deep Underground Ore Mine",
+      "runtime": "assets/runtime/buildings/Mining_Exteriors_019.glb",
+      "status": "resolved"
+    },
+    "BLD-000188": {
+      "lod_nodes": {
+        "R0": "BLD-000188_R0",
+        "R1": "BLD-000188_R1",
+        "R2": "BLD-000188_R2"
+      },
+      "name": "Open-Pit Metal Mine",
+      "runtime": "assets/runtime/buildings/Mining_Exteriors_019.glb",
+      "status": "resolved"
+    },
+    "BLD-000189": {
+      "lod_nodes": {
+        "R0": "BLD-000189_R0",
+        "R1": "BLD-000189_R1",
+        "R2": "BLD-000189_R2"
+      },
+      "name": "Gemstone Prospecting Station",
+      "runtime": "assets/runtime/buildings/Mining_Exteriors_019.glb",
+      "status": "resolved"
+    },
+    "BLD-000190": {
+      "lod_nodes": {
+        "R0": "BLD-000190_R0",
+        "R1": "BLD-000190_R1",
+        "R2": "BLD-000190_R2"
+      },
+      "name": "Sulfur Collection Station",
+      "runtime": "assets/runtime/buildings/Mining_Exteriors_019.glb",
+      "status": "resolved"
+    },
+    "BLD-000191": {
+      "lod_nodes": {
+        "R0": "BLD-000191_R0",
+        "R1": "BLD-000191_R1",
+        "R2": "BLD-000191_R2"
+      },
+      "name": "Ore Sorting Shelter",
+      "runtime": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "status": "resolved"
+    },
+    "BLD-000192": {
+      "lod_nodes": {
+        "R0": "BLD-000192_R0",
+        "R1": "BLD-000192_R1",
+        "R2": "BLD-000192_R2"
+      },
+      "name": "Ore Crushing Yard",
+      "runtime": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "status": "resolved"
+    },
+    "BLD-000193": {
+      "lod_nodes": {
+        "R0": "BLD-000193_R0",
+        "R1": "BLD-000193_R1",
+        "R2": "BLD-000193_R2"
+      },
+      "name": "Ore Washing Station",
+      "runtime": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "status": "resolved"
+    },
+    "BLD-000194": {
+      "lod_nodes": {
+        "R0": "BLD-000194_R0",
+        "R1": "BLD-000194_R1",
+        "R2": "BLD-000194_R2"
+      },
+      "name": "Gravity Mineral Separation Mill",
+      "runtime": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "status": "resolved"
+    },
+    "BLD-000195": {
+      "lod_nodes": {
+        "R0": "BLD-000195_R0",
+        "R1": "BLD-000195_R1",
+        "R2": "BLD-000195_R2"
+      },
+      "name": "Stonecutting Workshop",
+      "runtime": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "status": "resolved"
+    },
+    "BLD-000196": {
+      "lod_nodes": {
+        "R0": "BLD-000196_R0",
+        "R1": "BLD-000196_R1",
+        "R2": "BLD-000196_R2"
+      },
+      "name": "Stone Polishing Workshop",
+      "runtime": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "status": "resolved"
+    },
+    "BLD-000197": {
+      "lod_nodes": {
+        "R0": "BLD-000197_R0",
+        "R1": "BLD-000197_R1",
+        "R2": "BLD-000197_R2"
+      },
+      "name": "Gravel Screening Yard",
+      "runtime": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "status": "resolved"
+    },
+    "BLD-000198": {
+      "lod_nodes": {
+        "R0": "BLD-000198_R0",
+        "R1": "BLD-000198_R1",
+        "R2": "BLD-000198_R2"
+      },
+      "name": "Clay Refining and Settling Yard",
+      "runtime": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "status": "resolved"
+    },
+    "BLD-000199": {
+      "lod_nodes": {
+        "R0": "BLD-000199_R0",
+        "R1": "BLD-000199_R1",
+        "R2": "BLD-000199_R2"
+      },
+      "name": "Mineral Assay Laboratory",
+      "runtime": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

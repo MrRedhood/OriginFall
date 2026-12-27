@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Extraction_Faces_107.glb": {
+      "manifest": "assets/qa/extraction_faces_107_manifest.json",
+      "node_evidence": "assets/qa/extraction_faces_107_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Gathering_Camps_101.glb": {
+      "manifest": "assets/qa/gathering_camps_101_manifest.json",
+      "node_evidence": "assets/qa/gathering_camps_101_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Harvest_Shelters_102.glb": {
+      "manifest": "assets/qa/harvest_shelters_102_manifest.json",
+      "node_evidence": "assets/qa/harvest_shelters_102_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Haulage_Stations_108.glb": {
+      "manifest": "assets/qa/haulage_stations_108_manifest.json",
+      "node_evidence": "assets/qa/haulage_stations_108_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Mine_Safety_Stations_110.glb": {
+      "manifest": "assets/qa/mine_safety_stations_110_manifest.json",
+      "node_evidence": "assets/qa/mine_safety_stations_110_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Multiunit_Residences_100.glb": {
+      "manifest": "assets/qa/multiunit_residences_100_manifest.json",
+      "node_evidence": "assets/qa/multiunit_residences_100_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Ore_Preparation_Works_109.glb": {
+      "manifest": "assets/qa/ore_preparation_works_109_manifest.json",
+      "node_evidence": "assets/qa/ore_preparation_works_109_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Preservation_Depots_104.glb": {
+      "manifest": "assets/qa/preservation_depots_104_manifest.json",
+      "node_evidence": "assets/qa/preservation_depots_104_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Prospecting_Camps_106.glb": {
+      "manifest": "assets/qa/prospecting_camps_106_manifest.json",
+      "node_evidence": "assets/qa/prospecting_camps_106_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Regeneration_Stations_105.glb": {
+      "manifest": "assets/qa/regeneration_stations_105_manifest.json",
+      "node_evidence": "assets/qa/regeneration_stations_105_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Sorting_Stations_103.glb": {
+      "manifest": "assets/qa/sorting_stations_103_manifest.json",
+      "node_evidence": "assets/qa/sorting_stations_103_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-001000": {
+      "lod_nodes": {
+        "R0": "BLD-001000_R0",
+        "R1": "BLD-001000_R1",
+        "R2": "BLD-001000_R2"
+      },
+      "name": "Volcanic Multiunit Residence",
+      "runtime": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "status": "resolved"
+    },
+    "BLD-001001": {
+      "lod_nodes": {
+        "R0": "BLD-001001_R0",
+        "R1": "BLD-001001_R1",
+        "R2": "BLD-001001_R2"
+      },
+      "name": "Berries Gathering Camp",
+      "runtime": "assets/runtime/buildings/Gathering_Camps_101.glb",
+      "status": "resolved"
+    },
+    "BLD-001002": {
+      "lod_nodes": {
+        "R0": "BLD-001002_R0",
+        "R1": "BLD-001002_R1",
+        "R2": "BLD-001002_R2"
+      },
+      "name": "Mushrooms Gathering Camp",
+      "runtime": "assets/runtime/buildings/Gathering_Camps_101.glb",
+      "status": "resolved"
+    },
+    "BLD-001003": {
+      "lod_nodes": {
+        "R0": "BLD-001003_R0",
+        "R1": "BLD-001003_R1",
+        "R2": "BLD-001003_R2"
+      },
+      "name": "Medicinal Herbs Gathering Camp",
+      "runtime": "assets/runtime/buildings/Gathering_Camps_101.glb",
+      "status": "resolved"
+    },
+    "BLD-001004": {
+      "lod_nodes": {
+        "R0": "BLD-001004_R0",
+        "R1": "BLD-001004_R1",
+        "R2": "BLD-001004_R2"
+      },
+      "name": "Reeds Gathering Camp",
+      "runtime": "assets/runtime/buildings/Gathering_Camps_101.glb",
+      "status": "resolved"
+    },
+    "BLD-001005": {
+      "lod_nodes": {
+        "R0": "BLD-001005_R0",
+        "R1": "BLD-001005_R1",
+        "R2": "BLD-001005_R2"
+      },
+      "name": "Wild Grains Gathering Camp",
+      "runtime": "assets/runtime/buildings/Gathering_Camps_101.glb",
+      "status": "resolved"
+    },
+    "BLD-001006": {
+      "lod_nodes": {
+        "R0": "BLD-001006_R0",
+        "R1": "BLD-001006_R1",
+        "R2": "BLD-001006_R2"
+      },
+      "name": "Resin Gathering Camp",
+      "runtime": "assets/runtime/buildings/Gathering_Camps_101.glb",
+      "status": "resolved"
+    },
+    "BLD-001007": {
+      "lod_nodes": {
+        "R0": "BLD-001007_R0",
+        "R1": "BLD-001007_R1",
+        "R2": "BLD-001007_R2"
+      },
+      "name": "Honey Gathering Camp",
+      "runtime": "assets/runtime/buildings/Gathering_Camps_101.glb",
+      "status": "resolved"
+    },
+    "BLD-001008": {
+      "lod_nodes": {
+        "R0": "BLD-001008_R0",
+        "R1": "BLD-001008_R1",
+        "R2": "BLD-001008_R2"
+      },
+      "name": "Loose Stone Gathering Camp",
+      "runtime": "assets/runtime/buildings/Gathering_Camps_101.glb",
+      "status": "resolved"
+    },
+    "BLD-001009": {
+      "lod_nodes": {
+        "R0": "BLD-001009_R0",
+        "R1": "BLD-001009_R1",
+        "R2": "BLD-001009_R2"
+      },
+      "name": "Clay Gathering Camp",
+      "runtime": "assets/runtime/buildings/Gathering_Camps_101.glb",
+      "status": "resolved"
+    },
+    "BLD-001010": {
+      "lod_nodes": {
+        "R0": "BLD-001010_R0",
+        "R1": "BLD-001010_R1",
+        "R2": "BLD-001010_R2"
+      },
+      "name": "Seaweed Gathering Camp",
+      "runtime": "assets/runtime/buildings/Gathering_Camps_101.glb",
+      "status": "resolved"
+    },
+    "BLD-001011": {
+      "lod_nodes": {
+        "R0": "BLD-001011_R0",
+        "R1": "BLD-001011_R1",
+        "R2": "BLD-001011_R2"
+      },
+      "name": "Berries Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Harvest_Shelters_102.glb",
+      "status": "resolved"
+    },
+    "BLD-001012": {
+      "lod_nodes": {
+        "R0": "BLD-001012_R0",
+        "R1": "BLD-001012_R1",
+        "R2": "BLD-001012_R2"
+      },
+      "name": "Mushrooms Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Harvest_Shelters_102.glb",
+      "status": "resolved"
+    },
+    "BLD-001013": {
+      "lod_nodes": {
+        "R0": "BLD-001013_R0",
+        "R1": "BLD-001013_R1",
+        "R2": "BLD-001013_R2"
+      },
+      "name": "Medicinal Herbs Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Harvest_Shelters_102.glb",
+      "status": "resolved"
+    },
+    "BLD-001014": {
+      "lod_nodes": {
+        "R0": "BLD-001014_R0",
+        "R1": "BLD-001014_R1",
+        "R2": "BLD-001014_R2"
+      },
+      "name": "Reeds Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Harvest_Shelters_102.glb",
+      "status": "resolved"
+    },
+    "BLD-001015": {
+      "lod_nodes": {
+        "R0": "BLD-001015_R0",
+        "R1": "BLD-001015_R1",
+        "R2": "BLD-001015_R2"
+      },
+      "name": "Wild Grains Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Harvest_Shelters_102.glb",
+      "status": "resolved"
+    },
+    "BLD-001016": {
+      "lod_nodes": {
+        "R0": "BLD-001016_R0",
+        "R1": "BLD-001016_R1",
+        "R2": "BLD-001016_R2"
+      },
+      "name": "Resin Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Harvest_Shelters_102.glb",
+      "status": "resolved"
+    },
+    "BLD-001017": {
+      "lod_nodes": {
+        "R0": "BLD-001017_R0",
+        "R1": "BLD-001017_R1",
+        "R2": "BLD-001017_R2"
+      },
+      "name": "Honey Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Harvest_Shelters_102.glb",
+      "status": "resolved"
+    },
+    "BLD-001018": {
+      "lod_nodes": {
+        "R0": "BLD-001018_R0",
+        "R1": "BLD-001018_R1",
+        "R2": "BLD-001018_R2"
+      },
+      "name": "Loose Stone Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Harvest_Shelters_102.glb",
+      "status": "resolved"
+    },
+    "BLD-001019": {
+      "lod_nodes": {
+        "R0": "BLD-001019_R0",
+        "R1": "BLD-001019_R1",
+        "R2": "BLD-001019_R2"
+      },
+      "name": "Clay Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Harvest_Shelters_102.glb",
+      "status": "resolved"
+    },
+    "BLD-001020": {
+      "lod_nodes": {
+        "R0": "BLD-001020_R0",
+        "R1": "BLD-001020_R1",
+        "R2": "BLD-001020_R2"
+      },
+      "name": "Seaweed Harvest Shelter",
+      "runtime": "assets/runtime/buildings/Harvest_Shelters_102.glb",
+      "status": "resolved"
+    },
+    "BLD-001021": {
+      "lod_nodes": {
+        "R0": "BLD-001021_R0",
+        "R1": "BLD-001021_R1",
+        "R2": "BLD-001021_R2"
+      },
+      "name": "Berries Sorting Station",
+      "runtime": "assets/runtime/buildings/Sorting_Stations_103.glb",
+      "status": "resolved"
+    },
+    "BLD-001022": {
+      "lod_nodes": {
+        "R0": "BLD-001022_R0",
+        "R1": "BLD-001022_R1",
+        "R2": "BLD-001022_R2"
+      },
+      "name": "Mushrooms Sorting Station",
+      "runtime": "assets/runtime/buildings/Sorting_Stations_103.glb",
+      "status": "resolved"
+    },
+    "BLD-001023": {
+      "lod_nodes": {
+        "R0": "BLD-001023_R0",
+        "R1": "BLD-001023_R1",
+        "R2": "BLD-001023_R2"
+      },
+      "name": "Medicinal Herbs Sorting Station",
+      "runtime": "assets/runtime/buildings/Sorting_Stations_103.glb",
+      "status": "resolved"
+    },
+    "BLD-001024": {
+      "lod_nodes": {
+        "R0": "BLD-001024_R0",
+        "R1": "BLD-001024_R1",
+        "R2": "BLD-001024_R2"
+      },
+      "name": "Reeds Sorting Station",
+      "runtime": "assets/runtime/buildings/Sorting_Stations_103.glb",
+      "status": "resolved"
+    },
+    "BLD-001025": {
+      "lod_nodes": {
+        "R0": "BLD-001025_R0",
+        "R1": "BLD-001025_R1",
+        "R2": "BLD-001025_R2"
+      },
+      "name": "Wild Grains Sorting Station",
+      "runtime": "assets/runtime/buildings/Sorting_Stations_103.glb",
+      "status": "resolved"
+    },
+    "BLD-001026": {
+      "lod_nodes": {
+        "R0": "BLD-001026_R0",
+        "R1": "BLD-001026_R1",
+        "R2": "BLD-001026_R2"
+      },
+      "name": "Resin Sorting Station",
+      "runtime": "assets/runtime/buildings/Sorting_Stations_103.glb",
+      "status": "resolved"
+    },
+    "BLD-001027": {
+      "lod_nodes": {
+        "R0": "BLD-001027_R0",
+        "R1": "BLD-001027_R1",
+        "R2": "BLD-001027_R2"
+      },
+      "name": "Honey Sorting Station",
+      "runtime": "assets/runtime/buildings/Sorting_Stations_103.glb",
+      "status": "resolved"
+    },
+    "BLD-001028": {
+      "lod_nodes": {
+        "R0": "BLD-001028_R0",
+        "R1": "BLD-001028_R1",
+        "R2": "BLD-001028_R2"
+      },
+      "name": "Loose Stone Sorting Station",
+      "runtime": "assets/runtime/buildings/Sorting_Stations_103.glb",
+      "status": "resolved"
+    },
+    "BLD-001029": {
+      "lod_nodes": {
+        "R0": "BLD-001029_R0",
+        "R1": "BLD-001029_R1",
+        "R2": "BLD-001029_R2"
+      },
+      "name": "Clay Sorting Station",
+      "runtime": "assets/runtime/buildings/Sorting_Stations_103.glb",
+      "status": "resolved"
+    },
+    "BLD-001030": {
+      "lod_nodes": {
+        "R0": "BLD-001030_R0",
+        "R1": "BLD-001030_R1",
+        "R2": "BLD-001030_R2"
+      },
+      "name": "Seaweed Sorting Station",
+      "runtime": "assets/runtime/buildings/Sorting_Stations_103.glb",
+      "status": "resolved"
+    },
+    "BLD-001031": {
+      "lod_nodes": {
+        "R0": "BLD-001031_R0",
+        "R1": "BLD-001031_R1",
+        "R2": "BLD-001031_R2"
+      },
+      "name": "Berries Preservation Depot",
+      "runtime": "assets/runtime/buildings/Preservation_Depots_104.glb",
+      "status": "resolved"
+    },
+    "BLD-001032": {
+      "lod_nodes": {
+        "R0": "BLD-001032_R0",
+        "R1": "BLD-001032_R1",
+        "R2": "BLD-001032_R2"
+      },
+      "name": "Mushrooms Preservation Depot",
+      "runtime": "assets/runtime/buildings/Preservation_Depots_104.glb",
+      "status": "resolved"
+    },
+    "BLD-001033": {
+      "lod_nodes": {
+        "R0": "BLD-001033_R0",
+        "R1": "BLD-001033_R1",
+        "R2": "BLD-001033_R2"
+      },
+      "name": "Medicinal Herbs Preservation Depot",
+      "runtime": "assets/runtime/buildings/Preservation_Depots_104.glb",
+      "status": "resolved"
+    },
+    "BLD-001034": {
+      "lod_nodes": {
+        "R0": "BLD-001034_R0",
+        "R1": "BLD-001034_R1",
+        "R2": "BLD-001034_R2"
+      },
+      "name": "Reeds Preservation Depot",
+      "runtime": "assets/runtime/buildings/Preservation_Depots_104.glb",
+      "status": "resolved"
+    },
+    "BLD-001035": {
+      "lod_nodes": {
+        "R0": "BLD-001035_R0",
+        "R1": "BLD-001035_R1",
+        "R2": "BLD-001035_R2"
+      },
+      "name": "Wild Grains Preservation Depot",
+      "runtime": "assets/runtime/buildings/Preservation_Depots_104.glb",
+      "status": "resolved"
+    },
+    "BLD-001036": {
+      "lod_nodes": {
+        "R0": "BLD-001036_R0",
+        "R1": "BLD-001036_R1",
+        "R2": "BLD-001036_R2"
+      },
+      "name": "Resin Preservation Depot",
+      "runtime": "assets/runtime/buildings/Preservation_Depots_104.glb",
+      "status": "resolved"
+    },
+    "BLD-001037": {
+      "lod_nodes": {
+        "R0": "BLD-001037_R0",
+        "R1": "BLD-001037_R1",
+        "R2": "BLD-001037_R2"
+      },
+      "name": "Honey Preservation Depot",
+      "runtime": "assets/runtime/buildings/Preservation_Depots_104.glb",
+      "status": "resolved"
+    },
+    "BLD-001038": {
+      "lod_nodes": {
+        "R0": "BLD-001038_R0",
+        "R1": "BLD-001038_R1",
+        "R2": "BLD-001038_R2"
+      },
+      "name": "Loose Stone Preservation Depot",
+      "runtime": "assets/runtime/buildings/Preservation_Depots_104.glb",
+      "status": "resolved"
+    },
+    "BLD-001039": {
+      "lod_nodes": {
+        "R0": "BLD-001039_R0",
+        "R1": "BLD-001039_R1",
+        "R2": "BLD-001039_R2"
+      },
+      "name": "Clay Preservation Depot",
+      "runtime": "assets/runtime/buildings/Preservation_Depots_104.glb",
+      "status": "resolved"
+    },
+    "BLD-001040": {
+      "lod_nodes": {
+        "R0": "BLD-001040_R0",
+        "R1": "BLD-001040_R1",
+        "R2": "BLD-001040_R2"
+      },
+      "name": "Seaweed Preservation Depot",
+      "runtime": "assets/runtime/buildings/Preservation_Depots_104.glb",
+      "status": "resolved"
+    },
+    "BLD-001041": {
+      "lod_nodes": {
+        "R0": "BLD-001041_R0",
+        "R1": "BLD-001041_R1",
+        "R2": "BLD-001041_R2"
+      },
+      "name": "Berries Regeneration Station",
+      "runtime": "assets/runtime/buildings/Regeneration_Stations_105.glb",
+      "status": "resolved"
+    },
+    "BLD-001042": {
+      "lod_nodes": {
+        "R0": "BLD-001042_R0",
+        "R1": "BLD-001042_R1",
+        "R2": "BLD-001042_R2"
+      },
+      "name": "Mushrooms Regeneration Station",
+      "runtime": "assets/runtime/buildings/Regeneration_Stations_105.glb",
+      "status": "resolved"
+    },
+    "BLD-001043": {
+      "lod_nodes": {
+        "R0": "BLD-001043_R0",
+        "R1": "BLD-001043_R1",
+        "R2": "BLD-001043_R2"
+      },
+      "name": "Medicinal Herbs Regeneration Station",
+      "runtime": "assets/runtime/buildings/Regeneration_Stations_105.glb",
+      "status": "resolved"
+    },
+    "BLD-001044": {
+      "lod_nodes": {
+        "R0": "BLD-001044_R0",
+        "R1": "BLD-001044_R1",
+        "R2": "BLD-001044_R2"
+      },
+      "name": "Reeds Regeneration Station",
+      "runtime": "assets/runtime/buildings/Regeneration_Stations_105.glb",
+      "status": "resolved"
+    },
+    "BLD-001045": {
+      "lod_nodes": {
+        "R0": "BLD-001045_R0",
+        "R1": "BLD-001045_R1",
+        "R2": "BLD-001045_R2"
+      },
+      "name": "Wild Grains Regeneration Station",
+      "runtime": "assets/runtime/buildings/Regeneration_Stations_105.glb",
+      "status": "resolved"
+    },
+    "BLD-001046": {
+      "lod_nodes": {
+        "R0": "BLD-001046_R0",
+        "R1": "BLD-001046_R1",
+        "R2": "BLD-001046_R2"
+      },
+      "name": "Resin Regeneration Station",
+      "runtime": "assets/runtime/buildings/Regeneration_Stations_105.glb",
+      "status": "resolved"
+    },
+    "BLD-001047": {
+      "lod_nodes": {
+        "R0": "BLD-001047_R0",
+        "R1": "BLD-001047_R1",
+        "R2": "BLD-001047_R2"
+      },
+      "name": "Honey Regeneration Station",
+      "runtime": "assets/runtime/buildings/Regeneration_Stations_105.glb",
+      "status": "resolved"
+    },
+    "BLD-001048": {
+      "lod_nodes": {
+        "R0": "BLD-001048_R0",
+        "R1": "BLD-001048_R1",
+        "R2": "BLD-001048_R2"
+      },
+      "name": "Loose Stone Regeneration Station",
+      "runtime": "assets/runtime/buildings/Regeneration_Stations_105.glb",
+      "status": "resolved"
+    },
+    "BLD-001049": {
+      "lod_nodes": {
+        "R0": "BLD-001049_R0",
+        "R1": "BLD-001049_R1",
+        "R2": "BLD-001049_R2"
+      },
+      "name": "Clay Regeneration Station",
+      "runtime": "assets/runtime/buildings/Regeneration_Stations_105.glb",
+      "status": "resolved"
+    },
+    "BLD-001050": {
+      "lod_nodes": {
+        "R0": "BLD-001050_R0",
+        "R1": "BLD-001050_R1",
+        "R2": "BLD-001050_R2"
+      },
+      "name": "Seaweed Regeneration Station",
+      "runtime": "assets/runtime/buildings/Regeneration_Stations_105.glb",
+      "status": "resolved"
+    },
+    "BLD-001051": {
+      "lod_nodes": {
+        "R0": "BLD-001051_R0",
+        "R1": "BLD-001051_R1",
+        "R2": "BLD-001051_R2"
+      },
+      "name": "Flint Prospecting Camp",
+      "runtime": "assets/runtime/buildings/Prospecting_Camps_106.glb",
+      "status": "resolved"
+    },
+    "BLD-001052": {
+      "lod_nodes": {
+        "R0": "BLD-001052_R0",
+        "R1": "BLD-001052_R1",
+        "R2": "BLD-001052_R2"
+      },
+      "name": "Obsidian Prospecting Camp",
+      "runtime": "assets/runtime/buildings/Prospecting_Camps_106.glb",
+      "status": "resolved"
+    },
+    "BLD-001053": {
+      "lod_nodes": {
+        "R0": "BLD-001053_R0",
+        "R1": "BLD-001053_R1",
+        "R2": "BLD-001053_R2"
+      },
+      "name": "Limestone Prospecting Camp",
+      "runtime": "assets/runtime/buildings/Prospecting_Camps_106.glb",
+      "status": "resolved"
+    },
+    "BLD-001054": {
+      "lod_nodes": {
+        "R0": "BLD-001054_R0",
+        "R1": "BLD-001054_R1",
+        "R2": "BLD-001054_R2"
+      },
+      "name": "Granite Prospecting Camp",
+      "runtime": "assets/runtime/buildings/Prospecting_Camps_106.glb",
+      "status": "resolved"
+    },
+    "BLD-001055": {
+      "lod_nodes": {
+        "R0": "BLD-001055_R0",
+        "R1": "BLD-001055_R1",
+        "R2": "BLD-001055_R2"
+      },
+      "name": "Marble Prospecting Camp",
+      "runtime": "assets/runtime/buildings/Prospecting_Camps_106.glb",
+      "status": "resolved"
+    },
+    "BLD-001056": {
+      "lod_nodes": {
+        "R0": "BLD-001056_R0",
+        "R1": "BLD-001056_R1",
+        "R2": "BLD-001056_R2"
+      },
+      "name": "Clay Prospecting Camp",
+      "runtime": "assets/runtime/buildings/Prospecting_Camps_106.glb",
+      "status": "resolved"
+    },
+    "BLD-001057": {
+      "lod_nodes": {
+        "R0": "BLD-001057_R0",
+        "R1": "BLD-001057_R1",
+        "R2": "BLD-001057_R2"
+      },
+      "name": "Sand Prospecting Camp",
+      "runtime": "assets/runtime/buildings/Prospecting_Camps_106.glb",
+      "status": "resolved"
+    },
+    "BLD-001058": {
+      "lod_nodes": {
+        "R0": "BLD-001058_R0",
+        "R1": "BLD-001058_R1",
+        "R2": "BLD-001058_R2"
+      },
+      "name": "Copper Ore Prospecting Camp",
+      "runtime": "assets/runtime/buildings/Prospecting_Camps_106.glb",
+      "status": "resolved"
+    },
+    "BLD-001059": {
+      "lod_nodes": {
+        "R0": "BLD-001059_R0",
+        "R1": "BLD-001059_R1",
+        "R2": "BLD-001059_R2"
+      },
+      "name": "Iron Ore Prospecting Camp",
+      "runtime": "assets/runtime/buildings/Prospecting_Camps_106.glb",
+      "status": "resolved"
+    },
+    "BLD-001060": {
+      "lod_nodes": {
+        "R0": "BLD-001060_R0",
+        "R1": "BLD-001060_R1",
+        "R2": "BLD-001060_R2"
+      },
+      "name": "Coal Prospecting Camp",
+      "runtime": "assets/runtime/buildings/Prospecting_Camps_106.glb",
+      "status": "resolved"
+    },
+    "BLD-001061": {
+      "lod_nodes": {
+        "R0": "BLD-001061_R0",
+        "R1": "BLD-001061_R1",
+        "R2": "BLD-001061_R2"
+      },
+      "name": "Flint Extraction Face",
+      "runtime": "assets/runtime/buildings/Extraction_Faces_107.glb",
+      "status": "resolved"
+    },
+    "BLD-001062": {
+      "lod_nodes": {
+        "R0": "BLD-001062_R0",
+        "R1": "BLD-001062_R1",
+        "R2": "BLD-001062_R2"
+      },
+      "name": "Obsidian Extraction Face",
+      "runtime": "assets/runtime/buildings/Extraction_Faces_107.glb",
+      "status": "resolved"
+    },
+    "BLD-001063": {
+      "lod_nodes": {
+        "R0": "BLD-001063_R0",
+        "R1": "BLD-001063_R1",
+        "R2": "BLD-001063_R2"
+      },
+      "name": "Limestone Extraction Face",
+      "runtime": "assets/runtime/buildings/Extraction_Faces_107.glb",
+      "status": "resolved"
+    },
+    "BLD-001064": {
+      "lod_nodes": {
+        "R0": "BLD-001064_R0",
+        "R1": "BLD-001064_R1",
+        "R2": "BLD-001064_R2"
+      },
+      "name": "Granite Extraction Face",
+      "runtime": "assets/runtime/buildings/Extraction_Faces_107.glb",
+      "status": "resolved"
+    },
+    "BLD-001065": {
+      "lod_nodes": {
+        "R0": "BLD-001065_R0",
+        "R1": "BLD-001065_R1",
+        "R2": "BLD-001065_R2"
+      },
+      "name": "Marble Extraction Face",
+      "runtime": "assets/runtime/buildings/Extraction_Faces_107.glb",
+      "status": "resolved"
+    },
+    "BLD-001066": {
+      "lod_nodes": {
+        "R0": "BLD-001066_R0",
+        "R1": "BLD-001066_R1",
+        "R2": "BLD-001066_R2"
+      },
+      "name": "Clay Extraction Face",
+      "runtime": "assets/runtime/buildings/Extraction_Faces_107.glb",
+      "status": "resolved"
+    },
+    "BLD-001067": {
+      "lod_nodes": {
+        "R0": "BLD-001067_R0",
+        "R1": "BLD-001067_R1",
+        "R2": "BLD-001067_R2"
+      },
+      "name": "Sand Extraction Face",
+      "runtime": "assets/runtime/buildings/Extraction_Faces_107.glb",
+      "status": "resolved"
+    },
+    "BLD-001068": {
+      "lod_nodes": {
+        "R0": "BLD-001068_R0",
+        "R1": "BLD-001068_R1",
+        "R2": "BLD-001068_R2"
+      },
+      "name": "Copper Ore Extraction Face",
+      "runtime": "assets/runtime/buildings/Extraction_Faces_107.glb",
+      "status": "resolved"
+    },
+    "BLD-001069": {
+      "lod_nodes": {
+        "R0": "BLD-001069_R0",
+        "R1": "BLD-001069_R1",
+        "R2": "BLD-001069_R2"
+      },
+      "name": "Iron Ore Extraction Face",
+      "runtime": "assets/runtime/buildings/Extraction_Faces_107.glb",
+      "status": "resolved"
+    },
+    "BLD-001070": {
+      "lod_nodes": {
+        "R0": "BLD-001070_R0",
+        "R1": "BLD-001070_R1",
+        "R2": "BLD-001070_R2"
+      },
+      "name": "Coal Extraction Face",
+      "runtime": "assets/runtime/buildings/Extraction_Faces_107.glb",
+      "status": "resolved"
+    },
+    "BLD-001071": {
+      "lod_nodes": {
+        "R0": "BLD-001071_R0",
+        "R1": "BLD-001071_R1",
+        "R2": "BLD-001071_R2"
+      },
+      "name": "Flint Haulage Station",
+      "runtime": "assets/runtime/buildings/Haulage_Stations_108.glb",
+      "status": "resolved"
+    },
+    "BLD-001072": {
+      "lod_nodes": {
+        "R0": "BLD-001072_R0",
+        "R1": "BLD-001072_R1",
+        "R2": "BLD-001072_R2"
+      },
+      "name": "Obsidian Haulage Station",
+      "runtime": "assets/runtime/buildings/Haulage_Stations_108.glb",
+      "status": "resolved"
+    },
+    "BLD-001073": {
+      "lod_nodes": {
+        "R0": "BLD-001073_R0",
+        "R1": "BLD-001073_R1",
+        "R2": "BLD-001073_R2"
+      },
+      "name": "Limestone Haulage Station",
+      "runtime": "assets/runtime/buildings/Haulage_Stations_108.glb",
+      "status": "resolved"
+    },
+    "BLD-001074": {
+      "lod_nodes": {
+        "R0": "BLD-001074_R0",
+        "R1": "BLD-001074_R1",
+        "R2": "BLD-001074_R2"
+      },
+      "name": "Granite Haulage Station",
+      "runtime": "assets/runtime/buildings/Haulage_Stations_108.glb",
+      "status": "resolved"
+    },
+    "BLD-001075": {
+      "lod_nodes": {
+        "R0": "BLD-001075_R0",
+        "R1": "BLD-001075_R1",
+        "R2": "BLD-001075_R2"
+      },
+      "name": "Marble Haulage Station",
+      "runtime": "assets/runtime/buildings/Haulage_Stations_108.glb",
+      "status": "resolved"
+    },
+    "BLD-001076": {
+      "lod_nodes": {
+        "R0": "BLD-001076_R0",
+        "R1": "BLD-001076_R1",
+        "R2": "BLD-001076_R2"
+      },
+      "name": "Clay Haulage Station",
+      "runtime": "assets/runtime/buildings/Haulage_Stations_108.glb",
+      "status": "resolved"
+    },
+    "BLD-001077": {
+      "lod_nodes": {
+        "R0": "BLD-001077_R0",
+        "R1": "BLD-001077_R1",
+        "R2": "BLD-001077_R2"
+      },
+      "name": "Sand Haulage Station",
+      "runtime": "assets/runtime/buildings/Haulage_Stations_108.glb",
+      "status": "resolved"
+    },
+    "BLD-001078": {
+      "lod_nodes": {
+        "R0": "BLD-001078_R0",
+        "R1": "BLD-001078_R1",
+        "R2": "BLD-001078_R2"
+      },
+      "name": "Copper Ore Haulage Station",
+      "runtime": "assets/runtime/buildings/Haulage_Stations_108.glb",
+      "status": "resolved"
+    },
+    "BLD-001079": {
+      "lod_nodes": {
+        "R0": "BLD-001079_R0",
+        "R1": "BLD-001079_R1",
+        "R2": "BLD-001079_R2"
+      },
+      "name": "Iron Ore Haulage Station",
+      "runtime": "assets/runtime/buildings/Haulage_Stations_108.glb",
+      "status": "resolved"
+    },
+    "BLD-001080": {
+      "lod_nodes": {
+        "R0": "BLD-001080_R0",
+        "R1": "BLD-001080_R1",
+        "R2": "BLD-001080_R2"
+      },
+      "name": "Coal Haulage Station",
+      "runtime": "assets/runtime/buildings/Haulage_Stations_108.glb",
+      "status": "resolved"
+    },
+    "BLD-001081": {
+      "lod_nodes": {
+        "R0": "BLD-001081_R0",
+        "R1": "BLD-001081_R1",
+        "R2": "BLD-001081_R2"
+      },
+      "name": "Flint Ore Preparation Works",
+      "runtime": "assets/runtime/buildings/Ore_Preparation_Works_109.glb",
+      "status": "resolved"
+    },
+    "BLD-001082": {
+      "lod_nodes": {
+        "R0": "BLD-001082_R0",
+        "R1": "BLD-001082_R1",
+        "R2": "BLD-001082_R2"
+      },
+      "name": "Obsidian Ore Preparation Works",
+      "runtime": "assets/runtime/buildings/Ore_Preparation_Works_109.glb",
+      "status": "resolved"
+    },
+    "BLD-001083": {
+      "lod_nodes": {
+        "R0": "BLD-001083_R0",
+        "R1": "BLD-001083_R1",
+        "R2": "BLD-001083_R2"
+      },
+      "name": "Limestone Ore Preparation Works",
+      "runtime": "assets/runtime/buildings/Ore_Preparation_Works_109.glb",
+      "status": "resolved"
+    },
+    "BLD-001084": {
+      "lod_nodes": {
+        "R0": "BLD-001084_R0",
+        "R1": "BLD-001084_R1",
+        "R2": "BLD-001084_R2"
+      },
+      "name": "Granite Ore Preparation Works",
+      "runtime": "assets/runtime/buildings/Ore_Preparation_Works_109.glb",
+      "status": "resolved"
+    },
+    "BLD-001085": {
+      "lod_nodes": {
+        "R0": "BLD-001085_R0",
+        "R1": "BLD-001085_R1",
+        "R2": "BLD-001085_R2"
+      },
+      "name": "Marble Ore Preparation Works",
+      "runtime": "assets/runtime/buildings/Ore_Preparation_Works_109.glb",
+      "status": "resolved"
+    },
+    "BLD-001086": {
+      "lod_nodes": {
+        "R0": "BLD-001086_R0",
+        "R1": "BLD-001086_R1",
+        "R2": "BLD-001086_R2"
+      },
+      "name": "Clay Ore Preparation Works",
+      "runtime": "assets/runtime/buildings/Ore_Preparation_Works_109.glb",
+      "status": "resolved"
+    },
+    "BLD-001087": {
+      "lod_nodes": {
+        "R0": "BLD-001087_R0",
+        "R1": "BLD-001087_R1",
+        "R2": "BLD-001087_R2"
+      },
+      "name": "Sand Ore Preparation Works",
+      "runtime": "assets/runtime/buildings/Ore_Preparation_Works_109.glb",
+      "status": "resolved"
+    },
+    "BLD-001088": {
+      "lod_nodes": {
+        "R0": "BLD-001088_R0",
+        "R1": "BLD-001088_R1",
+        "R2": "BLD-001088_R2"
+      },
+      "name": "Copper Ore Ore Preparation Works",
+      "runtime": "assets/runtime/buildings/Ore_Preparation_Works_109.glb",
+      "status": "resolved"
+    },
+    "BLD-001089": {
+      "lod_nodes": {
+        "R0": "BLD-001089_R0",
+        "R1": "BLD-001089_R1",
+        "R2": "BLD-001089_R2"
+      },
+      "name": "Iron Ore Ore Preparation Works",
+      "runtime": "assets/runtime/buildings/Ore_Preparation_Works_109.glb",
+      "status": "resolved"
+    },
+    "BLD-001090": {
+      "lod_nodes": {
+        "R0": "BLD-001090_R0",
+        "R1": "BLD-001090_R1",
+        "R2": "BLD-001090_R2"
+      },
+      "name": "Coal Ore Preparation Works",
+      "runtime": "assets/runtime/buildings/Ore_Preparation_Works_109.glb",
+      "status": "resolved"
+    },
+    "BLD-001091": {
+      "lod_nodes": {
+        "R0": "BLD-001091_R0",
+        "R1": "BLD-001091_R1",
+        "R2": "BLD-001091_R2"
+      },
+      "name": "Flint Mine Safety Station",
+      "runtime": "assets/runtime/buildings/Mine_Safety_Stations_110.glb",
+      "status": "resolved"
+    },
+    "BLD-001092": {
+      "lod_nodes": {
+        "R0": "BLD-001092_R0",
+        "R1": "BLD-001092_R1",
+        "R2": "BLD-001092_R2"
+      },
+      "name": "Obsidian Mine Safety Station",
+      "runtime": "assets/runtime/buildings/Mine_Safety_Stations_110.glb",
+      "status": "resolved"
+    },
+    "BLD-001093": {
+      "lod_nodes": {
+        "R0": "BLD-001093_R0",
+        "R1": "BLD-001093_R1",
+        "R2": "BLD-001093_R2"
+      },
+      "name": "Limestone Mine Safety Station",
+      "runtime": "assets/runtime/buildings/Mine_Safety_Stations_110.glb",
+      "status": "resolved"
+    },
+    "BLD-001094": {
+      "lod_nodes": {
+        "R0": "BLD-001094_R0",
+        "R1": "BLD-001094_R1",
+        "R2": "BLD-001094_R2"
+      },
+      "name": "Granite Mine Safety Station",
+      "runtime": "assets/runtime/buildings/Mine_Safety_Stations_110.glb",
+      "status": "resolved"
+    },
+    "BLD-001095": {
+      "lod_nodes": {
+        "R0": "BLD-001095_R0",
+        "R1": "BLD-001095_R1",
+        "R2": "BLD-001095_R2"
+      },
+      "name": "Marble Mine Safety Station",
+      "runtime": "assets/runtime/buildings/Mine_Safety_Stations_110.glb",
+      "status": "resolved"
+    },
+    "BLD-001096": {
+      "lod_nodes": {
+        "R0": "BLD-001096_R0",
+        "R1": "BLD-001096_R1",
+        "R2": "BLD-001096_R2"
+      },
+      "name": "Clay Mine Safety Station",
+      "runtime": "assets/runtime/buildings/Mine_Safety_Stations_110.glb",
+      "status": "resolved"
+    },
+    "BLD-001097": {
+      "lod_nodes": {
+        "R0": "BLD-001097_R0",
+        "R1": "BLD-001097_R1",
+        "R2": "BLD-001097_R2"
+      },
+      "name": "Sand Mine Safety Station",
+      "runtime": "assets/runtime/buildings/Mine_Safety_Stations_110.glb",
+      "status": "resolved"
+    },
+    "BLD-001098": {
+      "lod_nodes": {
+        "R0": "BLD-001098_R0",
+        "R1": "BLD-001098_R1",
+        "R2": "BLD-001098_R2"
+      },
+      "name": "Copper Ore Mine Safety Station",
+      "runtime": "assets/runtime/buildings/Mine_Safety_Stations_110.glb",
+      "status": "resolved"
+    },
+    "BLD-001099": {
+      "lod_nodes": {
+        "R0": "BLD-001099_R0",
+        "R1": "BLD-001099_R1",
+        "R2": "BLD-001099_R2"
+      },
+      "name": "Iron Ore Mine Safety Station",
+      "runtime": "assets/runtime/buildings/Mine_Safety_Stations_110.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

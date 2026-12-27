@@ -1,0 +1,341 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Forest_Product_Store_180.glb": {
+      "manifest": "assets/qa/forest_product_store_180_manifest.json",
+      "node_evidence": "assets/qa/forest_product_store_180_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb": {
+      "manifest": "assets/qa/intertidal_storage_shed_183_manifest.json",
+      "node_evidence": "assets/qa/intertidal_storage_shed_183_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Shore_Sorting_Station_182.glb": {
+      "manifest": "assets/qa/shore_sorting_station_182_manifest.json",
+      "node_evidence": "assets/qa/shore_sorting_station_182_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Tidal_Harvest_Camp_181.glb": {
+      "manifest": "assets/qa/tidal_harvest_camp_181_manifest.json",
+      "node_evidence": "assets/qa/tidal_harvest_camp_181_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-001800": {
+      "lod_nodes": {
+        "R0": "BLD-001800_R0",
+        "R1": "BLD-001800_R1",
+        "R2": "BLD-001800_R2"
+      },
+      "name": "Forest Honey Forest Product Store",
+      "runtime": "assets/runtime/buildings/Forest_Product_Store_180.glb",
+      "status": "resolved"
+    },
+    "BLD-001801": {
+      "lod_nodes": {
+        "R0": "BLD-001801_R0",
+        "R1": "BLD-001801_R1",
+        "R2": "BLD-001801_R2"
+      },
+      "name": "Edible Seaweed Tidal Harvest Camp",
+      "runtime": "assets/runtime/buildings/Tidal_Harvest_Camp_181.glb",
+      "status": "resolved"
+    },
+    "BLD-001802": {
+      "lod_nodes": {
+        "R0": "BLD-001802_R0",
+        "R1": "BLD-001802_R1",
+        "R2": "BLD-001802_R2"
+      },
+      "name": "Kelp Tidal Harvest Camp",
+      "runtime": "assets/runtime/buildings/Tidal_Harvest_Camp_181.glb",
+      "status": "resolved"
+    },
+    "BLD-001803": {
+      "lod_nodes": {
+        "R0": "BLD-001803_R0",
+        "R1": "BLD-001803_R1",
+        "R2": "BLD-001803_R2"
+      },
+      "name": "Mussels Tidal Harvest Camp",
+      "runtime": "assets/runtime/buildings/Tidal_Harvest_Camp_181.glb",
+      "status": "resolved"
+    },
+    "BLD-001804": {
+      "lod_nodes": {
+        "R0": "BLD-001804_R0",
+        "R1": "BLD-001804_R1",
+        "R2": "BLD-001804_R2"
+      },
+      "name": "Oysters Tidal Harvest Camp",
+      "runtime": "assets/runtime/buildings/Tidal_Harvest_Camp_181.glb",
+      "status": "resolved"
+    },
+    "BLD-001805": {
+      "lod_nodes": {
+        "R0": "BLD-001805_R0",
+        "R1": "BLD-001805_R1",
+        "R2": "BLD-001805_R2"
+      },
+      "name": "Clams Tidal Harvest Camp",
+      "runtime": "assets/runtime/buildings/Tidal_Harvest_Camp_181.glb",
+      "status": "resolved"
+    },
+    "BLD-001806": {
+      "lod_nodes": {
+        "R0": "BLD-001806_R0",
+        "R1": "BLD-001806_R1",
+        "R2": "BLD-001806_R2"
+      },
+      "name": "Crabs Tidal Harvest Camp",
+      "runtime": "assets/runtime/buildings/Tidal_Harvest_Camp_181.glb",
+      "status": "resolved"
+    },
+    "BLD-001807": {
+      "lod_nodes": {
+        "R0": "BLD-001807_R0",
+        "R1": "BLD-001807_R1",
+        "R2": "BLD-001807_R2"
+      },
+      "name": "Sea Salt Tidal Harvest Camp",
+      "runtime": "assets/runtime/buildings/Tidal_Harvest_Camp_181.glb",
+      "status": "resolved"
+    },
+    "BLD-001808": {
+      "lod_nodes": {
+        "R0": "BLD-001808_R0",
+        "R1": "BLD-001808_R1",
+        "R2": "BLD-001808_R2"
+      },
+      "name": "Driftwood Tidal Harvest Camp",
+      "runtime": "assets/runtime/buildings/Tidal_Harvest_Camp_181.glb",
+      "status": "resolved"
+    },
+    "BLD-001809": {
+      "lod_nodes": {
+        "R0": "BLD-001809_R0",
+        "R1": "BLD-001809_R1",
+        "R2": "BLD-001809_R2"
+      },
+      "name": "Coastal Reeds Tidal Harvest Camp",
+      "runtime": "assets/runtime/buildings/Tidal_Harvest_Camp_181.glb",
+      "status": "resolved"
+    },
+    "BLD-001810": {
+      "lod_nodes": {
+        "R0": "BLD-001810_R0",
+        "R1": "BLD-001810_R1",
+        "R2": "BLD-001810_R2"
+      },
+      "name": "Marine Shells Tidal Harvest Camp",
+      "runtime": "assets/runtime/buildings/Tidal_Harvest_Camp_181.glb",
+      "status": "resolved"
+    },
+    "BLD-001811": {
+      "lod_nodes": {
+        "R0": "BLD-001811_R0",
+        "R1": "BLD-001811_R1",
+        "R2": "BLD-001811_R2"
+      },
+      "name": "Edible Seaweed Shore Sorting Station",
+      "runtime": "assets/runtime/buildings/Shore_Sorting_Station_182.glb",
+      "status": "resolved"
+    },
+    "BLD-001812": {
+      "lod_nodes": {
+        "R0": "BLD-001812_R0",
+        "R1": "BLD-001812_R1",
+        "R2": "BLD-001812_R2"
+      },
+      "name": "Kelp Shore Sorting Station",
+      "runtime": "assets/runtime/buildings/Shore_Sorting_Station_182.glb",
+      "status": "resolved"
+    },
+    "BLD-001813": {
+      "lod_nodes": {
+        "R0": "BLD-001813_R0",
+        "R1": "BLD-001813_R1",
+        "R2": "BLD-001813_R2"
+      },
+      "name": "Mussels Shore Sorting Station",
+      "runtime": "assets/runtime/buildings/Shore_Sorting_Station_182.glb",
+      "status": "resolved"
+    },
+    "BLD-001814": {
+      "lod_nodes": {
+        "R0": "BLD-001814_R0",
+        "R1": "BLD-001814_R1",
+        "R2": "BLD-001814_R2"
+      },
+      "name": "Oysters Shore Sorting Station",
+      "runtime": "assets/runtime/buildings/Shore_Sorting_Station_182.glb",
+      "status": "resolved"
+    },
+    "BLD-001815": {
+      "lod_nodes": {
+        "R0": "BLD-001815_R0",
+        "R1": "BLD-001815_R1",
+        "R2": "BLD-001815_R2"
+      },
+      "name": "Clams Shore Sorting Station",
+      "runtime": "assets/runtime/buildings/Shore_Sorting_Station_182.glb",
+      "status": "resolved"
+    },
+    "BLD-001816": {
+      "lod_nodes": {
+        "R0": "BLD-001816_R0",
+        "R1": "BLD-001816_R1",
+        "R2": "BLD-001816_R2"
+      },
+      "name": "Crabs Shore Sorting Station",
+      "runtime": "assets/runtime/buildings/Shore_Sorting_Station_182.glb",
+      "status": "resolved"
+    },
+    "BLD-001817": {
+      "lod_nodes": {
+        "R0": "BLD-001817_R0",
+        "R1": "BLD-001817_R1",
+        "R2": "BLD-001817_R2"
+      },
+      "name": "Sea Salt Shore Sorting Station",
+      "runtime": "assets/runtime/buildings/Shore_Sorting_Station_182.glb",
+      "status": "resolved"
+    },
+    "BLD-001818": {
+      "lod_nodes": {
+        "R0": "BLD-001818_R0",
+        "R1": "BLD-001818_R1",
+        "R2": "BLD-001818_R2"
+      },
+      "name": "Driftwood Shore Sorting Station",
+      "runtime": "assets/runtime/buildings/Shore_Sorting_Station_182.glb",
+      "status": "resolved"
+    },
+    "BLD-001819": {
+      "lod_nodes": {
+        "R0": "BLD-001819_R0",
+        "R1": "BLD-001819_R1",
+        "R2": "BLD-001819_R2"
+      },
+      "name": "Coastal Reeds Shore Sorting Station",
+      "runtime": "assets/runtime/buildings/Shore_Sorting_Station_182.glb",
+      "status": "resolved"
+    },
+    "BLD-001820": {
+      "lod_nodes": {
+        "R0": "BLD-001820_R0",
+        "R1": "BLD-001820_R1",
+        "R2": "BLD-001820_R2"
+      },
+      "name": "Marine Shells Shore Sorting Station",
+      "runtime": "assets/runtime/buildings/Shore_Sorting_Station_182.glb",
+      "status": "resolved"
+    },
+    "BLD-001821": {
+      "lod_nodes": {
+        "R0": "BLD-001821_R0",
+        "R1": "BLD-001821_R1",
+        "R2": "BLD-001821_R2"
+      },
+      "name": "Edible Seaweed Intertidal Storage Shed",
+      "runtime": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+      "status": "resolved"
+    },
+    "BLD-001822": {
+      "lod_nodes": {
+        "R0": "BLD-001822_R0",
+        "R1": "BLD-001822_R1",
+        "R2": "BLD-001822_R2"
+      },
+      "name": "Kelp Intertidal Storage Shed",
+      "runtime": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+      "status": "resolved"
+    },
+    "BLD-001823": {
+      "lod_nodes": {
+        "R0": "BLD-001823_R0",
+        "R1": "BLD-001823_R1",
+        "R2": "BLD-001823_R2"
+      },
+      "name": "Mussels Intertidal Storage Shed",
+      "runtime": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+      "status": "resolved"
+    },
+    "BLD-001824": {
+      "lod_nodes": {
+        "R0": "BLD-001824_R0",
+        "R1": "BLD-001824_R1",
+        "R2": "BLD-001824_R2"
+      },
+      "name": "Oysters Intertidal Storage Shed",
+      "runtime": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+      "status": "resolved"
+    },
+    "BLD-001825": {
+      "lod_nodes": {
+        "R0": "BLD-001825_R0",
+        "R1": "BLD-001825_R1",
+        "R2": "BLD-001825_R2"
+      },
+      "name": "Clams Intertidal Storage Shed",
+      "runtime": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+      "status": "resolved"
+    },
+    "BLD-001826": {
+      "lod_nodes": {
+        "R0": "BLD-001826_R0",
+        "R1": "BLD-001826_R1",
+        "R2": "BLD-001826_R2"
+      },
+      "name": "Crabs Intertidal Storage Shed",
+      "runtime": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+      "status": "resolved"
+    },
+    "BLD-001827": {
+      "lod_nodes": {
+        "R0": "BLD-001827_R0",
+        "R1": "BLD-001827_R1",
+        "R2": "BLD-001827_R2"
+      },
+      "name": "Sea Salt Intertidal Storage Shed",
+      "runtime": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+      "status": "resolved"
+    },
+    "BLD-001828": {
+      "lod_nodes": {
+        "R0": "BLD-001828_R0",
+        "R1": "BLD-001828_R1",
+        "R2": "BLD-001828_R2"
+      },
+      "name": "Driftwood Intertidal Storage Shed",
+      "runtime": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+      "status": "resolved"
+    },
+    "BLD-001829": {
+      "lod_nodes": {
+        "R0": "BLD-001829_R0",
+        "R1": "BLD-001829_R1",
+        "R2": "BLD-001829_R2"
+      },
+      "name": "Coastal Reeds Intertidal Storage Shed",
+      "runtime": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+      "status": "resolved"
+    },
+    "BLD-001830": {
+      "lod_nodes": {
+        "R0": "BLD-001830_R0",
+        "R1": "BLD-001830_R1",
+        "R2": "BLD-001830_R2"
+      },
+      "name": "Marine Shells Intertidal Storage Shed",
+      "runtime": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

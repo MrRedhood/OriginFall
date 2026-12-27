@@ -1,0 +1,99 @@
+{
+  "packs": {
+    "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb": {
+      "manifest": "assets/qa/late_era_exterior_buildings_001_manifest.json",
+      "node_evidence": "assets/qa/late_era_exterior_buildings_001_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/late_era_exteriors_status.md"
+    },
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_001_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_001_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_001.md"
+    }
+  },
+  "records": {
+    "BLD-005701": {
+      "lod_nodes": {
+        "R0": "BLD-005701_R0",
+        "R1": "BLD-005701_R1",
+        "R2": "BLD-005701_R2"
+      },
+      "name": "Ceramic pipe works",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005736": {
+      "lod_nodes": {
+        "R0": "BLD-005736_R0",
+        "R1": "BLD-005736_R1",
+        "R2": "BLD-005736_R2"
+      },
+      "name": "Optical lens workshop",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005741": {
+      "lod_nodes": {
+        "R0": "BLD-005741_R0",
+        "R1": "BLD-005741_R1",
+        "R2": "BLD-005741_R2"
+      },
+      "name": "Glass fibre plant exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005751": {
+      "lod_nodes": {
+        "R0": "BLD-005751_R0",
+        "R1": "BLD-005751_R1",
+        "R2": "BLD-005751_R2"
+      },
+      "name": "Mirror coating works exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005771": {
+      "lod_nodes": {
+        "R0": "BLD-005771_R0",
+        "R1": "BLD-005771_R1",
+        "R2": "BLD-005771_R2"
+      },
+      "name": "Cement grinding mill exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005786": {
+      "lod_nodes": {
+        "R0": "BLD-005786_R0",
+        "R1": "BLD-005786_R1",
+        "R2": "BLD-005786_R2"
+      },
+      "name": "Concrete pipe factory",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005791": {
+      "lod_nodes": {
+        "R0": "BLD-005791_R0",
+        "R1": "BLD-005791_R1",
+        "R2": "BLD-005791_R2"
+      },
+      "name": "Geopolymer works",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    },
+    "BLD-005796": {
+      "lod_nodes": {
+        "R0": "BLD-005796_R0",
+        "R1": "BLD-005796_R1",
+        "R2": "BLD-005796_R2"
+      },
+      "name": "Concrete recycling plant",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

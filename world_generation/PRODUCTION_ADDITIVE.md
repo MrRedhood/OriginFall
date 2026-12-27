@@ -59,3 +59,7 @@ To reproduce the catalog build from the archived exact previous file, run
 `godot --headless --path . --script tests/build_compatibility_manifest.gd`.
 Do not regenerate the pinned compatibility manifest from a changed ancestor.
 Additional future ancestors require reviewed exact source and fingerprints.
+
+## Subsequent early civilian routes
+
+See [EARLY_RECIPE_ROUTES.md](EARLY_RECIPE_ROUTES.md): 4 additive verified routes, 461 current authored recipes, unchanged 332 product IDs and pinned exact 364 + 457 predecessors. Historical numbers above describe the original expansion.

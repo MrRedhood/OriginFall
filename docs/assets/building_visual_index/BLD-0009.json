@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Applied_Research_Laboratories_093.glb": {
+      "manifest": "assets/qa/applied_research_laboratories_093_manifest.json",
+      "node_evidence": "assets/qa/applied_research_laboratories_093_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Communal_Residences_098.glb": {
+      "manifest": "assets/qa/communal_residences_098_manifest.json",
+      "node_evidence": "assets/qa/communal_residences_098_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Experimental_Workshops_092.glb": {
+      "manifest": "assets/qa/experimental_workshops_092_manifest.json",
+      "node_evidence": "assets/qa/experimental_workshops_092_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Family_Residences_097.glb": {
+      "manifest": "assets/qa/family_residences_097_manifest.json",
+      "node_evidence": "assets/qa/family_residences_097_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Household_Shelters_096.glb": {
+      "manifest": "assets/qa/household_shelters_096_manifest.json",
+      "node_evidence": "assets/qa/household_shelters_096_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Knowledge_Archives_090.glb": {
+      "manifest": "assets/qa/knowledge_archives_090_manifest.json",
+      "node_evidence": "assets/qa/knowledge_archives_090_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Multiunit_Residences_100.glb": {
+      "manifest": "assets/qa/multiunit_residences_100_manifest.json",
+      "node_evidence": "assets/qa/multiunit_residences_100_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Observation_Stations_091.glb": {
+      "manifest": "assets/qa/observation_stations_091_manifest.json",
+      "node_evidence": "assets/qa/observation_stations_091_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Prototype_Testing_Facilities_094.glb": {
+      "manifest": "assets/qa/prototype_testing_facilities_094_manifest.json",
+      "node_evidence": "assets/qa/prototype_testing_facilities_094_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Research_Archives_095.glb": {
+      "manifest": "assets/qa/research_archives_095_manifest.json",
+      "node_evidence": "assets/qa/research_archives_095_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Worker_Housing_099.glb": {
+      "manifest": "assets/qa/worker_housing_099_manifest.json",
+      "node_evidence": "assets/qa/worker_housing_099_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-000900": {
+      "lod_nodes": {
+        "R0": "BLD-000900_R0",
+        "R1": "BLD-000900_R1",
+        "R2": "BLD-000900_R2"
+      },
+      "name": "Computing Knowledge Archive",
+      "runtime": "assets/runtime/buildings/Knowledge_Archives_090.glb",
+      "status": "resolved"
+    },
+    "BLD-000901": {
+      "lod_nodes": {
+        "R0": "BLD-000901_R0",
+        "R1": "BLD-000901_R1",
+        "R2": "BLD-000901_R2"
+      },
+      "name": "Stone Tools Observation Station",
+      "runtime": "assets/runtime/buildings/Observation_Stations_091.glb",
+      "status": "resolved"
+    },
+    "BLD-000902": {
+      "lod_nodes": {
+        "R0": "BLD-000902_R0",
+        "R1": "BLD-000902_R1",
+        "R2": "BLD-000902_R2"
+      },
+      "name": "Fire Management Observation Station",
+      "runtime": "assets/runtime/buildings/Observation_Stations_091.glb",
+      "status": "resolved"
+    },
+    "BLD-000903": {
+      "lod_nodes": {
+        "R0": "BLD-000903_R0",
+        "R1": "BLD-000903_R1",
+        "R2": "BLD-000903_R2"
+      },
+      "name": "Crop Selection Observation Station",
+      "runtime": "assets/runtime/buildings/Observation_Stations_091.glb",
+      "status": "resolved"
+    },
+    "BLD-000904": {
+      "lod_nodes": {
+        "R0": "BLD-000904_R0",
+        "R1": "BLD-000904_R1",
+        "R2": "BLD-000904_R2"
+      },
+      "name": "Animal Breeding Observation Station",
+      "runtime": "assets/runtime/buildings/Observation_Stations_091.glb",
+      "status": "resolved"
+    },
+    "BLD-000905": {
+      "lod_nodes": {
+        "R0": "BLD-000905_R0",
+        "R1": "BLD-000905_R1",
+        "R2": "BLD-000905_R2"
+      },
+      "name": "Metallurgy Observation Station",
+      "runtime": "assets/runtime/buildings/Observation_Stations_091.glb",
+      "status": "resolved"
+    },
+    "BLD-000906": {
+      "lod_nodes": {
+        "R0": "BLD-000906_R0",
+        "R1": "BLD-000906_R1",
+        "R2": "BLD-000906_R2"
+      },
+      "name": "Mechanics Observation Station",
+      "runtime": "assets/runtime/buildings/Observation_Stations_091.glb",
+      "status": "resolved"
+    },
+    "BLD-000907": {
+      "lod_nodes": {
+        "R0": "BLD-000907_R0",
+        "R1": "BLD-000907_R1",
+        "R2": "BLD-000907_R2"
+      },
+      "name": "Chemistry Observation Station",
+      "runtime": "assets/runtime/buildings/Observation_Stations_091.glb",
+      "status": "resolved"
+    },
+    "BLD-000908": {
+      "lod_nodes": {
+        "R0": "BLD-000908_R0",
+        "R1": "BLD-000908_R1",
+        "R2": "BLD-000908_R2"
+      },
+      "name": "Electricity Observation Station",
+      "runtime": "assets/runtime/buildings/Observation_Stations_091.glb",
+      "status": "resolved"
+    },
+    "BLD-000909": {
+      "lod_nodes": {
+        "R0": "BLD-000909_R0",
+        "R1": "BLD-000909_R1",
+        "R2": "BLD-000909_R2"
+      },
+      "name": "Computing Observation Station",
+      "runtime": "assets/runtime/buildings/Observation_Stations_091.glb",
+      "status": "resolved"
+    },
+    "BLD-000910": {
+      "lod_nodes": {
+        "R0": "BLD-000910_R0",
+        "R1": "BLD-000910_R1",
+        "R2": "BLD-000910_R2"
+      },
+      "name": "Space Systems Observation Station",
+      "runtime": "assets/runtime/buildings/Observation_Stations_091.glb",
+      "status": "resolved"
+    },
+    "BLD-000911": {
+      "lod_nodes": {
+        "R0": "BLD-000911_R0",
+        "R1": "BLD-000911_R1",
+        "R2": "BLD-000911_R2"
+      },
+      "name": "Stone Tools Experimental Workshop",
+      "runtime": "assets/runtime/buildings/Experimental_Workshops_092.glb",
+      "status": "resolved"
+    },
+    "BLD-000912": {
+      "lod_nodes": {
+        "R0": "BLD-000912_R0",
+        "R1": "BLD-000912_R1",
+        "R2": "BLD-000912_R2"
+      },
+      "name": "Fire Management Experimental Workshop",
+      "runtime": "assets/runtime/buildings/Experimental_Workshops_092.glb",
+      "status": "resolved"
+    },
+    "BLD-000913": {
+      "lod_nodes": {
+        "R0": "BLD-000913_R0",
+        "R1": "BLD-000913_R1",
+        "R2": "BLD-000913_R2"
+      },
+      "name": "Crop Selection Experimental Workshop",
+      "runtime": "assets/runtime/buildings/Experimental_Workshops_092.glb",
+      "status": "resolved"
+    },
+    "BLD-000914": {
+      "lod_nodes": {
+        "R0": "BLD-000914_R0",
+        "R1": "BLD-000914_R1",
+        "R2": "BLD-000914_R2"
+      },
+      "name": "Animal Breeding Experimental Workshop",
+      "runtime": "assets/runtime/buildings/Experimental_Workshops_092.glb",
+      "status": "resolved"
+    },
+    "BLD-000915": {
+      "lod_nodes": {
+        "R0": "BLD-000915_R0",
+        "R1": "BLD-000915_R1",
+        "R2": "BLD-000915_R2"
+      },
+      "name": "Metallurgy Experimental Workshop",
+      "runtime": "assets/runtime/buildings/Experimental_Workshops_092.glb",
+      "status": "resolved"
+    },
+    "BLD-000916": {
+      "lod_nodes": {
+        "R0": "BLD-000916_R0",
+        "R1": "BLD-000916_R1",
+        "R2": "BLD-000916_R2"
+      },
+      "name": "Mechanics Experimental Workshop",
+      "runtime": "assets/runtime/buildings/Experimental_Workshops_092.glb",
+      "status": "resolved"
+    },
+    "BLD-000917": {
+      "lod_nodes": {
+        "R0": "BLD-000917_R0",
+        "R1": "BLD-000917_R1",
+        "R2": "BLD-000917_R2"
+      },
+      "name": "Chemistry Experimental Workshop",
+      "runtime": "assets/runtime/buildings/Experimental_Workshops_092.glb",
+      "status": "resolved"
+    },
+    "BLD-000918": {
+      "lod_nodes": {
+        "R0": "BLD-000918_R0",
+        "R1": "BLD-000918_R1",
+        "R2": "BLD-000918_R2"
+      },
+      "name": "Electricity Experimental Workshop",
+      "runtime": "assets/runtime/buildings/Experimental_Workshops_092.glb",
+      "status": "resolved"
+    },
+    "BLD-000919": {
+      "lod_nodes": {
+        "R0": "BLD-000919_R0",
+        "R1": "BLD-000919_R1",
+        "R2": "BLD-000919_R2"
+      },
+      "name": "Computing Experimental Workshop",
+      "runtime": "assets/runtime/buildings/Experimental_Workshops_092.glb",
+      "status": "resolved"
+    },
+    "BLD-000920": {
+      "lod_nodes": {
+        "R0": "BLD-000920_R0",
+        "R1": "BLD-000920_R1",
+        "R2": "BLD-000920_R2"
+      },
+      "name": "Space Systems Experimental Workshop",
+      "runtime": "assets/runtime/buildings/Experimental_Workshops_092.glb",
+      "status": "resolved"
+    },
+    "BLD-000921": {
+      "lod_nodes": {
+        "R0": "BLD-000921_R0",
+        "R1": "BLD-000921_R1",
+        "R2": "BLD-000921_R2"
+      },
+      "name": "Stone Tools Applied Research Laboratory",
+      "runtime": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "status": "resolved"
+    },
+    "BLD-000922": {
+      "lod_nodes": {
+        "R0": "BLD-000922_R0",
+        "R1": "BLD-000922_R1",
+        "R2": "BLD-000922_R2"
+      },
+      "name": "Fire Management Applied Research Laboratory",
+      "runtime": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "status": "resolved"
+    },
+    "BLD-000923": {
+      "lod_nodes": {
+        "R0": "BLD-000923_R0",
+        "R1": "BLD-000923_R1",
+        "R2": "BLD-000923_R2"
+      },
+      "name": "Crop Selection Applied Research Laboratory",
+      "runtime": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "status": "resolved"
+    },
+    "BLD-000924": {
+      "lod_nodes": {
+        "R0": "BLD-000924_R0",
+        "R1": "BLD-000924_R1",
+        "R2": "BLD-000924_R2"
+      },
+      "name": "Animal Breeding Applied Research Laboratory",
+      "runtime": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "status": "resolved"
+    },
+    "BLD-000925": {
+      "lod_nodes": {
+        "R0": "BLD-000925_R0",
+        "R1": "BLD-000925_R1",
+        "R2": "BLD-000925_R2"
+      },
+      "name": "Metallurgy Applied Research Laboratory",
+      "runtime": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "status": "resolved"
+    },
+    "BLD-000926": {
+      "lod_nodes": {
+        "R0": "BLD-000926_R0",
+        "R1": "BLD-000926_R1",
+        "R2": "BLD-000926_R2"
+      },
+      "name": "Mechanics Applied Research Laboratory",
+      "runtime": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "status": "resolved"
+    },
+    "BLD-000927": {
+      "lod_nodes": {
+        "R0": "BLD-000927_R0",
+        "R1": "BLD-000927_R1",
+        "R2": "BLD-000927_R2"
+      },
+      "name": "Chemistry Applied Research Laboratory",
+      "runtime": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "status": "resolved"
+    },
+    "BLD-000928": {
+      "lod_nodes": {
+        "R0": "BLD-000928_R0",
+        "R1": "BLD-000928_R1",
+        "R2": "BLD-000928_R2"
+      },
+      "name": "Electricity Applied Research Laboratory",
+      "runtime": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "status": "resolved"
+    },
+    "BLD-000929": {
+      "lod_nodes": {
+        "R0": "BLD-000929_R0",
+        "R1": "BLD-000929_R1",
+        "R2": "BLD-000929_R2"
+      },
+      "name": "Computing Applied Research Laboratory",
+      "runtime": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "status": "resolved"
+    },
+    "BLD-000930": {
+      "lod_nodes": {
+        "R0": "BLD-000930_R0",
+        "R1": "BLD-000930_R1",
+        "R2": "BLD-000930_R2"
+      },
+      "name": "Space Systems Applied Research Laboratory",
+      "runtime": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "status": "resolved"
+    },
+    "BLD-000931": {
+      "lod_nodes": {
+        "R0": "BLD-000931_R0",
+        "R1": "BLD-000931_R1",
+        "R2": "BLD-000931_R2"
+      },
+      "name": "Stone Tools Prototype Testing Facility",
+      "runtime": "assets/runtime/buildings/Prototype_Testing_Facilities_094.glb",
+      "status": "resolved"
+    },
+    "BLD-000932": {
+      "lod_nodes": {
+        "R0": "BLD-000932_R0",
+        "R1": "BLD-000932_R1",
+        "R2": "BLD-000932_R2"
+      },
+      "name": "Fire Management Prototype Testing Facility",
+      "runtime": "assets/runtime/buildings/Prototype_Testing_Facilities_094.glb",
+      "status": "resolved"
+    },
+    "BLD-000933": {
+      "lod_nodes": {
+        "R0": "BLD-000933_R0",
+        "R1": "BLD-000933_R1",
+        "R2": "BLD-000933_R2"
+      },
+      "name": "Crop Selection Prototype Testing Facility",
+      "runtime": "assets/runtime/buildings/Prototype_Testing_Facilities_094.glb",
+      "status": "resolved"
+    },
+    "BLD-000934": {
+      "lod_nodes": {
+        "R0": "BLD-000934_R0",
+        "R1": "BLD-000934_R1",
+        "R2": "BLD-000934_R2"
+      },
+      "name": "Animal Breeding Prototype Testing Facility",
+      "runtime": "assets/runtime/buildings/Prototype_Testing_Facilities_094.glb",
+      "status": "resolved"
+    },
+    "BLD-000935": {
+      "lod_nodes": {
+        "R0": "BLD-000935_R0",
+        "R1": "BLD-000935_R1",
+        "R2": "BLD-000935_R2"
+      },
+      "name": "Metallurgy Prototype Testing Facility",
+      "runtime": "assets/runtime/buildings/Prototype_Testing_Facilities_094.glb",
+      "status": "resolved"
+    },
+    "BLD-000936": {
+      "lod_nodes": {
+        "R0": "BLD-000936_R0",
+        "R1": "BLD-000936_R1",
+        "R2": "BLD-000936_R2"
+      },
+      "name": "Mechanics Prototype Testing Facility",
+      "runtime": "assets/runtime/buildings/Prototype_Testing_Facilities_094.glb",
+      "status": "resolved"
+    },
+    "BLD-000937": {
+      "lod_nodes": {
+        "R0": "BLD-000937_R0",
+        "R1": "BLD-000937_R1",
+        "R2": "BLD-000937_R2"
+      },
+      "name": "Chemistry Prototype Testing Facility",
+      "runtime": "assets/runtime/buildings/Prototype_Testing_Facilities_094.glb",
+      "status": "resolved"
+    },
+    "BLD-000938": {
+      "lod_nodes": {
+        "R0": "BLD-000938_R0",
+        "R1": "BLD-000938_R1",
+        "R2": "BLD-000938_R2"
+      },
+      "name": "Electricity Prototype Testing Facility",
+      "runtime": "assets/runtime/buildings/Prototype_Testing_Facilities_094.glb",
+      "status": "resolved"
+    },
+    "BLD-000939": {
+      "lod_nodes": {
+        "R0": "BLD-000939_R0",
+        "R1": "BLD-000939_R1",
+        "R2": "BLD-000939_R2"
+      },
+      "name": "Computing Prototype Testing Facility",
+      "runtime": "assets/runtime/buildings/Prototype_Testing_Facilities_094.glb",
+      "status": "resolved"
+    },
+    "BLD-000940": {
+      "lod_nodes": {
+        "R0": "BLD-000940_R0",
+        "R1": "BLD-000940_R1",
+        "R2": "BLD-000940_R2"
+      },
+      "name": "Space Systems Prototype Testing Facility",
+      "runtime": "assets/runtime/buildings/Prototype_Testing_Facilities_094.glb",
+      "status": "resolved"
+    },
+    "BLD-000941": {
+      "lod_nodes": {
+        "R0": "BLD-000941_R0",
+        "R1": "BLD-000941_R1",
+        "R2": "BLD-000941_R2"
+      },
+      "name": "Stone Tools Research Archive",
+      "runtime": "assets/runtime/buildings/Research_Archives_095.glb",
+      "status": "resolved"
+    },
+    "BLD-000942": {
+      "lod_nodes": {
+        "R0": "BLD-000942_R0",
+        "R1": "BLD-000942_R1",
+        "R2": "BLD-000942_R2"
+      },
+      "name": "Fire Management Research Archive",
+      "runtime": "assets/runtime/buildings/Research_Archives_095.glb",
+      "status": "resolved"
+    },
+    "BLD-000943": {
+      "lod_nodes": {
+        "R0": "BLD-000943_R0",
+        "R1": "BLD-000943_R1",
+        "R2": "BLD-000943_R2"
+      },
+      "name": "Crop Selection Research Archive",
+      "runtime": "assets/runtime/buildings/Research_Archives_095.glb",
+      "status": "resolved"
+    },
+    "BLD-000944": {
+      "lod_nodes": {
+        "R0": "BLD-000944_R0",
+        "R1": "BLD-000944_R1",
+        "R2": "BLD-000944_R2"
+      },
+      "name": "Animal Breeding Research Archive",
+      "runtime": "assets/runtime/buildings/Research_Archives_095.glb",
+      "status": "resolved"
+    },
+    "BLD-000945": {
+      "lod_nodes": {
+        "R0": "BLD-000945_R0",
+        "R1": "BLD-000945_R1",
+        "R2": "BLD-000945_R2"
+      },
+      "name": "Metallurgy Research Archive",
+      "runtime": "assets/runtime/buildings/Research_Archives_095.glb",
+      "status": "resolved"
+    },
+    "BLD-000946": {
+      "lod_nodes": {
+        "R0": "BLD-000946_R0",
+        "R1": "BLD-000946_R1",
+        "R2": "BLD-000946_R2"
+      },
+      "name": "Mechanics Research Archive",
+      "runtime": "assets/runtime/buildings/Research_Archives_095.glb",
+      "status": "resolved"
+    },
+    "BLD-000947": {
+      "lod_nodes": {
+        "R0": "BLD-000947_R0",
+        "R1": "BLD-000947_R1",
+        "R2": "BLD-000947_R2"
+      },
+      "name": "Chemistry Research Archive",
+      "runtime": "assets/runtime/buildings/Research_Archives_095.glb",
+      "status": "resolved"
+    },
+    "BLD-000948": {
+      "lod_nodes": {
+        "R0": "BLD-000948_R0",
+        "R1": "BLD-000948_R1",
+        "R2": "BLD-000948_R2"
+      },
+      "name": "Electricity Research Archive",
+      "runtime": "assets/runtime/buildings/Research_Archives_095.glb",
+      "status": "resolved"
+    },
+    "BLD-000949": {
+      "lod_nodes": {
+        "R0": "BLD-000949_R0",
+        "R1": "BLD-000949_R1",
+        "R2": "BLD-000949_R2"
+      },
+      "name": "Computing Research Archive",
+      "runtime": "assets/runtime/buildings/Research_Archives_095.glb",
+      "status": "resolved"
+    },
+    "BLD-000950": {
+      "lod_nodes": {
+        "R0": "BLD-000950_R0",
+        "R1": "BLD-000950_R1",
+        "R2": "BLD-000950_R2"
+      },
+      "name": "Space Systems Research Archive",
+      "runtime": "assets/runtime/buildings/Research_Archives_095.glb",
+      "status": "resolved"
+    },
+    "BLD-000951": {
+      "lod_nodes": {
+        "R0": "BLD-000951_R0",
+        "R1": "BLD-000951_R1",
+        "R2": "BLD-000951_R2"
+      },
+      "name": "Forest Household Shelter",
+      "runtime": "assets/runtime/buildings/Household_Shelters_096.glb",
+      "status": "resolved"
+    },
+    "BLD-000952": {
+      "lod_nodes": {
+        "R0": "BLD-000952_R0",
+        "R1": "BLD-000952_R1",
+        "R2": "BLD-000952_R2"
+      },
+      "name": "Desert Household Shelter",
+      "runtime": "assets/runtime/buildings/Household_Shelters_096.glb",
+      "status": "resolved"
+    },
+    "BLD-000953": {
+      "lod_nodes": {
+        "R0": "BLD-000953_R0",
+        "R1": "BLD-000953_R1",
+        "R2": "BLD-000953_R2"
+      },
+      "name": "Mountain Household Shelter",
+      "runtime": "assets/runtime/buildings/Household_Shelters_096.glb",
+      "status": "resolved"
+    },
+    "BLD-000954": {
+      "lod_nodes": {
+        "R0": "BLD-000954_R0",
+        "R1": "BLD-000954_R1",
+        "R2": "BLD-000954_R2"
+      },
+      "name": "Riverside Household Shelter",
+      "runtime": "assets/runtime/buildings/Household_Shelters_096.glb",
+      "status": "resolved"
+    },
+    "BLD-000955": {
+      "lod_nodes": {
+        "R0": "BLD-000955_R0",
+        "R1": "BLD-000955_R1",
+        "R2": "BLD-000955_R2"
+      },
+      "name": "Lakeside Household Shelter",
+      "runtime": "assets/runtime/buildings/Household_Shelters_096.glb",
+      "status": "resolved"
+    },
+    "BLD-000956": {
+      "lod_nodes": {
+        "R0": "BLD-000956_R0",
+        "R1": "BLD-000956_R1",
+        "R2": "BLD-000956_R2"
+      },
+      "name": "Coastal Household Shelter",
+      "runtime": "assets/runtime/buildings/Household_Shelters_096.glb",
+      "status": "resolved"
+    },
+    "BLD-000957": {
+      "lod_nodes": {
+        "R0": "BLD-000957_R0",
+        "R1": "BLD-000957_R1",
+        "R2": "BLD-000957_R2"
+      },
+      "name": "Plains Household Shelter",
+      "runtime": "assets/runtime/buildings/Household_Shelters_096.glb",
+      "status": "resolved"
+    },
+    "BLD-000958": {
+      "lod_nodes": {
+        "R0": "BLD-000958_R0",
+        "R1": "BLD-000958_R1",
+        "R2": "BLD-000958_R2"
+      },
+      "name": "Wetland Household Shelter",
+      "runtime": "assets/runtime/buildings/Household_Shelters_096.glb",
+      "status": "resolved"
+    },
+    "BLD-000959": {
+      "lod_nodes": {
+        "R0": "BLD-000959_R0",
+        "R1": "BLD-000959_R1",
+        "R2": "BLD-000959_R2"
+      },
+      "name": "Tundra Household Shelter",
+      "runtime": "assets/runtime/buildings/Household_Shelters_096.glb",
+      "status": "resolved"
+    },
+    "BLD-000960": {
+      "lod_nodes": {
+        "R0": "BLD-000960_R0",
+        "R1": "BLD-000960_R1",
+        "R2": "BLD-000960_R2"
+      },
+      "name": "Volcanic Household Shelter",
+      "runtime": "assets/runtime/buildings/Household_Shelters_096.glb",
+      "status": "resolved"
+    },
+    "BLD-000961": {
+      "lod_nodes": {
+        "R0": "BLD-000961_R0",
+        "R1": "BLD-000961_R1",
+        "R2": "BLD-000961_R2"
+      },
+      "name": "Forest Family Residence",
+      "runtime": "assets/runtime/buildings/Family_Residences_097.glb",
+      "status": "resolved"
+    },
+    "BLD-000962": {
+      "lod_nodes": {
+        "R0": "BLD-000962_R0",
+        "R1": "BLD-000962_R1",
+        "R2": "BLD-000962_R2"
+      },
+      "name": "Desert Family Residence",
+      "runtime": "assets/runtime/buildings/Family_Residences_097.glb",
+      "status": "resolved"
+    },
+    "BLD-000963": {
+      "lod_nodes": {
+        "R0": "BLD-000963_R0",
+        "R1": "BLD-000963_R1",
+        "R2": "BLD-000963_R2"
+      },
+      "name": "Mountain Family Residence",
+      "runtime": "assets/runtime/buildings/Family_Residences_097.glb",
+      "status": "resolved"
+    },
+    "BLD-000964": {
+      "lod_nodes": {
+        "R0": "BLD-000964_R0",
+        "R1": "BLD-000964_R1",
+        "R2": "BLD-000964_R2"
+      },
+      "name": "Riverside Family Residence",
+      "runtime": "assets/runtime/buildings/Family_Residences_097.glb",
+      "status": "resolved"
+    },
+    "BLD-000965": {
+      "lod_nodes": {
+        "R0": "BLD-000965_R0",
+        "R1": "BLD-000965_R1",
+        "R2": "BLD-000965_R2"
+      },
+      "name": "Lakeside Family Residence",
+      "runtime": "assets/runtime/buildings/Family_Residences_097.glb",
+      "status": "resolved"
+    },
+    "BLD-000966": {
+      "lod_nodes": {
+        "R0": "BLD-000966_R0",
+        "R1": "BLD-000966_R1",
+        "R2": "BLD-000966_R2"
+      },
+      "name": "Coastal Family Residence",
+      "runtime": "assets/runtime/buildings/Family_Residences_097.glb",
+      "status": "resolved"
+    },
+    "BLD-000967": {
+      "lod_nodes": {
+        "R0": "BLD-000967_R0",
+        "R1": "BLD-000967_R1",
+        "R2": "BLD-000967_R2"
+      },
+      "name": "Plains Family Residence",
+      "runtime": "assets/runtime/buildings/Family_Residences_097.glb",
+      "status": "resolved"
+    },
+    "BLD-000968": {
+      "lod_nodes": {
+        "R0": "BLD-000968_R0",
+        "R1": "BLD-000968_R1",
+        "R2": "BLD-000968_R2"
+      },
+      "name": "Wetland Family Residence",
+      "runtime": "assets/runtime/buildings/Family_Residences_097.glb",
+      "status": "resolved"
+    },
+    "BLD-000969": {
+      "lod_nodes": {
+        "R0": "BLD-000969_R0",
+        "R1": "BLD-000969_R1",
+        "R2": "BLD-000969_R2"
+      },
+      "name": "Tundra Family Residence",
+      "runtime": "assets/runtime/buildings/Family_Residences_097.glb",
+      "status": "resolved"
+    },
+    "BLD-000970": {
+      "lod_nodes": {
+        "R0": "BLD-000970_R0",
+        "R1": "BLD-000970_R1",
+        "R2": "BLD-000970_R2"
+      },
+      "name": "Volcanic Family Residence",
+      "runtime": "assets/runtime/buildings/Family_Residences_097.glb",
+      "status": "resolved"
+    },
+    "BLD-000971": {
+      "lod_nodes": {
+        "R0": "BLD-000971_R0",
+        "R1": "BLD-000971_R1",
+        "R2": "BLD-000971_R2"
+      },
+      "name": "Forest Communal Residence",
+      "runtime": "assets/runtime/buildings/Communal_Residences_098.glb",
+      "status": "resolved"
+    },
+    "BLD-000972": {
+      "lod_nodes": {
+        "R0": "BLD-000972_R0",
+        "R1": "BLD-000972_R1",
+        "R2": "BLD-000972_R2"
+      },
+      "name": "Desert Communal Residence",
+      "runtime": "assets/runtime/buildings/Communal_Residences_098.glb",
+      "status": "resolved"
+    },
+    "BLD-000973": {
+      "lod_nodes": {
+        "R0": "BLD-000973_R0",
+        "R1": "BLD-000973_R1",
+        "R2": "BLD-000973_R2"
+      },
+      "name": "Mountain Communal Residence",
+      "runtime": "assets/runtime/buildings/Communal_Residences_098.glb",
+      "status": "resolved"
+    },
+    "BLD-000974": {
+      "lod_nodes": {
+        "R0": "BLD-000974_R0",
+        "R1": "BLD-000974_R1",
+        "R2": "BLD-000974_R2"
+      },
+      "name": "Riverside Communal Residence",
+      "runtime": "assets/runtime/buildings/Communal_Residences_098.glb",
+      "status": "resolved"
+    },
+    "BLD-000975": {
+      "lod_nodes": {
+        "R0": "BLD-000975_R0",
+        "R1": "BLD-000975_R1",
+        "R2": "BLD-000975_R2"
+      },
+      "name": "Lakeside Communal Residence",
+      "runtime": "assets/runtime/buildings/Communal_Residences_098.glb",
+      "status": "resolved"
+    },
+    "BLD-000976": {
+      "lod_nodes": {
+        "R0": "BLD-000976_R0",
+        "R1": "BLD-000976_R1",
+        "R2": "BLD-000976_R2"
+      },
+      "name": "Coastal Communal Residence",
+      "runtime": "assets/runtime/buildings/Communal_Residences_098.glb",
+      "status": "resolved"
+    },
+    "BLD-000977": {
+      "lod_nodes": {
+        "R0": "BLD-000977_R0",
+        "R1": "BLD-000977_R1",
+        "R2": "BLD-000977_R2"
+      },
+      "name": "Plains Communal Residence",
+      "runtime": "assets/runtime/buildings/Communal_Residences_098.glb",
+      "status": "resolved"
+    },
+    "BLD-000978": {
+      "lod_nodes": {
+        "R0": "BLD-000978_R0",
+        "R1": "BLD-000978_R1",
+        "R2": "BLD-000978_R2"
+      },
+      "name": "Wetland Communal Residence",
+      "runtime": "assets/runtime/buildings/Communal_Residences_098.glb",
+      "status": "resolved"
+    },
+    "BLD-000979": {
+      "lod_nodes": {
+        "R0": "BLD-000979_R0",
+        "R1": "BLD-000979_R1",
+        "R2": "BLD-000979_R2"
+      },
+      "name": "Tundra Communal Residence",
+      "runtime": "assets/runtime/buildings/Communal_Residences_098.glb",
+      "status": "resolved"
+    },
+    "BLD-000980": {
+      "lod_nodes": {
+        "R0": "BLD-000980_R0",
+        "R1": "BLD-000980_R1",
+        "R2": "BLD-000980_R2"
+      },
+      "name": "Volcanic Communal Residence",
+      "runtime": "assets/runtime/buildings/Communal_Residences_098.glb",
+      "status": "resolved"
+    },
+    "BLD-000981": {
+      "lod_nodes": {
+        "R0": "BLD-000981_R0",
+        "R1": "BLD-000981_R1",
+        "R2": "BLD-000981_R2"
+      },
+      "name": "Forest Worker Housing",
+      "runtime": "assets/runtime/buildings/Worker_Housing_099.glb",
+      "status": "resolved"
+    },
+    "BLD-000982": {
+      "lod_nodes": {
+        "R0": "BLD-000982_R0",
+        "R1": "BLD-000982_R1",
+        "R2": "BLD-000982_R2"
+      },
+      "name": "Desert Worker Housing",
+      "runtime": "assets/runtime/buildings/Worker_Housing_099.glb",
+      "status": "resolved"
+    },
+    "BLD-000983": {
+      "lod_nodes": {
+        "R0": "BLD-000983_R0",
+        "R1": "BLD-000983_R1",
+        "R2": "BLD-000983_R2"
+      },
+      "name": "Mountain Worker Housing",
+      "runtime": "assets/runtime/buildings/Worker_Housing_099.glb",
+      "status": "resolved"
+    },
+    "BLD-000984": {
+      "lod_nodes": {
+        "R0": "BLD-000984_R0",
+        "R1": "BLD-000984_R1",
+        "R2": "BLD-000984_R2"
+      },
+      "name": "Riverside Worker Housing",
+      "runtime": "assets/runtime/buildings/Worker_Housing_099.glb",
+      "status": "resolved"
+    },
+    "BLD-000985": {
+      "lod_nodes": {
+        "R0": "BLD-000985_R0",
+        "R1": "BLD-000985_R1",
+        "R2": "BLD-000985_R2"
+      },
+      "name": "Lakeside Worker Housing",
+      "runtime": "assets/runtime/buildings/Worker_Housing_099.glb",
+      "status": "resolved"
+    },
+    "BLD-000986": {
+      "lod_nodes": {
+        "R0": "BLD-000986_R0",
+        "R1": "BLD-000986_R1",
+        "R2": "BLD-000986_R2"
+      },
+      "name": "Coastal Worker Housing",
+      "runtime": "assets/runtime/buildings/Worker_Housing_099.glb",
+      "status": "resolved"
+    },
+    "BLD-000987": {
+      "lod_nodes": {
+        "R0": "BLD-000987_R0",
+        "R1": "BLD-000987_R1",
+        "R2": "BLD-000987_R2"
+      },
+      "name": "Plains Worker Housing",
+      "runtime": "assets/runtime/buildings/Worker_Housing_099.glb",
+      "status": "resolved"
+    },
+    "BLD-000988": {
+      "lod_nodes": {
+        "R0": "BLD-000988_R0",
+        "R1": "BLD-000988_R1",
+        "R2": "BLD-000988_R2"
+      },
+      "name": "Wetland Worker Housing",
+      "runtime": "assets/runtime/buildings/Worker_Housing_099.glb",
+      "status": "resolved"
+    },
+    "BLD-000989": {
+      "lod_nodes": {
+        "R0": "BLD-000989_R0",
+        "R1": "BLD-000989_R1",
+        "R2": "BLD-000989_R2"
+      },
+      "name": "Tundra Worker Housing",
+      "runtime": "assets/runtime/buildings/Worker_Housing_099.glb",
+      "status": "resolved"
+    },
+    "BLD-000990": {
+      "lod_nodes": {
+        "R0": "BLD-000990_R0",
+        "R1": "BLD-000990_R1",
+        "R2": "BLD-000990_R2"
+      },
+      "name": "Volcanic Worker Housing",
+      "runtime": "assets/runtime/buildings/Worker_Housing_099.glb",
+      "status": "resolved"
+    },
+    "BLD-000991": {
+      "lod_nodes": {
+        "R0": "BLD-000991_R0",
+        "R1": "BLD-000991_R1",
+        "R2": "BLD-000991_R2"
+      },
+      "name": "Forest Multiunit Residence",
+      "runtime": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "status": "resolved"
+    },
+    "BLD-000992": {
+      "lod_nodes": {
+        "R0": "BLD-000992_R0",
+        "R1": "BLD-000992_R1",
+        "R2": "BLD-000992_R2"
+      },
+      "name": "Desert Multiunit Residence",
+      "runtime": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "status": "resolved"
+    },
+    "BLD-000993": {
+      "lod_nodes": {
+        "R0": "BLD-000993_R0",
+        "R1": "BLD-000993_R1",
+        "R2": "BLD-000993_R2"
+      },
+      "name": "Mountain Multiunit Residence",
+      "runtime": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "status": "resolved"
+    },
+    "BLD-000994": {
+      "lod_nodes": {
+        "R0": "BLD-000994_R0",
+        "R1": "BLD-000994_R1",
+        "R2": "BLD-000994_R2"
+      },
+      "name": "Riverside Multiunit Residence",
+      "runtime": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "status": "resolved"
+    },
+    "BLD-000995": {
+      "lod_nodes": {
+        "R0": "BLD-000995_R0",
+        "R1": "BLD-000995_R1",
+        "R2": "BLD-000995_R2"
+      },
+      "name": "Lakeside Multiunit Residence",
+      "runtime": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "status": "resolved"
+    },
+    "BLD-000996": {
+      "lod_nodes": {
+        "R0": "BLD-000996_R0",
+        "R1": "BLD-000996_R1",
+        "R2": "BLD-000996_R2"
+      },
+      "name": "Coastal Multiunit Residence",
+      "runtime": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "status": "resolved"
+    },
+    "BLD-000997": {
+      "lod_nodes": {
+        "R0": "BLD-000997_R0",
+        "R1": "BLD-000997_R1",
+        "R2": "BLD-000997_R2"
+      },
+      "name": "Plains Multiunit Residence",
+      "runtime": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "status": "resolved"
+    },
+    "BLD-000998": {
+      "lod_nodes": {
+        "R0": "BLD-000998_R0",
+        "R1": "BLD-000998_R1",
+        "R2": "BLD-000998_R2"
+      },
+      "name": "Wetland Multiunit Residence",
+      "runtime": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "status": "resolved"
+    },
+    "BLD-000999": {
+      "lod_nodes": {
+        "R0": "BLD-000999_R0",
+        "R1": "BLD-000999_R1",
+        "R2": "BLD-000999_R2"
+      },
+      "name": "Tundra Multiunit Residence",
+      "runtime": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Host-only regression orchestrator; copies a staged OriginFall Godot project."""
+from __future__ import annotations
+import argparse
+import collections
+import hashlib
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+# Explicit suite and completion contract. Exit 0 alone is insufficient.
+# All timeouts include any engine/world initialization and are adjustable only
+# through the global bounded multiplier. Tests retain their own inner deadlines.
+CORE = {
+    "tests/verify_production.gd": ("PRODUCTION_QA:", 180),
+    "tests/verify_additive_compatibility.gd": ("ADDITIVE_QA:", 120),
+    "game/tests/verify_construction.gd": ("SUMMARY ", 180),
+    "game/tests/verify_station_expansion.gd": ("STATION_EXPANSION_CHECKS ", 240),
+    "game/tests/verify_local_water_service.gd": ("WATER_QA ", 240),
+    "game/tests/verify_stone_age_bootstrap.gd": ("STONE_AGE_BOOTSTRAP ", 240),
+    "game/tests/verify_rainwater_bootstrap.gd": ("REAL_RAIN_BOOTSTRAP ", 240),
+    "game/tests/verify_early_recipe_routes.gd": ("EARLY_ROUTE_QA ", 240),
+    "tests/verify_site_vegetation_clearance.gd": ("CLEARANCE_QA ", 240),
+    "tests/verify_occupied_vegetation.gd": ("OCCUPIED_VEGETATION ", 240),
+    "tests/verify_natural_gathering.gd": ("GATHER_QA:", 240),
+    "tests/verify_loose_sources.gd": ("LOOSE_QA:", 240),
+    "tests/verify_reed_pool.gd": ("REED POOL QA ", 240),
+    "tests/verify_plant_ecology.gd": ("PLANT_ECOLOGY_QA:", 240),
+    "game/tests/verify_animal_ecology.gd": ("ANIMAL ECOLOGY ", 240),
+    "game/tests/verify_animal_survival_integrity.gd": ("ANIMAL SURVIVAL QA ", 180),
+    "game/tests/test_lifecycle.gd": ("lifecycle checks passed", 180),
+    "game/tests/verify_juvenile_expansion.gd": ("JUVENILE EXPANSION ", 180),
+    "game/tests/verify_living_ecology.gd": ("LIVING ECOLOGY FAILURES=", 240),
+    "game/tests/verify_ecology_archive.gd": ("ARCHIVE_QA ", 360),
+    "game/tests/verify_archive_lineage.gd": ("ARCHIVE_LINEAGE ", 240),
+    "game/tests/verify_long_calendar.gd": ('"simulated_days":365', 600),
+    "game/tests/verify_season_growth.gd": ("SEASON_QA ", 240),
+    "game/tests/verify_solar.gd": ("SOLAR QA ", 60),
+    "game/tests/verify_save_recovery.gd": ("SAVE_RECOVERY_QA ", 240),
+    "game/tests/verify_visible_maple.gd": ("MAPLE FIX VERIFIED:", 240),
+    "tests/test_main_menu.gd": ("PASS menu:", 90),
+    "tests/test_world_menu_controller.gd": ("PASS menu bridge:", 90),
+    "tests/verify_quality.gd": ("QUALITY_TESTS ", 90),
+    "game/tests/verify_instance_count.gd": ("INSTANCE_COUNT ", 240),
+    "tests/verify_living_projection_regression.gd": ("LIVING_PROJECTION_TESTS ", 240),
+    "game/tests/verify_environment_palette.gd": ("ENVIRONMENT_PALETTE_TESTS ", 240),
+    "tests/verify.gd": ("FAILURES=0", 240),
+    "tests/verify_extra.gd": ("EXTRA FAILURES=0", 240),
+    "tests/verify_environment.gd": ("ENVIRONMENT FAILURES=0", 240),
+    "tests/verify_environment_distribution.gd": ("DISTRIBUTION PASS", 240),
+    "tests/verify_planet_atlas.gd": ("ATLAS_QA ", 240),
+}
+SCENE = {
+    "tests/verify_assets.gd": ("ASSET FAILURES=0", 180),
+    "tests/verify_environment_assets.gd": ("ENVIRONMENT ASSETS ", 240),
+    "tests/verify_vegetation.gd": ("VEGETATION_QA:", 180),
+    "tests/verify_plant_phenology.gd": ("PHENOLOGY_QA ", 240),
+    "tests/verify_water_surface.gd": ("WATER SURFACE ", 240),
+    "game/tests/verify_motion_live_registry.gd": ("MOTION_LIVE_REGISTRY_TESTS ", 120),
+    "game/tests/verify_building_ticket_regression.gd": ("BUILDING_TICKET_TESTS ", 240),
+    "game/tests/verify_failed_presenter_tickets.gd": ("mode=patched genuine_loader_failures=4", 90),
+    "game/tests/verify_building_view_boundary.gd": ("BUILDING_VIEW_BOUNDARY ", 240),
+    "game/tests/verify_living_view_boundary.gd": ("LIVING_VIEW_BOUNDARY ", 240),
+    "game/tests/verify_cardinal_orientation.gd": ("CARDINAL_ORIENTATION ", 240),
+    "game/tests/verify_resource_icons.gd": ("RESOURCE ICON QA ", 180),
+    "game/tests/verify_asset_profiles.gd": ("PROFILE_CHECKS ", 300),
+    "game/tests/verify_civilian_profiles.gd": ("CIVILIAN_PROFILE_GODOT_PASS ", 120),
+    "game/tests/verify_food_profiles.gd": ("FOOD_STOCK_PROFILES_GODOT_PASS ", 120),
+    "game/tests/verify_new_civilian_art_profiles.gd": ("NEW_CIVILIAN_ART_PROFILES ", 120),
+    "game/tests/verify_growth_visual.gd": ("GROWTH VISUAL ", 240),
+    "game/tests/verify_juvenile_care.gd": ("JUVENILE_CARE ", 240),
+    "game/scripts/test_animal_animation_integration.gd": ("ANIMAL_INTEGRATION_RESULT ", 900),
+    "game/scripts/test_juvenile_animation_integration.gd": ("JUVENILE_INTEGRATION_RESULT ", 600),
+    "game/tests/verify_independent_session.gd": ("INDEPENDENT QA ", 300),
+    "game/tests/verify_living_preview.gd": ("LIVE CALENDAR ", 300),
+    "tests/verify_preview.gd": ("PREVIEW PASS ", 300),
+    "game/tests/verify_actual_atlas_bridge.gd": ("ACTUAL ATLAS BRIDGE ", 300),
+    "game/tests/verify_real_menu_bridge.gd": ("REAL MENU BRIDGE ", 360),
+    "game/tests/verify_real_camera_gestures.gd": ("REAL_CAMERA_GESTURES ", 300),
+    "game/tests/verify_real_site_clearance_ui.gd": ("REAL_SITE_CLEARANCE_UI ", 360),
+    "game/tests/verify_real_rainwater_ui.gd": ("REAL_RAINWATER_UI ", 360),
+    "game/tests/verify_real_recovery_ui.gd": ("ACTUAL RECOVERY UI ", 360),
+    "game/tests/verify_async_world_menu.gd": ("ASYNC_WORLD_MENU ", 900),
+    "tests/test_workbench_theme.gd": ("WORKBENCH_THEME ", 300),
+}
+# Never execute helper scripts as suites: these generate fixtures, benchmarks,
+# or QA exports. Their results are not general regression acceptance gates.
+EXCLUDED = {"tests/stub_world.gd", "tests/counting_plant_ecology.gd",
+            "tests/benchmark_planet_atlas.gd", "tests/benchmark_production.gd",
+            "tests/build_compatibility_manifest.gd", "tests/export_environment_gallery.gd",
+            "tests/export_world_evidence.gd", "game/tests/repro_visible_maple.gd"}
+ALL = {**CORE, **SCENE}
+
+# This deliberately missing .tscn fixture emits precise loader diagnostics.
+# No general "Parse Error" or "failed loading" exceptions. Exact expected
+# counts reflect the four independently injected failed tickets on Godot 4.8.
+EXPECTED = {
+    "game/tests/verify_failed_presenter_tickets.gd": {
+        "ERROR: Cannot open file 'user://originfall_qa_intentionally_absent.tscn'.": 4,
+        "ERROR: Failed loading resource: user://originfall_qa_intentionally_absent.tscn.": 4,
+        "ERROR: user://originfall_qa_broken_preview_scene.tscn:3 - Parse Error: [ext_resource] referenced non-existent resource at: user://originfall_qa_intentionally_absent.tscn.": 8,
+        "ERROR: Failed loading resource: user://originfall_qa_broken_preview_scene.tscn.": 4,
+    }
+}
+# Engine script error, error, warning and explicit test failures are retained.
+# Stack detail stays in raw logs, no substring suppression.
+DIAG = re.compile(r"^\s*(?:SCRIPT ERROR:|ERROR:|WARNING:|FATAL:|FAIL(?:\s|:)|FAILURE(?:\s|:))")
+ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        while data := f.read(1024 * 1024):
+            h.update(data)
+    return h.hexdigest()
+
+def classify(path: Path, script: str, marker: str, code: int | None,
+             timed_out: bool) -> dict:
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    lines = [ANSI.sub("", s).strip() for s in raw.splitlines()]
+    diagnostics = collections.Counter(line for line in lines if DIAG.match(line))
+    expected = EXPECTED.get(script, {})
+    matched = {line: min(count, diagnostics.get(line, 0)) for line, count in expected.items()}
+    unexpected = {line: count-matched.get(line, 0)
+                  for line, count in diagnostics.items() if count > matched.get(line, 0)}
+    missing = {line: count-matched[line] for line, count in expected.items() if matched[line] < count}
+    found = any(marker in line for line in lines) if marker else True
+    nonzero_counters = [line for line in lines if re.search(
+        r'\b(?:failures|failed|errors)"?\s*[:= ]\s*[1-9][0-9]*', line, re.I)]
+    ok = code == 0 and not timed_out and found and not unexpected and not missing and not nonzero_counters
+    return {"status": "pass" if ok else ("timeout" if timed_out else "fail"),
+            "exit_code":code,"completion_marker":marker,"marker_observed":found,
+            "unexpected_diagnostics":unexpected,"expected_diagnostics_observed":matched,
+            "expected_diagnostics_missing":missing,"nonzero_failure_counters":nonzero_counters,
+            "log_bytes":path.stat().st_size,"log_sha256":sha256(path)}
+
+def isolated_env(home: Path) -> dict[str, str]:
+    env = os.environ.copy()
+    for key, sub in [("XDG_DATA_HOME","data"), ("XDG_CONFIG_HOME","config"), ("XDG_CACHE_HOME","cache"),
+                     ("XDG_STATE_HOME","state"), ("XDG_RUNTIME_DIR","runtime"), ("HOME","home"), ("TMPDIR","tmp")]:
+        p = home/sub
+        p.mkdir(parents=True,exist_ok=False,mode=0o700)
+        env[key] = str(p)
+    # This is a host regression, not an Android export or connected-device
+    # operation. Remove inherited SDK location from the editor environment.
+    sdk_paths={env.get(k, "") for k in ("ANDROID_HOME","ANDROID_SDK_ROOT")} - {""}
+    for k in ("ANDROID_HOME","ANDROID_SDK_ROOT","ANDROID_NDK_HOME","ADB_SERVER_SOCKET"):
+        env.pop(k,None)
+    env["PATH"]=os.pathsep.join(p for p in env.get("PATH","").split(os.pathsep)
+                                if not any(p==sdk or p.startswith(sdk+os.sep) for sdk in sdk_paths))
+    return env
+
+def signal_group(process: subprocess.Popen, sig: int) -> None:
+    try:
+        os.killpg(process.pid,sig)
+    except ProcessLookupError:
+        pass  # child exited between wait and signal
+
+def run_command(args: list[str], cwd: Path, env: dict, log: Path, seconds: float) -> tuple[int | None,bool,float]:
+    start=time.monotonic()
+    timed=False
+    with log.open("wb") as handle:
+        process=subprocess.Popen(args,cwd=cwd,env=env,stdout=handle,stderr=subprocess.STDOUT,start_new_session=True)
+        try:
+            code=process.wait(timeout=seconds)
+        except subprocess.TimeoutExpired:
+            timed=True
+            # Terminate entire spawned process group, including helper children.
+            signal_group(process,signal.SIGTERM)
+            try:code=process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                signal_group(process,signal.SIGKILL)
+                code=process.wait()
+        except BaseException:
+            signal_group(process,signal.SIGKILL)
+            process.wait()
+            raise
+    return code,timed,round(time.monotonic()-start,3)
+
+def write_json(path: Path, data: dict) -> None:
+    temp=path.with_suffix(".tmp")
+    temp.write_text(json.dumps(data,indent=2,sort_keys=True)+"\n",encoding="utf-8")
+    temp.replace(path)
+
+def main() -> int:
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--project",required=True,type=Path,help="already staged Godot project, assets included")
+    parser.add_argument("--godot",required=True,type=Path)
+    parser.add_argument("--output",required=True,type=Path,help="new directory outside the input project")
+    parser.add_argument("--suite",choices=["all","core","scene"],default="all")
+    parser.add_argument("--only",action="append",choices=sorted(ALL),help="choose explicit tests; repeat")
+    parser.add_argument("--timeout-factor",type=float,default=1.0)
+    parser.add_argument("--source-label",default="local staged snapshot (not immutable remote verification)")
+    args=parser.parse_args()
+    project=args.project.resolve()
+    output=args.output.resolve()
+    godot=args.godot.resolve()
+    if output==project or project in output.parents or output.exists():
+        parser.error("--output must be a new directory outside --project")
+    if not (project/"project.godot").is_file() or not godot.is_file() or not os.access(godot,os.X_OK):
+        parser.error("staged project.godot and executable Godot required")
+    if not 0.25<=args.timeout_factor<=4:
+        parser.error("--timeout-factor must be within 0.25..4")
+    selected=list(dict.fromkeys(args.only or (CORE if args.suite=="core" else SCENE if args.suite=="scene" else ALL)))
+    output.mkdir(parents=True)
+    summary={"schema":1,"source_label":args.source_label,"project":str(project),
+             "godot":str(godot),"godot_sha256":sha256(godot),"selected":selected,
+             "not_selected":sorted(set(ALL)-set(selected)),"excluded_helpers":sorted(EXCLUDED),
+             "results":[],"status":"in_progress","scope":"Linux host Godot; not Android runtime or FPS evidence"}
+    result_path=output/"summary.json"
+    write_json(result_path,summary)
+    try:
+        # Fresh source snapshot and freshly imported derived .godot data.
+        # Dereference the staged project's animal-asset symlink into the copy.
+        # No input project or shared Godot cache writes.
+        snapshot=output/"project"
+        shutil.copytree(project,snapshot,symlinks=False,ignore=shutil.ignore_patterns(".godot",".git","__pycache__","*.orig","*.rej"))
+        manifest=[]
+        for p in sorted(snapshot.rglob("*")):
+            if p.is_file():manifest.append({"path":p.relative_to(snapshot).as_posix(),"bytes":p.stat().st_size,"sha256":sha256(p)})
+        manifest_path=output/"input-files.json"
+        write_json(manifest_path,{"files":manifest})
+        summary["input_manifest_sha256"]=sha256(manifest_path)
+        summary["input_file_count"]=len(manifest)
+        discovered={p.relative_to(snapshot).as_posix() for directory in ["tests","game/tests"] for p in (snapshot/directory).glob("*.gd")}
+        discovered.update(p.relative_to(snapshot).as_posix() for p in (snapshot/"game/scripts").glob("test_*.gd"))
+        summary["unclassified_scripts"]=sorted(discovered-set(ALL)-EXCLUDED)
+        summary["missing_scripts"]=sorted(set(ALL)-discovered)
+        summary["missing_selected"]=sorted(set(selected)-discovered)
+        # Fresh import may expose source or shader parse failures. Capture them.
+        import_log=output/"import.log"
+        cmd=[str(godot),"--headless","--path",str(snapshot),"--editor","--import"]
+        code,timed,elapsed=run_command(cmd,snapshot,isolated_env(output/"import-xdg"),import_log,900*args.timeout_factor)
+        imp=classify(import_log,"<import>","",code,timed)
+        imp.update({"command":cmd,"elapsed_seconds":elapsed,"log":"import.log"})
+        summary["import"]=imp
+        write_json(result_path,summary)
+        if imp["status"]!="pass":
+            summary["status"]="import_failed"
+            write_json(result_path,summary)
+            return 1
+        for index,script in enumerate(selected,1):
+            name=f"{index:02d}-{Path(script).stem}"
+            log=output/(name+".log")
+            if not (snapshot/script).is_file():
+                row={"script":script,"status":"missing","exit_code":None}
+                summary["results"].append(row)
+                write_json(result_path,summary)
+                print(f"{name}: missing",flush=True)
+                continue
+            marker,timeout=ALL[script]
+            cmd=[str(godot),"--headless","--path",str(snapshot),"--script",script]
+            home=output/(name+"-xdg")
+            code,timed,elapsed=run_command(cmd,snapshot,isolated_env(home),log,timeout*args.timeout_factor)
+            row=classify(log,script,marker,code,timed)
+            row.update({"script":script,"command":cmd,"elapsed_seconds":elapsed,"timeout_seconds":timeout*args.timeout_factor,
+                        "log":log.name,"xdg":home.name})
+            summary["results"].append(row)
+            write_json(result_path,summary)
+            print(f"{name}: {row['status']} exit={code} seconds={elapsed}",flush=True)
+        counts=collections.Counter(row["status"] for row in summary["results"])
+        summary["counts"]=dict(counts)
+        # A subset may pass, but report missing and unclassified full-suite
+        # scripts explicitly. A full sweep cannot pass with incomplete coverage.
+        ok=counts["pass"]==len(selected) and not summary["missing_selected"]
+        full=(set(selected)==set(ALL))
+        if full and (summary["missing_scripts"] or summary["unclassified_scripts"]):
+            ok=False
+        summary["status"]="pass" if ok and full else "selected_pass" if ok else "fail"
+        write_json(result_path,summary)
+        return 0 if ok else 1
+    except BaseException as e:
+        summary["status"]="interrupted" if isinstance(e,KeyboardInterrupt) else "runner_error"
+        summary["runner_error"]=f"{type(e).__name__}: {e}"
+        write_json(result_path,summary)
+        print(summary["runner_error"],file=sys.stderr)
+        return 130 if isinstance(e,KeyboardInterrupt) else 2
+
+if __name__=="__main__":
+    sys.exit(main())

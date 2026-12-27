@@ -1,0 +1,9 @@
+{
+  "primary_count": 4042,
+  "building_primary_count": 2146,
+  "nonbuilding_primary_count": 1896,
+  "unresolved": 0,
+  "age_variant_count": 32,
+  "unique_indexed_lod_nodes": 12174,
+  "scope": "cross-index coverage only; use both dedicated validators for binary/evidence verification"
+}

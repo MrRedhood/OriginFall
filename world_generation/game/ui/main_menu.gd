@@ -4,12 +4,11 @@ signal start_requested(seed: int, load_existing: bool)
 signal exit_requested
 const Storage = preload("res://game/ui/menu_storage.gd")
 const GraphicsPanel = preload("res://game/scripts/preview_quality_panel.gd")
-const INK := Color("#e9f0ec")
-const MUTED := Color("#9bada7")
-const TEAL := Color("#79c7ad")
-const BG := Color("#101c1e")
-const PANEL := Color("#1b2c2e")
-const BORDER := Color("#35504d")
+const UI = preload("res://game/ui/workbench_theme.gd")
+const INK := UI.INK
+const MUTED := UI.MUTED
+const TEAL := UI.TEAL
+const BG := UI.BG
 enum Page { HOME, PLAY, SETTINGS }
 var storage := Storage.new()
 var settings: Dictionary
@@ -31,40 +30,8 @@ func _ready() -> void:
 	_build()
 	show_home()
 
-func _style(color: Color, border: Color, radius: int = 16) -> StyleBoxFlat:
-	var b := StyleBoxFlat.new()
-	b.bg_color = color
-	b.border_color = border
-	b.set_border_width_all(1)
-	b.set_corner_radius_all(radius)
-	b.content_margin_left = 16
-	b.content_margin_right = 16
-	b.content_margin_top = 10
-	b.content_margin_bottom = 10
-	return b
-
 func _apply_theme() -> void:
-	var t := Theme.new()
-	t.default_font_size = int(round(18.0 * float(settings.menu_scale)))
-	t.set_color("font_color", "Label", INK)
-	t.set_color("font_color", "Button", INK)
-	t.set_color("font_pressed_color", "Button", INK)
-	t.set_color("font_hover_color", "Button", INK)
-	t.set_color("font_focus_color", "Button", INK)
-	t.set_stylebox("normal", "Button", _style(PANEL, BORDER))
-	t.set_stylebox("hover", "Button", _style(Color("#29403e"), TEAL))
-	t.set_stylebox("pressed", "Button", _style(Color("#36544e"), TEAL))
-	var focus := _style(Color.TRANSPARENT, TEAL)
-	focus.set_border_width_all(3)
-	t.set_stylebox("focus", "Button", focus)
-	t.set_stylebox("disabled", "Button", _style(Color("#192426"), Color("#243534")))
-	t.set_color("font_disabled_color", "Button", Color("#657771"))
-	t.set_stylebox("normal", "LineEdit", _style(PANEL, BORDER, 10))
-	t.set_stylebox("focus", "LineEdit", _style(PANEL, TEAL, 10))
-	t.set_color("font_color", "LineEdit", INK)
-	t.set_color("font_placeholder_color", "LineEdit", MUTED)
-	t.set_stylebox("panel", "PanelContainer", _style(PANEL, BORDER))
-	theme = t
+	theme = UI.create(true,float(settings.menu_scale))
 
 func _build() -> void:
 	_apply_theme()
@@ -117,9 +84,7 @@ func _button(text_value: String, target: Callable, node_name: String = "") -> Bu
 	b.custom_minimum_size.y = maxf(60.0, 43.0 * float(settings.menu_scale))
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if node_name in ["PlayButton", "StartNewButton", "SavePreferencesButton"]:
-		b.add_theme_stylebox_override("normal", _style(Color("#2d594d"), Color("#75bca5")))
-		b.add_theme_stylebox_override("hover", _style(Color("#3a6b5d"), TEAL))
-		b.add_theme_stylebox_override("pressed", _style(Color("#25483d"), TEAL))
+		UI.apply_primary(b)
 	b.pressed.connect(target)
 	return b
 

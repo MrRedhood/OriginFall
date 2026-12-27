@@ -1,0 +1,23 @@
+{
+  "packs": {
+    "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb": {
+      "manifest": "assets/qa/late_era_exterior_buildings_001_manifest.json",
+      "node_evidence": "assets/qa/late_era_exterior_buildings_001_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/late_era_exteriors_status.md"
+    }
+  },
+  "records": {
+    "BLD-003446": {
+      "lod_nodes": {
+        "R0": "BLD-003446_R0",
+        "R1": "BLD-003446_R1",
+        "R2": "BLD-003446_R2"
+      },
+      "name": "Advanced ceramic composites plant",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

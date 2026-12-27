@@ -1,0 +1,26 @@
+# Nonbuilding visual index — offline developer evidence
+
+This is a **read-only developer reference**, not a Godot runtime registry, not a gameplay catalog, and not an instruction to instantiate all GLB meshes. It reconciles the published 4,042 unique checked primary visual IDs against the actual private main Git tree at commit `9ca9cdbe8ccd710f461c313deb2c2a27eb42d093` (including the now-published 15 HUT/FOD appliance primaries in art12). The BLD/PBL building audit is separate.
+
+- 1,896 checked nonbuilding primary IDs in 21 prefix shards.
+- All 1,896 exact visuals published in this Git snapshot; the art12 GLB and status doc now match the fixed Git tree. Twelve selected fauna packs changed from the preceding audit; all twelve current local/frozen binaries match their new Git blob SHA and actual embedded mesh-node names.
+- 222 selected GLB packs: 187 local bytes matched to the exact Git blob SHA; 35 remote GLB byte responses read at the prior snapshot, connector SHA compared to current tree (all 35 unchanged) and embedded JSON mesh-node table parsed.
+- 7,370 exact owned GLB mesh names across LOD and additional-state groups. 32 rows have multiple observed candidate packs; their existing active animal/natural binding selects a single authoritative pack. Other alternatives are evidence only, not aliases or extra primaries.
+- Existing authoritative active binding references (not copied as a new gameplay authority): 156 animal animation, 313 natural visual, 293 vegetation motion, 110 gathering profile, 64 stock icon references (all 64 published). Stock icons and gathering profiles do not imply a gameplay 3D placement or resource recipe.
+- Zero unresolved visual IDs, unknown selected paths or mismatched active mesh names in this snapshot. Seven missing APE status documents referenced by 49 existing register rows have been restored in this delivery from exact QA manifests and Git-verified source paths; no additional asset counts.
+
+## How to read
+
+Start at `index.json`, then inspect the canonical prefix shard (e.g. `wea.json` for WEA). Each record has exact source-status path, selected repository GLB path, and observed LOD-level names grouped by R0/R1/R2. `pack_evidence.json` lists actual selected path Git blob SHA and embedded mesh names. IDs with no explicit R2 mesh do not silently acquire a fabricated model. Read the original status document for map/cull decisions. Additional mesh names are actual state mesh names, not generic simulation behavior. Multiple nodes at one tier can represent paired parts or alternative lighting states; inspect the source status and choose intended parts/state; never render every named mesh simultaneously. Motion companion packs and map/icon textures have deliberately not been reclassified as primary visuals.
+
+Where existing runtime binding files are referenced, they remain authoritative; this audit's path/node fields merely record what was observed at a fixed revision. Do not use the audit to override animal motion, natural scattering, resource stock icon logic, inventory, construction, ownership, resource recipes, species parameters, or later OriginAI integration. No physical-device FPS, pathfinding, placement, utility function, food recipe, or real-life technical behavior is asserted here.
+
+## Revalidate
+
+From a complete checkout, run:
+```sh
+python3 docs/assets/nonbuilding_visual_index/verify.py --repo .
+```
+This verifies the exact 4,042-register snapshot scope, unique IDs across all shards, actual selected GLB byte hashes and embedded mesh names, source-status files and repaired APE QA sources, and exact active authoritative reference links. A later asset-register edit or legitimate model replacement can invalidate the snapshot; refresh the evidence instead of silently merging old records with new visual packs. The seven restored APE status documents remain staged in this delivery and must be present before a full checkout run. The current art12 assets and binding are already published. Scope does not include re-running Godot or Blender per-pack import/render QA.
+
+The fixed register and all five historical binding files matched their exact Git blob hashes at 9ca9. For the concurrent candidate, the vegetation motion binding alone has an explicit additive overlay (30 of 293 rows gain `phenology` and `autumn_palette`; every old field and value is unchanged). Its calculated candidate Git blob is `2e9074158a66385a80dedfa6520e1c8c0f280648`; previous 9ca9 blob `54b59fcdbb2fba5bd631fa0f4af3b597e02c229c` remains recorded in `binding_git_blob_sha`. The overlay is local candidate evidence, not a claim that this candidate was already published at 9ca9. The verifier requires the new overlay blob in the intended same-commit checkout. The positive snapshot audit used fixed-revision Git path metadata, actual matched local binaries, remotely observed embedded GLB JSON and actual art12 published-matching frozen bytes, plus staged status-repair hashes. Six deliberate negative cases were rejected (duplicate register ID, fake node, forged pack SHA, removed active binding reference, duplicate JSON key, outdated historical vegetation binding instead of the explicit candidate overlay). See `validation.log`. This is not a claim that a complete private checkout was available in the audit environment.

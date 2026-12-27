@@ -6,6 +6,8 @@ const Ecology=preload("res://game/scripts/animal_ecology.gd")
 const PlantEcology=preload("res://plant_ecology.gd")
 const PlantVisual=preload("res://vegetation_state.gd")
 const Presenter=preload("res://game/scripts/animal_animation_presenter.gd")
+const ViewSource=preload("res://game/scripts/living_view_source.gd")
+var _view_source:=ViewSource.new()
 var world
 var ecology
 var plants
@@ -58,6 +60,8 @@ func _reset(w)->bool:
 	ecology=Ecology.new()
 	if not ecology.initialize(w,plants,null,false):
 		message="Life catalog failed";return false
+	if not _view_source.configure(world,ecology,plants):
+		message="Life view catalog failed";return false
 	presenter.clear_entities();actor_snapshots.clear();displays.clear();visual_stages.clear();visual_scales.clear();watched_by_chunk.clear();watched_candidates.clear();fall_ids.clear()
 	ready_for_life=false;tick_target=0;calendar_target=0;time_debt=0;last_published=-1;focus_key="";message="Materializing seeded wildlife and vegetation"
 	return true
@@ -195,16 +199,12 @@ func _apply_save()->void:
 
 func _publish()->void:
 	if ecology==null:return
-	actor_snapshots=ecology.visible_snapshots(focus_lat,focus_lon,450,24)
-	for actor in actor_snapshots:
-		var xy:Array=world.local_xy(actor.lat,actor.lon)
-		var state:Dictionary=world.sample(actor.lat,actor.lon,180+ecology.tick/Ecology.DAY_TICKS)
-		var altitude:float=state.height
-		var profile:Dictionary=ecology.profiles.get(actor.taxon_model_id,{})
-		if actor.action=="swim" or profile.get("domain","") in ["marine","freshwater"]:
-			if state.water!="none":altitude=float(state.water_height)-minf(1.2,maxf(.15,float(state.get("water_depth_m",2.0))*.25))
-		if actor.action=="fly":altitude=maxf(altitude,float(state.water_height))+10.0
-		actor.render_position=Vector3(xy[0],altitude-world.anchor_height,xy[1])
+	# The host owns scheduling; the drawing provider receives only a safe
+	# read window. The presenter and asset UI never query entity ownership.
+	var projection:Dictionary=_view_source.wildlife_snapshot(focus_lat,focus_lon,450,24)
+	if not projection.get("ok",false) or projection.get("version")!=ViewSource.API_VERSION or projection.get("world_seed")!=str(world.world_seed):
+		actor_snapshots.clear();presenter.clear_entities();return
+	actor_snapshots=projection.rows
 	presenter.visible=true
 	last_published=ecology.tick
 	_refresh_plants()
@@ -212,6 +212,16 @@ func _publish()->void:
 	ready_for_life=true
 	if message in ["Preparing local life","Initializing ecology","Materializing seeded wildlife and vegetation"]:
 		message="Living world active"
+
+## Read-only UI path: published animal rows even while materialization is
+## running, and live plant scalars only when the host owns the safe window.
+func inspect_observed(kind:String,id:String)->Dictionary:
+	if kind=="animal":
+		for actor in actor_snapshots:
+			if actor.id==id:return ViewSource.animal_observed(actor)
+	elif kind=="natural" and focus_job==null:
+		return _view_source.plant_observed(id)
+	return {}
 
 func _present(delta:float)->void:
 	if world==null:return
@@ -227,7 +237,7 @@ func _present(delta:float)->void:
 			displays[actor.id]=next
 			newly_created+=1
 		else:displays[actor.id]=displays[actor.id].lerp(next,clampf(delta*7.0,0,1))
-		var snap:Dictionary=actor.duplicate(true)
+		var snap:Dictionary=actor.duplicate()
 		snap.visual_detail="near" if Vector2(next.x,next.z).distance_to(visual_center)<230 else "far"
 		if not presenter.show_entity(snap,displays[actor.id],PI-actor.bearing,actor.action):
 			displays.erase(actor.id)
@@ -285,7 +295,9 @@ func _exit_tree()->void:
 # Atomic multi-system restore supplies already validated fresh owners.
 func apply_independent_restore(restored:Dictionary)->bool:
 	if focus_job!=null or not restored.has("ecology") or not restored.has("plants") or restored.ecology.world!=world:return false
-	ecology=restored.ecology;plants=restored.plants
+	var next_view:=ViewSource.new()
+	if not next_view.configure(world,restored.ecology,restored.plants):return false
+	ecology=restored.ecology;plants=restored.plants;_view_source=next_view
 	journal=PlantVisual.new(world.world_seed);fall_ids.clear()
 	presenter.clear_entities();actor_snapshots.clear();displays.clear()
 	visual_stages.clear();visual_scales.clear()

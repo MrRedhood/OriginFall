@@ -1,0 +1,698 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "CRP-000149": {
+   "additional_mesh_names": [
+    "CRP-000149_dead",
+    "CRP-000149_flowering",
+    "CRP-000149_harvested",
+    "CRP-000149_seedling",
+    "CRP-000149_stressed",
+    "CRP-000149_vegetative"
+   ],
+   "authority_refs": {
+    "gather_profile": "world_generation/data/gather_bindings.json#/profiles/CRP-000149",
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000149",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000149"
+   },
+   "id": "CRP-000149",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000149_R0"
+    ],
+    "R1": [
+     "CRP-000149_R1"
+    ],
+    "R2": [
+     "CRP-000149_R2"
+    ]
+   },
+   "name": "Spelt",
+   "pack": "assets/runtime/crops/Crop_Field_Orchard_001.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000150": {
+   "additional_mesh_names": [
+    "CRP-000150_dead",
+    "CRP-000150_flowering",
+    "CRP-000150_harvested",
+    "CRP-000150_seedling",
+    "CRP-000150_stressed",
+    "CRP-000150_vegetative"
+   ],
+   "authority_refs": {
+    "gather_profile": "world_generation/data/gather_bindings.json#/profiles/CRP-000150",
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000150",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000150"
+   },
+   "id": "CRP-000150",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000150_R0"
+    ],
+    "R1": [
+     "CRP-000150_R1"
+    ],
+    "R2": [
+     "CRP-000150_R2"
+    ]
+   },
+   "name": "Pearl millet",
+   "pack": "assets/runtime/crops/Crop_Field_Orchard_001.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000151": {
+   "additional_mesh_names": [
+    "CRP-000151_dead",
+    "CRP-000151_flowering",
+    "CRP-000151_harvested",
+    "CRP-000151_seedling",
+    "CRP-000151_stressed",
+    "CRP-000151_vegetative"
+   ],
+   "authority_refs": {
+    "gather_profile": "world_generation/data/gather_bindings.json#/profiles/CRP-000151",
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000151",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000151"
+   },
+   "id": "CRP-000151",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000151_R0"
+    ],
+    "R1": [
+     "CRP-000151_R1"
+    ],
+    "R2": [
+     "CRP-000151_R2"
+    ]
+   },
+   "name": "Finger millet",
+   "pack": "assets/runtime/crops/Crop_Field_Orchard_001.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000152": {
+   "additional_mesh_names": [
+    "CRP-000152_dead",
+    "CRP-000152_flowering",
+    "CRP-000152_harvested",
+    "CRP-000152_seedling",
+    "CRP-000152_stressed",
+    "CRP-000152_vegetative"
+   ],
+   "authority_refs": {
+    "gather_profile": "world_generation/data/gather_bindings.json#/profiles/CRP-000152",
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000152",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000152"
+   },
+   "id": "CRP-000152",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000152_R0"
+    ],
+    "R1": [
+     "CRP-000152_R1"
+    ],
+    "R2": [
+     "CRP-000152_R2"
+    ]
+   },
+   "name": "Black gram",
+   "pack": "assets/runtime/crops/Crop_Field_Orchard_001.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000153": {
+   "additional_mesh_names": [
+    "CRP-000153_dead",
+    "CRP-000153_flowering",
+    "CRP-000153_harvested",
+    "CRP-000153_seedling",
+    "CRP-000153_stressed",
+    "CRP-000153_vegetative"
+   ],
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000153",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000153"
+   },
+   "id": "CRP-000153",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000153_R0"
+    ],
+    "R1": [
+     "CRP-000153_R1"
+    ],
+    "R2": [
+     "CRP-000153_R2"
+    ]
+   },
+   "name": "Lupin",
+   "pack": "assets/runtime/crops/Crop_Field_Orchard_001.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000154": {
+   "additional_mesh_names": [
+    "CRP-000154_dead",
+    "CRP-000154_flowering",
+    "CRP-000154_harvested",
+    "CRP-000154_seedling",
+    "CRP-000154_stressed",
+    "CRP-000154_vegetative"
+   ],
+   "authority_refs": {
+    "gather_profile": "world_generation/data/gather_bindings.json#/profiles/CRP-000154",
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000154",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000154"
+   },
+   "id": "CRP-000154",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000154_R0"
+    ],
+    "R1": [
+     "CRP-000154_R1"
+    ],
+    "R2": [
+     "CRP-000154_R2"
+    ]
+   },
+   "name": "Adzuki bean",
+   "pack": "assets/runtime/crops/Crop_Field_Orchard_001.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000156": {
+   "additional_mesh_names": [
+    "CRP-000156_dead",
+    "CRP-000156_flowering",
+    "CRP-000156_harvested",
+    "CRP-000156_seedling",
+    "CRP-000156_stressed",
+    "CRP-000156_vegetative"
+   ],
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000156",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000156"
+   },
+   "id": "CRP-000156",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000156_R0"
+    ],
+    "R1": [
+     "CRP-000156_R1"
+    ],
+    "R2": [
+     "CRP-000156_R2"
+    ]
+   },
+   "name": "Winged bean",
+   "pack": "assets/runtime/crops/Crop_Field_Orchard_001.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000164": {
+   "additional_mesh_names": [
+    "CRP-000164_dead",
+    "CRP-000164_flowering",
+    "CRP-000164_harvested",
+    "CRP-000164_seedling",
+    "CRP-000164_stressed",
+    "CRP-000164_vegetative"
+   ],
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000164",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000164"
+   },
+   "id": "CRP-000164",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000164_R0"
+    ],
+    "R1": [
+     "CRP-000164_R1"
+    ],
+    "R2": [
+     "CRP-000164_R2"
+    ]
+   },
+   "name": "Zucchini",
+   "pack": "assets/runtime/crops/Crop_Field_Orchard_001.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000169": {
+   "additional_mesh_names": [
+    "CRP-000169_dead",
+    "CRP-000169_flowering",
+    "CRP-000169_harvested",
+    "CRP-000169_seedling",
+    "CRP-000169_stressed",
+    "CRP-000169_vegetative"
+   ],
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000169",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000169"
+   },
+   "id": "CRP-000169",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000169_R0"
+    ],
+    "R1": [
+     "CRP-000169_R1"
+    ],
+    "R2": [
+     "CRP-000169_R2"
+    ]
+   },
+   "name": "Strawberry cultivated",
+   "pack": "assets/runtime/crops/Crop_Field_Orchard_001.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000173": {
+   "additional_mesh_names": [
+    "CRP-000173_dead",
+    "CRP-000173_flowering",
+    "CRP-000173_harvested",
+    "CRP-000173_seedling",
+    "CRP-000173_stressed",
+    "CRP-000173_vegetative"
+   ],
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000173",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000173"
+   },
+   "id": "CRP-000173",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000173_R0"
+    ],
+    "R1": [
+     "CRP-000173_R1"
+    ],
+    "R2": [
+     "CRP-000173_R2"
+    ]
+   },
+   "name": "Kiwi fruit",
+   "pack": "assets/runtime/crops/Crop_Field_Orchard_001.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000175": {
+   "additional_mesh_names": [
+    "CRP-000175_dead",
+    "CRP-000175_flowering",
+    "CRP-000175_harvested",
+    "CRP-000175_seedling",
+    "CRP-000175_stressed",
+    "CRP-000175_vegetative"
+   ],
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000175",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000175"
+   },
+   "id": "CRP-000175",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000175_R0"
+    ],
+    "R1": [
+     "CRP-000175_R1"
+    ],
+    "R2": [
+     "CRP-000175_R2"
+    ]
+   },
+   "name": "Pistachio",
+   "pack": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000176": {
+   "additional_mesh_names": [
+    "CRP-000176_dead",
+    "CRP-000176_flowering",
+    "CRP-000176_harvested",
+    "CRP-000176_seedling",
+    "CRP-000176_stressed",
+    "CRP-000176_vegetative"
+   ],
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000176",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000176"
+   },
+   "id": "CRP-000176",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000176_R0"
+    ],
+    "R1": [
+     "CRP-000176_R1"
+    ],
+    "R2": [
+     "CRP-000176_R2"
+    ]
+   },
+   "name": "Almond",
+   "pack": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000178": {
+   "additional_mesh_names": [
+    "CRP-000178_dead",
+    "CRP-000178_flowering",
+    "CRP-000178_harvested",
+    "CRP-000178_seedling",
+    "CRP-000178_stressed",
+    "CRP-000178_vegetative"
+   ],
+   "authority_refs": {
+    "gather_profile": "world_generation/data/gather_bindings.json#/profiles/CRP-000178",
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000178",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000178"
+   },
+   "id": "CRP-000178",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000178_R0"
+    ],
+    "R1": [
+     "CRP-000178_R1"
+    ],
+    "R2": [
+     "CRP-000178_R2"
+    ]
+   },
+   "name": "Sunflower",
+   "pack": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000179": {
+   "additional_mesh_names": [
+    "CRP-000179_dead",
+    "CRP-000179_flowering",
+    "CRP-000179_harvested",
+    "CRP-000179_seedling",
+    "CRP-000179_stressed",
+    "CRP-000179_vegetative"
+   ],
+   "authority_refs": {
+    "gather_profile": "world_generation/data/gather_bindings.json#/profiles/CRP-000179",
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000179",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000179"
+   },
+   "id": "CRP-000179",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000179_R0"
+    ],
+    "R1": [
+     "CRP-000179_R1"
+    ],
+    "R2": [
+     "CRP-000179_R2"
+    ]
+   },
+   "name": "Rapeseed",
+   "pack": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000180": {
+   "additional_mesh_names": [
+    "CRP-000180_dead",
+    "CRP-000180_flowering",
+    "CRP-000180_harvested",
+    "CRP-000180_seedling",
+    "CRP-000180_stressed",
+    "CRP-000180_vegetative"
+   ],
+   "authority_refs": {
+    "gather_profile": "world_generation/data/gather_bindings.json#/profiles/CRP-000180",
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000180",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000180"
+   },
+   "id": "CRP-000180",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000180_R0"
+    ],
+    "R1": [
+     "CRP-000180_R1"
+    ],
+    "R2": [
+     "CRP-000180_R2"
+    ]
+   },
+   "name": "Sesame",
+   "pack": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000181": {
+   "additional_mesh_names": [
+    "CRP-000181_dead",
+    "CRP-000181_flowering",
+    "CRP-000181_harvested",
+    "CRP-000181_seedling",
+    "CRP-000181_stressed",
+    "CRP-000181_vegetative"
+   ],
+   "authority_refs": {
+    "gather_profile": "world_generation/data/gather_bindings.json#/profiles/CRP-000181",
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000181",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000181"
+   },
+   "id": "CRP-000181",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000181_R0"
+    ],
+    "R1": [
+     "CRP-000181_R1"
+    ],
+    "R2": [
+     "CRP-000181_R2"
+    ]
+   },
+   "name": "Safflower",
+   "pack": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000182": {
+   "additional_mesh_names": [
+    "CRP-000182_dead",
+    "CRP-000182_flowering",
+    "CRP-000182_harvested",
+    "CRP-000182_seedling",
+    "CRP-000182_stressed",
+    "CRP-000182_vegetative"
+   ],
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000182",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000182"
+   },
+   "id": "CRP-000182",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000182_R0"
+    ],
+    "R1": [
+     "CRP-000182_R1"
+    ],
+    "R2": [
+     "CRP-000182_R2"
+    ]
+   },
+   "name": "Castor bean",
+   "pack": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000183": {
+   "additional_mesh_names": [
+    "CRP-000183_dead",
+    "CRP-000183_flowering",
+    "CRP-000183_harvested",
+    "CRP-000183_seedling",
+    "CRP-000183_stressed",
+    "CRP-000183_vegetative"
+   ],
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000183",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000183"
+   },
+   "id": "CRP-000183",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000183_R0"
+    ],
+    "R1": [
+     "CRP-000183_R1"
+    ],
+    "R2": [
+     "CRP-000183_R2"
+    ]
+   },
+   "name": "Oil palm",
+   "pack": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000184": {
+   "additional_mesh_names": [
+    "CRP-000184_dead",
+    "CRP-000184_flowering",
+    "CRP-000184_harvested",
+    "CRP-000184_seedling",
+    "CRP-000184_stressed",
+    "CRP-000184_vegetative"
+   ],
+   "authority_refs": {
+    "gather_profile": "world_generation/data/gather_bindings.json#/profiles/CRP-000184",
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000184",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000184"
+   },
+   "id": "CRP-000184",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000184_R0"
+    ],
+    "R1": [
+     "CRP-000184_R1"
+    ],
+    "R2": [
+     "CRP-000184_R2"
+    ]
+   },
+   "name": "Mustard seed",
+   "pack": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000185": {
+   "additional_mesh_names": [
+    "CRP-000185_dead",
+    "CRP-000185_flowering",
+    "CRP-000185_harvested",
+    "CRP-000185_seedling",
+    "CRP-000185_stressed",
+    "CRP-000185_vegetative"
+   ],
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000185",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000185"
+   },
+   "id": "CRP-000185",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000185_R0"
+    ],
+    "R1": [
+     "CRP-000185_R1"
+    ],
+    "R2": [
+     "CRP-000185_R2"
+    ]
+   },
+   "name": "Niger seed",
+   "pack": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000188": {
+   "additional_mesh_names": [
+    "CRP-000188_dead",
+    "CRP-000188_flowering",
+    "CRP-000188_harvested",
+    "CRP-000188_seedling",
+    "CRP-000188_stressed",
+    "CRP-000188_vegetative"
+   ],
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000188",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000188"
+   },
+   "id": "CRP-000188",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000188_R0"
+    ],
+    "R1": [
+     "CRP-000188_R1"
+    ],
+    "R2": [
+     "CRP-000188_R2"
+    ]
+   },
+   "name": "Napier grass",
+   "pack": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  },
+  "CRP-000191": {
+   "additional_mesh_names": [
+    "CRP-000191_dead",
+    "CRP-000191_flowering",
+    "CRP-000191_harvested",
+    "CRP-000191_seedling",
+    "CRP-000191_stressed",
+    "CRP-000191_vegetative"
+   ],
+   "authority_refs": {
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=CRP-000191",
+    "vegetation_motion": "world_generation/data/vegetation_motion_bindings.json#/CRP-000191"
+   },
+   "id": "CRP-000191",
+   "lod_nodes": {
+    "R0": [
+     "CRP-000191_R0"
+    ],
+    "R1": [
+     "CRP-000191_R1"
+    ],
+    "R2": [
+     "CRP-000191_R2"
+    ]
+   },
+   "name": "Vetiver",
+   "pack": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+   "source_status": "docs/assets/crop_status.md",
+   "source_status_git_blob": "ccd2cca76bff01c3ac0b508cc85aad53dbc00a7e",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

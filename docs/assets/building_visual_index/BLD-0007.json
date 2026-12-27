@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Dispatch_Centers_080.glb": {
+      "manifest": "assets/qa/dispatch_centers_080_manifest.json",
+      "node_evidence": "assets/qa/dispatch_centers_080_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Energy_Conversion_Plants_073.glb": {
+      "manifest": "assets/qa/energy_conversion_plants_073_manifest.json",
+      "node_evidence": "assets/qa/energy_conversion_plants_073_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Energy_Distribution_Substations_075.glb": {
+      "manifest": "assets/qa/energy_distribution_substations_075_manifest.json",
+      "node_evidence": "assets/qa/energy_distribution_substations_075_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Energy_Generation_Houses_072.glb": {
+      "manifest": "assets/qa/energy_generation_houses_072_manifest.json",
+      "node_evidence": "assets/qa/energy_generation_houses_072_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Energy_Storage_Facilities_074.glb": {
+      "manifest": "assets/qa/energy_storage_facilities_074_manifest.json",
+      "node_evidence": "assets/qa/energy_storage_facilities_074_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Freight_Storage_Hubs_079.glb": {
+      "manifest": "assets/qa/freight_storage_hubs_079_manifest.json",
+      "node_evidence": "assets/qa/freight_storage_hubs_079_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Fuel_Preparation_Yards_071.glb": {
+      "manifest": "assets/qa/fuel_preparation_yards_071_manifest.json",
+      "node_evidence": "assets/qa/fuel_preparation_yards_071_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Transport_Loading_Depots_076.glb": {
+      "manifest": "assets/qa/transport_loading_depots_076_manifest.json",
+      "node_evidence": "assets/qa/transport_loading_depots_076_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Transport_Maintenance_Workshops_078.glb": {
+      "manifest": "assets/qa/transport_maintenance_workshops_078_manifest.json",
+      "node_evidence": "assets/qa/transport_maintenance_workshops_078_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Transport_Transfer_Terminals_077.glb": {
+      "manifest": "assets/qa/transport_transfer_terminals_077_manifest.json",
+      "node_evidence": "assets/qa/transport_transfer_terminals_077_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Water_Distribution_Hubs_070.glb": {
+      "manifest": "assets/qa/water_distribution_hubs_070_manifest.json",
+      "node_evidence": "assets/qa/water_distribution_hubs_070_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-000700": {
+      "lod_nodes": {
+        "R0": "BLD-000700_R0",
+        "R1": "BLD-000700_R1",
+        "R2": "BLD-000700_R2"
+      },
+      "name": "Stormwater Distribution Hub",
+      "runtime": "assets/runtime/buildings/Water_Distribution_Hubs_070.glb",
+      "status": "resolved"
+    },
+    "BLD-000701": {
+      "lod_nodes": {
+        "R0": "BLD-000701_R0",
+        "R1": "BLD-000701_R1",
+        "R2": "BLD-000701_R2"
+      },
+      "name": "Wood Fuel Preparation Yard",
+      "runtime": "assets/runtime/buildings/Fuel_Preparation_Yards_071.glb",
+      "status": "resolved"
+    },
+    "BLD-000702": {
+      "lod_nodes": {
+        "R0": "BLD-000702_R0",
+        "R1": "BLD-000702_R1",
+        "R2": "BLD-000702_R2"
+      },
+      "name": "Charcoal Fuel Preparation Yard",
+      "runtime": "assets/runtime/buildings/Fuel_Preparation_Yards_071.glb",
+      "status": "resolved"
+    },
+    "BLD-000703": {
+      "lod_nodes": {
+        "R0": "BLD-000703_R0",
+        "R1": "BLD-000703_R1",
+        "R2": "BLD-000703_R2"
+      },
+      "name": "Coal Fuel Preparation Yard",
+      "runtime": "assets/runtime/buildings/Fuel_Preparation_Yards_071.glb",
+      "status": "resolved"
+    },
+    "BLD-000704": {
+      "lod_nodes": {
+        "R0": "BLD-000704_R0",
+        "R1": "BLD-000704_R1",
+        "R2": "BLD-000704_R2"
+      },
+      "name": "Oil Fuel Preparation Yard",
+      "runtime": "assets/runtime/buildings/Fuel_Preparation_Yards_071.glb",
+      "status": "resolved"
+    },
+    "BLD-000705": {
+      "lod_nodes": {
+        "R0": "BLD-000705_R0",
+        "R1": "BLD-000705_R1",
+        "R2": "BLD-000705_R2"
+      },
+      "name": "Natural Gas Fuel Preparation Yard",
+      "runtime": "assets/runtime/buildings/Fuel_Preparation_Yards_071.glb",
+      "status": "resolved"
+    },
+    "BLD-000706": {
+      "lod_nodes": {
+        "R0": "BLD-000706_R0",
+        "R1": "BLD-000706_R1",
+        "R2": "BLD-000706_R2"
+      },
+      "name": "Hydropower Fuel Preparation Yard",
+      "runtime": "assets/runtime/buildings/Fuel_Preparation_Yards_071.glb",
+      "status": "resolved"
+    },
+    "BLD-000707": {
+      "lod_nodes": {
+        "R0": "BLD-000707_R0",
+        "R1": "BLD-000707_R1",
+        "R2": "BLD-000707_R2"
+      },
+      "name": "Wind Fuel Preparation Yard",
+      "runtime": "assets/runtime/buildings/Fuel_Preparation_Yards_071.glb",
+      "status": "resolved"
+    },
+    "BLD-000708": {
+      "lod_nodes": {
+        "R0": "BLD-000708_R0",
+        "R1": "BLD-000708_R1",
+        "R2": "BLD-000708_R2"
+      },
+      "name": "Solar Fuel Preparation Yard",
+      "runtime": "assets/runtime/buildings/Fuel_Preparation_Yards_071.glb",
+      "status": "resolved"
+    },
+    "BLD-000709": {
+      "lod_nodes": {
+        "R0": "BLD-000709_R0",
+        "R1": "BLD-000709_R1",
+        "R2": "BLD-000709_R2"
+      },
+      "name": "Geothermal Fuel Preparation Yard",
+      "runtime": "assets/runtime/buildings/Fuel_Preparation_Yards_071.glb",
+      "status": "resolved"
+    },
+    "BLD-000710": {
+      "lod_nodes": {
+        "R0": "BLD-000710_R0",
+        "R1": "BLD-000710_R1",
+        "R2": "BLD-000710_R2"
+      },
+      "name": "Nuclear Fuel Preparation Yard",
+      "runtime": "assets/runtime/buildings/Fuel_Preparation_Yards_071.glb",
+      "status": "resolved"
+    },
+    "BLD-000711": {
+      "lod_nodes": {
+        "R0": "BLD-000711_R0",
+        "R1": "BLD-000711_R1",
+        "R2": "BLD-000711_R2"
+      },
+      "name": "Wood Generation House",
+      "runtime": "assets/runtime/buildings/Energy_Generation_Houses_072.glb",
+      "status": "resolved"
+    },
+    "BLD-000712": {
+      "lod_nodes": {
+        "R0": "BLD-000712_R0",
+        "R1": "BLD-000712_R1",
+        "R2": "BLD-000712_R2"
+      },
+      "name": "Charcoal Generation House",
+      "runtime": "assets/runtime/buildings/Energy_Generation_Houses_072.glb",
+      "status": "resolved"
+    },
+    "BLD-000713": {
+      "lod_nodes": {
+        "R0": "BLD-000713_R0",
+        "R1": "BLD-000713_R1",
+        "R2": "BLD-000713_R2"
+      },
+      "name": "Coal Generation House",
+      "runtime": "assets/runtime/buildings/Energy_Generation_Houses_072.glb",
+      "status": "resolved"
+    },
+    "BLD-000714": {
+      "lod_nodes": {
+        "R0": "BLD-000714_R0",
+        "R1": "BLD-000714_R1",
+        "R2": "BLD-000714_R2"
+      },
+      "name": "Oil Generation House",
+      "runtime": "assets/runtime/buildings/Energy_Generation_Houses_072.glb",
+      "status": "resolved"
+    },
+    "BLD-000715": {
+      "lod_nodes": {
+        "R0": "BLD-000715_R0",
+        "R1": "BLD-000715_R1",
+        "R2": "BLD-000715_R2"
+      },
+      "name": "Natural Gas Generation House",
+      "runtime": "assets/runtime/buildings/Energy_Generation_Houses_072.glb",
+      "status": "resolved"
+    },
+    "BLD-000716": {
+      "lod_nodes": {
+        "R0": "BLD-000716_R0",
+        "R1": "BLD-000716_R1",
+        "R2": "BLD-000716_R2"
+      },
+      "name": "Hydropower Generation House",
+      "runtime": "assets/runtime/buildings/Energy_Generation_Houses_072.glb",
+      "status": "resolved"
+    },
+    "BLD-000717": {
+      "lod_nodes": {
+        "R0": "BLD-000717_R0",
+        "R1": "BLD-000717_R1",
+        "R2": "BLD-000717_R2"
+      },
+      "name": "Wind Generation House",
+      "runtime": "assets/runtime/buildings/Energy_Generation_Houses_072.glb",
+      "status": "resolved"
+    },
+    "BLD-000718": {
+      "lod_nodes": {
+        "R0": "BLD-000718_R0",
+        "R1": "BLD-000718_R1",
+        "R2": "BLD-000718_R2"
+      },
+      "name": "Solar Generation House",
+      "runtime": "assets/runtime/buildings/Energy_Generation_Houses_072.glb",
+      "status": "resolved"
+    },
+    "BLD-000719": {
+      "lod_nodes": {
+        "R0": "BLD-000719_R0",
+        "R1": "BLD-000719_R1",
+        "R2": "BLD-000719_R2"
+      },
+      "name": "Geothermal Generation House",
+      "runtime": "assets/runtime/buildings/Energy_Generation_Houses_072.glb",
+      "status": "resolved"
+    },
+    "BLD-000720": {
+      "lod_nodes": {
+        "R0": "BLD-000720_R0",
+        "R1": "BLD-000720_R1",
+        "R2": "BLD-000720_R2"
+      },
+      "name": "Nuclear Generation House",
+      "runtime": "assets/runtime/buildings/Energy_Generation_Houses_072.glb",
+      "status": "resolved"
+    },
+    "BLD-000721": {
+      "lod_nodes": {
+        "R0": "BLD-000721_R0",
+        "R1": "BLD-000721_R1",
+        "R2": "BLD-000721_R2"
+      },
+      "name": "Wood Conversion Plant",
+      "runtime": "assets/runtime/buildings/Energy_Conversion_Plants_073.glb",
+      "status": "resolved"
+    },
+    "BLD-000722": {
+      "lod_nodes": {
+        "R0": "BLD-000722_R0",
+        "R1": "BLD-000722_R1",
+        "R2": "BLD-000722_R2"
+      },
+      "name": "Charcoal Conversion Plant",
+      "runtime": "assets/runtime/buildings/Energy_Conversion_Plants_073.glb",
+      "status": "resolved"
+    },
+    "BLD-000723": {
+      "lod_nodes": {
+        "R0": "BLD-000723_R0",
+        "R1": "BLD-000723_R1",
+        "R2": "BLD-000723_R2"
+      },
+      "name": "Coal Conversion Plant",
+      "runtime": "assets/runtime/buildings/Energy_Conversion_Plants_073.glb",
+      "status": "resolved"
+    },
+    "BLD-000724": {
+      "lod_nodes": {
+        "R0": "BLD-000724_R0",
+        "R1": "BLD-000724_R1",
+        "R2": "BLD-000724_R2"
+      },
+      "name": "Oil Conversion Plant",
+      "runtime": "assets/runtime/buildings/Energy_Conversion_Plants_073.glb",
+      "status": "resolved"
+    },
+    "BLD-000725": {
+      "lod_nodes": {
+        "R0": "BLD-000725_R0",
+        "R1": "BLD-000725_R1",
+        "R2": "BLD-000725_R2"
+      },
+      "name": "Natural Gas Conversion Plant",
+      "runtime": "assets/runtime/buildings/Energy_Conversion_Plants_073.glb",
+      "status": "resolved"
+    },
+    "BLD-000726": {
+      "lod_nodes": {
+        "R0": "BLD-000726_R0",
+        "R1": "BLD-000726_R1",
+        "R2": "BLD-000726_R2"
+      },
+      "name": "Hydropower Conversion Plant",
+      "runtime": "assets/runtime/buildings/Energy_Conversion_Plants_073.glb",
+      "status": "resolved"
+    },
+    "BLD-000727": {
+      "lod_nodes": {
+        "R0": "BLD-000727_R0",
+        "R1": "BLD-000727_R1",
+        "R2": "BLD-000727_R2"
+      },
+      "name": "Wind Conversion Plant",
+      "runtime": "assets/runtime/buildings/Energy_Conversion_Plants_073.glb",
+      "status": "resolved"
+    },
+    "BLD-000728": {
+      "lod_nodes": {
+        "R0": "BLD-000728_R0",
+        "R1": "BLD-000728_R1",
+        "R2": "BLD-000728_R2"
+      },
+      "name": "Solar Conversion Plant",
+      "runtime": "assets/runtime/buildings/Energy_Conversion_Plants_073.glb",
+      "status": "resolved"
+    },
+    "BLD-000729": {
+      "lod_nodes": {
+        "R0": "BLD-000729_R0",
+        "R1": "BLD-000729_R1",
+        "R2": "BLD-000729_R2"
+      },
+      "name": "Geothermal Conversion Plant",
+      "runtime": "assets/runtime/buildings/Energy_Conversion_Plants_073.glb",
+      "status": "resolved"
+    },
+    "BLD-000730": {
+      "lod_nodes": {
+        "R0": "BLD-000730_R0",
+        "R1": "BLD-000730_R1",
+        "R2": "BLD-000730_R2"
+      },
+      "name": "Nuclear Conversion Plant",
+      "runtime": "assets/runtime/buildings/Energy_Conversion_Plants_073.glb",
+      "status": "resolved"
+    },
+    "BLD-000731": {
+      "lod_nodes": {
+        "R0": "BLD-000731_R0",
+        "R1": "BLD-000731_R1",
+        "R2": "BLD-000731_R2"
+      },
+      "name": "Wood Energy Storage Facility",
+      "runtime": "assets/runtime/buildings/Energy_Storage_Facilities_074.glb",
+      "status": "resolved"
+    },
+    "BLD-000732": {
+      "lod_nodes": {
+        "R0": "BLD-000732_R0",
+        "R1": "BLD-000732_R1",
+        "R2": "BLD-000732_R2"
+      },
+      "name": "Charcoal Energy Storage Facility",
+      "runtime": "assets/runtime/buildings/Energy_Storage_Facilities_074.glb",
+      "status": "resolved"
+    },
+    "BLD-000733": {
+      "lod_nodes": {
+        "R0": "BLD-000733_R0",
+        "R1": "BLD-000733_R1",
+        "R2": "BLD-000733_R2"
+      },
+      "name": "Coal Energy Storage Facility",
+      "runtime": "assets/runtime/buildings/Energy_Storage_Facilities_074.glb",
+      "status": "resolved"
+    },
+    "BLD-000734": {
+      "lod_nodes": {
+        "R0": "BLD-000734_R0",
+        "R1": "BLD-000734_R1",
+        "R2": "BLD-000734_R2"
+      },
+      "name": "Oil Energy Storage Facility",
+      "runtime": "assets/runtime/buildings/Energy_Storage_Facilities_074.glb",
+      "status": "resolved"
+    },
+    "BLD-000735": {
+      "lod_nodes": {
+        "R0": "BLD-000735_R0",
+        "R1": "BLD-000735_R1",
+        "R2": "BLD-000735_R2"
+      },
+      "name": "Natural Gas Energy Storage Facility",
+      "runtime": "assets/runtime/buildings/Energy_Storage_Facilities_074.glb",
+      "status": "resolved"
+    },
+    "BLD-000736": {
+      "lod_nodes": {
+        "R0": "BLD-000736_R0",
+        "R1": "BLD-000736_R1",
+        "R2": "BLD-000736_R2"
+      },
+      "name": "Hydropower Energy Storage Facility",
+      "runtime": "assets/runtime/buildings/Energy_Storage_Facilities_074.glb",
+      "status": "resolved"
+    },
+    "BLD-000737": {
+      "lod_nodes": {
+        "R0": "BLD-000737_R0",
+        "R1": "BLD-000737_R1",
+        "R2": "BLD-000737_R2"
+      },
+      "name": "Wind Energy Storage Facility",
+      "runtime": "assets/runtime/buildings/Energy_Storage_Facilities_074.glb",
+      "status": "resolved"
+    },
+    "BLD-000738": {
+      "lod_nodes": {
+        "R0": "BLD-000738_R0",
+        "R1": "BLD-000738_R1",
+        "R2": "BLD-000738_R2"
+      },
+      "name": "Solar Energy Storage Facility",
+      "runtime": "assets/runtime/buildings/Energy_Storage_Facilities_074.glb",
+      "status": "resolved"
+    },
+    "BLD-000739": {
+      "lod_nodes": {
+        "R0": "BLD-000739_R0",
+        "R1": "BLD-000739_R1",
+        "R2": "BLD-000739_R2"
+      },
+      "name": "Geothermal Energy Storage Facility",
+      "runtime": "assets/runtime/buildings/Energy_Storage_Facilities_074.glb",
+      "status": "resolved"
+    },
+    "BLD-000740": {
+      "lod_nodes": {
+        "R0": "BLD-000740_R0",
+        "R1": "BLD-000740_R1",
+        "R2": "BLD-000740_R2"
+      },
+      "name": "Nuclear Energy Storage Facility",
+      "runtime": "assets/runtime/buildings/Energy_Storage_Facilities_074.glb",
+      "status": "resolved"
+    },
+    "BLD-000741": {
+      "lod_nodes": {
+        "R0": "BLD-000741_R0",
+        "R1": "BLD-000741_R1",
+        "R2": "BLD-000741_R2"
+      },
+      "name": "Wood Distribution Substation",
+      "runtime": "assets/runtime/buildings/Energy_Distribution_Substations_075.glb",
+      "status": "resolved"
+    },
+    "BLD-000742": {
+      "lod_nodes": {
+        "R0": "BLD-000742_R0",
+        "R1": "BLD-000742_R1",
+        "R2": "BLD-000742_R2"
+      },
+      "name": "Charcoal Distribution Substation",
+      "runtime": "assets/runtime/buildings/Energy_Distribution_Substations_075.glb",
+      "status": "resolved"
+    },
+    "BLD-000743": {
+      "lod_nodes": {
+        "R0": "BLD-000743_R0",
+        "R1": "BLD-000743_R1",
+        "R2": "BLD-000743_R2"
+      },
+      "name": "Coal Distribution Substation",
+      "runtime": "assets/runtime/buildings/Energy_Distribution_Substations_075.glb",
+      "status": "resolved"
+    },
+    "BLD-000744": {
+      "lod_nodes": {
+        "R0": "BLD-000744_R0",
+        "R1": "BLD-000744_R1",
+        "R2": "BLD-000744_R2"
+      },
+      "name": "Oil Distribution Substation",
+      "runtime": "assets/runtime/buildings/Energy_Distribution_Substations_075.glb",
+      "status": "resolved"
+    },
+    "BLD-000745": {
+      "lod_nodes": {
+        "R0": "BLD-000745_R0",
+        "R1": "BLD-000745_R1",
+        "R2": "BLD-000745_R2"
+      },
+      "name": "Natural Gas Distribution Substation",
+      "runtime": "assets/runtime/buildings/Energy_Distribution_Substations_075.glb",
+      "status": "resolved"
+    },
+    "BLD-000746": {
+      "lod_nodes": {
+        "R0": "BLD-000746_R0",
+        "R1": "BLD-000746_R1",
+        "R2": "BLD-000746_R2"
+      },
+      "name": "Hydropower Distribution Substation",
+      "runtime": "assets/runtime/buildings/Energy_Distribution_Substations_075.glb",
+      "status": "resolved"
+    },
+    "BLD-000747": {
+      "lod_nodes": {
+        "R0": "BLD-000747_R0",
+        "R1": "BLD-000747_R1",
+        "R2": "BLD-000747_R2"
+      },
+      "name": "Wind Distribution Substation",
+      "runtime": "assets/runtime/buildings/Energy_Distribution_Substations_075.glb",
+      "status": "resolved"
+    },
+    "BLD-000748": {
+      "lod_nodes": {
+        "R0": "BLD-000748_R0",
+        "R1": "BLD-000748_R1",
+        "R2": "BLD-000748_R2"
+      },
+      "name": "Solar Distribution Substation",
+      "runtime": "assets/runtime/buildings/Energy_Distribution_Substations_075.glb",
+      "status": "resolved"
+    },
+    "BLD-000749": {
+      "lod_nodes": {
+        "R0": "BLD-000749_R0",
+        "R1": "BLD-000749_R1",
+        "R2": "BLD-000749_R2"
+      },
+      "name": "Geothermal Distribution Substation",
+      "runtime": "assets/runtime/buildings/Energy_Distribution_Substations_075.glb",
+      "status": "resolved"
+    },
+    "BLD-000750": {
+      "lod_nodes": {
+        "R0": "BLD-000750_R0",
+        "R1": "BLD-000750_R1",
+        "R2": "BLD-000750_R2"
+      },
+      "name": "Nuclear Distribution Substation",
+      "runtime": "assets/runtime/buildings/Energy_Distribution_Substations_075.glb",
+      "status": "resolved"
+    },
+    "BLD-000751": {
+      "lod_nodes": {
+        "R0": "BLD-000751_R0",
+        "R1": "BLD-000751_R1",
+        "R2": "BLD-000751_R2"
+      },
+      "name": "Footpath Loading Depot",
+      "runtime": "assets/runtime/buildings/Transport_Loading_Depots_076.glb",
+      "status": "resolved"
+    },
+    "BLD-000752": {
+      "lod_nodes": {
+        "R0": "BLD-000752_R0",
+        "R1": "BLD-000752_R1",
+        "R2": "BLD-000752_R2"
+      },
+      "name": "Pack Animal Loading Depot",
+      "runtime": "assets/runtime/buildings/Transport_Loading_Depots_076.glb",
+      "status": "resolved"
+    },
+    "BLD-000753": {
+      "lod_nodes": {
+        "R0": "BLD-000753_R0",
+        "R1": "BLD-000753_R1",
+        "R2": "BLD-000753_R2"
+      },
+      "name": "Cart Loading Depot",
+      "runtime": "assets/runtime/buildings/Transport_Loading_Depots_076.glb",
+      "status": "resolved"
+    },
+    "BLD-000754": {
+      "lod_nodes": {
+        "R0": "BLD-000754_R0",
+        "R1": "BLD-000754_R1",
+        "R2": "BLD-000754_R2"
+      },
+      "name": "River Barge Loading Depot",
+      "runtime": "assets/runtime/buildings/Transport_Loading_Depots_076.glb",
+      "status": "resolved"
+    },
+    "BLD-000755": {
+      "lod_nodes": {
+        "R0": "BLD-000755_R0",
+        "R1": "BLD-000755_R1",
+        "R2": "BLD-000755_R2"
+      },
+      "name": "Sailing Ship Loading Depot",
+      "runtime": "assets/runtime/buildings/Transport_Loading_Depots_076.glb",
+      "status": "resolved"
+    },
+    "BLD-000756": {
+      "lod_nodes": {
+        "R0": "BLD-000756_R0",
+        "R1": "BLD-000756_R1",
+        "R2": "BLD-000756_R2"
+      },
+      "name": "Rail Loading Depot",
+      "runtime": "assets/runtime/buildings/Transport_Loading_Depots_076.glb",
+      "status": "resolved"
+    },
+    "BLD-000757": {
+      "lod_nodes": {
+        "R0": "BLD-000757_R0",
+        "R1": "BLD-000757_R1",
+        "R2": "BLD-000757_R2"
+      },
+      "name": "Road Truck Loading Depot",
+      "runtime": "assets/runtime/buildings/Transport_Loading_Depots_076.glb",
+      "status": "resolved"
+    },
+    "BLD-000758": {
+      "lod_nodes": {
+        "R0": "BLD-000758_R0",
+        "R1": "BLD-000758_R1",
+        "R2": "BLD-000758_R2"
+      },
+      "name": "Air Cargo Loading Depot",
+      "runtime": "assets/runtime/buildings/Transport_Loading_Depots_076.glb",
+      "status": "resolved"
+    },
+    "BLD-000759": {
+      "lod_nodes": {
+        "R0": "BLD-000759_R0",
+        "R1": "BLD-000759_R1",
+        "R2": "BLD-000759_R2"
+      },
+      "name": "Pipeline Loading Depot",
+      "runtime": "assets/runtime/buildings/Transport_Loading_Depots_076.glb",
+      "status": "resolved"
+    },
+    "BLD-000760": {
+      "lod_nodes": {
+        "R0": "BLD-000760_R0",
+        "R1": "BLD-000760_R1",
+        "R2": "BLD-000760_R2"
+      },
+      "name": "Orbital Cargo Loading Depot",
+      "runtime": "assets/runtime/buildings/Transport_Loading_Depots_076.glb",
+      "status": "resolved"
+    },
+    "BLD-000761": {
+      "lod_nodes": {
+        "R0": "BLD-000761_R0",
+        "R1": "BLD-000761_R1",
+        "R2": "BLD-000761_R2"
+      },
+      "name": "Footpath Transfer Terminal",
+      "runtime": "assets/runtime/buildings/Transport_Transfer_Terminals_077.glb",
+      "status": "resolved"
+    },
+    "BLD-000762": {
+      "lod_nodes": {
+        "R0": "BLD-000762_R0",
+        "R1": "BLD-000762_R1",
+        "R2": "BLD-000762_R2"
+      },
+      "name": "Pack Animal Transfer Terminal",
+      "runtime": "assets/runtime/buildings/Transport_Transfer_Terminals_077.glb",
+      "status": "resolved"
+    },
+    "BLD-000763": {
+      "lod_nodes": {
+        "R0": "BLD-000763_R0",
+        "R1": "BLD-000763_R1",
+        "R2": "BLD-000763_R2"
+      },
+      "name": "Cart Transfer Terminal",
+      "runtime": "assets/runtime/buildings/Transport_Transfer_Terminals_077.glb",
+      "status": "resolved"
+    },
+    "BLD-000764": {
+      "lod_nodes": {
+        "R0": "BLD-000764_R0",
+        "R1": "BLD-000764_R1",
+        "R2": "BLD-000764_R2"
+      },
+      "name": "River Barge Transfer Terminal",
+      "runtime": "assets/runtime/buildings/Transport_Transfer_Terminals_077.glb",
+      "status": "resolved"
+    },
+    "BLD-000765": {
+      "lod_nodes": {
+        "R0": "BLD-000765_R0",
+        "R1": "BLD-000765_R1",
+        "R2": "BLD-000765_R2"
+      },
+      "name": "Sailing Ship Transfer Terminal",
+      "runtime": "assets/runtime/buildings/Transport_Transfer_Terminals_077.glb",
+      "status": "resolved"
+    },
+    "BLD-000766": {
+      "lod_nodes": {
+        "R0": "BLD-000766_R0",
+        "R1": "BLD-000766_R1",
+        "R2": "BLD-000766_R2"
+      },
+      "name": "Rail Transfer Terminal",
+      "runtime": "assets/runtime/buildings/Transport_Transfer_Terminals_077.glb",
+      "status": "resolved"
+    },
+    "BLD-000767": {
+      "lod_nodes": {
+        "R0": "BLD-000767_R0",
+        "R1": "BLD-000767_R1",
+        "R2": "BLD-000767_R2"
+      },
+      "name": "Road Truck Transfer Terminal",
+      "runtime": "assets/runtime/buildings/Transport_Transfer_Terminals_077.glb",
+      "status": "resolved"
+    },
+    "BLD-000768": {
+      "lod_nodes": {
+        "R0": "BLD-000768_R0",
+        "R1": "BLD-000768_R1",
+        "R2": "BLD-000768_R2"
+      },
+      "name": "Air Cargo Transfer Terminal",
+      "runtime": "assets/runtime/buildings/Transport_Transfer_Terminals_077.glb",
+      "status": "resolved"
+    },
+    "BLD-000769": {
+      "lod_nodes": {
+        "R0": "BLD-000769_R0",
+        "R1": "BLD-000769_R1",
+        "R2": "BLD-000769_R2"
+      },
+      "name": "Pipeline Transfer Terminal",
+      "runtime": "assets/runtime/buildings/Transport_Transfer_Terminals_077.glb",
+      "status": "resolved"
+    },
+    "BLD-000770": {
+      "lod_nodes": {
+        "R0": "BLD-000770_R0",
+        "R1": "BLD-000770_R1",
+        "R2": "BLD-000770_R2"
+      },
+      "name": "Orbital Cargo Transfer Terminal",
+      "runtime": "assets/runtime/buildings/Transport_Transfer_Terminals_077.glb",
+      "status": "resolved"
+    },
+    "BLD-000771": {
+      "lod_nodes": {
+        "R0": "BLD-000771_R0",
+        "R1": "BLD-000771_R1",
+        "R2": "BLD-000771_R2"
+      },
+      "name": "Footpath Maintenance Workshop",
+      "runtime": "assets/runtime/buildings/Transport_Maintenance_Workshops_078.glb",
+      "status": "resolved"
+    },
+    "BLD-000772": {
+      "lod_nodes": {
+        "R0": "BLD-000772_R0",
+        "R1": "BLD-000772_R1",
+        "R2": "BLD-000772_R2"
+      },
+      "name": "Pack Animal Maintenance Workshop",
+      "runtime": "assets/runtime/buildings/Transport_Maintenance_Workshops_078.glb",
+      "status": "resolved"
+    },
+    "BLD-000773": {
+      "lod_nodes": {
+        "R0": "BLD-000773_R0",
+        "R1": "BLD-000773_R1",
+        "R2": "BLD-000773_R2"
+      },
+      "name": "Cart Maintenance Workshop",
+      "runtime": "assets/runtime/buildings/Transport_Maintenance_Workshops_078.glb",
+      "status": "resolved"
+    },
+    "BLD-000774": {
+      "lod_nodes": {
+        "R0": "BLD-000774_R0",
+        "R1": "BLD-000774_R1",
+        "R2": "BLD-000774_R2"
+      },
+      "name": "River Barge Maintenance Workshop",
+      "runtime": "assets/runtime/buildings/Transport_Maintenance_Workshops_078.glb",
+      "status": "resolved"
+    },
+    "BLD-000775": {
+      "lod_nodes": {
+        "R0": "BLD-000775_R0",
+        "R1": "BLD-000775_R1",
+        "R2": "BLD-000775_R2"
+      },
+      "name": "Sailing Ship Maintenance Workshop",
+      "runtime": "assets/runtime/buildings/Transport_Maintenance_Workshops_078.glb",
+      "status": "resolved"
+    },
+    "BLD-000776": {
+      "lod_nodes": {
+        "R0": "BLD-000776_R0",
+        "R1": "BLD-000776_R1",
+        "R2": "BLD-000776_R2"
+      },
+      "name": "Rail Maintenance Workshop",
+      "runtime": "assets/runtime/buildings/Transport_Maintenance_Workshops_078.glb",
+      "status": "resolved"
+    },
+    "BLD-000777": {
+      "lod_nodes": {
+        "R0": "BLD-000777_R0",
+        "R1": "BLD-000777_R1",
+        "R2": "BLD-000777_R2"
+      },
+      "name": "Road Truck Maintenance Workshop",
+      "runtime": "assets/runtime/buildings/Transport_Maintenance_Workshops_078.glb",
+      "status": "resolved"
+    },
+    "BLD-000778": {
+      "lod_nodes": {
+        "R0": "BLD-000778_R0",
+        "R1": "BLD-000778_R1",
+        "R2": "BLD-000778_R2"
+      },
+      "name": "Air Cargo Maintenance Workshop",
+      "runtime": "assets/runtime/buildings/Transport_Maintenance_Workshops_078.glb",
+      "status": "resolved"
+    },
+    "BLD-000779": {
+      "lod_nodes": {
+        "R0": "BLD-000779_R0",
+        "R1": "BLD-000779_R1",
+        "R2": "BLD-000779_R2"
+      },
+      "name": "Pipeline Maintenance Workshop",
+      "runtime": "assets/runtime/buildings/Transport_Maintenance_Workshops_078.glb",
+      "status": "resolved"
+    },
+    "BLD-000780": {
+      "lod_nodes": {
+        "R0": "BLD-000780_R0",
+        "R1": "BLD-000780_R1",
+        "R2": "BLD-000780_R2"
+      },
+      "name": "Orbital Cargo Maintenance Workshop",
+      "runtime": "assets/runtime/buildings/Transport_Maintenance_Workshops_078.glb",
+      "status": "resolved"
+    },
+    "BLD-000781": {
+      "lod_nodes": {
+        "R0": "BLD-000781_R0",
+        "R1": "BLD-000781_R1",
+        "R2": "BLD-000781_R2"
+      },
+      "name": "Footpath Freight Storage Hub",
+      "runtime": "assets/runtime/buildings/Freight_Storage_Hubs_079.glb",
+      "status": "resolved"
+    },
+    "BLD-000782": {
+      "lod_nodes": {
+        "R0": "BLD-000782_R0",
+        "R1": "BLD-000782_R1",
+        "R2": "BLD-000782_R2"
+      },
+      "name": "Pack Animal Freight Storage Hub",
+      "runtime": "assets/runtime/buildings/Freight_Storage_Hubs_079.glb",
+      "status": "resolved"
+    },
+    "BLD-000783": {
+      "lod_nodes": {
+        "R0": "BLD-000783_R0",
+        "R1": "BLD-000783_R1",
+        "R2": "BLD-000783_R2"
+      },
+      "name": "Cart Freight Storage Hub",
+      "runtime": "assets/runtime/buildings/Freight_Storage_Hubs_079.glb",
+      "status": "resolved"
+    },
+    "BLD-000784": {
+      "lod_nodes": {
+        "R0": "BLD-000784_R0",
+        "R1": "BLD-000784_R1",
+        "R2": "BLD-000784_R2"
+      },
+      "name": "River Barge Freight Storage Hub",
+      "runtime": "assets/runtime/buildings/Freight_Storage_Hubs_079.glb",
+      "status": "resolved"
+    },
+    "BLD-000785": {
+      "lod_nodes": {
+        "R0": "BLD-000785_R0",
+        "R1": "BLD-000785_R1",
+        "R2": "BLD-000785_R2"
+      },
+      "name": "Sailing Ship Freight Storage Hub",
+      "runtime": "assets/runtime/buildings/Freight_Storage_Hubs_079.glb",
+      "status": "resolved"
+    },
+    "BLD-000786": {
+      "lod_nodes": {
+        "R0": "BLD-000786_R0",
+        "R1": "BLD-000786_R1",
+        "R2": "BLD-000786_R2"
+      },
+      "name": "Rail Freight Storage Hub",
+      "runtime": "assets/runtime/buildings/Freight_Storage_Hubs_079.glb",
+      "status": "resolved"
+    },
+    "BLD-000787": {
+      "lod_nodes": {
+        "R0": "BLD-000787_R0",
+        "R1": "BLD-000787_R1",
+        "R2": "BLD-000787_R2"
+      },
+      "name": "Road Truck Freight Storage Hub",
+      "runtime": "assets/runtime/buildings/Freight_Storage_Hubs_079.glb",
+      "status": "resolved"
+    },
+    "BLD-000788": {
+      "lod_nodes": {
+        "R0": "BLD-000788_R0",
+        "R1": "BLD-000788_R1",
+        "R2": "BLD-000788_R2"
+      },
+      "name": "Air Cargo Freight Storage Hub",
+      "runtime": "assets/runtime/buildings/Freight_Storage_Hubs_079.glb",
+      "status": "resolved"
+    },
+    "BLD-000789": {
+      "lod_nodes": {
+        "R0": "BLD-000789_R0",
+        "R1": "BLD-000789_R1",
+        "R2": "BLD-000789_R2"
+      },
+      "name": "Pipeline Freight Storage Hub",
+      "runtime": "assets/runtime/buildings/Freight_Storage_Hubs_079.glb",
+      "status": "resolved"
+    },
+    "BLD-000790": {
+      "lod_nodes": {
+        "R0": "BLD-000790_R0",
+        "R1": "BLD-000790_R1",
+        "R2": "BLD-000790_R2"
+      },
+      "name": "Orbital Cargo Freight Storage Hub",
+      "runtime": "assets/runtime/buildings/Freight_Storage_Hubs_079.glb",
+      "status": "resolved"
+    },
+    "BLD-000791": {
+      "lod_nodes": {
+        "R0": "BLD-000791_R0",
+        "R1": "BLD-000791_R1",
+        "R2": "BLD-000791_R2"
+      },
+      "name": "Footpath Dispatch Center",
+      "runtime": "assets/runtime/buildings/Dispatch_Centers_080.glb",
+      "status": "resolved"
+    },
+    "BLD-000792": {
+      "lod_nodes": {
+        "R0": "BLD-000792_R0",
+        "R1": "BLD-000792_R1",
+        "R2": "BLD-000792_R2"
+      },
+      "name": "Pack Animal Dispatch Center",
+      "runtime": "assets/runtime/buildings/Dispatch_Centers_080.glb",
+      "status": "resolved"
+    },
+    "BLD-000793": {
+      "lod_nodes": {
+        "R0": "BLD-000793_R0",
+        "R1": "BLD-000793_R1",
+        "R2": "BLD-000793_R2"
+      },
+      "name": "Cart Dispatch Center",
+      "runtime": "assets/runtime/buildings/Dispatch_Centers_080.glb",
+      "status": "resolved"
+    },
+    "BLD-000794": {
+      "lod_nodes": {
+        "R0": "BLD-000794_R0",
+        "R1": "BLD-000794_R1",
+        "R2": "BLD-000794_R2"
+      },
+      "name": "River Barge Dispatch Center",
+      "runtime": "assets/runtime/buildings/Dispatch_Centers_080.glb",
+      "status": "resolved"
+    },
+    "BLD-000795": {
+      "lod_nodes": {
+        "R0": "BLD-000795_R0",
+        "R1": "BLD-000795_R1",
+        "R2": "BLD-000795_R2"
+      },
+      "name": "Sailing Ship Dispatch Center",
+      "runtime": "assets/runtime/buildings/Dispatch_Centers_080.glb",
+      "status": "resolved"
+    },
+    "BLD-000796": {
+      "lod_nodes": {
+        "R0": "BLD-000796_R0",
+        "R1": "BLD-000796_R1",
+        "R2": "BLD-000796_R2"
+      },
+      "name": "Rail Dispatch Center",
+      "runtime": "assets/runtime/buildings/Dispatch_Centers_080.glb",
+      "status": "resolved"
+    },
+    "BLD-000797": {
+      "lod_nodes": {
+        "R0": "BLD-000797_R0",
+        "R1": "BLD-000797_R1",
+        "R2": "BLD-000797_R2"
+      },
+      "name": "Road Truck Dispatch Center",
+      "runtime": "assets/runtime/buildings/Dispatch_Centers_080.glb",
+      "status": "resolved"
+    },
+    "BLD-000798": {
+      "lod_nodes": {
+        "R0": "BLD-000798_R0",
+        "R1": "BLD-000798_R1",
+        "R2": "BLD-000798_R2"
+      },
+      "name": "Air Cargo Dispatch Center",
+      "runtime": "assets/runtime/buildings/Dispatch_Centers_080.glb",
+      "status": "resolved"
+    },
+    "BLD-000799": {
+      "lod_nodes": {
+        "R0": "BLD-000799_R0",
+        "R1": "BLD-000799_R1",
+        "R2": "BLD-000799_R2"
+      },
+      "name": "Pipeline Dispatch Center",
+      "runtime": "assets/runtime/buildings/Dispatch_Centers_080.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

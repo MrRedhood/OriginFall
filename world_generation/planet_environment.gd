@@ -182,7 +182,7 @@ func climate(world,lat:float,lon:float,day:int,base:Dictionary)->Dictionary:
 	var declination:=.4091*sin(TAU*(yday-80)/365.0)
 	var hours:=24.0*acos(clampf(-tan(lat)*tan(declination),-1,1))/PI
 	var wind:=clampf(2+absf(sin(lat))*6+weather*8+maxf(0,altitude/2000),0,45)
-	return {"season":world.features.seasons[season_slot],"season_slot":season_slot,"temperature_c":t,"annual_temperature_c":annual,"humidity":humidity,"precipitation_mm_day":precipitation,"snow_cover_m":snow,"daylight_hours":hours,"wind_m_s":wind,"wind_bearing_rad":fposmod(lon+TAU*weather,TAU),"storm":weather>.86 and humidity>.65,"drought":humidity<.20 and t>20,"freeze":t<0}
+	return {"season":world.features.seasons[season_slot],"season_slot":season_slot,"local_year_day":hem_day,"temperature_c":t,"annual_temperature_c":annual,"humidity":humidity,"precipitation_mm_day":precipitation,"snow_cover_m":snow,"daylight_hours":hours,"wind_m_s":wind,"wind_bearing_rad":fposmod(lon+TAU*weather,TAU),"storm":weather>.86 and humidity>.65,"drought":humidity<.20 and t>20,"freeze":t<0}
 
 func sample(world,lat:float,lon:float,day:int,base:Dictionary)->Dictionary:
 	var c:Vector2i=world.cell(lat,lon)

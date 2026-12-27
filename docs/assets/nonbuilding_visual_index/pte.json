@@ -1,0 +1,215 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "PTE-000001": {
+   "id": "PTE-000001",
+   "lod_nodes": {
+    "R0": [
+     "PTE-000001_R0"
+    ],
+    "R1": [
+     "PTE-000001_R1"
+    ],
+    "R2": [
+     "PTE-000001_R2"
+    ]
+   },
+   "name": "Horse collar, bridle, reins and draft traces",
+   "pack": "assets/runtime/transport/Priority_Transport_001.glb",
+   "source_status": "docs/assets/priority_transport_status_001.md",
+   "source_status_git_blob": "5480440dac2cab8f6defa7a138d955a6f10a9b34",
+   "status": "exact_visual_observed"
+  },
+  "PTE-000002": {
+   "id": "PTE-000002",
+   "lod_nodes": {
+    "R0": [
+     "PTE-000002_R0"
+    ],
+    "R1": [
+     "PTE-000002_R1"
+    ],
+    "R2": [
+     "PTE-000002_R2"
+    ]
+   },
+   "name": "Ox yoke, neck padding and hitch fittings",
+   "pack": "assets/runtime/transport/Priority_Transport_001.glb",
+   "source_status": "docs/assets/priority_transport_status_001.md",
+   "source_status_git_blob": "5480440dac2cab8f6defa7a138d955a6f10a9b34",
+   "status": "exact_visual_observed"
+  },
+  "PTE-000003": {
+   "id": "PTE-000003",
+   "lod_nodes": {
+    "R0": [
+     "PTE-000003_R0"
+    ],
+    "R1": [
+     "PTE-000003_R1"
+    ],
+    "R2": [
+     "PTE-000003_R2"
+    ]
+   },
+   "name": "Donkey/mule cart harness and load straps",
+   "pack": "assets/runtime/transport/Priority_Transport_001.glb",
+   "source_status": "docs/assets/priority_transport_status_001.md",
+   "source_status_git_blob": "5480440dac2cab8f6defa7a138d955a6f10a9b34",
+   "status": "exact_visual_observed"
+  },
+  "PTE-000004": {
+   "id": "PTE-000004",
+   "lod_nodes": {
+    "R0": [
+     "PTE-000004_R0"
+    ],
+    "R1": [
+     "PTE-000004_R1"
+    ],
+    "R2": [
+     "PTE-000004_R2"
+    ]
+   },
+   "name": "Camel draft harness and cargo lashings",
+   "pack": "assets/runtime/transport/Priority_Transport_001.glb",
+   "source_status": "docs/assets/priority_transport_status_001.md",
+   "source_status_git_blob": "5480440dac2cab8f6defa7a138d955a6f10a9b34",
+   "status": "exact_visual_observed"
+  },
+  "PTE-000005": {
+   "id": "PTE-000005",
+   "lod_nodes": {
+    "R0": [
+     "PTE-000005_R0"
+    ],
+    "R1": [
+     "PTE-000005_R1"
+    ],
+    "R2": [
+     "PTE-000005_R2"
+    ]
+   },
+   "name": "Cart wheel repair kit and spare wheel",
+   "pack": "assets/runtime/transport/Priority_Transport_001.glb",
+   "source_status": "docs/assets/priority_transport_status_001.md",
+   "source_status_git_blob": "5480440dac2cab8f6defa7a138d955a6f10a9b34",
+   "status": "exact_visual_observed"
+  },
+  "PTE-000006": {
+   "id": "PTE-000006",
+   "lod_nodes": {
+    "R0": [
+     "PTE-000006_R0"
+    ],
+    "R1": [
+     "PTE-000006_R1"
+    ],
+    "R2": [
+     "PTE-000006_R2"
+    ]
+   },
+   "name": "Cart brake and wheel chock set",
+   "pack": "assets/runtime/transport/Priority_Transport_001.glb",
+   "source_status": "docs/assets/priority_transport_status_001.md",
+   "source_status_git_blob": "5480440dac2cab8f6defa7a138d955a6f10a9b34",
+   "status": "exact_visual_observed"
+  },
+  "PTE-000007": {
+   "id": "PTE-000007",
+   "lod_nodes": {
+    "R0": [
+     "PTE-000007_R0"
+    ],
+    "R1": [
+     "PTE-000007_R1"
+    ],
+    "R2": [
+     "PTE-000007_R2"
+    ]
+   },
+   "name": "Rural cart route milestone and road sign",
+   "pack": "assets/runtime/transport/Priority_Transport_001.glb",
+   "source_status": "docs/assets/priority_transport_status_001.md",
+   "source_status_git_blob": "5480440dac2cab8f6defa7a138d955a6f10a9b34",
+   "status": "exact_visual_observed"
+  },
+  "PTE-000008": {
+   "id": "PTE-000008",
+   "lod_nodes": {
+    "R0": [
+     "PTE-000008_R0"
+    ],
+    "R1": [
+     "PTE-000008_R1"
+    ],
+    "R2": [
+     "PTE-000008_R2"
+    ]
+   },
+   "name": "Farm manure collection cart attachment",
+   "pack": "assets/runtime/transport/Priority_Transport_001.glb",
+   "source_status": "docs/assets/priority_transport_status_001.md",
+   "source_status_git_blob": "5480440dac2cab8f6defa7a138d955a6f10a9b34",
+   "status": "exact_visual_observed"
+  },
+  "PTE-000009": {
+   "id": "PTE-000009",
+   "lod_nodes": {
+    "R0": [
+     "PTE-000009_R0"
+    ],
+    "R1": [
+     "PTE-000009_R1"
+    ],
+    "R2": [
+     "PTE-000009_R2"
+    ]
+   },
+   "name": "Timber logging cart attachment",
+   "pack": "assets/runtime/transport/Priority_Transport_001.glb",
+   "source_status": "docs/assets/priority_transport_status_001.md",
+   "source_status_git_blob": "5480440dac2cab8f6defa7a138d955a6f10a9b34",
+   "status": "exact_visual_observed"
+  },
+  "PTE-000011": {
+   "id": "PTE-000011",
+   "lod_nodes": {
+    "R0": [
+     "PTE-000011_R0"
+    ],
+    "R1": [
+     "PTE-000011_R1"
+    ],
+    "R2": [
+     "PTE-000011_R2"
+    ]
+   },
+   "name": "Horse/mule animal trailer loading gate",
+   "pack": "assets/runtime/transport/Priority_Transport_001.glb",
+   "source_status": "docs/assets/priority_transport_status_001.md",
+   "source_status_git_blob": "5480440dac2cab8f6defa7a138d955a6f10a9b34",
+   "status": "exact_visual_observed"
+  },
+  "PTE-000012": {
+   "id": "PTE-000012",
+   "lod_nodes": {
+    "R0": [
+     "PTE-000012_R0"
+    ],
+    "R1": [
+     "PTE-000012_R1"
+    ],
+    "R2": [
+     "PTE-000012_R2"
+    ]
+   },
+   "name": "Cart loading ramp and cargo scale",
+   "pack": "assets/runtime/transport/Priority_Transport_001.glb",
+   "source_status": "docs/assets/priority_transport_status_001.md",
+   "source_status_git_blob": "5480440dac2cab8f6defa7a138d955a6f10a9b34",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

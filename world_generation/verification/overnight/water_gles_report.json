@@ -1,0 +1,51 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "actual_godot_generated_meshes": true,
+  "exact_shader_expressions": true,
+  "neutral_test_lighting": true,
+  "godot_display_renderer": false,
+  "physical_device": false,
+  "results": [
+    {
+      "kind": "freshwater lake",
+      "landform": "Freshwater lake basin",
+      "actual_water_vertices": 3072,
+      "animated_vs_static_changed_pixels": 153655,
+      "time_change_pixels": 156597,
+      "max_time_channel_delta": 19,
+      "static_time_invariant": true,
+      "far_detail_faded": true
+    },
+    {
+      "kind": "river",
+      "landform": "Alluvial river valleys",
+      "actual_water_vertices": 1914,
+      "animated_vs_static_changed_pixels": 95203,
+      "time_change_pixels": 96210,
+      "max_time_channel_delta": 19,
+      "static_time_invariant": true,
+      "far_detail_faded": true
+    },
+    {
+      "kind": "ocean",
+      "landform": "Open ocean",
+      "actual_water_vertices": 3072,
+      "animated_vs_static_changed_pixels": 154019,
+      "time_change_pixels": 156529,
+      "max_time_channel_delta": 16,
+      "static_time_invariant": true,
+      "far_detail_faded": true
+    },
+    {
+      "kind": "sea ice",
+      "landform": "Sea ice",
+      "actual_water_vertices": 3072,
+      "animated_vs_static_changed_pixels": 0,
+      "time_change_pixels": 0,
+      "max_time_channel_delta": 0,
+      "static_time_invariant": true,
+      "far_detail_faded": true
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "packs": {
+    "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb": {
+      "manifest": "assets/qa/late_era_exterior_buildings_002_manifest.json",
+      "node_evidence": "assets/qa/late_era_exterior_buildings_002_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/late_era_exteriors_status.md"
+    },
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_004_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_004_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    }
+  },
+  "records": {
+    "BLD-007006": {
+      "lod_nodes": {
+        "R0": "BLD-007006_R0",
+        "R1": "BLD-007006_R1",
+        "R2": "BLD-007006_R2"
+      },
+      "name": "Craft exhibition pavilion",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007011": {
+      "lod_nodes": {
+        "R0": "BLD-007011_R0",
+        "R1": "BLD-007011_R1",
+        "R2": "BLD-007011_R2"
+      },
+      "name": "Village open-air theatre",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007016": {
+      "lod_nodes": {
+        "R0": "BLD-007016_R0",
+        "R1": "BLD-007016_R1",
+        "R2": "BLD-007016_R2"
+      },
+      "name": "Public bathhouse exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007021": {
+      "lod_nodes": {
+        "R0": "BLD-007021_R0",
+        "R1": "BLD-007021_R1",
+        "R2": "BLD-007021_R2"
+      },
+      "name": "Museum exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007026": {
+      "lod_nodes": {
+        "R0": "BLD-007026_R0",
+        "R1": "BLD-007026_R1",
+        "R2": "BLD-007026_R2"
+      },
+      "name": "Open civic sports arena",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007031": {
+      "lod_nodes": {
+        "R0": "BLD-007031_R0",
+        "R1": "BLD-007031_R1",
+        "R2": "BLD-007031_R2"
+      },
+      "name": "Digital media studio exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007036": {
+      "lod_nodes": {
+        "R0": "BLD-007036_R0",
+        "R1": "BLD-007036_R1",
+        "R2": "BLD-007036_R2"
+      },
+      "name": "Immersive culture pavilion",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007051": {
+      "lod_nodes": {
+        "R0": "BLD-007051_R0",
+        "R1": "BLD-007051_R1",
+        "R2": "BLD-007051_R2"
+      },
+      "name": "Riverbank restoration depot",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007056": {
+      "lod_nodes": {
+        "R0": "BLD-007056_R0",
+        "R1": "BLD-007056_R1",
+        "R2": "BLD-007056_R2"
+      },
+      "name": "Wetland rehabilitation station",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007066": {
+      "lod_nodes": {
+        "R0": "BLD-007066_R0",
+        "R1": "BLD-007066_R1",
+        "R2": "BLD-007066_R2"
+      },
+      "name": "Soil remediation facility exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007071": {
+      "lod_nodes": {
+        "R0": "BLD-007071_R0",
+        "R1": "BLD-007071_R1",
+        "R2": "BLD-007071_R2"
+      },
+      "name": "Coral restoration shore station",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-007076": {
+      "lod_nodes": {
+        "R0": "BLD-007076_R0",
+        "R1": "BLD-007076_R1",
+        "R2": "BLD-007076_R2"
+      },
+      "name": "Planetary ecosystem repair center",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-007086": {
+      "lod_nodes": {
+        "R0": "BLD-007086_R0",
+        "R1": "BLD-007086_R1",
+        "R2": "BLD-007086_R2"
+      },
+      "name": "Electromechanical computing hall exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

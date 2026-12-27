@@ -74,6 +74,8 @@ func run()->void:
 	# gathered source/stock; previous app had no local water authority.
 	var old_schema:Dictionary=old.snapshot(e);old_schema.schema=Session.LEGACY_SCHEMA;old_schema.erase("water_service");old_schema["view"]=view
 	old_schema.loose=LegacyLoose.new(e,old.production).snapshot()
+	old_schema.construction.schema_version=2
+	for row in old_schema.construction.buildings:row.erase("orientation_deg")
 	write_payload(path,old_schema)
 	var hash1=FileAccess.get_sha256(path)
 	var first_stock=old.production.inventory_snapshot()

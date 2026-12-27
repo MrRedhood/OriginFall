@@ -1,0 +1,63 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "PST-000001": {
+   "id": "PST-000001",
+   "lod_nodes": {
+    "R0": [
+     "PST-000001_R0"
+    ],
+    "R1": [
+     "PST-000001_R1"
+    ],
+    "R2": [
+     "PST-000001_R2"
+    ]
+   },
+   "name": "Tractor with agricultural hitch",
+   "pack": "assets/runtime/transport/Priority_Support_003.glb",
+   "source_status": "docs/assets/priority_transport_status_003.md",
+   "source_status_git_blob": "50931fc714634b90193766bb840f90b1fa034cb3",
+   "status": "exact_visual_observed"
+  },
+  "PST-000002": {
+   "id": "PST-000002",
+   "lod_nodes": {
+    "R0": [
+     "PST-000002_R0"
+    ],
+    "R1": [
+     "PST-000002_R1"
+    ],
+    "R2": [
+     "PST-000002_R2"
+    ]
+   },
+   "name": "Flood early-warning siren and gauge post",
+   "pack": "assets/runtime/transport/Priority_Support_003.glb",
+   "source_status": "docs/assets/priority_transport_status_003.md",
+   "source_status_git_blob": "50931fc714634b90193766bb840f90b1fa034cb3",
+   "status": "exact_visual_observed"
+  },
+  "PST-000003": {
+   "id": "PST-000003",
+   "lod_nodes": {
+    "R0": [
+     "PST-000003_R0"
+    ],
+    "R1": [
+     "PST-000003_R1"
+    ],
+    "R2": [
+     "PST-000003_R2"
+    ]
+   },
+   "name": "Water pipe repair trench and valve access module",
+   "pack": "assets/runtime/transport/Priority_Support_003.glb",
+   "source_status": "docs/assets/priority_transport_status_003.md",
+   "source_status_git_blob": "50931fc714634b90193766bb840f90b1fa034cb3",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

@@ -1,0 +1,135 @@
+{
+  "packs": {
+    "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb": {
+      "manifest": "assets/qa/late_era_exterior_buildings_002_manifest.json",
+      "node_evidence": "assets/qa/late_era_exterior_buildings_002_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/late_era_exteriors_status.md"
+    },
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_003_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_003_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    },
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_004_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_004_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    }
+  },
+  "records": {
+    "BLD-006901": {
+      "lod_nodes": {
+        "R0": "BLD-006901_R0",
+        "R1": "BLD-006901_R1",
+        "R2": "BLD-006901_R2"
+      },
+      "name": "Mountain search-rescue post",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006916": {
+      "lod_nodes": {
+        "R0": "BLD-006916_R0",
+        "R1": "BLD-006916_R1",
+        "R2": "BLD-006916_R2"
+      },
+      "name": "Orbital rescue control station",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    },
+    "BLD-006921": {
+      "lod_nodes": {
+        "R0": "BLD-006921_R0",
+        "R1": "BLD-006921_R1",
+        "R2": "BLD-006921_R2"
+      },
+      "name": "Open-air barter square",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006931": {
+      "lod_nodes": {
+        "R0": "BLD-006931_R0",
+        "R1": "BLD-006931_R1",
+        "R2": "BLD-006931_R2"
+      },
+      "name": "Covered historical bazaar",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006941": {
+      "lod_nodes": {
+        "R0": "BLD-006941_R0",
+        "R1": "BLD-006941_R1",
+        "R2": "BLD-006941_R2"
+      },
+      "name": "Commodity exchange hall",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006966": {
+      "lod_nodes": {
+        "R0": "BLD-006966_R0",
+        "R1": "BLD-006966_R1",
+        "R2": "BLD-006966_R2"
+      },
+      "name": "Messenger relay house",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006971": {
+      "lod_nodes": {
+        "R0": "BLD-006971_R0",
+        "R1": "BLD-006971_R1",
+        "R2": "BLD-006971_R2"
+      },
+      "name": "Historical printworks exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006976": {
+      "lod_nodes": {
+        "R0": "BLD-006976_R0",
+        "R1": "BLD-006976_R1",
+        "R2": "BLD-006976_R2"
+      },
+      "name": "Telegraph office exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-006981": {
+      "lod_nodes": {
+        "R0": "BLD-006981_R0",
+        "R1": "BLD-006981_R1",
+        "R2": "BLD-006981_R2"
+      },
+      "name": "Radio broadcast station exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-006991": {
+      "lod_nodes": {
+        "R0": "BLD-006991_R0",
+        "R1": "BLD-006991_R1",
+        "R2": "BLD-006991_R2"
+      },
+      "name": "Satellite ground station",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    },
+    "BLD-006996": {
+      "lod_nodes": {
+        "R0": "BLD-006996_R0",
+        "R1": "BLD-006996_R1",
+        "R2": "BLD-006996_R2"
+      },
+      "name": "Deep-space communications array",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

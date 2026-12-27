@@ -1,0 +1,45 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "actual_original_glb_geometry_and_textures": true,
+  "actual_shader_expressions": true,
+  "godot_display_renderer": false,
+  "physical_device": false,
+  "results": [
+    {
+      "id": "PLT-000001",
+      "deciduous": true,
+      "summer_winter_changed_pixels": 15253,
+      "summer_autumn_changed_pixels": 15253,
+      "winter_matches_wood_only": true
+    },
+    {
+      "id": "PLT-000149",
+      "deciduous": true,
+      "summer_winter_changed_pixels": 14054,
+      "summer_autumn_changed_pixels": 14054,
+      "winter_matches_wood_only": true
+    },
+    {
+      "id": "PLT-000159",
+      "deciduous": true,
+      "summer_winter_changed_pixels": 12567,
+      "summer_autumn_changed_pixels": 12567,
+      "winter_matches_wood_only": true
+    },
+    {
+      "id": "PLT-000155",
+      "deciduous": false,
+      "summer_winter_changed_pixels": 0,
+      "summer_autumn_changed_pixels": 0,
+      "winter_matches_wood_only": false
+    },
+    {
+      "id": "PLT-000016",
+      "deciduous": false,
+      "summer_winter_changed_pixels": 0,
+      "summer_autumn_changed_pixels": 0,
+      "winter_matches_wood_only": false
+    }
+  ]
+}

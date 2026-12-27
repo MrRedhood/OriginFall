@@ -99,6 +99,13 @@ func _suitable(r:Dictionary)->bool:
 func view(id:String)->Dictionary:
 	return plants.get(id,{}).duplicate(true)
 
+## Minimal read-only plant inspection for a visible seeded instance. The
+## habitat, owner tables and growth internals are not exposed to the UI.
+func inspect_stock(id:String)->Dictionary:
+	if not plants.has(id):return {}
+	var r:Dictionary=plants[id]
+	return {"stage":str(r.stage),"edible":int(r.get("edible",0)),"wood":int(r.get("wood",0))}
+
 func growth_fraction(id:String)->float:
 	if not plants.has(id):return 0.0
 	var r:Dictionary=plants[id];var p:Dictionary=profiles[r.asset]

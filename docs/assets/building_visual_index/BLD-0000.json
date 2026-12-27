@@ -1,0 +1,1057 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Animal_Processing_009.glb": {
+      "manifest": "assets/qa/animal_processing_009_manifest.json",
+      "node_evidence": "assets/qa/animal_processing_009_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Early_Agriculture_005.glb": {
+      "manifest": "assets/qa/early_agriculture_005_manifest.json",
+      "node_evidence": "assets/qa/early_agriculture_005_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Early_Fishing_007.glb": {
+      "manifest": "assets/qa/early_fishing_007_manifest.json",
+      "node_evidence": "assets/qa/early_fishing_007_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Early_Housing_002.glb": {
+      "manifest": "assets/qa/early_housing_002_manifest.json",
+      "node_evidence": "assets/qa/early_housing_002_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Early_Livestock_006.glb": {
+      "manifest": "assets/qa/early_livestock_006_manifest.json",
+      "node_evidence": "assets/qa/early_livestock_006_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Early_Water_008.glb": {
+      "manifest": "assets/qa/early_water_008_manifest.json",
+      "node_evidence": "assets/qa/early_water_008_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Hide_Textiles_010.glb": {
+      "manifest": "assets/qa/hide_textiles_010_manifest.json",
+      "node_evidence": "assets/qa/hide_textiles_010_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Primitive_Shelters_001.glb": {
+      "manifest": "assets/qa/primitive_shelters_001_manifest.json",
+      "node_evidence": "assets/qa/primitive_shelters_001_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Settlement_Infrastructure_004.glb": {
+      "manifest": "assets/qa/settlement_infrastructure_004_manifest.json",
+      "node_evidence": "assets/qa/settlement_infrastructure_004_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Storage_Preservation_003.glb": {
+      "manifest": "assets/qa/storage_preservation_003_manifest.json",
+      "node_evidence": "assets/qa/storage_preservation_003_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-000001": {
+      "lod_nodes": {
+        "R0": "BLD-000001_R0",
+        "R1": "BLD-000001_R1",
+        "R2": "BLD-000001_R2"
+      },
+      "name": "Lean-to Branch Shelter",
+      "runtime": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "status": "resolved"
+    },
+    "BLD-000002": {
+      "lod_nodes": {
+        "R0": "BLD-000002_R0",
+        "R1": "BLD-000002_R1",
+        "R2": "BLD-000002_R2"
+      },
+      "name": "Reed Windbreak",
+      "runtime": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "status": "resolved"
+    },
+    "BLD-000003": {
+      "lod_nodes": {
+        "R0": "BLD-000003_R0",
+        "R1": "BLD-000003_R1",
+        "R2": "BLD-000003_R2"
+      },
+      "name": "Hide Tent",
+      "runtime": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "status": "resolved"
+    },
+    "BLD-000004": {
+      "lod_nodes": {
+        "R0": "BLD-000004_R0",
+        "R1": "BLD-000004_R1",
+        "R2": "BLD-000004_R2"
+      },
+      "name": "Brushwood Dome Hut",
+      "runtime": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "status": "resolved"
+    },
+    "BLD-000005": {
+      "lod_nodes": {
+        "R0": "BLD-000005_R0",
+        "R1": "BLD-000005_R1",
+        "R2": "BLD-000005_R2"
+      },
+      "name": "Grass-Thatch Roundhouse",
+      "runtime": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "status": "resolved"
+    },
+    "BLD-000006": {
+      "lod_nodes": {
+        "R0": "BLD-000006_R0",
+        "R1": "BLD-000006_R1",
+        "R2": "BLD-000006_R2"
+      },
+      "name": "Pit House",
+      "runtime": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "status": "resolved"
+    },
+    "BLD-000007": {
+      "lod_nodes": {
+        "R0": "BLD-000007_R0",
+        "R1": "BLD-000007_R1",
+        "R2": "BLD-000007_R2"
+      },
+      "name": "Rock Overhang Enclosure",
+      "runtime": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "status": "resolved"
+    },
+    "BLD-000008": {
+      "lod_nodes": {
+        "R0": "BLD-000008_R0",
+        "R1": "BLD-000008_R1",
+        "R2": "BLD-000008_R2"
+      },
+      "name": "Timber Post Shelter",
+      "runtime": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "status": "resolved"
+    },
+    "BLD-000009": {
+      "lod_nodes": {
+        "R0": "BLD-000009_R0",
+        "R1": "BLD-000009_R1",
+        "R2": "BLD-000009_R2"
+      },
+      "name": "Snow Shelter",
+      "runtime": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "status": "resolved"
+    },
+    "BLD-000010": {
+      "lod_nodes": {
+        "R0": "BLD-000010_R0",
+        "R1": "BLD-000010_R1",
+        "R2": "BLD-000010_R2"
+      },
+      "name": "Raised Wetland Hut",
+      "runtime": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "status": "resolved"
+    },
+    "BLD-000011": {
+      "lod_nodes": {
+        "R0": "BLD-000011_R0",
+        "R1": "BLD-000011_R1",
+        "R2": "BLD-000011_R2"
+      },
+      "name": "Wattle-and-Daub Cottage",
+      "runtime": "assets/runtime/buildings/Early_Housing_002.glb",
+      "status": "resolved"
+    },
+    "BLD-000012": {
+      "lod_nodes": {
+        "R0": "BLD-000012_R0",
+        "R1": "BLD-000012_R1",
+        "R2": "BLD-000012_R2"
+      },
+      "name": "Adobe Brick House",
+      "runtime": "assets/runtime/buildings/Early_Housing_002.glb",
+      "status": "resolved"
+    },
+    "BLD-000013": {
+      "lod_nodes": {
+        "R0": "BLD-000013_R0",
+        "R1": "BLD-000013_R1",
+        "R2": "BLD-000013_R2"
+      },
+      "name": "Fieldstone Cottage",
+      "runtime": "assets/runtime/buildings/Early_Housing_002.glb",
+      "status": "resolved"
+    },
+    "BLD-000014": {
+      "lod_nodes": {
+        "R0": "BLD-000014_R0",
+        "R1": "BLD-000014_R1",
+        "R2": "BLD-000014_R2"
+      },
+      "name": "Timber Longhouse",
+      "runtime": "assets/runtime/buildings/Early_Housing_002.glb",
+      "status": "resolved"
+    },
+    "BLD-000015": {
+      "lod_nodes": {
+        "R0": "BLD-000015_R0",
+        "R1": "BLD-000015_R1",
+        "R2": "BLD-000015_R2"
+      },
+      "name": "Courtyard Mudbrick House",
+      "runtime": "assets/runtime/buildings/Early_Housing_002.glb",
+      "status": "resolved"
+    },
+    "BLD-000016": {
+      "lod_nodes": {
+        "R0": "BLD-000016_R0",
+        "R1": "BLD-000016_R1",
+        "R2": "BLD-000016_R2"
+      },
+      "name": "Fired-Brick Cottage",
+      "runtime": "assets/runtime/buildings/Early_Housing_002.glb",
+      "status": "resolved"
+    },
+    "BLD-000017": {
+      "lod_nodes": {
+        "R0": "BLD-000017_R0",
+        "R1": "BLD-000017_R1",
+        "R2": "BLD-000017_R2"
+      },
+      "name": "Stilt Village House",
+      "runtime": "assets/runtime/buildings/Early_Housing_002.glb",
+      "status": "resolved"
+    },
+    "BLD-000018": {
+      "lod_nodes": {
+        "R0": "BLD-000018_R0",
+        "R1": "BLD-000018_R1",
+        "R2": "BLD-000018_R2"
+      },
+      "name": "Earth-Sheltered Dwelling",
+      "runtime": "assets/runtime/buildings/Early_Housing_002.glb",
+      "status": "resolved"
+    },
+    "BLD-000019": {
+      "lod_nodes": {
+        "R0": "BLD-000019_R0",
+        "R1": "BLD-000019_R1",
+        "R2": "BLD-000019_R2"
+      },
+      "name": "Plastered Stone House",
+      "runtime": "assets/runtime/buildings/Early_Housing_002.glb",
+      "status": "resolved"
+    },
+    "BLD-000020": {
+      "lod_nodes": {
+        "R0": "BLD-000020_R0",
+        "R1": "BLD-000020_R1",
+        "R2": "BLD-000020_R2"
+      },
+      "name": "Early Urban Rowhouse",
+      "runtime": "assets/runtime/buildings/Early_Housing_002.glb",
+      "status": "resolved"
+    },
+    "BLD-000021": {
+      "lod_nodes": {
+        "R0": "BLD-000021_R0",
+        "R1": "BLD-000021_R1",
+        "R2": "BLD-000021_R2"
+      },
+      "name": "Raised Basket Cache",
+      "runtime": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "status": "resolved"
+    },
+    "BLD-000022": {
+      "lod_nodes": {
+        "R0": "BLD-000022_R0",
+        "R1": "BLD-000022_R1",
+        "R2": "BLD-000022_R2"
+      },
+      "name": "Underground Storage Pit",
+      "runtime": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "status": "resolved"
+    },
+    "BLD-000023": {
+      "lod_nodes": {
+        "R0": "BLD-000023_R0",
+        "R1": "BLD-000023_R1",
+        "R2": "BLD-000023_R2"
+      },
+      "name": "Clay Jar Storehouse",
+      "runtime": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "status": "resolved"
+    },
+    "BLD-000024": {
+      "lod_nodes": {
+        "R0": "BLD-000024_R0",
+        "R1": "BLD-000024_R1",
+        "R2": "BLD-000024_R2"
+      },
+      "name": "Raised Timber Granary",
+      "runtime": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "status": "resolved"
+    },
+    "BLD-000025": {
+      "lod_nodes": {
+        "R0": "BLD-000025_R0",
+        "R1": "BLD-000025_R1",
+        "R2": "BLD-000025_R2"
+      },
+      "name": "Smoke-Drying Hut",
+      "runtime": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "status": "resolved"
+    },
+    "BLD-000026": {
+      "lod_nodes": {
+        "R0": "BLD-000026_R0",
+        "R1": "BLD-000026_R1",
+        "R2": "BLD-000026_R2"
+      },
+      "name": "Root Cellar",
+      "runtime": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "status": "resolved"
+    },
+    "BLD-000027": {
+      "lod_nodes": {
+        "R0": "BLD-000027_R0",
+        "R1": "BLD-000027_R1",
+        "R2": "BLD-000027_R2"
+      },
+      "name": "Community Granary",
+      "runtime": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "status": "resolved"
+    },
+    "BLD-000028": {
+      "lod_nodes": {
+        "R0": "BLD-000028_R0",
+        "R1": "BLD-000028_R1",
+        "R2": "BLD-000028_R2"
+      },
+      "name": "Salted-Food Store",
+      "runtime": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "status": "resolved"
+    },
+    "BLD-000029": {
+      "lod_nodes": {
+        "R0": "BLD-000029_R0",
+        "R1": "BLD-000029_R1",
+        "R2": "BLD-000029_R2"
+      },
+      "name": "Ice House",
+      "runtime": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "status": "resolved"
+    },
+    "BLD-000030": {
+      "lod_nodes": {
+        "R0": "BLD-000030_R0",
+        "R1": "BLD-000030_R1",
+        "R2": "BLD-000030_R2"
+      },
+      "name": "Early Trade Warehouse",
+      "runtime": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "status": "resolved"
+    },
+    "BLD-000031": {
+      "lod_nodes": {
+        "R0": "BLD-000031_R0",
+        "R1": "BLD-000031_R1",
+        "R2": "BLD-000031_R2"
+      },
+      "name": "Communal Fire Hearth",
+      "runtime": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "status": "resolved"
+    },
+    "BLD-000032": {
+      "lod_nodes": {
+        "R0": "BLD-000032_R0",
+        "R1": "BLD-000032_R1",
+        "R2": "BLD-000032_R2"
+      },
+      "name": "Rainwater Catchment Pit",
+      "runtime": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "status": "resolved"
+    },
+    "BLD-000033": {
+      "lod_nodes": {
+        "R0": "BLD-000033_R0",
+        "R1": "BLD-000033_R1",
+        "R2": "BLD-000033_R2"
+      },
+      "name": "Hand-Dug Well",
+      "runtime": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "status": "resolved"
+    },
+    "BLD-000034": {
+      "lod_nodes": {
+        "R0": "BLD-000034_R0",
+        "R1": "BLD-000034_R1",
+        "R2": "BLD-000034_R2"
+      },
+      "name": "Village Latrine",
+      "runtime": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "status": "resolved"
+    },
+    "BLD-000035": {
+      "lod_nodes": {
+        "R0": "BLD-000035_R0",
+        "R1": "BLD-000035_R1",
+        "R2": "BLD-000035_R2"
+      },
+      "name": "Palisade Segment",
+      "runtime": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "status": "resolved"
+    },
+    "BLD-000036": {
+      "lod_nodes": {
+        "R0": "BLD-000036_R0",
+        "R1": "BLD-000036_R1",
+        "R2": "BLD-000036_R2"
+      },
+      "name": "Timber Watchtower",
+      "runtime": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "status": "resolved"
+    },
+    "BLD-000037": {
+      "lod_nodes": {
+        "R0": "BLD-000037_R0",
+        "R1": "BLD-000037_R1",
+        "R2": "BLD-000037_R2"
+      },
+      "name": "Village Meeting Shelter",
+      "runtime": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "status": "resolved"
+    },
+    "BLD-000038": {
+      "lod_nodes": {
+        "R0": "BLD-000038_R0",
+        "R1": "BLD-000038_R1",
+        "R2": "BLD-000038_R2"
+      },
+      "name": "Dirt Road Segment",
+      "runtime": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "status": "resolved"
+    },
+    "BLD-000039": {
+      "lod_nodes": {
+        "R0": "BLD-000039_R0",
+        "R1": "BLD-000039_R1",
+        "R2": "BLD-000039_R2"
+      },
+      "name": "Wooden Footbridge",
+      "runtime": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "status": "resolved"
+    },
+    "BLD-000040": {
+      "lod_nodes": {
+        "R0": "BLD-000040_R0",
+        "R1": "BLD-000040_R1",
+        "R2": "BLD-000040_R2"
+      },
+      "name": "Village Pottery Kiln",
+      "runtime": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "status": "resolved"
+    },
+    "BLD-000041": {
+      "lod_nodes": {
+        "R0": "BLD-000041_R0",
+        "R1": "BLD-000041_R1",
+        "R2": "BLD-000041_R2"
+      },
+      "name": "Communal Field Shelter",
+      "runtime": "assets/runtime/buildings/Early_Agriculture_005.glb",
+      "status": "resolved"
+    },
+    "BLD-000042": {
+      "lod_nodes": {
+        "R0": "BLD-000042_R0",
+        "R1": "BLD-000042_R1",
+        "R2": "BLD-000042_R2"
+      },
+      "name": "Seed Sorting Hut",
+      "runtime": "assets/runtime/buildings/Early_Agriculture_005.glb",
+      "status": "resolved"
+    },
+    "BLD-000043": {
+      "lod_nodes": {
+        "R0": "BLD-000043_R0",
+        "R1": "BLD-000043_R1",
+        "R2": "BLD-000043_R2"
+      },
+      "name": "Raised Seed Store",
+      "runtime": "assets/runtime/buildings/Early_Agriculture_005.glb",
+      "status": "resolved"
+    },
+    "BLD-000044": {
+      "lod_nodes": {
+        "R0": "BLD-000044_R0",
+        "R1": "BLD-000044_R1",
+        "R2": "BLD-000044_R2"
+      },
+      "name": "Hand-Tool Shed",
+      "runtime": "assets/runtime/buildings/Early_Agriculture_005.glb",
+      "status": "resolved"
+    },
+    "BLD-000045": {
+      "lod_nodes": {
+        "R0": "BLD-000045_R0",
+        "R1": "BLD-000045_R1",
+        "R2": "BLD-000045_R2"
+      },
+      "name": "Threshing Floor",
+      "runtime": "assets/runtime/buildings/Early_Agriculture_005.glb",
+      "status": "resolved"
+    },
+    "BLD-000046": {
+      "lod_nodes": {
+        "R0": "BLD-000046_R0",
+        "R1": "BLD-000046_R1",
+        "R2": "BLD-000046_R2"
+      },
+      "name": "Small Farmhouse",
+      "runtime": "assets/runtime/buildings/Early_Agriculture_005.glb",
+      "status": "resolved"
+    },
+    "BLD-000047": {
+      "lod_nodes": {
+        "R0": "BLD-000047_R0",
+        "R1": "BLD-000047_R1",
+        "R2": "BLD-000047_R2"
+      },
+      "name": "Field Boundary Fence",
+      "runtime": "assets/runtime/buildings/Early_Agriculture_005.glb",
+      "status": "resolved"
+    },
+    "BLD-000048": {
+      "lod_nodes": {
+        "R0": "BLD-000048_R0",
+        "R1": "BLD-000048_R1",
+        "R2": "BLD-000048_R2"
+      },
+      "name": "Terrace Retaining Wall",
+      "runtime": "assets/runtime/buildings/Early_Agriculture_005.glb",
+      "status": "resolved"
+    },
+    "BLD-000049": {
+      "lod_nodes": {
+        "R0": "BLD-000049_R0",
+        "R1": "BLD-000049_R1",
+        "R2": "BLD-000049_R2"
+      },
+      "name": "Orchard Care Shelter",
+      "runtime": "assets/runtime/buildings/Early_Agriculture_005.glb",
+      "status": "resolved"
+    },
+    "BLD-000050": {
+      "lod_nodes": {
+        "R0": "BLD-000050_R0",
+        "R1": "BLD-000050_R1",
+        "R2": "BLD-000050_R2"
+      },
+      "name": "Primitive Nursery Bed",
+      "runtime": "assets/runtime/buildings/Early_Agriculture_005.glb",
+      "status": "resolved"
+    },
+    "BLD-000051": {
+      "lod_nodes": {
+        "R0": "BLD-000051_R0",
+        "R1": "BLD-000051_R1",
+        "R2": "BLD-000051_R2"
+      },
+      "name": "Woven Animal Pen",
+      "runtime": "assets/runtime/buildings/Early_Livestock_006.glb",
+      "status": "resolved"
+    },
+    "BLD-000052": {
+      "lod_nodes": {
+        "R0": "BLD-000052_R0",
+        "R1": "BLD-000052_R1",
+        "R2": "BLD-000052_R2"
+      },
+      "name": "Goat Shelter",
+      "runtime": "assets/runtime/buildings/Early_Livestock_006.glb",
+      "status": "resolved"
+    },
+    "BLD-000053": {
+      "lod_nodes": {
+        "R0": "BLD-000053_R0",
+        "R1": "BLD-000053_R1",
+        "R2": "BLD-000053_R2"
+      },
+      "name": "Sheep Fold",
+      "runtime": "assets/runtime/buildings/Early_Livestock_006.glb",
+      "status": "resolved"
+    },
+    "BLD-000054": {
+      "lod_nodes": {
+        "R0": "BLD-000054_R0",
+        "R1": "BLD-000054_R1",
+        "R2": "BLD-000054_R2"
+      },
+      "name": "Cattle Byre",
+      "runtime": "assets/runtime/buildings/Early_Livestock_006.glb",
+      "status": "resolved"
+    },
+    "BLD-000055": {
+      "lod_nodes": {
+        "R0": "BLD-000055_R0",
+        "R1": "BLD-000055_R1",
+        "R2": "BLD-000055_R2"
+      },
+      "name": "Pig Enclosure",
+      "runtime": "assets/runtime/buildings/Early_Livestock_006.glb",
+      "status": "resolved"
+    },
+    "BLD-000056": {
+      "lod_nodes": {
+        "R0": "BLD-000056_R0",
+        "R1": "BLD-000056_R1",
+        "R2": "BLD-000056_R2"
+      },
+      "name": "Poultry Coop",
+      "runtime": "assets/runtime/buildings/Early_Livestock_006.glb",
+      "status": "resolved"
+    },
+    "BLD-000057": {
+      "lod_nodes": {
+        "R0": "BLD-000057_R0",
+        "R1": "BLD-000057_R1",
+        "R2": "BLD-000057_R2"
+      },
+      "name": "Fodder Drying Rack",
+      "runtime": "assets/runtime/buildings/Early_Livestock_006.glb",
+      "status": "resolved"
+    },
+    "BLD-000058": {
+      "lod_nodes": {
+        "R0": "BLD-000058_R0",
+        "R1": "BLD-000058_R1",
+        "R2": "BLD-000058_R2"
+      },
+      "name": "Hay Barn",
+      "runtime": "assets/runtime/buildings/Early_Livestock_006.glb",
+      "status": "resolved"
+    },
+    "BLD-000059": {
+      "lod_nodes": {
+        "R0": "BLD-000059_R0",
+        "R1": "BLD-000059_R1",
+        "R2": "BLD-000059_R2"
+      },
+      "name": "Animal Watering Trough",
+      "runtime": "assets/runtime/buildings/Early_Livestock_006.glb",
+      "status": "resolved"
+    },
+    "BLD-000060": {
+      "lod_nodes": {
+        "R0": "BLD-000060_R0",
+        "R1": "BLD-000060_R1",
+        "R2": "BLD-000060_R2"
+      },
+      "name": "Primitive Milking Shed",
+      "runtime": "assets/runtime/buildings/Early_Livestock_006.glb",
+      "status": "resolved"
+    },
+    "BLD-000061": {
+      "lod_nodes": {
+        "R0": "BLD-000061_R0",
+        "R1": "BLD-000061_R1",
+        "R2": "BLD-000061_R2"
+      },
+      "name": "Riverbank Fishing Shelter",
+      "runtime": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "status": "resolved"
+    },
+    "BLD-000062": {
+      "lod_nodes": {
+        "R0": "BLD-000062_R0",
+        "R1": "BLD-000062_R1",
+        "R2": "BLD-000062_R2"
+      },
+      "name": "Net-Drying Frame",
+      "runtime": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "status": "resolved"
+    },
+    "BLD-000063": {
+      "lod_nodes": {
+        "R0": "BLD-000063_R0",
+        "R1": "BLD-000063_R1",
+        "R2": "BLD-000063_R2"
+      },
+      "name": "Fish Smoking Hut",
+      "runtime": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "status": "resolved"
+    },
+    "BLD-000064": {
+      "lod_nodes": {
+        "R0": "BLD-000064_R0",
+        "R1": "BLD-000064_R1",
+        "R2": "BLD-000064_R2"
+      },
+      "name": "Fish Drying Platform",
+      "runtime": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "status": "resolved"
+    },
+    "BLD-000065": {
+      "lod_nodes": {
+        "R0": "BLD-000065_R0",
+        "R1": "BLD-000065_R1",
+        "R2": "BLD-000065_R2"
+      },
+      "name": "Small Fishing Jetty",
+      "runtime": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "status": "resolved"
+    },
+    "BLD-000066": {
+      "lod_nodes": {
+        "R0": "BLD-000066_R0",
+        "R1": "BLD-000066_R1",
+        "R2": "BLD-000066_R2"
+      },
+      "name": "Reed Fishing Weir",
+      "runtime": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "status": "resolved"
+    },
+    "BLD-000067": {
+      "lod_nodes": {
+        "R0": "BLD-000067_R0",
+        "R1": "BLD-000067_R1",
+        "R2": "BLD-000067_R2"
+      },
+      "name": "Canoe Landing",
+      "runtime": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "status": "resolved"
+    },
+    "BLD-000068": {
+      "lod_nodes": {
+        "R0": "BLD-000068_R0",
+        "R1": "BLD-000068_R1",
+        "R2": "BLD-000068_R2"
+      },
+      "name": "Shellfish Gathering Station",
+      "runtime": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "status": "resolved"
+    },
+    "BLD-000069": {
+      "lod_nodes": {
+        "R0": "BLD-000069_R0",
+        "R1": "BLD-000069_R1",
+        "R2": "BLD-000069_R2"
+      },
+      "name": "Earthen Fish Pond",
+      "runtime": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "status": "resolved"
+    },
+    "BLD-000070": {
+      "lod_nodes": {
+        "R0": "BLD-000070_R0",
+        "R1": "BLD-000070_R1",
+        "R2": "BLD-000070_R2"
+      },
+      "name": "Fishing Gear Workshop",
+      "runtime": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "status": "resolved"
+    },
+    "BLD-000071": {
+      "lod_nodes": {
+        "R0": "BLD-000071_R0",
+        "R1": "BLD-000071_R1",
+        "R2": "BLD-000071_R2"
+      },
+      "name": "Hand-Dug Irrigation Ditch",
+      "runtime": "assets/runtime/buildings/Early_Water_008.glb",
+      "status": "resolved"
+    },
+    "BLD-000072": {
+      "lod_nodes": {
+        "R0": "BLD-000072_R0",
+        "R1": "BLD-000072_R1",
+        "R2": "BLD-000072_R2"
+      },
+      "name": "Stone-Lined Irrigation Canal",
+      "runtime": "assets/runtime/buildings/Early_Water_008.glb",
+      "status": "resolved"
+    },
+    "BLD-000073": {
+      "lod_nodes": {
+        "R0": "BLD-000073_R0",
+        "R1": "BLD-000073_R1",
+        "R2": "BLD-000073_R2"
+      },
+      "name": "Small Earthen Reservoir",
+      "runtime": "assets/runtime/buildings/Early_Water_008.glb",
+      "status": "resolved"
+    },
+    "BLD-000074": {
+      "lod_nodes": {
+        "R0": "BLD-000074_R0",
+        "R1": "BLD-000074_R1",
+        "R2": "BLD-000074_R2"
+      },
+      "name": "Primitive Water-Lifting Station",
+      "runtime": "assets/runtime/buildings/Early_Water_008.glb",
+      "status": "resolved"
+    },
+    "BLD-000075": {
+      "lod_nodes": {
+        "R0": "BLD-000075_R0",
+        "R1": "BLD-000075_R1",
+        "R2": "BLD-000075_R2"
+      },
+      "name": "Grain Grinding Hut",
+      "runtime": "assets/runtime/buildings/Early_Water_008.glb",
+      "status": "resolved"
+    },
+    "BLD-000076": {
+      "lod_nodes": {
+        "R0": "BLD-000076_R0",
+        "R1": "BLD-000076_R1",
+        "R2": "BLD-000076_R2"
+      },
+      "name": "Hand-Press Oil Workshop",
+      "runtime": "assets/runtime/buildings/Early_Water_008.glb",
+      "status": "resolved"
+    },
+    "BLD-000077": {
+      "lod_nodes": {
+        "R0": "BLD-000077_R0",
+        "R1": "BLD-000077_R1",
+        "R2": "BLD-000077_R2"
+      },
+      "name": "Fermentation House",
+      "runtime": "assets/runtime/buildings/Early_Water_008.glb",
+      "status": "resolved"
+    },
+    "BLD-000078": {
+      "lod_nodes": {
+        "R0": "BLD-000078_R0",
+        "R1": "BLD-000078_R1",
+        "R2": "BLD-000078_R2"
+      },
+      "name": "Community Bread Oven",
+      "runtime": "assets/runtime/buildings/Early_Water_008.glb",
+      "status": "resolved"
+    },
+    "BLD-000079": {
+      "lod_nodes": {
+        "R0": "BLD-000079_R0",
+        "R1": "BLD-000079_R1",
+        "R2": "BLD-000079_R2"
+      },
+      "name": "Root Crop Storage Cellar",
+      "runtime": "assets/runtime/buildings/Early_Water_008.glb",
+      "status": "resolved"
+    },
+    "BLD-000080": {
+      "lod_nodes": {
+        "R0": "BLD-000080_R0",
+        "R1": "BLD-000080_R1",
+        "R2": "BLD-000080_R2"
+      },
+      "name": "Water Distribution Cistern",
+      "runtime": "assets/runtime/buildings/Early_Water_008.glb",
+      "status": "resolved"
+    },
+    "BLD-000081": {
+      "lod_nodes": {
+        "R0": "BLD-000081_R0",
+        "R1": "BLD-000081_R1",
+        "R2": "BLD-000081_R2"
+      },
+      "name": "Primitive Butcher’s Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "status": "resolved"
+    },
+    "BLD-000082": {
+      "lod_nodes": {
+        "R0": "BLD-000082_R0",
+        "R1": "BLD-000082_R1",
+        "R2": "BLD-000082_R2"
+      },
+      "name": "Butcher’s Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "status": "resolved"
+    },
+    "BLD-000083": {
+      "lod_nodes": {
+        "R0": "BLD-000083_R0",
+        "R1": "BLD-000083_R1",
+        "R2": "BLD-000083_R2"
+      },
+      "name": "Slaughter Yard",
+      "runtime": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "status": "resolved"
+    },
+    "BLD-000084": {
+      "lod_nodes": {
+        "R0": "BLD-000084_R0",
+        "R1": "BLD-000084_R1",
+        "R2": "BLD-000084_R2"
+      },
+      "name": "Slaughterhouse",
+      "runtime": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "status": "resolved"
+    },
+    "BLD-000085": {
+      "lod_nodes": {
+        "R0": "BLD-000085_R0",
+        "R1": "BLD-000085_R1",
+        "R2": "BLD-000085_R2"
+      },
+      "name": "Smoke-Curing Hut",
+      "runtime": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "status": "resolved"
+    },
+    "BLD-000086": {
+      "lod_nodes": {
+        "R0": "BLD-000086_R0",
+        "R1": "BLD-000086_R1",
+        "R2": "BLD-000086_R2"
+      },
+      "name": "Meat Drying Racks",
+      "runtime": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "status": "resolved"
+    },
+    "BLD-000087": {
+      "lod_nodes": {
+        "R0": "BLD-000087_R0",
+        "R1": "BLD-000087_R1",
+        "R2": "BLD-000087_R2"
+      },
+      "name": "Fat-Rendering Hut",
+      "runtime": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "status": "resolved"
+    },
+    "BLD-000088": {
+      "lod_nodes": {
+        "R0": "BLD-000088_R0",
+        "R1": "BLD-000088_R1",
+        "R2": "BLD-000088_R2"
+      },
+      "name": "Bone Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "status": "resolved"
+    },
+    "BLD-000089": {
+      "lod_nodes": {
+        "R0": "BLD-000089_R0",
+        "R1": "BLD-000089_R1",
+        "R2": "BLD-000089_R2"
+      },
+      "name": "Horn Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "status": "resolved"
+    },
+    "BLD-000090": {
+      "lod_nodes": {
+        "R0": "BLD-000090_R0",
+        "R1": "BLD-000090_R1",
+        "R2": "BLD-000090_R2"
+      },
+      "name": "Glue-Making Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "status": "resolved"
+    },
+    "BLD-000091": {
+      "lod_nodes": {
+        "R0": "BLD-000091_R0",
+        "R1": "BLD-000091_R1",
+        "R2": "BLD-000091_R2"
+      },
+      "name": "Hide Scraping Shelter",
+      "runtime": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "status": "resolved"
+    },
+    "BLD-000092": {
+      "lod_nodes": {
+        "R0": "BLD-000092_R0",
+        "R1": "BLD-000092_R1",
+        "R2": "BLD-000092_R2"
+      },
+      "name": "Hide Curing Shed",
+      "runtime": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "status": "resolved"
+    },
+    "BLD-000093": {
+      "lod_nodes": {
+        "R0": "BLD-000093_R0",
+        "R1": "BLD-000093_R1",
+        "R2": "BLD-000093_R2"
+      },
+      "name": "Primitive Tannery",
+      "runtime": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "status": "resolved"
+    },
+    "BLD-000094": {
+      "lod_nodes": {
+        "R0": "BLD-000094_R0",
+        "R1": "BLD-000094_R1",
+        "R2": "BLD-000094_R2"
+      },
+      "name": "Vegetable Tannery",
+      "runtime": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "status": "resolved"
+    },
+    "BLD-000095": {
+      "lod_nodes": {
+        "R0": "BLD-000095_R0",
+        "R1": "BLD-000095_R1",
+        "R2": "BLD-000095_R2"
+      },
+      "name": "Leatherworking Workshop",
+      "runtime": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "status": "resolved"
+    },
+    "BLD-000096": {
+      "lod_nodes": {
+        "R0": "BLD-000096_R0",
+        "R1": "BLD-000096_R1",
+        "R2": "BLD-000096_R2"
+      },
+      "name": "Fur-Processing Hut",
+      "runtime": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "status": "resolved"
+    },
+    "BLD-000097": {
+      "lod_nodes": {
+        "R0": "BLD-000097_R0",
+        "R1": "BLD-000097_R1",
+        "R2": "BLD-000097_R2"
+      },
+      "name": "Wool Washing Station",
+      "runtime": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "status": "resolved"
+    },
+    "BLD-000098": {
+      "lod_nodes": {
+        "R0": "BLD-000098_R0",
+        "R1": "BLD-000098_R1",
+        "R2": "BLD-000098_R2"
+      },
+      "name": "Wool Carding Workshop",
+      "runtime": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "status": "resolved"
+    },
+    "BLD-000099": {
+      "lod_nodes": {
+        "R0": "BLD-000099_R0",
+        "R1": "BLD-000099_R1",
+        "R2": "BLD-000099_R2"
+      },
+      "name": "Spinning Hut",
+      "runtime": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

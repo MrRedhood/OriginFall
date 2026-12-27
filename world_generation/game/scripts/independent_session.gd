@@ -105,14 +105,14 @@ func _bind_site_clearance(ecology)->void:
 	# An invalid bounds manifest blocks placements but never disables unrelated resource gathering.
 	construction.require_site_clearance(Callable(site_clearance,"assess"))
 
-func clear_site_obstruction(ecology,definition_id:String,site_lat:float,site_lon:float,source_id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+func clear_site_obstruction(ecology,definition_id:String,site_lat:float,site_lon:float,source_id:String,actor_lat:float,actor_lon:float,day:int,orientation_deg:Variant=0)->Dictionary:
 	# The preview dispatcher supplies its trusted current player/viewpoint coordinates
 	# and game day. Never accept a caller-supplied fake candidate or inventory amount.
 	if not ensure_gathering(ecology) or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):
 		return {"ok":false,"reason":"Wait for the authoritative plant and workshop boundary"}
 	if source_id.is_empty() or source_id.length()>160:
 		return {"ok":false,"reason":"Invalid obstruction identity"}
-	var site:Dictionary=construction.assess(definition_id,site_lat,site_lon,day,TECHS,ERA)
+	var site:Dictionary=construction.assess(definition_id,site_lat,site_lon,day,TECHS,ERA,orientation_deg)
 	if str(site.get("reason",""))!="vegetation_clearance_required":
 		return {"ok":false,"reason":"Current proposed site does not have an eligible clearance assessment; resolve other blockers first"}
 	for obstruction in site.get("vegetation",{}).get("obstructions",[]):

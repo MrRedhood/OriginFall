@@ -1,0 +1,69 @@
+{
+  "packs": {
+    "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb": {
+      "manifest": "assets/qa/late_era_exterior_buildings_002_manifest.json",
+      "node_evidence": "assets/qa/late_era_exterior_buildings_002_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/late_era_exteriors_status.md"
+    },
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_003_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_003_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    }
+  },
+  "records": {
+    "BLD-006831": {
+      "lod_nodes": {
+        "R0": "BLD-006831_R0",
+        "R1": "BLD-006831_R1",
+        "R2": "BLD-006831_R2"
+      },
+      "name": "AI research institute exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006851": {
+      "lod_nodes": {
+        "R0": "BLD-006851_R0",
+        "R1": "BLD-006851_R1",
+        "R2": "BLD-006851_R2"
+      },
+      "name": "Census and civil registry exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006861": {
+      "lod_nodes": {
+        "R0": "BLD-006861_R0",
+        "R1": "BLD-006861_R1",
+        "R2": "BLD-006861_R2"
+      },
+      "name": "Civic courthouse exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006871": {
+      "lod_nodes": {
+        "R0": "BLD-006871_R0",
+        "R1": "BLD-006871_R1",
+        "R2": "BLD-006871_R2"
+      },
+      "name": "Disaster coordination center exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006876": {
+      "lod_nodes": {
+        "R0": "BLD-006876_R0",
+        "R1": "BLD-006876_R1",
+        "R2": "BLD-006876_R2"
+      },
+      "name": "Planetary governance forum",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

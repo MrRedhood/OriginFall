@@ -50,9 +50,9 @@ func _test()->void:
 	var cat:Dictionary=s.visual_catalog();var snap:Dictionary=s.render_snapshot(lat,lon,420,48)
 	expect(cat.ok and cat.version==1 and cat.world_seed==str(w.world_seed) and cat.definitions.size()==95,"read-only versioned catalog")
 	expect(snap.ok and snap.rows.size()==1 and snap.rows[0].id==id and snap.rows[0].definition_id=="BLD-000001","actual stable projected ID")
-	expect(key_set(snap.rows[0])==["condition","definition_id","distance_m","id","position","status"],"only approved snapshot primitives")
+	expect(key_set(snap.rows[0])==["condition","definition_id","distance_m","id","orientation_deg","position","status"],"only approved snapshot primitives")
 	var rows:Array=c.building_view_rows()
-	expect(key_set(rows[0])==["condition","definition_id","height_m","id","lat","lon","status"],"owner projection excludes receipt/history/materials")
+	expect(key_set(rows[0])==["condition","definition_id","height_m","id","lat","lon","orientation_deg","status"],"owner projection excludes receipt/history/materials")
 	rows[0].condition=-999;rows[0].id="forged"
 	cat.definitions[0].mesh_roles.near="forged";snap.rows[0].position[0]=99999
 	expect(c.snapshot()==before and p.snapshot()==before_stock,"external projection mutations cannot affect owners")

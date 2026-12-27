@@ -1,5 +1,5 @@
 {
-  "recipe_count": 457,
+  "recipe_count": 461,
   "unique_products": 332,
   "required_external_stock_ids": [
     "aetherstone",
@@ -70,6 +70,7 @@
     "cotton_boll",
     "cow_milk",
     "cowpea_seed",
+    "crabapple",
     "cucumber",
     "cultivated_apple",
     "cumin_seed",
@@ -204,6 +205,7 @@
     "river_gravel",
     "river_sand",
     "robusta_coffee_bean",
+    "rose_hip",
     "rosemary_leaf",
     "rye",
     "rye_grain",

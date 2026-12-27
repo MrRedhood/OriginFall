@@ -1,0 +1,159 @@
+{
+  "packs": {
+    "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb": {
+      "manifest": "assets/qa/priority_civic_utilities_009_manifest.json",
+      "node_evidence": "assets/qa/priority_civic_utilities_009_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/priority_commercial_status_009_010.md"
+    },
+    "assets/runtime/buildings/priority/Priority_Fibre_Plots_010.glb": {
+      "manifest": "assets/qa/priority_fibre_plots_010_manifest.json",
+      "node_evidence": "assets/qa/priority_fibre_plots_010_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/priority_commercial_status_009_010.md"
+    }
+  },
+  "records": {
+    "PBL-000200": {
+      "lod_nodes": {
+        "R0": "PBL-000200_R0",
+        "R1": "PBL-000200_R1",
+        "R2": "PBL-000200_R2"
+      },
+      "name": "African and regional food restaurant",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000201": {
+      "lod_nodes": {
+        "R0": "PBL-000201_R0",
+        "R1": "PBL-000201_R1",
+        "R2": "PBL-000201_R2"
+      },
+      "name": "Cattle barn with feed lane",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000202": {
+      "lod_nodes": {
+        "R0": "PBL-000202_R0",
+        "R1": "PBL-000202_R1",
+        "R2": "PBL-000202_R2"
+      },
+      "name": "Goat shed and climbing enrichment",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000203": {
+      "lod_nodes": {
+        "R0": "PBL-000203_R0",
+        "R1": "PBL-000203_R1",
+        "R2": "PBL-000203_R2"
+      },
+      "name": "Buffalo shade and bathing pond",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000204": {
+      "lod_nodes": {
+        "R0": "PBL-000204_R0",
+        "R1": "PBL-000204_R1",
+        "R2": "PBL-000204_R2"
+      },
+      "name": "Fictional draft-animal care and breeding barn",
+      "runtime": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+      "status": "resolved"
+    },
+    "PBL-000205": {
+      "lod_nodes": {
+        "R0": "PBL-000205_R0",
+        "R1": "PBL-000205_R1",
+        "R2": "PBL-000205_R2"
+      },
+      "name": "Mulberry plantation field",
+      "runtime": "assets/runtime/buildings/priority/Priority_Fibre_Plots_010.glb",
+      "status": "resolved"
+    },
+    "PBL-000206": {
+      "lod_nodes": {
+        "R0": "PBL-000206_R0",
+        "R1": "PBL-000206_R1",
+        "R2": "PBL-000206_R2"
+      },
+      "name": "Tussar host tree grove",
+      "runtime": "assets/runtime/buildings/priority/Priority_Fibre_Plots_010.glb",
+      "status": "resolved"
+    },
+    "PBL-000207": {
+      "lod_nodes": {
+        "R0": "PBL-000207_R0",
+        "R1": "PBL-000207_R1",
+        "R2": "PBL-000207_R2"
+      },
+      "name": "Eri castor host plantation",
+      "runtime": "assets/runtime/buildings/priority/Priority_Fibre_Plots_010.glb",
+      "status": "resolved"
+    },
+    "PBL-000208": {
+      "lod_nodes": {
+        "R0": "PBL-000208_R0",
+        "R1": "PBL-000208_R1",
+        "R2": "PBL-000208_R2"
+      },
+      "name": "Cotton crop field module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Fibre_Plots_010.glb",
+      "status": "resolved"
+    },
+    "PBL-000209": {
+      "lod_nodes": {
+        "R0": "PBL-000209_R0",
+        "R1": "PBL-000209_R1",
+        "R2": "PBL-000209_R2"
+      },
+      "name": "Flax fibre field module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Fibre_Plots_010.glb",
+      "status": "resolved"
+    },
+    "PBL-000210": {
+      "lod_nodes": {
+        "R0": "PBL-000210_R0",
+        "R1": "PBL-000210_R1",
+        "R2": "PBL-000210_R2"
+      },
+      "name": "Jute waterlogged field module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Fibre_Plots_010.glb",
+      "status": "resolved"
+    },
+    "PBL-000211": {
+      "lod_nodes": {
+        "R0": "PBL-000211_R0",
+        "R1": "PBL-000211_R1",
+        "R2": "PBL-000211_R2"
+      },
+      "name": "Industrial hemp fibre field module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Fibre_Plots_010.glb",
+      "status": "resolved"
+    },
+    "PBL-000212": {
+      "lod_nodes": {
+        "R0": "PBL-000212_R0",
+        "R1": "PBL-000212_R1",
+        "R2": "PBL-000212_R2"
+      },
+      "name": "Sisal plantation module",
+      "runtime": "assets/runtime/buildings/priority/Priority_Fibre_Plots_010.glb",
+      "status": "resolved"
+    },
+    "PBL-000213": {
+      "lod_nodes": {
+        "R0": "PBL-000213_R0",
+        "R1": "PBL-000213_R1",
+        "R2": "PBL-000213_R2"
+      },
+      "name": "Pineapple fibre plantation",
+      "runtime": "assets/runtime/buildings/priority/Priority_Fibre_Plots_010.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

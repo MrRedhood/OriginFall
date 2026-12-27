@@ -1,0 +1,1241 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "LGT-000002": {
+   "id": "LGT-000002",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000002_R0_lit",
+     "LGT-000002_R0_off"
+    ],
+    "R1": [
+     "LGT-000002_R1_lit",
+     "LGT-000002_R1_off"
+    ]
+   },
+   "name": "Branch fire torch — irregular branch torch with tapered flame",
+   "pack": "assets/runtime/lighting/Lighting_Primitive_001.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000004": {
+   "id": "LGT-000004",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000004_R0_lit",
+     "LGT-000004_R0_off"
+    ],
+    "R1": [
+     "LGT-000004_R1_lit",
+     "LGT-000004_R1_off"
+    ]
+   },
+   "name": "Bark-bundle torch — bound bark torch with broad flame",
+   "pack": "assets/runtime/lighting/Lighting_Primitive_001.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000006": {
+   "id": "LGT-000006",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000006_R0_lit",
+     "LGT-000006_R0_off"
+    ],
+    "R1": [
+     "LGT-000006_R1_lit",
+     "LGT-000006_R1_off"
+    ],
+    "R2": [
+     "LGT-000006_R2_lit"
+    ]
+   },
+   "name": "Raised signal bonfire — elevated timber fire mound",
+   "pack": "assets/runtime/lighting/Lighting_Primitive_001.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000007": {
+   "id": "LGT-000007",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000007_R0_lit",
+     "LGT-000007_R0_off"
+    ],
+    "R1": [
+     "LGT-000007_R1_lit",
+     "LGT-000007_R1_off"
+    ]
+   },
+   "name": "Covered ember carrier — portable closed ceramic vessel and subtle glow apertures",
+   "pack": "assets/runtime/lighting/Lighting_Primitive_001.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000008": {
+   "id": "LGT-000008",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000008_R0_lit",
+     "LGT-000008_R0_off"
+    ],
+    "R1": [
+     "LGT-000008_R1_lit",
+     "LGT-000008_R1_off"
+    ]
+   },
+   "name": "Fat-burning stone lamp — low carved stone saucer and wick",
+   "pack": "assets/runtime/lighting/Lighting_Primitive_001.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000009": {
+   "id": "LGT-000009",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000009_R0_lit",
+     "LGT-000009_R0_off"
+    ],
+    "R1": [
+     "LGT-000009_R1_lit",
+     "LGT-000009_R1_off"
+    ]
+   },
+   "name": "Shell oil lamp — scalloped asymmetrical shell with warm wick",
+   "pack": "assets/runtime/lighting/Lighting_Primitive_001.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000011": {
+   "id": "LGT-000011",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000011_R0_lit",
+     "LGT-000011_R0_off"
+    ],
+    "R1": [
+     "LGT-000011_R1_lit",
+     "LGT-000011_R1_off"
+    ],
+    "R2": [
+     "LGT-000011_R2_lit"
+    ]
+   },
+   "name": "Fire basket beacon — open rod cage and pedestal",
+   "pack": "assets/runtime/lighting/Lighting_Primitive_001.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000012": {
+   "id": "LGT-000012",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000012_R0_lit",
+     "LGT-000012_R0_off"
+    ],
+    "R1": [
+     "LGT-000012_R1_lit",
+     "LGT-000012_R1_off"
+    ],
+    "R2": [
+     "LGT-000012_R2_lit"
+    ]
+   },
+   "name": "Ceremonial fire bowl — wide decorated footed bowl",
+   "pack": "assets/runtime/lighting/Lighting_Primitive_001.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000013": {
+   "id": "LGT-000013",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000013_R0_lit",
+     "LGT-000013_R0_off"
+    ],
+    "R1": [
+     "LGT-000013_R1_lit",
+     "LGT-000013_R1_off"
+    ]
+   },
+   "name": "Clay wick lamp — round flattened ceramic reservoir with spout",
+   "pack": "assets/runtime/lighting/Lighting_Primitive_001.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000014": {
+   "id": "LGT-000014",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000014_R0_lit",
+     "LGT-000014_R0_off"
+    ],
+    "R1": [
+     "LGT-000014_R1_lit",
+     "LGT-000014_R1_off"
+    ]
+   },
+   "name": "Bronze oil lamp — elongated patinated handled lamp and nozzle",
+   "pack": "assets/runtime/lighting/Lighting_Primitive_001.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000015": {
+   "id": "LGT-000015",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000015_R0_lit",
+     "LGT-000015_R0_off"
+    ],
+    "R1": [
+     "LGT-000015_R1_lit",
+     "LGT-000015_R1_off"
+    ]
+   },
+   "name": "Hanging pottery lamp — suspended shallow clay bowl with cordage",
+   "pack": "assets/runtime/lighting/Lighting_Classical_002.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000016": {
+   "id": "LGT-000016",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000016_R0_lit",
+     "LGT-000016_R0_off"
+    ],
+    "R1": [
+     "LGT-000016_R1_lit",
+     "LGT-000016_R1_off"
+    ],
+    "R2": [
+     "LGT-000016_R2_lit"
+    ]
+   },
+   "name": "Stone pedestal brazier — broad stone plinth with distinct low glowing coal surface",
+   "pack": "assets/runtime/lighting/Lighting_Classical_002.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000019": {
+   "id": "LGT-000019",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000019_R0_lit",
+     "LGT-000019_R0_off"
+    ],
+    "R1": [
+     "LGT-000019_R1_lit",
+     "LGT-000019_R1_off"
+    ],
+    "R2": [
+     "LGT-000019_R2_lit"
+    ]
+   },
+   "name": "Roadside oil lantern — rough wooden post and small lantern hood",
+   "pack": "assets/runtime/lighting/Lighting_Classical_002.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000021": {
+   "id": "LGT-000021",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000021_R0_lit",
+     "LGT-000021_R0_off"
+    ],
+    "R1": [
+     "LGT-000021_R1_lit",
+     "LGT-000021_R1_off"
+    ],
+    "R2": [
+     "LGT-000021_R2_lit"
+    ]
+   },
+   "name": "Temple exterior flame urn — tall fluted ceramic urn with stone foot and flame",
+   "pack": "assets/runtime/lighting/Lighting_Classical_002.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000022": {
+   "id": "LGT-000022",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000022_R0_lit",
+     "LGT-000022_R0_off"
+    ],
+    "R1": [
+     "LGT-000022_R1_lit",
+     "LGT-000022_R1_off"
+    ],
+    "R2": [
+     "LGT-000022_R2_lit"
+    ]
+   },
+   "name": "Courtyard tripod lamp — three-legged metal stand and flame saucer",
+   "pack": "assets/runtime/lighting/Lighting_Classical_002.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000023": {
+   "id": "LGT-000023",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000023_R0_lit",
+     "LGT-000023_R0_off"
+    ],
+    "R1": [
+     "LGT-000023_R1_lit",
+     "LGT-000023_R1_off"
+    ]
+   },
+   "name": "Covered glass oil lamp — covered rounded amber chamber and short metal housing",
+   "pack": "assets/runtime/lighting/Lighting_Classical_002.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000024": {
+   "id": "LGT-000024",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000024_R0_lit",
+     "LGT-000024_R0_off"
+    ],
+    "R1": [
+     "LGT-000024_R1_lit",
+     "LGT-000024_R1_off"
+    ]
+   },
+   "name": "Signal shutter lantern — closed exterior shutter housing and symbolic directional glow",
+   "pack": "assets/runtime/lighting/Lighting_Classical_002.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000026": {
+   "id": "LGT-000026",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000026_R0_lit",
+     "LGT-000026_R0_off"
+    ],
+    "R1": [
+     "LGT-000026_R1_lit",
+     "LGT-000026_R1_off"
+    ],
+    "R2": [
+     "LGT-000026_R2_lit"
+    ]
+   },
+   "name": "Village gate lantern — wood frame suspended four-pane lantern",
+   "pack": "assets/runtime/lighting/Lighting_Classical_002.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000027": {
+   "id": "LGT-000027",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000027_R0_lit",
+     "LGT-000027_R0_off"
+    ],
+    "R1": [
+     "LGT-000027_R1_lit",
+     "LGT-000027_R1_off"
+    ],
+    "R2": [
+     "LGT-000027_R2_lit"
+    ]
+   },
+   "name": "Hanging street lantern — tapered six-sided metal cage with hood and hook",
+   "pack": "assets/runtime/lighting/Lighting_Classical_002.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000028": {
+   "id": "LGT-000028",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000028_R0_lit",
+     "LGT-000028_R0_off"
+    ],
+    "R1": [
+     "LGT-000028_R1_lit",
+     "LGT-000028_R1_off"
+    ]
+   },
+   "name": "Covered candle lantern — portable rectangular four-pane lantern and carry loop",
+   "pack": "assets/runtime/lighting/Lighting_Classical_002.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000034": {
+   "id": "LGT-000034",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000034_R0_lit",
+     "LGT-000034_R0_off"
+    ],
+    "R1": [
+     "LGT-000034_R1_lit",
+     "LGT-000034_R1_off"
+    ],
+    "R2": [
+     "LGT-000034_R2_lit"
+    ]
+   },
+   "name": "Lighthouse oil lantern — exterior octagonal lighthouse lantern module, not tower",
+   "pack": "assets/runtime/lighting/Lighting_Industrial_003.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000035": {
+   "id": "LGT-000035",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000035_R0_lit",
+     "LGT-000035_R0_off"
+    ],
+    "R1": [
+     "LGT-000035_R1_lit",
+     "LGT-000035_R1_off"
+    ],
+    "R2": [
+     "LGT-000035_R2_lit"
+    ]
+   },
+   "name": "Oil-fed street post — ornate pole carrying historic crowned oil lantern",
+   "pack": "assets/runtime/lighting/Lighting_Industrial_003.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000036": {
+   "id": "LGT-000036",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000036_R0_lit",
+     "LGT-000036_R0_off"
+    ],
+    "R1": [
+     "LGT-000036_R1_lit",
+     "LGT-000036_R1_off"
+    ]
+   },
+   "name": "Reflector wall lantern — wall-mounted shallow circular metal reflector and amber center",
+   "pack": "assets/runtime/lighting/Lighting_Industrial_003.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000037": {
+   "id": "LGT-000037",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000037_R0_lit",
+     "LGT-000037_R0_off"
+    ],
+    "R1": [
+     "LGT-000037_R1_lit",
+     "LGT-000037_R1_off"
+    ],
+    "R2": [
+     "LGT-000037_R2_lit"
+    ]
+   },
+   "name": "Coal-gas streetlamp — cast globe streetlamp on fluted post",
+   "pack": "assets/runtime/lighting/Lighting_Industrial_003.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000038": {
+   "id": "LGT-000038",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000038_R0_lit",
+     "LGT-000038_R0_off"
+    ],
+    "R1": [
+     "LGT-000038_R1_lit",
+     "LGT-000038_R1_off"
+    ]
+   },
+   "name": "Gas wall sconce — small globe sconce on wall plate and curved support",
+   "pack": "assets/runtime/lighting/Lighting_Industrial_003.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000040": {
+   "id": "LGT-000040",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000040_R0_lit",
+     "LGT-000040_R0_off"
+    ],
+    "R1": [
+     "LGT-000040_R1_lit",
+     "LGT-000040_R1_off"
+    ]
+   },
+   "name": "Kerosene hurricane lantern — portable hurricane lamp with glass and side guards",
+   "pack": "assets/runtime/lighting/Lighting_Industrial_003.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000042": {
+   "id": "LGT-000042",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000042_R0_lit",
+     "LGT-000042_R0_off"
+    ],
+    "R1": [
+     "LGT-000042_R1_lit",
+     "LGT-000042_R1_off"
+    ]
+   },
+   "name": "Miner safety lantern — closed framed portable cylinder with protective mesh visual",
+   "pack": "assets/runtime/lighting/Lighting_Industrial_003.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000043": {
+   "id": "LGT-000043",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000043_R0_lit",
+     "LGT-000043_R0_off"
+    ],
+    "R1": [
+     "LGT-000043_R1_lit",
+     "LGT-000043_R1_off"
+    ],
+    "R2": [
+     "LGT-000043_R2_lit"
+    ]
+   },
+   "name": "Early carbon-arc streetlight — high street mast with curved suspended white luminaire",
+   "pack": "assets/runtime/lighting/Lighting_Industrial_003.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000044": {
+   "id": "LGT-000044",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000044_R0_lit",
+     "LGT-000044_R0_off"
+    ],
+    "R1": [
+     "LGT-000044_R1_lit",
+     "LGT-000044_R1_off"
+    ]
+   },
+   "name": "Incandescent porch bulb — small warm bulb under wall-mounted shade",
+   "pack": "assets/runtime/lighting/Lighting_Industrial_003.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000046": {
+   "id": "LGT-000046",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000046_R0_green",
+     "LGT-000046_R0_lit",
+     "LGT-000046_R0_off"
+    ],
+    "R1": [
+     "LGT-000046_R1_green",
+     "LGT-000046_R1_lit",
+     "LGT-000046_R1_off"
+    ],
+    "R2": [
+     "LGT-000046_R2_green",
+     "LGT-000046_R2_lit"
+    ]
+   },
+   "name": "Rail signal lamp — closed trackside visual signal housing and red/green alternate",
+   "pack": "assets/runtime/lighting/Lighting_Industrial_003.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000047": {
+   "id": "LGT-000047",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000047_R0_lit",
+     "LGT-000047_R0_off"
+    ],
+    "R1": [
+     "LGT-000047_R1_lit",
+     "LGT-000047_R1_off"
+    ]
+   },
+   "name": "Factory exterior bulkhead lamp — oval protective cast-cage wall light",
+   "pack": "assets/runtime/lighting/Lighting_Modern_004.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000048": {
+   "id": "LGT-000048",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000048_R0_lit",
+     "LGT-000048_R0_off"
+    ],
+    "R1": [
+     "LGT-000048_R1_lit",
+     "LGT-000048_R1_off"
+    ],
+    "R2": [
+     "LGT-000048_R2_lit"
+    ]
+   },
+   "name": "Early electric harbor beacon — small weathered mast-cap white beacon light module",
+   "pack": "assets/runtime/lighting/Lighting_Modern_004.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000049": {
+   "id": "LGT-000049",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000049_R0_lit",
+     "LGT-000049_R0_off"
+    ],
+    "R1": [
+     "LGT-000049_R1_lit",
+     "LGT-000049_R1_off"
+    ],
+    "R2": [
+     "LGT-000049_R2_lit"
+    ]
+   },
+   "name": "Residential streetlight — warm downward swept neighborhood lamp",
+   "pack": "assets/runtime/lighting/Lighting_Modern_004.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000050": {
+   "id": "LGT-000050",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000050_R0_lit",
+     "LGT-000050_R0_off"
+    ],
+    "R1": [
+     "LGT-000050_R1_lit",
+     "LGT-000050_R1_off"
+    ],
+    "R2": [
+     "LGT-000050_R2_lit"
+    ]
+   },
+   "name": "Highway mast light — tall multihead white-luminaire lighting mast",
+   "pack": "assets/runtime/lighting/Lighting_Modern_004.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000051": {
+   "id": "LGT-000051",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000051_R0_lit",
+     "LGT-000051_R0_off"
+    ],
+    "R1": [
+     "LGT-000051_R1_lit",
+     "LGT-000051_R1_off"
+    ],
+    "R2": [
+     "LGT-000051_R2_lit"
+    ]
+   },
+   "name": "LED streetlight — flat cutoff LED head on narrow cantilever post",
+   "pack": "assets/runtime/lighting/Lighting_Modern_004.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000052": {
+   "id": "LGT-000052",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000052_R0_lit",
+     "LGT-000052_R0_off"
+    ],
+    "R1": [
+     "LGT-000052_R1_lit",
+     "LGT-000052_R1_off"
+    ],
+    "R2": [
+     "LGT-000052_R2_lit"
+    ]
+   },
+   "name": "Solar streetlight — angled panel silhouette and compact off-grid lamp",
+   "pack": "assets/runtime/lighting/Lighting_Modern_004.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000054": {
+   "id": "LGT-000054",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000054_R0_lit",
+     "LGT-000054_R0_off"
+    ],
+    "R1": [
+     "LGT-000054_R1_lit",
+     "LGT-000054_R1_off"
+    ],
+    "R2": [
+     "LGT-000054_R2_lit"
+    ]
+   },
+   "name": "Pedestrian crossing beacon — compact amber round safety-marker exterior on striped post",
+   "pack": "assets/runtime/lighting/Lighting_Modern_004.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000055": {
+   "id": "LGT-000055",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000055_R0_amber",
+     "LGT-000055_R0_green",
+     "LGT-000055_R0_lit",
+     "LGT-000055_R0_off"
+    ],
+    "R1": [
+     "LGT-000055_R1_amber",
+     "LGT-000055_R1_green",
+     "LGT-000055_R1_lit",
+     "LGT-000055_R1_off"
+    ],
+    "R2": [
+     "LGT-000055_R2_amber",
+     "LGT-000055_R2_green",
+     "LGT-000055_R2_lit"
+    ]
+   },
+   "name": "Traffic signal head — three separate visored red amber green exterior lenses",
+   "pack": "assets/runtime/lighting/Lighting_Modern_004.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000057": {
+   "id": "LGT-000057",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000057_R0_lit",
+     "LGT-000057_R0_off"
+    ],
+    "R1": [
+     "LGT-000057_R1_lit",
+     "LGT-000057_R1_off"
+    ]
+   },
+   "name": "Bridge railing light — compact horizontal weatherproof linear rail fixture",
+   "pack": "assets/runtime/lighting/Lighting_Modern_004.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000058": {
+   "id": "LGT-000058",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000058_R0_lit",
+     "LGT-000058_R0_off"
+    ],
+    "R1": [
+     "LGT-000058_R1_lit",
+     "LGT-000058_R1_off"
+    ]
+   },
+   "name": "Park bollard lamp — short cylindrical outdoor diffuse lamp with cap",
+   "pack": "assets/runtime/lighting/Lighting_Modern_004.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000062": {
+   "id": "LGT-000062",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000062_R0_lit",
+     "LGT-000062_R0_off",
+     "LGT-000062_R0_white"
+    ],
+    "R1": [
+     "LGT-000062_R1_lit",
+     "LGT-000062_R1_off",
+     "LGT-000062_R1_white"
+    ],
+    "R2": [
+     "LGT-000062_R2_lit",
+     "LGT-000062_R2_white"
+    ]
+   },
+   "name": "Airport taxiway edge light — raised enclosed blue ground marker, alternate white visual",
+   "pack": "assets/runtime/lighting/Lighting_Exterior_005.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000065": {
+   "id": "LGT-000065",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000065_R0_lit",
+     "LGT-000065_R0_off"
+    ],
+    "R1": [
+     "LGT-000065_R1_lit",
+     "LGT-000065_R1_off"
+    ]
+   },
+   "name": "Emergency exit exterior lamp — closed green exterior light panel with neutral pictogram",
+   "pack": "assets/runtime/lighting/Lighting_Exterior_005.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000066": {
+   "id": "LGT-000066",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000066_R0_lit",
+     "LGT-000066_R0_off"
+    ],
+    "R1": [
+     "LGT-000066_R1_lit",
+     "LGT-000066_R1_off"
+    ]
+   },
+   "name": "Security motion floodlight — closed twin rectangular lamps and small sensor cover",
+   "pack": "assets/runtime/lighting/Lighting_Exterior_005.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000067": {
+   "id": "LGT-000067",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000067_R0_lit",
+     "LGT-000067_R0_off"
+    ],
+    "R1": [
+     "LGT-000067_R1_lit",
+     "LGT-000067_R1_off"
+    ],
+    "R2": [
+     "LGT-000067_R2_lit"
+    ]
+   },
+   "name": "Stadium exterior floodlight — stadium mast crown with rectangular high-density array",
+   "pack": "assets/runtime/lighting/Lighting_Exterior_005.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000068": {
+   "id": "LGT-000068",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000068_R0_lit",
+     "LGT-000068_R0_off"
+    ],
+    "R1": [
+     "LGT-000068_R1_lit",
+     "LGT-000068_R1_off"
+    ],
+    "R2": [
+     "LGT-000068_R2_lit"
+    ]
+   },
+   "name": "Construction site light tower — mobile closed trailer and telescoping exterior mast lamp",
+   "pack": "assets/runtime/lighting/Lighting_Exterior_005.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000069": {
+   "id": "LGT-000069",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000069_R0_lit",
+     "LGT-000069_R0_off"
+    ],
+    "R1": [
+     "LGT-000069_R1_lit",
+     "LGT-000069_R1_off"
+    ]
+   },
+   "name": "Porch ceiling lamp — shallow circular ceiling-mounted warm diffuser",
+   "pack": "assets/runtime/lighting/Lighting_Exterior_005.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000070": {
+   "id": "LGT-000070",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000070_R0_lit",
+     "LGT-000070_R0_off"
+    ],
+    "R1": [
+     "LGT-000070_R1_lit",
+     "LGT-000070_R1_off"
+    ]
+   },
+   "name": "Doorway wall sconce — slim shielded bowed wall fixture",
+   "pack": "assets/runtime/lighting/Lighting_Exterior_005.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000072": {
+   "id": "LGT-000072",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000072_R0_lit",
+     "LGT-000072_R0_off"
+    ],
+    "R1": [
+     "LGT-000072_R1_lit",
+     "LGT-000072_R1_off"
+    ]
+   },
+   "name": "Garden path marker — small hooded warm stake on garden pathway",
+   "pack": "assets/runtime/lighting/Lighting_Exterior_005.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000073": {
+   "id": "LGT-000073",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000073_R0_lit",
+     "LGT-000073_R0_off"
+    ],
+    "R1": [
+     "LGT-000073_R1_lit",
+     "LGT-000073_R1_off"
+    ],
+    "R2": [
+     "LGT-000073_R2_lit"
+    ]
+   },
+   "name": "Courtyard string lights — drooping outdoor cable and distinct hanging bulb rhythm",
+   "pack": "assets/runtime/lighting/Lighting_Exterior_005.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000079": {
+   "id": "LGT-000079",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000079_R0_lit",
+     "LGT-000079_R0_off",
+     "LGT-000079_R0_red"
+    ],
+    "R1": [
+     "LGT-000079_R1_lit",
+     "LGT-000079_R1_off",
+     "LGT-000079_R1_red"
+    ],
+    "R2": [
+     "LGT-000079_R2_lit",
+     "LGT-000079_R2_red"
+    ]
+   },
+   "name": "Factory warning beacon — compact closed amber dome, optional red visual variant",
+   "pack": "assets/runtime/lighting/Lighting_Exterior_005.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000085": {
+   "id": "LGT-000085",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000085_R0_lit",
+     "LGT-000085_R0_off",
+     "LGT-000085_R0_red"
+    ],
+    "R1": [
+     "LGT-000085_R1_lit",
+     "LGT-000085_R1_off",
+     "LGT-000085_R1_red"
+    ]
+   },
+   "name": "Bicycle front lamp — small exterior lens barrel and handlebar attachment, red alternative",
+   "pack": "assets/runtime/lighting/Lighting_Future_006.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000094": {
+   "id": "LGT-000094",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000094_R0_lit",
+     "LGT-000094_R0_off"
+    ],
+    "R1": [
+     "LGT-000094_R1_lit",
+     "LGT-000094_R1_off"
+    ]
+   },
+   "name": "Submarine external worklamp — closed recessed circular housing with hull mounting plate",
+   "pack": "assets/runtime/lighting/Lighting_Future_006.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000097": {
+   "id": "LGT-000097",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000097_R0_lit",
+     "LGT-000097_R0_off"
+    ],
+    "R1": [
+     "LGT-000097_R1_lit",
+     "LGT-000097_R1_off"
+    ]
+   },
+   "name": "Handheld electric flashlight — long textured handheld shell and front lens",
+   "pack": "assets/runtime/lighting/Lighting_Future_006.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000098": {
+   "id": "LGT-000098",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000098_R0_lit",
+     "LGT-000098_R0_off"
+    ],
+    "R1": [
+     "LGT-000098_R1_lit",
+     "LGT-000098_R1_off"
+    ]
+   },
+   "name": "Rechargeable work lantern — portable cylindrical diffused housing and carry handle",
+   "pack": "assets/runtime/lighting/Lighting_Future_006.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000099": {
+   "id": "LGT-000099",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000099_R0_lit",
+     "LGT-000099_R0_off"
+    ],
+    "R1": [
+     "LGT-000099_R1_lit",
+     "LGT-000099_R1_off"
+    ]
+   },
+   "name": "Rescue searchlight — closed exterior dish and U-shaped movable support",
+   "pack": "assets/runtime/lighting/Lighting_Future_006.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000100": {
+   "id": "LGT-000100",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000100_R0_lit",
+     "LGT-000100_R0_off"
+    ],
+    "R1": [
+     "LGT-000100_R1_lit",
+     "LGT-000100_R1_off"
+    ]
+   },
+   "name": "Underwater dive lamp — short robust sealed-looking lens housing with external hand grip",
+   "pack": "assets/runtime/lighting/Lighting_Future_006.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000102": {
+   "id": "LGT-000102",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000102_R0_lit",
+     "LGT-000102_R0_off"
+    ],
+    "R1": [
+     "LGT-000102_R1_lit",
+     "LGT-000102_R1_off"
+    ],
+    "R2": [
+     "LGT-000102_R2_lit"
+    ]
+   },
+   "name": "Solar-storage road beacon — low recessed solar-style road marker and side light strips",
+   "pack": "assets/runtime/lighting/Lighting_Future_006.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000108": {
+   "id": "LGT-000108",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000108_R0_lit",
+     "LGT-000108_R0_off"
+    ],
+    "R1": [
+     "LGT-000108_R1_lit",
+     "LGT-000108_R1_off"
+    ]
+   },
+   "name": "Holographic-style wayfinding projector — closed plaza plinth and stylized flat emissive graphic",
+   "pack": "assets/runtime/lighting/Lighting_Future_006.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000111": {
+   "id": "LGT-000111",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000111_R0_lit",
+     "LGT-000111_R0_off",
+     "LGT-000111_R0_white"
+    ],
+    "R1": [
+     "LGT-000111_R1_lit",
+     "LGT-000111_R1_off",
+     "LGT-000111_R1_white"
+    ],
+    "R2": [
+     "LGT-000111_R2_lit",
+     "LGT-000111_R2_white"
+    ]
+   },
+   "name": "Mars settlement dust-resistant lamp — sealed exterior double hood mast and amber/white states",
+   "pack": "assets/runtime/lighting/Lighting_Future_006.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000113": {
+   "id": "LGT-000113",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000113_R0_lit",
+     "LGT-000113_R0_off"
+    ],
+    "R1": [
+     "LGT-000113_R1_lit",
+     "LGT-000113_R1_off"
+    ],
+    "R2": [
+     "LGT-000113_R2_lit"
+    ]
+   },
+   "name": "Self-repairing smart lamp concept — segmented futuristic exterior post and panel array",
+   "pack": "assets/runtime/lighting/Lighting_Future_006.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000118": {
+   "id": "LGT-000118",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000118_R0_green",
+     "LGT-000118_R0_lit",
+     "LGT-000118_R0_off",
+     "LGT-000118_R0_red"
+    ],
+    "R1": [
+     "LGT-000118_R1_green",
+     "LGT-000118_R1_lit",
+     "LGT-000118_R1_off",
+     "LGT-000118_R1_red"
+    ],
+    "R2": [
+     "LGT-000118_R2_green",
+     "LGT-000118_R2_lit",
+     "LGT-000118_R2_red"
+    ]
+   },
+   "name": "Floating harbor channel marker — floating sealed buoy exterior with caged color beacon",
+   "pack": "assets/runtime/lighting/Lighting_Final_007.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  },
+  "LGT-000120": {
+   "id": "LGT-000120",
+   "lod_nodes": {
+    "R0": [
+     "LGT-000120_R0_lit",
+     "LGT-000120_R0_off"
+    ],
+    "R1": [
+     "LGT-000120_R1_lit",
+     "LGT-000120_R1_off"
+    ],
+    "R2": [
+     "LGT-000120_R2_lit"
+    ]
+   },
+   "name": "Offworld rover path beacon — short faceted dust-sealed exterior trail marker",
+   "pack": "assets/runtime/lighting/Lighting_Final_007.glb",
+   "source_status": "docs/assets/lighting_status.md",
+   "source_status_git_blob": "aa56baf146cb708b372790a1a81629dfdfcb9110",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

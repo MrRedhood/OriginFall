@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb": {
+      "manifest": "assets/qa/animal_byproduct_workshops_040_manifest.json",
+      "node_evidence": "assets/qa/animal_byproduct_workshops_040_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Dyeing_Houses_044.glb": {
+      "manifest": "assets/qa/dyeing_houses_044_manifest.json",
+      "node_evidence": "assets/qa/dyeing_houses_044_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb": {
+      "manifest": "assets/qa/fiber_preparation_houses_041_manifest.json",
+      "node_evidence": "assets/qa/fiber_preparation_houses_041_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Spinning_Workshops_042.glb": {
+      "manifest": "assets/qa/spinning_workshops_042_manifest.json",
+      "node_evidence": "assets/qa/spinning_workshops_042_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Textile_Finishing_Works_045.glb": {
+      "manifest": "assets/qa/textile_finishing_works_045_manifest.json",
+      "node_evidence": "assets/qa/textile_finishing_works_045_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Weaving_Halls_043.glb": {
+      "manifest": "assets/qa/weaving_halls_043_manifest.json",
+      "node_evidence": "assets/qa/weaving_halls_043_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Wood_Biomass_Plants_050.glb": {
+      "manifest": "assets/qa/wood_biomass_plants_050_manifest.json",
+      "node_evidence": "assets/qa/wood_biomass_plants_050_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Wood_Cutting_Mills_048.glb": {
+      "manifest": "assets/qa/wood_cutting_mills_048_manifest.json",
+      "node_evidence": "assets/qa/wood_cutting_mills_048_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Wood_Drying_Houses_047.glb": {
+      "manifest": "assets/qa/wood_drying_houses_047_manifest.json",
+      "node_evidence": "assets/qa/wood_drying_houses_047_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Wood_Pressing_Works_049.glb": {
+      "manifest": "assets/qa/wood_pressing_works_049_manifest.json",
+      "node_evidence": "assets/qa/wood_pressing_works_049_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Wood_Sorting_Yards_046.glb": {
+      "manifest": "assets/qa/wood_sorting_yards_046_manifest.json",
+      "node_evidence": "assets/qa/wood_sorting_yards_046_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-000400": {
+      "lod_nodes": {
+        "R0": "BLD-000400_R0",
+        "R1": "BLD-000400_R1",
+        "R2": "BLD-000400_R2"
+      },
+      "name": "Camel Byproduct Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb",
+      "status": "resolved"
+    },
+    "BLD-000401": {
+      "lod_nodes": {
+        "R0": "BLD-000401_R0",
+        "R1": "BLD-000401_R1",
+        "R2": "BLD-000401_R2"
+      },
+      "name": "Flax Fiber Preparation House",
+      "runtime": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "status": "resolved"
+    },
+    "BLD-000402": {
+      "lod_nodes": {
+        "R0": "BLD-000402_R0",
+        "R1": "BLD-000402_R1",
+        "R2": "BLD-000402_R2"
+      },
+      "name": "Hemp Fiber Preparation House",
+      "runtime": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "status": "resolved"
+    },
+    "BLD-000403": {
+      "lod_nodes": {
+        "R0": "BLD-000403_R0",
+        "R1": "BLD-000403_R1",
+        "R2": "BLD-000403_R2"
+      },
+      "name": "Cotton Fiber Preparation House",
+      "runtime": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "status": "resolved"
+    },
+    "BLD-000404": {
+      "lod_nodes": {
+        "R0": "BLD-000404_R0",
+        "R1": "BLD-000404_R1",
+        "R2": "BLD-000404_R2"
+      },
+      "name": "Wool Fiber Preparation House",
+      "runtime": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "status": "resolved"
+    },
+    "BLD-000405": {
+      "lod_nodes": {
+        "R0": "BLD-000405_R0",
+        "R1": "BLD-000405_R1",
+        "R2": "BLD-000405_R2"
+      },
+      "name": "Silk Fiber Preparation House",
+      "runtime": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "status": "resolved"
+    },
+    "BLD-000406": {
+      "lod_nodes": {
+        "R0": "BLD-000406_R0",
+        "R1": "BLD-000406_R1",
+        "R2": "BLD-000406_R2"
+      },
+      "name": "Jute Fiber Preparation House",
+      "runtime": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "status": "resolved"
+    },
+    "BLD-000407": {
+      "lod_nodes": {
+        "R0": "BLD-000407_R0",
+        "R1": "BLD-000407_R1",
+        "R2": "BLD-000407_R2"
+      },
+      "name": "Ramie Fiber Preparation House",
+      "runtime": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "status": "resolved"
+    },
+    "BLD-000408": {
+      "lod_nodes": {
+        "R0": "BLD-000408_R0",
+        "R1": "BLD-000408_R1",
+        "R2": "BLD-000408_R2"
+      },
+      "name": "Nettle Fiber Preparation House",
+      "runtime": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "status": "resolved"
+    },
+    "BLD-000409": {
+      "lod_nodes": {
+        "R0": "BLD-000409_R0",
+        "R1": "BLD-000409_R1",
+        "R2": "BLD-000409_R2"
+      },
+      "name": "Bamboo Fiber Fiber Preparation House",
+      "runtime": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "status": "resolved"
+    },
+    "BLD-000410": {
+      "lod_nodes": {
+        "R0": "BLD-000410_R0",
+        "R1": "BLD-000410_R1",
+        "R2": "BLD-000410_R2"
+      },
+      "name": "Synthetic Fiber Fiber Preparation House",
+      "runtime": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "status": "resolved"
+    },
+    "BLD-000411": {
+      "lod_nodes": {
+        "R0": "BLD-000411_R0",
+        "R1": "BLD-000411_R1",
+        "R2": "BLD-000411_R2"
+      },
+      "name": "Flax Spinning Workshop",
+      "runtime": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "status": "resolved"
+    },
+    "BLD-000412": {
+      "lod_nodes": {
+        "R0": "BLD-000412_R0",
+        "R1": "BLD-000412_R1",
+        "R2": "BLD-000412_R2"
+      },
+      "name": "Hemp Spinning Workshop",
+      "runtime": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "status": "resolved"
+    },
+    "BLD-000413": {
+      "lod_nodes": {
+        "R0": "BLD-000413_R0",
+        "R1": "BLD-000413_R1",
+        "R2": "BLD-000413_R2"
+      },
+      "name": "Cotton Spinning Workshop",
+      "runtime": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "status": "resolved"
+    },
+    "BLD-000414": {
+      "lod_nodes": {
+        "R0": "BLD-000414_R0",
+        "R1": "BLD-000414_R1",
+        "R2": "BLD-000414_R2"
+      },
+      "name": "Wool Spinning Workshop",
+      "runtime": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "status": "resolved"
+    },
+    "BLD-000415": {
+      "lod_nodes": {
+        "R0": "BLD-000415_R0",
+        "R1": "BLD-000415_R1",
+        "R2": "BLD-000415_R2"
+      },
+      "name": "Silk Spinning Workshop",
+      "runtime": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "status": "resolved"
+    },
+    "BLD-000416": {
+      "lod_nodes": {
+        "R0": "BLD-000416_R0",
+        "R1": "BLD-000416_R1",
+        "R2": "BLD-000416_R2"
+      },
+      "name": "Jute Spinning Workshop",
+      "runtime": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "status": "resolved"
+    },
+    "BLD-000417": {
+      "lod_nodes": {
+        "R0": "BLD-000417_R0",
+        "R1": "BLD-000417_R1",
+        "R2": "BLD-000417_R2"
+      },
+      "name": "Ramie Spinning Workshop",
+      "runtime": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "status": "resolved"
+    },
+    "BLD-000418": {
+      "lod_nodes": {
+        "R0": "BLD-000418_R0",
+        "R1": "BLD-000418_R1",
+        "R2": "BLD-000418_R2"
+      },
+      "name": "Nettle Spinning Workshop",
+      "runtime": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "status": "resolved"
+    },
+    "BLD-000419": {
+      "lod_nodes": {
+        "R0": "BLD-000419_R0",
+        "R1": "BLD-000419_R1",
+        "R2": "BLD-000419_R2"
+      },
+      "name": "Bamboo Fiber Spinning Workshop",
+      "runtime": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "status": "resolved"
+    },
+    "BLD-000420": {
+      "lod_nodes": {
+        "R0": "BLD-000420_R0",
+        "R1": "BLD-000420_R1",
+        "R2": "BLD-000420_R2"
+      },
+      "name": "Synthetic Fiber Spinning Workshop",
+      "runtime": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "status": "resolved"
+    },
+    "BLD-000421": {
+      "lod_nodes": {
+        "R0": "BLD-000421_R0",
+        "R1": "BLD-000421_R1",
+        "R2": "BLD-000421_R2"
+      },
+      "name": "Flax Weaving Hall",
+      "runtime": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "status": "resolved"
+    },
+    "BLD-000422": {
+      "lod_nodes": {
+        "R0": "BLD-000422_R0",
+        "R1": "BLD-000422_R1",
+        "R2": "BLD-000422_R2"
+      },
+      "name": "Hemp Weaving Hall",
+      "runtime": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "status": "resolved"
+    },
+    "BLD-000423": {
+      "lod_nodes": {
+        "R0": "BLD-000423_R0",
+        "R1": "BLD-000423_R1",
+        "R2": "BLD-000423_R2"
+      },
+      "name": "Cotton Weaving Hall",
+      "runtime": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "status": "resolved"
+    },
+    "BLD-000424": {
+      "lod_nodes": {
+        "R0": "BLD-000424_R0",
+        "R1": "BLD-000424_R1",
+        "R2": "BLD-000424_R2"
+      },
+      "name": "Wool Weaving Hall",
+      "runtime": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "status": "resolved"
+    },
+    "BLD-000425": {
+      "lod_nodes": {
+        "R0": "BLD-000425_R0",
+        "R1": "BLD-000425_R1",
+        "R2": "BLD-000425_R2"
+      },
+      "name": "Silk Weaving Hall",
+      "runtime": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "status": "resolved"
+    },
+    "BLD-000426": {
+      "lod_nodes": {
+        "R0": "BLD-000426_R0",
+        "R1": "BLD-000426_R1",
+        "R2": "BLD-000426_R2"
+      },
+      "name": "Jute Weaving Hall",
+      "runtime": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "status": "resolved"
+    },
+    "BLD-000427": {
+      "lod_nodes": {
+        "R0": "BLD-000427_R0",
+        "R1": "BLD-000427_R1",
+        "R2": "BLD-000427_R2"
+      },
+      "name": "Ramie Weaving Hall",
+      "runtime": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "status": "resolved"
+    },
+    "BLD-000428": {
+      "lod_nodes": {
+        "R0": "BLD-000428_R0",
+        "R1": "BLD-000428_R1",
+        "R2": "BLD-000428_R2"
+      },
+      "name": "Nettle Weaving Hall",
+      "runtime": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "status": "resolved"
+    },
+    "BLD-000429": {
+      "lod_nodes": {
+        "R0": "BLD-000429_R0",
+        "R1": "BLD-000429_R1",
+        "R2": "BLD-000429_R2"
+      },
+      "name": "Bamboo Fiber Weaving Hall",
+      "runtime": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "status": "resolved"
+    },
+    "BLD-000430": {
+      "lod_nodes": {
+        "R0": "BLD-000430_R0",
+        "R1": "BLD-000430_R1",
+        "R2": "BLD-000430_R2"
+      },
+      "name": "Synthetic Fiber Weaving Hall",
+      "runtime": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "status": "resolved"
+    },
+    "BLD-000431": {
+      "lod_nodes": {
+        "R0": "BLD-000431_R0",
+        "R1": "BLD-000431_R1",
+        "R2": "BLD-000431_R2"
+      },
+      "name": "Flax Dyeing House",
+      "runtime": "assets/runtime/buildings/Dyeing_Houses_044.glb",
+      "status": "resolved"
+    },
+    "BLD-000432": {
+      "lod_nodes": {
+        "R0": "BLD-000432_R0",
+        "R1": "BLD-000432_R1",
+        "R2": "BLD-000432_R2"
+      },
+      "name": "Hemp Dyeing House",
+      "runtime": "assets/runtime/buildings/Dyeing_Houses_044.glb",
+      "status": "resolved"
+    },
+    "BLD-000433": {
+      "lod_nodes": {
+        "R0": "BLD-000433_R0",
+        "R1": "BLD-000433_R1",
+        "R2": "BLD-000433_R2"
+      },
+      "name": "Cotton Dyeing House",
+      "runtime": "assets/runtime/buildings/Dyeing_Houses_044.glb",
+      "status": "resolved"
+    },
+    "BLD-000434": {
+      "lod_nodes": {
+        "R0": "BLD-000434_R0",
+        "R1": "BLD-000434_R1",
+        "R2": "BLD-000434_R2"
+      },
+      "name": "Wool Dyeing House",
+      "runtime": "assets/runtime/buildings/Dyeing_Houses_044.glb",
+      "status": "resolved"
+    },
+    "BLD-000435": {
+      "lod_nodes": {
+        "R0": "BLD-000435_R0",
+        "R1": "BLD-000435_R1",
+        "R2": "BLD-000435_R2"
+      },
+      "name": "Silk Dyeing House",
+      "runtime": "assets/runtime/buildings/Dyeing_Houses_044.glb",
+      "status": "resolved"
+    },
+    "BLD-000436": {
+      "lod_nodes": {
+        "R0": "BLD-000436_R0",
+        "R1": "BLD-000436_R1",
+        "R2": "BLD-000436_R2"
+      },
+      "name": "Jute Dyeing House",
+      "runtime": "assets/runtime/buildings/Dyeing_Houses_044.glb",
+      "status": "resolved"
+    },
+    "BLD-000437": {
+      "lod_nodes": {
+        "R0": "BLD-000437_R0",
+        "R1": "BLD-000437_R1",
+        "R2": "BLD-000437_R2"
+      },
+      "name": "Ramie Dyeing House",
+      "runtime": "assets/runtime/buildings/Dyeing_Houses_044.glb",
+      "status": "resolved"
+    },
+    "BLD-000438": {
+      "lod_nodes": {
+        "R0": "BLD-000438_R0",
+        "R1": "BLD-000438_R1",
+        "R2": "BLD-000438_R2"
+      },
+      "name": "Nettle Dyeing House",
+      "runtime": "assets/runtime/buildings/Dyeing_Houses_044.glb",
+      "status": "resolved"
+    },
+    "BLD-000439": {
+      "lod_nodes": {
+        "R0": "BLD-000439_R0",
+        "R1": "BLD-000439_R1",
+        "R2": "BLD-000439_R2"
+      },
+      "name": "Bamboo Fiber Dyeing House",
+      "runtime": "assets/runtime/buildings/Dyeing_Houses_044.glb",
+      "status": "resolved"
+    },
+    "BLD-000440": {
+      "lod_nodes": {
+        "R0": "BLD-000440_R0",
+        "R1": "BLD-000440_R1",
+        "R2": "BLD-000440_R2"
+      },
+      "name": "Synthetic Fiber Dyeing House",
+      "runtime": "assets/runtime/buildings/Dyeing_Houses_044.glb",
+      "status": "resolved"
+    },
+    "BLD-000441": {
+      "lod_nodes": {
+        "R0": "BLD-000441_R0",
+        "R1": "BLD-000441_R1",
+        "R2": "BLD-000441_R2"
+      },
+      "name": "Flax Textile Finishing Works",
+      "runtime": "assets/runtime/buildings/Textile_Finishing_Works_045.glb",
+      "status": "resolved"
+    },
+    "BLD-000442": {
+      "lod_nodes": {
+        "R0": "BLD-000442_R0",
+        "R1": "BLD-000442_R1",
+        "R2": "BLD-000442_R2"
+      },
+      "name": "Hemp Textile Finishing Works",
+      "runtime": "assets/runtime/buildings/Textile_Finishing_Works_045.glb",
+      "status": "resolved"
+    },
+    "BLD-000443": {
+      "lod_nodes": {
+        "R0": "BLD-000443_R0",
+        "R1": "BLD-000443_R1",
+        "R2": "BLD-000443_R2"
+      },
+      "name": "Cotton Textile Finishing Works",
+      "runtime": "assets/runtime/buildings/Textile_Finishing_Works_045.glb",
+      "status": "resolved"
+    },
+    "BLD-000444": {
+      "lod_nodes": {
+        "R0": "BLD-000444_R0",
+        "R1": "BLD-000444_R1",
+        "R2": "BLD-000444_R2"
+      },
+      "name": "Wool Textile Finishing Works",
+      "runtime": "assets/runtime/buildings/Textile_Finishing_Works_045.glb",
+      "status": "resolved"
+    },
+    "BLD-000445": {
+      "lod_nodes": {
+        "R0": "BLD-000445_R0",
+        "R1": "BLD-000445_R1",
+        "R2": "BLD-000445_R2"
+      },
+      "name": "Silk Textile Finishing Works",
+      "runtime": "assets/runtime/buildings/Textile_Finishing_Works_045.glb",
+      "status": "resolved"
+    },
+    "BLD-000446": {
+      "lod_nodes": {
+        "R0": "BLD-000446_R0",
+        "R1": "BLD-000446_R1",
+        "R2": "BLD-000446_R2"
+      },
+      "name": "Jute Textile Finishing Works",
+      "runtime": "assets/runtime/buildings/Textile_Finishing_Works_045.glb",
+      "status": "resolved"
+    },
+    "BLD-000447": {
+      "lod_nodes": {
+        "R0": "BLD-000447_R0",
+        "R1": "BLD-000447_R1",
+        "R2": "BLD-000447_R2"
+      },
+      "name": "Ramie Textile Finishing Works",
+      "runtime": "assets/runtime/buildings/Textile_Finishing_Works_045.glb",
+      "status": "resolved"
+    },
+    "BLD-000448": {
+      "lod_nodes": {
+        "R0": "BLD-000448_R0",
+        "R1": "BLD-000448_R1",
+        "R2": "BLD-000448_R2"
+      },
+      "name": "Nettle Textile Finishing Works",
+      "runtime": "assets/runtime/buildings/Textile_Finishing_Works_045.glb",
+      "status": "resolved"
+    },
+    "BLD-000449": {
+      "lod_nodes": {
+        "R0": "BLD-000449_R0",
+        "R1": "BLD-000449_R1",
+        "R2": "BLD-000449_R2"
+      },
+      "name": "Bamboo Fiber Textile Finishing Works",
+      "runtime": "assets/runtime/buildings/Textile_Finishing_Works_045.glb",
+      "status": "resolved"
+    },
+    "BLD-000450": {
+      "lod_nodes": {
+        "R0": "BLD-000450_R0",
+        "R1": "BLD-000450_R1",
+        "R2": "BLD-000450_R2"
+      },
+      "name": "Synthetic Fiber Textile Finishing Works",
+      "runtime": "assets/runtime/buildings/Textile_Finishing_Works_045.glb",
+      "status": "resolved"
+    },
+    "BLD-000451": {
+      "lod_nodes": {
+        "R0": "BLD-000451_R0",
+        "R1": "BLD-000451_R1",
+        "R2": "BLD-000451_R2"
+      },
+      "name": "Oak Sorting Yard",
+      "runtime": "assets/runtime/buildings/Wood_Sorting_Yards_046.glb",
+      "status": "resolved"
+    },
+    "BLD-000452": {
+      "lod_nodes": {
+        "R0": "BLD-000452_R0",
+        "R1": "BLD-000452_R1",
+        "R2": "BLD-000452_R2"
+      },
+      "name": "Pine Sorting Yard",
+      "runtime": "assets/runtime/buildings/Wood_Sorting_Yards_046.glb",
+      "status": "resolved"
+    },
+    "BLD-000453": {
+      "lod_nodes": {
+        "R0": "BLD-000453_R0",
+        "R1": "BLD-000453_R1",
+        "R2": "BLD-000453_R2"
+      },
+      "name": "Birch Sorting Yard",
+      "runtime": "assets/runtime/buildings/Wood_Sorting_Yards_046.glb",
+      "status": "resolved"
+    },
+    "BLD-000454": {
+      "lod_nodes": {
+        "R0": "BLD-000454_R0",
+        "R1": "BLD-000454_R1",
+        "R2": "BLD-000454_R2"
+      },
+      "name": "Bamboo Sorting Yard",
+      "runtime": "assets/runtime/buildings/Wood_Sorting_Yards_046.glb",
+      "status": "resolved"
+    },
+    "BLD-000455": {
+      "lod_nodes": {
+        "R0": "BLD-000455_R0",
+        "R1": "BLD-000455_R1",
+        "R2": "BLD-000455_R2"
+      },
+      "name": "Cedar Sorting Yard",
+      "runtime": "assets/runtime/buildings/Wood_Sorting_Yards_046.glb",
+      "status": "resolved"
+    },
+    "BLD-000456": {
+      "lod_nodes": {
+        "R0": "BLD-000456_R0",
+        "R1": "BLD-000456_R1",
+        "R2": "BLD-000456_R2"
+      },
+      "name": "Teak Sorting Yard",
+      "runtime": "assets/runtime/buildings/Wood_Sorting_Yards_046.glb",
+      "status": "resolved"
+    },
+    "BLD-000457": {
+      "lod_nodes": {
+        "R0": "BLD-000457_R0",
+        "R1": "BLD-000457_R1",
+        "R2": "BLD-000457_R2"
+      },
+      "name": "Palm Sorting Yard",
+      "runtime": "assets/runtime/buildings/Wood_Sorting_Yards_046.glb",
+      "status": "resolved"
+    },
+    "BLD-000458": {
+      "lod_nodes": {
+        "R0": "BLD-000458_R0",
+        "R1": "BLD-000458_R1",
+        "R2": "BLD-000458_R2"
+      },
+      "name": "Willow Sorting Yard",
+      "runtime": "assets/runtime/buildings/Wood_Sorting_Yards_046.glb",
+      "status": "resolved"
+    },
+    "BLD-000459": {
+      "lod_nodes": {
+        "R0": "BLD-000459_R0",
+        "R1": "BLD-000459_R1",
+        "R2": "BLD-000459_R2"
+      },
+      "name": "Cork Sorting Yard",
+      "runtime": "assets/runtime/buildings/Wood_Sorting_Yards_046.glb",
+      "status": "resolved"
+    },
+    "BLD-000460": {
+      "lod_nodes": {
+        "R0": "BLD-000460_R0",
+        "R1": "BLD-000460_R1",
+        "R2": "BLD-000460_R2"
+      },
+      "name": "Recycled Wood Sorting Yard",
+      "runtime": "assets/runtime/buildings/Wood_Sorting_Yards_046.glb",
+      "status": "resolved"
+    },
+    "BLD-000461": {
+      "lod_nodes": {
+        "R0": "BLD-000461_R0",
+        "R1": "BLD-000461_R1",
+        "R2": "BLD-000461_R2"
+      },
+      "name": "Oak Drying House",
+      "runtime": "assets/runtime/buildings/Wood_Drying_Houses_047.glb",
+      "status": "resolved"
+    },
+    "BLD-000462": {
+      "lod_nodes": {
+        "R0": "BLD-000462_R0",
+        "R1": "BLD-000462_R1",
+        "R2": "BLD-000462_R2"
+      },
+      "name": "Pine Drying House",
+      "runtime": "assets/runtime/buildings/Wood_Drying_Houses_047.glb",
+      "status": "resolved"
+    },
+    "BLD-000463": {
+      "lod_nodes": {
+        "R0": "BLD-000463_R0",
+        "R1": "BLD-000463_R1",
+        "R2": "BLD-000463_R2"
+      },
+      "name": "Birch Drying House",
+      "runtime": "assets/runtime/buildings/Wood_Drying_Houses_047.glb",
+      "status": "resolved"
+    },
+    "BLD-000464": {
+      "lod_nodes": {
+        "R0": "BLD-000464_R0",
+        "R1": "BLD-000464_R1",
+        "R2": "BLD-000464_R2"
+      },
+      "name": "Bamboo Drying House",
+      "runtime": "assets/runtime/buildings/Wood_Drying_Houses_047.glb",
+      "status": "resolved"
+    },
+    "BLD-000465": {
+      "lod_nodes": {
+        "R0": "BLD-000465_R0",
+        "R1": "BLD-000465_R1",
+        "R2": "BLD-000465_R2"
+      },
+      "name": "Cedar Drying House",
+      "runtime": "assets/runtime/buildings/Wood_Drying_Houses_047.glb",
+      "status": "resolved"
+    },
+    "BLD-000466": {
+      "lod_nodes": {
+        "R0": "BLD-000466_R0",
+        "R1": "BLD-000466_R1",
+        "R2": "BLD-000466_R2"
+      },
+      "name": "Teak Drying House",
+      "runtime": "assets/runtime/buildings/Wood_Drying_Houses_047.glb",
+      "status": "resolved"
+    },
+    "BLD-000467": {
+      "lod_nodes": {
+        "R0": "BLD-000467_R0",
+        "R1": "BLD-000467_R1",
+        "R2": "BLD-000467_R2"
+      },
+      "name": "Palm Drying House",
+      "runtime": "assets/runtime/buildings/Wood_Drying_Houses_047.glb",
+      "status": "resolved"
+    },
+    "BLD-000468": {
+      "lod_nodes": {
+        "R0": "BLD-000468_R0",
+        "R1": "BLD-000468_R1",
+        "R2": "BLD-000468_R2"
+      },
+      "name": "Willow Drying House",
+      "runtime": "assets/runtime/buildings/Wood_Drying_Houses_047.glb",
+      "status": "resolved"
+    },
+    "BLD-000469": {
+      "lod_nodes": {
+        "R0": "BLD-000469_R0",
+        "R1": "BLD-000469_R1",
+        "R2": "BLD-000469_R2"
+      },
+      "name": "Cork Drying House",
+      "runtime": "assets/runtime/buildings/Wood_Drying_Houses_047.glb",
+      "status": "resolved"
+    },
+    "BLD-000470": {
+      "lod_nodes": {
+        "R0": "BLD-000470_R0",
+        "R1": "BLD-000470_R1",
+        "R2": "BLD-000470_R2"
+      },
+      "name": "Recycled Wood Drying House",
+      "runtime": "assets/runtime/buildings/Wood_Drying_Houses_047.glb",
+      "status": "resolved"
+    },
+    "BLD-000471": {
+      "lod_nodes": {
+        "R0": "BLD-000471_R0",
+        "R1": "BLD-000471_R1",
+        "R2": "BLD-000471_R2"
+      },
+      "name": "Oak Cutting Mill",
+      "runtime": "assets/runtime/buildings/Wood_Cutting_Mills_048.glb",
+      "status": "resolved"
+    },
+    "BLD-000472": {
+      "lod_nodes": {
+        "R0": "BLD-000472_R0",
+        "R1": "BLD-000472_R1",
+        "R2": "BLD-000472_R2"
+      },
+      "name": "Pine Cutting Mill",
+      "runtime": "assets/runtime/buildings/Wood_Cutting_Mills_048.glb",
+      "status": "resolved"
+    },
+    "BLD-000473": {
+      "lod_nodes": {
+        "R0": "BLD-000473_R0",
+        "R1": "BLD-000473_R1",
+        "R2": "BLD-000473_R2"
+      },
+      "name": "Birch Cutting Mill",
+      "runtime": "assets/runtime/buildings/Wood_Cutting_Mills_048.glb",
+      "status": "resolved"
+    },
+    "BLD-000474": {
+      "lod_nodes": {
+        "R0": "BLD-000474_R0",
+        "R1": "BLD-000474_R1",
+        "R2": "BLD-000474_R2"
+      },
+      "name": "Bamboo Cutting Mill",
+      "runtime": "assets/runtime/buildings/Wood_Cutting_Mills_048.glb",
+      "status": "resolved"
+    },
+    "BLD-000475": {
+      "lod_nodes": {
+        "R0": "BLD-000475_R0",
+        "R1": "BLD-000475_R1",
+        "R2": "BLD-000475_R2"
+      },
+      "name": "Cedar Cutting Mill",
+      "runtime": "assets/runtime/buildings/Wood_Cutting_Mills_048.glb",
+      "status": "resolved"
+    },
+    "BLD-000476": {
+      "lod_nodes": {
+        "R0": "BLD-000476_R0",
+        "R1": "BLD-000476_R1",
+        "R2": "BLD-000476_R2"
+      },
+      "name": "Teak Cutting Mill",
+      "runtime": "assets/runtime/buildings/Wood_Cutting_Mills_048.glb",
+      "status": "resolved"
+    },
+    "BLD-000477": {
+      "lod_nodes": {
+        "R0": "BLD-000477_R0",
+        "R1": "BLD-000477_R1",
+        "R2": "BLD-000477_R2"
+      },
+      "name": "Palm Cutting Mill",
+      "runtime": "assets/runtime/buildings/Wood_Cutting_Mills_048.glb",
+      "status": "resolved"
+    },
+    "BLD-000478": {
+      "lod_nodes": {
+        "R0": "BLD-000478_R0",
+        "R1": "BLD-000478_R1",
+        "R2": "BLD-000478_R2"
+      },
+      "name": "Willow Cutting Mill",
+      "runtime": "assets/runtime/buildings/Wood_Cutting_Mills_048.glb",
+      "status": "resolved"
+    },
+    "BLD-000479": {
+      "lod_nodes": {
+        "R0": "BLD-000479_R0",
+        "R1": "BLD-000479_R1",
+        "R2": "BLD-000479_R2"
+      },
+      "name": "Cork Cutting Mill",
+      "runtime": "assets/runtime/buildings/Wood_Cutting_Mills_048.glb",
+      "status": "resolved"
+    },
+    "BLD-000480": {
+      "lod_nodes": {
+        "R0": "BLD-000480_R0",
+        "R1": "BLD-000480_R1",
+        "R2": "BLD-000480_R2"
+      },
+      "name": "Recycled Wood Cutting Mill",
+      "runtime": "assets/runtime/buildings/Wood_Cutting_Mills_048.glb",
+      "status": "resolved"
+    },
+    "BLD-000481": {
+      "lod_nodes": {
+        "R0": "BLD-000481_R0",
+        "R1": "BLD-000481_R1",
+        "R2": "BLD-000481_R2"
+      },
+      "name": "Oak Pressing Works",
+      "runtime": "assets/runtime/buildings/Wood_Pressing_Works_049.glb",
+      "status": "resolved"
+    },
+    "BLD-000482": {
+      "lod_nodes": {
+        "R0": "BLD-000482_R0",
+        "R1": "BLD-000482_R1",
+        "R2": "BLD-000482_R2"
+      },
+      "name": "Pine Pressing Works",
+      "runtime": "assets/runtime/buildings/Wood_Pressing_Works_049.glb",
+      "status": "resolved"
+    },
+    "BLD-000483": {
+      "lod_nodes": {
+        "R0": "BLD-000483_R0",
+        "R1": "BLD-000483_R1",
+        "R2": "BLD-000483_R2"
+      },
+      "name": "Birch Pressing Works",
+      "runtime": "assets/runtime/buildings/Wood_Pressing_Works_049.glb",
+      "status": "resolved"
+    },
+    "BLD-000484": {
+      "lod_nodes": {
+        "R0": "BLD-000484_R0",
+        "R1": "BLD-000484_R1",
+        "R2": "BLD-000484_R2"
+      },
+      "name": "Bamboo Pressing Works",
+      "runtime": "assets/runtime/buildings/Wood_Pressing_Works_049.glb",
+      "status": "resolved"
+    },
+    "BLD-000485": {
+      "lod_nodes": {
+        "R0": "BLD-000485_R0",
+        "R1": "BLD-000485_R1",
+        "R2": "BLD-000485_R2"
+      },
+      "name": "Cedar Pressing Works",
+      "runtime": "assets/runtime/buildings/Wood_Pressing_Works_049.glb",
+      "status": "resolved"
+    },
+    "BLD-000486": {
+      "lod_nodes": {
+        "R0": "BLD-000486_R0",
+        "R1": "BLD-000486_R1",
+        "R2": "BLD-000486_R2"
+      },
+      "name": "Teak Pressing Works",
+      "runtime": "assets/runtime/buildings/Wood_Pressing_Works_049.glb",
+      "status": "resolved"
+    },
+    "BLD-000487": {
+      "lod_nodes": {
+        "R0": "BLD-000487_R0",
+        "R1": "BLD-000487_R1",
+        "R2": "BLD-000487_R2"
+      },
+      "name": "Palm Pressing Works",
+      "runtime": "assets/runtime/buildings/Wood_Pressing_Works_049.glb",
+      "status": "resolved"
+    },
+    "BLD-000488": {
+      "lod_nodes": {
+        "R0": "BLD-000488_R0",
+        "R1": "BLD-000488_R1",
+        "R2": "BLD-000488_R2"
+      },
+      "name": "Willow Pressing Works",
+      "runtime": "assets/runtime/buildings/Wood_Pressing_Works_049.glb",
+      "status": "resolved"
+    },
+    "BLD-000489": {
+      "lod_nodes": {
+        "R0": "BLD-000489_R0",
+        "R1": "BLD-000489_R1",
+        "R2": "BLD-000489_R2"
+      },
+      "name": "Cork Pressing Works",
+      "runtime": "assets/runtime/buildings/Wood_Pressing_Works_049.glb",
+      "status": "resolved"
+    },
+    "BLD-000490": {
+      "lod_nodes": {
+        "R0": "BLD-000490_R0",
+        "R1": "BLD-000490_R1",
+        "R2": "BLD-000490_R2"
+      },
+      "name": "Recycled Wood Pressing Works",
+      "runtime": "assets/runtime/buildings/Wood_Pressing_Works_049.glb",
+      "status": "resolved"
+    },
+    "BLD-000491": {
+      "lod_nodes": {
+        "R0": "BLD-000491_R0",
+        "R1": "BLD-000491_R1",
+        "R2": "BLD-000491_R2"
+      },
+      "name": "Oak Biomass Conversion Plant",
+      "runtime": "assets/runtime/buildings/Wood_Biomass_Plants_050.glb",
+      "status": "resolved"
+    },
+    "BLD-000492": {
+      "lod_nodes": {
+        "R0": "BLD-000492_R0",
+        "R1": "BLD-000492_R1",
+        "R2": "BLD-000492_R2"
+      },
+      "name": "Pine Biomass Conversion Plant",
+      "runtime": "assets/runtime/buildings/Wood_Biomass_Plants_050.glb",
+      "status": "resolved"
+    },
+    "BLD-000493": {
+      "lod_nodes": {
+        "R0": "BLD-000493_R0",
+        "R1": "BLD-000493_R1",
+        "R2": "BLD-000493_R2"
+      },
+      "name": "Birch Biomass Conversion Plant",
+      "runtime": "assets/runtime/buildings/Wood_Biomass_Plants_050.glb",
+      "status": "resolved"
+    },
+    "BLD-000494": {
+      "lod_nodes": {
+        "R0": "BLD-000494_R0",
+        "R1": "BLD-000494_R1",
+        "R2": "BLD-000494_R2"
+      },
+      "name": "Bamboo Biomass Conversion Plant",
+      "runtime": "assets/runtime/buildings/Wood_Biomass_Plants_050.glb",
+      "status": "resolved"
+    },
+    "BLD-000495": {
+      "lod_nodes": {
+        "R0": "BLD-000495_R0",
+        "R1": "BLD-000495_R1",
+        "R2": "BLD-000495_R2"
+      },
+      "name": "Cedar Biomass Conversion Plant",
+      "runtime": "assets/runtime/buildings/Wood_Biomass_Plants_050.glb",
+      "status": "resolved"
+    },
+    "BLD-000496": {
+      "lod_nodes": {
+        "R0": "BLD-000496_R0",
+        "R1": "BLD-000496_R1",
+        "R2": "BLD-000496_R2"
+      },
+      "name": "Teak Biomass Conversion Plant",
+      "runtime": "assets/runtime/buildings/Wood_Biomass_Plants_050.glb",
+      "status": "resolved"
+    },
+    "BLD-000497": {
+      "lod_nodes": {
+        "R0": "BLD-000497_R0",
+        "R1": "BLD-000497_R1",
+        "R2": "BLD-000497_R2"
+      },
+      "name": "Palm Biomass Conversion Plant",
+      "runtime": "assets/runtime/buildings/Wood_Biomass_Plants_050.glb",
+      "status": "resolved"
+    },
+    "BLD-000498": {
+      "lod_nodes": {
+        "R0": "BLD-000498_R0",
+        "R1": "BLD-000498_R1",
+        "R2": "BLD-000498_R2"
+      },
+      "name": "Willow Biomass Conversion Plant",
+      "runtime": "assets/runtime/buildings/Wood_Biomass_Plants_050.glb",
+      "status": "resolved"
+    },
+    "BLD-000499": {
+      "lod_nodes": {
+        "R0": "BLD-000499_R0",
+        "R1": "BLD-000499_R1",
+        "R2": "BLD-000499_R2"
+      },
+      "name": "Cork Biomass Conversion Plant",
+      "runtime": "assets/runtime/buildings/Wood_Biomass_Plants_050.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

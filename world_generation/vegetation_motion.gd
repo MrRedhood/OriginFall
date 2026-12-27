@@ -5,6 +5,10 @@ const WIND_SHADER=preload("res://vegetation_wind.gdshader")
 # A cached mesh can be evicted while a live MultiMesh still references it.
 # Weak refs preserve weather updates without retaining evicted geometry.
 var _active_motion_meshes:Dictionary={}
+var _last_season:=Vector2(-1,-1)
+const AUTUMN_PIGMENT={
+	"gold":Vector3(1.42,.82,.24),"copper":Vector3(1.38,.53,.20),"red":Vector3(1.62,.39,.22)
+}
 const RESPONSE={
 	"tree":Vector3(.065,2.8,.014),"palm":Vector3(.13,2.2,.035),
 	"shrub":Vector3(.12,1.7,.027),"flexible":Vector3(.29,1.45,.034),
@@ -29,7 +33,17 @@ func build_mesh(source: Mesh, binding: Dictionary, lod: String="R1") -> Mesh:
 		mat.set_shader_parameter("roughness_value",original.roughness)
 		mat.set_shader_parameter("metallic_value",original.metallic)
 		mat.set_shader_parameter("vertex_color",original.vertex_color_use_as_albedo)
-		mat.set_shader_parameter("cutout",original.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR)
+		var cutout:bool=original.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		mat.set_shader_parameter("cutout",cutout)
+		var seasonal:bool=cutout and binding.get("phenology","")=="temperate_deciduous"
+		mat.set_shader_parameter("seasonal_canopy",seasonal)
+		mat.set_shader_parameter("canopy_fraction",1.0)
+		mat.set_shader_parameter("autumn_amount",0.0)
+		if seasonal:
+			mat.set_shader_parameter("autumn_pigment",AUTUMN_PIGMENT.get(binding.get("autumn_palette","gold"),AUTUMN_PIGMENT.gold))
+			if _last_season.x>=0.0:
+				mat.set_shader_parameter("canopy_fraction",_last_season.x)
+				mat.set_shader_parameter("autumn_amount",_last_season.y)
 		mat.set_shader_parameter("cutoff",original.alpha_scissor_threshold)
 		mat.set_shader_parameter("plant_bottom",box.position.y)
 		mat.set_shader_parameter("plant_height",box.size.y)
@@ -41,10 +55,25 @@ func build_mesh(source: Mesh, binding: Dictionary, lod: String="R1") -> Mesh:
 	if motion_enabled:_active_motion_meshes[mesh.get_instance_id()]=weakref(mesh)
 	return mesh
 
+# Local-year day is a render input calculated by the existing deterministic
+# hemisphere climate, not an ecology update or a persisted simulation field.
+# Wet/dry tropical slots intentionally leave these materials at summer baseline.
+static func seasonal_appearance(weather:Dictionary)->Vector2:
+	var slot:int=int(weather.get("season_slot",-1))
+	if slot<0 or slot>3:return Vector2(1.0,0.0)
+	if not weather.has("local_year_day"):
+		return Vector2(0.0,0.0) if slot==3 else Vector2(1.0,.8 if slot==2 else 0.0)
+	var d:=int(posmod(int(weather.local_year_day),365))
+	var cover:=smoothstep(52.0,105.0,float(d))*(1.0-smoothstep(252.0,307.0,float(d)))
+	var pigment:=smoothstep(220.0,270.0,float(d))
+	return Vector2(cover,pigment)
+
 func update_weather(mesh: Mesh, weather: Dictionary, visual_seconds: float, enabled:bool=true)->void:
 	var wind:=clampf(float(weather.get("wind_m_s",0.0)),0,45)
 	var bearing:=float(weather.get("wind_bearing_rad",0.0))
-	_apply_weather(mesh,wind,Vector2(sin(bearing),-cos(bearing)),fposmod(visual_seconds,4096.0),enabled)
+	var season:=seasonal_appearance(weather)
+	_apply_weather(mesh,wind,Vector2(sin(bearing),-cos(bearing)),fposmod(visual_seconds,4096.0),enabled,season,true)
+	if season!=_last_season:_last_season=Vector2(-1,-1)
 
 func update_active_weather(weather: Dictionary, visual_seconds:float, enabled:bool=true)->void:
 	# Compute the shared weather/time once, not once per mesh surface.
@@ -52,14 +81,17 @@ func update_active_weather(weather: Dictionary, visual_seconds:float, enabled:bo
 	var bearing:=float(weather.get("wind_bearing_rad",0.0))
 	var direction:=Vector2(sin(bearing),-cos(bearing))
 	var seconds:=fposmod(visual_seconds,4096.0)
+	var season:=seasonal_appearance(weather)
+	var season_changed:=season!=_last_season
+	_last_season=season
 	for id in _active_motion_meshes.keys():
 		var mesh:=_active_motion_meshes[id].get_ref() as Mesh
 		if mesh==null:
 			_active_motion_meshes.erase(id)
 			continue
-		_apply_weather(mesh,wind,direction,seconds,enabled)
+		_apply_weather(mesh,wind,direction,seconds,enabled,season,season_changed)
 
-func _apply_weather(mesh:Mesh,wind:float,direction:Vector2,seconds:float,enabled:bool)->void:
+func _apply_weather(mesh:Mesh,wind:float,direction:Vector2,seconds:float,enabled:bool,season:Vector2,season_changed:bool)->void:
 	for s in range(mesh.get_surface_count()):
 		var mat=mesh.surface_get_material(s)
 		if not mat is ShaderMaterial or mat.shader!=WIND_SHADER:continue
@@ -67,6 +99,9 @@ func _apply_weather(mesh:Mesh,wind:float,direction:Vector2,seconds:float,enabled
 		mat.set_shader_parameter("wind_m_s",wind)
 		mat.set_shader_parameter("visual_seconds",seconds)
 		mat.set_shader_parameter("moving",enabled)
+		if season_changed and mat.get_shader_parameter("seasonal_canopy"):
+			mat.set_shader_parameter("canopy_fraction",season.x)
+			mat.set_shader_parameter("autumn_amount",season.y)
 
 func prepare_multimesh(mesh: Mesh, items: Array) -> MultiMesh:
 	var mm:=MultiMesh.new()

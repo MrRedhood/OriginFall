@@ -1,5 +1,5 @@
 extends SceneTree
-const Life = preload("res://scripts/animal_lifecycle.gd")
+const Life = preload("res://game/scripts/animal_lifecycle.gd")
 var tests: int = 0
 func check(v: bool, label: String) -> void:
 	if not v:
@@ -19,8 +19,8 @@ func model(catalog: Dictionary, id: String) -> Dictionary:
 func actor(id: String, key: String, sex: String, owner: String = "") -> Dictionary:
 	return {"id": id, "species_key": key, "sex": sex, "alive": true, "owner": owner, "wellbeing": {"health": 100, "nutrition": 100, "hydration": 100}, "available_food": 100, "available_water": 100}
 func _initialize() -> void:
-	var catalog: Dictionary = read_json("res://data/animal_species.json")
-	var traits: Dictionary = read_json("res://data/animal_lifecycle_profiles.json")
+	var catalog: Dictionary = read_json("res://game/data/animal_species.json")
+	var traits: Dictionary = read_json("res://game/data/animal_lifecycle_profiles.json")
 	var lc = Life.new()
 	var cfg: Dictionary = lc.configure(catalog, traits)
 	check(cfg["ok"] and cfg["species_count"] == traits["profiles"].size() and cfg["model_count"] == catalog["records"].size(), "configure all 144 species and 156 checked models")

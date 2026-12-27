@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb": {
+      "manifest": "assets/qa/animal_byproduct_workshops_040_manifest.json",
+      "node_evidence": "assets/qa/animal_byproduct_workshops_040_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb": {
+      "manifest": "assets/qa/animal_fat_oil_works_038_manifest.json",
+      "node_evidence": "assets/qa/animal_fat_oil_works_038_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Animal_Preservation_Houses_037.glb": {
+      "manifest": "assets/qa/animal_preservation_houses_037_manifest.json",
+      "node_evidence": "assets/qa/animal_preservation_houses_037_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Animal_Processing_Shelters_036.glb": {
+      "manifest": "assets/qa/animal_processing_shelters_036_manifest.json",
+      "node_evidence": "assets/qa/animal_processing_shelters_036_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb": {
+      "manifest": "assets/qa/animal_protein_processing_works_039_manifest.json",
+      "node_evidence": "assets/qa/animal_protein_processing_works_039_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Crop_Baking_Houses_034.glb": {
+      "manifest": "assets/qa/crop_baking_houses_034_manifest.json",
+      "node_evidence": "assets/qa/crop_baking_houses_034_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb": {
+      "manifest": "assets/qa/crop_food_packaging_works_035_manifest.json",
+      "node_evidence": "assets/qa/crop_food_packaging_works_035_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Crop_Grinding_Mills_032.glb": {
+      "manifest": "assets/qa/crop_grinding_mills_032_manifest.json",
+      "node_evidence": "assets/qa/crop_grinding_mills_032_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Fermentation_Houses_033.glb": {
+      "manifest": "assets/qa/fermentation_houses_033_manifest.json",
+      "node_evidence": "assets/qa/fermentation_houses_033_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Grain_Cleaning_Mills_031.glb": {
+      "manifest": "assets/qa/grain_cleaning_mills_031_manifest.json",
+      "node_evidence": "assets/qa/grain_cleaning_mills_031_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Masonry_Works_030.glb": {
+      "manifest": "assets/qa/masonry_works_030_manifest.json",
+      "node_evidence": "assets/qa/masonry_works_030_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-000300": {
+      "lod_nodes": {
+        "R0": "BLD-000300_R0",
+        "R1": "BLD-000300_R1",
+        "R2": "BLD-000300_R2"
+      },
+      "name": "Composite Masonry Masonry Works",
+      "runtime": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "status": "resolved"
+    },
+    "BLD-000301": {
+      "lod_nodes": {
+        "R0": "BLD-000301_R0",
+        "R1": "BLD-000301_R1",
+        "R2": "BLD-000301_R2"
+      },
+      "name": "Wheat Cleaning Mill",
+      "runtime": "assets/runtime/buildings/Grain_Cleaning_Mills_031.glb",
+      "status": "resolved"
+    },
+    "BLD-000302": {
+      "lod_nodes": {
+        "R0": "BLD-000302_R0",
+        "R1": "BLD-000302_R1",
+        "R2": "BLD-000302_R2"
+      },
+      "name": "Barley Cleaning Mill",
+      "runtime": "assets/runtime/buildings/Grain_Cleaning_Mills_031.glb",
+      "status": "resolved"
+    },
+    "BLD-000303": {
+      "lod_nodes": {
+        "R0": "BLD-000303_R0",
+        "R1": "BLD-000303_R1",
+        "R2": "BLD-000303_R2"
+      },
+      "name": "Rye Cleaning Mill",
+      "runtime": "assets/runtime/buildings/Grain_Cleaning_Mills_031.glb",
+      "status": "resolved"
+    },
+    "BLD-000304": {
+      "lod_nodes": {
+        "R0": "BLD-000304_R0",
+        "R1": "BLD-000304_R1",
+        "R2": "BLD-000304_R2"
+      },
+      "name": "Oat Cleaning Mill",
+      "runtime": "assets/runtime/buildings/Grain_Cleaning_Mills_031.glb",
+      "status": "resolved"
+    },
+    "BLD-000305": {
+      "lod_nodes": {
+        "R0": "BLD-000305_R0",
+        "R1": "BLD-000305_R1",
+        "R2": "BLD-000305_R2"
+      },
+      "name": "Rice Cleaning Mill",
+      "runtime": "assets/runtime/buildings/Grain_Cleaning_Mills_031.glb",
+      "status": "resolved"
+    },
+    "BLD-000306": {
+      "lod_nodes": {
+        "R0": "BLD-000306_R0",
+        "R1": "BLD-000306_R1",
+        "R2": "BLD-000306_R2"
+      },
+      "name": "Maize Cleaning Mill",
+      "runtime": "assets/runtime/buildings/Grain_Cleaning_Mills_031.glb",
+      "status": "resolved"
+    },
+    "BLD-000307": {
+      "lod_nodes": {
+        "R0": "BLD-000307_R0",
+        "R1": "BLD-000307_R1",
+        "R2": "BLD-000307_R2"
+      },
+      "name": "Millet Cleaning Mill",
+      "runtime": "assets/runtime/buildings/Grain_Cleaning_Mills_031.glb",
+      "status": "resolved"
+    },
+    "BLD-000308": {
+      "lod_nodes": {
+        "R0": "BLD-000308_R0",
+        "R1": "BLD-000308_R1",
+        "R2": "BLD-000308_R2"
+      },
+      "name": "Sorghum Cleaning Mill",
+      "runtime": "assets/runtime/buildings/Grain_Cleaning_Mills_031.glb",
+      "status": "resolved"
+    },
+    "BLD-000309": {
+      "lod_nodes": {
+        "R0": "BLD-000309_R0",
+        "R1": "BLD-000309_R1",
+        "R2": "BLD-000309_R2"
+      },
+      "name": "Buckwheat Cleaning Mill",
+      "runtime": "assets/runtime/buildings/Grain_Cleaning_Mills_031.glb",
+      "status": "resolved"
+    },
+    "BLD-000310": {
+      "lod_nodes": {
+        "R0": "BLD-000310_R0",
+        "R1": "BLD-000310_R1",
+        "R2": "BLD-000310_R2"
+      },
+      "name": "Cassava Cleaning Mill",
+      "runtime": "assets/runtime/buildings/Grain_Cleaning_Mills_031.glb",
+      "status": "resolved"
+    },
+    "BLD-000311": {
+      "lod_nodes": {
+        "R0": "BLD-000311_R0",
+        "R1": "BLD-000311_R1",
+        "R2": "BLD-000311_R2"
+      },
+      "name": "Wheat Grinding Mill",
+      "runtime": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "status": "resolved"
+    },
+    "BLD-000312": {
+      "lod_nodes": {
+        "R0": "BLD-000312_R0",
+        "R1": "BLD-000312_R1",
+        "R2": "BLD-000312_R2"
+      },
+      "name": "Barley Grinding Mill",
+      "runtime": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "status": "resolved"
+    },
+    "BLD-000313": {
+      "lod_nodes": {
+        "R0": "BLD-000313_R0",
+        "R1": "BLD-000313_R1",
+        "R2": "BLD-000313_R2"
+      },
+      "name": "Rye Grinding Mill",
+      "runtime": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "status": "resolved"
+    },
+    "BLD-000314": {
+      "lod_nodes": {
+        "R0": "BLD-000314_R0",
+        "R1": "BLD-000314_R1",
+        "R2": "BLD-000314_R2"
+      },
+      "name": "Oat Grinding Mill",
+      "runtime": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "status": "resolved"
+    },
+    "BLD-000315": {
+      "lod_nodes": {
+        "R0": "BLD-000315_R0",
+        "R1": "BLD-000315_R1",
+        "R2": "BLD-000315_R2"
+      },
+      "name": "Rice Grinding Mill",
+      "runtime": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "status": "resolved"
+    },
+    "BLD-000316": {
+      "lod_nodes": {
+        "R0": "BLD-000316_R0",
+        "R1": "BLD-000316_R1",
+        "R2": "BLD-000316_R2"
+      },
+      "name": "Maize Grinding Mill",
+      "runtime": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "status": "resolved"
+    },
+    "BLD-000317": {
+      "lod_nodes": {
+        "R0": "BLD-000317_R0",
+        "R1": "BLD-000317_R1",
+        "R2": "BLD-000317_R2"
+      },
+      "name": "Millet Grinding Mill",
+      "runtime": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "status": "resolved"
+    },
+    "BLD-000318": {
+      "lod_nodes": {
+        "R0": "BLD-000318_R0",
+        "R1": "BLD-000318_R1",
+        "R2": "BLD-000318_R2"
+      },
+      "name": "Sorghum Grinding Mill",
+      "runtime": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "status": "resolved"
+    },
+    "BLD-000319": {
+      "lod_nodes": {
+        "R0": "BLD-000319_R0",
+        "R1": "BLD-000319_R1",
+        "R2": "BLD-000319_R2"
+      },
+      "name": "Buckwheat Grinding Mill",
+      "runtime": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "status": "resolved"
+    },
+    "BLD-000320": {
+      "lod_nodes": {
+        "R0": "BLD-000320_R0",
+        "R1": "BLD-000320_R1",
+        "R2": "BLD-000320_R2"
+      },
+      "name": "Cassava Grinding Mill",
+      "runtime": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "status": "resolved"
+    },
+    "BLD-000321": {
+      "lod_nodes": {
+        "R0": "BLD-000321_R0",
+        "R1": "BLD-000321_R1",
+        "R2": "BLD-000321_R2"
+      },
+      "name": "Wheat Fermentation House",
+      "runtime": "assets/runtime/buildings/Fermentation_Houses_033.glb",
+      "status": "resolved"
+    },
+    "BLD-000322": {
+      "lod_nodes": {
+        "R0": "BLD-000322_R0",
+        "R1": "BLD-000322_R1",
+        "R2": "BLD-000322_R2"
+      },
+      "name": "Barley Fermentation House",
+      "runtime": "assets/runtime/buildings/Fermentation_Houses_033.glb",
+      "status": "resolved"
+    },
+    "BLD-000323": {
+      "lod_nodes": {
+        "R0": "BLD-000323_R0",
+        "R1": "BLD-000323_R1",
+        "R2": "BLD-000323_R2"
+      },
+      "name": "Rye Fermentation House",
+      "runtime": "assets/runtime/buildings/Fermentation_Houses_033.glb",
+      "status": "resolved"
+    },
+    "BLD-000324": {
+      "lod_nodes": {
+        "R0": "BLD-000324_R0",
+        "R1": "BLD-000324_R1",
+        "R2": "BLD-000324_R2"
+      },
+      "name": "Oat Fermentation House",
+      "runtime": "assets/runtime/buildings/Fermentation_Houses_033.glb",
+      "status": "resolved"
+    },
+    "BLD-000325": {
+      "lod_nodes": {
+        "R0": "BLD-000325_R0",
+        "R1": "BLD-000325_R1",
+        "R2": "BLD-000325_R2"
+      },
+      "name": "Rice Fermentation House",
+      "runtime": "assets/runtime/buildings/Fermentation_Houses_033.glb",
+      "status": "resolved"
+    },
+    "BLD-000326": {
+      "lod_nodes": {
+        "R0": "BLD-000326_R0",
+        "R1": "BLD-000326_R1",
+        "R2": "BLD-000326_R2"
+      },
+      "name": "Maize Fermentation House",
+      "runtime": "assets/runtime/buildings/Fermentation_Houses_033.glb",
+      "status": "resolved"
+    },
+    "BLD-000327": {
+      "lod_nodes": {
+        "R0": "BLD-000327_R0",
+        "R1": "BLD-000327_R1",
+        "R2": "BLD-000327_R2"
+      },
+      "name": "Millet Fermentation House",
+      "runtime": "assets/runtime/buildings/Fermentation_Houses_033.glb",
+      "status": "resolved"
+    },
+    "BLD-000328": {
+      "lod_nodes": {
+        "R0": "BLD-000328_R0",
+        "R1": "BLD-000328_R1",
+        "R2": "BLD-000328_R2"
+      },
+      "name": "Sorghum Fermentation House",
+      "runtime": "assets/runtime/buildings/Fermentation_Houses_033.glb",
+      "status": "resolved"
+    },
+    "BLD-000329": {
+      "lod_nodes": {
+        "R0": "BLD-000329_R0",
+        "R1": "BLD-000329_R1",
+        "R2": "BLD-000329_R2"
+      },
+      "name": "Buckwheat Fermentation House",
+      "runtime": "assets/runtime/buildings/Fermentation_Houses_033.glb",
+      "status": "resolved"
+    },
+    "BLD-000330": {
+      "lod_nodes": {
+        "R0": "BLD-000330_R0",
+        "R1": "BLD-000330_R1",
+        "R2": "BLD-000330_R2"
+      },
+      "name": "Cassava Fermentation House",
+      "runtime": "assets/runtime/buildings/Fermentation_Houses_033.glb",
+      "status": "resolved"
+    },
+    "BLD-000331": {
+      "lod_nodes": {
+        "R0": "BLD-000331_R0",
+        "R1": "BLD-000331_R1",
+        "R2": "BLD-000331_R2"
+      },
+      "name": "Wheat Baking House",
+      "runtime": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "status": "resolved"
+    },
+    "BLD-000332": {
+      "lod_nodes": {
+        "R0": "BLD-000332_R0",
+        "R1": "BLD-000332_R1",
+        "R2": "BLD-000332_R2"
+      },
+      "name": "Barley Baking House",
+      "runtime": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "status": "resolved"
+    },
+    "BLD-000333": {
+      "lod_nodes": {
+        "R0": "BLD-000333_R0",
+        "R1": "BLD-000333_R1",
+        "R2": "BLD-000333_R2"
+      },
+      "name": "Rye Baking House",
+      "runtime": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "status": "resolved"
+    },
+    "BLD-000334": {
+      "lod_nodes": {
+        "R0": "BLD-000334_R0",
+        "R1": "BLD-000334_R1",
+        "R2": "BLD-000334_R2"
+      },
+      "name": "Oat Baking House",
+      "runtime": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "status": "resolved"
+    },
+    "BLD-000335": {
+      "lod_nodes": {
+        "R0": "BLD-000335_R0",
+        "R1": "BLD-000335_R1",
+        "R2": "BLD-000335_R2"
+      },
+      "name": "Rice Baking House",
+      "runtime": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "status": "resolved"
+    },
+    "BLD-000336": {
+      "lod_nodes": {
+        "R0": "BLD-000336_R0",
+        "R1": "BLD-000336_R1",
+        "R2": "BLD-000336_R2"
+      },
+      "name": "Maize Baking House",
+      "runtime": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "status": "resolved"
+    },
+    "BLD-000337": {
+      "lod_nodes": {
+        "R0": "BLD-000337_R0",
+        "R1": "BLD-000337_R1",
+        "R2": "BLD-000337_R2"
+      },
+      "name": "Millet Baking House",
+      "runtime": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "status": "resolved"
+    },
+    "BLD-000338": {
+      "lod_nodes": {
+        "R0": "BLD-000338_R0",
+        "R1": "BLD-000338_R1",
+        "R2": "BLD-000338_R2"
+      },
+      "name": "Sorghum Baking House",
+      "runtime": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "status": "resolved"
+    },
+    "BLD-000339": {
+      "lod_nodes": {
+        "R0": "BLD-000339_R0",
+        "R1": "BLD-000339_R1",
+        "R2": "BLD-000339_R2"
+      },
+      "name": "Buckwheat Baking House",
+      "runtime": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "status": "resolved"
+    },
+    "BLD-000340": {
+      "lod_nodes": {
+        "R0": "BLD-000340_R0",
+        "R1": "BLD-000340_R1",
+        "R2": "BLD-000340_R2"
+      },
+      "name": "Cassava Baking House",
+      "runtime": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "status": "resolved"
+    },
+    "BLD-000341": {
+      "lod_nodes": {
+        "R0": "BLD-000341_R0",
+        "R1": "BLD-000341_R1",
+        "R2": "BLD-000341_R2"
+      },
+      "name": "Wheat Food Packaging Works",
+      "runtime": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "status": "resolved"
+    },
+    "BLD-000342": {
+      "lod_nodes": {
+        "R0": "BLD-000342_R0",
+        "R1": "BLD-000342_R1",
+        "R2": "BLD-000342_R2"
+      },
+      "name": "Barley Food Packaging Works",
+      "runtime": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "status": "resolved"
+    },
+    "BLD-000343": {
+      "lod_nodes": {
+        "R0": "BLD-000343_R0",
+        "R1": "BLD-000343_R1",
+        "R2": "BLD-000343_R2"
+      },
+      "name": "Rye Food Packaging Works",
+      "runtime": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "status": "resolved"
+    },
+    "BLD-000344": {
+      "lod_nodes": {
+        "R0": "BLD-000344_R0",
+        "R1": "BLD-000344_R1",
+        "R2": "BLD-000344_R2"
+      },
+      "name": "Oat Food Packaging Works",
+      "runtime": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "status": "resolved"
+    },
+    "BLD-000345": {
+      "lod_nodes": {
+        "R0": "BLD-000345_R0",
+        "R1": "BLD-000345_R1",
+        "R2": "BLD-000345_R2"
+      },
+      "name": "Rice Food Packaging Works",
+      "runtime": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "status": "resolved"
+    },
+    "BLD-000346": {
+      "lod_nodes": {
+        "R0": "BLD-000346_R0",
+        "R1": "BLD-000346_R1",
+        "R2": "BLD-000346_R2"
+      },
+      "name": "Maize Food Packaging Works",
+      "runtime": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "status": "resolved"
+    },
+    "BLD-000347": {
+      "lod_nodes": {
+        "R0": "BLD-000347_R0",
+        "R1": "BLD-000347_R1",
+        "R2": "BLD-000347_R2"
+      },
+      "name": "Millet Food Packaging Works",
+      "runtime": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "status": "resolved"
+    },
+    "BLD-000348": {
+      "lod_nodes": {
+        "R0": "BLD-000348_R0",
+        "R1": "BLD-000348_R1",
+        "R2": "BLD-000348_R2"
+      },
+      "name": "Sorghum Food Packaging Works",
+      "runtime": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "status": "resolved"
+    },
+    "BLD-000349": {
+      "lod_nodes": {
+        "R0": "BLD-000349_R0",
+        "R1": "BLD-000349_R1",
+        "R2": "BLD-000349_R2"
+      },
+      "name": "Buckwheat Food Packaging Works",
+      "runtime": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "status": "resolved"
+    },
+    "BLD-000350": {
+      "lod_nodes": {
+        "R0": "BLD-000350_R0",
+        "R1": "BLD-000350_R1",
+        "R2": "BLD-000350_R2"
+      },
+      "name": "Cassava Food Packaging Works",
+      "runtime": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "status": "resolved"
+    },
+    "BLD-000351": {
+      "lod_nodes": {
+        "R0": "BLD-000351_R0",
+        "R1": "BLD-000351_R1",
+        "R2": "BLD-000351_R2"
+      },
+      "name": "Cattle Processing Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Processing_Shelters_036.glb",
+      "status": "resolved"
+    },
+    "BLD-000352": {
+      "lod_nodes": {
+        "R0": "BLD-000352_R0",
+        "R1": "BLD-000352_R1",
+        "R2": "BLD-000352_R2"
+      },
+      "name": "Sheep Processing Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Processing_Shelters_036.glb",
+      "status": "resolved"
+    },
+    "BLD-000353": {
+      "lod_nodes": {
+        "R0": "BLD-000353_R0",
+        "R1": "BLD-000353_R1",
+        "R2": "BLD-000353_R2"
+      },
+      "name": "Goat Processing Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Processing_Shelters_036.glb",
+      "status": "resolved"
+    },
+    "BLD-000354": {
+      "lod_nodes": {
+        "R0": "BLD-000354_R0",
+        "R1": "BLD-000354_R1",
+        "R2": "BLD-000354_R2"
+      },
+      "name": "Pig Processing Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Processing_Shelters_036.glb",
+      "status": "resolved"
+    },
+    "BLD-000355": {
+      "lod_nodes": {
+        "R0": "BLD-000355_R0",
+        "R1": "BLD-000355_R1",
+        "R2": "BLD-000355_R2"
+      },
+      "name": "Deer Processing Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Processing_Shelters_036.glb",
+      "status": "resolved"
+    },
+    "BLD-000356": {
+      "lod_nodes": {
+        "R0": "BLD-000356_R0",
+        "R1": "BLD-000356_R1",
+        "R2": "BLD-000356_R2"
+      },
+      "name": "Poultry Processing Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Processing_Shelters_036.glb",
+      "status": "resolved"
+    },
+    "BLD-000357": {
+      "lod_nodes": {
+        "R0": "BLD-000357_R0",
+        "R1": "BLD-000357_R1",
+        "R2": "BLD-000357_R2"
+      },
+      "name": "Fish Processing Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Processing_Shelters_036.glb",
+      "status": "resolved"
+    },
+    "BLD-000358": {
+      "lod_nodes": {
+        "R0": "BLD-000358_R0",
+        "R1": "BLD-000358_R1",
+        "R2": "BLD-000358_R2"
+      },
+      "name": "Shellfish Processing Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Processing_Shelters_036.glb",
+      "status": "resolved"
+    },
+    "BLD-000359": {
+      "lod_nodes": {
+        "R0": "BLD-000359_R0",
+        "R1": "BLD-000359_R1",
+        "R2": "BLD-000359_R2"
+      },
+      "name": "Rabbit Processing Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Processing_Shelters_036.glb",
+      "status": "resolved"
+    },
+    "BLD-000360": {
+      "lod_nodes": {
+        "R0": "BLD-000360_R0",
+        "R1": "BLD-000360_R1",
+        "R2": "BLD-000360_R2"
+      },
+      "name": "Camel Processing Shelter",
+      "runtime": "assets/runtime/buildings/Animal_Processing_Shelters_036.glb",
+      "status": "resolved"
+    },
+    "BLD-000361": {
+      "lod_nodes": {
+        "R0": "BLD-000361_R0",
+        "R1": "BLD-000361_R1",
+        "R2": "BLD-000361_R2"
+      },
+      "name": "Cattle Preservation House",
+      "runtime": "assets/runtime/buildings/Animal_Preservation_Houses_037.glb",
+      "status": "resolved"
+    },
+    "BLD-000362": {
+      "lod_nodes": {
+        "R0": "BLD-000362_R0",
+        "R1": "BLD-000362_R1",
+        "R2": "BLD-000362_R2"
+      },
+      "name": "Sheep Preservation House",
+      "runtime": "assets/runtime/buildings/Animal_Preservation_Houses_037.glb",
+      "status": "resolved"
+    },
+    "BLD-000363": {
+      "lod_nodes": {
+        "R0": "BLD-000363_R0",
+        "R1": "BLD-000363_R1",
+        "R2": "BLD-000363_R2"
+      },
+      "name": "Goat Preservation House",
+      "runtime": "assets/runtime/buildings/Animal_Preservation_Houses_037.glb",
+      "status": "resolved"
+    },
+    "BLD-000364": {
+      "lod_nodes": {
+        "R0": "BLD-000364_R0",
+        "R1": "BLD-000364_R1",
+        "R2": "BLD-000364_R2"
+      },
+      "name": "Pig Preservation House",
+      "runtime": "assets/runtime/buildings/Animal_Preservation_Houses_037.glb",
+      "status": "resolved"
+    },
+    "BLD-000365": {
+      "lod_nodes": {
+        "R0": "BLD-000365_R0",
+        "R1": "BLD-000365_R1",
+        "R2": "BLD-000365_R2"
+      },
+      "name": "Deer Preservation House",
+      "runtime": "assets/runtime/buildings/Animal_Preservation_Houses_037.glb",
+      "status": "resolved"
+    },
+    "BLD-000366": {
+      "lod_nodes": {
+        "R0": "BLD-000366_R0",
+        "R1": "BLD-000366_R1",
+        "R2": "BLD-000366_R2"
+      },
+      "name": "Poultry Preservation House",
+      "runtime": "assets/runtime/buildings/Animal_Preservation_Houses_037.glb",
+      "status": "resolved"
+    },
+    "BLD-000367": {
+      "lod_nodes": {
+        "R0": "BLD-000367_R0",
+        "R1": "BLD-000367_R1",
+        "R2": "BLD-000367_R2"
+      },
+      "name": "Fish Preservation House",
+      "runtime": "assets/runtime/buildings/Animal_Preservation_Houses_037.glb",
+      "status": "resolved"
+    },
+    "BLD-000368": {
+      "lod_nodes": {
+        "R0": "BLD-000368_R0",
+        "R1": "BLD-000368_R1",
+        "R2": "BLD-000368_R2"
+      },
+      "name": "Shellfish Preservation House",
+      "runtime": "assets/runtime/buildings/Animal_Preservation_Houses_037.glb",
+      "status": "resolved"
+    },
+    "BLD-000369": {
+      "lod_nodes": {
+        "R0": "BLD-000369_R0",
+        "R1": "BLD-000369_R1",
+        "R2": "BLD-000369_R2"
+      },
+      "name": "Rabbit Preservation House",
+      "runtime": "assets/runtime/buildings/Animal_Preservation_Houses_037.glb",
+      "status": "resolved"
+    },
+    "BLD-000370": {
+      "lod_nodes": {
+        "R0": "BLD-000370_R0",
+        "R1": "BLD-000370_R1",
+        "R2": "BLD-000370_R2"
+      },
+      "name": "Camel Preservation House",
+      "runtime": "assets/runtime/buildings/Animal_Preservation_Houses_037.glb",
+      "status": "resolved"
+    },
+    "BLD-000371": {
+      "lod_nodes": {
+        "R0": "BLD-000371_R0",
+        "R1": "BLD-000371_R1",
+        "R2": "BLD-000371_R2"
+      },
+      "name": "Cattle Fat and Oil Works",
+      "runtime": "assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb",
+      "status": "resolved"
+    },
+    "BLD-000372": {
+      "lod_nodes": {
+        "R0": "BLD-000372_R0",
+        "R1": "BLD-000372_R1",
+        "R2": "BLD-000372_R2"
+      },
+      "name": "Sheep Fat and Oil Works",
+      "runtime": "assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb",
+      "status": "resolved"
+    },
+    "BLD-000373": {
+      "lod_nodes": {
+        "R0": "BLD-000373_R0",
+        "R1": "BLD-000373_R1",
+        "R2": "BLD-000373_R2"
+      },
+      "name": "Goat Fat and Oil Works",
+      "runtime": "assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb",
+      "status": "resolved"
+    },
+    "BLD-000374": {
+      "lod_nodes": {
+        "R0": "BLD-000374_R0",
+        "R1": "BLD-000374_R1",
+        "R2": "BLD-000374_R2"
+      },
+      "name": "Pig Fat and Oil Works",
+      "runtime": "assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb",
+      "status": "resolved"
+    },
+    "BLD-000375": {
+      "lod_nodes": {
+        "R0": "BLD-000375_R0",
+        "R1": "BLD-000375_R1",
+        "R2": "BLD-000375_R2"
+      },
+      "name": "Deer Fat and Oil Works",
+      "runtime": "assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb",
+      "status": "resolved"
+    },
+    "BLD-000376": {
+      "lod_nodes": {
+        "R0": "BLD-000376_R0",
+        "R1": "BLD-000376_R1",
+        "R2": "BLD-000376_R2"
+      },
+      "name": "Poultry Fat and Oil Works",
+      "runtime": "assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb",
+      "status": "resolved"
+    },
+    "BLD-000377": {
+      "lod_nodes": {
+        "R0": "BLD-000377_R0",
+        "R1": "BLD-000377_R1",
+        "R2": "BLD-000377_R2"
+      },
+      "name": "Fish Fat and Oil Works",
+      "runtime": "assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb",
+      "status": "resolved"
+    },
+    "BLD-000378": {
+      "lod_nodes": {
+        "R0": "BLD-000378_R0",
+        "R1": "BLD-000378_R1",
+        "R2": "BLD-000378_R2"
+      },
+      "name": "Shellfish Fat and Oil Works",
+      "runtime": "assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb",
+      "status": "resolved"
+    },
+    "BLD-000379": {
+      "lod_nodes": {
+        "R0": "BLD-000379_R0",
+        "R1": "BLD-000379_R1",
+        "R2": "BLD-000379_R2"
+      },
+      "name": "Rabbit Fat and Oil Works",
+      "runtime": "assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb",
+      "status": "resolved"
+    },
+    "BLD-000380": {
+      "lod_nodes": {
+        "R0": "BLD-000380_R0",
+        "R1": "BLD-000380_R1",
+        "R2": "BLD-000380_R2"
+      },
+      "name": "Camel Fat and Oil Works",
+      "runtime": "assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb",
+      "status": "resolved"
+    },
+    "BLD-000381": {
+      "lod_nodes": {
+        "R0": "BLD-000381_R0",
+        "R1": "BLD-000381_R1",
+        "R2": "BLD-000381_R2"
+      },
+      "name": "Cattle Protein Processing Works",
+      "runtime": "assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb",
+      "status": "resolved"
+    },
+    "BLD-000382": {
+      "lod_nodes": {
+        "R0": "BLD-000382_R0",
+        "R1": "BLD-000382_R1",
+        "R2": "BLD-000382_R2"
+      },
+      "name": "Sheep Protein Processing Works",
+      "runtime": "assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb",
+      "status": "resolved"
+    },
+    "BLD-000383": {
+      "lod_nodes": {
+        "R0": "BLD-000383_R0",
+        "R1": "BLD-000383_R1",
+        "R2": "BLD-000383_R2"
+      },
+      "name": "Goat Protein Processing Works",
+      "runtime": "assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb",
+      "status": "resolved"
+    },
+    "BLD-000384": {
+      "lod_nodes": {
+        "R0": "BLD-000384_R0",
+        "R1": "BLD-000384_R1",
+        "R2": "BLD-000384_R2"
+      },
+      "name": "Pig Protein Processing Works",
+      "runtime": "assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb",
+      "status": "resolved"
+    },
+    "BLD-000385": {
+      "lod_nodes": {
+        "R0": "BLD-000385_R0",
+        "R1": "BLD-000385_R1",
+        "R2": "BLD-000385_R2"
+      },
+      "name": "Deer Protein Processing Works",
+      "runtime": "assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb",
+      "status": "resolved"
+    },
+    "BLD-000386": {
+      "lod_nodes": {
+        "R0": "BLD-000386_R0",
+        "R1": "BLD-000386_R1",
+        "R2": "BLD-000386_R2"
+      },
+      "name": "Poultry Protein Processing Works",
+      "runtime": "assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb",
+      "status": "resolved"
+    },
+    "BLD-000387": {
+      "lod_nodes": {
+        "R0": "BLD-000387_R0",
+        "R1": "BLD-000387_R1",
+        "R2": "BLD-000387_R2"
+      },
+      "name": "Fish Protein Processing Works",
+      "runtime": "assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb",
+      "status": "resolved"
+    },
+    "BLD-000388": {
+      "lod_nodes": {
+        "R0": "BLD-000388_R0",
+        "R1": "BLD-000388_R1",
+        "R2": "BLD-000388_R2"
+      },
+      "name": "Shellfish Protein Processing Works",
+      "runtime": "assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb",
+      "status": "resolved"
+    },
+    "BLD-000389": {
+      "lod_nodes": {
+        "R0": "BLD-000389_R0",
+        "R1": "BLD-000389_R1",
+        "R2": "BLD-000389_R2"
+      },
+      "name": "Rabbit Protein Processing Works",
+      "runtime": "assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb",
+      "status": "resolved"
+    },
+    "BLD-000390": {
+      "lod_nodes": {
+        "R0": "BLD-000390_R0",
+        "R1": "BLD-000390_R1",
+        "R2": "BLD-000390_R2"
+      },
+      "name": "Camel Protein Processing Works",
+      "runtime": "assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb",
+      "status": "resolved"
+    },
+    "BLD-000391": {
+      "lod_nodes": {
+        "R0": "BLD-000391_R0",
+        "R1": "BLD-000391_R1",
+        "R2": "BLD-000391_R2"
+      },
+      "name": "Cattle Byproduct Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb",
+      "status": "resolved"
+    },
+    "BLD-000392": {
+      "lod_nodes": {
+        "R0": "BLD-000392_R0",
+        "R1": "BLD-000392_R1",
+        "R2": "BLD-000392_R2"
+      },
+      "name": "Sheep Byproduct Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb",
+      "status": "resolved"
+    },
+    "BLD-000393": {
+      "lod_nodes": {
+        "R0": "BLD-000393_R0",
+        "R1": "BLD-000393_R1",
+        "R2": "BLD-000393_R2"
+      },
+      "name": "Goat Byproduct Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb",
+      "status": "resolved"
+    },
+    "BLD-000394": {
+      "lod_nodes": {
+        "R0": "BLD-000394_R0",
+        "R1": "BLD-000394_R1",
+        "R2": "BLD-000394_R2"
+      },
+      "name": "Pig Byproduct Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb",
+      "status": "resolved"
+    },
+    "BLD-000395": {
+      "lod_nodes": {
+        "R0": "BLD-000395_R0",
+        "R1": "BLD-000395_R1",
+        "R2": "BLD-000395_R2"
+      },
+      "name": "Deer Byproduct Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb",
+      "status": "resolved"
+    },
+    "BLD-000396": {
+      "lod_nodes": {
+        "R0": "BLD-000396_R0",
+        "R1": "BLD-000396_R1",
+        "R2": "BLD-000396_R2"
+      },
+      "name": "Poultry Byproduct Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb",
+      "status": "resolved"
+    },
+    "BLD-000397": {
+      "lod_nodes": {
+        "R0": "BLD-000397_R0",
+        "R1": "BLD-000397_R1",
+        "R2": "BLD-000397_R2"
+      },
+      "name": "Fish Byproduct Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb",
+      "status": "resolved"
+    },
+    "BLD-000398": {
+      "lod_nodes": {
+        "R0": "BLD-000398_R0",
+        "R1": "BLD-000398_R1",
+        "R2": "BLD-000398_R2"
+      },
+      "name": "Shellfish Byproduct Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb",
+      "status": "resolved"
+    },
+    "BLD-000399": {
+      "lod_nodes": {
+        "R0": "BLD-000399_R0",
+        "R1": "BLD-000399_R1",
+        "R2": "BLD-000399_R2"
+      },
+      "name": "Rabbit Byproduct Workshop",
+      "runtime": "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

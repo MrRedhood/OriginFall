@@ -1,0 +1,1280 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "APE-000001": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000001"
+   },
+   "id": "APE-000001",
+   "lod_nodes": {
+    "R0": [
+     "APE-000001_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000001_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000001_R2_MAIN"
+    ]
+   },
+   "name": "Copper wire stock spool",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_001_009.glb",
+   "restored_source_status_git_blob": "fa06903c6a5338fcb2d1a5d87b3188ca9e5f6ca1",
+   "source_status": "docs/assets/advanced_civilian_stock_001_009_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "772f31b25a20682ca6766d3f6af0762e73fbcd2d",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_001_009_manifest.json"
+  },
+  "APE-000002": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000002"
+   },
+   "id": "APE-000002",
+   "lod_nodes": {
+    "R0": [
+     "APE-000002_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000002_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000002_R2_MAIN"
+    ]
+   },
+   "name": "Insulated cable utility drum",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_001_009.glb",
+   "restored_source_status_git_blob": "fa06903c6a5338fcb2d1a5d87b3188ca9e5f6ca1",
+   "source_status": "docs/assets/advanced_civilian_stock_001_009_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "772f31b25a20682ca6766d3f6af0762e73fbcd2d",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_001_009_manifest.json"
+  },
+  "APE-000003": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000003"
+   },
+   "id": "APE-000003",
+   "lod_nodes": {
+    "R0": [
+     "APE-000003_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000003_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000003_R2_MAIN"
+    ]
+   },
+   "name": "Transformer core lamination stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_001_009.glb",
+   "restored_source_status_git_blob": "fa06903c6a5338fcb2d1a5d87b3188ca9e5f6ca1",
+   "source_status": "docs/assets/advanced_civilian_stock_001_009_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "772f31b25a20682ca6766d3f6af0762e73fbcd2d",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_001_009_manifest.json"
+  },
+  "APE-000004": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000004"
+   },
+   "id": "APE-000004",
+   "lod_nodes": {
+    "R0": [
+     "APE-000004_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000004_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000004_R2_MAIN"
+    ]
+   },
+   "name": "Silicon wafer cassette stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_001_009.glb",
+   "restored_source_status_git_blob": "fa06903c6a5338fcb2d1a5d87b3188ca9e5f6ca1",
+   "source_status": "docs/assets/advanced_civilian_stock_001_009_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "772f31b25a20682ca6766d3f6af0762e73fbcd2d",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_001_009_manifest.json"
+  },
+  "APE-000005": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000005"
+   },
+   "id": "APE-000005",
+   "lod_nodes": {
+    "R0": [
+     "APE-000005_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000005_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000005_R2_MAIN"
+    ]
+   },
+   "name": "Silicon transistor package stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_001_009.glb",
+   "restored_source_status_git_blob": "fa06903c6a5338fcb2d1a5d87b3188ca9e5f6ca1",
+   "source_status": "docs/assets/advanced_civilian_stock_001_009_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "772f31b25a20682ca6766d3f6af0762e73fbcd2d",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_001_009_manifest.json"
+  },
+  "APE-000006": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000006"
+   },
+   "id": "APE-000006",
+   "lod_nodes": {
+    "R0": [
+     "APE-000006_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000006_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000006_R2_MAIN"
+    ]
+   },
+   "name": "Printed circuit board stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_001_009.glb",
+   "restored_source_status_git_blob": "fa06903c6a5338fcb2d1a5d87b3188ca9e5f6ca1",
+   "source_status": "docs/assets/advanced_civilian_stock_001_009_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "772f31b25a20682ca6766d3f6af0762e73fbcd2d",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_001_009_manifest.json"
+  },
+  "APE-000007": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000007"
+   },
+   "id": "APE-000007",
+   "lod_nodes": {
+    "R0": [
+     "APE-000007_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000007_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000007_R2_MAIN"
+    ]
+   },
+   "name": "Capacitor package stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_001_009.glb",
+   "restored_source_status_git_blob": "fa06903c6a5338fcb2d1a5d87b3188ca9e5f6ca1",
+   "source_status": "docs/assets/advanced_civilian_stock_001_009_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "772f31b25a20682ca6766d3f6af0762e73fbcd2d",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_001_009_manifest.json"
+  },
+  "APE-000008": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000008"
+   },
+   "id": "APE-000008",
+   "lod_nodes": {
+    "R0": [
+     "APE-000008_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000008_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000008_R2_MAIN"
+    ]
+   },
+   "name": "Resistor package stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_001_009.glb",
+   "restored_source_status_git_blob": "fa06903c6a5338fcb2d1a5d87b3188ca9e5f6ca1",
+   "source_status": "docs/assets/advanced_civilian_stock_001_009_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "772f31b25a20682ca6766d3f6af0762e73fbcd2d",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_001_009_manifest.json"
+  },
+  "APE-000009": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000009"
+   },
+   "id": "APE-000009",
+   "lod_nodes": {
+    "R0": [
+     "APE-000009_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000009_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000009_R2_MAIN"
+    ]
+   },
+   "name": "Lithium-ion battery cell stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_001_009.glb",
+   "restored_source_status_git_blob": "fa06903c6a5338fcb2d1a5d87b3188ca9e5f6ca1",
+   "source_status": "docs/assets/advanced_civilian_stock_001_009_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "772f31b25a20682ca6766d3f6af0762e73fbcd2d",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_001_009_manifest.json"
+  },
+  "APE-000010": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000010"
+   },
+   "id": "APE-000010",
+   "lod_nodes": {
+    "R0": [
+     "APE-000010_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000010_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000010_R2_MAIN"
+    ]
+   },
+   "name": "Electric motor closed component stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_010_017.glb",
+   "restored_source_status_git_blob": "0696e3303d433028260f38e5d64697b6d591bf5c",
+   "source_status": "docs/assets/advanced_civilian_stock_010_017_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "e6974b2768fdc8086654607f20d1c6baac424e8c",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_010_017_manifest.json"
+  },
+  "APE-000011": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000011"
+   },
+   "id": "APE-000011",
+   "lod_nodes": {
+    "R0": [
+     "APE-000011_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000011_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000011_R2_MAIN"
+    ]
+   },
+   "name": "Solar cell stock plate tray",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_010_017.glb",
+   "restored_source_status_git_blob": "0696e3303d433028260f38e5d64697b6d591bf5c",
+   "source_status": "docs/assets/advanced_civilian_stock_010_017_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "e6974b2768fdc8086654607f20d1c6baac424e8c",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_010_017_manifest.json"
+  },
+  "APE-000012": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000012"
+   },
+   "id": "APE-000012",
+   "lod_nodes": {
+    "R0": [
+     "APE-000012_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000012_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000012_R2_MAIN"
+    ]
+   },
+   "name": "LED emitter package stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_010_017.glb",
+   "restored_source_status_git_blob": "0696e3303d433028260f38e5d64697b6d591bf5c",
+   "source_status": "docs/assets/advanced_civilian_stock_010_017_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "e6974b2768fdc8086654607f20d1c6baac424e8c",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_010_017_manifest.json"
+  },
+  "APE-000013": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000013"
+   },
+   "id": "APE-000013",
+   "lod_nodes": {
+    "R0": [
+     "APE-000013_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000013_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000013_R2_MAIN"
+    ]
+   },
+   "name": "Optical fiber protective spool",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_010_017.glb",
+   "restored_source_status_git_blob": "0696e3303d433028260f38e5d64697b6d591bf5c",
+   "source_status": "docs/assets/advanced_civilian_stock_010_017_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "e6974b2768fdc8086654607f20d1c6baac424e8c",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_010_017_manifest.json"
+  },
+  "APE-000014": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000014"
+   },
+   "id": "APE-000014",
+   "lod_nodes": {
+    "R0": [
+     "APE-000014_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000014_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000014_R2_MAIN"
+    ]
+   },
+   "name": "Microprocessor package stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_010_017.glb",
+   "restored_source_status_git_blob": "0696e3303d433028260f38e5d64697b6d591bf5c",
+   "source_status": "docs/assets/advanced_civilian_stock_010_017_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "e6974b2768fdc8086654607f20d1c6baac424e8c",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_010_017_manifest.json"
+  },
+  "APE-000015": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000015"
+   },
+   "id": "APE-000015",
+   "lod_nodes": {
+    "R0": [
+     "APE-000015_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000015_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000015_R2_MAIN"
+    ]
+   },
+   "name": "Space-grade aluminum panel stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_010_017.glb",
+   "restored_source_status_git_blob": "0696e3303d433028260f38e5d64697b6d591bf5c",
+   "source_status": "docs/assets/advanced_civilian_stock_010_017_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "e6974b2768fdc8086654607f20d1c6baac424e8c",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_010_017_manifest.json"
+  },
+  "APE-000016": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000016"
+   },
+   "id": "APE-000016",
+   "lod_nodes": {
+    "R0": [
+     "APE-000016_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000016_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000016_R2_MAIN"
+    ]
+   },
+   "name": "Radiation shielding panel stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_010_017.glb",
+   "restored_source_status_git_blob": "0696e3303d433028260f38e5d64697b6d591bf5c",
+   "source_status": "docs/assets/advanced_civilian_stock_010_017_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "e6974b2768fdc8086654607f20d1c6baac424e8c",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_010_017_manifest.json"
+  },
+  "APE-000017": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000017"
+   },
+   "id": "APE-000017",
+   "lod_nodes": {
+    "R0": [
+     "APE-000017_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000017_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000017_R2_MAIN"
+    ]
+   },
+   "name": "Life-support filter cartridge stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_010_017.glb",
+   "restored_source_status_git_blob": "0696e3303d433028260f38e5d64697b6d591bf5c",
+   "source_status": "docs/assets/advanced_civilian_stock_010_017_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "e6974b2768fdc8086654607f20d1c6baac424e8c",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_010_017_manifest.json"
+  },
+  "APE-000018": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000018"
+   },
+   "id": "APE-000018",
+   "lod_nodes": {
+    "R0": [
+     "APE-000018_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000018_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000018_R2_MAIN"
+    ]
+   },
+   "name": "Polyethylene pellet stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_018_026.glb",
+   "restored_source_status_git_blob": "963af2f81aec3fe2f566df6abfe1db8ac24d2e6d",
+   "source_status": "docs/assets/advanced_civilian_stock_018_026_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "ab8227e719a2d1c54dcb0ea2b7d82d88aae0eef6",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_018_026_manifest.json"
+  },
+  "APE-000019": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000019"
+   },
+   "id": "APE-000019",
+   "lod_nodes": {
+    "R0": [
+     "APE-000019_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000019_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000019_R2_MAIN"
+    ]
+   },
+   "name": "Fictional Voidglass finished stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_018_026.glb",
+   "restored_source_status_git_blob": "963af2f81aec3fe2f566df6abfe1db8ac24d2e6d",
+   "source_status": "docs/assets/advanced_civilian_stock_018_026_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "ab8227e719a2d1c54dcb0ea2b7d82d88aae0eef6",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_018_026_manifest.json"
+  },
+  "APE-000020": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000020"
+   },
+   "id": "APE-000020",
+   "lod_nodes": {
+    "R0": [
+     "APE-000020_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000020_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000020_R2_MAIN"
+    ]
+   },
+   "name": "Fictional Xenofiber woven stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_018_026.glb",
+   "restored_source_status_git_blob": "963af2f81aec3fe2f566df6abfe1db8ac24d2e6d",
+   "source_status": "docs/assets/advanced_civilian_stock_018_026_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "ab8227e719a2d1c54dcb0ea2b7d82d88aae0eef6",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_018_026_manifest.json"
+  },
+  "APE-000021": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000021"
+   },
+   "id": "APE-000021",
+   "lod_nodes": {
+    "R0": [
+     "APE-000021_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000021_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000021_R2_MAIN"
+    ]
+   },
+   "name": "Synthetic rubber flexible sheet stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_018_026.glb",
+   "restored_source_status_git_blob": "963af2f81aec3fe2f566df6abfe1db8ac24d2e6d",
+   "source_status": "docs/assets/advanced_civilian_stock_018_026_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "ab8227e719a2d1c54dcb0ea2b7d82d88aae0eef6",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_018_026_manifest.json"
+  },
+  "APE-000022": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000022"
+   },
+   "id": "APE-000022",
+   "lod_nodes": {
+    "R0": [
+     "APE-000022_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000022_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000022_R2_MAIN"
+    ]
+   },
+   "name": "Industrial lubricant sealed jug stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_018_026.glb",
+   "restored_source_status_git_blob": "963af2f81aec3fe2f566df6abfe1db8ac24d2e6d",
+   "source_status": "docs/assets/advanced_civilian_stock_018_026_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "ab8227e719a2d1c54dcb0ea2b7d82d88aae0eef6",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_018_026_manifest.json"
+  },
+  "APE-000023": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000023"
+   },
+   "id": "APE-000023",
+   "lod_nodes": {
+    "R0": [
+     "APE-000023_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000023_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000023_R2_MAIN"
+    ]
+   },
+   "name": "Antiseptic solution bottle pack",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_018_026.glb",
+   "restored_source_status_git_blob": "963af2f81aec3fe2f566df6abfe1db8ac24d2e6d",
+   "source_status": "docs/assets/advanced_civilian_stock_018_026_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "ab8227e719a2d1c54dcb0ea2b7d82d88aae0eef6",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_018_026_manifest.json"
+  },
+  "APE-000024": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000024"
+   },
+   "id": "APE-000024",
+   "lod_nodes": {
+    "R0": [
+     "APE-000024_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000024_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000024_R2_MAIN"
+    ]
+   },
+   "name": "Generic medicine blister and carton stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_018_026.glb",
+   "restored_source_status_git_blob": "963af2f81aec3fe2f566df6abfe1db8ac24d2e6d",
+   "source_status": "docs/assets/advanced_civilian_stock_018_026_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "ab8227e719a2d1c54dcb0ea2b7d82d88aae0eef6",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_018_026_manifest.json"
+  },
+  "APE-000025": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000025"
+   },
+   "id": "APE-000025",
+   "lod_nodes": {
+    "R0": [
+     "APE-000025_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000025_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000025_R2_MAIN"
+    ]
+   },
+   "name": "Generic injection medication vial tray",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_018_026.glb",
+   "restored_source_status_git_blob": "963af2f81aec3fe2f566df6abfe1db8ac24d2e6d",
+   "source_status": "docs/assets/advanced_civilian_stock_018_026_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "ab8227e719a2d1c54dcb0ea2b7d82d88aae0eef6",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_018_026_manifest.json"
+  },
+  "APE-000026": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000026"
+   },
+   "id": "APE-000026",
+   "lod_nodes": {
+    "R0": [
+     "APE-000026_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000026_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000026_R2_MAIN"
+    ]
+   },
+   "name": "Diagnostic reagent sealed bottle rack",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_018_026.glb",
+   "restored_source_status_git_blob": "963af2f81aec3fe2f566df6abfe1db8ac24d2e6d",
+   "source_status": "docs/assets/advanced_civilian_stock_018_026_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "ab8227e719a2d1c54dcb0ea2b7d82d88aae0eef6",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_018_026_manifest.json"
+  },
+  "APE-000027": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000027"
+   },
+   "id": "APE-000027",
+   "lod_nodes": {
+    "R0": [
+     "APE-000027_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000027_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000027_R2_MAIN"
+    ]
+   },
+   "name": "Copper pipe-fitting stock group",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_027_033.glb",
+   "restored_source_status_git_blob": "8055843a5f469e1b50b6c75505caf3c16e80adc4",
+   "source_status": "docs/assets/advanced_civilian_stock_027_033_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "6d6b42c68dd54d743aa19d843c20dac2ecd4fecd",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_027_033_manifest.json"
+  },
+  "APE-000028": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000028"
+   },
+   "id": "APE-000028",
+   "lod_nodes": {
+    "R0": [
+     "APE-000028_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000028_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000028_R2_MAIN"
+    ]
+   },
+   "name": "Steel bearing race stock stack",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_027_033.glb",
+   "restored_source_status_git_blob": "8055843a5f469e1b50b6c75505caf3c16e80adc4",
+   "source_status": "docs/assets/advanced_civilian_stock_027_033_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "6d6b42c68dd54d743aa19d843c20dac2ecd4fecd",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_027_033_manifest.json"
+  },
+  "APE-000029": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000029"
+   },
+   "id": "APE-000029",
+   "lod_nodes": {
+    "R0": [
+     "APE-000029_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000029_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000029_R2_MAIN"
+    ]
+   },
+   "name": "Steel gear blank stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_027_033.glb",
+   "restored_source_status_git_blob": "8055843a5f469e1b50b6c75505caf3c16e80adc4",
+   "source_status": "docs/assets/advanced_civilian_stock_027_033_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "6d6b42c68dd54d743aa19d843c20dac2ecd4fecd",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_027_033_manifest.json"
+  },
+  "APE-000030": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000030"
+   },
+   "id": "APE-000030",
+   "lod_nodes": {
+    "R0": [
+     "APE-000030_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000030_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000030_R2_MAIN"
+    ]
+   },
+   "name": "Aluminium heat sink blank stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_027_033.glb",
+   "restored_source_status_git_blob": "8055843a5f469e1b50b6c75505caf3c16e80adc4",
+   "source_status": "docs/assets/advanced_civilian_stock_027_033_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "6d6b42c68dd54d743aa19d843c20dac2ecd4fecd",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_027_033_manifest.json"
+  },
+  "APE-000031": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000031"
+   },
+   "id": "APE-000031",
+   "lod_nodes": {
+    "R0": [
+     "APE-000031_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000031_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000031_R2_MAIN"
+    ]
+   },
+   "name": "Copper electrical busbar stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_027_033.glb",
+   "restored_source_status_git_blob": "8055843a5f469e1b50b6c75505caf3c16e80adc4",
+   "source_status": "docs/assets/advanced_civilian_stock_027_033_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "6d6b42c68dd54d743aa19d843c20dac2ecd4fecd",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_027_033_manifest.json"
+  },
+  "APE-000032": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000032"
+   },
+   "id": "APE-000032",
+   "lod_nodes": {
+    "R0": [
+     "APE-000032_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000032_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000032_R2_MAIN"
+    ]
+   },
+   "name": "Steel composite panel stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_027_033.glb",
+   "restored_source_status_git_blob": "8055843a5f469e1b50b6c75505caf3c16e80adc4",
+   "source_status": "docs/assets/advanced_civilian_stock_027_033_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "6d6b42c68dd54d743aa19d843c20dac2ecd4fecd",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_027_033_manifest.json"
+  },
+  "APE-000033": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000033"
+   },
+   "id": "APE-000033",
+   "lod_nodes": {
+    "R0": [
+     "APE-000033_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000033_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000033_R2_MAIN"
+    ]
+   },
+   "name": "Copper fastening hardware tray",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_027_033.glb",
+   "restored_source_status_git_blob": "8055843a5f469e1b50b6c75505caf3c16e80adc4",
+   "source_status": "docs/assets/advanced_civilian_stock_027_033_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "6d6b42c68dd54d743aa19d843c20dac2ecd4fecd",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_027_033_manifest.json"
+  },
+  "APE-000034": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000034"
+   },
+   "id": "APE-000034",
+   "lod_nodes": {
+    "R0": [
+     "APE-000034_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000034_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000034_R2_MAIN"
+    ]
+   },
+   "name": "Wooden freight pallet stack",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_034_041.glb",
+   "restored_source_status_git_blob": "11bb3abf33f1f5448cbc474d8dee4382b4134403",
+   "source_status": "docs/assets/advanced_civilian_stock_034_041_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "1bcbf53716ac0664fd1ac371b3bdc73cee58c819",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_034_041_manifest.json"
+  },
+  "APE-000035": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000035"
+   },
+   "id": "APE-000035",
+   "lod_nodes": {
+    "R0": [
+     "APE-000035_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000035_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000035_R2_MAIN"
+    ]
+   },
+   "name": "Stackable reusable warehouse tote set",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_034_041.glb",
+   "restored_source_status_git_blob": "11bb3abf33f1f5448cbc474d8dee4382b4134403",
+   "source_status": "docs/assets/advanced_civilian_stock_034_041_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "1bcbf53716ac0664fd1ac371b3bdc73cee58c819",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_034_041_manifest.json"
+  },
+  "APE-000036": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000036"
+   },
+   "id": "APE-000036",
+   "lod_nodes": {
+    "R0": [
+     "APE-000036_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000036_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000036_R2_MAIN"
+    ]
+   },
+   "name": "Rigid sealed reusable freight crate",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_034_041.glb",
+   "restored_source_status_git_blob": "11bb3abf33f1f5448cbc474d8dee4382b4134403",
+   "source_status": "docs/assets/advanced_civilian_stock_034_041_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "1bcbf53716ac0664fd1ac371b3bdc73cee58c819",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_034_041_manifest.json"
+  },
+  "APE-000037": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000037"
+   },
+   "id": "APE-000037",
+   "lod_nodes": {
+    "R0": [
+     "APE-000037_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000037_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000037_R2_MAIN"
+    ]
+   },
+   "name": "Dry freight intermodal container exterior",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_034_041.glb",
+   "restored_source_status_git_blob": "11bb3abf33f1f5448cbc474d8dee4382b4134403",
+   "source_status": "docs/assets/advanced_civilian_stock_034_041_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "1bcbf53716ac0664fd1ac371b3bdc73cee58c819",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_034_041_manifest.json"
+  },
+  "APE-000038": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000038"
+   },
+   "id": "APE-000038",
+   "lod_nodes": {
+    "R0": [
+     "APE-000038_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000038_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000038_R2_MAIN"
+    ]
+   },
+   "name": "Corrugated parcel carton stock stack",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_034_041.glb",
+   "restored_source_status_git_blob": "11bb3abf33f1f5448cbc474d8dee4382b4134403",
+   "source_status": "docs/assets/advanced_civilian_stock_034_041_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "1bcbf53716ac0664fd1ac371b3bdc73cee58c819",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_034_041_manifest.json"
+  },
+  "APE-000039": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000039"
+   },
+   "id": "APE-000039",
+   "lod_nodes": {
+    "R0": [
+     "APE-000039_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000039_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000039_R2_MAIN"
+    ]
+   },
+   "name": "Rolling wire-cage freight trolley",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_034_041.glb",
+   "restored_source_status_git_blob": "11bb3abf33f1f5448cbc474d8dee4382b4134403",
+   "source_status": "docs/assets/advanced_civilian_stock_034_041_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "1bcbf53716ac0664fd1ac371b3bdc73cee58c819",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_034_041_manifest.json"
+  },
+  "APE-000040": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000040"
+   },
+   "id": "APE-000040",
+   "lod_nodes": {
+    "R0": [
+     "APE-000040_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000040_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000040_R2_MAIN"
+    ]
+   },
+   "name": "Reusable insulated parcel carrier",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_034_041.glb",
+   "restored_source_status_git_blob": "11bb3abf33f1f5448cbc474d8dee4382b4134403",
+   "source_status": "docs/assets/advanced_civilian_stock_034_041_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "1bcbf53716ac0664fd1ac371b3bdc73cee58c819",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_034_041_manifest.json"
+  },
+  "APE-000041": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000041"
+   },
+   "id": "APE-000041",
+   "lod_nodes": {
+    "R0": [
+     "APE-000041_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000041_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000041_R2_MAIN"
+    ]
+   },
+   "name": "Sealed bulk liquid transport tote",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_034_041.glb",
+   "restored_source_status_git_blob": "11bb3abf33f1f5448cbc474d8dee4382b4134403",
+   "source_status": "docs/assets/advanced_civilian_stock_034_041_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "1bcbf53716ac0664fd1ac371b3bdc73cee58c819",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_034_041_manifest.json"
+  },
+  "APE-000042": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000042"
+   },
+   "id": "APE-000042",
+   "lod_nodes": {
+    "R0": [
+     "APE-000042_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000042_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000042_R2_MAIN"
+    ]
+   },
+   "name": "Robotic exosuit work harness",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_042_045.glb",
+   "restored_source_status_git_blob": "03696de60e0169fd10b74fc146666e558b4b6c5d",
+   "source_status": "docs/assets/advanced_civilian_stock_042_045_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "9676a874c481ef5fb4a93e0c6fbca79406bba0a0",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_042_045_manifest.json"
+  },
+  "APE-000043": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000043"
+   },
+   "id": "APE-000043",
+   "lod_nodes": {
+    "R0": [
+     "APE-000043_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000043_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000043_R2_MAIN"
+    ]
+   },
+   "name": "Modern handheld communication phone stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_042_045.glb",
+   "restored_source_status_git_blob": "03696de60e0169fd10b74fc146666e558b4b6c5d",
+   "source_status": "docs/assets/advanced_civilian_stock_042_045_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "9676a874c481ef5fb4a93e0c6fbca79406bba0a0",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_042_045_manifest.json"
+  },
+  "APE-000044": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000044"
+   },
+   "id": "APE-000044",
+   "lod_nodes": {
+    "R0": [
+     "APE-000044_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000044_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000044_R2_MAIN"
+    ]
+   },
+   "name": "Orbital cargo staging restraint rack",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_042_045.glb",
+   "restored_source_status_git_blob": "03696de60e0169fd10b74fc146666e558b4b6c5d",
+   "source_status": "docs/assets/advanced_civilian_stock_042_045_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "9676a874c481ef5fb4a93e0c6fbca79406bba0a0",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_042_045_manifest.json"
+  },
+  "APE-000045": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000045"
+   },
+   "id": "APE-000045",
+   "lod_nodes": {
+    "R0": [
+     "APE-000045_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000045_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000045_R2_MAIN"
+    ]
+   },
+   "name": "Sealed modular civilian battery pack stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_042_045.glb",
+   "restored_source_status_git_blob": "03696de60e0169fd10b74fc146666e558b4b6c5d",
+   "source_status": "docs/assets/advanced_civilian_stock_042_045_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "9676a874c481ef5fb4a93e0c6fbca79406bba0a0",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_042_045_manifest.json"
+  },
+  "APE-000046": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000046"
+   },
+   "id": "APE-000046",
+   "lod_nodes": {
+    "R0": [
+     "APE-000046_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000046_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000046_R2_MAIN"
+    ]
+   },
+   "name": "Fictional Aetherstone specimen stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_046_049.glb",
+   "restored_source_status_git_blob": "25e33dfd94baffd3134985e852d07323e79f5403",
+   "source_status": "docs/assets/advanced_civilian_stock_046_049_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "e143d4d126f23d6fef1fbdd39e607f0040b63b51",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_046_049_manifest.json"
+  },
+  "APE-000047": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000047"
+   },
+   "id": "APE-000047",
+   "lod_nodes": {
+    "R0": [
+     "APE-000047_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000047_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000047_R2_MAIN"
+    ]
+   },
+   "name": "Fictional Lumicrystal cluster stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_046_049.glb",
+   "restored_source_status_git_blob": "25e33dfd94baffd3134985e852d07323e79f5403",
+   "source_status": "docs/assets/advanced_civilian_stock_046_049_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "e143d4d126f23d6fef1fbdd39e607f0040b63b51",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_046_049_manifest.json"
+  },
+  "APE-000048": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000048"
+   },
+   "id": "APE-000048",
+   "lod_nodes": {
+    "R0": [
+     "APE-000048_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000048_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000048_R2_MAIN"
+    ]
+   },
+   "name": "Fictional Frostbloom fibre harvest stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_046_049.glb",
+   "restored_source_status_git_blob": "25e33dfd94baffd3134985e852d07323e79f5403",
+   "source_status": "docs/assets/advanced_civilian_stock_046_049_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "e143d4d126f23d6fef1fbdd39e607f0040b63b51",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_046_049_manifest.json"
+  },
+  "APE-000049": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/APE-000049"
+   },
+   "id": "APE-000049",
+   "lod_nodes": {
+    "R0": [
+     "APE-000049_R0_MAIN"
+    ],
+    "R1": [
+     "APE-000049_R1_MAIN"
+    ],
+    "R2": [
+     "APE-000049_R2_MAIN"
+    ]
+   },
+   "name": "Fictional Echomoss harvest stock",
+   "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_046_049.glb",
+   "restored_source_status_git_blob": "25e33dfd94baffd3134985e852d07323e79f5403",
+   "source_status": "docs/assets/advanced_civilian_stock_046_049_status.md",
+   "source_status_git_blob": null,
+   "source_status_missing_in_snapshot": true,
+   "status": "exact_visual_observed",
+   "verified_qa_git_blob": "e143d4d126f23d6fef1fbdd39e607f0040b63b51",
+   "verified_qa_source": "assets/qa/advanced_civilian_stock_046_049_manifest.json"
+  }
+ },
+ "schema": 1
+}

@@ -1,5 +1,6 @@
 class_name OriginFallAssetProfilePanel
 extends PanelContainer
+const UITheme=preload("res://game/ui/workbench_theme.gd")
 ## Presentation-only; receives immutable inspection snapshots, never takes stock.
 var title_label:Label
 var body:RichTextLabel
@@ -14,16 +15,14 @@ func _ready()->void:
 	set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	offset_left=-365;offset_top=142;offset_right=-12;offset_bottom=-12
 	mouse_filter=Control.MOUSE_FILTER_STOP
-	var style:=StyleBoxFlat.new();style.bg_color=Color("#172b2e");style.border_color=Color("#82b5a1");style.set_border_width_all(1);style.set_corner_radius_all(12)
-	style.content_margin_left=14;style.content_margin_right=14;style.content_margin_top=12;style.content_margin_bottom=12
-	add_theme_stylebox_override("panel",style)
+	add_theme_stylebox_override("panel",UITheme.panel_box(14,12))
 	var box:=VBoxContainer.new();box.add_theme_constant_override("separation",10);add_child(box)
 	var header:=HBoxContainer.new();box.add_child(header)
 	title_label=Label.new();title_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;title_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;title_label.add_theme_font_size_override("font_size",21);header.add_child(title_label)
 	close_button=Button.new();close_button.text="Close";close_button.custom_minimum_size=Vector2(62,44);header.add_child(close_button);close_button.pressed.connect(close_profile)
 	icon=TextureRect.new();icon.custom_minimum_size=Vector2(78,78);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;box.add_child(icon);icon.hide()
 	action_bar=VBoxContainer.new();box.add_child(action_bar)
-	body=RichTextLabel.new();body.bbcode_enabled=false;body.scroll_active=true;body.selection_enabled=true;body.size_flags_vertical=Control.SIZE_EXPAND_FILL;body.add_theme_font_size_override("normal_font_size",16);body.add_theme_color_override("default_color",Color("#ecf5ef"));box.add_child(body)
+	body=RichTextLabel.new();body.bbcode_enabled=false;body.scroll_active=true;body.selection_enabled=true;body.size_flags_vertical=Control.SIZE_EXPAND_FILL;body.add_theme_font_size_override("normal_font_size",16);body.add_theme_color_override("default_color",UITheme.INK);box.add_child(body)
 	hide()
 
 func close_profile()->void:

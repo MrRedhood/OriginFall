@@ -1,0 +1,1073 @@
+{
+  "packs": {
+    "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb": {
+      "manifest": "assets/qa/civic_coordination_hubs_115_manifest.json",
+      "node_evidence": "assets/qa/civic_coordination_hubs_115_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Community_Offices_111.glb": {
+      "manifest": "assets/qa/community_offices_111_manifest.json",
+      "node_evidence": "assets/qa/community_offices_111_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Fabrication_Modules_117.glb": {
+      "manifest": "assets/qa/fabrication_modules_117_manifest.json",
+      "node_evidence": "assets/qa/fabrication_modules_117_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Inspection_Offices_114.glb": {
+      "manifest": "assets/qa/inspection_offices_114_manifest.json",
+      "node_evidence": "assets/qa/inspection_offices_114_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Life_Support_Modules_119.glb": {
+      "manifest": "assets/qa/life_support_modules_119_manifest.json",
+      "node_evidence": "assets/qa/life_support_modules_119_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Maintenance_Bays_120.glb": {
+      "manifest": "assets/qa/maintenance_bays_120_manifest.json",
+      "node_evidence": "assets/qa/maintenance_bays_120_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Materials_Preparation_Units_116.glb": {
+      "manifest": "assets/qa/materials_preparation_units_116_manifest.json",
+      "node_evidence": "assets/qa/materials_preparation_units_116_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Mine_Safety_Stations_110.glb": {
+      "manifest": "assets/qa/mine_safety_stations_110_manifest.json",
+      "node_evidence": "assets/qa/mine_safety_stations_110_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Public_Service_Centers_113.glb": {
+      "manifest": "assets/qa/public_service_centers_113_manifest.json",
+      "node_evidence": "assets/qa/public_service_centers_113_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Records_Halls_112.glb": {
+      "manifest": "assets/qa/records_halls_112_manifest.json",
+      "node_evidence": "assets/qa/records_halls_112_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    },
+    "assets/runtime/buildings/Research_Modules_118.glb": {
+      "manifest": "assets/qa/research_modules_118_manifest.json",
+      "node_evidence": "assets/qa/research_modules_118_manifest.json",
+      "node_evidence_kind": "manifest_records",
+      "status": "docs/assets/asset_status.md"
+    }
+  },
+  "records": {
+    "BLD-001100": {
+      "lod_nodes": {
+        "R0": "BLD-001100_R0",
+        "R1": "BLD-001100_R1",
+        "R2": "BLD-001100_R2"
+      },
+      "name": "Coal Mine Safety Station",
+      "runtime": "assets/runtime/buildings/Mine_Safety_Stations_110.glb",
+      "status": "resolved"
+    },
+    "BLD-001101": {
+      "lod_nodes": {
+        "R0": "BLD-001101_R0",
+        "R1": "BLD-001101_R1",
+        "R2": "BLD-001101_R2"
+      },
+      "name": "Village Community Office",
+      "runtime": "assets/runtime/buildings/Community_Offices_111.glb",
+      "status": "resolved"
+    },
+    "BLD-001102": {
+      "lod_nodes": {
+        "R0": "BLD-001102_R0",
+        "R1": "BLD-001102_R1",
+        "R2": "BLD-001102_R2"
+      },
+      "name": "Town Community Office",
+      "runtime": "assets/runtime/buildings/Community_Offices_111.glb",
+      "status": "resolved"
+    },
+    "BLD-001103": {
+      "lod_nodes": {
+        "R0": "BLD-001103_R0",
+        "R1": "BLD-001103_R1",
+        "R2": "BLD-001103_R2"
+      },
+      "name": "City Community Office",
+      "runtime": "assets/runtime/buildings/Community_Offices_111.glb",
+      "status": "resolved"
+    },
+    "BLD-001104": {
+      "lod_nodes": {
+        "R0": "BLD-001104_R0",
+        "R1": "BLD-001104_R1",
+        "R2": "BLD-001104_R2"
+      },
+      "name": "Regional Community Office",
+      "runtime": "assets/runtime/buildings/Community_Offices_111.glb",
+      "status": "resolved"
+    },
+    "BLD-001105": {
+      "lod_nodes": {
+        "R0": "BLD-001105_R0",
+        "R1": "BLD-001105_R1",
+        "R2": "BLD-001105_R2"
+      },
+      "name": "Trade Community Office",
+      "runtime": "assets/runtime/buildings/Community_Offices_111.glb",
+      "status": "resolved"
+    },
+    "BLD-001106": {
+      "lod_nodes": {
+        "R0": "BLD-001106_R0",
+        "R1": "BLD-001106_R1",
+        "R2": "BLD-001106_R2"
+      },
+      "name": "Water Community Office",
+      "runtime": "assets/runtime/buildings/Community_Offices_111.glb",
+      "status": "resolved"
+    },
+    "BLD-001107": {
+      "lod_nodes": {
+        "R0": "BLD-001107_R0",
+        "R1": "BLD-001107_R1",
+        "R2": "BLD-001107_R2"
+      },
+      "name": "Agricultural Community Office",
+      "runtime": "assets/runtime/buildings/Community_Offices_111.glb",
+      "status": "resolved"
+    },
+    "BLD-001108": {
+      "lod_nodes": {
+        "R0": "BLD-001108_R0",
+        "R1": "BLD-001108_R1",
+        "R2": "BLD-001108_R2"
+      },
+      "name": "Industrial Community Office",
+      "runtime": "assets/runtime/buildings/Community_Offices_111.glb",
+      "status": "resolved"
+    },
+    "BLD-001109": {
+      "lod_nodes": {
+        "R0": "BLD-001109_R0",
+        "R1": "BLD-001109_R1",
+        "R2": "BLD-001109_R2"
+      },
+      "name": "Health Community Office",
+      "runtime": "assets/runtime/buildings/Community_Offices_111.glb",
+      "status": "resolved"
+    },
+    "BLD-001110": {
+      "lod_nodes": {
+        "R0": "BLD-001110_R0",
+        "R1": "BLD-001110_R1",
+        "R2": "BLD-001110_R2"
+      },
+      "name": "Emergency Community Office",
+      "runtime": "assets/runtime/buildings/Community_Offices_111.glb",
+      "status": "resolved"
+    },
+    "BLD-001111": {
+      "lod_nodes": {
+        "R0": "BLD-001111_R0",
+        "R1": "BLD-001111_R1",
+        "R2": "BLD-001111_R2"
+      },
+      "name": "Village Records Hall",
+      "runtime": "assets/runtime/buildings/Records_Halls_112.glb",
+      "status": "resolved"
+    },
+    "BLD-001112": {
+      "lod_nodes": {
+        "R0": "BLD-001112_R0",
+        "R1": "BLD-001112_R1",
+        "R2": "BLD-001112_R2"
+      },
+      "name": "Town Records Hall",
+      "runtime": "assets/runtime/buildings/Records_Halls_112.glb",
+      "status": "resolved"
+    },
+    "BLD-001113": {
+      "lod_nodes": {
+        "R0": "BLD-001113_R0",
+        "R1": "BLD-001113_R1",
+        "R2": "BLD-001113_R2"
+      },
+      "name": "City Records Hall",
+      "runtime": "assets/runtime/buildings/Records_Halls_112.glb",
+      "status": "resolved"
+    },
+    "BLD-001114": {
+      "lod_nodes": {
+        "R0": "BLD-001114_R0",
+        "R1": "BLD-001114_R1",
+        "R2": "BLD-001114_R2"
+      },
+      "name": "Regional Records Hall",
+      "runtime": "assets/runtime/buildings/Records_Halls_112.glb",
+      "status": "resolved"
+    },
+    "BLD-001115": {
+      "lod_nodes": {
+        "R0": "BLD-001115_R0",
+        "R1": "BLD-001115_R1",
+        "R2": "BLD-001115_R2"
+      },
+      "name": "Trade Records Hall",
+      "runtime": "assets/runtime/buildings/Records_Halls_112.glb",
+      "status": "resolved"
+    },
+    "BLD-001116": {
+      "lod_nodes": {
+        "R0": "BLD-001116_R0",
+        "R1": "BLD-001116_R1",
+        "R2": "BLD-001116_R2"
+      },
+      "name": "Water Records Hall",
+      "runtime": "assets/runtime/buildings/Records_Halls_112.glb",
+      "status": "resolved"
+    },
+    "BLD-001117": {
+      "lod_nodes": {
+        "R0": "BLD-001117_R0",
+        "R1": "BLD-001117_R1",
+        "R2": "BLD-001117_R2"
+      },
+      "name": "Agricultural Records Hall",
+      "runtime": "assets/runtime/buildings/Records_Halls_112.glb",
+      "status": "resolved"
+    },
+    "BLD-001118": {
+      "lod_nodes": {
+        "R0": "BLD-001118_R0",
+        "R1": "BLD-001118_R1",
+        "R2": "BLD-001118_R2"
+      },
+      "name": "Industrial Records Hall",
+      "runtime": "assets/runtime/buildings/Records_Halls_112.glb",
+      "status": "resolved"
+    },
+    "BLD-001119": {
+      "lod_nodes": {
+        "R0": "BLD-001119_R0",
+        "R1": "BLD-001119_R1",
+        "R2": "BLD-001119_R2"
+      },
+      "name": "Health Records Hall",
+      "runtime": "assets/runtime/buildings/Records_Halls_112.glb",
+      "status": "resolved"
+    },
+    "BLD-001120": {
+      "lod_nodes": {
+        "R0": "BLD-001120_R0",
+        "R1": "BLD-001120_R1",
+        "R2": "BLD-001120_R2"
+      },
+      "name": "Emergency Records Hall",
+      "runtime": "assets/runtime/buildings/Records_Halls_112.glb",
+      "status": "resolved"
+    },
+    "BLD-001121": {
+      "lod_nodes": {
+        "R0": "BLD-001121_R0",
+        "R1": "BLD-001121_R1",
+        "R2": "BLD-001121_R2"
+      },
+      "name": "Village Public Service Center",
+      "runtime": "assets/runtime/buildings/Public_Service_Centers_113.glb",
+      "status": "resolved"
+    },
+    "BLD-001122": {
+      "lod_nodes": {
+        "R0": "BLD-001122_R0",
+        "R1": "BLD-001122_R1",
+        "R2": "BLD-001122_R2"
+      },
+      "name": "Town Public Service Center",
+      "runtime": "assets/runtime/buildings/Public_Service_Centers_113.glb",
+      "status": "resolved"
+    },
+    "BLD-001123": {
+      "lod_nodes": {
+        "R0": "BLD-001123_R0",
+        "R1": "BLD-001123_R1",
+        "R2": "BLD-001123_R2"
+      },
+      "name": "City Public Service Center",
+      "runtime": "assets/runtime/buildings/Public_Service_Centers_113.glb",
+      "status": "resolved"
+    },
+    "BLD-001124": {
+      "lod_nodes": {
+        "R0": "BLD-001124_R0",
+        "R1": "BLD-001124_R1",
+        "R2": "BLD-001124_R2"
+      },
+      "name": "Regional Public Service Center",
+      "runtime": "assets/runtime/buildings/Public_Service_Centers_113.glb",
+      "status": "resolved"
+    },
+    "BLD-001125": {
+      "lod_nodes": {
+        "R0": "BLD-001125_R0",
+        "R1": "BLD-001125_R1",
+        "R2": "BLD-001125_R2"
+      },
+      "name": "Trade Public Service Center",
+      "runtime": "assets/runtime/buildings/Public_Service_Centers_113.glb",
+      "status": "resolved"
+    },
+    "BLD-001126": {
+      "lod_nodes": {
+        "R0": "BLD-001126_R0",
+        "R1": "BLD-001126_R1",
+        "R2": "BLD-001126_R2"
+      },
+      "name": "Water Public Service Center",
+      "runtime": "assets/runtime/buildings/Public_Service_Centers_113.glb",
+      "status": "resolved"
+    },
+    "BLD-001127": {
+      "lod_nodes": {
+        "R0": "BLD-001127_R0",
+        "R1": "BLD-001127_R1",
+        "R2": "BLD-001127_R2"
+      },
+      "name": "Agricultural Public Service Center",
+      "runtime": "assets/runtime/buildings/Public_Service_Centers_113.glb",
+      "status": "resolved"
+    },
+    "BLD-001128": {
+      "lod_nodes": {
+        "R0": "BLD-001128_R0",
+        "R1": "BLD-001128_R1",
+        "R2": "BLD-001128_R2"
+      },
+      "name": "Industrial Public Service Center",
+      "runtime": "assets/runtime/buildings/Public_Service_Centers_113.glb",
+      "status": "resolved"
+    },
+    "BLD-001129": {
+      "lod_nodes": {
+        "R0": "BLD-001129_R0",
+        "R1": "BLD-001129_R1",
+        "R2": "BLD-001129_R2"
+      },
+      "name": "Health Public Service Center",
+      "runtime": "assets/runtime/buildings/Public_Service_Centers_113.glb",
+      "status": "resolved"
+    },
+    "BLD-001130": {
+      "lod_nodes": {
+        "R0": "BLD-001130_R0",
+        "R1": "BLD-001130_R1",
+        "R2": "BLD-001130_R2"
+      },
+      "name": "Emergency Public Service Center",
+      "runtime": "assets/runtime/buildings/Public_Service_Centers_113.glb",
+      "status": "resolved"
+    },
+    "BLD-001131": {
+      "lod_nodes": {
+        "R0": "BLD-001131_R0",
+        "R1": "BLD-001131_R1",
+        "R2": "BLD-001131_R2"
+      },
+      "name": "Village Inspection Office",
+      "runtime": "assets/runtime/buildings/Inspection_Offices_114.glb",
+      "status": "resolved"
+    },
+    "BLD-001132": {
+      "lod_nodes": {
+        "R0": "BLD-001132_R0",
+        "R1": "BLD-001132_R1",
+        "R2": "BLD-001132_R2"
+      },
+      "name": "Town Inspection Office",
+      "runtime": "assets/runtime/buildings/Inspection_Offices_114.glb",
+      "status": "resolved"
+    },
+    "BLD-001133": {
+      "lod_nodes": {
+        "R0": "BLD-001133_R0",
+        "R1": "BLD-001133_R1",
+        "R2": "BLD-001133_R2"
+      },
+      "name": "City Inspection Office",
+      "runtime": "assets/runtime/buildings/Inspection_Offices_114.glb",
+      "status": "resolved"
+    },
+    "BLD-001134": {
+      "lod_nodes": {
+        "R0": "BLD-001134_R0",
+        "R1": "BLD-001134_R1",
+        "R2": "BLD-001134_R2"
+      },
+      "name": "Regional Inspection Office",
+      "runtime": "assets/runtime/buildings/Inspection_Offices_114.glb",
+      "status": "resolved"
+    },
+    "BLD-001135": {
+      "lod_nodes": {
+        "R0": "BLD-001135_R0",
+        "R1": "BLD-001135_R1",
+        "R2": "BLD-001135_R2"
+      },
+      "name": "Trade Inspection Office",
+      "runtime": "assets/runtime/buildings/Inspection_Offices_114.glb",
+      "status": "resolved"
+    },
+    "BLD-001136": {
+      "lod_nodes": {
+        "R0": "BLD-001136_R0",
+        "R1": "BLD-001136_R1",
+        "R2": "BLD-001136_R2"
+      },
+      "name": "Water Inspection Office",
+      "runtime": "assets/runtime/buildings/Inspection_Offices_114.glb",
+      "status": "resolved"
+    },
+    "BLD-001137": {
+      "lod_nodes": {
+        "R0": "BLD-001137_R0",
+        "R1": "BLD-001137_R1",
+        "R2": "BLD-001137_R2"
+      },
+      "name": "Agricultural Inspection Office",
+      "runtime": "assets/runtime/buildings/Inspection_Offices_114.glb",
+      "status": "resolved"
+    },
+    "BLD-001138": {
+      "lod_nodes": {
+        "R0": "BLD-001138_R0",
+        "R1": "BLD-001138_R1",
+        "R2": "BLD-001138_R2"
+      },
+      "name": "Industrial Inspection Office",
+      "runtime": "assets/runtime/buildings/Inspection_Offices_114.glb",
+      "status": "resolved"
+    },
+    "BLD-001139": {
+      "lod_nodes": {
+        "R0": "BLD-001139_R0",
+        "R1": "BLD-001139_R1",
+        "R2": "BLD-001139_R2"
+      },
+      "name": "Health Inspection Office",
+      "runtime": "assets/runtime/buildings/Inspection_Offices_114.glb",
+      "status": "resolved"
+    },
+    "BLD-001140": {
+      "lod_nodes": {
+        "R0": "BLD-001140_R0",
+        "R1": "BLD-001140_R1",
+        "R2": "BLD-001140_R2"
+      },
+      "name": "Emergency Inspection Office",
+      "runtime": "assets/runtime/buildings/Inspection_Offices_114.glb",
+      "status": "resolved"
+    },
+    "BLD-001141": {
+      "lod_nodes": {
+        "R0": "BLD-001141_R0",
+        "R1": "BLD-001141_R1",
+        "R2": "BLD-001141_R2"
+      },
+      "name": "Village Civic Coordination Hub",
+      "runtime": "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb",
+      "status": "resolved"
+    },
+    "BLD-001142": {
+      "lod_nodes": {
+        "R0": "BLD-001142_R0",
+        "R1": "BLD-001142_R1",
+        "R2": "BLD-001142_R2"
+      },
+      "name": "Town Civic Coordination Hub",
+      "runtime": "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb",
+      "status": "resolved"
+    },
+    "BLD-001143": {
+      "lod_nodes": {
+        "R0": "BLD-001143_R0",
+        "R1": "BLD-001143_R1",
+        "R2": "BLD-001143_R2"
+      },
+      "name": "City Civic Coordination Hub",
+      "runtime": "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb",
+      "status": "resolved"
+    },
+    "BLD-001144": {
+      "lod_nodes": {
+        "R0": "BLD-001144_R0",
+        "R1": "BLD-001144_R1",
+        "R2": "BLD-001144_R2"
+      },
+      "name": "Regional Civic Coordination Hub",
+      "runtime": "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb",
+      "status": "resolved"
+    },
+    "BLD-001145": {
+      "lod_nodes": {
+        "R0": "BLD-001145_R0",
+        "R1": "BLD-001145_R1",
+        "R2": "BLD-001145_R2"
+      },
+      "name": "Trade Civic Coordination Hub",
+      "runtime": "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb",
+      "status": "resolved"
+    },
+    "BLD-001146": {
+      "lod_nodes": {
+        "R0": "BLD-001146_R0",
+        "R1": "BLD-001146_R1",
+        "R2": "BLD-001146_R2"
+      },
+      "name": "Water Civic Coordination Hub",
+      "runtime": "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb",
+      "status": "resolved"
+    },
+    "BLD-001147": {
+      "lod_nodes": {
+        "R0": "BLD-001147_R0",
+        "R1": "BLD-001147_R1",
+        "R2": "BLD-001147_R2"
+      },
+      "name": "Agricultural Civic Coordination Hub",
+      "runtime": "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb",
+      "status": "resolved"
+    },
+    "BLD-001148": {
+      "lod_nodes": {
+        "R0": "BLD-001148_R0",
+        "R1": "BLD-001148_R1",
+        "R2": "BLD-001148_R2"
+      },
+      "name": "Industrial Civic Coordination Hub",
+      "runtime": "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb",
+      "status": "resolved"
+    },
+    "BLD-001149": {
+      "lod_nodes": {
+        "R0": "BLD-001149_R0",
+        "R1": "BLD-001149_R1",
+        "R2": "BLD-001149_R2"
+      },
+      "name": "Health Civic Coordination Hub",
+      "runtime": "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb",
+      "status": "resolved"
+    },
+    "BLD-001150": {
+      "lod_nodes": {
+        "R0": "BLD-001150_R0",
+        "R1": "BLD-001150_R1",
+        "R2": "BLD-001150_R2"
+      },
+      "name": "Emergency Civic Coordination Hub",
+      "runtime": "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb",
+      "status": "resolved"
+    },
+    "BLD-001151": {
+      "lod_nodes": {
+        "R0": "BLD-001151_R0",
+        "R1": "BLD-001151_R1",
+        "R2": "BLD-001151_R2"
+      },
+      "name": "Orbital Materials Preparation Unit",
+      "runtime": "assets/runtime/buildings/Materials_Preparation_Units_116.glb",
+      "status": "resolved"
+    },
+    "BLD-001152": {
+      "lod_nodes": {
+        "R0": "BLD-001152_R0",
+        "R1": "BLD-001152_R1",
+        "R2": "BLD-001152_R2"
+      },
+      "name": "Lunar Materials Preparation Unit",
+      "runtime": "assets/runtime/buildings/Materials_Preparation_Units_116.glb",
+      "status": "resolved"
+    },
+    "BLD-001153": {
+      "lod_nodes": {
+        "R0": "BLD-001153_R0",
+        "R1": "BLD-001153_R1",
+        "R2": "BLD-001153_R2"
+      },
+      "name": "Martian Materials Preparation Unit",
+      "runtime": "assets/runtime/buildings/Materials_Preparation_Units_116.glb",
+      "status": "resolved"
+    },
+    "BLD-001154": {
+      "lod_nodes": {
+        "R0": "BLD-001154_R0",
+        "R1": "BLD-001154_R1",
+        "R2": "BLD-001154_R2"
+      },
+      "name": "Asteroid Materials Preparation Unit",
+      "runtime": "assets/runtime/buildings/Materials_Preparation_Units_116.glb",
+      "status": "resolved"
+    },
+    "BLD-001155": {
+      "lod_nodes": {
+        "R0": "BLD-001155_R0",
+        "R1": "BLD-001155_R1",
+        "R2": "BLD-001155_R2"
+      },
+      "name": "Deep Space Materials Preparation Unit",
+      "runtime": "assets/runtime/buildings/Materials_Preparation_Units_116.glb",
+      "status": "resolved"
+    },
+    "BLD-001156": {
+      "lod_nodes": {
+        "R0": "BLD-001156_R0",
+        "R1": "BLD-001156_R1",
+        "R2": "BLD-001156_R2"
+      },
+      "name": "Cryogenic Materials Preparation Unit",
+      "runtime": "assets/runtime/buildings/Materials_Preparation_Units_116.glb",
+      "status": "resolved"
+    },
+    "BLD-001157": {
+      "lod_nodes": {
+        "R0": "BLD-001157_R0",
+        "R1": "BLD-001157_R1",
+        "R2": "BLD-001157_R2"
+      },
+      "name": "Vacuum Materials Preparation Unit",
+      "runtime": "assets/runtime/buildings/Materials_Preparation_Units_116.glb",
+      "status": "resolved"
+    },
+    "BLD-001158": {
+      "lod_nodes": {
+        "R0": "BLD-001158_R0",
+        "R1": "BLD-001158_R1",
+        "R2": "BLD-001158_R2"
+      },
+      "name": "Radiation Shielded Materials Preparation Unit",
+      "runtime": "assets/runtime/buildings/Materials_Preparation_Units_116.glb",
+      "status": "resolved"
+    },
+    "BLD-001159": {
+      "lod_nodes": {
+        "R0": "BLD-001159_R0",
+        "R1": "BLD-001159_R1",
+        "R2": "BLD-001159_R2"
+      },
+      "name": "Microgravity Materials Preparation Unit",
+      "runtime": "assets/runtime/buildings/Materials_Preparation_Units_116.glb",
+      "status": "resolved"
+    },
+    "BLD-001160": {
+      "lod_nodes": {
+        "R0": "BLD-001160_R0",
+        "R1": "BLD-001160_R1",
+        "R2": "BLD-001160_R2"
+      },
+      "name": "Closed Loop Materials Preparation Unit",
+      "runtime": "assets/runtime/buildings/Materials_Preparation_Units_116.glb",
+      "status": "resolved"
+    },
+    "BLD-001161": {
+      "lod_nodes": {
+        "R0": "BLD-001161_R0",
+        "R1": "BLD-001161_R1",
+        "R2": "BLD-001161_R2"
+      },
+      "name": "Orbital Fabrication Module",
+      "runtime": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "status": "resolved"
+    },
+    "BLD-001162": {
+      "lod_nodes": {
+        "R0": "BLD-001162_R0",
+        "R1": "BLD-001162_R1",
+        "R2": "BLD-001162_R2"
+      },
+      "name": "Lunar Fabrication Module",
+      "runtime": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "status": "resolved"
+    },
+    "BLD-001163": {
+      "lod_nodes": {
+        "R0": "BLD-001163_R0",
+        "R1": "BLD-001163_R1",
+        "R2": "BLD-001163_R2"
+      },
+      "name": "Martian Fabrication Module",
+      "runtime": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "status": "resolved"
+    },
+    "BLD-001164": {
+      "lod_nodes": {
+        "R0": "BLD-001164_R0",
+        "R1": "BLD-001164_R1",
+        "R2": "BLD-001164_R2"
+      },
+      "name": "Asteroid Fabrication Module",
+      "runtime": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "status": "resolved"
+    },
+    "BLD-001165": {
+      "lod_nodes": {
+        "R0": "BLD-001165_R0",
+        "R1": "BLD-001165_R1",
+        "R2": "BLD-001165_R2"
+      },
+      "name": "Deep Space Fabrication Module",
+      "runtime": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "status": "resolved"
+    },
+    "BLD-001166": {
+      "lod_nodes": {
+        "R0": "BLD-001166_R0",
+        "R1": "BLD-001166_R1",
+        "R2": "BLD-001166_R2"
+      },
+      "name": "Cryogenic Fabrication Module",
+      "runtime": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "status": "resolved"
+    },
+    "BLD-001167": {
+      "lod_nodes": {
+        "R0": "BLD-001167_R0",
+        "R1": "BLD-001167_R1",
+        "R2": "BLD-001167_R2"
+      },
+      "name": "Vacuum Fabrication Module",
+      "runtime": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "status": "resolved"
+    },
+    "BLD-001168": {
+      "lod_nodes": {
+        "R0": "BLD-001168_R0",
+        "R1": "BLD-001168_R1",
+        "R2": "BLD-001168_R2"
+      },
+      "name": "Radiation Shielded Fabrication Module",
+      "runtime": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "status": "resolved"
+    },
+    "BLD-001169": {
+      "lod_nodes": {
+        "R0": "BLD-001169_R0",
+        "R1": "BLD-001169_R1",
+        "R2": "BLD-001169_R2"
+      },
+      "name": "Microgravity Fabrication Module",
+      "runtime": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "status": "resolved"
+    },
+    "BLD-001170": {
+      "lod_nodes": {
+        "R0": "BLD-001170_R0",
+        "R1": "BLD-001170_R1",
+        "R2": "BLD-001170_R2"
+      },
+      "name": "Closed Loop Fabrication Module",
+      "runtime": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "status": "resolved"
+    },
+    "BLD-001171": {
+      "lod_nodes": {
+        "R0": "BLD-001171_R0",
+        "R1": "BLD-001171_R1",
+        "R2": "BLD-001171_R2"
+      },
+      "name": "Orbital Research Module",
+      "runtime": "assets/runtime/buildings/Research_Modules_118.glb",
+      "status": "resolved"
+    },
+    "BLD-001172": {
+      "lod_nodes": {
+        "R0": "BLD-001172_R0",
+        "R1": "BLD-001172_R1",
+        "R2": "BLD-001172_R2"
+      },
+      "name": "Lunar Research Module",
+      "runtime": "assets/runtime/buildings/Research_Modules_118.glb",
+      "status": "resolved"
+    },
+    "BLD-001173": {
+      "lod_nodes": {
+        "R0": "BLD-001173_R0",
+        "R1": "BLD-001173_R1",
+        "R2": "BLD-001173_R2"
+      },
+      "name": "Martian Research Module",
+      "runtime": "assets/runtime/buildings/Research_Modules_118.glb",
+      "status": "resolved"
+    },
+    "BLD-001174": {
+      "lod_nodes": {
+        "R0": "BLD-001174_R0",
+        "R1": "BLD-001174_R1",
+        "R2": "BLD-001174_R2"
+      },
+      "name": "Asteroid Research Module",
+      "runtime": "assets/runtime/buildings/Research_Modules_118.glb",
+      "status": "resolved"
+    },
+    "BLD-001175": {
+      "lod_nodes": {
+        "R0": "BLD-001175_R0",
+        "R1": "BLD-001175_R1",
+        "R2": "BLD-001175_R2"
+      },
+      "name": "Deep Space Research Module",
+      "runtime": "assets/runtime/buildings/Research_Modules_118.glb",
+      "status": "resolved"
+    },
+    "BLD-001176": {
+      "lod_nodes": {
+        "R0": "BLD-001176_R0",
+        "R1": "BLD-001176_R1",
+        "R2": "BLD-001176_R2"
+      },
+      "name": "Cryogenic Research Module",
+      "runtime": "assets/runtime/buildings/Research_Modules_118.glb",
+      "status": "resolved"
+    },
+    "BLD-001177": {
+      "lod_nodes": {
+        "R0": "BLD-001177_R0",
+        "R1": "BLD-001177_R1",
+        "R2": "BLD-001177_R2"
+      },
+      "name": "Vacuum Research Module",
+      "runtime": "assets/runtime/buildings/Research_Modules_118.glb",
+      "status": "resolved"
+    },
+    "BLD-001178": {
+      "lod_nodes": {
+        "R0": "BLD-001178_R0",
+        "R1": "BLD-001178_R1",
+        "R2": "BLD-001178_R2"
+      },
+      "name": "Radiation Shielded Research Module",
+      "runtime": "assets/runtime/buildings/Research_Modules_118.glb",
+      "status": "resolved"
+    },
+    "BLD-001179": {
+      "lod_nodes": {
+        "R0": "BLD-001179_R0",
+        "R1": "BLD-001179_R1",
+        "R2": "BLD-001179_R2"
+      },
+      "name": "Microgravity Research Module",
+      "runtime": "assets/runtime/buildings/Research_Modules_118.glb",
+      "status": "resolved"
+    },
+    "BLD-001180": {
+      "lod_nodes": {
+        "R0": "BLD-001180_R0",
+        "R1": "BLD-001180_R1",
+        "R2": "BLD-001180_R2"
+      },
+      "name": "Closed Loop Research Module",
+      "runtime": "assets/runtime/buildings/Research_Modules_118.glb",
+      "status": "resolved"
+    },
+    "BLD-001181": {
+      "lod_nodes": {
+        "R0": "BLD-001181_R0",
+        "R1": "BLD-001181_R1",
+        "R2": "BLD-001181_R2"
+      },
+      "name": "Orbital Life Support Module",
+      "runtime": "assets/runtime/buildings/Life_Support_Modules_119.glb",
+      "status": "resolved"
+    },
+    "BLD-001182": {
+      "lod_nodes": {
+        "R0": "BLD-001182_R0",
+        "R1": "BLD-001182_R1",
+        "R2": "BLD-001182_R2"
+      },
+      "name": "Lunar Life Support Module",
+      "runtime": "assets/runtime/buildings/Life_Support_Modules_119.glb",
+      "status": "resolved"
+    },
+    "BLD-001183": {
+      "lod_nodes": {
+        "R0": "BLD-001183_R0",
+        "R1": "BLD-001183_R1",
+        "R2": "BLD-001183_R2"
+      },
+      "name": "Martian Life Support Module",
+      "runtime": "assets/runtime/buildings/Life_Support_Modules_119.glb",
+      "status": "resolved"
+    },
+    "BLD-001184": {
+      "lod_nodes": {
+        "R0": "BLD-001184_R0",
+        "R1": "BLD-001184_R1",
+        "R2": "BLD-001184_R2"
+      },
+      "name": "Asteroid Life Support Module",
+      "runtime": "assets/runtime/buildings/Life_Support_Modules_119.glb",
+      "status": "resolved"
+    },
+    "BLD-001185": {
+      "lod_nodes": {
+        "R0": "BLD-001185_R0",
+        "R1": "BLD-001185_R1",
+        "R2": "BLD-001185_R2"
+      },
+      "name": "Deep Space Life Support Module",
+      "runtime": "assets/runtime/buildings/Life_Support_Modules_119.glb",
+      "status": "resolved"
+    },
+    "BLD-001186": {
+      "lod_nodes": {
+        "R0": "BLD-001186_R0",
+        "R1": "BLD-001186_R1",
+        "R2": "BLD-001186_R2"
+      },
+      "name": "Cryogenic Life Support Module",
+      "runtime": "assets/runtime/buildings/Life_Support_Modules_119.glb",
+      "status": "resolved"
+    },
+    "BLD-001187": {
+      "lod_nodes": {
+        "R0": "BLD-001187_R0",
+        "R1": "BLD-001187_R1",
+        "R2": "BLD-001187_R2"
+      },
+      "name": "Vacuum Life Support Module",
+      "runtime": "assets/runtime/buildings/Life_Support_Modules_119.glb",
+      "status": "resolved"
+    },
+    "BLD-001188": {
+      "lod_nodes": {
+        "R0": "BLD-001188_R0",
+        "R1": "BLD-001188_R1",
+        "R2": "BLD-001188_R2"
+      },
+      "name": "Radiation Shielded Life Support Module",
+      "runtime": "assets/runtime/buildings/Life_Support_Modules_119.glb",
+      "status": "resolved"
+    },
+    "BLD-001189": {
+      "lod_nodes": {
+        "R0": "BLD-001189_R0",
+        "R1": "BLD-001189_R1",
+        "R2": "BLD-001189_R2"
+      },
+      "name": "Microgravity Life Support Module",
+      "runtime": "assets/runtime/buildings/Life_Support_Modules_119.glb",
+      "status": "resolved"
+    },
+    "BLD-001190": {
+      "lod_nodes": {
+        "R0": "BLD-001190_R0",
+        "R1": "BLD-001190_R1",
+        "R2": "BLD-001190_R2"
+      },
+      "name": "Closed Loop Life Support Module",
+      "runtime": "assets/runtime/buildings/Life_Support_Modules_119.glb",
+      "status": "resolved"
+    },
+    "BLD-001191": {
+      "lod_nodes": {
+        "R0": "BLD-001191_R0",
+        "R1": "BLD-001191_R1",
+        "R2": "BLD-001191_R2"
+      },
+      "name": "Orbital Maintenance Bay",
+      "runtime": "assets/runtime/buildings/Maintenance_Bays_120.glb",
+      "status": "resolved"
+    },
+    "BLD-001192": {
+      "lod_nodes": {
+        "R0": "BLD-001192_R0",
+        "R1": "BLD-001192_R1",
+        "R2": "BLD-001192_R2"
+      },
+      "name": "Lunar Maintenance Bay",
+      "runtime": "assets/runtime/buildings/Maintenance_Bays_120.glb",
+      "status": "resolved"
+    },
+    "BLD-001193": {
+      "lod_nodes": {
+        "R0": "BLD-001193_R0",
+        "R1": "BLD-001193_R1",
+        "R2": "BLD-001193_R2"
+      },
+      "name": "Martian Maintenance Bay",
+      "runtime": "assets/runtime/buildings/Maintenance_Bays_120.glb",
+      "status": "resolved"
+    },
+    "BLD-001194": {
+      "lod_nodes": {
+        "R0": "BLD-001194_R0",
+        "R1": "BLD-001194_R1",
+        "R2": "BLD-001194_R2"
+      },
+      "name": "Asteroid Maintenance Bay",
+      "runtime": "assets/runtime/buildings/Maintenance_Bays_120.glb",
+      "status": "resolved"
+    },
+    "BLD-001195": {
+      "lod_nodes": {
+        "R0": "BLD-001195_R0",
+        "R1": "BLD-001195_R1",
+        "R2": "BLD-001195_R2"
+      },
+      "name": "Deep Space Maintenance Bay",
+      "runtime": "assets/runtime/buildings/Maintenance_Bays_120.glb",
+      "status": "resolved"
+    },
+    "BLD-001196": {
+      "lod_nodes": {
+        "R0": "BLD-001196_R0",
+        "R1": "BLD-001196_R1",
+        "R2": "BLD-001196_R2"
+      },
+      "name": "Cryogenic Maintenance Bay",
+      "runtime": "assets/runtime/buildings/Maintenance_Bays_120.glb",
+      "status": "resolved"
+    },
+    "BLD-001197": {
+      "lod_nodes": {
+        "R0": "BLD-001197_R0",
+        "R1": "BLD-001197_R1",
+        "R2": "BLD-001197_R2"
+      },
+      "name": "Vacuum Maintenance Bay",
+      "runtime": "assets/runtime/buildings/Maintenance_Bays_120.glb",
+      "status": "resolved"
+    },
+    "BLD-001198": {
+      "lod_nodes": {
+        "R0": "BLD-001198_R0",
+        "R1": "BLD-001198_R1",
+        "R2": "BLD-001198_R2"
+      },
+      "name": "Radiation Shielded Maintenance Bay",
+      "runtime": "assets/runtime/buildings/Maintenance_Bays_120.glb",
+      "status": "resolved"
+    },
+    "BLD-001199": {
+      "lod_nodes": {
+        "R0": "BLD-001199_R0",
+        "R1": "BLD-001199_R1",
+        "R2": "BLD-001199_R2"
+      },
+      "name": "Microgravity Maintenance Bay",
+      "runtime": "assets/runtime/buildings/Maintenance_Bays_120.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

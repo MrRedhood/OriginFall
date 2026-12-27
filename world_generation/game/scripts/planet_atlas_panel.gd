@@ -1,12 +1,13 @@
 class_name OriginFallPlanetAtlasPanel
 extends PanelContainer
+const UITheme=preload("res://game/ui/workbench_theme.gd")
 ## Developer geography view only. Emits a request; the owning world UI may reject it.
 const Atlas=preload("res://planet_atlas_catalog.gd")
 signal locate_requested(feature_key:String,latitude_radians:float,longitude_radians:float,world_seed:int)
 signal atlas_closed
-const ACCENT:=Color("#a4d8c9")
-const INK:=Color("#e9f2ed")
-const MUTED:=Color("#a6bab3")
+const ACCENT:=UITheme.ACCENT
+const INK:=UITheme.INK
+const MUTED:=UITheme.MUTED
 var catalog:=Atlas.new()
 var title_label:Label
 var close_button:Button
@@ -37,14 +38,7 @@ func _ready()->void:
 	_fit_viewport()
 	get_viewport().size_changed.connect(_fit_viewport)
 	mouse_filter=Control.MOUSE_FILTER_STOP
-	var style:=StyleBoxFlat.new()
-	style.bg_color=Color("#162a2d")
-	style.border_color=Color("#638e82")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(13)
-	style.content_margin_left=13;style.content_margin_right=13
-	style.content_margin_top=11;style.content_margin_bottom=11
-	add_theme_stylebox_override("panel",style)
+	add_theme_stylebox_override("panel",UITheme.panel_box(13,11,13))
 	var wrapper:=VBoxContainer.new()
 	wrapper.add_theme_constant_override("separation",8)
 	add_child(wrapper)

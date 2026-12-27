@@ -1,0 +1,5630 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "PFD-000001": {
+   "id": "PFD-000001",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000001_R0"
+    ],
+    "R1": [
+     "PFD-000001_R1"
+    ],
+    "R2": [
+     "PFD-000001_R2"
+    ]
+   },
+   "name": "Chole bhature",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000002": {
+   "id": "PFD-000002",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000002_R0"
+    ],
+    "R1": [
+     "PFD-000002_R1"
+    ],
+    "R2": [
+     "PFD-000002_R2"
+    ]
+   },
+   "name": "Rajma chawal",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000003": {
+   "id": "PFD-000003",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000003_R0"
+    ],
+    "R1": [
+     "PFD-000003_R1"
+    ],
+    "R2": [
+     "PFD-000003_R2"
+    ]
+   },
+   "name": "Dal makhani",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000004": {
+   "id": "PFD-000004",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000004_R0"
+    ],
+    "R1": [
+     "PFD-000004_R1"
+    ],
+    "R2": [
+     "PFD-000004_R2"
+    ]
+   },
+   "name": "Butter chicken",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000005": {
+   "id": "PFD-000005",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000005_R0"
+    ],
+    "R1": [
+     "PFD-000005_R1"
+    ],
+    "R2": [
+     "PFD-000005_R2"
+    ]
+   },
+   "name": "Paneer butter masala",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000006": {
+   "id": "PFD-000006",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000006_R0"
+    ],
+    "R1": [
+     "PFD-000006_R1"
+    ],
+    "R2": [
+     "PFD-000006_R2"
+    ]
+   },
+   "name": "Palak paneer",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000007": {
+   "id": "PFD-000007",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000007_R0"
+    ],
+    "R1": [
+     "PFD-000007_R1"
+    ],
+    "R2": [
+     "PFD-000007_R2"
+    ]
+   },
+   "name": "Shahi paneer",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000008": {
+   "id": "PFD-000008",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000008_R0"
+    ],
+    "R1": [
+     "PFD-000008_R1"
+    ],
+    "R2": [
+     "PFD-000008_R2"
+    ]
+   },
+   "name": "Kadai paneer",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000009": {
+   "id": "PFD-000009",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000009_R0"
+    ],
+    "R1": [
+     "PFD-000009_R1"
+    ],
+    "R2": [
+     "PFD-000009_R2"
+    ]
+   },
+   "name": "Aloo paratha",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000010": {
+   "id": "PFD-000010",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000010_R0"
+    ],
+    "R1": [
+     "PFD-000010_R1"
+    ],
+    "R2": [
+     "PFD-000010_R2"
+    ]
+   },
+   "name": "Gobi paratha",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000011": {
+   "id": "PFD-000011",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000011_R0"
+    ],
+    "R1": [
+     "PFD-000011_R1"
+    ],
+    "R2": [
+     "PFD-000011_R2"
+    ]
+   },
+   "name": "Mooli paratha",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000012": {
+   "id": "PFD-000012",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000012_R0"
+    ],
+    "R1": [
+     "PFD-000012_R1"
+    ],
+    "R2": [
+     "PFD-000012_R2"
+    ]
+   },
+   "name": "Amritsari kulcha",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000013": {
+   "id": "PFD-000013",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000013_R0"
+    ],
+    "R1": [
+     "PFD-000013_R1"
+    ],
+    "R2": [
+     "PFD-000013_R2"
+    ]
+   },
+   "name": "Sarson ka saag",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000014": {
+   "id": "PFD-000014",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000014_R0"
+    ],
+    "R1": [
+     "PFD-000014_R1"
+    ],
+    "R2": [
+     "PFD-000014_R2"
+    ]
+   },
+   "name": "Makki di roti",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000015": {
+   "id": "PFD-000015",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000015_R0"
+    ],
+    "R1": [
+     "PFD-000015_R1"
+    ],
+    "R2": [
+     "PFD-000015_R2"
+    ]
+   },
+   "name": "Kadhi pakora",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000016": {
+   "id": "PFD-000016",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000016_R0"
+    ],
+    "R1": [
+     "PFD-000016_R1"
+    ],
+    "R2": [
+     "PFD-000016_R2"
+    ]
+   },
+   "name": "Jeera rice",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000017": {
+   "id": "PFD-000017",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000017_R0"
+    ],
+    "R1": [
+     "PFD-000017_R1"
+    ],
+    "R2": [
+     "PFD-000017_R2"
+    ]
+   },
+   "name": "Tandoori roti",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000018": {
+   "id": "PFD-000018",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000018_R0"
+    ],
+    "R1": [
+     "PFD-000018_R1"
+    ],
+    "R2": [
+     "PFD-000018_R2"
+    ]
+   },
+   "name": "Naan",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000019": {
+   "id": "PFD-000019",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000019_R0"
+    ],
+    "R1": [
+     "PFD-000019_R1"
+    ],
+    "R2": [
+     "PFD-000019_R2"
+    ]
+   },
+   "name": "Lachha paratha",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000020": {
+   "id": "PFD-000020",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000020_R0"
+    ],
+    "R1": [
+     "PFD-000020_R1"
+    ],
+    "R2": [
+     "PFD-000020_R2"
+    ]
+   },
+   "name": "Tandoori chicken",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000021": {
+   "id": "PFD-000021",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000021_R0"
+    ],
+    "R1": [
+     "PFD-000021_R1"
+    ],
+    "R2": [
+     "PFD-000021_R2"
+    ]
+   },
+   "name": "Chicken tikka",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000022": {
+   "id": "PFD-000022",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000022_R0"
+    ],
+    "R1": [
+     "PFD-000022_R1"
+    ],
+    "R2": [
+     "PFD-000022_R2"
+    ]
+   },
+   "name": "Seekh kebab",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000023": {
+   "id": "PFD-000023",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000023_R0"
+    ],
+    "R1": [
+     "PFD-000023_R1"
+    ],
+    "R2": [
+     "PFD-000023_R2"
+    ]
+   },
+   "name": "Baingan bharta",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000024": {
+   "id": "PFD-000024",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000024_R0"
+    ],
+    "R1": [
+     "PFD-000024_R1"
+    ],
+    "R2": [
+     "PFD-000024_R2"
+    ]
+   },
+   "name": "Aloo gobi",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000025": {
+   "id": "PFD-000025",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000025_R0"
+    ],
+    "R1": [
+     "PFD-000025_R1"
+    ],
+    "R2": [
+     "PFD-000025_R2"
+    ]
+   },
+   "name": "Gajar ka halwa",
+   "pack": "assets/runtime/food/Priority_Foods_001_025.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000026": {
+   "id": "PFD-000026",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000026_R0"
+    ],
+    "R1": [
+     "PFD-000026_R1"
+    ],
+    "R2": [
+     "PFD-000026_R2"
+    ]
+   },
+   "name": "Masala dosa",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000027": {
+   "id": "PFD-000027",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000027_R0"
+    ],
+    "R1": [
+     "PFD-000027_R1"
+    ],
+    "R2": [
+     "PFD-000027_R2"
+    ]
+   },
+   "name": "Plain dosa",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000028": {
+   "id": "PFD-000028",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000028_R0"
+    ],
+    "R1": [
+     "PFD-000028_R1"
+    ],
+    "R2": [
+     "PFD-000028_R2"
+    ]
+   },
+   "name": "Rava dosa",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000029": {
+   "id": "PFD-000029",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000029_R0"
+    ],
+    "R1": [
+     "PFD-000029_R1"
+    ],
+    "R2": [
+     "PFD-000029_R2"
+    ]
+   },
+   "name": "Set dosa",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000030": {
+   "id": "PFD-000030",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000030_R0"
+    ],
+    "R1": [
+     "PFD-000030_R1"
+    ],
+    "R2": [
+     "PFD-000030_R2"
+    ]
+   },
+   "name": "Idli",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000031": {
+   "id": "PFD-000031",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000031_R0"
+    ],
+    "R1": [
+     "PFD-000031_R1"
+    ],
+    "R2": [
+     "PFD-000031_R2"
+    ]
+   },
+   "name": "Medu vada",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000032": {
+   "id": "PFD-000032",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000032_R0"
+    ],
+    "R1": [
+     "PFD-000032_R1"
+    ],
+    "R2": [
+     "PFD-000032_R2"
+    ]
+   },
+   "name": "Sambar",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000033": {
+   "id": "PFD-000033",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000033_R0"
+    ],
+    "R1": [
+     "PFD-000033_R1"
+    ],
+    "R2": [
+     "PFD-000033_R2"
+    ]
+   },
+   "name": "Rasam",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000034": {
+   "id": "PFD-000034",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000034_R0"
+    ],
+    "R1": [
+     "PFD-000034_R1"
+    ],
+    "R2": [
+     "PFD-000034_R2"
+    ]
+   },
+   "name": "Uttapam",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000035": {
+   "id": "PFD-000035",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000035_R0"
+    ],
+    "R1": [
+     "PFD-000035_R1"
+    ],
+    "R2": [
+     "PFD-000035_R2"
+    ]
+   },
+   "name": "Pongal",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000036": {
+   "id": "PFD-000036",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000036_R0"
+    ],
+    "R1": [
+     "PFD-000036_R1"
+    ],
+    "R2": [
+     "PFD-000036_R2"
+    ]
+   },
+   "name": "Ven pongal",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000037": {
+   "id": "PFD-000037",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000037_R0"
+    ],
+    "R1": [
+     "PFD-000037_R1"
+    ],
+    "R2": [
+     "PFD-000037_R2"
+    ]
+   },
+   "name": "Bisi bele bath",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000038": {
+   "id": "PFD-000038",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000038_R0"
+    ],
+    "R1": [
+     "PFD-000038_R1"
+    ],
+    "R2": [
+     "PFD-000038_R2"
+    ]
+   },
+   "name": "Lemon rice",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000039": {
+   "id": "PFD-000039",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000039_R0"
+    ],
+    "R1": [
+     "PFD-000039_R1"
+    ],
+    "R2": [
+     "PFD-000039_R2"
+    ]
+   },
+   "name": "Tamarind rice",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000040": {
+   "id": "PFD-000040",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000040_R0"
+    ],
+    "R1": [
+     "PFD-000040_R1"
+    ],
+    "R2": [
+     "PFD-000040_R2"
+    ]
+   },
+   "name": "Curd rice",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000041": {
+   "id": "PFD-000041",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000041_R0"
+    ],
+    "R1": [
+     "PFD-000041_R1"
+    ],
+    "R2": [
+     "PFD-000041_R2"
+    ]
+   },
+   "name": "Coconut rice",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000042": {
+   "id": "PFD-000042",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000042_R0"
+    ],
+    "R1": [
+     "PFD-000042_R1"
+    ],
+    "R2": [
+     "PFD-000042_R2"
+    ]
+   },
+   "name": "Upma",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000043": {
+   "id": "PFD-000043",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000043_R0"
+    ],
+    "R1": [
+     "PFD-000043_R1"
+    ],
+    "R2": [
+     "PFD-000043_R2"
+    ]
+   },
+   "name": "Puttu",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000044": {
+   "id": "PFD-000044",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000044_R0"
+    ],
+    "R1": [
+     "PFD-000044_R1"
+    ],
+    "R2": [
+     "PFD-000044_R2"
+    ]
+   },
+   "name": "Appam",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000045": {
+   "id": "PFD-000045",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000045_R0"
+    ],
+    "R1": [
+     "PFD-000045_R1"
+    ],
+    "R2": [
+     "PFD-000045_R2"
+    ]
+   },
+   "name": "Idiyappam",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000046": {
+   "id": "PFD-000046",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000046_R0"
+    ],
+    "R1": [
+     "PFD-000046_R1"
+    ],
+    "R2": [
+     "PFD-000046_R2"
+    ]
+   },
+   "name": "Kerala parotta",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000047": {
+   "id": "PFD-000047",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000047_R0"
+    ],
+    "R1": [
+     "PFD-000047_R1"
+    ],
+    "R2": [
+     "PFD-000047_R2"
+    ]
+   },
+   "name": "Avial",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000048": {
+   "id": "PFD-000048",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000048_R0"
+    ],
+    "R1": [
+     "PFD-000048_R1"
+    ],
+    "R2": [
+     "PFD-000048_R2"
+    ]
+   },
+   "name": "Thoran",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000049": {
+   "id": "PFD-000049",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000049_R0"
+    ],
+    "R1": [
+     "PFD-000049_R1"
+    ],
+    "R2": [
+     "PFD-000049_R2"
+    ]
+   },
+   "name": "Kootu",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000050": {
+   "id": "PFD-000050",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000050_R0"
+    ],
+    "R1": [
+     "PFD-000050_R1"
+    ],
+    "R2": [
+     "PFD-000050_R2"
+    ]
+   },
+   "name": "Payasam",
+   "pack": "assets/runtime/food/Priority_Foods_026_050.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000051": {
+   "id": "PFD-000051",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000051_R0"
+    ],
+    "R1": [
+     "PFD-000051_R1"
+    ],
+    "R2": [
+     "PFD-000051_R2"
+    ]
+   },
+   "name": "Luchi",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000052": {
+   "id": "PFD-000052",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000052_R0"
+    ],
+    "R1": [
+     "PFD-000052_R1"
+    ],
+    "R2": [
+     "PFD-000052_R2"
+    ]
+   },
+   "name": "Alur dom",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000053": {
+   "id": "PFD-000053",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000053_R0"
+    ],
+    "R1": [
+     "PFD-000053_R1"
+    ],
+    "R2": [
+     "PFD-000053_R2"
+    ]
+   },
+   "name": "Shorshe ilish",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000054": {
+   "id": "PFD-000054",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000054_R0"
+    ],
+    "R1": [
+     "PFD-000054_R1"
+    ],
+    "R2": [
+     "PFD-000054_R2"
+    ]
+   },
+   "name": "Macher jhol",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000055": {
+   "id": "PFD-000055",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000055_R0"
+    ],
+    "R1": [
+     "PFD-000055_R1"
+    ],
+    "R2": [
+     "PFD-000055_R2"
+    ]
+   },
+   "name": "Chingri malai curry",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000056": {
+   "id": "PFD-000056",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000056_R0"
+    ],
+    "R1": [
+     "PFD-000056_R1"
+    ],
+    "R2": [
+     "PFD-000056_R2"
+    ]
+   },
+   "name": "Kosha mangsho",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000057": {
+   "id": "PFD-000057",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000057_R0"
+    ],
+    "R1": [
+     "PFD-000057_R1"
+    ],
+    "R2": [
+     "PFD-000057_R2"
+    ]
+   },
+   "name": "Shukto",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000058": {
+   "id": "PFD-000058",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000058_R0"
+    ],
+    "R1": [
+     "PFD-000058_R1"
+    ],
+    "R2": [
+     "PFD-000058_R2"
+    ]
+   },
+   "name": "Mochar ghonto",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000059": {
+   "id": "PFD-000059",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000059_R0"
+    ],
+    "R1": [
+     "PFD-000059_R1"
+    ],
+    "R2": [
+     "PFD-000059_R2"
+    ]
+   },
+   "name": "Begun bhaja",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000060": {
+   "id": "PFD-000060",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000060_R0"
+    ],
+    "R1": [
+     "PFD-000060_R1"
+    ],
+    "R2": [
+     "PFD-000060_R2"
+    ]
+   },
+   "name": "Panta bhat",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000061": {
+   "id": "PFD-000061",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000061_R0"
+    ],
+    "R1": [
+     "PFD-000061_R1"
+    ],
+    "R2": [
+     "PFD-000061_R2"
+    ]
+   },
+   "name": "Mishti doi",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000062": {
+   "id": "PFD-000062",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000062_R0"
+    ],
+    "R1": [
+     "PFD-000062_R1"
+    ],
+    "R2": [
+     "PFD-000062_R2"
+    ]
+   },
+   "name": "Rasgulla",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000063": {
+   "id": "PFD-000063",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000063_R0"
+    ],
+    "R1": [
+     "PFD-000063_R1"
+    ],
+    "R2": [
+     "PFD-000063_R2"
+    ]
+   },
+   "name": "Sandesh",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000064": {
+   "id": "PFD-000064",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000064_R0"
+    ],
+    "R1": [
+     "PFD-000064_R1"
+    ],
+    "R2": [
+     "PFD-000064_R2"
+    ]
+   },
+   "name": "Chhena poda",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000065": {
+   "id": "PFD-000065",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000065_R0"
+    ],
+    "R1": [
+     "PFD-000065_R1"
+    ],
+    "R2": [
+     "PFD-000065_R2"
+    ]
+   },
+   "name": "Dalma",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000067": {
+   "id": "PFD-000067",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000067_R0"
+    ],
+    "R1": [
+     "PFD-000067_R1"
+    ],
+    "R2": [
+     "PFD-000067_R2"
+    ]
+   },
+   "name": "Santula",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000068": {
+   "id": "PFD-000068",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000068_R0"
+    ],
+    "R1": [
+     "PFD-000068_R1"
+    ],
+    "R2": [
+     "PFD-000068_R2"
+    ]
+   },
+   "name": "Ghugni",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000069": {
+   "id": "PFD-000069",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000069_R0"
+    ],
+    "R1": [
+     "PFD-000069_R1"
+    ],
+    "R2": [
+     "PFD-000069_R2"
+    ]
+   },
+   "name": "Muri ghonto",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000070": {
+   "id": "PFD-000070",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000070_R0"
+    ],
+    "R1": [
+     "PFD-000070_R1"
+    ],
+    "R2": [
+     "PFD-000070_R2"
+    ]
+   },
+   "name": "Cholar dal",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000071": {
+   "id": "PFD-000071",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000071_R0"
+    ],
+    "R1": [
+     "PFD-000071_R1"
+    ],
+    "R2": [
+     "PFD-000071_R2"
+    ]
+   },
+   "name": "Patishapta",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000072": {
+   "id": "PFD-000072",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000072_R0"
+    ],
+    "R1": [
+     "PFD-000072_R1"
+    ],
+    "R2": [
+     "PFD-000072_R2"
+    ]
+   },
+   "name": "Pithe",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000073": {
+   "id": "PFD-000073",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000073_R0"
+    ],
+    "R1": [
+     "PFD-000073_R1"
+    ],
+    "R2": [
+     "PFD-000073_R2"
+    ]
+   },
+   "name": "Radhaballabhi",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000074": {
+   "id": "PFD-000074",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000074_R0"
+    ],
+    "R1": [
+     "PFD-000074_R1"
+    ],
+    "R2": [
+     "PFD-000074_R2"
+    ]
+   },
+   "name": "Dhokar dalna",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000075": {
+   "id": "PFD-000075",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000075_R0"
+    ],
+    "R1": [
+     "PFD-000075_R1"
+    ],
+    "R2": [
+     "PFD-000075_R2"
+    ]
+   },
+   "name": "Kheer kadam",
+   "pack": "assets/runtime/food/Priority_Foods_051_075.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000076": {
+   "id": "PFD-000076",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000076_R0"
+    ],
+    "R1": [
+     "PFD-000076_R1"
+    ],
+    "R2": [
+     "PFD-000076_R2"
+    ]
+   },
+   "name": "Dhokla",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000077": {
+   "id": "PFD-000077",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000077_R0"
+    ],
+    "R1": [
+     "PFD-000077_R1"
+    ],
+    "R2": [
+     "PFD-000077_R2"
+    ]
+   },
+   "name": "Khandvi",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000078": {
+   "id": "PFD-000078",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000078_R0"
+    ],
+    "R1": [
+     "PFD-000078_R1"
+    ],
+    "R2": [
+     "PFD-000078_R2"
+    ]
+   },
+   "name": "Thepla",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000079": {
+   "id": "PFD-000079",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000079_R0"
+    ],
+    "R1": [
+     "PFD-000079_R1"
+    ],
+    "R2": [
+     "PFD-000079_R2"
+    ]
+   },
+   "name": "Undhiyu",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000080": {
+   "id": "PFD-000080",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000080_R0"
+    ],
+    "R1": [
+     "PFD-000080_R1"
+    ],
+    "R2": [
+     "PFD-000080_R2"
+    ]
+   },
+   "name": "Fafda",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000081": {
+   "id": "PFD-000081",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000081_R0"
+    ],
+    "R1": [
+     "PFD-000081_R1"
+    ],
+    "R2": [
+     "PFD-000081_R2"
+    ]
+   },
+   "name": "Jalebi",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000082": {
+   "id": "PFD-000082",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000082_R0"
+    ],
+    "R1": [
+     "PFD-000082_R1"
+    ],
+    "R2": [
+     "PFD-000082_R2"
+    ]
+   },
+   "name": "Handvo",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000083": {
+   "id": "PFD-000083",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000083_R0"
+    ],
+    "R1": [
+     "PFD-000083_R1"
+    ],
+    "R2": [
+     "PFD-000083_R2"
+    ]
+   },
+   "name": "Gujarati kadhi",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000084": {
+   "id": "PFD-000084",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000084_R0"
+    ],
+    "R1": [
+     "PFD-000084_R1"
+    ],
+    "R2": [
+     "PFD-000084_R2"
+    ]
+   },
+   "name": "Dal dhokli",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000085": {
+   "id": "PFD-000085",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000085_R0"
+    ],
+    "R1": [
+     "PFD-000085_R1"
+    ],
+    "R2": [
+     "PFD-000085_R2"
+    ]
+   },
+   "name": "Sev tameta",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000086": {
+   "id": "PFD-000086",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000086_R0"
+    ],
+    "R1": [
+     "PFD-000086_R1"
+    ],
+    "R2": [
+     "PFD-000086_R2"
+    ]
+   },
+   "name": "Pav bhaji",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000087": {
+   "id": "PFD-000087",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000087_R0"
+    ],
+    "R1": [
+     "PFD-000087_R1"
+    ],
+    "R2": [
+     "PFD-000087_R2"
+    ]
+   },
+   "name": "Vada pav",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000088": {
+   "id": "PFD-000088",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000088_R0"
+    ],
+    "R1": [
+     "PFD-000088_R1"
+    ],
+    "R2": [
+     "PFD-000088_R2"
+    ]
+   },
+   "name": "Misal pav",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000089": {
+   "id": "PFD-000089",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000089_R0"
+    ],
+    "R1": [
+     "PFD-000089_R1"
+    ],
+    "R2": [
+     "PFD-000089_R2"
+    ]
+   },
+   "name": "Sabudana khichdi",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000090": {
+   "id": "PFD-000090",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000090_R0"
+    ],
+    "R1": [
+     "PFD-000090_R1"
+    ],
+    "R2": [
+     "PFD-000090_R2"
+    ]
+   },
+   "name": "Puran poli",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000091": {
+   "id": "PFD-000091",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000091_R0"
+    ],
+    "R1": [
+     "PFD-000091_R1"
+    ],
+    "R2": [
+     "PFD-000091_R2"
+    ]
+   },
+   "name": "Bharli vangi",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000092": {
+   "id": "PFD-000092",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000092_R0"
+    ],
+    "R1": [
+     "PFD-000092_R1"
+    ],
+    "R2": [
+     "PFD-000092_R2"
+    ]
+   },
+   "name": "Sol kadhi",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000093": {
+   "id": "PFD-000093",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000093_R0"
+    ],
+    "R1": [
+     "PFD-000093_R1"
+    ],
+    "R2": [
+     "PFD-000093_R2"
+    ]
+   },
+   "name": "Kothimbir vadi",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000094": {
+   "id": "PFD-000094",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000094_R0"
+    ],
+    "R1": [
+     "PFD-000094_R1"
+    ],
+    "R2": [
+     "PFD-000094_R2"
+    ]
+   },
+   "name": "Modak",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000095": {
+   "id": "PFD-000095",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000095_R0"
+    ],
+    "R1": [
+     "PFD-000095_R1"
+    ],
+    "R2": [
+     "PFD-000095_R2"
+    ]
+   },
+   "name": "Thalipeeth",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000096": {
+   "id": "PFD-000096",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000096_R0"
+    ],
+    "R1": [
+     "PFD-000096_R1"
+    ],
+    "R2": [
+     "PFD-000096_R2"
+    ]
+   },
+   "name": "Bajra rotla",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000097": {
+   "id": "PFD-000097",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000097_R0"
+    ],
+    "R1": [
+     "PFD-000097_R1"
+    ],
+    "R2": [
+     "PFD-000097_R2"
+    ]
+   },
+   "name": "Goan fish curry",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000098": {
+   "id": "PFD-000098",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000098_R0"
+    ],
+    "R1": [
+     "PFD-000098_R1"
+    ],
+    "R2": [
+     "PFD-000098_R2"
+    ]
+   },
+   "name": "Chicken xacuti",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000099": {
+   "id": "PFD-000099",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000099_R0"
+    ],
+    "R1": [
+     "PFD-000099_R1"
+    ],
+    "R2": [
+     "PFD-000099_R2"
+    ]
+   },
+   "name": "Vindaloo",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000100": {
+   "id": "PFD-000100",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000100_R0"
+    ],
+    "R1": [
+     "PFD-000100_R1"
+    ],
+    "R2": [
+     "PFD-000100_R2"
+    ]
+   },
+   "name": "Bebinca",
+   "pack": "assets/runtime/food/Priority_Foods_076_100.glb",
+   "source_status": "docs/assets/priority_food_status_001_100.md",
+   "source_status_git_blob": "28f804c66270543ef30b5223ef1e4a452f953d79",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000101": {
+   "id": "PFD-000101",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000101_R0"
+    ],
+    "R1": [
+     "PFD-000101_R1"
+    ],
+    "R2": [
+     "PFD-000101_R2"
+    ]
+   },
+   "name": "Poha",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000102": {
+   "id": "PFD-000102",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000102_R0"
+    ],
+    "R1": [
+     "PFD-000102_R1"
+    ],
+    "R2": [
+     "PFD-000102_R2"
+    ]
+   },
+   "name": "Bhutte ka kees",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000103": {
+   "id": "PFD-000103",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000103_R0"
+    ],
+    "R1": [
+     "PFD-000103_R1"
+    ],
+    "R2": [
+     "PFD-000103_R2"
+    ]
+   },
+   "name": "Dal bafla",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000104": {
+   "id": "PFD-000104",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000104_R0"
+    ],
+    "R1": [
+     "PFD-000104_R1"
+    ],
+    "R2": [
+     "PFD-000104_R2"
+    ]
+   },
+   "name": "Bafla",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000105": {
+   "id": "PFD-000105",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000105_R0"
+    ],
+    "R1": [
+     "PFD-000105_R1"
+    ],
+    "R2": [
+     "PFD-000105_R2"
+    ]
+   },
+   "name": "Mawa bati",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000106": {
+   "id": "PFD-000106",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000106_R0"
+    ],
+    "R1": [
+     "PFD-000106_R1"
+    ],
+    "R2": [
+     "PFD-000106_R2"
+    ]
+   },
+   "name": "Indori sev",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000107": {
+   "id": "PFD-000107",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000107_R0"
+    ],
+    "R1": [
+     "PFD-000107_R1"
+    ],
+    "R2": [
+     "PFD-000107_R2"
+    ]
+   },
+   "name": "Khopra patties",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000108": {
+   "id": "PFD-000108",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000108_R0"
+    ],
+    "R1": [
+     "PFD-000108_R1"
+    ],
+    "R2": [
+     "PFD-000108_R2"
+    ]
+   },
+   "name": "Chakki ki shaak",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000109": {
+   "id": "PFD-000109",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000109_R0"
+    ],
+    "R1": [
+     "PFD-000109_R1"
+    ],
+    "R2": [
+     "PFD-000109_R2"
+    ]
+   },
+   "name": "Litti chokha",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000110": {
+   "id": "PFD-000110",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000110_R0"
+    ],
+    "R1": [
+     "PFD-000110_R1"
+    ],
+    "R2": [
+     "PFD-000110_R2"
+    ]
+   },
+   "name": "Sattu paratha",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000111": {
+   "id": "PFD-000111",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000111_R0"
+    ],
+    "R1": [
+     "PFD-000111_R1"
+    ],
+    "R2": [
+     "PFD-000111_R2"
+    ]
+   },
+   "name": "Thekua",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000112": {
+   "id": "PFD-000112",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000112_R0"
+    ],
+    "R1": [
+     "PFD-000112_R1"
+    ],
+    "R2": [
+     "PFD-000112_R2"
+    ]
+   },
+   "name": "Dhuskha",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000113": {
+   "id": "PFD-000113",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000113_R0"
+    ],
+    "R1": [
+     "PFD-000113_R1"
+    ],
+    "R2": [
+     "PFD-000113_R2"
+    ]
+   },
+   "name": "Pitha Assamese",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000114": {
+   "id": "PFD-000114",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000114_R0"
+    ],
+    "R1": [
+     "PFD-000114_R1"
+    ],
+    "R2": [
+     "PFD-000114_R2"
+    ]
+   },
+   "name": "Khar",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000115": {
+   "id": "PFD-000115",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000115_R0"
+    ],
+    "R1": [
+     "PFD-000115_R1"
+    ],
+    "R2": [
+     "PFD-000115_R2"
+    ]
+   },
+   "name": "Masor tenga",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000116": {
+   "id": "PFD-000116",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000116_R0"
+    ],
+    "R1": [
+     "PFD-000116_R1"
+    ],
+    "R2": [
+     "PFD-000116_R2"
+    ]
+   },
+   "name": "Aloo pitika",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000117": {
+   "id": "PFD-000117",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000117_R0"
+    ],
+    "R1": [
+     "PFD-000117_R1"
+    ],
+    "R2": [
+     "PFD-000117_R2"
+    ]
+   },
+   "name": "Bamboo shoot pickle",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000118": {
+   "id": "PFD-000118",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000118_R0"
+    ],
+    "R1": [
+     "PFD-000118_R1"
+    ],
+    "R2": [
+     "PFD-000118_R2"
+    ]
+   },
+   "name": "Smoked pork with bamboo shoot",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000119": {
+   "id": "PFD-000119",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000119_R0"
+    ],
+    "R1": [
+     "PFD-000119_R1"
+    ],
+    "R2": [
+     "PFD-000119_R2"
+    ]
+   },
+   "name": "Eromba",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000120": {
+   "id": "PFD-000120",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000120_R0"
+    ],
+    "R1": [
+     "PFD-000120_R1"
+    ],
+    "R2": [
+     "PFD-000120_R2"
+    ]
+   },
+   "name": "Singju",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000121": {
+   "id": "PFD-000121",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000121_R0"
+    ],
+    "R1": [
+     "PFD-000121_R1"
+    ],
+    "R2": [
+     "PFD-000121_R2"
+    ]
+   },
+   "name": "Jadoh",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000122": {
+   "id": "PFD-000122",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000122_R0"
+    ],
+    "R1": [
+     "PFD-000122_R1"
+    ],
+    "R2": [
+     "PFD-000122_R2"
+    ]
+   },
+   "name": "Tungrymbai",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000123": {
+   "id": "PFD-000123",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000123_R0"
+    ],
+    "R1": [
+     "PFD-000123_R1"
+    ],
+    "R2": [
+     "PFD-000123_R2"
+    ]
+   },
+   "name": "Northeastern momos",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000124": {
+   "id": "PFD-000124",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000124_R0"
+    ],
+    "R1": [
+     "PFD-000124_R1"
+    ],
+    "R2": [
+     "PFD-000124_R2"
+    ]
+   },
+   "name": "Northeastern thukpa",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000125": {
+   "id": "PFD-000125",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000125_R0"
+    ],
+    "R1": [
+     "PFD-000125_R1"
+    ],
+    "R2": [
+     "PFD-000125_R2"
+    ]
+   },
+   "name": "Sel roti",
+   "pack": "assets/runtime/food/Priority_Foods_101_125.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000126": {
+   "id": "PFD-000126",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000126_R0"
+    ],
+    "R1": [
+     "PFD-000126_R1"
+    ],
+    "R2": [
+     "PFD-000126_R2"
+    ]
+   },
+   "name": "Pizza margherita",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000127": {
+   "id": "PFD-000127",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000127_R0"
+    ],
+    "R1": [
+     "PFD-000127_R1"
+    ],
+    "R2": [
+     "PFD-000127_R2"
+    ]
+   },
+   "name": "Pizza marinara",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000128": {
+   "id": "PFD-000128",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000128_R0"
+    ],
+    "R1": [
+     "PFD-000128_R1"
+    ],
+    "R2": [
+     "PFD-000128_R2"
+    ]
+   },
+   "name": "Pizza quattro formaggi",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000129": {
+   "id": "PFD-000129",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000129_R0"
+    ],
+    "R1": [
+     "PFD-000129_R1"
+    ],
+    "R2": [
+     "PFD-000129_R2"
+    ]
+   },
+   "name": "Pizza diavola",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000130": {
+   "id": "PFD-000130",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000130_R0"
+    ],
+    "R1": [
+     "PFD-000130_R1"
+    ],
+    "R2": [
+     "PFD-000130_R2"
+    ]
+   },
+   "name": "Spaghetti carbonara",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000131": {
+   "id": "PFD-000131",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000131_R0"
+    ],
+    "R1": [
+     "PFD-000131_R1"
+    ],
+    "R2": [
+     "PFD-000131_R2"
+    ]
+   },
+   "name": "Spaghetti bolognese",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000132": {
+   "id": "PFD-000132",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000132_R0"
+    ],
+    "R1": [
+     "PFD-000132_R1"
+    ],
+    "R2": [
+     "PFD-000132_R2"
+    ]
+   },
+   "name": "Lasagna",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000133": {
+   "id": "PFD-000133",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000133_R0"
+    ],
+    "R1": [
+     "PFD-000133_R1"
+    ],
+    "R2": [
+     "PFD-000133_R2"
+    ]
+   },
+   "name": "Pasta arrabbiata",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000134": {
+   "id": "PFD-000134",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000134_R0"
+    ],
+    "R1": [
+     "PFD-000134_R1"
+    ],
+    "R2": [
+     "PFD-000134_R2"
+    ]
+   },
+   "name": "Pasta pesto",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000135": {
+   "id": "PFD-000135",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000135_R0"
+    ],
+    "R1": [
+     "PFD-000135_R1"
+    ],
+    "R2": [
+     "PFD-000135_R2"
+    ]
+   },
+   "name": "Pasta alla norma",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000136": {
+   "id": "PFD-000136",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000136_R0"
+    ],
+    "R1": [
+     "PFD-000136_R1"
+    ],
+    "R2": [
+     "PFD-000136_R2"
+    ]
+   },
+   "name": "Risotto alla milanese",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000137": {
+   "id": "PFD-000137",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000137_R0"
+    ],
+    "R1": [
+     "PFD-000137_R1"
+    ],
+    "R2": [
+     "PFD-000137_R2"
+    ]
+   },
+   "name": "Risotto ai funghi",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000138": {
+   "id": "PFD-000138",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000138_R0"
+    ],
+    "R1": [
+     "PFD-000138_R1"
+    ],
+    "R2": [
+     "PFD-000138_R2"
+    ]
+   },
+   "name": "Gnocchi",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000139": {
+   "id": "PFD-000139",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000139_R0"
+    ],
+    "R1": [
+     "PFD-000139_R1"
+    ],
+    "R2": [
+     "PFD-000139_R2"
+    ]
+   },
+   "name": "Spinach ricotta ravioli",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000140": {
+   "id": "PFD-000140",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000140_R0"
+    ],
+    "R1": [
+     "PFD-000140_R1"
+    ],
+    "R2": [
+     "PFD-000140_R2"
+    ]
+   },
+   "name": "Tortellini in brodo",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000141": {
+   "id": "PFD-000141",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000141_R0"
+    ],
+    "R1": [
+     "PFD-000141_R1"
+    ],
+    "R2": [
+     "PFD-000141_R2"
+    ]
+   },
+   "name": "Focaccia",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000142": {
+   "id": "PFD-000142",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000142_R0"
+    ],
+    "R1": [
+     "PFD-000142_R1"
+    ],
+    "R2": [
+     "PFD-000142_R2"
+    ]
+   },
+   "name": "Bruschetta",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000143": {
+   "id": "PFD-000143",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000143_R0"
+    ],
+    "R1": [
+     "PFD-000143_R1"
+    ],
+    "R2": [
+     "PFD-000143_R2"
+    ]
+   },
+   "name": "Caprese salad",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000144": {
+   "id": "PFD-000144",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000144_R0"
+    ],
+    "R1": [
+     "PFD-000144_R1"
+    ],
+    "R2": [
+     "PFD-000144_R2"
+    ]
+   },
+   "name": "Minestrone",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000145": {
+   "id": "PFD-000145",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000145_R0"
+    ],
+    "R1": [
+     "PFD-000145_R1"
+    ],
+    "R2": [
+     "PFD-000145_R2"
+    ]
+   },
+   "name": "Osso buco",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000146": {
+   "id": "PFD-000146",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000146_R0"
+    ],
+    "R1": [
+     "PFD-000146_R1"
+    ],
+    "R2": [
+     "PFD-000146_R2"
+    ]
+   },
+   "name": "Arancini",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000147": {
+   "id": "PFD-000147",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000147_R0"
+    ],
+    "R1": [
+     "PFD-000147_R1"
+    ],
+    "R2": [
+     "PFD-000147_R2"
+    ]
+   },
+   "name": "Parmigiana di melanzane",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000148": {
+   "id": "PFD-000148",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000148_R0"
+    ],
+    "R1": [
+     "PFD-000148_R1"
+    ],
+    "R2": [
+     "PFD-000148_R2"
+    ]
+   },
+   "name": "Tiramisu",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000149": {
+   "id": "PFD-000149",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000149_R0"
+    ],
+    "R1": [
+     "PFD-000149_R1"
+    ],
+    "R2": [
+     "PFD-000149_R2"
+    ]
+   },
+   "name": "Panna cotta",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000150": {
+   "id": "PFD-000150",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000150_R0"
+    ],
+    "R1": [
+     "PFD-000150_R1"
+    ],
+    "R2": [
+     "PFD-000150_R2"
+    ]
+   },
+   "name": "Gelato",
+   "pack": "assets/runtime/food/Priority_Foods_126_150.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000151": {
+   "id": "PFD-000151",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000151_R0"
+    ],
+    "R1": [
+     "PFD-000151_R1"
+    ],
+    "R2": [
+     "PFD-000151_R2"
+    ]
+   },
+   "name": "Baguette",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000152": {
+   "id": "PFD-000152",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000152_R0"
+    ],
+    "R1": [
+     "PFD-000152_R1"
+    ],
+    "R2": [
+     "PFD-000152_R2"
+    ]
+   },
+   "name": "Croissant",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000153": {
+   "id": "PFD-000153",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000153_R0"
+    ],
+    "R1": [
+     "PFD-000153_R1"
+    ],
+    "R2": [
+     "PFD-000153_R2"
+    ]
+   },
+   "name": "Pain au chocolat",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000154": {
+   "id": "PFD-000154",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000154_R0"
+    ],
+    "R1": [
+     "PFD-000154_R1"
+    ],
+    "R2": [
+     "PFD-000154_R2"
+    ]
+   },
+   "name": "Quiche lorraine",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000155": {
+   "id": "PFD-000155",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000155_R0"
+    ],
+    "R1": [
+     "PFD-000155_R1"
+    ],
+    "R2": [
+     "PFD-000155_R2"
+    ]
+   },
+   "name": "Ratatouille",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000156": {
+   "id": "PFD-000156",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000156_R0"
+    ],
+    "R1": [
+     "PFD-000156_R1"
+    ],
+    "R2": [
+     "PFD-000156_R2"
+    ]
+   },
+   "name": "Bouillabaisse",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000157": {
+   "id": "PFD-000157",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000157_R0"
+    ],
+    "R1": [
+     "PFD-000157_R1"
+    ],
+    "R2": [
+     "PFD-000157_R2"
+    ]
+   },
+   "name": "Coq au vin",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000158": {
+   "id": "PFD-000158",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000158_R0"
+    ],
+    "R1": [
+     "PFD-000158_R1"
+    ],
+    "R2": [
+     "PFD-000158_R2"
+    ]
+   },
+   "name": "Boeuf bourguignon",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000159": {
+   "id": "PFD-000159",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000159_R0"
+    ],
+    "R1": [
+     "PFD-000159_R1"
+    ],
+    "R2": [
+     "PFD-000159_R2"
+    ]
+   },
+   "name": "Cassoulet",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000160": {
+   "id": "PFD-000160",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000160_R0"
+    ],
+    "R1": [
+     "PFD-000160_R1"
+    ],
+    "R2": [
+     "PFD-000160_R2"
+    ]
+   },
+   "name": "French onion soup",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000161": {
+   "id": "PFD-000161",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000161_R0"
+    ],
+    "R1": [
+     "PFD-000161_R1"
+    ],
+    "R2": [
+     "PFD-000161_R2"
+    ]
+   },
+   "name": "Nicoise salad",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000162": {
+   "id": "PFD-000162",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000162_R0"
+    ],
+    "R1": [
+     "PFD-000162_R1"
+    ],
+    "R2": [
+     "PFD-000162_R2"
+    ]
+   },
+   "name": "Steak frites",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000163": {
+   "id": "PFD-000163",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000163_R0"
+    ],
+    "R1": [
+     "PFD-000163_R1"
+    ],
+    "R2": [
+     "PFD-000163_R2"
+    ]
+   },
+   "name": "Croque monsieur",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000164": {
+   "id": "PFD-000164",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000164_R0"
+    ],
+    "R1": [
+     "PFD-000164_R1"
+    ],
+    "R2": [
+     "PFD-000164_R2"
+    ]
+   },
+   "name": "Croque madame",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000165": {
+   "id": "PFD-000165",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000165_R0"
+    ],
+    "R1": [
+     "PFD-000165_R1"
+    ],
+    "R2": [
+     "PFD-000165_R2"
+    ]
+   },
+   "name": "Crepes",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000166": {
+   "id": "PFD-000166",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000166_R0"
+    ],
+    "R1": [
+     "PFD-000166_R1"
+    ],
+    "R2": [
+     "PFD-000166_R2"
+    ]
+   },
+   "name": "Galette bretonne",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000167": {
+   "id": "PFD-000167",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000167_R0"
+    ],
+    "R1": [
+     "PFD-000167_R1"
+    ],
+    "R2": [
+     "PFD-000167_R2"
+    ]
+   },
+   "name": "Souffle",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000168": {
+   "id": "PFD-000168",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000168_R0"
+    ],
+    "R1": [
+     "PFD-000168_R1"
+    ],
+    "R2": [
+     "PFD-000168_R2"
+    ]
+   },
+   "name": "Gratin dauphinois",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000169": {
+   "id": "PFD-000169",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000169_R0"
+    ],
+    "R1": [
+     "PFD-000169_R1"
+    ],
+    "R2": [
+     "PFD-000169_R2"
+    ]
+   },
+   "name": "Confit de canard",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000170": {
+   "id": "PFD-000170",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000170_R0"
+    ],
+    "R1": [
+     "PFD-000170_R1"
+    ],
+    "R2": [
+     "PFD-000170_R2"
+    ]
+   },
+   "name": "Tarte tatin",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000171": {
+   "id": "PFD-000171",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000171_R0"
+    ],
+    "R1": [
+     "PFD-000171_R1"
+    ],
+    "R2": [
+     "PFD-000171_R2"
+    ]
+   },
+   "name": "Macaron",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000172": {
+   "id": "PFD-000172",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000172_R0"
+    ],
+    "R1": [
+     "PFD-000172_R1"
+    ],
+    "R2": [
+     "PFD-000172_R2"
+    ]
+   },
+   "name": "Eclair",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000173": {
+   "id": "PFD-000173",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000173_R0"
+    ],
+    "R1": [
+     "PFD-000173_R1"
+    ],
+    "R2": [
+     "PFD-000173_R2"
+    ]
+   },
+   "name": "Madeleine",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000174": {
+   "id": "PFD-000174",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000174_R0"
+    ],
+    "R1": [
+     "PFD-000174_R1"
+    ],
+    "R2": [
+     "PFD-000174_R2"
+    ]
+   },
+   "name": "Creme brulee",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000175": {
+   "id": "PFD-000175",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000175_R0"
+    ],
+    "R1": [
+     "PFD-000175_R1"
+    ],
+    "R2": [
+     "PFD-000175_R2"
+    ]
+   },
+   "name": "Profiteroles",
+   "pack": "assets/runtime/food/Priority_Foods_151_175.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000176": {
+   "id": "PFD-000176",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000176_R0"
+    ],
+    "R1": [
+     "PFD-000176_R1"
+    ],
+    "R2": [
+     "PFD-000176_R2"
+    ]
+   },
+   "name": "Paella valenciana",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000177": {
+   "id": "PFD-000177",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000177_R0"
+    ],
+    "R1": [
+     "PFD-000177_R1"
+    ],
+    "R2": [
+     "PFD-000177_R2"
+    ]
+   },
+   "name": "Seafood paella",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000178": {
+   "id": "PFD-000178",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000178_R0"
+    ],
+    "R1": [
+     "PFD-000178_R1"
+    ],
+    "R2": [
+     "PFD-000178_R2"
+    ]
+   },
+   "name": "Tortilla espanola",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000179": {
+   "id": "PFD-000179",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000179_R0"
+    ],
+    "R1": [
+     "PFD-000179_R1"
+    ],
+    "R2": [
+     "PFD-000179_R2"
+    ]
+   },
+   "name": "Patatas bravas",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000180": {
+   "id": "PFD-000180",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000180_R0"
+    ],
+    "R1": [
+     "PFD-000180_R1"
+    ],
+    "R2": [
+     "PFD-000180_R2"
+    ]
+   },
+   "name": "Gazpacho",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000181": {
+   "id": "PFD-000181",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000181_R0"
+    ],
+    "R1": [
+     "PFD-000181_R1"
+    ],
+    "R2": [
+     "PFD-000181_R2"
+    ]
+   },
+   "name": "Salmorejo",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000182": {
+   "id": "PFD-000182",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000182_R0"
+    ],
+    "R1": [
+     "PFD-000182_R1"
+    ],
+    "R2": [
+     "PFD-000182_R2"
+    ]
+   },
+   "name": "Croquetas",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000183": {
+   "id": "PFD-000183",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000183_R0"
+    ],
+    "R1": [
+     "PFD-000183_R1"
+    ],
+    "R2": [
+     "PFD-000183_R2"
+    ]
+   },
+   "name": "Churros con chocolate",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000184": {
+   "id": "PFD-000184",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000184_R0"
+    ],
+    "R1": [
+     "PFD-000184_R1"
+    ],
+    "R2": [
+     "PFD-000184_R2"
+    ]
+   },
+   "name": "Pan con tomate",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000185": {
+   "id": "PFD-000185",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000185_R0"
+    ],
+    "R1": [
+     "PFD-000185_R1"
+    ],
+    "R2": [
+     "PFD-000185_R2"
+    ]
+   },
+   "name": "Pulpo a la gallega",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000186": {
+   "id": "PFD-000186",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000186_R0"
+    ],
+    "R1": [
+     "PFD-000186_R1"
+    ],
+    "R2": [
+     "PFD-000186_R2"
+    ]
+   },
+   "name": "Fabada asturiana",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000187": {
+   "id": "PFD-000187",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000187_R0"
+    ],
+    "R1": [
+     "PFD-000187_R1"
+    ],
+    "R2": [
+     "PFD-000187_R2"
+    ]
+   },
+   "name": "Pisto manchego",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000188": {
+   "id": "PFD-000188",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000188_R0"
+    ],
+    "R1": [
+     "PFD-000188_R1"
+    ],
+    "R2": [
+     "PFD-000188_R2"
+    ]
+   },
+   "name": "Gambas al ajillo",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000189": {
+   "id": "PFD-000189",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000189_R0"
+    ],
+    "R1": [
+     "PFD-000189_R1"
+    ],
+    "R2": [
+     "PFD-000189_R2"
+    ]
+   },
+   "name": "Bacalao al pil pil",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000190": {
+   "id": "PFD-000190",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000190_R0"
+    ],
+    "R1": [
+     "PFD-000190_R1"
+    ],
+    "R2": [
+     "PFD-000190_R2"
+    ]
+   },
+   "name": "Empanada gallega",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000191": {
+   "id": "PFD-000191",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000191_R0"
+    ],
+    "R1": [
+     "PFD-000191_R1"
+    ],
+    "R2": [
+     "PFD-000191_R2"
+    ]
+   },
+   "name": "Arroz negro",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000192": {
+   "id": "PFD-000192",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000192_R0"
+    ],
+    "R1": [
+     "PFD-000192_R1"
+    ],
+    "R2": [
+     "PFD-000192_R2"
+    ]
+   },
+   "name": "Bacalao a bras",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000193": {
+   "id": "PFD-000193",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000193_R0"
+    ],
+    "R1": [
+     "PFD-000193_R1"
+    ],
+    "R2": [
+     "PFD-000193_R2"
+    ]
+   },
+   "name": "Caldo verde",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000194": {
+   "id": "PFD-000194",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000194_R0"
+    ],
+    "R1": [
+     "PFD-000194_R1"
+    ],
+    "R2": [
+     "PFD-000194_R2"
+    ]
+   },
+   "name": "Francesinha",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000195": {
+   "id": "PFD-000195",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000195_R0"
+    ],
+    "R1": [
+     "PFD-000195_R1"
+    ],
+    "R2": [
+     "PFD-000195_R2"
+    ]
+   },
+   "name": "Pastel de nata",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000196": {
+   "id": "PFD-000196",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000196_R0"
+    ],
+    "R1": [
+     "PFD-000196_R1"
+    ],
+    "R2": [
+     "PFD-000196_R2"
+    ]
+   },
+   "name": "Arroz de pato",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000197": {
+   "id": "PFD-000197",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000197_R0"
+    ],
+    "R1": [
+     "PFD-000197_R1"
+    ],
+    "R2": [
+     "PFD-000197_R2"
+    ]
+   },
+   "name": "Cataplana de marisco",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000198": {
+   "id": "PFD-000198",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000198_R0"
+    ],
+    "R1": [
+     "PFD-000198_R1"
+    ],
+    "R2": [
+     "PFD-000198_R2"
+    ]
+   },
+   "name": "Bifana",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000199": {
+   "id": "PFD-000199",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000199_R0"
+    ],
+    "R1": [
+     "PFD-000199_R1"
+    ],
+    "R2": [
+     "PFD-000199_R2"
+    ]
+   },
+   "name": "Piri piri chicken",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000200": {
+   "id": "PFD-000200",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000200_R0"
+    ],
+    "R1": [
+     "PFD-000200_R1"
+    ],
+    "R2": [
+     "PFD-000200_R2"
+    ]
+   },
+   "name": "Queijadas",
+   "pack": "assets/runtime/food/Priority_Foods_176_200.glb",
+   "source_status": "docs/assets/priority_food_status_101_200.md",
+   "source_status_git_blob": "386515e9454ffc428c2578cfdfa36eee24471eae",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000201": {
+   "id": "PFD-000201",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000201_R0"
+    ],
+    "R1": [
+     "PFD-000201_R1"
+    ],
+    "R2": [
+     "PFD-000201_R2"
+    ]
+   },
+   "name": "Fish and chips",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000202": {
+   "id": "PFD-000202",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000202_R0"
+    ],
+    "R1": [
+     "PFD-000202_R1"
+    ],
+    "R2": [
+     "PFD-000202_R2"
+    ]
+   },
+   "name": "Shepherds pie",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000204": {
+   "id": "PFD-000204",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000204_R0"
+    ],
+    "R1": [
+     "PFD-000204_R1"
+    ],
+    "R2": [
+     "PFD-000204_R2"
+    ]
+   },
+   "name": "Full English breakfast",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000205": {
+   "id": "PFD-000205",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000205_R0"
+    ],
+    "R1": [
+     "PFD-000205_R1"
+    ],
+    "R2": [
+     "PFD-000205_R2"
+    ]
+   },
+   "name": "Bangers and mash",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000206": {
+   "id": "PFD-000206",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000206_R0"
+    ],
+    "R1": [
+     "PFD-000206_R1"
+    ],
+    "R2": [
+     "PFD-000206_R2"
+    ]
+   },
+   "name": "Yorkshire pudding",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000207": {
+   "id": "PFD-000207",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000207_R0"
+    ],
+    "R1": [
+     "PFD-000207_R1"
+    ],
+    "R2": [
+     "PFD-000207_R2"
+    ]
+   },
+   "name": "Beef Wellington",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000208": {
+   "id": "PFD-000208",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000208_R0"
+    ],
+    "R1": [
+     "PFD-000208_R1"
+    ],
+    "R2": [
+     "PFD-000208_R2"
+    ]
+   },
+   "name": "Cornish pasty",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000209": {
+   "id": "PFD-000209",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000209_R0"
+    ],
+    "R1": [
+     "PFD-000209_R1"
+    ],
+    "R2": [
+     "PFD-000209_R2"
+    ]
+   },
+   "name": "Scotch egg",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000210": {
+   "id": "PFD-000210",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000210_R0"
+    ],
+    "R1": [
+     "PFD-000210_R1"
+    ],
+    "R2": [
+     "PFD-000210_R2"
+    ]
+   },
+   "name": "Toad in the hole",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000211": {
+   "id": "PFD-000211",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000211_R0"
+    ],
+    "R1": [
+     "PFD-000211_R1"
+    ],
+    "R2": [
+     "PFD-000211_R2"
+    ]
+   },
+   "name": "Sunday roast",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000213": {
+   "id": "PFD-000213",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000213_R0"
+    ],
+    "R1": [
+     "PFD-000213_R1"
+    ],
+    "R2": [
+     "PFD-000213_R2"
+    ]
+   },
+   "name": "Welsh rarebit",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000214": {
+   "id": "PFD-000214",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000214_R0"
+    ],
+    "R1": [
+     "PFD-000214_R1"
+    ],
+    "R2": [
+     "PFD-000214_R2"
+    ]
+   },
+   "name": "Irish stew",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000215": {
+   "id": "PFD-000215",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000215_R0"
+    ],
+    "R1": [
+     "PFD-000215_R1"
+    ],
+    "R2": [
+     "PFD-000215_R2"
+    ]
+   },
+   "name": "Colcannon",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000216": {
+   "id": "PFD-000216",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000216_R0"
+    ],
+    "R1": [
+     "PFD-000216_R1"
+    ],
+    "R2": [
+     "PFD-000216_R2"
+    ]
+   },
+   "name": "Irish soda bread",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000217": {
+   "id": "PFD-000217",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000217_R0"
+    ],
+    "R1": [
+     "PFD-000217_R1"
+    ],
+    "R2": [
+     "PFD-000217_R2"
+    ]
+   },
+   "name": "Haggis",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000218": {
+   "id": "PFD-000218",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000218_R0"
+    ],
+    "R1": [
+     "PFD-000218_R1"
+    ],
+    "R2": [
+     "PFD-000218_R2"
+    ]
+   },
+   "name": "Cullen skink",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000219": {
+   "id": "PFD-000219",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000219_R0"
+    ],
+    "R1": [
+     "PFD-000219_R1"
+    ],
+    "R2": [
+     "PFD-000219_R2"
+    ]
+   },
+   "name": "Smorrebrod",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000220": {
+   "id": "PFD-000220",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000220_R0"
+    ],
+    "R1": [
+     "PFD-000220_R1"
+    ],
+    "R2": [
+     "PFD-000220_R2"
+    ]
+   },
+   "name": "Swedish meatballs",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000221": {
+   "id": "PFD-000221",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000221_R0"
+    ],
+    "R1": [
+     "PFD-000221_R1"
+    ],
+    "R2": [
+     "PFD-000221_R2"
+    ]
+   },
+   "name": "Gravlax",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000222": {
+   "id": "PFD-000222",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000222_R0"
+    ],
+    "R1": [
+     "PFD-000222_R1"
+    ],
+    "R2": [
+     "PFD-000222_R2"
+    ]
+   },
+   "name": "Karelian pasty",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000223": {
+   "id": "PFD-000223",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000223_R0"
+    ],
+    "R1": [
+     "PFD-000223_R1"
+    ],
+    "R2": [
+     "PFD-000223_R2"
+    ]
+   },
+   "name": "Nordic rye bread",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000224": {
+   "id": "PFD-000224",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000224_R0"
+    ],
+    "R1": [
+     "PFD-000224_R1"
+    ],
+    "R2": [
+     "PFD-000224_R2"
+    ]
+   },
+   "name": "Nordic cinnamon bun",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000225": {
+   "id": "PFD-000225",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000225_R0"
+    ],
+    "R1": [
+     "PFD-000225_R1"
+    ],
+    "R2": [
+     "PFD-000225_R2"
+    ]
+   },
+   "name": "Apple crumble",
+   "pack": "assets/runtime/food/Priority_Foods_201_225.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000226": {
+   "id": "PFD-000226",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000226_R0"
+    ],
+    "R1": [
+     "PFD-000226_R1"
+    ],
+    "R2": [
+     "PFD-000226_R2"
+    ]
+   },
+   "name": "Cheeseburger",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000227": {
+   "id": "PFD-000227",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000227_R0"
+    ],
+    "R1": [
+     "PFD-000227_R1"
+    ],
+    "R2": [
+     "PFD-000227_R2"
+    ]
+   },
+   "name": "Hamburger",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000228": {
+   "id": "PFD-000228",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000228_R0"
+    ],
+    "R1": [
+     "PFD-000228_R1"
+    ],
+    "R2": [
+     "PFD-000228_R2"
+    ]
+   },
+   "name": "Hot dog",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000229": {
+   "id": "PFD-000229",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000229_R0"
+    ],
+    "R1": [
+     "PFD-000229_R1"
+    ],
+    "R2": [
+     "PFD-000229_R2"
+    ]
+   },
+   "name": "Barbecue brisket",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000230": {
+   "id": "PFD-000230",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000230_R0"
+    ],
+    "R1": [
+     "PFD-000230_R1"
+    ],
+    "R2": [
+     "PFD-000230_R2"
+    ]
+   },
+   "name": "Pulled pork sandwich",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000231": {
+   "id": "PFD-000231",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000231_R0"
+    ],
+    "R1": [
+     "PFD-000231_R1"
+    ],
+    "R2": [
+     "PFD-000231_R2"
+    ]
+   },
+   "name": "Buffalo wings",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000232": {
+   "id": "PFD-000232",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000232_R0"
+    ],
+    "R1": [
+     "PFD-000232_R1"
+    ],
+    "R2": [
+     "PFD-000232_R2"
+    ]
+   },
+   "name": "Mac and cheese",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000233": {
+   "id": "PFD-000233",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000233_R0"
+    ],
+    "R1": [
+     "PFD-000233_R1"
+    ],
+    "R2": [
+     "PFD-000233_R2"
+    ]
+   },
+   "name": "Clam chowder",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000234": {
+   "id": "PFD-000234",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000234_R0"
+    ],
+    "R1": [
+     "PFD-000234_R1"
+    ],
+    "R2": [
+     "PFD-000234_R2"
+    ]
+   },
+   "name": "New England lobster roll",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000235": {
+   "id": "PFD-000235",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000235_R0"
+    ],
+    "R1": [
+     "PFD-000235_R1"
+    ],
+    "R2": [
+     "PFD-000235_R2"
+    ]
+   },
+   "name": "Cajun jambalaya",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000236": {
+   "id": "PFD-000236",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000236_R0"
+    ],
+    "R1": [
+     "PFD-000236_R1"
+    ],
+    "R2": [
+     "PFD-000236_R2"
+    ]
+   },
+   "name": "Gumbo",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000237": {
+   "id": "PFD-000237",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000237_R0"
+    ],
+    "R1": [
+     "PFD-000237_R1"
+    ],
+    "R2": [
+     "PFD-000237_R2"
+    ]
+   },
+   "name": "Shrimp and grits",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000238": {
+   "id": "PFD-000238",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000238_R0"
+    ],
+    "R1": [
+     "PFD-000238_R1"
+    ],
+    "R2": [
+     "PFD-000238_R2"
+    ]
+   },
+   "name": "Cornbread",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000239": {
+   "id": "PFD-000239",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000239_R0"
+    ],
+    "R1": [
+     "PFD-000239_R1"
+    ],
+    "R2": [
+     "PFD-000239_R2"
+    ]
+   },
+   "name": "Biscuits and gravy",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000240": {
+   "id": "PFD-000240",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000240_R0"
+    ],
+    "R1": [
+     "PFD-000240_R1"
+    ],
+    "R2": [
+     "PFD-000240_R2"
+    ]
+   },
+   "name": "Chicken fried steak",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000241": {
+   "id": "PFD-000241",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000241_R0"
+    ],
+    "R1": [
+     "PFD-000241_R1"
+    ],
+    "R2": [
+     "PFD-000241_R2"
+    ]
+   },
+   "name": "Maple syrup pancakes",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000242": {
+   "id": "PFD-000242",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000242_R0"
+    ],
+    "R1": [
+     "PFD-000242_R1"
+    ],
+    "R2": [
+     "PFD-000242_R2"
+    ]
+   },
+   "name": "Waffles",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000243": {
+   "id": "PFD-000243",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000243_R0"
+    ],
+    "R1": [
+     "PFD-000243_R1"
+    ],
+    "R2": [
+     "PFD-000243_R2"
+    ]
+   },
+   "name": "American apple pie",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000244": {
+   "id": "PFD-000244",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000244_R0"
+    ],
+    "R1": [
+     "PFD-000244_R1"
+    ],
+    "R2": [
+     "PFD-000244_R2"
+    ]
+   },
+   "name": "Pecan pie",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000245": {
+   "id": "PFD-000245",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000245_R0"
+    ],
+    "R1": [
+     "PFD-000245_R1"
+    ],
+    "R2": [
+     "PFD-000245_R2"
+    ]
+   },
+   "name": "Pumpkin pie",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000246": {
+   "id": "PFD-000246",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000246_R0"
+    ],
+    "R1": [
+     "PFD-000246_R1"
+    ],
+    "R2": [
+     "PFD-000246_R2"
+    ]
+   },
+   "name": "Poutine",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000247": {
+   "id": "PFD-000247",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000247_R0"
+    ],
+    "R1": [
+     "PFD-000247_R1"
+    ],
+    "R2": [
+     "PFD-000247_R2"
+    ]
+   },
+   "name": "Montreal smoked meat sandwich",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000248": {
+   "id": "PFD-000248",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000248_R0"
+    ],
+    "R1": [
+     "PFD-000248_R1"
+    ],
+    "R2": [
+     "PFD-000248_R2"
+    ]
+   },
+   "name": "Butter tart",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000249": {
+   "id": "PFD-000249",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000249_R0"
+    ],
+    "R1": [
+     "PFD-000249_R1"
+    ],
+    "R2": [
+     "PFD-000249_R2"
+    ]
+   },
+   "name": "Nanaimo bar",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000250": {
+   "id": "PFD-000250",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000250_R0"
+    ],
+    "R1": [
+     "PFD-000250_R1"
+    ],
+    "R2": [
+     "PFD-000250_R2"
+    ]
+   },
+   "name": "Tourtiere",
+   "pack": "assets/runtime/food/Priority_Foods_226_250.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000251": {
+   "id": "PFD-000251",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000251_R0"
+    ],
+    "R1": [
+     "PFD-000251_R1"
+    ],
+    "R2": [
+     "PFD-000251_R2"
+    ]
+   },
+   "name": "Tacos al pastor",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000252": {
+   "id": "PFD-000252",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000252_R0"
+    ],
+    "R1": [
+     "PFD-000252_R1"
+    ],
+    "R2": [
+     "PFD-000252_R2"
+    ]
+   },
+   "name": "Tacos de carnitas",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000253": {
+   "id": "PFD-000253",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000253_R0"
+    ],
+    "R1": [
+     "PFD-000253_R1"
+    ],
+    "R2": [
+     "PFD-000253_R2"
+    ]
+   },
+   "name": "Tacos de barbacoa",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000254": {
+   "id": "PFD-000254",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000254_R0"
+    ],
+    "R1": [
+     "PFD-000254_R1"
+    ],
+    "R2": [
+     "PFD-000254_R2"
+    ]
+   },
+   "name": "Tacos de pescado",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000255": {
+   "id": "PFD-000255",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000255_R0"
+    ],
+    "R1": [
+     "PFD-000255_R1"
+    ],
+    "R2": [
+     "PFD-000255_R2"
+    ]
+   },
+   "name": "Quesadilla",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000256": {
+   "id": "PFD-000256",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000256_R0"
+    ],
+    "R1": [
+     "PFD-000256_R1"
+    ],
+    "R2": [
+     "PFD-000256_R2"
+    ]
+   },
+   "name": "Enchiladas verdes",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000258": {
+   "id": "PFD-000258",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000258_R0"
+    ],
+    "R1": [
+     "PFD-000258_R1"
+    ],
+    "R2": [
+     "PFD-000258_R2"
+    ]
+   },
+   "name": "Chilaquiles",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000259": {
+   "id": "PFD-000259",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000259_R0"
+    ],
+    "R1": [
+     "PFD-000259_R1"
+    ],
+    "R2": [
+     "PFD-000259_R2"
+    ]
+   },
+   "name": "Tamales",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000260": {
+   "id": "PFD-000260",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000260_R0"
+    ],
+    "R1": [
+     "PFD-000260_R1"
+    ],
+    "R2": [
+     "PFD-000260_R2"
+    ]
+   },
+   "name": "Pozole",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000261": {
+   "id": "PFD-000261",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000261_R0"
+    ],
+    "R1": [
+     "PFD-000261_R1"
+    ],
+    "R2": [
+     "PFD-000261_R2"
+    ]
+   },
+   "name": "Menudo",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000262": {
+   "id": "PFD-000262",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000262_R0"
+    ],
+    "R1": [
+     "PFD-000262_R1"
+    ],
+    "R2": [
+     "PFD-000262_R2"
+    ]
+   },
+   "name": "Mole poblano",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000263": {
+   "id": "PFD-000263",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000263_R0"
+    ],
+    "R1": [
+     "PFD-000263_R1"
+    ],
+    "R2": [
+     "PFD-000263_R2"
+    ]
+   },
+   "name": "Chiles rellenos",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000264": {
+   "id": "PFD-000264",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000264_R0"
+    ],
+    "R1": [
+     "PFD-000264_R1"
+    ],
+    "R2": [
+     "PFD-000264_R2"
+    ]
+   },
+   "name": "Elote",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000265": {
+   "id": "PFD-000265",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000265_R0"
+    ],
+    "R1": [
+     "PFD-000265_R1"
+    ],
+    "R2": [
+     "PFD-000265_R2"
+    ]
+   },
+   "name": "Esquites",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000266": {
+   "id": "PFD-000266",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000266_R0"
+    ],
+    "R1": [
+     "PFD-000266_R1"
+    ],
+    "R2": [
+     "PFD-000266_R2"
+    ]
+   },
+   "name": "Tostadas",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000267": {
+   "id": "PFD-000267",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000267_R0"
+    ],
+    "R1": [
+     "PFD-000267_R1"
+    ],
+    "R2": [
+     "PFD-000267_R2"
+    ]
+   },
+   "name": "Sopes",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000268": {
+   "id": "PFD-000268",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000268_R0"
+    ],
+    "R1": [
+     "PFD-000268_R1"
+    ],
+    "R2": [
+     "PFD-000268_R2"
+    ]
+   },
+   "name": "Gorditas",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000269": {
+   "id": "PFD-000269",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000269_R0"
+    ],
+    "R1": [
+     "PFD-000269_R1"
+    ],
+    "R2": [
+     "PFD-000269_R2"
+    ]
+   },
+   "name": "Huaraches",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000270": {
+   "id": "PFD-000270",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000270_R0"
+    ],
+    "R1": [
+     "PFD-000270_R1"
+    ],
+    "R2": [
+     "PFD-000270_R2"
+    ]
+   },
+   "name": "Cochinita pibil",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000271": {
+   "id": "PFD-000271",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000271_R0"
+    ],
+    "R1": [
+     "PFD-000271_R1"
+    ],
+    "R2": [
+     "PFD-000271_R2"
+    ]
+   },
+   "name": "Birria",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000272": {
+   "id": "PFD-000272",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000272_R0"
+    ],
+    "R1": [
+     "PFD-000272_R1"
+    ],
+    "R2": [
+     "PFD-000272_R2"
+    ]
+   },
+   "name": "Arroz rojo",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000273": {
+   "id": "PFD-000273",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000273_R0"
+    ],
+    "R1": [
+     "PFD-000273_R1"
+    ],
+    "R2": [
+     "PFD-000273_R2"
+    ]
+   },
+   "name": "Frijoles refritos",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000274": {
+   "id": "PFD-000274",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000274_R0"
+    ],
+    "R1": [
+     "PFD-000274_R1"
+    ],
+    "R2": [
+     "PFD-000274_R2"
+    ]
+   },
+   "name": "Pupusas",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000275": {
+   "id": "PFD-000275",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000275_R0"
+    ],
+    "R1": [
+     "PFD-000275_R1"
+    ],
+    "R2": [
+     "PFD-000275_R2"
+    ]
+   },
+   "name": "Gallo pinto",
+   "pack": "assets/runtime/food/Priority_Foods_251_275.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000276": {
+   "id": "PFD-000276",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000276_R0"
+    ],
+    "R1": [
+     "PFD-000276_R1"
+    ],
+    "R2": [
+     "PFD-000276_R2"
+    ]
+   },
+   "name": "Feijoada",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000277": {
+   "id": "PFD-000277",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000277_R0"
+    ],
+    "R1": [
+     "PFD-000277_R1"
+    ],
+    "R2": [
+     "PFD-000277_R2"
+    ]
+   },
+   "name": "Pao de queijo",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000278": {
+   "id": "PFD-000278",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000278_R0"
+    ],
+    "R1": [
+     "PFD-000278_R1"
+    ],
+    "R2": [
+     "PFD-000278_R2"
+    ]
+   },
+   "name": "Moqueca",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000279": {
+   "id": "PFD-000279",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000279_R0"
+    ],
+    "R1": [
+     "PFD-000279_R1"
+    ],
+    "R2": [
+     "PFD-000279_R2"
+    ]
+   },
+   "name": "Coxinha",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000280": {
+   "id": "PFD-000280",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000280_R0"
+    ],
+    "R1": [
+     "PFD-000280_R1"
+    ],
+    "R2": [
+     "PFD-000280_R2"
+    ]
+   },
+   "name": "Acaraje",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000281": {
+   "id": "PFD-000281",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000281_R0"
+    ],
+    "R1": [
+     "PFD-000281_R1"
+    ],
+    "R2": [
+     "PFD-000281_R2"
+    ]
+   },
+   "name": "Brigadeiro",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000282": {
+   "id": "PFD-000282",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000282_R0"
+    ],
+    "R1": [
+     "PFD-000282_R1"
+    ],
+    "R2": [
+     "PFD-000282_R2"
+    ]
+   },
+   "name": "Argentine asado",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000283": {
+   "id": "PFD-000283",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000283_R0"
+    ],
+    "R1": [
+     "PFD-000283_R1"
+    ],
+    "R2": [
+     "PFD-000283_R2"
+    ]
+   },
+   "name": "Argentine empanadas",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000284": {
+   "id": "PFD-000284",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000284_R0"
+    ],
+    "R1": [
+     "PFD-000284_R1"
+    ],
+    "R2": [
+     "PFD-000284_R2"
+    ]
+   },
+   "name": "Chimichurri steak",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000285": {
+   "id": "PFD-000285",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000285_R0"
+    ],
+    "R1": [
+     "PFD-000285_R1"
+    ],
+    "R2": [
+     "PFD-000285_R2"
+    ]
+   },
+   "name": "Locro",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000286": {
+   "id": "PFD-000286",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000286_R0"
+    ],
+    "R1": [
+     "PFD-000286_R1"
+    ],
+    "R2": [
+     "PFD-000286_R2"
+    ]
+   },
+   "name": "Peruvian ceviche",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000287": {
+   "id": "PFD-000287",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000287_R0"
+    ],
+    "R1": [
+     "PFD-000287_R1"
+    ],
+    "R2": [
+     "PFD-000287_R2"
+    ]
+   },
+   "name": "Lomo saltado",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000288": {
+   "id": "PFD-000288",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000288_R0"
+    ],
+    "R1": [
+     "PFD-000288_R1"
+    ],
+    "R2": [
+     "PFD-000288_R2"
+    ]
+   },
+   "name": "Aji de gallina",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000289": {
+   "id": "PFD-000289",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000289_R0"
+    ],
+    "R1": [
+     "PFD-000289_R1"
+    ],
+    "R2": [
+     "PFD-000289_R2"
+    ]
+   },
+   "name": "Arepas",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000290": {
+   "id": "PFD-000290",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000290_R0"
+    ],
+    "R1": [
+     "PFD-000290_R1"
+    ],
+    "R2": [
+     "PFD-000290_R2"
+    ]
+   },
+   "name": "Bandeja paisa",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000291": {
+   "id": "PFD-000291",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000291_R0"
+    ],
+    "R1": [
+     "PFD-000291_R1"
+    ],
+    "R2": [
+     "PFD-000291_R2"
+    ]
+   },
+   "name": "Jollof rice",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000292": {
+   "id": "PFD-000292",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000292_R0"
+    ],
+    "R1": [
+     "PFD-000292_R1"
+    ],
+    "R2": [
+     "PFD-000292_R2"
+    ]
+   },
+   "name": "Egusi soup",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000293": {
+   "id": "PFD-000293",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000293_R0"
+    ],
+    "R1": [
+     "PFD-000293_R1"
+    ],
+    "R2": [
+     "PFD-000293_R2"
+    ]
+   },
+   "name": "Fufu",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000294": {
+   "id": "PFD-000294",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000294_R0"
+    ],
+    "R1": [
+     "PFD-000294_R1"
+    ],
+    "R2": [
+     "PFD-000294_R2"
+    ]
+   },
+   "name": "Suya",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000295": {
+   "id": "PFD-000295",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000295_R0"
+    ],
+    "R1": [
+     "PFD-000295_R1"
+    ],
+    "R2": [
+     "PFD-000295_R2"
+    ]
+   },
+   "name": "Injera",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000296": {
+   "id": "PFD-000296",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000296_R0"
+    ],
+    "R1": [
+     "PFD-000296_R1"
+    ],
+    "R2": [
+     "PFD-000296_R2"
+    ]
+   },
+   "name": "Doro wat",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000297": {
+   "id": "PFD-000297",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000297_R0"
+    ],
+    "R1": [
+     "PFD-000297_R1"
+    ],
+    "R2": [
+     "PFD-000297_R2"
+    ]
+   },
+   "name": "Shiro wat",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000298": {
+   "id": "PFD-000298",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000298_R0"
+    ],
+    "R1": [
+     "PFD-000298_R1"
+    ],
+    "R2": [
+     "PFD-000298_R2"
+    ]
+   },
+   "name": "Chicken tagine",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000299": {
+   "id": "PFD-000299",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000299_R0"
+    ],
+    "R1": [
+     "PFD-000299_R1"
+    ],
+    "R2": [
+     "PFD-000299_R2"
+    ]
+   },
+   "name": "Moroccan couscous",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  },
+  "PFD-000300": {
+   "id": "PFD-000300",
+   "lod_nodes": {
+    "R0": [
+     "PFD-000300_R0"
+    ],
+    "R1": [
+     "PFD-000300_R1"
+    ],
+    "R2": [
+     "PFD-000300_R2"
+    ]
+   },
+   "name": "Bobotie",
+   "pack": "assets/runtime/food/Priority_Foods_276_300.glb",
+   "source_status": "docs/assets/priority_food_status_201_300.md",
+   "source_status_git_blob": "567e914e73c8b3413b3ee0fc56acb069622119d1",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

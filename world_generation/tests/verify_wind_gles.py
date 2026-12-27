@@ -30,6 +30,7 @@ uniform mat4 MODEL_MATRIX;
 uniform vec4 INSTANCE_CUSTOM;
 in vec3 point;
 out vec3 result;
+float instance_leaf_phase;
 void main(){vec3 VERTEX=point;
 '''+body+'\nresult=VERTEX; gl_Position=vec4(VERTEX,1.0);}'
 def shader(kind,src):

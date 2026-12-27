@@ -1,0 +1,23 @@
+{
+  "packs": {
+    "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_004.glb": {
+      "manifest": "assets/qa/late_era_exterior_buildings_004_manifest.json",
+      "node_evidence": "assets/qa/late_era_exterior_buildings_004_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/civic_late_exteriors_status.md"
+    }
+  },
+  "records": {
+    "BLD-002486": {
+      "lod_nodes": {
+        "R0": "BLD-002486_R0",
+        "R1": "BLD-002486_R1",
+        "R2": "BLD-002486_R2"
+      },
+      "name": "Emergency dispatch center",
+      "runtime": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_004.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

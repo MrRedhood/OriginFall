@@ -1,0 +1,73 @@
+{
+  "packs": {
+    "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb": {
+      "manifest": "assets/qa/legacy_exterior_buildings_003_manifest.json",
+      "node_evidence": "assets/qa/legacy_exterior_buildings_003_geometry.json",
+      "node_evidence_kind": "geometry_nodes",
+      "status": "docs/assets/legacy_priority_buildings_002_004.md"
+    }
+  },
+  "records": {
+    "BLD-006501": {
+      "lod_nodes": {
+        "R0": "BLD-006501_R0",
+        "R1": "BLD-006501_R1",
+        "R2": "BLD-006501_R2"
+      },
+      "name": "Paper recycling mill exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006506": {
+      "lod_nodes": {
+        "R0": "BLD-006506_R0",
+        "R1": "BLD-006506_R1",
+        "R2": "BLD-006506_R2"
+      },
+      "name": "Plastic reprocessing plant exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006511": {
+      "lod_nodes": {
+        "R0": "BLD-006511_R0",
+        "R1": "BLD-006511_R1",
+        "R2": "BLD-006511_R2"
+      },
+      "name": "Battery recycling center exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006516": {
+      "lod_nodes": {
+        "R0": "BLD-006516_R0",
+        "R1": "BLD-006516_R1",
+        "R2": "BLD-006516_R2"
+      },
+      "name": "Electronic scrap recovery depot",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006586": {
+      "lod_nodes": {
+        "R0": "BLD-006586_R0",
+        "R1": "BLD-006586_R1",
+        "R2": "BLD-006586_R2"
+      },
+      "name": "Flywheel energy storage hall exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    },
+    "BLD-006591": {
+      "lod_nodes": {
+        "R0": "BLD-006591_R0",
+        "R1": "BLD-006591_R1",
+        "R2": "BLD-006591_R2"
+      },
+      "name": "Thermal energy storage exterior",
+      "runtime": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+      "status": "resolved"
+    }
+  },
+  "schema": 1
+}

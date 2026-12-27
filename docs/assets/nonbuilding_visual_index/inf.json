@@ -1,0 +1,1160 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "INF-000003": {
+   "additional_mesh_names": [
+    "INF-000003_damaged",
+    "INF-000003_maintenance",
+    "INF-000003_used"
+   ],
+   "id": "INF-000003",
+   "lod_nodes": {
+    "R0": [
+     "INF-000003_R0"
+    ],
+    "R1": [
+     "INF-000003_R1"
+    ]
+   },
+   "name": "Forest boardwalk — raised narrow timber walking deck with alternating outer rails",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Routes_001.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000004": {
+   "additional_mesh_names": [
+    "INF-000004_damaged",
+    "INF-000004_maintenance",
+    "INF-000004_used"
+   ],
+   "id": "INF-000004",
+   "lod_nodes": {
+    "R0": [
+     "INF-000004_R0"
+    ],
+    "R1": [
+     "INF-000004_R1"
+    ]
+   },
+   "name": "Stone-paved village street — irregular hand-fitted flat stone surface with low shoulders",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Routes_001.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000006": {
+   "id": "INF-000006",
+   "lod_nodes": {
+    "R0": [
+     "INF-000006_R0"
+    ],
+    "R1": [
+     "INF-000006_R1"
+    ],
+    "R2": [
+     "INF-000006_R2"
+    ]
+   },
+   "name": "Gravel farm lane",
+   "pack": "assets/runtime/transport/Legacy_Routes_004.glb",
+   "source_status": "docs/assets/legacy_priority_routes_004.md",
+   "source_status_git_blob": "367c7160723ec608d7098cba2d57b8201c9c8d10",
+   "status": "exact_visual_observed"
+  },
+  "INF-000007": {
+   "id": "INF-000007",
+   "lod_nodes": {
+    "R0": [
+     "INF-000007_R0"
+    ],
+    "R1": [
+     "INF-000007_R1"
+    ],
+    "R2": [
+     "INF-000007_R2"
+    ]
+   },
+   "name": "Cobblestone town road",
+   "pack": "assets/runtime/transport/Legacy_Routes_004.glb",
+   "source_status": "docs/assets/legacy_priority_routes_004.md",
+   "source_status_git_blob": "367c7160723ec608d7098cba2d57b8201c9c8d10",
+   "status": "exact_visual_observed"
+  },
+  "INF-000008": {
+   "id": "INF-000008",
+   "lod_nodes": {
+    "R0": [
+     "INF-000008_R0"
+    ],
+    "R1": [
+     "INF-000008_R1"
+    ],
+    "R2": [
+     "INF-000008_R2"
+    ]
+   },
+   "name": "Mountain switchback road",
+   "pack": "assets/runtime/transport/Legacy_Routes_004.glb",
+   "source_status": "docs/assets/legacy_priority_routes_004.md",
+   "source_status_git_blob": "367c7160723ec608d7098cba2d57b8201c9c8d10",
+   "status": "exact_visual_observed"
+  },
+  "INF-000009": {
+   "id": "INF-000009",
+   "lod_nodes": {
+    "R0": [
+     "INF-000009_R0"
+    ],
+    "R1": [
+     "INF-000009_R1"
+    ],
+    "R2": [
+     "INF-000009_R2"
+    ]
+   },
+   "name": "Desert caravan track",
+   "pack": "assets/runtime/transport/Legacy_Routes_004.glb",
+   "source_status": "docs/assets/legacy_priority_routes_004.md",
+   "source_status_git_blob": "367c7160723ec608d7098cba2d57b8201c9c8d10",
+   "status": "exact_visual_observed"
+  },
+  "INF-000010": {
+   "additional_mesh_names": [
+    "INF-000010_damaged",
+    "INF-000010_maintenance",
+    "INF-000010_used"
+   ],
+   "id": "INF-000010",
+   "lod_nodes": {
+    "R0": [
+     "INF-000010_R0"
+    ],
+    "R1": [
+     "INF-000010_R1"
+    ]
+   },
+   "name": "Coastal causeway — raised stone embankment exterior with continuous road crown and edge wall",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Routes_001.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000011": {
+   "additional_mesh_names": [
+    "INF-000011_damaged",
+    "INF-000011_maintenance",
+    "INF-000011_used"
+   ],
+   "id": "INF-000011",
+   "lod_nodes": {
+    "R0": [
+     "INF-000011_R0"
+    ],
+    "R1": [
+     "INF-000011_R1"
+    ]
+   },
+   "name": "Timber plank road — broad ground-level timber crossing module without pedestrian rails",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Routes_001.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000012": {
+   "id": "INF-000012",
+   "lod_nodes": {
+    "R0": [
+     "INF-000012_R0"
+    ],
+    "R1": [
+     "INF-000012_R1"
+    ],
+    "R2": [
+     "INF-000012_R2"
+    ]
+   },
+   "name": "Brick urban street",
+   "pack": "assets/runtime/transport/Legacy_Routes_004.glb",
+   "source_status": "docs/assets/legacy_priority_routes_004.md",
+   "source_status_git_blob": "367c7160723ec608d7098cba2d57b8201c9c8d10",
+   "status": "exact_visual_observed"
+  },
+  "INF-000013": {
+   "id": "INF-000013",
+   "lod_nodes": {
+    "R0": [
+     "INF-000013_R0"
+    ],
+    "R1": [
+     "INF-000013_R1"
+    ],
+    "R2": [
+     "INF-000013_R2"
+    ]
+   },
+   "name": "Macadam regional road",
+   "pack": "assets/runtime/transport/Legacy_Routes_004.glb",
+   "source_status": "docs/assets/legacy_priority_routes_004.md",
+   "source_status_git_blob": "367c7160723ec608d7098cba2d57b8201c9c8d10",
+   "status": "exact_visual_observed"
+  },
+  "INF-000014": {
+   "additional_mesh_names": [
+    "INF-000014_damaged",
+    "INF-000014_maintenance",
+    "INF-000014_used"
+   ],
+   "id": "INF-000014",
+   "lod_nodes": {
+    "R0": [
+     "INF-000014_R0"
+    ],
+    "R1": [
+     "INF-000014_R1"
+    ]
+   },
+   "name": "Asphalt two-lane road — two-lane dark paved visual surface with intermittent white centre markings",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Routes_001.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000015": {
+   "id": "INF-000015",
+   "lod_nodes": {
+    "R0": [
+     "INF-000015_R0"
+    ],
+    "R1": [
+     "INF-000015_R1"
+    ],
+    "R2": [
+     "INF-000015_R2"
+    ]
+   },
+   "name": "Concrete arterial road",
+   "pack": "assets/runtime/transport/Legacy_Routes_004.glb",
+   "source_status": "docs/assets/legacy_priority_routes_004.md",
+   "source_status_git_blob": "367c7160723ec608d7098cba2d57b8201c9c8d10",
+   "status": "exact_visual_observed"
+  },
+  "INF-000016": {
+   "additional_mesh_names": [
+    "INF-000016_damaged",
+    "INF-000016_maintenance",
+    "INF-000016_used"
+   ],
+   "id": "INF-000016",
+   "lod_nodes": {
+    "R0": [
+     "INF-000016_R0"
+    ],
+    "R1": [
+     "INF-000016_R1"
+    ]
+   },
+   "name": "Urban boulevard — broad paired road strips divided by raised central median and sidewalks",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Routes_001.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000018": {
+   "additional_mesh_names": [
+    "INF-000018_damaged",
+    "INF-000018_maintenance",
+    "INF-000018_used"
+   ],
+   "id": "INF-000018",
+   "lod_nodes": {
+    "R0": [
+     "INF-000018_R0"
+    ],
+    "R1": [
+     "INF-000018_R1"
+    ]
+   },
+   "name": "Elevated expressway — raised concrete roadway shell with decorative piers and side guards",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Routes_001.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000019": {
+   "additional_mesh_names": [
+    "INF-000019_damaged",
+    "INF-000019_maintenance",
+    "INF-000019_used"
+   ],
+   "id": "INF-000019",
+   "lod_nodes": {
+    "R0": [
+     "INF-000019_R0"
+    ],
+    "R1": [
+     "INF-000019_R1"
+    ]
+   },
+   "name": "Tunnel highway — stone/concrete tunnel entrance portal facade, black interior occlusion only",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Routes_001.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000021": {
+   "additional_mesh_names": [
+    "INF-000021_damaged",
+    "INF-000021_maintenance",
+    "INF-000021_used"
+   ],
+   "id": "INF-000021",
+   "lod_nodes": {
+    "R0": [
+     "INF-000021_R0"
+    ],
+    "R1": [
+     "INF-000021_R1"
+    ]
+   },
+   "name": "Stepping-stone ford — irregular natural stones in diagonal crossing strip, no river terrain",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Routes_001.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000023": {
+   "additional_mesh_names": [
+    "INF-000023_damaged",
+    "INF-000023_maintenance",
+    "INF-000023_used"
+   ],
+   "id": "INF-000023",
+   "lod_nodes": {
+    "R0": [
+     "INF-000023_R0"
+    ],
+    "R1": [
+     "INF-000023_R1"
+    ]
+   },
+   "name": "Rope suspension footbridge — narrow bowed plank deck with decorative curved cable rails and simple end posts",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Routes_001.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000024": {
+   "additional_mesh_names": [
+    "INF-000024_damaged",
+    "INF-000024_maintenance",
+    "INF-000024_used"
+   ],
+   "id": "INF-000024",
+   "lod_nodes": {
+    "R0": [
+     "INF-000024_R0"
+    ],
+    "R1": [
+     "INF-000024_R1"
+    ]
+   },
+   "name": "Stone arch bridge — single rounded masonry opening beneath stone road shell and low parapets",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Bridges_002.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000025": {
+   "additional_mesh_names": [
+    "INF-000025_damaged",
+    "INF-000025_maintenance",
+    "INF-000025_used"
+   ],
+   "id": "INF-000025",
+   "lod_nodes": {
+    "R0": [
+     "INF-000025_R0"
+    ],
+    "R1": [
+     "INF-000025_R1"
+    ]
+   },
+   "name": "Covered timber bridge — gable-roof wooden exterior with exposed weathered end panels and dark openings",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Bridges_002.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000026": {
+   "additional_mesh_names": [
+    "INF-000026_damaged",
+    "INF-000026_maintenance",
+    "INF-000026_used"
+   ],
+   "id": "INF-000026",
+   "lod_nodes": {
+    "R0": [
+     "INF-000026_R0"
+    ],
+    "R1": [
+     "INF-000026_R1"
+    ]
+   },
+   "name": "Floating pontoon bridge — wide board deck above separate rounded closed floating-style shells",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Bridges_002.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000027": {
+   "additional_mesh_names": [
+    "INF-000027_damaged",
+    "INF-000027_maintenance",
+    "INF-000027_used"
+   ],
+   "id": "INF-000027",
+   "lod_nodes": {
+    "R0": [
+     "INF-000027_R0"
+    ],
+    "R1": [
+     "INF-000027_R1"
+    ]
+   },
+   "name": "Iron truss bridge — open iron lattice silhouette around a narrow paved crossing deck",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Bridges_002.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000028": {
+   "additional_mesh_names": [
+    "INF-000028_damaged",
+    "INF-000028_maintenance",
+    "INF-000028_used"
+   ],
+   "id": "INF-000028",
+   "lod_nodes": {
+    "R0": [
+     "INF-000028_R0"
+    ],
+    "R1": [
+     "INF-000028_R1"
+    ]
+   },
+   "name": "Steel girder bridge — low paved deck with broad exposed side girders and closed masonry end facades",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Bridges_002.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000030": {
+   "additional_mesh_names": [
+    "INF-000030_damaged",
+    "INF-000030_maintenance",
+    "INF-000030_used"
+   ],
+   "id": "INF-000030",
+   "lod_nodes": {
+    "R0": [
+     "INF-000030_R0"
+    ],
+    "R1": [
+     "INF-000030_R1"
+    ]
+   },
+   "name": "Cable-stayed bridge — tall central tower with diagonal visual stays, clean deck and edge guards",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Bridges_002.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000031": {
+   "additional_mesh_names": [
+    "INF-000031_damaged",
+    "INF-000031_maintenance",
+    "INF-000031_used"
+   ],
+   "id": "INF-000031",
+   "lod_nodes": {
+    "R0": [
+     "INF-000031_R0"
+    ],
+    "R1": [
+     "INF-000031_R1"
+    ]
+   },
+   "name": "Suspension road bridge — paired tower silhouettes and curved dark hanging cable/rail outlines",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Bridges_002.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000032": {
+   "additional_mesh_names": [
+    "INF-000032_damaged",
+    "INF-000032_maintenance",
+    "INF-000032_used"
+   ],
+   "id": "INF-000032",
+   "lod_nodes": {
+    "R0": [
+     "INF-000032_R0"
+    ],
+    "R1": [
+     "INF-000032_R1"
+    ]
+   },
+   "name": "Rail viaduct — three masonry arch openings beneath a dark twin-rail crossing surface",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Bridges_002.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000033": {
+   "additional_mesh_names": [
+    "INF-000033_damaged",
+    "INF-000033_maintenance",
+    "INF-000033_open",
+    "INF-000033_used"
+   ],
+   "id": "INF-000033",
+   "lod_nodes": {
+    "R0": [
+     "INF-000033_R0"
+    ],
+    "R1": [
+     "INF-000033_R1"
+    ]
+   },
+   "name": "Movable bascule bridge — two closed deck halves above end blocks, optional open decorative alternative",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Bridges_002.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000036": {
+   "additional_mesh_names": [
+    "INF-000036_damaged",
+    "INF-000036_maintenance",
+    "INF-000036_used"
+   ],
+   "id": "INF-000036",
+   "lod_nodes": {
+    "R0": [
+     "INF-000036_R0"
+    ],
+    "R1": [
+     "INF-000036_R1"
+    ]
+   },
+   "name": "Mine narrow-gauge track — two thin dark rail strips on irregular weathered timber sleepers and gravel bed",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Bridges_002.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000037": {
+   "additional_mesh_names": [
+    "INF-000037_damaged",
+    "INF-000037_maintenance",
+    "INF-000037_used"
+   ],
+   "id": "INF-000037",
+   "lod_nodes": {
+    "R0": [
+     "INF-000037_R0"
+    ],
+    "R1": [
+     "INF-000037_R1"
+    ]
+   },
+   "name": "Horse tram track — historic inlaid twin rail appearance within stone-paved street module",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000038": {
+   "id": "INF-000038",
+   "lod_nodes": {
+    "R0": [
+     "INF-000038_R0"
+    ],
+    "R1": [
+     "INF-000038_R1"
+    ],
+    "R2": [
+     "INF-000038_R2"
+    ]
+   },
+   "name": "Steam railway line",
+   "pack": "assets/runtime/transport/Legacy_Routes_004.glb",
+   "source_status": "docs/assets/legacy_priority_routes_004.md",
+   "source_status_git_blob": "367c7160723ec608d7098cba2d57b8201c9c8d10",
+   "status": "exact_visual_observed"
+  },
+  "INF-000039": {
+   "id": "INF-000039",
+   "lod_nodes": {
+    "R0": [
+     "INF-000039_R0"
+    ],
+    "R1": [
+     "INF-000039_R1"
+    ],
+    "R2": [
+     "INF-000039_R2"
+    ]
+   },
+   "name": "Rail passing loop",
+   "pack": "assets/runtime/transport/Legacy_Routes_004.glb",
+   "source_status": "docs/assets/legacy_priority_routes_004.md",
+   "source_status_git_blob": "367c7160723ec608d7098cba2d57b8201c9c8d10",
+   "status": "exact_visual_observed"
+  },
+  "INF-000044": {
+   "additional_mesh_names": [
+    "INF-000044_damaged",
+    "INF-000044_maintenance",
+    "INF-000044_used"
+   ],
+   "id": "INF-000044",
+   "lod_nodes": {
+    "R0": [
+     "INF-000044_R0"
+    ],
+    "R1": [
+     "INF-000044_R1"
+    ]
+   },
+   "name": "Signal box — small elevated brick-and-timber trackside cabin with opaque bay windows",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000045": {
+   "additional_mesh_names": [
+    "INF-000045_damaged",
+    "INF-000045_maintenance",
+    "INF-000045_open",
+    "INF-000045_used"
+   ],
+   "id": "INF-000045",
+   "lod_nodes": {
+    "R0": [
+     "INF-000045_R0"
+    ],
+    "R1": [
+     "INF-000045_R1"
+    ]
+   },
+   "name": "Level crossing — closed striped decorative barrier arm and neutral post/crossing sign exterior",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000046": {
+   "additional_mesh_names": [
+    "INF-000046_damaged",
+    "INF-000046_maintenance",
+    "INF-000046_used"
+   ],
+   "id": "INF-000046",
+   "lod_nodes": {
+    "R0": [
+     "INF-000046_R0"
+    ],
+    "R1": [
+     "INF-000046_R1"
+    ]
+   },
+   "name": "Electric overhead catenary — freestanding twin upright arch and short decorative hanging line segments",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000049": {
+   "additional_mesh_names": [
+    "INF-000049_damaged",
+    "INF-000049_maintenance",
+    "INF-000049_used"
+   ],
+   "id": "INF-000049",
+   "lod_nodes": {
+    "R0": [
+     "INF-000049_R0"
+    ],
+    "R1": [
+     "INF-000049_R1"
+    ]
+   },
+   "name": "Tram stop — compact glazed-look shelter facade, bench and neutral route sign",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000052": {
+   "additional_mesh_names": [
+    "INF-000052_damaged",
+    "INF-000052_maintenance",
+    "INF-000052_used"
+   ],
+   "id": "INF-000052",
+   "lod_nodes": {
+    "R0": [
+     "INF-000052_R0"
+    ],
+    "R1": [
+     "INF-000052_R1"
+    ]
+   },
+   "name": "Maglev guideway — futuristic uninterrupted grooved raised route shell and closed pedestal form",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000055": {
+   "id": "INF-000055",
+   "lod_nodes": {
+    "R0": [
+     "INF-000055_R0"
+    ],
+    "R1": [
+     "INF-000055_R1"
+    ],
+    "R2": [
+     "INF-000055_R2"
+    ]
+   },
+   "name": "Canoe beach",
+   "pack": "assets/runtime/transport/Legacy_Routes_004.glb",
+   "source_status": "docs/assets/legacy_priority_routes_004.md",
+   "source_status_git_blob": "367c7160723ec608d7098cba2d57b8201c9c8d10",
+   "status": "exact_visual_observed"
+  },
+  "INF-000059": {
+   "additional_mesh_names": [
+    "INF-000059_damaged",
+    "INF-000059_maintenance",
+    "INF-000059_used"
+   ],
+   "id": "INF-000059",
+   "lod_nodes": {
+    "R0": [
+     "INF-000059_R0"
+    ],
+    "R1": [
+     "INF-000059_R1"
+    ]
+   },
+   "name": "Stone quay — masonry waterfront edge with stepped lower apron and closed bollard-like silhouettes",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000060": {
+   "additional_mesh_names": [
+    "INF-000060_damaged",
+    "INF-000060_maintenance",
+    "INF-000060_used"
+   ],
+   "id": "INF-000060",
+   "lod_nodes": {
+    "R0": [
+     "INF-000060_R0"
+    ],
+    "R1": [
+     "INF-000060_R1"
+    ]
+   },
+   "name": "Harbor breakwater — rough clustered angular rock exterior on tapered coastal bank",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000061": {
+   "additional_mesh_names": [
+    "INF-000061_damaged",
+    "INF-000061_maintenance",
+    "INF-000061_used"
+   ],
+   "id": "INF-000061",
+   "lod_nodes": {
+    "R0": [
+     "INF-000061_R0"
+    ],
+    "R1": [
+     "INF-000061_R1"
+    ]
+   },
+   "name": "Lighthouse — tapered masonry tower shell with opaque upper room and gallery, no light device",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000062": {
+   "additional_mesh_names": [
+    "INF-000062_damaged",
+    "INF-000062_maintenance",
+    "INF-000062_used"
+   ],
+   "id": "INF-000062",
+   "lod_nodes": {
+    "R0": [
+     "INF-000062_R0"
+    ],
+    "R1": [
+     "INF-000062_R1"
+    ]
+   },
+   "name": "Dry dock — open-top masonry basin shell with stepped outer edge and closed end facade",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000063": {
+   "additional_mesh_names": [
+    "INF-000063_damaged",
+    "INF-000063_maintenance",
+    "INF-000063_used"
+   ],
+   "id": "INF-000063",
+   "lod_nodes": {
+    "R0": [
+     "INF-000063_R0"
+    ],
+    "R1": [
+     "INF-000063_R1"
+    ]
+   },
+   "name": "Shipbuilding slipway — broad inclined masonry shoreline ramp with twin external wooden-looking track strips",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000064": {
+   "id": "INF-000064",
+   "lod_nodes": {
+    "R0": [
+     "INF-000064_R0"
+    ],
+    "R1": [
+     "INF-000064_R1"
+    ],
+    "R2": [
+     "INF-000064_R2"
+    ]
+   },
+   "name": "Canal lock",
+   "pack": "assets/runtime/transport/Legacy_Routes_004.glb",
+   "source_status": "docs/assets/legacy_priority_routes_004.md",
+   "source_status_git_blob": "367c7160723ec608d7098cba2d57b8201c9c8d10",
+   "status": "exact_visual_observed"
+  },
+  "INF-000076": {
+   "additional_mesh_names": [
+    "INF-000076_damaged",
+    "INF-000076_maintenance",
+    "INF-000076_used"
+   ],
+   "id": "INF-000076",
+   "lod_nodes": {
+    "R0": [
+     "INF-000076_R0"
+    ],
+    "R1": [
+     "INF-000076_R1"
+    ]
+   },
+   "name": "Hangar — large arched corrugated opaque civilian aircraft shelter exterior with closed dark facade panels",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000077": {
+   "additional_mesh_names": [
+    "INF-000077_damaged",
+    "INF-000077_maintenance",
+    "INF-000077_used"
+   ],
+   "id": "INF-000077",
+   "lod_nodes": {
+    "R0": [
+     "INF-000077_R0"
+    ],
+    "R1": [
+     "INF-000077_R1"
+    ]
+   },
+   "name": "Paved runway — broad dark surface with abstract fictional white stripe motif, no real markings standard",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000078": {
+   "id": "INF-000078",
+   "lod_nodes": {
+    "R0": [
+     "INF-000078_R0"
+    ],
+    "R1": [
+     "INF-000078_R1"
+    ],
+    "R2": [
+     "INF-000078_R2"
+    ]
+   },
+   "name": "Taxiway",
+   "pack": "assets/runtime/transport/Legacy_Routes_004.glb",
+   "source_status": "docs/assets/legacy_priority_routes_004.md",
+   "source_status_git_blob": "367c7160723ec608d7098cba2d57b8201c9c8d10",
+   "status": "exact_visual_observed"
+  },
+  "INF-000079": {
+   "additional_mesh_names": [
+    "INF-000079_damaged",
+    "INF-000079_maintenance",
+    "INF-000079_used"
+   ],
+   "id": "INF-000079",
+   "lod_nodes": {
+    "R0": [
+     "INF-000079_R0"
+    ],
+    "R1": [
+     "INF-000079_R1"
+    ]
+   },
+   "name": "Air traffic control tower — tall civilian airport tower shell with enclosed octagonal observation cap",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000082": {
+   "additional_mesh_names": [
+    "INF-000082_damaged",
+    "INF-000082_maintenance",
+    "INF-000082_used"
+   ],
+   "id": "INF-000082",
+   "lod_nodes": {
+    "R0": [
+     "INF-000082_R0"
+    ],
+    "R1": [
+     "INF-000082_R1"
+    ]
+   },
+   "name": "Helipad — isolated square pad shell with abstract ring and stylized H map motif",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000089": {
+   "additional_mesh_names": [
+    "INF-000089_damaged",
+    "INF-000089_maintenance",
+    "INF-000089_used"
+   ],
+   "id": "INF-000089",
+   "lod_nodes": {
+    "R0": [
+     "INF-000089_R0"
+    ],
+    "R1": [
+     "INF-000089_R1"
+    ]
+   },
+   "name": "High-altitude airship mooring mast — slender civilian landmark mast with decorative circular cap and closed base shelter",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000094": {
+   "additional_mesh_names": [
+    "INF-000094_damaged",
+    "INF-000094_maintenance",
+    "INF-000094_used"
+   ],
+   "id": "INF-000094",
+   "lod_nodes": {
+    "R0": [
+     "INF-000094_R0"
+    ],
+    "R1": [
+     "INF-000094_R1"
+    ]
+   },
+   "name": "Farm loading ramp — raised weathered timber platform with short inclined ramp and open side rails",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000097": {
+   "additional_mesh_names": [
+    "INF-000097_damaged",
+    "INF-000097_maintenance",
+    "INF-000097_used"
+   ],
+   "id": "INF-000097",
+   "lod_nodes": {
+    "R0": [
+     "INF-000097_R0"
+    ],
+    "R1": [
+     "INF-000097_R1"
+    ]
+   },
+   "name": "Grain elevator — modern tall grouped cylindrical storage-shell cluster and closed head house",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000104": {
+   "additional_mesh_names": [
+    "INF-000104_damaged",
+    "INF-000104_maintenance",
+    "INF-000104_used"
+   ],
+   "id": "INF-000104",
+   "lod_nodes": {
+    "R0": [
+     "INF-000104_R0"
+    ],
+    "R1": [
+     "INF-000104_R1"
+    ]
+   },
+   "name": "Factory loading dock — modular double raised dock apron against short closed industrial facade, no interior",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000109": {
+   "additional_mesh_names": [
+    "INF-000109_damaged",
+    "INF-000109_maintenance",
+    "INF-000109_used"
+   ],
+   "id": "INF-000109",
+   "lod_nodes": {
+    "R0": [
+     "INF-000109_R0"
+    ],
+    "R1": [
+     "INF-000109_R1"
+    ]
+   },
+   "name": "Truck weighbridge — low rectangular inset dark platform with small adjacent opaque booth",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000118": {
+   "additional_mesh_names": [
+    "INF-000118_damaged",
+    "INF-000118_maintenance",
+    "INF-000118_used"
+   ],
+   "id": "INF-000118",
+   "lod_nodes": {
+    "R0": [
+     "INF-000118_R0"
+    ],
+    "R1": [
+     "INF-000118_R1"
+    ]
+   },
+   "name": "Floating ocean logistics platform — broad square exterior deck above four separate rounded closed float-style shells",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Future_Exterior_005.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000119": {
+   "additional_mesh_names": [
+    "INF-000119_damaged",
+    "INF-000119_maintenance",
+    "INF-000119_used"
+   ],
+   "id": "INF-000119",
+   "lod_nodes": {
+    "R0": [
+     "INF-000119_R0"
+    ],
+    "R1": [
+     "INF-000119_R1"
+    ]
+   },
+   "name": "Underwater habitat docking lock — sealed circular hatch-like facade on compact rounded exterior housing, no chamber interior",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Future_Exterior_005.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000121": {
+   "additional_mesh_names": [
+    "INF-000121_damaged",
+    "INF-000121_maintenance",
+    "INF-000121_used"
+   ],
+   "id": "INF-000121",
+   "lod_nodes": {
+    "R0": [
+     "INF-000121_R0"
+    ],
+    "R1": [
+     "INF-000121_R1"
+    ]
+   },
+   "name": "Orbital docking port — speculative open circular collar silhouette with radial decorative panels and closed rear housing",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Future_Exterior_005.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  },
+  "INF-000123": {
+   "additional_mesh_names": [
+    "INF-000123_damaged",
+    "INF-000123_maintenance",
+    "INF-000123_used"
+   ],
+   "id": "INF-000123",
+   "lod_nodes": {
+    "R0": [
+     "INF-000123_R0"
+    ],
+    "R1": [
+     "INF-000123_R1"
+    ]
+   },
+   "name": "Orbital shipyard — open skeletal fictional cradle frame and paired closed service pods, no vehicle or fabrication equipment",
+   "pack": "assets/runtime/infrastructure/Infrastructure_Future_Exterior_005.glb",
+   "source_status": "docs/assets/infrastructure_status.md",
+   "source_status_git_blob": "60bf76dc132dbe9e21480332f120f9e9f4199865",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}

@@ -1,0 +1,234 @@
+{
+ "purpose": "offline_developer_evidence_only",
+ "records": {
+  "PVT-000001": {
+   "id": "PVT-000001",
+   "lod_nodes": {
+    "R0": [
+     "PVT-000001_R0"
+    ],
+    "R1": [
+     "PVT-000001_R1"
+    ],
+    "R2": [
+     "PVT-000001_R2"
+    ]
+   },
+   "name": "Two-person hand-pulled heavy freight cart",
+   "pack": "assets/runtime/transport/Priority_Vehicles_002.glb",
+   "source_status": "docs/assets/priority_transport_status_002.md",
+   "source_status_git_blob": "0d1a168336a63476198c076723aebb3d22a8da51",
+   "status": "exact_visual_observed"
+  },
+  "PVT-000002": {
+   "id": "PVT-000002",
+   "lod_nodes": {
+    "R0": [
+     "PVT-000002_R0"
+    ],
+    "R1": [
+     "PVT-000002_R1"
+    ],
+    "R2": [
+     "PVT-000002_R2"
+    ]
+   },
+   "name": "Early town refuse collection handcart",
+   "pack": "assets/runtime/transport/Priority_Vehicles_002.glb",
+   "source_status": "docs/assets/priority_transport_status_002.md",
+   "source_status_git_blob": "0d1a168336a63476198c076723aebb3d22a8da51",
+   "status": "exact_visual_observed"
+  },
+  "PVT-000003": {
+   "id": "PVT-000003",
+   "lod_nodes": {
+    "R0": [
+     "PVT-000003_R0"
+    ],
+    "R1": [
+     "PVT-000003_R1"
+    ],
+    "R2": [
+     "PVT-000003_R2"
+    ]
+   },
+   "name": "Animal hitching post and watering stop",
+   "pack": "assets/runtime/transport/Priority_Vehicles_002.glb",
+   "source_status": "docs/assets/priority_transport_status_002.md",
+   "source_status_git_blob": "0d1a168336a63476198c076723aebb3d22a8da51",
+   "status": "exact_visual_observed"
+  },
+  "PVT-000004": {
+   "id": "PVT-000004",
+   "lod_nodes": {
+    "R0": [
+     "PVT-000004_R0"
+    ],
+    "R1": [
+     "PVT-000004_R1"
+    ],
+    "R2": [
+     "PVT-000004_R2"
+    ]
+   },
+   "name": "Pack-animal bridge / narrow ford module",
+   "pack": "assets/runtime/transport/Priority_Vehicles_002.glb",
+   "source_status": "docs/assets/priority_transport_status_002.md",
+   "source_status_git_blob": "0d1a168336a63476198c076723aebb3d22a8da51",
+   "status": "exact_visual_observed"
+  },
+  "PVT-000005": {
+   "id": "PVT-000005",
+   "lod_nodes": {
+    "R0": [
+     "PVT-000005_R0"
+    ],
+    "R1": [
+     "PVT-000005_R1"
+    ],
+    "R2": [
+     "PVT-000005_R2"
+    ]
+   },
+   "name": "Cold storage refrigerated truck",
+   "pack": "assets/runtime/transport/Priority_Vehicles_002.glb",
+   "source_status": "docs/assets/priority_transport_status_002.md",
+   "source_status_git_blob": "0d1a168336a63476198c076723aebb3d22a8da51",
+   "status": "exact_visual_observed"
+  },
+  "PVT-000006": {
+   "id": "PVT-000006",
+   "lod_nodes": {
+    "R0": [
+     "PVT-000006_R0"
+    ],
+    "R1": [
+     "PVT-000006_R1"
+    ],
+    "R2": [
+     "PVT-000006_R2"
+    ]
+   },
+   "name": "Food delivery refrigerated van",
+   "pack": "assets/runtime/transport/Priority_Vehicles_002.glb",
+   "source_status": "docs/assets/priority_transport_status_002.md",
+   "source_status_git_blob": "0d1a168336a63476198c076723aebb3d22a8da51",
+   "status": "exact_visual_observed"
+  },
+  "PVT-000007": {
+   "id": "PVT-000007",
+   "lod_nodes": {
+    "R0": [
+     "PVT-000007_R0"
+    ],
+    "R1": [
+     "PVT-000007_R1"
+    ],
+    "R2": [
+     "PVT-000007_R2"
+    ]
+   },
+   "name": "Food truck mobile kitchen",
+   "pack": "assets/runtime/transport/Priority_Vehicles_002.glb",
+   "source_status": "docs/assets/priority_transport_status_002.md",
+   "source_status_git_blob": "0d1a168336a63476198c076723aebb3d22a8da51",
+   "status": "exact_visual_observed"
+  },
+  "PVT-000008": {
+   "id": "PVT-000008",
+   "lod_nodes": {
+    "R0": [
+     "PVT-000008_R0"
+    ],
+    "R1": [
+     "PVT-000008_R1"
+    ],
+    "R2": [
+     "PVT-000008_R2"
+    ]
+   },
+   "name": "Electric utility line repair truck",
+   "pack": "assets/runtime/transport/Priority_Vehicles_002.glb",
+   "source_status": "docs/assets/priority_transport_status_002.md",
+   "source_status_git_blob": "0d1a168336a63476198c076723aebb3d22a8da51",
+   "status": "exact_visual_observed"
+  },
+  "PVT-000009": {
+   "id": "PVT-000009",
+   "lod_nodes": {
+    "R0": [
+     "PVT-000009_R0"
+    ],
+    "R1": [
+     "PVT-000009_R1"
+    ],
+    "R2": [
+     "PVT-000009_R2"
+    ]
+   },
+   "name": "Telecom maintenance van",
+   "pack": "assets/runtime/transport/Priority_Vehicles_002.glb",
+   "source_status": "docs/assets/priority_transport_status_002.md",
+   "source_status_git_blob": "0d1a168336a63476198c076723aebb3d22a8da51",
+   "status": "exact_visual_observed"
+  },
+  "PVT-000010": {
+   "id": "PVT-000010",
+   "lod_nodes": {
+    "R0": [
+     "PVT-000010_R0"
+    ],
+    "R1": [
+     "PVT-000010_R1"
+    ],
+    "R2": [
+     "PVT-000010_R2"
+    ]
+   },
+   "name": "Animal-drawn crop cart coupling",
+   "pack": "assets/runtime/transport/Priority_Vehicles_002.glb",
+   "source_status": "docs/assets/priority_transport_status_002.md",
+   "source_status_git_blob": "0d1a168336a63476198c076723aebb3d22a8da51",
+   "status": "exact_visual_observed"
+  },
+  "PVT-000011": {
+   "id": "PVT-000011",
+   "lod_nodes": {
+    "R0": [
+     "PVT-000011_R0"
+    ],
+    "R1": [
+     "PVT-000011_R1"
+    ],
+    "R2": [
+     "PVT-000011_R2"
+    ]
+   },
+   "name": "Ox-drawn crop wagon loading attachment",
+   "pack": "assets/runtime/transport/Priority_Vehicles_002.glb",
+   "source_status": "docs/assets/priority_transport_status_002.md",
+   "source_status_git_blob": "0d1a168336a63476198c076723aebb3d22a8da51",
+   "status": "exact_visual_observed"
+  },
+  "PVT-000012": {
+   "id": "PVT-000012",
+   "lod_nodes": {
+    "R0": [
+     "PVT-000012_R0"
+    ],
+    "R1": [
+     "PVT-000012_R1"
+    ],
+    "R2": [
+     "PVT-000012_R2"
+    ]
+   },
+   "name": "Horse-drawn field freight hitch",
+   "pack": "assets/runtime/transport/Priority_Vehicles_002.glb",
+   "source_status": "docs/assets/priority_transport_status_002.md",
+   "source_status_git_blob": "0d1a168336a63476198c076723aebb3d22a8da51",
+   "status": "exact_visual_observed"
+  }
+ },
+ "schema": 1
+}
