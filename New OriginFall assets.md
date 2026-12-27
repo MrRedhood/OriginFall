@@ -527,7 +527,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Proposed asset | Earliest sensible era | Gameplay purpose / reason to include |
 |---:|---|---|---|---|
-| 86 | ⬜ | Seasonal nomadic shelter | Stone Age onward | Supports mobile populations and temporary habitation |
 
 ### Review and production gate
 
@@ -775,7 +774,6 @@ Removed from active curated creation queue after confirming completed functional
 
 | # | Category | Candidate | Function and dependency | Status |
 |---:|---|---|---|---|
-| 71 | Food processing and factories | Sugarcane bagasse fuel and power plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 
 ### Sugarcane chain — complete example
 
@@ -818,7 +816,6 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 | # | Status | Machine | Function | Inputs | Era | Constraint |
 |---:|---|---|---|---|---|---|
-| 20 | ⬜ Review/create | Morrowite surgical alloy workshop | Manufactures durable medical tools | Morrowite, power, sterile workspace | Advanced medicine | Sterilization and inspection |
 
 ### Fictional tools and equipment — player and NPC work
 
@@ -862,11 +859,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 
 | # | Status | Group | Proposed item | Gameplay function |
 |---:|---|---|---|---|
-| 32 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Muga host tree grove | Muga silk production habitat |
-| 37 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Ramie cultivation plot | Ramie fibre harvest |
-| 38 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Nettle fibre cultivation plot | Nettle fibre harvest |
-| 41 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Abaca plantation module | Abaca harvest |
-| 48 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Silkworm breeding and cocoon rearing house | Cocoon production with feed and disease management |
 
 ### Required production chains
 
@@ -2406,5 +2398,22 @@ Latest checked primary count: **3431**. These checked rows are no longer in the 
 
 | ✅ Reuse | Silk saree wearable | WEA-000055 | Verified distinct material rendering on exact same checked geometry; zero additional primary count. [Material proof](docs/assets/priority_wearable_material_variants_status.md) |
 | ✅ Reuse | Suede leather sheet | WEA-000071 | Verified distinct material rendering on exact same checked geometry; zero additional primary count. [Material proof](docs/assets/priority_wearable_material_variants_status.md) |
+
+Latest checked primary count: **3431**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Final named priority visual reuse reconciliation
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+
+| ✅ Reuse | Seasonal nomadic shelter | BLD-001345 | Exact existing seasonal nomadic residence exterior; same biome family BLD-001341..50, no new duplicate. |
+| ✅ Reuse | Sugarcane bagasse fuel and power plant | BLD-000500 + PBL-000017 | Compose existing biomass conversion plant exterior and sugarcane residue composting yard exterior; bagasse-specific feedstock/power behavior not implemented. |
+| ✅ Reuse | Morrowite surgical alloy workshop | PBL-000190 + PRS-000019 + PMC-000134 | Generic enclosed medicine-manufacturing workshop exterior with separately verified fictional Morrowite material and sterile scalpel visual. PBL-000190 only valid after parent publishes batch009; no manufacturing claim. |
+| ✅ Reuse | Silkworm breeding and cocoon rearing house | PBL-000171 + PMC-000036 + PRS-000048 | Existing screened moth rearing house exterior plus rearing rack and cocoon batch art; species-specific biology pending. |
+| ✅ Reuse | Muga host tree grove | PBL-000206 | Reuse newly staged generic irregular broadleaf host grove layout. Host-species definitions absent; no exact biological host claim. Only after batch010 publish. |
+| ✅ Reuse | Ramie cultivation plot | PBL-000120 + PLT-000142 | Existing leafy garden-bed field layout plus checked ramie botanical primary; use distinct resource identity, no duplicated ground mesh. |
+| ✅ Reuse | Nettle fibre cultivation plot | PBL-000120 + PLT-000042 | Existing leafy garden-bed layout plus checked nettle primary. |
+| ✅ Reuse | Abaca plantation module | PBL-000124 + PLT-000144 | Existing banana-family plantation layout plus checked abaca primary. Plot geometry composition only; species-specific close-up replacement later. |
 
 Latest checked primary count: **3431**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

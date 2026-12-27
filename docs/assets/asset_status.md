@@ -3522,3 +3522,6 @@ Each completed pack has its own recorded mesh counts, exact per-LOD triangle ran
 
 
 **Priority wearable material variants: 0 checked unique primary visuals.** [Priority wearable material variants QA](priority_wearable_material_variants_status.md). No game integration or physical Android claims.
+
+
+**Final named priority visual reuse reconciliation: 0 checked unique primary visuals.** [Final named priority visual reuse reconciliation QA](priority_final_reuse_20261227.md). No game integration or physical Android claims.

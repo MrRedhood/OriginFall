@@ -3778,3 +3778,17 @@
 |---|---|---|---|
 | ✅ Variant | WEA-000055 | Silk saree wearable | [Priority wearable material variants](docs/assets/priority_wearable_material_variants_status.md) |
 | ✅ Variant | WEA-000071 | Suede leather sheet | [Priority wearable material variants](docs/assets/priority_wearable_material_variants_status.md) |
+
+
+### Verified non-counted visual mappings — Final named priority visual reuse reconciliation
+
+| Status | Canonical ID | Visual concept | Evidence |
+|---|---|---|---|
+| ✅ Reuse | BLD-001345 | Seasonal nomadic shelter | [Final named priority visual reuse reconciliation](docs/assets/priority_final_reuse_20261227.md) |
+| ✅ Reuse | BLD-000500 + PBL-000017 | Sugarcane bagasse fuel and power plant | [Final named priority visual reuse reconciliation](docs/assets/priority_final_reuse_20261227.md) |
+| ✅ Reuse | PBL-000190 + PRS-000019 + PMC-000134 | Morrowite surgical alloy workshop | [Final named priority visual reuse reconciliation](docs/assets/priority_final_reuse_20261227.md) |
+| ✅ Reuse | PBL-000171 + PMC-000036 + PRS-000048 | Silkworm breeding and cocoon rearing house | [Final named priority visual reuse reconciliation](docs/assets/priority_final_reuse_20261227.md) |
+| ✅ Reuse | PBL-000206 | Muga host tree grove | [Final named priority visual reuse reconciliation](docs/assets/priority_final_reuse_20261227.md) |
+| ✅ Reuse | PBL-000120 + PLT-000142 | Ramie cultivation plot | [Final named priority visual reuse reconciliation](docs/assets/priority_final_reuse_20261227.md) |
+| ✅ Reuse | PBL-000120 + PLT-000042 | Nettle fibre cultivation plot | [Final named priority visual reuse reconciliation](docs/assets/priority_final_reuse_20261227.md) |
+| ✅ Reuse | PBL-000124 + PLT-000144 | Abaca plantation module | [Final named priority visual reuse reconciliation](docs/assets/priority_final_reuse_20261227.md) |

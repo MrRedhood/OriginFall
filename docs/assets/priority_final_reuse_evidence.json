@@ -1,0 +1,132 @@
+{
+  "scope": "No new primary counts for these visual-composition mappings; stage-dependent IDs must be checked on main before queue update.",
+  "rows": [
+    {
+      "queue_name": "Seasonal nomadic shelter",
+      "primary_id": "BLD-001345",
+      "secondary_ids": [],
+      "reason": "Exact existing seasonal nomadic residence exterior; same biome family BLD-001341..50, no new duplicate.",
+      "source_row": [
+        "| 86 | ⬜ | Seasonal nomadic shelter | Stone Age onward | Supports mobile populations and temporary habitation |"
+      ],
+      "existing_checked_rows": [
+        "| ✅ | BLD-001345 | Oasis Margin Nomadic Seasonal Residence | [asset_status.md](docs/assets/asset_status.md) |"
+      ],
+      "staged_primary_pending_publish": []
+    },
+    {
+      "queue_name": "Sugarcane bagasse fuel and power plant",
+      "primary_id": "BLD-000500",
+      "secondary_ids": [
+        "PBL-000017"
+      ],
+      "reason": "Compose existing biomass conversion plant exterior and sugarcane residue composting yard exterior; bagasse-specific feedstock/power behavior not implemented.",
+      "source_row": [
+        "| 71 | Food processing and factories | Sugarcane bagasse fuel and power plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |"
+      ],
+      "existing_checked_rows": [
+        "| ✅ | BLD-000500 | Recycled Wood Biomass Conversion Plant | [asset_status.md](docs/assets/asset_status.md) |",
+        "| ✅ | PBL-000017 | Sugarcane residue composting yard | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |"
+      ],
+      "staged_primary_pending_publish": []
+    },
+    {
+      "queue_name": "Morrowite surgical alloy workshop",
+      "primary_id": "PBL-000190",
+      "secondary_ids": [
+        "PRS-000019",
+        "PMC-000134"
+      ],
+      "reason": "Generic enclosed medicine-manufacturing workshop exterior with separately verified fictional Morrowite material and sterile scalpel visual. PBL-000190 only valid after parent publishes batch009; no manufacturing claim.",
+      "source_row": [
+        "| 20 | ⬜ Review/create | Morrowite surgical alloy workshop | Manufactures durable medical tools | Morrowite, power, sterile workspace | Advanced medicine | Sterilization and inspection |"
+      ],
+      "existing_checked_rows": [
+        "| ✅ | PRS-000019 | Morrowite | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |",
+        "| ✅ | PMC-000134 | Morrowite sterile scalpel | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |"
+      ],
+      "staged_primary_pending_publish": [
+        "PBL-000190"
+      ]
+    },
+    {
+      "queue_name": "Silkworm breeding and cocoon rearing house",
+      "primary_id": "PBL-000171",
+      "secondary_ids": [
+        "PMC-000036",
+        "PRS-000048"
+      ],
+      "reason": "Existing screened moth rearing house exterior plus rearing rack and cocoon batch art; species-specific biology pending.",
+      "source_row": [
+        "| 48 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Silkworm breeding and cocoon rearing house | Cocoon production with feed and disease management |"
+      ],
+      "existing_checked_rows": [
+        "| ✅ | PBL-000171 | Fictional silkwing moth rearing house | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |",
+        "| ✅ | PMC-000036 | Silkworm rearing rack and tray | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |",
+        "| ✅ | PRS-000048 | Silkworm cocoon batch | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |"
+      ],
+      "staged_primary_pending_publish": []
+    },
+    {
+      "queue_name": "Muga host tree grove",
+      "primary_id": "PBL-000206",
+      "secondary_ids": [],
+      "reason": "Reuse newly staged generic irregular broadleaf host grove layout. Host-species definitions absent; no exact biological host claim. Only after batch010 publish.",
+      "source_row": [
+        "| 32 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Muga host tree grove | Muga silk production habitat |"
+      ],
+      "existing_checked_rows": [],
+      "staged_primary_pending_publish": [
+        "PBL-000206"
+      ]
+    },
+    {
+      "queue_name": "Ramie cultivation plot",
+      "primary_id": "PBL-000120",
+      "secondary_ids": [
+        "PLT-000142"
+      ],
+      "reason": "Existing leafy garden-bed field layout plus checked ramie botanical primary; use distinct resource identity, no duplicated ground mesh.",
+      "source_row": [
+        "| 37 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Ramie cultivation plot | Ramie fibre harvest |"
+      ],
+      "existing_checked_rows": [
+        "| ✅ | PBL-000120 | Vegetable market-garden beds | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |",
+        "| ✅ | PLT-000142 | Ramie | [flora_status.md](docs/assets/flora_status.md) |"
+      ],
+      "staged_primary_pending_publish": []
+    },
+    {
+      "queue_name": "Nettle fibre cultivation plot",
+      "primary_id": "PBL-000120",
+      "secondary_ids": [
+        "PLT-000042"
+      ],
+      "reason": "Existing leafy garden-bed layout plus checked nettle primary.",
+      "source_row": [
+        "| 38 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Nettle fibre cultivation plot | Nettle fibre harvest |"
+      ],
+      "existing_checked_rows": [
+        "| ✅ | PBL-000120 | Vegetable market-garden beds | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |",
+        "| ✅ | PLT-000042 | Nettle leaf | [flora_status.md](docs/assets/flora_status.md) |"
+      ],
+      "staged_primary_pending_publish": []
+    },
+    {
+      "queue_name": "Abaca plantation module",
+      "primary_id": "PBL-000124",
+      "secondary_ids": [
+        "PLT-000144"
+      ],
+      "reason": "Existing banana-family plantation layout plus checked abaca primary. Plot geometry composition only; species-specific close-up replacement later.",
+      "source_row": [
+        "| 41 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Abaca plantation module | Abaca harvest |"
+      ],
+      "existing_checked_rows": [
+        "| ✅ | PBL-000124 | Banana plantation module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |",
+        "| ✅ | PLT-000144 | Abaca | [flora_status.md](docs/assets/flora_status.md) |"
+      ],
+      "staged_primary_pending_publish": []
+    }
+  ]
+}

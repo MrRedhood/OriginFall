@@ -973,3 +973,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority wearable material variants: [docs/assets/priority_wearable_material_variants_status.md](docs/assets/priority_wearable_material_variants_status.md) (new priority queue, 0 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Final named priority visual reuse reconciliation: [docs/assets/priority_final_reuse_20261227.md](docs/assets/priority_final_reuse_20261227.md) (new priority queue, 0 verified primaries). Use named IDs independently and load only the required LOD.
