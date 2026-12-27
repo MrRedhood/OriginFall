@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Donkey_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Donkey_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "e47f02455af40f2f4f23020d3857d3acb5586ab32ce9bfb4c3f6e9aed27725c8"
+    },
+    {
+      "path": "Donkey_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "4f3592eb68af4d90241df06da0f76728bc13787e9ae83dd21f1a5c899ce774da"
+    },
+    {
+      "path": "Donkey_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "48d5069feadb9746a62a9d9fbb92c6444daf040f76d6567a39d84c49f69b6520"
+    },
+    {
+      "path": "Donkey_RIGGED.blend.part04",
+      "size": 2097881,
+      "sha256": "a5fdeaa9470e9b41170d33d68369f73d46f647a860a9a1c366bf01548308a1f4"
+    }
+  ],
+  "size": 12597881,
+  "sha256": "1491c55326eb7c4c9dfcdaf99726dca89b421e953d816785bca22b1bce764339",
+  "note": "Lossless transport parts; join and verify before opening."
+}

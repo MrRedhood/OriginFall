@@ -732,8 +732,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 56 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic sheep primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 57 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic goat primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 58 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic pig primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 60 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic horse primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 61 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic donkey primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 64 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Honeybee colony and hive visual | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 65 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Wild river fish school visual | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 66 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Pollinating butterfly primary animal model | Bronze / classical onward | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
@@ -798,10 +796,7 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Family | Asset / supporting component | Earliest sensible era | Gameplay function / why needed | Existing relationship |
 |---:|---|---|---|---|---|---|
-| 1 | ⬜ Review → create if missing | Draft animals | Domestic horse — rigged adult | Agricultural onward | Pull horse wagon and tram; riding and freight; requires harness, food, water, rest and welfare | DOM-000009; VEH-000021 / VEH-000024 |
 | 2 | ⬜ Review → create if missing | Draft animals | Domestic cattle / draft ox — rigged adult | Agricultural onward | Pull ox cart and plough; distinguish trained ox from cattle species/breed; manure and farming | DOM cattle source; VEH-000020 |
-| 3 | ⬜ Review → create if missing | Draft animals | Domestic donkey — rigged adult | Agricultural onward | Pack freight and pull light carts; distinct from donkey saddle | DOM-000010; VEH-000019 |
-| 4 | ⬜ Review → create if missing | Draft animals | Mule — rigged adult hybrid | Agricultural onward | Pull mountain cart and carry goods; requires compatible horse/donkey ancestry | DOM mule profile; VEH-000023 |
 | 5 | ⬜ Review → create if missing | Draft animals | Domestic camel — rigged adult | Agricultural onward in suitable arid regions | Desert freight caravan cart, water/forage constraints | VEH-000025 |
 | 6 | ⬜ Review → create if missing | Draft animals | Draft buffalo — rigged adult where appropriate | Agricultural onward in suitable regions | Pull agricultural and freight carts; water/heat needs | Domestic species review |
 | 14 | ⬜ Review → create if missing | Logistics and transport | Hand-pushed market produce trolley | Agricultural onward | Small-scale farm-to-market deliveries; use VEH-000006 if equivalent | VEH-000006 reuse candidate |
@@ -2270,3 +2265,16 @@ Latest checked primary count: **3239**. These checked rows are no longer in the 
 | ✅ Reuse | Goose meat product | PRS-000097 | Shared visually equivalent resource morphology at gameplay scale. Retain independent species/food, fertility, nutrition, supply metadata and possible material/scale variant without adding new primary. |
 
 Latest checked primary count: **3258**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority draft equids 003
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Domestic horse — rigged adult | PAN-000023 | [Priority draft equids 003](docs/assets/priority_draft_equids_003.md) |
+| ✅ | Domestic donkey — rigged adult | PAN-000024 | [Priority draft equids 003](docs/assets/priority_draft_equids_003.md) |
+| ✅ | Mule — rigged adult hybrid | PAN-000025 | [Priority draft equids 003](docs/assets/priority_draft_equids_003.md) |
+| ✅ Reuse | Domestic horse primary animal model | PAN-000023 | Same verified adult species visual; species behavior and harness fit are separate. |
+| ✅ Reuse | Domestic donkey primary animal model | PAN-000024 | Same verified adult species visual; species behavior and harness fit are separate. |
+
+Latest checked primary count: **3261**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

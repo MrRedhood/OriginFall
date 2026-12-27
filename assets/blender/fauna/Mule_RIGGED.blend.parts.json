@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Mule_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Mule_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "c3a1b2ad314105e8c80fd2693101f1575ac675d97e5ea1d78ec5c5218a50b513"
+    },
+    {
+      "path": "Mule_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "2ac77e78533a2f7b4f35439c8dce7581eb26a0f82f1ef9c419372d321d39a4d9"
+    },
+    {
+      "path": "Mule_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "37aa1a023a14b3a01a5039b3dd0a3b9916552993d4483f1415fcb479483a5f58"
+    },
+    {
+      "path": "Mule_RIGGED.blend.part04",
+      "size": 2095923,
+      "sha256": "e3eae8461972667d9f55efff40e0c037981669c63f7beda083e14c75ce8daf19"
+    }
+  ],
+  "size": 12595923,
+  "sha256": "091607c7efa67ebef965f0e6c0cc92dcc9698687d896025340f8cfb8708e9825",
+  "note": "Lossless transport parts; join and verify before opening."
+}

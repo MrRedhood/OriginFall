@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "Horse_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Horse_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "c88bfeafb9456c678b3f1d07c935d9ea4cb96d7ca26df256d0e3bc3bedb9e2b6"
+    },
+    {
+      "path": "Horse_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "95628092baed4f53921d1038c9eb383f4566a61b7226753bcf24d8ad3de6c820"
+    },
+    {
+      "path": "Horse_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "6f8281bc6d461d6846295a5e856623f26a98c640efed81d2126fee086cd63b5f"
+    },
+    {
+      "path": "Horse_RIGGED.blend.part04",
+      "size": 2387558,
+      "sha256": "1ae1c8f8b0b2ae71f5ae29404f210a40cab4f28e0a42123a422861d1eacd9277"
+    }
+  ],
+  "size": 12887558,
+  "sha256": "0dad8f793aa8aa5012a260f28d3a80782168757199977755b75d3ef7416dec8a",
+  "note": "Lossless transport parts; join and verify before opening."
+}

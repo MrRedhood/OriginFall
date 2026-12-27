@@ -1,0 +1,11 @@
+{
+  "id": "PAN-000024",
+  "name": "Domestic donkey \u2014 rigged adult",
+  "row": "| 3 | \u2b1c Review \u2192 create if missing | Draft animals | Domestic donkey \u2014 rigged adult | Agricultural onward | Pack freight and pull light carts; distinct from donkey saddle | DOM-000010; VEH-000019 |",
+  "reuse": [
+    {
+      "id": "PAN-000024",
+      "row": "| 61 | \u2b1c Missing visual not confirmed \u2014 check then create | Animals and husbandry | Domestic donkey primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |"
+    }
+  ]
+}

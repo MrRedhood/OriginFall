@@ -925,3 +925,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority poultry products and materials 006: [docs/assets/priority_resources_status_006.md](docs/assets/priority_resources_status_006.md) (new priority queue, 19 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority draft equids 003: [docs/assets/priority_draft_equids_003.md](docs/assets/priority_draft_equids_003.md) (new priority queue, 3 verified primaries). Use named IDs independently and load only the required LOD.

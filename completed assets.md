@@ -30,10 +30,10 @@
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 296 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
-| Animals and wildlife – priority additions | 22 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| Animals and wildlife – priority additions | 25 | [Priority draft equids 003](docs/assets/priority_draft_equids_003.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
-| **TOTAL** | **3258** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3261** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3506,3 +3506,12 @@
 | ✅ | PRS-000099 | Down feather bundle | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | ✅ | PRS-000100 | Poultry manure compost stock | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | ✅ | PRS-000101 | Egg carton pack | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+
+
+### Priority draft equids 003 — 3 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PAN-000023 | Domestic horse — rigged adult | [Priority draft equids 003](docs/assets/priority_draft_equids_003.md) |
+| ✅ | PAN-000024 | Domestic donkey — rigged adult | [Priority draft equids 003](docs/assets/priority_draft_equids_003.md) |
+| ✅ | PAN-000025 | Mule — rigged adult hybrid | [Priority draft equids 003](docs/assets/priority_draft_equids_003.md) |

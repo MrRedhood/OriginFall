@@ -1,0 +1,11 @@
+{
+  "id": "PAN-000023",
+  "name": "Domestic horse \u2014 rigged adult",
+  "row": "| 1 | \u2b1c Review \u2192 create if missing | Draft animals | Domestic horse \u2014 rigged adult | Agricultural onward | Pull horse wagon and tram; riding and freight; requires harness, food, water, rest and welfare | DOM-000009; VEH-000021 / VEH-000024 |",
+  "reuse": [
+    {
+      "id": "PAN-000023",
+      "row": "| 60 | \u2b1c Missing visual not confirmed \u2014 check then create | Animals and husbandry | Domestic horse primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |"
+    }
+  ]
+}
