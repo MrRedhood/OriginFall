@@ -1,0 +1,8 @@
+{
+  "key": "pig",
+  "title": "Pig",
+  "id": "PAN-000053",
+  "name": "Domestic pig primary animal model",
+  "cutoff": 0.009,
+  "row": "| 58 | \u2b1c Missing visual not confirmed \u2014 check then create | Animals and husbandry | Domestic pig primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |"
+}

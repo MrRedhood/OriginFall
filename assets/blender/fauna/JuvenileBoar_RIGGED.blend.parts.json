@@ -1,0 +1,37 @@
+{
+  "reconstruct_to": "JuvenileBoar_RIGGED.blend",
+  "parts": [
+    {
+      "path": "JuvenileBoar_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "823f35360dc6c2755b753826bbc468057385f181c164ad4432108f75594dc8fa"
+    },
+    {
+      "path": "JuvenileBoar_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "320f5604231ed0ea55e54f4a023e3c238f8232487841d41111924a33cb6e8d95"
+    },
+    {
+      "path": "JuvenileBoar_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "cbc3b69f769f34be2962c8933deb3ba78a55b3b083ad1536d4dab0910df35983"
+    },
+    {
+      "path": "JuvenileBoar_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "74b3de1550d1695f08fe69c00555e5933998e7cca7bcbda8ae6582316a0ad79f"
+    },
+    {
+      "path": "JuvenileBoar_RIGGED.blend.part05",
+      "size": 3500000,
+      "sha256": "6edf4d151c460fb5e4ea42d1b5378153e93c776e831c3587cc4eccdffc2d2af9"
+    },
+    {
+      "path": "JuvenileBoar_RIGGED.blend.part06",
+      "size": 1223546,
+      "sha256": "3ad4690213c3a2190fed261b8a3561b1736a5b6aeee58dca6003c9fdc170c269"
+    }
+  ],
+  "size": 18723546,
+  "sha256": "b1746adb0feadd56612f74787028d4bae8fcf06dd5bdca415cf75af859bb2903"
+}

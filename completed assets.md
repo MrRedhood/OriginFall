@@ -30,11 +30,11 @@
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 296 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
-| Animals and wildlife – priority additions | 48 | [Priority fictional wetland and forest fauna 006](docs/assets/priority_fictional_fauna_006.md) |
+| Animals and wildlife – priority additions | 50 | [Priority domestic pig and juvenile boar 007](docs/assets/priority_domestic_pig_007.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3383** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3385** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3698,3 +3698,11 @@
 | ✅ | PST-000001 | Tractor with agricultural hitch | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
 | ✅ | PST-000002 | Flood early-warning siren and gauge post | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
 | ✅ | PST-000003 | Water pipe repair trench and valve access module | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
+
+
+### Priority domestic pig and juvenile boar 007 — 2 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PAN-000053 | Domestic pig primary animal model | [Priority domestic pig and juvenile boar 007](docs/assets/priority_domestic_pig_007.md) |
+| ✅ | PAN-000054 | Wild boar juvenile variant | [Priority domestic pig and juvenile boar 007](docs/assets/priority_domestic_pig_007.md) |

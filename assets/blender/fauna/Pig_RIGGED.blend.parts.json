@@ -1,0 +1,37 @@
+{
+  "reconstruct_to": "Pig_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Pig_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "29af5c3e00eb1d5dc883d22246424695ada31a5b4d63f096adae404309ee91c5"
+    },
+    {
+      "path": "Pig_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "88812655aff6d7645a053bfe443bd4eca81c272276d9393586be790e0b75a9ed"
+    },
+    {
+      "path": "Pig_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "a85367cbfc2dfd8c3d370ec2320cf00636e0dc845777b5284ded731d61678cef"
+    },
+    {
+      "path": "Pig_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "2508c1f0d6dc754b3a8e80cfd7c05e4ae55b8a4b35c4967dd9485542531c8d0c"
+    },
+    {
+      "path": "Pig_RIGGED.blend.part05",
+      "size": 3500000,
+      "sha256": "3ade91cee873abec6fde74699e7e8f41c864f7ff98b7ca762ee5466b6325bbcc"
+    },
+    {
+      "path": "Pig_RIGGED.blend.part06",
+      "size": 1786286,
+      "sha256": "eaf6398bad1388f5286f24ce0e0471262562045fbf03b94a7f127d3af174ab50"
+    }
+  ],
+  "size": 19286286,
+  "sha256": "b857c9517a19f0d513fb8ba022e6d283cbc6856b2c03bfea0e45bf669a8e0394"
+}

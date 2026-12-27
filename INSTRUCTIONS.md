@@ -958,3 +958,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority civilian support components 003: [docs/assets/priority_transport_status_003.md](docs/assets/priority_transport_status_003.md) (new priority queue, 3 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority domestic pig and juvenile boar 007: [docs/assets/priority_domestic_pig_007.md](docs/assets/priority_domestic_pig_007.md) (new priority queue, 2 verified primaries). Use named IDs independently and load only the required LOD.
