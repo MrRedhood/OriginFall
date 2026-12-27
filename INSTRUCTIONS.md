@@ -892,3 +892,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority fictional machinery and tools 005–006: [docs/assets/priority_machinery_status_005_006.md](docs/assets/priority_machinery_status_005_006.md) (new priority queue, 38 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority food dishes 001–100: [docs/assets/priority_food_status_001_100.md](docs/assets/priority_food_status_001_100.md) (new priority queue, 99 verified primaries). Use named IDs independently and load only the required LOD.

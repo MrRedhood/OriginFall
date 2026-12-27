@@ -1,0 +1,477 @@
+[
+  {
+    "id": "PFD-000001",
+    "name": "Chole bhature",
+    "region": "North India",
+    "queue_row": 1,
+    "source_row": "| 1 | North India | Chole bhature | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1788,
+      "R1": 491,
+      "R2": 208
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000002",
+    "name": "Rajma chawal",
+    "region": "North India",
+    "queue_row": 2,
+    "source_row": "| 2 | North India | Rajma chawal | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 2004,
+      "R1": 492,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000003",
+    "name": "Dal makhani",
+    "region": "North India",
+    "queue_row": 3,
+    "source_row": "| 3 | North India | Dal makhani | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1388,
+      "R1": 432,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000004",
+    "name": "Butter chicken",
+    "region": "North India",
+    "queue_row": 4,
+    "source_row": "| 4 | North India | Butter chicken | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 908,
+      "R1": 362,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000005",
+    "name": "Paneer butter masala",
+    "region": "North India",
+    "queue_row": 5,
+    "source_row": "| 5 | North India | Paneer butter masala | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 956,
+      "R1": 408,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000006",
+    "name": "Palak paneer",
+    "region": "North India",
+    "queue_row": 6,
+    "source_row": "| 6 | North India | Palak paneer | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 744,
+      "R1": 268,
+      "R2": 148
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000007",
+    "name": "Shahi paneer",
+    "region": "North India",
+    "queue_row": 7,
+    "source_row": "| 7 | North India | Shahi paneer | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1048,
+      "R1": 400,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000008",
+    "name": "Kadai paneer",
+    "region": "North India",
+    "queue_row": 8,
+    "source_row": "| 8 | North India | Kadai paneer | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1052,
+      "R1": 352,
+      "R2": 172
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000009",
+    "name": "Aloo paratha",
+    "region": "North India",
+    "queue_row": 9,
+    "source_row": "| 9 | North India | Aloo paratha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1480,
+      "R1": 492,
+      "R2": 210
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000010",
+    "name": "Gobi paratha",
+    "region": "North India",
+    "queue_row": 10,
+    "source_row": "| 10 | North India | Gobi paratha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1560,
+      "R1": 492,
+      "R2": 209
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000011",
+    "name": "Mooli paratha",
+    "region": "North India",
+    "queue_row": 11,
+    "source_row": "| 11 | North India | Mooli paratha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1704,
+      "R1": 491,
+      "R2": 209
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000012",
+    "name": "Amritsari kulcha",
+    "region": "North India",
+    "queue_row": 12,
+    "source_row": "| 12 | North India | Amritsari kulcha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1536,
+      "R1": 492,
+      "R2": 209
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000013",
+    "name": "Sarson ka saag",
+    "region": "North India",
+    "queue_row": 13,
+    "source_row": "| 13 | North India | Sarson ka saag | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1196,
+      "R1": 412,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000014",
+    "name": "Makki di roti",
+    "region": "North India",
+    "queue_row": 14,
+    "source_row": "| 14 | North India | Makki di roti | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 828,
+      "R1": 304,
+      "R2": 192
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000015",
+    "name": "Kadhi pakora",
+    "region": "North India",
+    "queue_row": 15,
+    "source_row": "| 15 | North India | Kadhi pakora | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 696,
+      "R1": 232,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000016",
+    "name": "Jeera rice",
+    "region": "North India",
+    "queue_row": 16,
+    "source_row": "| 16 | North India | Jeera rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1452,
+      "R1": 390,
+      "R2": 148
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000017",
+    "name": "Tandoori roti",
+    "region": "North India",
+    "queue_row": 17,
+    "source_row": "| 17 | North India | Tandoori roti | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 828,
+      "R1": 304,
+      "R2": 192
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000018",
+    "name": "Naan",
+    "region": "North India",
+    "queue_row": 18,
+    "source_row": "| 18 | North India | Naan | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1020,
+      "R1": 334,
+      "R2": 200
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000019",
+    "name": "Lachha paratha",
+    "region": "North India",
+    "queue_row": 19,
+    "source_row": "| 19 | North India | Lachha paratha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1320,
+      "R1": 488,
+      "R2": 209
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000020",
+    "name": "Tandoori chicken",
+    "region": "North India",
+    "queue_row": 20,
+    "source_row": "| 20 | North India | Tandoori chicken | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1344,
+      "R1": 182,
+      "R2": 96
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000021",
+    "name": "Chicken tikka",
+    "region": "North India",
+    "queue_row": 21,
+    "source_row": "| 21 | North India | Chicken tikka | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 768,
+      "R1": 464,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000022",
+    "name": "Seekh kebab",
+    "region": "North India",
+    "queue_row": 22,
+    "source_row": "| 22 | North India | Seekh kebab | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1188,
+      "R1": 158,
+      "R2": 116
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000023",
+    "name": "Baingan bharta",
+    "region": "North India",
+    "queue_row": 23,
+    "source_row": "| 23 | North India | Baingan bharta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1192,
+      "R1": 408,
+      "R2": 172
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000024",
+    "name": "Aloo gobi",
+    "region": "North India",
+    "queue_row": 24,
+    "source_row": "| 24 | North India | Aloo gobi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 936,
+      "R1": 298,
+      "R2": 156
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  },
+  {
+    "id": "PFD-000025",
+    "name": "Gajar ka halwa",
+    "region": "North India",
+    "queue_row": 25,
+    "source_row": "| 25 | North India | Gajar ka halwa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1232,
+      "R1": 422,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_001_025"
+  }
+]

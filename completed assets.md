@@ -29,7 +29,8 @@
 | Apparel and components | 45 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
-| **TOTAL** | **2831** | **Unique primary IDs; LODs/aliases excluded** |
+| Prepared food visuals | 99 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| **TOTAL** | **2930** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3009,3 +3010,108 @@
 | ✅ | PMC-000132 | Starshard precision cutter | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | ✅ | PMC-000133 | Glowphosphate rescue beacon | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | ✅ | PMC-000134 | Morrowite sterile scalpel | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+
+
+### Priority food dishes 001–100 — 99 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PFD-000001 | Chole bhature | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000002 | Rajma chawal | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000003 | Dal makhani | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000004 | Butter chicken | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000005 | Paneer butter masala | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000006 | Palak paneer | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000007 | Shahi paneer | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000008 | Kadai paneer | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000009 | Aloo paratha | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000010 | Gobi paratha | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000011 | Mooli paratha | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000012 | Amritsari kulcha | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000013 | Sarson ka saag | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000014 | Makki di roti | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000015 | Kadhi pakora | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000016 | Jeera rice | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000017 | Tandoori roti | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000018 | Naan | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000019 | Lachha paratha | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000020 | Tandoori chicken | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000021 | Chicken tikka | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000022 | Seekh kebab | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000023 | Baingan bharta | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000024 | Aloo gobi | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000025 | Gajar ka halwa | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000026 | Masala dosa | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000027 | Plain dosa | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000028 | Rava dosa | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000029 | Set dosa | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000030 | Idli | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000031 | Medu vada | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000032 | Sambar | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000033 | Rasam | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000034 | Uttapam | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000035 | Pongal | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000036 | Ven pongal | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000037 | Bisi bele bath | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000038 | Lemon rice | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000039 | Tamarind rice | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000040 | Curd rice | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000041 | Coconut rice | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000042 | Upma | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000043 | Puttu | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000044 | Appam | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000045 | Idiyappam | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000046 | Kerala parotta | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000047 | Avial | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000048 | Thoran | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000049 | Kootu | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000050 | Payasam | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000051 | Luchi | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000052 | Alur dom | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000053 | Shorshe ilish | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000054 | Macher jhol | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000055 | Chingri malai curry | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000056 | Kosha mangsho | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000057 | Shukto | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000058 | Mochar ghonto | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000059 | Begun bhaja | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000060 | Panta bhat | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000061 | Mishti doi | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000062 | Rasgulla | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000063 | Sandesh | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000064 | Chhena poda | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000065 | Dalma | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000067 | Santula | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000068 | Ghugni | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000069 | Muri ghonto | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000070 | Cholar dal | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000071 | Patishapta | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000072 | Pithe | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000073 | Radhaballabhi | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000074 | Dhokar dalna | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000075 | Kheer kadam | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000076 | Dhokla | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000077 | Khandvi | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000078 | Thepla | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000079 | Undhiyu | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000080 | Fafda | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000081 | Jalebi | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000082 | Handvo | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000083 | Gujarati kadhi | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000084 | Dal dhokli | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000085 | Sev tameta | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000086 | Pav bhaji | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000087 | Vada pav | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000088 | Misal pav | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000089 | Sabudana khichdi | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000090 | Puran poli | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000091 | Bharli vangi | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000092 | Sol kadhi | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000093 | Kothimbir vadi | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000094 | Modak | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000095 | Thalipeeth | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000096 | Bajra rotla | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000097 | Goan fish curry | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000098 | Chicken xacuti | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000099 | Vindaloo | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | PFD-000100 | Bebinca | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |

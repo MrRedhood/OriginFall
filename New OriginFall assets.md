@@ -945,106 +945,6 @@ Removed from active curated creation queue after confirming completed functional
 
 | # | Region / cuisine | Dish / food definition | Production and game-system requirements |
 |---:|---|---|---|
-| 1 | North India | Chole bhature | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 2 | North India | Rajma chawal | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 3 | North India | Dal makhani | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 4 | North India | Butter chicken | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 5 | North India | Paneer butter masala | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 6 | North India | Palak paneer | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 7 | North India | Shahi paneer | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 8 | North India | Kadai paneer | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 9 | North India | Aloo paratha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 10 | North India | Gobi paratha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 11 | North India | Mooli paratha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 12 | North India | Amritsari kulcha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 13 | North India | Sarson ka saag | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 14 | North India | Makki di roti | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 15 | North India | Kadhi pakora | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 16 | North India | Jeera rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 17 | North India | Tandoori roti | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 18 | North India | Naan | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 19 | North India | Lachha paratha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 20 | North India | Tandoori chicken | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 21 | North India | Chicken tikka | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 22 | North India | Seekh kebab | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 23 | North India | Baingan bharta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 24 | North India | Aloo gobi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 25 | North India | Gajar ka halwa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 26 | South India | Masala dosa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 27 | South India | Plain dosa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 28 | South India | Rava dosa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 29 | South India | Set dosa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 30 | South India | Idli | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 31 | South India | Medu vada | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 32 | South India | Sambar | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 33 | South India | Rasam | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 34 | South India | Uttapam | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 35 | South India | Pongal | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 36 | South India | Ven pongal | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 37 | South India | Bisi bele bath | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 38 | South India | Lemon rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 39 | South India | Tamarind rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 40 | South India | Curd rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 41 | South India | Coconut rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 42 | South India | Upma | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 43 | South India | Puttu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 44 | South India | Appam | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 45 | South India | Idiyappam | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 46 | South India | Kerala parotta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 47 | South India | Avial | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 48 | South India | Thoran | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 49 | South India | Kootu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 50 | South India | Payasam | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 51 | East India | Luchi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 52 | East India | Alur dom | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 53 | East India | Shorshe ilish | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 54 | East India | Macher jhol | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 55 | East India | Chingri malai curry | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 56 | East India | Kosha mangsho | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 57 | East India | Shukto | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 58 | East India | Mochar ghonto | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 59 | East India | Begun bhaja | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 60 | East India | Panta bhat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 61 | East India | Mishti doi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 62 | East India | Rasgulla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 63 | East India | Sandesh | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 64 | East India | Chhena poda | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 65 | East India | Dalma | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 66 | East India | Pakhala bhata | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 67 | East India | Santula | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 68 | East India | Ghugni | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 69 | East India | Muri ghonto | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 70 | East India | Cholar dal | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 71 | East India | Patishapta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 72 | East India | Pithe | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 73 | East India | Radhaballabhi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 74 | East India | Dhokar dalna | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 75 | East India | Kheer kadam | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 76 | West India | Dhokla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 77 | West India | Khandvi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 78 | West India | Thepla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 79 | West India | Undhiyu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 80 | West India | Fafda | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 81 | West India | Jalebi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 82 | West India | Handvo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 83 | West India | Gujarati kadhi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 84 | West India | Dal dhokli | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 85 | West India | Sev tameta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 86 | West India | Pav bhaji | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 87 | West India | Vada pav | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 88 | West India | Misal pav | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 89 | West India | Sabudana khichdi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 90 | West India | Puran poli | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 91 | West India | Bharli vangi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 92 | West India | Sol kadhi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 93 | West India | Kothimbir vadi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 94 | West India | Modak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 95 | West India | Thalipeeth | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 96 | West India | Bajra rotla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 97 | West India | Goan fish curry | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 98 | West India | Chicken xacuti | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 99 | West India | Vindaloo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 100 | West India | Bebinca | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
 | 101 | Central & Northeast India | Poha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
 | 102 | Central & Northeast India | Bhutte ka kees | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
 | 103 | Central & Northeast India | Dal bafla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
@@ -2169,3 +2069,111 @@ Latest checked primary count: **2793**. These checked rows are no longer in the 
 | ✅ | Morrowite sterile scalpel | PMC-000134 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 
 Latest checked primary count: **2831**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority food dishes 001–100
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Chole bhature | PFD-000001 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Rajma chawal | PFD-000002 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Dal makhani | PFD-000003 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Butter chicken | PFD-000004 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Paneer butter masala | PFD-000005 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Palak paneer | PFD-000006 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Shahi paneer | PFD-000007 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Kadai paneer | PFD-000008 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Aloo paratha | PFD-000009 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Gobi paratha | PFD-000010 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Mooli paratha | PFD-000011 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Amritsari kulcha | PFD-000012 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Sarson ka saag | PFD-000013 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Makki di roti | PFD-000014 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Kadhi pakora | PFD-000015 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Jeera rice | PFD-000016 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Tandoori roti | PFD-000017 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Naan | PFD-000018 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Lachha paratha | PFD-000019 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Tandoori chicken | PFD-000020 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Chicken tikka | PFD-000021 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Seekh kebab | PFD-000022 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Baingan bharta | PFD-000023 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Aloo gobi | PFD-000024 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Gajar ka halwa | PFD-000025 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Masala dosa | PFD-000026 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Plain dosa | PFD-000027 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Rava dosa | PFD-000028 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Set dosa | PFD-000029 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Idli | PFD-000030 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Medu vada | PFD-000031 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Sambar | PFD-000032 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Rasam | PFD-000033 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Uttapam | PFD-000034 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Pongal | PFD-000035 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Ven pongal | PFD-000036 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Bisi bele bath | PFD-000037 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Lemon rice | PFD-000038 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Tamarind rice | PFD-000039 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Curd rice | PFD-000040 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Coconut rice | PFD-000041 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Upma | PFD-000042 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Puttu | PFD-000043 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Appam | PFD-000044 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Idiyappam | PFD-000045 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Kerala parotta | PFD-000046 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Avial | PFD-000047 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Thoran | PFD-000048 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Kootu | PFD-000049 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Payasam | PFD-000050 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Luchi | PFD-000051 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Alur dom | PFD-000052 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Shorshe ilish | PFD-000053 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Macher jhol | PFD-000054 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Chingri malai curry | PFD-000055 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Kosha mangsho | PFD-000056 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Shukto | PFD-000057 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Mochar ghonto | PFD-000058 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Begun bhaja | PFD-000059 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Panta bhat | PFD-000060 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Mishti doi | PFD-000061 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Rasgulla | PFD-000062 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Sandesh | PFD-000063 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Chhena poda | PFD-000064 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Dalma | PFD-000065 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Santula | PFD-000067 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Ghugni | PFD-000068 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Muri ghonto | PFD-000069 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Cholar dal | PFD-000070 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Patishapta | PFD-000071 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Pithe | PFD-000072 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Radhaballabhi | PFD-000073 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Dhokar dalna | PFD-000074 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Kheer kadam | PFD-000075 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Dhokla | PFD-000076 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Khandvi | PFD-000077 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Thepla | PFD-000078 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Undhiyu | PFD-000079 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Fafda | PFD-000080 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Jalebi | PFD-000081 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Handvo | PFD-000082 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Gujarati kadhi | PFD-000083 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Dal dhokli | PFD-000084 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Sev tameta | PFD-000085 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Pav bhaji | PFD-000086 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Vada pav | PFD-000087 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Misal pav | PFD-000088 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Sabudana khichdi | PFD-000089 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Puran poli | PFD-000090 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Bharli vangi | PFD-000091 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Sol kadhi | PFD-000092 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Kothimbir vadi | PFD-000093 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Modak | PFD-000094 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Thalipeeth | PFD-000095 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Bajra rotla | PFD-000096 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Goan fish curry | PFD-000097 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Chicken xacuti | PFD-000098 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Vindaloo | PFD-000099 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ | Bebinca | PFD-000100 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| ✅ Reuse | Pakhala bhata | PFD-000060 | Same fermented rice serving; recipes remain separate. |
+
+Latest checked primary count: **2930**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

@@ -1,0 +1,477 @@
+[
+  {
+    "id": "PFD-000076",
+    "name": "Dhokla",
+    "region": "West India",
+    "queue_row": 76,
+    "source_row": "| 76 | West India | Dhokla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 900,
+      "R1": 310,
+      "R2": 136
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000077",
+    "name": "Khandvi",
+    "region": "West India",
+    "queue_row": 77,
+    "source_row": "| 77 | West India | Khandvi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 2004,
+      "R1": 488,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000078",
+    "name": "Thepla",
+    "region": "West India",
+    "queue_row": 78,
+    "source_row": "| 78 | West India | Thepla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1188,
+      "R1": 354,
+      "R2": 200
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000079",
+    "name": "Undhiyu",
+    "region": "West India",
+    "queue_row": 79,
+    "source_row": "| 79 | West India | Undhiyu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1264,
+      "R1": 382,
+      "R2": 180
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000080",
+    "name": "Fafda",
+    "region": "West India",
+    "queue_row": 80,
+    "source_row": "| 80 | West India | Fafda | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 392,
+      "R1": 212,
+      "R2": 108
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000081",
+    "name": "Jalebi",
+    "region": "West India",
+    "queue_row": 81,
+    "source_row": "| 81 | West India | Jalebi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1320,
+      "R1": 492,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000082",
+    "name": "Handvo",
+    "region": "West India",
+    "queue_row": 82,
+    "source_row": "| 82 | West India | Handvo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 876,
+      "R1": 238,
+      "R2": 128
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000083",
+    "name": "Gujarati kadhi",
+    "region": "West India",
+    "queue_row": 83,
+    "source_row": "| 83 | West India | Gujarati kadhi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 864,
+      "R1": 252,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000084",
+    "name": "Dal dhokli",
+    "region": "West India",
+    "queue_row": 84,
+    "source_row": "| 84 | West India | Dal dhokli | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1088,
+      "R1": 372,
+      "R2": 156
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000085",
+    "name": "Sev tameta",
+    "region": "West India",
+    "queue_row": 85,
+    "source_row": "| 85 | West India | Sev tameta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1304,
+      "R1": 464,
+      "R2": 172
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000086",
+    "name": "Pav bhaji",
+    "region": "West India",
+    "queue_row": 86,
+    "source_row": "| 86 | West India | Pav bhaji | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1500,
+      "R1": 492,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000087",
+    "name": "Vada pav",
+    "region": "West India",
+    "queue_row": 87,
+    "source_row": "| 87 | West India | Vada pav | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 774,
+      "R1": 236,
+      "R2": 160
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000088",
+    "name": "Misal pav",
+    "region": "West India",
+    "queue_row": 88,
+    "source_row": "| 88 | West India | Misal pav | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1500,
+      "R1": 492,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000089",
+    "name": "Sabudana khichdi",
+    "region": "West India",
+    "queue_row": 89,
+    "source_row": "| 89 | West India | Sabudana khichdi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1464,
+      "R1": 314,
+      "R2": 136
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000090",
+    "name": "Puran poli",
+    "region": "West India",
+    "queue_row": 90,
+    "source_row": "| 90 | West India | Puran poli | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 900,
+      "R1": 352,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000091",
+    "name": "Bharli vangi",
+    "region": "West India",
+    "queue_row": 91,
+    "source_row": "| 91 | West India | Bharli vangi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1494,
+      "R1": 272,
+      "R2": 184
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000092",
+    "name": "Sol kadhi",
+    "region": "West India",
+    "queue_row": 92,
+    "source_row": "| 92 | West India | Sol kadhi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 432,
+      "R1": 212,
+      "R2": 136
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000093",
+    "name": "Kothimbir vadi",
+    "region": "West India",
+    "queue_row": 93,
+    "source_row": "| 93 | West India | Kothimbir vadi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 844,
+      "R1": 264,
+      "R2": 128
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000094",
+    "name": "Modak",
+    "region": "West India",
+    "queue_row": 94,
+    "source_row": "| 94 | West India | Modak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 792,
+      "R1": 432,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000095",
+    "name": "Thalipeeth",
+    "region": "West India",
+    "queue_row": 95,
+    "source_row": "| 95 | West India | Thalipeeth | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 988,
+      "R1": 292,
+      "R2": 140
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000096",
+    "name": "Bajra rotla",
+    "region": "West India",
+    "queue_row": 96,
+    "source_row": "| 96 | West India | Bajra rotla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 828,
+      "R1": 304,
+      "R2": 192
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000097",
+    "name": "Goan fish curry",
+    "region": "West India",
+    "queue_row": 97,
+    "source_row": "| 97 | West India | Goan fish curry | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1188,
+      "R1": 252,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000098",
+    "name": "Chicken xacuti",
+    "region": "West India",
+    "queue_row": 98,
+    "source_row": "| 98 | West India | Chicken xacuti | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1112,
+      "R1": 346,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000099",
+    "name": "Vindaloo",
+    "region": "West India",
+    "queue_row": 99,
+    "source_row": "| 99 | West India | Vindaloo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 916,
+      "R1": 288,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  },
+  {
+    "id": "PFD-000100",
+    "name": "Bebinca",
+    "region": "West India",
+    "queue_row": 100,
+    "source_row": "| 100 | West India | Bebinca | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 448,
+      "R1": 268,
+      "R2": 132
+    },
+    "asset_pack": "Priority_Foods_076_100"
+  }
+]
