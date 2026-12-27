@@ -1,0 +1,431 @@
+{
+  "mesh_count": 60,
+  "unique_mesh_hashes": 60,
+  "unique_r0_primary": 20,
+  "material_count": 1,
+  "images": 0,
+  "glb_bytes": 1938452,
+  "glb_sha256": "6d8d2f0858c56fae6baba241a4630fa0f39285b19d72eba6d4c94f64236ac367",
+  "records": [
+    {
+      "node": "PMC-000001_R0",
+      "triangles": 524,
+      "vertices": 888,
+      "degenerate": 0,
+      "sha256": "65a7288b751491b71af89692ee2565d28ab425293d67393e90e99a099a74eca7"
+    },
+    {
+      "node": "PMC-000001_R1",
+      "triangles": 264,
+      "vertices": 468,
+      "degenerate": 0,
+      "sha256": "84a9f6fe8d4a8ff8ba36f40c37104258a1c16f80f1b0d97192aee6de3de43bb1"
+    },
+    {
+      "node": "PMC-000001_R2",
+      "triangles": 176,
+      "vertices": 336,
+      "degenerate": 0,
+      "sha256": "4e2dd78b46cb557a4c4d0ac583cd70b8ac6e67287a527168c393f54eced35984"
+    },
+    {
+      "node": "PMC-000002_R0",
+      "triangles": 368,
+      "vertices": 624,
+      "degenerate": 0,
+      "sha256": "9958ae60be6e69385c4fc21cf5066d931e2ac19ffb355d0e0e8e4973d6f2e83c"
+    },
+    {
+      "node": "PMC-000002_R1",
+      "triangles": 256,
+      "vertices": 456,
+      "degenerate": 0,
+      "sha256": "b1004b66af814a23d2811cbe42d1ccefda5984b4c3f701e2e56e25ea1349d62d"
+    },
+    {
+      "node": "PMC-000002_R2",
+      "triangles": 176,
+      "vertices": 336,
+      "degenerate": 0,
+      "sha256": "6a66e1001747325e116e7f3aa2a79388c65ad14d39998f27cfae7568d2fea819"
+    },
+    {
+      "node": "PMC-000003_R0",
+      "triangles": 352,
+      "vertices": 648,
+      "degenerate": 0,
+      "sha256": "279b520258ebe82c0531629f2116d8952c247e169132637a6338b92e0ff40912"
+    },
+    {
+      "node": "PMC-000003_R1",
+      "triangles": 200,
+      "vertices": 376,
+      "degenerate": 0,
+      "sha256": "afc035545f33e148e092fbd51d2f9486968130dbbd58ac5698b87097d8c11b68"
+    },
+    {
+      "node": "PMC-000003_R2",
+      "triangles": 136,
+      "vertices": 264,
+      "degenerate": 0,
+      "sha256": "6ce634c4bd321a41d1b689c5abbf5baaf9188dd78981656547d5deff63e8caa2"
+    },
+    {
+      "node": "PMC-000004_R0",
+      "triangles": 436,
+      "vertices": 728,
+      "degenerate": 0,
+      "sha256": "e0b217b5f7997a6c777e95b7d54183f7cad22ef94865177b002e5b133a2876e5"
+    },
+    {
+      "node": "PMC-000004_R1",
+      "triangles": 300,
+      "vertices": 524,
+      "degenerate": 0,
+      "sha256": "3396a8c2da9603ae8f4c92176c6c053e507834ffc598d1ea2e3871671a21a7e2"
+    },
+    {
+      "node": "PMC-000004_R2",
+      "triangles": 220,
+      "vertices": 404,
+      "degenerate": 0,
+      "sha256": "e00e13b7ce333b887eb46daca87a7d3b4a4ad9a3419024433e74e619c909b429"
+    },
+    {
+      "node": "PMC-000006_R0",
+      "triangles": 692,
+      "vertices": 1184,
+      "degenerate": 0,
+      "sha256": "1163f1f4b9472536e60bf47c81564d0ca707538a1cae38f0a8eb3e2f58ebc2db"
+    },
+    {
+      "node": "PMC-000006_R1",
+      "triangles": 260,
+      "vertices": 464,
+      "degenerate": 0,
+      "sha256": "3eb591ea825c6d8c26eb6536f136949b8929d23cf67706dd54756e255cf5df69"
+    },
+    {
+      "node": "PMC-000006_R2",
+      "triangles": 212,
+      "vertices": 392,
+      "degenerate": 0,
+      "sha256": "a6756af4a5250841390478d63695cf15cf768049b1a11f41f7d36083fc46f4c9"
+    },
+    {
+      "node": "PMC-000008_R0",
+      "triangles": 1104,
+      "vertices": 2064,
+      "degenerate": 0,
+      "sha256": "a6f2bb3e70d9531a35d93372585aadac8f290822d6124ddebc125593c4edac87"
+    },
+    {
+      "node": "PMC-000008_R1",
+      "triangles": 468,
+      "vertices": 828,
+      "degenerate": 0,
+      "sha256": "ef73996fe189d6b46c12a1f5dfd13f0f2fded0d0d84d792542c3a542f7159990"
+    },
+    {
+      "node": "PMC-000008_R2",
+      "triangles": 348,
+      "vertices": 648,
+      "degenerate": 0,
+      "sha256": "5ecbc5d99980d20974961d74630fe9969adefb8bd888c66f1f265bddad3d1a6b"
+    },
+    {
+      "node": "PMC-000011_R0",
+      "triangles": 688,
+      "vertices": 1160,
+      "degenerate": 0,
+      "sha256": "28676c2e36221bcf7e410b8f5aa424b32cf62543598bd9de14c7f5fc4b5f7d0b"
+    },
+    {
+      "node": "PMC-000011_R1",
+      "triangles": 480,
+      "vertices": 848,
+      "degenerate": 0,
+      "sha256": "d054c5d32bd8828367c6ed459e1a3e519595d535ad4a934e364b1059a045aee7"
+    },
+    {
+      "node": "PMC-000011_R2",
+      "triangles": 368,
+      "vertices": 680,
+      "degenerate": 0,
+      "sha256": "ce8590202448fa39d73cd15ecc52d13707a261eb728272178d98624fd40329ed"
+    },
+    {
+      "node": "PMC-000012_R0",
+      "triangles": 660,
+      "vertices": 1128,
+      "degenerate": 0,
+      "sha256": "092a80ad7065df1dba86e85c9adda0b928ff51cdbb4d25ef455cf35b64b59d74"
+    },
+    {
+      "node": "PMC-000012_R1",
+      "triangles": 468,
+      "vertices": 840,
+      "degenerate": 0,
+      "sha256": "aee43c3407a4a7b4f0d36674ba413e3bc4830409c002a8fa7ca25c525d0fd467"
+    },
+    {
+      "node": "PMC-000012_R2",
+      "triangles": 372,
+      "vertices": 696,
+      "degenerate": 0,
+      "sha256": "c328ef278c2de45b23333733b9e115af7bfe6cb417df19fd717c30c6133de2e6"
+    },
+    {
+      "node": "PMC-000013_R0",
+      "triangles": 864,
+      "vertices": 1536,
+      "degenerate": 0,
+      "sha256": "8cef429272ab3a06b4e66b3034c1668fb74cd7fcf09dbed03bca4b6a2fdcaa90"
+    },
+    {
+      "node": "PMC-000013_R1",
+      "triangles": 672,
+      "vertices": 1248,
+      "degenerate": 0,
+      "sha256": "b02ebfea1fcc91a0654c028eb1a80c8f5a1e08b6534e99592c0d89227625ebb2"
+    },
+    {
+      "node": "PMC-000013_R2",
+      "triangles": 504,
+      "vertices": 960,
+      "degenerate": 0,
+      "sha256": "9014754da95bb8d0427559697a08935126cfc767b871fecdbab9ef614359ca82"
+    },
+    {
+      "node": "PMC-000018_R0",
+      "triangles": 880,
+      "vertices": 1712,
+      "degenerate": 0,
+      "sha256": "c0962cd47f1538bb4a8250260ec771748f1eb92e1df9dc8354683981f0195caa"
+    },
+    {
+      "node": "PMC-000018_R1",
+      "triangles": 288,
+      "vertices": 536,
+      "degenerate": 0,
+      "sha256": "19fb72cf1b2cc58c23c442a132c5c679899000bbcee6aa07472275f1911e264f"
+    },
+    {
+      "node": "PMC-000018_R2",
+      "triangles": 256,
+      "vertices": 488,
+      "degenerate": 0,
+      "sha256": "5c926fcd497de86ad32cab8bdcd2882affb94ee737a405f3f2dbb0e4f74ee484"
+    },
+    {
+      "node": "PMC-000020_R0",
+      "triangles": 116,
+      "vertices": 216,
+      "degenerate": 0,
+      "sha256": "887f2bd51337c2baabb9e92eca740fd1979dbd0dc4ec5a4bd721c91962acf301"
+    },
+    {
+      "node": "PMC-000020_R1",
+      "triangles": 100,
+      "vertices": 192,
+      "degenerate": 0,
+      "sha256": "6479b141112c65c94120e2c0b71a29b2b6486a51d1553c1b8f0fb05847d6cab5"
+    },
+    {
+      "node": "PMC-000020_R2",
+      "triangles": 92,
+      "vertices": 180,
+      "degenerate": 0,
+      "sha256": "206ecc3f87585c9fc190480d366db435c8a7f4476a81758453967e97902e40fb"
+    },
+    {
+      "node": "PMC-000021_R0",
+      "triangles": 620,
+      "vertices": 1296,
+      "degenerate": 0,
+      "sha256": "11fe6a4b79b4081d9ebe9a05180908957a3dec841717bae1119c43b4bf5e7969"
+    },
+    {
+      "node": "PMC-000021_R1",
+      "triangles": 244,
+      "vertices": 480,
+      "degenerate": 0,
+      "sha256": "19bf3c4ca8b1430628b45585d9db84e62a046f2190fe28f2fb949b0175bb8116"
+    },
+    {
+      "node": "PMC-000021_R2",
+      "triangles": 228,
+      "vertices": 456,
+      "degenerate": 0,
+      "sha256": "94997ba8f0c65bc0bb6eccc99a86175944f56b02ad99e586daee028710e9f7ee"
+    },
+    {
+      "node": "PMC-000022_R0",
+      "triangles": 1480,
+      "vertices": 2928,
+      "degenerate": 0,
+      "sha256": "90e91e84899a6a899bff09124ce15b6250ae52b50071ffd63daf7a93f5477e79"
+    },
+    {
+      "node": "PMC-000022_R1",
+      "triangles": 464,
+      "vertices": 864,
+      "degenerate": 0,
+      "sha256": "038ef13bf855ee3cc2add6d6a3a13d30aaa922d6361313cb50b07b930cf2c9cd"
+    },
+    {
+      "node": "PMC-000022_R2",
+      "triangles": 400,
+      "vertices": 768,
+      "degenerate": 0,
+      "sha256": "aa259fc58d8140b77fb730a9efdb449149617ef1ac92c68cbe1c81c19941d368"
+    },
+    {
+      "node": "PMC-000023_R0",
+      "triangles": 712,
+      "vertices": 1208,
+      "degenerate": 0,
+      "sha256": "101728ca80b9ec006dc0ee5c79e1ad26bd8b4bd8296f90a078c07644e3eac203"
+    },
+    {
+      "node": "PMC-000023_R1",
+      "triangles": 444,
+      "vertices": 776,
+      "degenerate": 0,
+      "sha256": "efee5248bc519edb55b57718c741d15958aa0ad8230b66daea19b37c6488df11"
+    },
+    {
+      "node": "PMC-000023_R2",
+      "triangles": 332,
+      "vertices": 608,
+      "degenerate": 0,
+      "sha256": "55ba778cb7935299a494951456a294820087bdd736d2078ebdaa6054c8e7044a"
+    },
+    {
+      "node": "PMC-000024_R0",
+      "triangles": 416,
+      "vertices": 720,
+      "degenerate": 0,
+      "sha256": "25338d5b5fd89ee8055663bed01ac1719a66455b20ffe0afa8bbd242f7bcc4b0"
+    },
+    {
+      "node": "PMC-000024_R1",
+      "triangles": 304,
+      "vertices": 552,
+      "degenerate": 0,
+      "sha256": "c7f9fa04ac29460c12350f28422d1fc8d52626e2e42ff5eb556536a0e25068bd"
+    },
+    {
+      "node": "PMC-000024_R2",
+      "triangles": 240,
+      "vertices": 456,
+      "degenerate": 0,
+      "sha256": "1dccf3c9fd126730297c6393b89fea36b9185c56608a2ef1ed8bafb3169c699f"
+    },
+    {
+      "node": "PMC-000025_R0",
+      "triangles": 572,
+      "vertices": 1032,
+      "degenerate": 0,
+      "sha256": "16f931334d2cf3578f71760c84b65ed1a336f7b9b4237c672cabacc28b6cd1b1"
+    },
+    {
+      "node": "PMC-000025_R1",
+      "triangles": 244,
+      "vertices": 460,
+      "degenerate": 0,
+      "sha256": "916f89056004b572bc671b7dd4c1c812cb947189ac8e3801ee86cf81ec425719"
+    },
+    {
+      "node": "PMC-000025_R2",
+      "triangles": 164,
+      "vertices": 324,
+      "degenerate": 0,
+      "sha256": "65e7d83c4b07d750e9aafafea4fc1a6c6cb6482f2ae506f2ddcec7e9dc899d72"
+    },
+    {
+      "node": "PMC-000026_R0",
+      "triangles": 652,
+      "vertices": 1200,
+      "degenerate": 0,
+      "sha256": "16b1e9b923ef43eb8c5c366074a88331083b9f8bc08e125789a0896148b455d6"
+    },
+    {
+      "node": "PMC-000026_R1",
+      "triangles": 296,
+      "vertices": 568,
+      "degenerate": 0,
+      "sha256": "60dd1e6125fe90245cb9707e0ffca4e78fd49f4b5e7bf5a6518107262bbffcb5"
+    },
+    {
+      "node": "PMC-000026_R2",
+      "triangles": 216,
+      "vertices": 432,
+      "degenerate": 0,
+      "sha256": "1bfb93972a2111cbad028ad6e78136c3c6a460fd9671ae88b5f811e00b27e132"
+    },
+    {
+      "node": "PMC-000027_R0",
+      "triangles": 256,
+      "vertices": 456,
+      "degenerate": 0,
+      "sha256": "730444f96c9ccf721b1d8a1a2004084d3d004ad68e350b81ade718a2e5e577c7"
+    },
+    {
+      "node": "PMC-000027_R1",
+      "triangles": 200,
+      "vertices": 372,
+      "degenerate": 0,
+      "sha256": "33c9f5e63374b28377ab5818d6aae02153cba1b0cb96bfdb7746bc98e6546df9"
+    },
+    {
+      "node": "PMC-000027_R2",
+      "triangles": 152,
+      "vertices": 300,
+      "degenerate": 0,
+      "sha256": "1615d0c9de7e4a77378be28d0fce592115a7c9eaeac0edc878c359c3fe37530e"
+    },
+    {
+      "node": "PMC-000028_R0",
+      "triangles": 1268,
+      "vertices": 2448,
+      "degenerate": 0,
+      "sha256": "5f472728d15aa848b35aeab2abc18052da601a45c44c77596021d915e4f9c8d6"
+    },
+    {
+      "node": "PMC-000028_R1",
+      "triangles": 544,
+      "vertices": 1032,
+      "degenerate": 0,
+      "sha256": "4360d53a90a96588988abe4a8331e43cada2b18797700251620e2a68c3de0be0"
+    },
+    {
+      "node": "PMC-000028_R2",
+      "triangles": 416,
+      "vertices": 828,
+      "degenerate": 0,
+      "sha256": "d15f30d4634bb08784a67627c709b8dab53695d9a272840783cef4b99ba732fc"
+    },
+    {
+      "node": "PMC-000029_R0",
+      "triangles": 1036,
+      "vertices": 1968,
+      "degenerate": 0,
+      "sha256": "2c2edd031fc50bc0b9c3711b751f1ab95e48a342ce77a6b5f6561a3da8150ca8"
+    },
+    {
+      "node": "PMC-000029_R1",
+      "triangles": 380,
+      "vertices": 696,
+      "degenerate": 0,
+      "sha256": "10ff541668d195f78a22cca955f1af363139a41199ad7dbb3e30d363fee7d2d1"
+    },
+    {
+      "node": "PMC-000029_R2",
+      "triangles": 316,
+      "vertices": 600,
+      "degenerate": 0,
+      "sha256": "aee23e4eec07e9fe7b62244d40c7a1c7493cdbacb9cb42345bc31c0ea8b961c9"
+    }
+  ]
+}

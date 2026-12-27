@@ -1330,35 +1330,10 @@ Removed from active curated creation queue after confirming completed functional
 | 123 | Food shops and food service | Community canteen exterior | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 124 | Food shops and food service | Cold-chain grocery pickup depot | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 125 | Food shops and food service | Seed and farm-supply shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 126 | Farm and processing machinery | Hand sickle and harvest knife | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 127 | Farm and processing machinery | Hoe and hand cultivator | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 128 | Farm and processing machinery | Seed dibbler and planting stick | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 129 | Farm and processing machinery | Manual seed drill | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 130 | Farm and processing machinery | Animal-drawn plough beam | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 131 | Farm and processing machinery | Animal-drawn seed drill | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 132 | Farm and processing machinery | Animal-drawn crop cart coupling | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 133 | Farm and processing machinery | Hand-pushed produce trolley | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 134 | Farm and processing machinery | Ox-drawn crop wagon loading attachment | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 135 | Farm and processing machinery | Horse-drawn field freight hitch | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 136 | Farm and processing machinery | Mechanical sugarcane planter | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 137 | Farm and processing machinery | Sugarcane harvester | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 138 | Farm and processing machinery | Sugarcane loader and cane trailer | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 139 | Farm and processing machinery | Tractor with agricultural hitch | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 140 | Farm and processing machinery | Tractor seed drill attachment | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 141 | Farm and processing machinery | Combine harvester | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 142 | Farm and processing machinery | Rice transplanter | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 143 | Farm and processing machinery | Rice threshing machine | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 144 | Farm and processing machinery | Grain winnower and separator | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 145 | Farm and processing machinery | Grain moisture meter | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 146 | Farm and processing machinery | Mechanical grain dryer | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 147 | Farm and processing machinery | Vegetable washing and grading line | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 148 | Farm and processing machinery | Potato harvester | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 149 | Farm and processing machinery | Bale press and hay baler | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 150 | Farm and processing machinery | Irrigation diesel/electric pump | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 151 | Farm and processing machinery | Solar irrigation pump | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 152 | Farm and processing machinery | Farm sprayer and safety kit | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 153 | Farm and processing machinery | Cold-storage refrigeration unit | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 154 | Farm and processing machinery | Food-grade conveyor and sorting belt | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 155 | Farm and processing machinery | Food delivery refrigerated van | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 156 | Livestock and barn support | Cattle barn with feed lane | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 157 | Livestock and barn support | Draft ox resting shelter | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
@@ -1594,31 +1569,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | 46 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Angora goat husbandry pen | Mohair collection |
 | 47 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Alpaca husbandry paddock | Alpaca fibre collection |
 | 48 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Silkworm breeding and cocoon rearing house | Cocoon production with feed and disease management |
-| 49 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Silk cocoon sorting tray | Grades cocoons before processing |
-| 50 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Silk reeling basin and reel | Unwinds silk filament |
-| 51 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Silk degumming and washing line | Removes sericin from silk |
-| 52 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Wild silk hand-spinning spindle | Processes non-reeled silk |
-| 53 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Mulberry leaf chopping tool | Prepares silkworm feed |
-| 54 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Silkworm rearing rack and tray | Maintains silkworm life stages |
-| 55 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Handloom shuttle and reed set | Handwoven textile production |
-| 56 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Foot-powered treadle loom | Early mechanized weaving |
-| 57 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Spinning wheel and bobbin set | Yarn production |
-| 58 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Mechanical fibre carding machine | Aligns wool and staple fibre |
-| 59 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Textile combing machine | Fine fibre alignment |
-| 60 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Cotton gin roller machine | Separates cotton seed and lint |
-| 61 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Jute fibre stripping tool | Separates retted bast fibre |
-| 62 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Coir decorticator | Separates husk fibre |
-| 63 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Sisal leaf decorticator | Extracts leaf fibre |
-| 64 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Fibre retting tank module | Biological fibre separation |
-| 65 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Yarn winding and warping frame | Prepares loom yarn |
-| 66 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Industrial power loom machine | Large-scale fabric weaving |
-| 67 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Circular knitting machine | Produces knitted fabrics |
-| 68 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Textile dye dosing and mixing unit | Controlled fabric coloration |
-| 69 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Fabric printing roller machine | Prints repeat fabric patterns |
-| 70 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Fabric cutting table and cutter | Garment manufacturing |
-| 71 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Industrial sewing machine | Assembles garments |
-| 72 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Rope twisting and braiding machine | Makes cordage |
-| 73 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Textile tensile testing rig | Quality control for cloth and rope |
 | 74 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Silk saree product display | Luxury clothing and trade |
 | 75 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Silk scarf and shawl inventory | Apparel and gifting |
 | 76 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Cotton garment bundle | Everyday clothing stock |
@@ -1735,26 +1685,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | 60 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Poultry dust-bath and enrichment station | Natural chicken behavior |
 | 61 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Poultry water trough and nipple line | Safe drinking water |
 | 62 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Turkey handling and veterinary chute | Humane bird handling |
-| 63 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry egg incubator cabinet | Temperature-controlled hatching |
-| 64 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Automatic egg turner rack | Incubation egg rotation |
-| 65 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Chick brooder heat lamp and guard | Chick thermal care |
-| 66 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Egg candling inspection lamp | Checks egg development |
-| 67 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Automatic poultry feed hopper | Measured feed delivery |
-| 68 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry feed grinder and mixer | Processes grain into balanced feed |
-| 69 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry water-line filter and pump | Clean water supply |
-| 70 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Egg collection conveyor module | Transfers eggs safely |
-| 71 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Egg washing and sanitation accessory | Reuses existing egg wash facility |
-| 72 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Egg tray and carton packing machine | Retail packaging |
-| 73 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry manure belt and scraper | Hygienic waste collection |
-| 74 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry house ventilation fan | Air quality and thermal comfort |
-| 75 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry barn environmental controller | Temperature/humidity monitoring |
-| 76 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Portable poultry weighing scale | Growth and welfare monitoring |
-| 77 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry vaccination and examination kit | Veterinary prevention and diagnosis |
-| 78 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Humane bird transport crate | Safe flock transport |
-| 79 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry fencing hand tool set | Fence and run maintenance |
-| 80 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Feed scoop and measuring bucket | Manual husbandry work |
-| 81 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry nest box module | Egg-laying space |
-| 82 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Egg grading inspection table | Egg sorting and quality control |
 | 83 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry hatchery exterior | Breeding service with incubation equipment |
 | 84 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Turkey farm market stall | Turkey and turkey egg retail |
 | 85 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Fresh egg market stall | Chicken/duck/quail egg retail |
@@ -1851,26 +1781,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | 88 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Protective toe-cap insert | Safety boots |
 | 89 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Tread outsole mould | Traction patterns |
 | 90 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Shoe polish and wax tin | Care and waterproofing |
-| 91 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Cobbler's wooden shoe last | Shapes footwear |
-| 92 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Leather cutting knife | Cuts uppers |
-| 93 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Shoe awl and stitching needle | Hand-stitched assembly |
-| 94 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Sole stitching bench machine | Shoe construction |
-| 95 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Leather skiving machine | Thins leather edges |
-| 96 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Footwear pattern cutting press | Mass production |
-| 97 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Shoe upper sewing machine | Stitches uppers |
-| 98 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Sole bonding and pressing machine | Attaches soles |
-| 99 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Rubber sole vulcanizing press | Cures rubber soles |
-| 100 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Boot waterproof seam sealer | Waterproofing |
-| 101 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Leather dyeing and finishing station equipment | Colors and finishes leather |
-| 102 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Shoe size measuring gauge | Fit and sizing |
-| 103 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Cobbler repair bench | Footwear repair |
-| 104 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Boot drying rack | Wet-weather care |
-| 105 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Shoe cleaning and polishing stand | Maintenance |
-| 106 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Footwear quality flex-test machine | Durability testing |
-| 107 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Orthopedic insole shaping machine | Specialized fit |
-| 108 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Protective boot impact tester | Safety certification |
-| 109 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Textile shoe knitting machine | Knitted uppers |
-| 110 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Footwear recycling shredder | Material recovery |
 | 111 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Village cobbler shop exterior | Makes and repairs shoes |
 | 112 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Footwear merchant stall | Sells sandals and shoes |
 | 113 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Modern shoe retail storefront | Sells modern footwear |
@@ -2129,3 +2039,101 @@ Latest checked primary count: **2592**. These checked rows are no longer in the 
 | ✅ | Fictional Aetherite light-load boots | WEA-000040 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 
 Latest checked primary count: **2620**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority machinery 001–004
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Silk cocoon sorting tray | PMC-000031 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Silk reeling basin and reel | PMC-000032 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Silk degumming and washing line | PMC-000033 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Wild silk hand-spinning spindle | PMC-000034 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Mulberry leaf chopping tool | PMC-000035 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Silkworm rearing rack and tray | PMC-000036 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Handloom shuttle and reed set | PMC-000037 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Foot-powered treadle loom | PMC-000038 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Spinning wheel and bobbin set | PMC-000039 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Mechanical fibre carding machine | PMC-000040 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Textile combing machine | PMC-000041 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Cotton gin roller machine | PMC-000042 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Jute fibre stripping tool | PMC-000043 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Coir decorticator | PMC-000044 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Sisal leaf decorticator | PMC-000045 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Fibre retting tank module | PMC-000046 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Yarn winding and warping frame | PMC-000047 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Industrial power loom machine | PMC-000048 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Circular knitting machine | PMC-000049 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Textile dye dosing and mixing unit | PMC-000050 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Fabric printing roller machine | PMC-000051 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Fabric cutting table and cutter | PMC-000052 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Industrial sewing machine | PMC-000053 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Rope twisting and braiding machine | PMC-000054 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Textile tensile testing rig | PMC-000055 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Cobbler's wooden shoe last | PMC-000076 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Leather cutting knife | PMC-000077 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Shoe awl and stitching needle | PMC-000078 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Sole stitching bench machine | PMC-000079 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Leather skiving machine | PMC-000080 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Footwear pattern cutting press | PMC-000081 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Shoe upper sewing machine | PMC-000082 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Sole bonding and pressing machine | PMC-000083 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Rubber sole vulcanizing press | PMC-000084 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Boot waterproof seam sealer | PMC-000085 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Leather dyeing and finishing station equipment | PMC-000086 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Shoe size measuring gauge | PMC-000087 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Cobbler repair bench | PMC-000088 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Boot drying rack | PMC-000089 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Shoe cleaning and polishing stand | PMC-000090 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Footwear quality flex-test machine | PMC-000091 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Orthopedic insole shaping machine | PMC-000092 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Protective boot impact tester | PMC-000093 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Textile shoe knitting machine | PMC-000094 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Footwear recycling shredder | PMC-000095 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Poultry egg incubator cabinet | PMC-000056 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Automatic egg turner rack | PMC-000057 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Chick brooder heat lamp and guard | PMC-000058 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Egg candling inspection lamp | PMC-000059 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Automatic poultry feed hopper | PMC-000060 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Poultry feed grinder and mixer | PMC-000061 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Poultry water-line filter and pump | PMC-000062 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Egg collection conveyor module | PMC-000063 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Egg tray and carton packing machine | PMC-000065 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Poultry manure belt and scraper | PMC-000066 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Poultry house ventilation fan | PMC-000067 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Poultry barn environmental controller | PMC-000068 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Portable poultry weighing scale | PMC-000069 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Poultry vaccination and examination kit | PMC-000070 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Humane bird transport crate | PMC-000071 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Poultry fencing hand tool set | PMC-000072 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Feed scoop and measuring bucket | PMC-000073 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Poultry nest box module | PMC-000074 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Hand sickle and harvest knife | PMC-000001 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Hoe and hand cultivator | PMC-000002 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Seed dibbler and planting stick | PMC-000003 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Manual seed drill | PMC-000004 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Animal-drawn seed drill | PMC-000006 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Hand-pushed produce trolley | PMC-000008 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Mechanical sugarcane planter | PMC-000011 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Sugarcane harvester | PMC-000012 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Sugarcane loader and cane trailer | PMC-000013 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Rice threshing machine | PMC-000018 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Grain moisture meter | PMC-000020 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Mechanical grain dryer | PMC-000021 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Vegetable washing and grading line | PMC-000022 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Potato harvester | PMC-000023 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Bale press and hay baler | PMC-000024 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Irrigation diesel/electric pump | PMC-000025 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Solar irrigation pump | PMC-000026 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Farm sprayer and safety kit | PMC-000027 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Cold-storage refrigeration unit | PMC-000028 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | Food-grade conveyor and sorting belt | PMC-000029 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ Reuse | Egg washing and sanitation accessory | FOD-000053 | Egg washing and grading station existing original asset; queue explicitly reuses egg wash facility. |
+| ✅ Reuse | Egg grading inspection table | FOD-000053 | Egg washing and grading station existing original visual; grade inspection table reuse rather than duplicate. |
+| ✅ Reuse | Animal-drawn plough beam | VEH-000075 | Animal-drawn ard plow existing original static plow including simple timber beam. |
+| ✅ Reuse | Tractor seed drill attachment | VEH-000084 | Seed drill existing original implement with wheels and hopper; future attachment semantics pending. |
+| ✅ Reuse | Combine harvester | VEH-000081 | Combine harvester existing original static shell, exact name. |
+| ✅ Reuse | Rice transplanter | VEH-000083 | Rice transplanter existing original static shell, exact name. |
+| ✅ Reuse | Grain winnower and separator | FOD-000018 | Winnowing station existing visual; separator operational simulation pending. |
+
+Latest checked primary count: **2703**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

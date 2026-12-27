@@ -25,7 +25,8 @@
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
-| **TOTAL** | **2620** | **Unique primary IDs; LODs/aliases excluded** |
+| Machinery and tools | 83 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| **TOTAL** | **2703** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2764,3 +2765,92 @@
 | ✅ | WEA-000038 | Hazardous-weather rescue boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | ✅ | WEA-000039 | Astronaut-style pressure boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | ✅ | WEA-000040 | Fictional Aetherite light-load boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+
+
+### Priority machinery 001–004 — 83 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PMC-000031 | Silk cocoon sorting tray | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000032 | Silk reeling basin and reel | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000033 | Silk degumming and washing line | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000034 | Wild silk hand-spinning spindle | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000035 | Mulberry leaf chopping tool | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000036 | Silkworm rearing rack and tray | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000037 | Handloom shuttle and reed set | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000038 | Foot-powered treadle loom | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000039 | Spinning wheel and bobbin set | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000040 | Mechanical fibre carding machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000041 | Textile combing machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000042 | Cotton gin roller machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000043 | Jute fibre stripping tool | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000044 | Coir decorticator | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000045 | Sisal leaf decorticator | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000046 | Fibre retting tank module | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000047 | Yarn winding and warping frame | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000048 | Industrial power loom machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000049 | Circular knitting machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000050 | Textile dye dosing and mixing unit | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000051 | Fabric printing roller machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000052 | Fabric cutting table and cutter | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000053 | Industrial sewing machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000054 | Rope twisting and braiding machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000055 | Textile tensile testing rig | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000076 | Cobbler's wooden shoe last | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000077 | Leather cutting knife | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000078 | Shoe awl and stitching needle | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000079 | Sole stitching bench machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000080 | Leather skiving machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000081 | Footwear pattern cutting press | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000082 | Shoe upper sewing machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000083 | Sole bonding and pressing machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000084 | Rubber sole vulcanizing press | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000085 | Boot waterproof seam sealer | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000086 | Leather dyeing and finishing station equipment | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000087 | Shoe size measuring gauge | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000088 | Cobbler repair bench | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000089 | Boot drying rack | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000090 | Shoe cleaning and polishing stand | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000091 | Footwear quality flex-test machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000092 | Orthopedic insole shaping machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000093 | Protective boot impact tester | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000094 | Textile shoe knitting machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000095 | Footwear recycling shredder | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000056 | Poultry egg incubator cabinet | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000057 | Automatic egg turner rack | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000058 | Chick brooder heat lamp and guard | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000059 | Egg candling inspection lamp | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000060 | Automatic poultry feed hopper | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000061 | Poultry feed grinder and mixer | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000062 | Poultry water-line filter and pump | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000063 | Egg collection conveyor module | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000065 | Egg tray and carton packing machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000066 | Poultry manure belt and scraper | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000067 | Poultry house ventilation fan | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000068 | Poultry barn environmental controller | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000069 | Portable poultry weighing scale | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000070 | Poultry vaccination and examination kit | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000071 | Humane bird transport crate | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000072 | Poultry fencing hand tool set | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000073 | Feed scoop and measuring bucket | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000074 | Poultry nest box module | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000001 | Hand sickle and harvest knife | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000002 | Hoe and hand cultivator | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000003 | Seed dibbler and planting stick | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000004 | Manual seed drill | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000006 | Animal-drawn seed drill | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000008 | Hand-pushed produce trolley | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000011 | Mechanical sugarcane planter | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000012 | Sugarcane harvester | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000013 | Sugarcane loader and cane trailer | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000018 | Rice threshing machine | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000020 | Grain moisture meter | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000021 | Mechanical grain dryer | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000022 | Vegetable washing and grading line | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000023 | Potato harvester | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000024 | Bale press and hay baler | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000025 | Irrigation diesel/electric pump | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000026 | Solar irrigation pump | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000027 | Farm sprayer and safety kit | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000028 | Cold-storage refrigeration unit | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
+| ✅ | PMC-000029 | Food-grade conveyor and sorting belt | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |

@@ -1,0 +1,1008 @@
+{
+  "tag": "textile",
+  "assets": [
+    {
+      "id": "PMC-000031",
+      "name": "Silk cocoon sorting tray",
+      "queue_row": "| 49 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Silk cocoon sorting tray | Grades cocoons before processing |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 2292,
+          "dimensions_m": [
+            0.86,
+            0.55,
+            0.295
+          ]
+        },
+        "R0": {
+          "triangles": 852,
+          "dimensions_m": [
+            0.86,
+            0.55,
+            0.295
+          ]
+        },
+        "R1": {
+          "triangles": 396,
+          "dimensions_m": [
+            0.86,
+            0.55,
+            0.295
+          ]
+        },
+        "R2": {
+          "triangles": 252,
+          "dimensions_m": [
+            0.86,
+            0.55,
+            0.295
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000032",
+      "name": "Silk reeling basin and reel",
+      "queue_row": "| 50 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Silk reeling basin and reel | Unwinds silk filament |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 888,
+          "dimensions_m": [
+            1.465,
+            0.65,
+            1.418
+          ]
+        },
+        "R0": {
+          "triangles": 584,
+          "dimensions_m": [
+            1.465,
+            0.65,
+            1.418
+          ]
+        },
+        "R1": {
+          "triangles": 416,
+          "dimensions_m": [
+            1.465,
+            0.65,
+            1.418
+          ]
+        },
+        "R2": {
+          "triangles": 308,
+          "dimensions_m": [
+            1.465,
+            0.65,
+            1.395
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000033",
+      "name": "Silk degumming and washing line",
+      "queue_row": "| 51 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Silk degumming and washing line | Removes sericin from silk |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1352,
+          "dimensions_m": [
+            2.14,
+            0.938,
+            1.04
+          ]
+        },
+        "R0": {
+          "triangles": 820,
+          "dimensions_m": [
+            2.14,
+            0.938,
+            1.04
+          ]
+        },
+        "R1": {
+          "triangles": 548,
+          "dimensions_m": [
+            2.14,
+            0.938,
+            1.04
+          ]
+        },
+        "R2": {
+          "triangles": 484,
+          "dimensions_m": [
+            2.14,
+            0.938,
+            1.04
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000034",
+      "name": "Wild silk hand-spinning spindle",
+      "queue_row": "| 52 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Wild silk hand-spinning spindle | Processes non-reeled silk |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 524,
+          "dimensions_m": [
+            0.405,
+            0.295,
+            0.565
+          ]
+        },
+        "R0": {
+          "triangles": 220,
+          "dimensions_m": [
+            0.405,
+            0.295,
+            0.565
+          ]
+        },
+        "R1": {
+          "triangles": 116,
+          "dimensions_m": [
+            0.405,
+            0.295,
+            0.565
+          ]
+        },
+        "R2": {
+          "triangles": 76,
+          "dimensions_m": [
+            0.405,
+            0.278,
+            0.565
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000035",
+      "name": "Mulberry leaf chopping tool",
+      "queue_row": "| 53 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Mulberry leaf chopping tool | Prepares silkworm feed |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 200,
+          "dimensions_m": [
+            0.573,
+            0.423,
+            0.213
+          ]
+        },
+        "R0": {
+          "triangles": 136,
+          "dimensions_m": [
+            0.573,
+            0.423,
+            0.213
+          ]
+        },
+        "R1": {
+          "triangles": 104,
+          "dimensions_m": [
+            0.573,
+            0.423,
+            0.213
+          ]
+        },
+        "R2": {
+          "triangles": 88,
+          "dimensions_m": [
+            0.573,
+            0.423,
+            0.209
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000036",
+      "name": "Silkworm rearing rack and tray",
+      "queue_row": "| 54 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Silkworm rearing rack and tray | Maintains silkworm life stages |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 624,
+          "dimensions_m": [
+            0.98,
+            0.63,
+            1.62
+          ]
+        },
+        "R0": {
+          "triangles": 624,
+          "dimensions_m": [
+            0.98,
+            0.63,
+            1.62
+          ]
+        },
+        "R1": {
+          "triangles": 336,
+          "dimensions_m": [
+            0.98,
+            0.63,
+            1.62
+          ]
+        },
+        "R2": {
+          "triangles": 336,
+          "dimensions_m": [
+            0.98,
+            0.63,
+            1.62
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000037",
+      "name": "Handloom shuttle and reed set",
+      "queue_row": "| 55 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Handloom shuttle and reed set | Handwoven textile production |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 840,
+          "dimensions_m": [
+            1.11,
+            0.34,
+            0.18
+          ]
+        },
+        "R0": {
+          "triangles": 360,
+          "dimensions_m": [
+            1.11,
+            0.34,
+            0.18
+          ]
+        },
+        "R1": {
+          "triangles": 168,
+          "dimensions_m": [
+            1.11,
+            0.34,
+            0.18
+          ]
+        },
+        "R2": {
+          "triangles": 120,
+          "dimensions_m": [
+            1.07,
+            0.32,
+            0.18
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000038",
+      "name": "Foot-powered treadle loom",
+      "queue_row": "| 56 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Foot-powered treadle loom | Early mechanized weaving |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1292,
+          "dimensions_m": [
+            1.87,
+            1.39,
+            1.59
+          ]
+        },
+        "R0": {
+          "triangles": 612,
+          "dimensions_m": [
+            1.87,
+            1.39,
+            1.59
+          ]
+        },
+        "R1": {
+          "triangles": 272,
+          "dimensions_m": [
+            1.87,
+            1.39,
+            1.59
+          ]
+        },
+        "R2": {
+          "triangles": 256,
+          "dimensions_m": [
+            1.87,
+            1.39,
+            1.59
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000039",
+      "name": "Spinning wheel and bobbin set",
+      "queue_row": "| 57 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Spinning wheel and bobbin set | Yarn production |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1776,
+          "dimensions_m": [
+            1.342,
+            0.48,
+            1.581
+          ]
+        },
+        "R0": {
+          "triangles": 928,
+          "dimensions_m": [
+            1.342,
+            0.48,
+            1.574
+          ]
+        },
+        "R1": {
+          "triangles": 500,
+          "dimensions_m": [
+            1.317,
+            0.48,
+            1.573
+          ]
+        },
+        "R2": {
+          "triangles": 332,
+          "dimensions_m": [
+            1.301,
+            0.48,
+            1.574
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000040",
+      "name": "Mechanical fibre carding machine",
+      "queue_row": "| 58 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Mechanical fibre carding machine | Aligns wool and staple fibre |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1964,
+          "dimensions_m": [
+            1.375,
+            0.97,
+            1.17
+          ]
+        },
+        "R0": {
+          "triangles": 988,
+          "dimensions_m": [
+            1.375,
+            0.97,
+            1.17
+          ]
+        },
+        "R1": {
+          "triangles": 296,
+          "dimensions_m": [
+            1.375,
+            0.97,
+            1.17
+          ]
+        },
+        "R2": {
+          "triangles": 256,
+          "dimensions_m": [
+            1.375,
+            0.97,
+            1.17
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000041",
+      "name": "Textile combing machine",
+      "queue_row": "| 59 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Textile combing machine | Fine fibre alignment |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1800,
+          "dimensions_m": [
+            1.528,
+            0.9,
+            1.03
+          ]
+        },
+        "R0": {
+          "triangles": 888,
+          "dimensions_m": [
+            1.528,
+            0.9,
+            1.03
+          ]
+        },
+        "R1": {
+          "triangles": 312,
+          "dimensions_m": [
+            1.528,
+            0.9,
+            1.03
+          ]
+        },
+        "R2": {
+          "triangles": 288,
+          "dimensions_m": [
+            1.528,
+            0.9,
+            1.03
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000042",
+      "name": "Cotton gin roller machine",
+      "queue_row": "| 60 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Cotton gin roller machine | Separates cotton seed and lint |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1836,
+          "dimensions_m": [
+            1.221,
+            0.98,
+            1.19
+          ]
+        },
+        "R0": {
+          "triangles": 892,
+          "dimensions_m": [
+            1.221,
+            0.98,
+            1.19
+          ]
+        },
+        "R1": {
+          "triangles": 300,
+          "dimensions_m": [
+            1.221,
+            0.98,
+            1.19
+          ]
+        },
+        "R2": {
+          "triangles": 268,
+          "dimensions_m": [
+            1.221,
+            0.98,
+            1.19
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000043",
+      "name": "Jute fibre stripping tool",
+      "queue_row": "| 61 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Jute fibre stripping tool | Separates retted bast fibre |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 212,
+          "dimensions_m": [
+            1.015,
+            0.26,
+            0.472
+          ]
+        },
+        "R0": {
+          "triangles": 148,
+          "dimensions_m": [
+            1.015,
+            0.26,
+            0.472
+          ]
+        },
+        "R1": {
+          "triangles": 116,
+          "dimensions_m": [
+            1.015,
+            0.26,
+            0.472
+          ]
+        },
+        "R2": {
+          "triangles": 100,
+          "dimensions_m": [
+            1.015,
+            0.26,
+            0.466
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000044",
+      "name": "Coir decorticator",
+      "queue_row": "| 62 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Coir decorticator | Separates husk fibre |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1788,
+          "dimensions_m": [
+            1.394,
+            0.925,
+            1.19
+          ]
+        },
+        "R0": {
+          "triangles": 844,
+          "dimensions_m": [
+            1.394,
+            0.925,
+            1.19
+          ]
+        },
+        "R1": {
+          "triangles": 252,
+          "dimensions_m": [
+            1.394,
+            0.925,
+            1.19
+          ]
+        },
+        "R2": {
+          "triangles": 220,
+          "dimensions_m": [
+            1.394,
+            0.925,
+            1.185
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000045",
+      "name": "Sisal leaf decorticator",
+      "queue_row": "| 63 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Sisal leaf decorticator | Extracts leaf fibre |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1852,
+          "dimensions_m": [
+            1.663,
+            1.136,
+            1.04
+          ]
+        },
+        "R0": {
+          "triangles": 908,
+          "dimensions_m": [
+            1.663,
+            1.136,
+            1.04
+          ]
+        },
+        "R1": {
+          "triangles": 316,
+          "dimensions_m": [
+            1.663,
+            1.136,
+            1.04
+          ]
+        },
+        "R2": {
+          "triangles": 284,
+          "dimensions_m": [
+            1.663,
+            1.136,
+            1.035
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000046",
+      "name": "Fibre retting tank module",
+      "queue_row": "| 64 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Fibre retting tank module | Biological fibre separation |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 180,
+          "dimensions_m": [
+            1.52,
+            0.91,
+            0.87
+          ]
+        },
+        "R0": {
+          "triangles": 180,
+          "dimensions_m": [
+            1.52,
+            0.91,
+            0.87
+          ]
+        },
+        "R1": {
+          "triangles": 144,
+          "dimensions_m": [
+            1.52,
+            0.91,
+            0.87
+          ]
+        },
+        "R2": {
+          "triangles": 144,
+          "dimensions_m": [
+            1.52,
+            0.91,
+            0.87
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000047",
+      "name": "Yarn winding and warping frame",
+      "queue_row": "| 65 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Yarn winding and warping frame | Prepares loom yarn |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1424,
+          "dimensions_m": [
+            1.715,
+            1.02,
+            1.55
+          ]
+        },
+        "R0": {
+          "triangles": 880,
+          "dimensions_m": [
+            1.715,
+            1.02,
+            1.55
+          ]
+        },
+        "R1": {
+          "triangles": 508,
+          "dimensions_m": [
+            1.715,
+            1.02,
+            1.55
+          ]
+        },
+        "R2": {
+          "triangles": 380,
+          "dimensions_m": [
+            1.715,
+            1.02,
+            1.55
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000048",
+      "name": "Industrial power loom machine",
+      "queue_row": "| 66 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Industrial power loom machine | Large-scale fabric weaving |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 2828,
+          "dimensions_m": [
+            2.67,
+            1.06,
+            1.59
+          ]
+        },
+        "R0": {
+          "triangles": 1236,
+          "dimensions_m": [
+            2.67,
+            1.06,
+            1.59
+          ]
+        },
+        "R1": {
+          "triangles": 320,
+          "dimensions_m": [
+            2.67,
+            1.06,
+            1.59
+          ]
+        },
+        "R2": {
+          "triangles": 280,
+          "dimensions_m": [
+            2.67,
+            1.06,
+            1.59
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000049",
+      "name": "Circular knitting machine",
+      "queue_row": "| 67 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Circular knitting machine | Produces knitted fabrics |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 3204,
+          "dimensions_m": [
+            1.14,
+            1.14,
+            1.783
+          ]
+        },
+        "R0": {
+          "triangles": 1652,
+          "dimensions_m": [
+            1.14,
+            1.14,
+            1.783
+          ]
+        },
+        "R1": {
+          "triangles": 652,
+          "dimensions_m": [
+            1.14,
+            1.14,
+            1.783
+          ]
+        },
+        "R2": {
+          "triangles": 484,
+          "dimensions_m": [
+            1.14,
+            0.987,
+            1.783
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000050",
+      "name": "Textile dye dosing and mixing unit",
+      "queue_row": "| 68 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Textile dye dosing and mixing unit | Controlled fabric coloration |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1884,
+          "dimensions_m": [
+            1.825,
+            0.73,
+            1.192
+          ]
+        },
+        "R0": {
+          "triangles": 876,
+          "dimensions_m": [
+            1.825,
+            0.73,
+            1.192
+          ]
+        },
+        "R1": {
+          "triangles": 372,
+          "dimensions_m": [
+            1.825,
+            0.73,
+            1.188
+          ]
+        },
+        "R2": {
+          "triangles": 276,
+          "dimensions_m": [
+            1.825,
+            0.73,
+            1.192
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000051",
+      "name": "Fabric printing roller machine",
+      "queue_row": "| 69 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Fabric printing roller machine | Prints repeat fabric patterns |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1944,
+          "dimensions_m": [
+            1.644,
+            0.864,
+            1.49
+          ]
+        },
+        "R0": {
+          "triangles": 936,
+          "dimensions_m": [
+            1.644,
+            0.864,
+            1.49
+          ]
+        },
+        "R1": {
+          "triangles": 312,
+          "dimensions_m": [
+            1.644,
+            0.864,
+            1.49
+          ]
+        },
+        "R2": {
+          "triangles": 264,
+          "dimensions_m": [
+            1.644,
+            0.864,
+            1.49
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000052",
+      "name": "Fabric cutting table and cutter",
+      "queue_row": "| 70 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Fabric cutting table and cutter | Garment manufacturing |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 480,
+          "dimensions_m": [
+            1.78,
+            0.93,
+            1.05
+          ]
+        },
+        "R0": {
+          "triangles": 240,
+          "dimensions_m": [
+            1.78,
+            0.93,
+            1.05
+          ]
+        },
+        "R1": {
+          "triangles": 168,
+          "dimensions_m": [
+            1.78,
+            0.93,
+            1.05
+          ]
+        },
+        "R2": {
+          "triangles": 132,
+          "dimensions_m": [
+            1.78,
+            0.93,
+            1.05
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000053",
+      "name": "Industrial sewing machine",
+      "queue_row": "| 71 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Industrial sewing machine | Assembles garments |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1736,
+          "dimensions_m": [
+            1.3,
+            0.6,
+            1.488
+          ]
+        },
+        "R0": {
+          "triangles": 808,
+          "dimensions_m": [
+            1.3,
+            0.6,
+            1.488
+          ]
+        },
+        "R1": {
+          "triangles": 344,
+          "dimensions_m": [
+            1.3,
+            0.6,
+            1.488
+          ]
+        },
+        "R2": {
+          "triangles": 276,
+          "dimensions_m": [
+            1.3,
+            0.6,
+            1.488
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000054",
+      "name": "Rope twisting and braiding machine",
+      "queue_row": "| 72 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Rope twisting and braiding machine | Makes cordage |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 2924,
+          "dimensions_m": [
+            1.65,
+            0.87,
+            1.2
+          ]
+        },
+        "R0": {
+          "triangles": 1500,
+          "dimensions_m": [
+            1.65,
+            0.87,
+            1.2
+          ]
+        },
+        "R1": {
+          "triangles": 652,
+          "dimensions_m": [
+            1.65,
+            0.852,
+            1.2
+          ]
+        },
+        "R2": {
+          "triangles": 492,
+          "dimensions_m": [
+            1.65,
+            0.852,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000055",
+      "name": "Textile tensile testing rig",
+      "queue_row": "| 73 | \u2b1c Check completed mesh/ID; create only if missing | Processing machinery and tools | Textile tensile testing rig | Quality control for cloth and rope |",
+      "category": "Processing machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1224,
+          "dimensions_m": [
+            0.86,
+            0.716,
+            1.845
+          ]
+        },
+        "R0": {
+          "triangles": 504,
+          "dimensions_m": [
+            0.86,
+            0.716,
+            1.845
+          ]
+        },
+        "R1": {
+          "triangles": 144,
+          "dimensions_m": [
+            0.86,
+            0.707,
+            1.845
+          ]
+        },
+        "R2": {
+          "triangles": 144,
+          "dimensions_m": [
+            0.86,
+            0.707,
+            1.845
+          ]
+        }
+      }
+    }
+  ],
+  "blender_version": "4.3.2",
+  "material": "One shared vertex tint palette, zero external textures",
+  "proof": "Static exterior art; no operational mechanism, engineering dimensions, physics or gameplay"
+}

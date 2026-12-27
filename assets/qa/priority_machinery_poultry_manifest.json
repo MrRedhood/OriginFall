@@ -1,0 +1,728 @@
+{
+  "tag": "poultry",
+  "assets": [
+    {
+      "id": "PMC-000056",
+      "name": "Poultry egg incubator cabinet",
+      "queue_row": "| 63 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Poultry egg incubator cabinet | Temperature-controlled hatching |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1212,
+          "dimensions_m": [
+            0.83,
+            0.74,
+            1.785
+          ]
+        },
+        "R0": {
+          "triangles": 492,
+          "dimensions_m": [
+            0.83,
+            0.74,
+            1.785
+          ]
+        },
+        "R1": {
+          "triangles": 132,
+          "dimensions_m": [
+            0.83,
+            0.73,
+            1.785
+          ]
+        },
+        "R2": {
+          "triangles": 132,
+          "dimensions_m": [
+            0.83,
+            0.73,
+            1.785
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000057",
+      "name": "Automatic egg turner rack",
+      "queue_row": "| 64 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Automatic egg turner rack | Incubation egg rotation |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 6364,
+          "dimensions_m": [
+            1.216,
+            0.877,
+            1.24
+          ]
+        },
+        "R0": {
+          "triangles": 1844,
+          "dimensions_m": [
+            1.216,
+            0.877,
+            1.24
+          ]
+        },
+        "R1": {
+          "triangles": 868,
+          "dimensions_m": [
+            1.216,
+            0.87,
+            1.24
+          ]
+        },
+        "R2": {
+          "triangles": 620,
+          "dimensions_m": [
+            1.216,
+            0.87,
+            1.24
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000058",
+      "name": "Chick brooder heat lamp and guard",
+      "queue_row": "| 65 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Chick brooder heat lamp and guard | Chick thermal care |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 992,
+          "dimensions_m": [
+            0.855,
+            0.48,
+            1.37
+          ]
+        },
+        "R0": {
+          "triangles": 528,
+          "dimensions_m": [
+            0.855,
+            0.48,
+            1.37
+          ]
+        },
+        "R1": {
+          "triangles": 288,
+          "dimensions_m": [
+            0.855,
+            0.48,
+            1.37
+          ]
+        },
+        "R2": {
+          "triangles": 192,
+          "dimensions_m": [
+            0.855,
+            0.459,
+            1.37
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000059",
+      "name": "Egg candling inspection lamp",
+      "queue_row": "| 66 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Egg candling inspection lamp | Checks egg development |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 896,
+          "dimensions_m": [
+            0.39,
+            0.32,
+            0.412
+          ]
+        },
+        "R0": {
+          "triangles": 352,
+          "dimensions_m": [
+            0.39,
+            0.32,
+            0.412
+          ]
+        },
+        "R1": {
+          "triangles": 176,
+          "dimensions_m": [
+            0.39,
+            0.32,
+            0.412
+          ]
+        },
+        "R2": {
+          "triangles": 112,
+          "dimensions_m": [
+            0.39,
+            0.32,
+            0.412
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000060",
+      "name": "Automatic poultry feed hopper",
+      "queue_row": "| 67 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Automatic poultry feed hopper | Measured feed delivery |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 480,
+          "dimensions_m": [
+            0.8,
+            0.8,
+            1.34
+          ]
+        },
+        "R0": {
+          "triangles": 320,
+          "dimensions_m": [
+            0.8,
+            0.8,
+            1.34
+          ]
+        },
+        "R1": {
+          "triangles": 224,
+          "dimensions_m": [
+            0.8,
+            0.761,
+            1.34
+          ]
+        },
+        "R2": {
+          "triangles": 184,
+          "dimensions_m": [
+            0.8,
+            0.8,
+            1.34
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000061",
+      "name": "Poultry feed grinder and mixer",
+      "queue_row": "| 68 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Poultry feed grinder and mixer | Processes grain into balanced feed |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1960,
+          "dimensions_m": [
+            1.401,
+            0.752,
+            1.285
+          ]
+        },
+        "R0": {
+          "triangles": 936,
+          "dimensions_m": [
+            1.401,
+            0.752,
+            1.285
+          ]
+        },
+        "R1": {
+          "triangles": 304,
+          "dimensions_m": [
+            1.401,
+            0.742,
+            1.278
+          ]
+        },
+        "R2": {
+          "triangles": 240,
+          "dimensions_m": [
+            1.401,
+            0.742,
+            1.285
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000062",
+      "name": "Poultry water-line filter and pump",
+      "queue_row": "| 69 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Poultry water-line filter and pump | Clean water supply |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1980,
+          "dimensions_m": [
+            0.95,
+            0.485,
+            0.79
+          ]
+        },
+        "R0": {
+          "triangles": 924,
+          "dimensions_m": [
+            0.95,
+            0.485,
+            0.79
+          ]
+        },
+        "R1": {
+          "triangles": 276,
+          "dimensions_m": [
+            0.95,
+            0.48,
+            0.79
+          ]
+        },
+        "R2": {
+          "triangles": 196,
+          "dimensions_m": [
+            0.95,
+            0.48,
+            0.79
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000063",
+      "name": "Egg collection conveyor module",
+      "queue_row": "| 70 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Egg collection conveyor module | Transfers eggs safely |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 3204,
+          "dimensions_m": [
+            2.265,
+            0.834,
+            0.942
+          ]
+        },
+        "R0": {
+          "triangles": 1248,
+          "dimensions_m": [
+            2.265,
+            0.834,
+            0.942
+          ]
+        },
+        "R1": {
+          "triangles": 552,
+          "dimensions_m": [
+            2.265,
+            0.827,
+            0.942
+          ]
+        },
+        "R2": {
+          "triangles": 256,
+          "dimensions_m": [
+            2.265,
+            0.827,
+            0.942
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000065",
+      "name": "Egg tray and carton packing machine",
+      "queue_row": "| 72 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Egg tray and carton packing machine | Retail packaging |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 3560,
+          "dimensions_m": [
+            2.26,
+            0.792,
+            1.62
+          ]
+        },
+        "R0": {
+          "triangles": 1132,
+          "dimensions_m": [
+            2.26,
+            0.792,
+            1.62
+          ]
+        },
+        "R1": {
+          "triangles": 500,
+          "dimensions_m": [
+            2.26,
+            0.782,
+            1.62
+          ]
+        },
+        "R2": {
+          "triangles": 420,
+          "dimensions_m": [
+            2.26,
+            0.782,
+            1.62
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000066",
+      "name": "Poultry manure belt and scraper",
+      "queue_row": "| 73 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Poultry manure belt and scraper | Hygienic waste collection |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 2420,
+          "dimensions_m": [
+            2.645,
+            1.073,
+            0.667
+          ]
+        },
+        "R0": {
+          "triangles": 976,
+          "dimensions_m": [
+            2.645,
+            1.073,
+            0.667
+          ]
+        },
+        "R1": {
+          "triangles": 248,
+          "dimensions_m": [
+            2.645,
+            1.063,
+            0.667
+          ]
+        },
+        "R2": {
+          "triangles": 208,
+          "dimensions_m": [
+            2.645,
+            1.063,
+            0.667
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000067",
+      "name": "Poultry house ventilation fan",
+      "queue_row": "| 74 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Poultry house ventilation fan | Air quality and thermal comfort |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1828,
+          "dimensions_m": [
+            1.0,
+            0.531,
+            0.972
+          ]
+        },
+        "R0": {
+          "triangles": 996,
+          "dimensions_m": [
+            1.0,
+            0.531,
+            0.972
+          ]
+        },
+        "R1": {
+          "triangles": 432,
+          "dimensions_m": [
+            1.0,
+            0.531,
+            0.972
+          ]
+        },
+        "R2": {
+          "triangles": 296,
+          "dimensions_m": [
+            1.0,
+            0.531,
+            0.972
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000068",
+      "name": "Poultry barn environmental controller",
+      "queue_row": "| 75 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Poultry barn environmental controller | Temperature/humidity monitoring |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1372,
+          "dimensions_m": [
+            0.447,
+            0.214,
+            0.634
+          ]
+        },
+        "R0": {
+          "triangles": 572,
+          "dimensions_m": [
+            0.447,
+            0.214,
+            0.634
+          ]
+        },
+        "R1": {
+          "triangles": 172,
+          "dimensions_m": [
+            0.447,
+            0.214,
+            0.632
+          ]
+        },
+        "R2": {
+          "triangles": 140,
+          "dimensions_m": [
+            0.447,
+            0.214,
+            0.634
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000069",
+      "name": "Portable poultry weighing scale",
+      "queue_row": "| 76 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Portable poultry weighing scale | Growth and welfare monitoring |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1220,
+          "dimensions_m": [
+            0.55,
+            0.46,
+            0.665
+          ]
+        },
+        "R0": {
+          "triangles": 484,
+          "dimensions_m": [
+            0.55,
+            0.46,
+            0.665
+          ]
+        },
+        "R1": {
+          "triangles": 116,
+          "dimensions_m": [
+            0.55,
+            0.46,
+            0.665
+          ]
+        },
+        "R2": {
+          "triangles": 108,
+          "dimensions_m": [
+            0.55,
+            0.46,
+            0.665
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000070",
+      "name": "Poultry vaccination and examination kit",
+      "queue_row": "| 77 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Poultry vaccination and examination kit | Veterinary prevention and diagnosis |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 192,
+          "dimensions_m": [
+            0.59,
+            0.417,
+            0.353
+          ]
+        },
+        "R0": {
+          "triangles": 144,
+          "dimensions_m": [
+            0.59,
+            0.417,
+            0.353
+          ]
+        },
+        "R1": {
+          "triangles": 120,
+          "dimensions_m": [
+            0.59,
+            0.417,
+            0.35
+          ]
+        },
+        "R2": {
+          "triangles": 96,
+          "dimensions_m": [
+            0.59,
+            0.417,
+            0.353
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000071",
+      "name": "Humane bird transport crate",
+      "queue_row": "| 78 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Humane bird transport crate | Safe flock transport |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 324,
+          "dimensions_m": [
+            0.763,
+            0.483,
+            0.503
+          ]
+        },
+        "R0": {
+          "triangles": 324,
+          "dimensions_m": [
+            0.763,
+            0.483,
+            0.503
+          ]
+        },
+        "R1": {
+          "triangles": 276,
+          "dimensions_m": [
+            0.763,
+            0.483,
+            0.503
+          ]
+        },
+        "R2": {
+          "triangles": 276,
+          "dimensions_m": [
+            0.763,
+            0.483,
+            0.503
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000072",
+      "name": "Poultry fencing hand tool set",
+      "queue_row": "| 79 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Poultry fencing hand tool set | Fence and run maintenance |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 352,
+          "dimensions_m": [
+            0.47,
+            0.448,
+            0.427
+          ]
+        },
+        "R0": {
+          "triangles": 224,
+          "dimensions_m": [
+            0.47,
+            0.448,
+            0.427
+          ]
+        },
+        "R1": {
+          "triangles": 160,
+          "dimensions_m": [
+            0.47,
+            0.448,
+            0.427
+          ]
+        },
+        "R2": {
+          "triangles": 128,
+          "dimensions_m": [
+            0.47,
+            0.448,
+            0.427
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000073",
+      "name": "Feed scoop and measuring bucket",
+      "queue_row": "| 80 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Feed scoop and measuring bucket | Manual husbandry work |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 668,
+          "dimensions_m": [
+            0.817,
+            0.46,
+            0.483
+          ]
+        },
+        "R0": {
+          "triangles": 428,
+          "dimensions_m": [
+            0.817,
+            0.46,
+            0.483
+          ]
+        },
+        "R1": {
+          "triangles": 276,
+          "dimensions_m": [
+            0.814,
+            0.446,
+            0.481
+          ]
+        },
+        "R2": {
+          "triangles": 204,
+          "dimensions_m": [
+            0.817,
+            0.46,
+            0.483
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000074",
+      "name": "Poultry nest box module",
+      "queue_row": "| 81 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Machinery and farming tools | Poultry nest box module | Egg-laying space |",
+      "category": "Machinery and farming tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 888,
+          "dimensions_m": [
+            0.99,
+            0.66,
+            0.94
+          ]
+        },
+        "R0": {
+          "triangles": 408,
+          "dimensions_m": [
+            0.99,
+            0.66,
+            0.94
+          ]
+        },
+        "R1": {
+          "triangles": 264,
+          "dimensions_m": [
+            0.99,
+            0.66,
+            0.94
+          ]
+        },
+        "R2": {
+          "triangles": 216,
+          "dimensions_m": [
+            0.99,
+            0.66,
+            0.94
+          ]
+        }
+      }
+    }
+  ],
+  "blender_version": "4.3.2",
+  "material": "One shared vertex tint palette, zero external textures",
+  "proof": "Static exterior art; no operational mechanism, engineering dimensions, physics or gameplay"
+}

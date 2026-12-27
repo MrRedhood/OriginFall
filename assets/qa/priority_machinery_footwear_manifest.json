@@ -1,0 +1,808 @@
+{
+  "tag": "footwear",
+  "assets": [
+    {
+      "id": "PMC-000076",
+      "name": "Cobbler's wooden shoe last",
+      "queue_row": "| 91 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Cobbler's wooden shoe last | Shapes footwear |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 808,
+          "dimensions_m": [
+            0.216,
+            0.545,
+            0.325
+          ]
+        },
+        "R0": {
+          "triangles": 296,
+          "dimensions_m": [
+            0.216,
+            0.545,
+            0.325
+          ]
+        },
+        "R1": {
+          "triangles": 136,
+          "dimensions_m": [
+            0.216,
+            0.545,
+            0.325
+          ]
+        },
+        "R2": {
+          "triangles": 80,
+          "dimensions_m": [
+            0.187,
+            0.465,
+            0.325
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000077",
+      "name": "Leather cutting knife",
+      "queue_row": "| 92 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Leather cutting knife | Cuts uppers |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 176,
+          "dimensions_m": [
+            0.455,
+            0.17,
+            0.147
+          ]
+        },
+        "R0": {
+          "triangles": 112,
+          "dimensions_m": [
+            0.455,
+            0.17,
+            0.147
+          ]
+        },
+        "R1": {
+          "triangles": 80,
+          "dimensions_m": [
+            0.455,
+            0.17,
+            0.147
+          ]
+        },
+        "R2": {
+          "triangles": 64,
+          "dimensions_m": [
+            0.455,
+            0.17,
+            0.141
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000078",
+      "name": "Shoe awl and stitching needle",
+      "queue_row": "| 93 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Shoe awl and stitching needle | Hand-stitched assembly |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 528,
+          "dimensions_m": [
+            0.41,
+            0.268,
+            0.157
+          ]
+        },
+        "R0": {
+          "triangles": 336,
+          "dimensions_m": [
+            0.41,
+            0.268,
+            0.157
+          ]
+        },
+        "R1": {
+          "triangles": 240,
+          "dimensions_m": [
+            0.41,
+            0.268,
+            0.157
+          ]
+        },
+        "R2": {
+          "triangles": 184,
+          "dimensions_m": [
+            0.41,
+            0.26,
+            0.151
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000079",
+      "name": "Sole stitching bench machine",
+      "queue_row": "| 94 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Sole stitching bench machine | Shoe construction |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1800,
+          "dimensions_m": [
+            0.92,
+            0.62,
+            1.488
+          ]
+        },
+        "R0": {
+          "triangles": 840,
+          "dimensions_m": [
+            0.92,
+            0.62,
+            1.488
+          ]
+        },
+        "R1": {
+          "triangles": 360,
+          "dimensions_m": [
+            0.92,
+            0.62,
+            1.488
+          ]
+        },
+        "R2": {
+          "triangles": 284,
+          "dimensions_m": [
+            0.92,
+            0.62,
+            1.488
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000080",
+      "name": "Leather skiving machine",
+      "queue_row": "| 95 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Leather skiving machine | Thins leather edges |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1516,
+          "dimensions_m": [
+            1.16,
+            0.61,
+            1.21
+          ]
+        },
+        "R0": {
+          "triangles": 668,
+          "dimensions_m": [
+            1.16,
+            0.61,
+            1.21
+          ]
+        },
+        "R1": {
+          "triangles": 244,
+          "dimensions_m": [
+            1.16,
+            0.61,
+            1.21
+          ]
+        },
+        "R2": {
+          "triangles": 200,
+          "dimensions_m": [
+            1.16,
+            0.61,
+            1.21
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000081",
+      "name": "Footwear pattern cutting press",
+      "queue_row": "| 96 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Footwear pattern cutting press | Mass production |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1236,
+          "dimensions_m": [
+            1.37,
+            0.875,
+            1.545
+          ]
+        },
+        "R0": {
+          "triangles": 516,
+          "dimensions_m": [
+            1.37,
+            0.875,
+            1.545
+          ]
+        },
+        "R1": {
+          "triangles": 156,
+          "dimensions_m": [
+            1.37,
+            0.875,
+            1.545
+          ]
+        },
+        "R2": {
+          "triangles": 144,
+          "dimensions_m": [
+            1.37,
+            0.875,
+            1.545
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000082",
+      "name": "Shoe upper sewing machine",
+      "queue_row": "| 97 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Shoe upper sewing machine | Stitches uppers |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1756,
+          "dimensions_m": [
+            1.28,
+            0.63,
+            1.509
+          ]
+        },
+        "R0": {
+          "triangles": 812,
+          "dimensions_m": [
+            1.28,
+            0.63,
+            1.509
+          ]
+        },
+        "R1": {
+          "triangles": 340,
+          "dimensions_m": [
+            1.28,
+            0.63,
+            1.509
+          ]
+        },
+        "R2": {
+          "triangles": 272,
+          "dimensions_m": [
+            1.28,
+            0.63,
+            1.509
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000083",
+      "name": "Sole bonding and pressing machine",
+      "queue_row": "| 98 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Sole bonding and pressing machine | Attaches soles |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 2932,
+          "dimensions_m": [
+            1.25,
+            0.761,
+            1.57
+          ]
+        },
+        "R0": {
+          "triangles": 1124,
+          "dimensions_m": [
+            1.25,
+            0.761,
+            1.57
+          ]
+        },
+        "R1": {
+          "triangles": 412,
+          "dimensions_m": [
+            1.25,
+            0.761,
+            1.57
+          ]
+        },
+        "R2": {
+          "triangles": 284,
+          "dimensions_m": [
+            1.25,
+            0.761,
+            1.57
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000084",
+      "name": "Rubber sole vulcanizing press",
+      "queue_row": "| 99 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Rubber sole vulcanizing press | Cures rubber soles |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1248,
+          "dimensions_m": [
+            1.41,
+            0.858,
+            1.58
+          ]
+        },
+        "R0": {
+          "triangles": 528,
+          "dimensions_m": [
+            1.41,
+            0.858,
+            1.58
+          ]
+        },
+        "R1": {
+          "triangles": 168,
+          "dimensions_m": [
+            1.41,
+            0.849,
+            1.58
+          ]
+        },
+        "R2": {
+          "triangles": 168,
+          "dimensions_m": [
+            1.41,
+            0.849,
+            1.58
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000085",
+      "name": "Boot waterproof seam sealer",
+      "queue_row": "| 100 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Boot waterproof seam sealer | Waterproofing |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1748,
+          "dimensions_m": [
+            1.18,
+            0.768,
+            1.2
+          ]
+        },
+        "R0": {
+          "triangles": 820,
+          "dimensions_m": [
+            1.18,
+            0.768,
+            1.2
+          ]
+        },
+        "R1": {
+          "triangles": 236,
+          "dimensions_m": [
+            1.18,
+            0.762,
+            1.2
+          ]
+        },
+        "R2": {
+          "triangles": 192,
+          "dimensions_m": [
+            1.18,
+            0.762,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000086",
+      "name": "Leather dyeing and finishing station equipment",
+      "queue_row": "| 101 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Leather dyeing and finishing station equipment | Colors and finishes leather |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1704,
+          "dimensions_m": [
+            1.54,
+            0.892,
+            1.4
+          ]
+        },
+        "R0": {
+          "triangles": 792,
+          "dimensions_m": [
+            1.54,
+            0.892,
+            1.4
+          ]
+        },
+        "R1": {
+          "triangles": 336,
+          "dimensions_m": [
+            1.54,
+            0.882,
+            1.4
+          ]
+        },
+        "R2": {
+          "triangles": 288,
+          "dimensions_m": [
+            1.54,
+            0.866,
+            1.4
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000087",
+      "name": "Shoe size measuring gauge",
+      "queue_row": "| 102 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Shoe size measuring gauge | Fit and sizing |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 156,
+          "dimensions_m": [
+            0.53,
+            0.22,
+            0.143
+          ]
+        },
+        "R0": {
+          "triangles": 156,
+          "dimensions_m": [
+            0.53,
+            0.22,
+            0.143
+          ]
+        },
+        "R1": {
+          "triangles": 108,
+          "dimensions_m": [
+            0.53,
+            0.22,
+            0.143
+          ]
+        },
+        "R2": {
+          "triangles": 108,
+          "dimensions_m": [
+            0.53,
+            0.22,
+            0.143
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000088",
+      "name": "Cobbler repair bench",
+      "queue_row": "| 103 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Cobbler repair bench | Footwear repair |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 396,
+          "dimensions_m": [
+            1.36,
+            0.67,
+            1.22
+          ]
+        },
+        "R0": {
+          "triangles": 300,
+          "dimensions_m": [
+            1.36,
+            0.67,
+            1.22
+          ]
+        },
+        "R1": {
+          "triangles": 252,
+          "dimensions_m": [
+            1.36,
+            0.67,
+            1.22
+          ]
+        },
+        "R2": {
+          "triangles": 216,
+          "dimensions_m": [
+            1.36,
+            0.67,
+            1.22
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000089",
+      "name": "Boot drying rack",
+      "queue_row": "| 104 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Boot drying rack | Wet-weather care |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1632,
+          "dimensions_m": [
+            0.94,
+            0.48,
+            1.53
+          ]
+        },
+        "R0": {
+          "triangles": 672,
+          "dimensions_m": [
+            0.94,
+            0.48,
+            1.53
+          ]
+        },
+        "R1": {
+          "triangles": 384,
+          "dimensions_m": [
+            0.94,
+            0.48,
+            1.53
+          ]
+        },
+        "R2": {
+          "triangles": 288,
+          "dimensions_m": [
+            0.94,
+            0.48,
+            1.53
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000090",
+      "name": "Shoe cleaning and polishing stand",
+      "queue_row": "| 105 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Shoe cleaning and polishing stand | Maintenance |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 468,
+          "dimensions_m": [
+            0.57,
+            0.46,
+            0.91
+          ]
+        },
+        "R0": {
+          "triangles": 228,
+          "dimensions_m": [
+            0.57,
+            0.46,
+            0.91
+          ]
+        },
+        "R1": {
+          "triangles": 156,
+          "dimensions_m": [
+            0.57,
+            0.46,
+            0.91
+          ]
+        },
+        "R2": {
+          "triangles": 132,
+          "dimensions_m": [
+            0.57,
+            0.46,
+            0.91
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000091",
+      "name": "Footwear quality flex-test machine",
+      "queue_row": "| 106 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Footwear quality flex-test machine | Durability testing |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 2048,
+          "dimensions_m": [
+            0.82,
+            0.75,
+            1.36
+          ]
+        },
+        "R0": {
+          "triangles": 784,
+          "dimensions_m": [
+            0.82,
+            0.75,
+            1.36
+          ]
+        },
+        "R1": {
+          "triangles": 248,
+          "dimensions_m": [
+            0.82,
+            0.75,
+            1.36
+          ]
+        },
+        "R2": {
+          "triangles": 184,
+          "dimensions_m": [
+            0.82,
+            0.695,
+            1.36
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000092",
+      "name": "Orthopedic insole shaping machine",
+      "queue_row": "| 107 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Orthopedic insole shaping machine | Specialized fit |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1264,
+          "dimensions_m": [
+            1.05,
+            0.74,
+            1.515
+          ]
+        },
+        "R0": {
+          "triangles": 512,
+          "dimensions_m": [
+            1.05,
+            0.74,
+            1.515
+          ]
+        },
+        "R1": {
+          "triangles": 136,
+          "dimensions_m": [
+            1.05,
+            0.74,
+            1.515
+          ]
+        },
+        "R2": {
+          "triangles": 128,
+          "dimensions_m": [
+            1.05,
+            0.74,
+            1.515
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000093",
+      "name": "Protective boot impact tester",
+      "queue_row": "| 108 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Protective boot impact tester | Safety certification |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1312,
+          "dimensions_m": [
+            0.81,
+            0.691,
+            2.045
+          ]
+        },
+        "R0": {
+          "triangles": 560,
+          "dimensions_m": [
+            0.81,
+            0.691,
+            2.045
+          ]
+        },
+        "R1": {
+          "triangles": 184,
+          "dimensions_m": [
+            0.81,
+            0.682,
+            2.045
+          ]
+        },
+        "R2": {
+          "triangles": 176,
+          "dimensions_m": [
+            0.81,
+            0.682,
+            2.045
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000094",
+      "name": "Textile shoe knitting machine",
+      "queue_row": "| 109 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Textile shoe knitting machine | Knitted uppers |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 2300,
+          "dimensions_m": [
+            1.75,
+            0.76,
+            1.578
+          ]
+        },
+        "R0": {
+          "triangles": 1132,
+          "dimensions_m": [
+            1.75,
+            0.76,
+            1.578
+          ]
+        },
+        "R1": {
+          "triangles": 548,
+          "dimensions_m": [
+            1.75,
+            0.751,
+            1.578
+          ]
+        },
+        "R2": {
+          "triangles": 420,
+          "dimensions_m": [
+            1.75,
+            0.751,
+            1.578
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000095",
+      "name": "Footwear recycling shredder",
+      "queue_row": "| 110 | \u2b1c Check earlier queue and completed primary before creation | Workshops machinery and tools | Footwear recycling shredder | Material recovery |",
+      "category": "Workshops machinery and tools",
+      "lods": {
+        "MASTER": {
+          "triangles": 1748,
+          "dimensions_m": [
+            1.124,
+            0.964,
+            1.24
+          ]
+        },
+        "R0": {
+          "triangles": 836,
+          "dimensions_m": [
+            1.124,
+            0.964,
+            1.24
+          ]
+        },
+        "R1": {
+          "triangles": 260,
+          "dimensions_m": [
+            1.124,
+            0.964,
+            1.24
+          ]
+        },
+        "R2": {
+          "triangles": 236,
+          "dimensions_m": [
+            1.124,
+            0.964,
+            1.24
+          ]
+        }
+      }
+    }
+  ],
+  "blender_version": "4.3.2",
+  "material": "One shared vertex tint palette, zero external textures",
+  "proof": "Static exterior art; no operational mechanism, engineering dimensions, physics or gameplay"
+}
