@@ -937,3 +937,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority medical and utility props 008: [docs/assets/priority_machinery_status_008.md](docs/assets/priority_machinery_status_008.md) (new priority queue, 11 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority wearable and packing supplements 010: [docs/assets/priority_wearables_status_010.md](docs/assets/priority_wearables_status_010.md) (new priority queue, 10 verified primaries). Use named IDs independently and load only the required LOD.

@@ -1,0 +1,89 @@
+{
+  "batch": "081_087_extra",
+  "asset_count": 2,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000081",
+      "row": 81,
+      "name": "Cork footbed sheet",
+      "category": "Materials and components",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1424,
+            "verts": 714,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 568,
+            "verts": 286,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 220,
+            "verts": 112,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 76,
+            "verts": 40,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000087",
+      "row": 87,
+      "name": "Industrial adhesive container",
+      "category": "Materials and components",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 540,
+            "verts": 312,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 342,
+            "verts": 201,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 220,
+            "verts": 132,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 124,
+            "verts": 78,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "26fe86ac50e29fc6094e7f86996692a08d59465cdb86f74938ceef90356b0bcc",
+  "glb_sha256": "d3c8659fdd385a687f16eb31ab5cb6b7ed0499ea5c839a3e82e62652cc89496c"
+}

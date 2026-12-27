@@ -1054,17 +1054,10 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | 46 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Angora goat husbandry pen | Mohair collection |
 | 47 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Alpaca husbandry paddock | Alpaca fibre collection |
 | 48 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Silkworm breeding and cocoon rearing house | Cocoon production with feed and disease management |
-| 74 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Silk saree product display | Luxury clothing and trade |
-| 75 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Silk scarf and shawl inventory | Apparel and gifting |
-| 76 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Cotton garment bundle | Everyday clothing stock |
 | 77 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Linen fabric roll | Lightweight textile input |
-| 78 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Wool blanket bundle | Cold climate shelter |
-| 79 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Jute sack bundle | Grain and commodity packaging |
-| 80 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Coir floor mat | Household use |
 | 81 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Sisal rope coil | Transport and construction |
 | 82 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Canvas tent fabric roll | Shelters and caravans |
 | 83 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Sailcloth fabric roll | Watercraft rigging |
-| 84 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Medical gauze roll | Healthcare consumable |
 | 85 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Protective aramid vest textile panel | Advanced safety gear |
 | 86 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Geotextile erosion-control roll | Road and embankment engineering |
 | 91 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Textile wholesale warehouse | Bulk storage and shipping |
@@ -1151,13 +1144,8 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 
 | # | Status | Category | Proposed asset or resource | Usage |
 |---:|---|---|---|---|
-| 23 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Combat boots | Combat and rough terrain |
-| 37 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Chemical-resistant industrial boots | Industrial spill protection |
-| 44 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Compression work socks | Long-shift comfort |
 | 56 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Silk saree wearable | Indian luxury dress |
 | 73 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Suede leather sheet | Soft footwear uppers |
-| 81 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Cork footbed sheet | Light cushioning |
-| 87 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Industrial adhesive container | Bonding and repair |
 | 112 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Footwear merchant stall | Sells sandals and shoes |
 | 114 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Bootmaker's workshop exterior | Makes specialized boots |
 
@@ -2302,3 +2290,23 @@ Latest checked primary count: **3278**. These checked rows are no longer in the 
 | ✅ Reuse | Poultry egg collection and grading equipment | PMC-000063 + FOD-000053 | Checked egg collection conveyor and egg washing/grading station cover separate exterior components; no duplicate new primary. |
 
 Latest checked primary count: **3289**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority wearable and packing supplements 010
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Compression work socks | WEA-000044 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | Cork footbed sheet | WEA-000081 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | Industrial adhesive container | WEA-000087 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | Silk saree product display | WEA-000101 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | Silk scarf and shawl inventory | WEA-000102 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | Cotton garment bundle | WEA-000103 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | Wool blanket bundle | WEA-000104 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | Jute sack bundle | WEA-000105 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | Coir floor mat | WEA-000106 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | Medical gauze roll | WEA-000107 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ Reuse | Combat boots | WEA-000022 | Existing rugged laced marching boot silhouette; no protective performance or combat simulation claim. |
+| ✅ Reuse | Chemical-resistant industrial boots | WEA-000011 | Existing sealed tall rubber boot silhouette; material-specific protection and safety unverified. |
+
+Latest checked primary count: **3299**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

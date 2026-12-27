@@ -1,0 +1,69 @@
+{
+  "batch": "044_extra",
+  "asset_count": 1,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000044",
+      "row": 44,
+      "name": "Compression work socks",
+      "category": "Other wearable clothing and accessories",
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 768,
+            "verts": 402,
+            "preview_offset_x_m": -0.059
+          },
+          "R": {
+            "triangles": 768,
+            "verts": 402,
+            "preview_offset_x_m": 0.059
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 444,
+            "verts": 234,
+            "preview_offset_x_m": -0.059
+          },
+          "R": {
+            "triangles": 444,
+            "verts": 234,
+            "preview_offset_x_m": 0.059
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 144,
+            "verts": 110,
+            "preview_offset_x_m": -0.059
+          },
+          "R": {
+            "triangles": 144,
+            "verts": 110,
+            "preview_offset_x_m": 0.059
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 96,
+            "verts": 74,
+            "preview_offset_x_m": -0.059
+          },
+          "R": {
+            "triangles": 96,
+            "verts": 74,
+            "preview_offset_x_m": 0.059
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "265e76bf427a26abac9d383b0923282a870bc0dfb5af6b79077d6ac6bcae38ee",
+  "glb_sha256": "747acd69555be928c0902ae3b83234b115ac84ffe2af0ef5b77093ea5f432385"
+}

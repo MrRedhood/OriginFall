@@ -1,0 +1,289 @@
+{
+  "batch": "101_107",
+  "asset_count": 7,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000101",
+      "row": 101,
+      "name": "Silk saree product display",
+      "category": "Textile products and markets",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 546,
+            "verts": 290,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 366,
+            "verts": 200,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 234,
+            "verts": 130,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 114,
+            "verts": 68,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000102",
+      "row": 102,
+      "name": "Silk scarf and shawl inventory",
+      "category": "Textile products and markets",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 448,
+            "verts": 230,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 288,
+            "verts": 150,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 192,
+            "verts": 102,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 128,
+            "verts": 70,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000103",
+      "row": 103,
+      "name": "Cotton garment bundle",
+      "category": "Textile products and markets",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 604,
+            "verts": 316,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 414,
+            "verts": 221,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 280,
+            "verts": 152,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 150,
+            "verts": 85,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000104",
+      "row": 104,
+      "name": "Wool blanket bundle",
+      "category": "Textile products and markets",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 224,
+            "verts": 170,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 110,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 96,
+            "verts": 74,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 64,
+            "verts": 50,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000105",
+      "row": 105,
+      "name": "Jute sack bundle",
+      "category": "Textile products and markets",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1176,
+            "verts": 678,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 756,
+            "verts": 438,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 432,
+            "verts": 258,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 240,
+            "verts": 126,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000106",
+      "row": 106,
+      "name": "Coir floor mat",
+      "category": "Textile products and markets",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 480,
+            "verts": 268,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 300,
+            "verts": 168,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 72,
+            "verts": 38,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 48,
+            "verts": 26,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000107",
+      "row": 107,
+      "name": "Medical gauze roll",
+      "category": "Textile products and markets",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 628,
+            "verts": 400,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 408,
+            "verts": 260,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 204,
+            "verts": 104,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 140,
+            "verts": 72,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "58136c0e797f583f56dca66b8b75a18cecebcb39dc1f254c3a898e342f8df8aa",
+  "glb_sha256": "e07e1565cf0965d38944fbaf72d6b5f437c759a0f1998a2c4a24fccebc8ac0e6"
+}

@@ -1,0 +1,147 @@
+{
+  "asset_count": 2,
+  "meshes": [
+    {
+      "node": "WEA-000081_R0_MAIN",
+      "triangles": 568,
+      "vertices": 286,
+      "degenerate": 0,
+      "geometry_sha256": "49d0179f6c0b69c8fcb1f6842715aa0ecaecc0220ade20aa074783a1f4e57670",
+      "aabb_m": [
+        [
+          -0.18000000715255737,
+          0.18000000715255737
+        ],
+        [
+          0.0,
+          0.041999999433755875
+        ],
+        [
+          -0.2199999988079071,
+          0.2199999988079071
+        ]
+      ]
+    },
+    {
+      "node": "WEA-000081_R1_MAIN",
+      "triangles": 220,
+      "vertices": 112,
+      "degenerate": 0,
+      "geometry_sha256": "093618832e407422610fdf468ade9a717707f864337bd9cbd46fbfa00e2cef59",
+      "aabb_m": [
+        [
+          -0.18000000715255737,
+          0.18000000715255737
+        ],
+        [
+          0.0,
+          0.041999999433755875
+        ],
+        [
+          -0.2199999988079071,
+          0.2199999988079071
+        ]
+      ]
+    },
+    {
+      "node": "WEA-000081_R2_MAIN",
+      "triangles": 76,
+      "vertices": 40,
+      "degenerate": 0,
+      "geometry_sha256": "018414f7ccc4bbca3829ba285cc3b280089a47282a8d72c17d41f1ef77d37eb8",
+      "aabb_m": [
+        [
+          -0.18000000715255737,
+          0.18000000715255737
+        ],
+        [
+          0.0,
+          0.041999999433755875
+        ],
+        [
+          -0.2199999988079071,
+          0.2199999988079071
+        ]
+      ]
+    },
+    {
+      "node": "WEA-000087_R0_MAIN",
+      "triangles": 342,
+      "vertices": 201,
+      "degenerate": 0,
+      "geometry_sha256": "d68818a9609a37d51326e9f7bd09e601be3eba66391cc901ae7440bb93c91308",
+      "aabb_m": [
+        [
+          -0.0755549967288971,
+          0.0755549967288971
+        ],
+        [
+          0.0,
+          0.23880422115325928
+        ],
+        [
+          -0.07599999755620956,
+          0.0755549967288971
+        ]
+      ]
+    },
+    {
+      "node": "WEA-000087_R1_MAIN",
+      "triangles": 220,
+      "vertices": 132,
+      "degenerate": 0,
+      "geometry_sha256": "7e68297991c3f120307b6c45951d05a8d21cf12eef36fbe0597db6496112f10c",
+      "aabb_m": [
+        [
+          -0.0755549967288971,
+          0.0755549967288971
+        ],
+        [
+          0.0,
+          0.23899999260902405
+        ],
+        [
+          -0.07599999755620956,
+          0.0755549967288971
+        ]
+      ]
+    },
+    {
+      "node": "WEA-000087_R2_MAIN",
+      "triangles": 124,
+      "vertices": 78,
+      "degenerate": 0,
+      "geometry_sha256": "af8a0489f1bbd65b755a0866b8665e508edfc0d2afde3777a60dd4a9879adf49",
+      "aabb_m": [
+        [
+          -0.0755549967288971,
+          0.0755549967288971
+        ],
+        [
+          0.0,
+          0.18000000715255737
+        ],
+        [
+          -0.07599999755620956,
+          0.0755549967288971
+        ]
+      ]
+    }
+  ],
+  "unique_geometry": 6,
+  "material_count": 1,
+  "texture_bytes": 0,
+  "godot_version": "4.8.stable.official.6b1d9928d",
+  "godot_import_exact": {
+    "WEA-000081_R0_MAIN": 568,
+    "WEA-000081_R1_MAIN": 220,
+    "WEA-000081_R2_MAIN": 76,
+    "WEA-000087_R0_MAIN": 342,
+    "WEA-000087_R1_MAIN": 220,
+    "WEA-000087_R2_MAIN": 124
+  },
+  "blender_reopened_meshes": 8,
+  "bytes": 46196,
+  "sha256": "d3c8659fdd385a687f16eb31ab5cb6b7ed0499ea5c839a3e82e62652cc89496c",
+  "limitations": "Art-only; fit, attachment, protection, physical-phone FPS unverified."
+}

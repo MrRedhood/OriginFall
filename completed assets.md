@@ -26,14 +26,14 @@
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
 | Machinery and tools | 97 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
-| Apparel and components | 45 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+| Apparel and components | 55 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 296 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
 | Animals and wildlife – priority additions | 42 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
-| **TOTAL** | **3289** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3299** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3561,3 +3561,19 @@
 | ✅ | PMC-000146 | Power-line pole and underground junction | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
 | ✅ | PMC-000147 | District battery and microgrid cabinet | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
 | ✅ | PMC-000148 | Household waste collection point | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+
+
+### Priority wearable and packing supplements 010 — 10 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | WEA-000044 | Compression work socks | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | WEA-000081 | Cork footbed sheet | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | WEA-000087 | Industrial adhesive container | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | WEA-000101 | Silk saree product display | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | WEA-000102 | Silk scarf and shawl inventory | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | WEA-000103 | Cotton garment bundle | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | WEA-000104 | Wool blanket bundle | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | WEA-000105 | Jute sack bundle | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | WEA-000106 | Coir floor mat | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| ✅ | WEA-000107 | Medical gauze roll | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
