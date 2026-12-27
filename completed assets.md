@@ -19,7 +19,7 @@
 | Lighting | 62 | [lighting_status.md](docs/assets/lighting_status.md) |
 | Vehicles | 128 | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
-| Terrain & landscapes | 5 | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
+| Terrain & landscapes | 20 | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
 | Transport equipment | 26 | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
 | Priority buildings | 204 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
@@ -36,7 +36,7 @@
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
 | Edible resource stocks | 103 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
 | Raw minerals and construction stocks | 83 | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
-| **TOTAL** | **3795** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3810** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4206,3 +4206,24 @@
 | ✅ | PRS-000198 | Asphalt mix stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
 | ✅ | PRS-000199 | Plywood sheet stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
 | ✅ | PRS-000200 | Mineral wool insulation batt stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+
+
+### Legacy priority natural landscape exteriors 014 — 15 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | TRN-000006 | Alluvial floodplain delta terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000007 | Loess erosion bluff terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000008 | Glacial moraine terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000009 | River placer sandbar terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000010 | Volcanic black-sand coast terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000011 | Carbonate coral-sand shoreline terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000012 | Desert dune field terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000013 | Volcanic ash and lava field terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000014 | Limestone cave karst entrance exterior | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000015 | Volcanic lava-tube entrance exterior | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000016 | Granite mountain ridge terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000017 | Layered sedimentary basin terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000018 | Natural salt-flat terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000019 | Natural meteorite impact crater terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+| ✅ | TRN-000020 | Desert oasis terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |

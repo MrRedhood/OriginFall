@@ -1,0 +1,436 @@
+{
+  "asset_count": 15,
+  "assets": [
+    {
+      "name": "Alluvial floodplain delta terrain",
+      "old_id": "alluvial_silt",
+      "source": "docs/resource_catalog_batch_003.md",
+      "source_name": "Alluvial silt",
+      "use": "Irrigation embankments and soil amendment; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition.",
+      "why_missing": "branching sediment bars and low silt floodplain distinct from stream junction; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 84 | \u2b1c Review/create | Geology, raw materials & terrain | Alluvial floodplain delta terrain | alluvial_silt | docs/resource_catalog_batch_003.md \u2014 Alluvial silt | Irrigation embankments and soil amendment; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition. | branching sediment bars and low silt floodplain distinct from stream junction; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form. |",
+      "id": "TRN-000006",
+      "number": 0,
+      "lod_triangles": {
+        "MASTER": 4608,
+        "R0": 1152,
+        "R1": 288,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Loess erosion bluff terrain",
+      "old_id": "loess_sediment",
+      "source": "docs/resource_catalog_batch_003.md",
+      "source_name": "Loess sediment",
+      "use": "Earth construction and soil; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition.",
+      "why_missing": "windblown sediment bluff with characteristic rounded erosion channels; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 85 | \u2b1c Review/create | Geology, raw materials & terrain | Loess erosion bluff terrain | loess_sediment | docs/resource_catalog_batch_003.md \u2014 Loess sediment | Earth construction and soil; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition. | windblown sediment bluff with characteristic rounded erosion channels; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form. |",
+      "id": "TRN-000007",
+      "number": 1,
+      "lod_triangles": {
+        "MASTER": 7728,
+        "R0": 1728,
+        "R1": 432,
+        "R2": 144
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Glacial moraine terrain",
+      "old_id": "glacial_till",
+      "source": "docs/resource_catalog_batch_003.md",
+      "source_name": "Glacial till",
+      "use": "Aggregate and earthworks; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition.",
+      "why_missing": "undulating glacial debris ridge and boulder moraine; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 86 | \u2b1c Review/create | Geology, raw materials & terrain | Glacial moraine terrain | glacial_till | docs/resource_catalog_batch_003.md \u2014 Glacial till | Aggregate and earthworks; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition. | undulating glacial debris ridge and boulder moraine; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form. |",
+      "id": "TRN-000008",
+      "number": 2,
+      "lod_triangles": {
+        "MASTER": 7728,
+        "R0": 1728,
+        "R1": 432,
+        "R2": 144
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "River placer sandbar terrain",
+      "old_id": "quartz_river_sand",
+      "source": "docs/resource_catalog_batch_003.md",
+      "source_name": "Quartz river sand",
+      "use": "Glass and mortar; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition.",
+      "why_missing": "exposed depositional river point bar and heavy mineral sediment stripe; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 87 | \u2b1c Review/create | Geology, raw materials & terrain | River placer sandbar terrain | quartz_river_sand | docs/resource_catalog_batch_003.md \u2014 Quartz river sand | Glass and mortar; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition. | exposed depositional river point bar and heavy mineral sediment stripe; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form. |",
+      "id": "TRN-000009",
+      "number": 3,
+      "lod_triangles": {
+        "MASTER": 4608,
+        "R0": 1152,
+        "R1": 288,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Volcanic black-sand coast terrain",
+      "old_id": "basaltic_sand",
+      "source": "docs/resource_catalog_batch_003.md",
+      "source_name": "Basaltic sand",
+      "use": "Aggregate; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition.",
+      "why_missing": "dark coarse volcanic shoreline wave-cut art; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 88 | \u2b1c Review/create | Geology, raw materials & terrain | Volcanic black-sand coast terrain | basaltic_sand | docs/resource_catalog_batch_003.md \u2014 Basaltic sand | Aggregate; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition. | dark coarse volcanic shoreline wave-cut art; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form. |",
+      "id": "TRN-000010",
+      "number": 4,
+      "lod_triangles": {
+        "MASTER": 7728,
+        "R0": 1728,
+        "R1": 432,
+        "R2": 144
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Carbonate coral-sand shoreline terrain",
+      "old_id": "coral_sand",
+      "source": "docs/resource_catalog_batch_003.md",
+      "source_name": "Coral sand",
+      "use": "Lime-rich aggregate; habitat-sensitive; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition.",
+      "why_missing": "pale carbonate sand shore reefs as terrain only; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 89 | \u2b1c Review/create | Geology, raw materials & terrain | Carbonate coral-sand shoreline terrain | coral_sand | docs/resource_catalog_batch_003.md \u2014 Coral sand | Lime-rich aggregate; habitat-sensitive; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition. | pale carbonate sand shore reefs as terrain only; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form. |",
+      "id": "TRN-000011",
+      "number": 5,
+      "lod_triangles": {
+        "MASTER": 6288,
+        "R0": 1488,
+        "R1": 384,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Desert dune field terrain",
+      "old_id": "dune_sand",
+      "source": "docs/resource_catalog_batch_003.md",
+      "source_name": "Dune sand",
+      "use": "Aggregate where grain shape permits; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition.",
+      "why_missing": "wind-shaped crescent sand ridges and traversability; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 90 | \u2b1c Review/create | Geology, raw materials & terrain | Desert dune field terrain | dune_sand | docs/resource_catalog_batch_003.md \u2014 Dune sand | Aggregate where grain shape permits; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition. | wind-shaped crescent sand ridges and traversability; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form. |",
+      "id": "TRN-000012",
+      "number": 6,
+      "lod_triangles": {
+        "MASTER": 4608,
+        "R0": 1152,
+        "R1": 288,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Volcanic ash and lava field terrain",
+      "old_id": "volcanic_ash",
+      "source": "docs/resource_catalog_batch_003.md",
+      "source_name": "Volcanic ash",
+      "use": "Pozzolanic binder; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition.",
+      "why_missing": "dark volcanic flow relief and ash deposits; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form.",
+      "queue_row": "| 91 | \u2b1c Review/create | Geology, raw materials & terrain | Volcanic ash and lava field terrain | volcanic_ash | docs/resource_catalog_batch_003.md \u2014 Volcanic ash | Pozzolanic binder; named natural ground/terrain visual for extraction and settlement siting follows this original resource definition. | dark volcanic flow relief and ash deposits; terrain surface module rather than existing generic terrain or terrain-associated building models. Existing completed register has no checked primary for this named stock form. |",
+      "id": "TRN-000013",
+      "number": 7,
+      "lod_triangles": {
+        "MASTER": 7728,
+        "R0": 1728,
+        "R1": 432,
+        "R2": 144
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Limestone cave karst entrance exterior",
+      "old_id": "Limestone cave",
+      "source": "docs/resource_ecosystem.md",
+      "source_name": "Limestone cave",
+      "use": "Natural exploration, geology and settlement-siting visual terrain module for the specific source formation.",
+      "why_missing": "Karst sinkhole entrance, sealed dark recess, no interior. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules.",
+      "queue_row": "| 92 | \u2b1c Review/create | Geology, raw materials & terrain | Limestone cave karst entrance exterior | Limestone cave | docs/resource_ecosystem.md \u2014 Limestone cave | Natural exploration, geology and settlement-siting visual terrain module for the specific source formation. | Karst sinkhole entrance, sealed dark recess, no interior. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules. |",
+      "id": "TRN-000014",
+      "number": 8,
+      "lod_triangles": {
+        "MASTER": 6111,
+        "R0": 1575,
+        "R1": 459,
+        "R2": 186
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Volcanic lava-tube entrance exterior",
+      "old_id": "Volcanic cave",
+      "source": "docs/resource_ecosystem.md",
+      "source_name": "Volcanic cave",
+      "use": "Natural exploration, geology and settlement-siting visual terrain module for the specific source formation.",
+      "why_missing": "Basaltic exterior portal and lava flow texture; no indoor tunnel. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules.",
+      "queue_row": "| 93 | \u2b1c Review/create | Geology, raw materials & terrain | Volcanic lava-tube entrance exterior | Volcanic cave | docs/resource_ecosystem.md \u2014 Volcanic cave | Natural exploration, geology and settlement-siting visual terrain module for the specific source formation. | Basaltic exterior portal and lava flow texture; no indoor tunnel. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules. |",
+      "id": "TRN-000015",
+      "number": 9,
+      "lod_triangles": {
+        "MASTER": 6111,
+        "R0": 1575,
+        "R1": 459,
+        "R2": 186
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Granite mountain ridge terrain",
+      "old_id": "Granite mountain",
+      "source": "docs/resource_ecosystem.md",
+      "source_name": "Granite mountain",
+      "use": "Natural exploration, geology and settlement-siting visual terrain module for the specific source formation.",
+      "why_missing": "Broad rock ridge with weathered granitic outcrops. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules.",
+      "queue_row": "| 94 | \u2b1c Review/create | Geology, raw materials & terrain | Granite mountain ridge terrain | Granite mountain | docs/resource_ecosystem.md \u2014 Granite mountain | Natural exploration, geology and settlement-siting visual terrain module for the specific source formation. | Broad rock ridge with weathered granitic outcrops. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules. |",
+      "id": "TRN-000016",
+      "number": 10,
+      "lod_triangles": {
+        "MASTER": 7728,
+        "R0": 1728,
+        "R1": 432,
+        "R2": 144
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Layered sedimentary basin terrain",
+      "old_id": "Sedimentary basin",
+      "source": "docs/resource_ecosystem.md",
+      "source_name": "Sedimentary basin",
+      "use": "Natural exploration, geology and settlement-siting visual terrain module for the specific source formation.",
+      "why_missing": "Layered exposed sediment escarpment and basin distinct from mining site. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules.",
+      "queue_row": "| 95 | \u2b1c Review/create | Geology, raw materials & terrain | Layered sedimentary basin terrain | Sedimentary basin | docs/resource_ecosystem.md \u2014 Sedimentary basin | Natural exploration, geology and settlement-siting visual terrain module for the specific source formation. | Layered exposed sediment escarpment and basin distinct from mining site. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules. |",
+      "id": "TRN-000017",
+      "number": 11,
+      "lod_triangles": {
+        "MASTER": 7728,
+        "R0": 1728,
+        "R1": 432,
+        "R2": 144
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Natural salt-flat terrain",
+      "old_id": "Salt flat",
+      "source": "docs/resource_ecosystem.md",
+      "source_name": "Salt flat",
+      "use": "Natural exploration, geology and settlement-siting visual terrain module for the specific source formation.",
+      "why_missing": "Natural patterned salt crust, not constructed ponds. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules.",
+      "queue_row": "| 96 | \u2b1c Review/create | Geology, raw materials & terrain | Natural salt-flat terrain | Salt flat | docs/resource_ecosystem.md \u2014 Salt flat | Natural exploration, geology and settlement-siting visual terrain module for the specific source formation. | Natural patterned salt crust, not constructed ponds. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules. |",
+      "id": "TRN-000018",
+      "number": 12,
+      "lod_triangles": {
+        "MASTER": 4608,
+        "R0": 1152,
+        "R1": 288,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Natural meteorite impact crater terrain",
+      "old_id": "Meteorite crater",
+      "source": "docs/resource_ecosystem.md",
+      "source_name": "Meteorite crater",
+      "use": "Natural exploration, geology and settlement-siting visual terrain module for the specific source formation.",
+      "why_missing": "Unmodified crater bowl and ejecta ring, distinct from Aetherite mine. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules.",
+      "queue_row": "| 97 | \u2b1c Review/create | Geology, raw materials & terrain | Natural meteorite impact crater terrain | Meteorite crater | docs/resource_ecosystem.md \u2014 Meteorite crater | Natural exploration, geology and settlement-siting visual terrain module for the specific source formation. | Unmodified crater bowl and ejecta ring, distinct from Aetherite mine. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules. |",
+      "id": "TRN-000019",
+      "number": 13,
+      "lod_triangles": {
+        "MASTER": 7728,
+        "R0": 1728,
+        "R1": 432,
+        "R2": 144
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    },
+    {
+      "name": "Desert oasis terrain",
+      "old_id": "Desert",
+      "source": "plan.md",
+      "source_name": "Desert",
+      "use": "Natural exploration, geology and settlement-siting visual terrain module for the specific source formation.",
+      "why_missing": "Distinct natural wet oasis depression and arid surrounding ground, no residential buildings. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules.",
+      "queue_row": "| 98 | \u2b1c Review/create | Geology, raw materials & terrain | Desert oasis terrain | Desert | plan.md \u2014 Desert | Natural exploration, geology and settlement-siting visual terrain module for the specific source formation. | Distinct natural wet oasis depression and arid surrounding ground, no residential buildings. Not a checked standalone terrain primary in the 3432 inventory; existing related assets are buildings, excavation sites or specialized modules. |",
+      "id": "TRN-000020",
+      "number": 14,
+      "lod_triangles": {
+        "MASTER": 4744,
+        "R0": 1224,
+        "R1": 328,
+        "R2": 92
+      },
+      "material_count": 1,
+      "placement": "Independently addressable art stock or outdoor terrain; collision, exact resource quantity, functional integration and physical Android FPS not verified."
+    }
+  ],
+  "shared_material": "vertex palette; no runtime textures",
+  "blender": "4.3.2",
+  "godot_version": "4.8.stable Compatibility headless",
+  "actual_godot_import_meshes": {
+    "TRN-000006_R0": 1152,
+    "TRN-000006_R1": 288,
+    "TRN-000006_R2": 72,
+    "TRN-000007_R0": 1728,
+    "TRN-000007_R1": 432,
+    "TRN-000007_R2": 144,
+    "TRN-000008_R0": 1728,
+    "TRN-000008_R1": 432,
+    "TRN-000008_R2": 144,
+    "TRN-000009_R0": 1152,
+    "TRN-000009_R1": 288,
+    "TRN-000009_R2": 72,
+    "TRN-000010_R0": 1728,
+    "TRN-000010_R1": 432,
+    "TRN-000010_R2": 144,
+    "TRN-000011_R0": 1488,
+    "TRN-000011_R1": 384,
+    "TRN-000011_R2": 120,
+    "TRN-000012_R0": 1152,
+    "TRN-000012_R1": 288,
+    "TRN-000012_R2": 72,
+    "TRN-000013_R0": 1728,
+    "TRN-000013_R1": 432,
+    "TRN-000013_R2": 144,
+    "TRN-000014_R0": 1575,
+    "TRN-000014_R1": 459,
+    "TRN-000014_R2": 186,
+    "TRN-000015_R0": 1575,
+    "TRN-000015_R1": 459,
+    "TRN-000015_R2": 186,
+    "TRN-000016_R0": 1728,
+    "TRN-000016_R1": 432,
+    "TRN-000016_R2": 144,
+    "TRN-000017_R0": 1728,
+    "TRN-000017_R1": 432,
+    "TRN-000017_R2": 144,
+    "TRN-000018_R0": 1152,
+    "TRN-000018_R1": 288,
+    "TRN-000018_R2": 72,
+    "TRN-000019_R0": 1728,
+    "TRN-000019_R1": 432,
+    "TRN-000019_R2": 144,
+    "TRN-000020_R0": 1224,
+    "TRN-000020_R1": 328,
+    "TRN-000020_R2": 92
+  },
+  "source_meshes": 60,
+  "visual_review": "All 15 actual R0 renders inspected. Natural exterior only; caves have opaque sealed entrances. Terrain tiles are authored visual modules, not yet seam-connected or gameplay collision surfaces. No extraction gameplay or measured Android FPS.",
+  "geometry_report": "geometry.json; 1e-16 m^4 squared-cross tolerance for small resource geometry",
+  "icons_atlas": {
+    "TRN-000006": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "TRN-000007": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "TRN-000008": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "TRN-000009": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "TRN-000010": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "TRN-000011": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "TRN-000012": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "TRN-000013": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "TRN-000014": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "TRN-000015": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "TRN-000016": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "TRN-000017": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "TRN-000018": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "TRN-000019": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "TRN-000020": [
+      512,
+      256,
+      128,
+      128
+    ]
+  },
+  "physical_android_fps": "not measured"
+}

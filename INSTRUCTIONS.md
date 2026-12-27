@@ -1003,3 +1003,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Legacy priority mineral, sediment and construction stocks 010–013: [docs/assets/legacy_priority_resources_010_013.md](docs/assets/legacy_priority_resources_010_013.md) (new priority queue, 83 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Legacy priority natural landscape exteriors 014: [docs/assets/legacy_priority_terrain_014.md](docs/assets/legacy_priority_terrain_014.md) (new priority queue, 15 verified primaries). Use named IDs independently and load only the required LOD.
