@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Sugarcane field crop",
+    "queue_row": "| 2 | Crops and seed stocks | Sugarcane field crop | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "id": "PLT-000135",
+    "proof": "Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary."
+  },
+  {
+    "name": "Chili pepper seed stock",
+    "queue_row": "| 21 | Crops and seed stocks | Chili pepper seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "id": "PRS-000037",
+    "proof": "Shared visually equivalent planting seed stock representation at gameplay camera scale; distinct crop IDs/seed stats remain separate, no duplicate primary counted."
+  },
+  {
+    "name": "Eggplant seed stock",
+    "queue_row": "| 22 | Crops and seed stocks | Eggplant seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "id": "PRS-000037",
+    "proof": "Shared visually equivalent planting seed stock representation at gameplay camera scale; distinct crop IDs/seed stats remain separate, no duplicate primary counted."
+  },
+  {
+    "name": "Cabbage seed stock",
+    "queue_row": "| 24 | Crops and seed stocks | Cabbage seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "id": "PRS-000029",
+    "proof": "Shared visually equivalent planting seed stock representation at gameplay camera scale; distinct crop IDs/seed stats remain separate, no duplicate primary counted."
+  },
+  {
+    "name": "Cauliflower seed stock",
+    "queue_row": "| 25 | Crops and seed stocks | Cauliflower seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "id": "PRS-000029",
+    "proof": "Shared visually equivalent planting seed stock representation at gameplay camera scale; distinct crop IDs/seed stats remain separate, no duplicate primary counted."
+  },
+  {
+    "name": "Coconut seedlings",
+    "queue_row": "| 33 | Crops and seed stocks | Coconut seedlings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "id": "PLT-000035",
+    "proof": "Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary."
+  },
+  {
+    "name": "Mango saplings",
+    "queue_row": "| 34 | Crops and seed stocks | Mango saplings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "id": "PLT-000130",
+    "proof": "Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary."
+  },
+  {
+    "name": "Tea planting stock",
+    "queue_row": "| 35 | Crops and seed stocks | Tea planting stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "id": "PLT-000134",
+    "proof": "Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary."
+  },
+  {
+    "name": "Coffee seedlings",
+    "queue_row": "| 36 | Crops and seed stocks | Coffee seedlings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "id": "PLT-000133",
+    "proof": "Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary."
+  },
+  {
+    "name": "Cocoa seedlings",
+    "queue_row": "| 37 | Crops and seed stocks | Cocoa seedlings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "id": "PLT-000132",
+    "proof": "Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary."
+  },
+  {
+    "name": "Olive seedlings",
+    "queue_row": "| 38 | Crops and seed stocks | Olive seedlings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "id": "PLT-000122",
+    "proof": "Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary."
+  }
+]

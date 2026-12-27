@@ -1,0 +1,170 @@
+[
+  {
+    "id": "PRS-000020",
+    "name": "Sugarcane seed-sett planting material",
+    "queue_row": "| 1 | Crops and seed stocks | Sugarcane seed-sett planting material | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 1
+  },
+  {
+    "id": "PRS-000021",
+    "name": "Rice paddy seed stock",
+    "queue_row": "| 4 | Crops and seed stocks | Rice paddy seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 4
+  },
+  {
+    "id": "PRS-000022",
+    "name": "Wheat seed stock",
+    "queue_row": "| 5 | Crops and seed stocks | Wheat seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 5
+  },
+  {
+    "id": "PRS-000023",
+    "name": "Maize seed stock",
+    "queue_row": "| 6 | Crops and seed stocks | Maize seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 6
+  },
+  {
+    "id": "PRS-000024",
+    "name": "Millet seed stock",
+    "queue_row": "| 7 | Crops and seed stocks | Millet seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 7
+  },
+  {
+    "id": "PRS-000025",
+    "name": "Sorghum seed stock",
+    "queue_row": "| 8 | Crops and seed stocks | Sorghum seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 8
+  },
+  {
+    "id": "PRS-000026",
+    "name": "Chickpea seed stock",
+    "queue_row": "| 9 | Crops and seed stocks | Chickpea seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 9
+  },
+  {
+    "id": "PRS-000027",
+    "name": "Lentil seed stock",
+    "queue_row": "| 10 | Crops and seed stocks | Lentil seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 10
+  },
+  {
+    "id": "PRS-000028",
+    "name": "Soybean seed stock",
+    "queue_row": "| 11 | Crops and seed stocks | Soybean seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 11
+  },
+  {
+    "id": "PRS-000029",
+    "name": "Mustard seed stock",
+    "queue_row": "| 12 | Crops and seed stocks | Mustard seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 12
+  },
+  {
+    "id": "PRS-000030",
+    "name": "Sesame seed stock",
+    "queue_row": "| 13 | Crops and seed stocks | Sesame seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 13
+  },
+  {
+    "id": "PRS-000031",
+    "name": "Groundnut seed stock",
+    "queue_row": "| 14 | Crops and seed stocks | Groundnut seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 14
+  },
+  {
+    "id": "PRS-000032",
+    "name": "Sunflower seed stock",
+    "queue_row": "| 15 | Crops and seed stocks | Sunflower seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 15
+  },
+  {
+    "id": "PRS-000033",
+    "name": "Potato seed tubers",
+    "queue_row": "| 16 | Crops and seed stocks | Potato seed tubers | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 16
+  },
+  {
+    "id": "PRS-000034",
+    "name": "Sweet potato slips",
+    "queue_row": "| 17 | Crops and seed stocks | Sweet potato slips | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 17
+  },
+  {
+    "id": "PRS-000035",
+    "name": "Onion seed stock",
+    "queue_row": "| 18 | Crops and seed stocks | Onion seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 18
+  },
+  {
+    "id": "PRS-000036",
+    "name": "Garlic cloves planting stock",
+    "queue_row": "| 19 | Crops and seed stocks | Garlic cloves planting stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 19
+  },
+  {
+    "id": "PRS-000037",
+    "name": "Tomato seed stock",
+    "queue_row": "| 20 | Crops and seed stocks | Tomato seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 20
+  },
+  {
+    "id": "PRS-000038",
+    "name": "Okra seed stock",
+    "queue_row": "| 23 | Crops and seed stocks | Okra seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 23
+  },
+  {
+    "id": "PRS-000039",
+    "name": "Carrot seed stock",
+    "queue_row": "| 26 | Crops and seed stocks | Carrot seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 26
+  },
+  {
+    "id": "PRS-000040",
+    "name": "Spinach seed stock",
+    "queue_row": "| 27 | Crops and seed stocks | Spinach seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 27
+  },
+  {
+    "id": "PRS-000041",
+    "name": "Coriander seed stock",
+    "queue_row": "| 28 | Crops and seed stocks | Coriander seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 28
+  },
+  {
+    "id": "PRS-000042",
+    "name": "Cumin seed stock",
+    "queue_row": "| 29 | Crops and seed stocks | Cumin seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 29
+  },
+  {
+    "id": "PRS-000043",
+    "name": "Turmeric rhizome stock",
+    "queue_row": "| 30 | Crops and seed stocks | Turmeric rhizome stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 30
+  },
+  {
+    "id": "PRS-000044",
+    "name": "Ginger rhizome stock",
+    "queue_row": "| 31 | Crops and seed stocks | Ginger rhizome stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 31
+  },
+  {
+    "id": "PRS-000045",
+    "name": "Banana planting suckers",
+    "queue_row": "| 32 | Crops and seed stocks | Banana planting suckers | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 32
+  },
+  {
+    "id": "PRS-000046",
+    "name": "Grape cuttings",
+    "queue_row": "| 39 | Crops and seed stocks | Grape cuttings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 39
+  },
+  {
+    "id": "PRS-000047",
+    "name": "Sugar beet seed stock",
+    "queue_row": "| 40 | Crops and seed stocks | Sugar beet seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |",
+    "number": 40
+  }
+]

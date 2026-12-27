@@ -24,7 +24,8 @@
 | Priority buildings | 12 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 10 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
-| **TOTAL** | **2538** | **Unique primary IDs; LODs/aliases excluded** |
+| Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| **TOTAL** | **2566** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2663,3 +2664,37 @@
 | ✅ | WEA-000008 | Leather knee-high boots | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
 | ✅ | WEA-000009 | Fur-lined winter boots | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
 | ✅ | WEA-000010 | Sheepskin snow boots | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+
+
+### Priority planting stocks 002 — 28 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PRS-000020 | Sugarcane seed-sett planting material | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000021 | Rice paddy seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000022 | Wheat seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000023 | Maize seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000024 | Millet seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000025 | Sorghum seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000026 | Chickpea seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000027 | Lentil seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000028 | Soybean seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000029 | Mustard seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000030 | Sesame seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000031 | Groundnut seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000032 | Sunflower seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000033 | Potato seed tubers | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000034 | Sweet potato slips | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000035 | Onion seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000036 | Garlic cloves planting stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000037 | Tomato seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000038 | Okra seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000039 | Carrot seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000040 | Spinach seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000041 | Coriander seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000042 | Cumin seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000043 | Turmeric rhizome stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000044 | Ginger rhizome stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000045 | Banana planting suckers | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000046 | Grape cuttings | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | PRS-000047 | Sugar beet seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |

@@ -1283,46 +1283,7 @@ Removed from active curated creation queue after confirming completed functional
 
 | # | Category | Candidate | Function and dependency | Status |
 |---:|---|---|---|---|
-| 1 | Crops and seed stocks | Sugarcane seed-sett planting material | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 2 | Crops and seed stocks | Sugarcane field crop | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
 | 3 | Crops and seed stocks | Sugarcane nursery and setts storage | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 4 | Crops and seed stocks | Rice paddy seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 5 | Crops and seed stocks | Wheat seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 6 | Crops and seed stocks | Maize seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 7 | Crops and seed stocks | Millet seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 8 | Crops and seed stocks | Sorghum seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 9 | Crops and seed stocks | Chickpea seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 10 | Crops and seed stocks | Lentil seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 11 | Crops and seed stocks | Soybean seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 12 | Crops and seed stocks | Mustard seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 13 | Crops and seed stocks | Sesame seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 14 | Crops and seed stocks | Groundnut seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 15 | Crops and seed stocks | Sunflower seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 16 | Crops and seed stocks | Potato seed tubers | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 17 | Crops and seed stocks | Sweet potato slips | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 18 | Crops and seed stocks | Onion seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 19 | Crops and seed stocks | Garlic cloves planting stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 20 | Crops and seed stocks | Tomato seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 21 | Crops and seed stocks | Chili pepper seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 22 | Crops and seed stocks | Eggplant seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 23 | Crops and seed stocks | Okra seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 24 | Crops and seed stocks | Cabbage seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 25 | Crops and seed stocks | Cauliflower seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 26 | Crops and seed stocks | Carrot seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 27 | Crops and seed stocks | Spinach seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 28 | Crops and seed stocks | Coriander seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 29 | Crops and seed stocks | Cumin seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 30 | Crops and seed stocks | Turmeric rhizome stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 31 | Crops and seed stocks | Ginger rhizome stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 32 | Crops and seed stocks | Banana planting suckers | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 33 | Crops and seed stocks | Coconut seedlings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 34 | Crops and seed stocks | Mango saplings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 35 | Crops and seed stocks | Tea planting stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 36 | Crops and seed stocks | Coffee seedlings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 37 | Crops and seed stocks | Cocoa seedlings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 38 | Crops and seed stocks | Olive seedlings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 39 | Crops and seed stocks | Grape cuttings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 40 | Crops and seed stocks | Sugar beet seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
 | 41 | Farm plots and field facilities | Sugarcane irrigated field module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
 | 42 | Farm plots and field facilities | Rice paddy field module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
 | 43 | Farm plots and field facilities | Wheat dryland field module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
@@ -2105,3 +2066,50 @@ Latest checked primary count: **2528**. These checked rows are no longer in the 
 | ✅ | Sheepskin snow boots | WEA-000010 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
 
 Latest checked primary count: **2538**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority planting stocks 002
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Sugarcane seed-sett planting material | PRS-000020 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Rice paddy seed stock | PRS-000021 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Wheat seed stock | PRS-000022 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Maize seed stock | PRS-000023 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Millet seed stock | PRS-000024 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Sorghum seed stock | PRS-000025 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Chickpea seed stock | PRS-000026 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Lentil seed stock | PRS-000027 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Soybean seed stock | PRS-000028 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Mustard seed stock | PRS-000029 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Sesame seed stock | PRS-000030 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Groundnut seed stock | PRS-000031 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Sunflower seed stock | PRS-000032 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Potato seed tubers | PRS-000033 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Sweet potato slips | PRS-000034 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Onion seed stock | PRS-000035 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Garlic cloves planting stock | PRS-000036 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Tomato seed stock | PRS-000037 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Okra seed stock | PRS-000038 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Carrot seed stock | PRS-000039 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Spinach seed stock | PRS-000040 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Coriander seed stock | PRS-000041 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Cumin seed stock | PRS-000042 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Turmeric rhizome stock | PRS-000043 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Ginger rhizome stock | PRS-000044 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Banana planting suckers | PRS-000045 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Grape cuttings | PRS-000046 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ | Sugar beet seed stock | PRS-000047 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| ✅ Reuse | Sugarcane field crop | PLT-000135 | Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary. |
+| ✅ Reuse | Chili pepper seed stock | PRS-000037 | Shared visually equivalent planting seed stock representation at gameplay camera scale; distinct crop IDs/seed stats remain separate, no duplicate primary counted. |
+| ✅ Reuse | Eggplant seed stock | PRS-000037 | Shared visually equivalent planting seed stock representation at gameplay camera scale; distinct crop IDs/seed stats remain separate, no duplicate primary counted. |
+| ✅ Reuse | Cabbage seed stock | PRS-000029 | Shared visually equivalent planting seed stock representation at gameplay camera scale; distinct crop IDs/seed stats remain separate, no duplicate primary counted. |
+| ✅ Reuse | Cauliflower seed stock | PRS-000029 | Shared visually equivalent planting seed stock representation at gameplay camera scale; distinct crop IDs/seed stats remain separate, no duplicate primary counted. |
+| ✅ Reuse | Coconut seedlings | PLT-000035 | Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary. |
+| ✅ Reuse | Mango saplings | PLT-000130 | Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary. |
+| ✅ Reuse | Tea planting stock | PLT-000134 | Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary. |
+| ✅ Reuse | Coffee seedlings | PLT-000133 | Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary. |
+| ✅ Reuse | Cocoa seedlings | PLT-000132 | Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary. |
+| ✅ Reuse | Olive seedlings | PLT-000122 | Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary. |
+
+Latest checked primary count: **2566**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

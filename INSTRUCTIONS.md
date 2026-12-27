@@ -868,3 +868,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority footwear 001: [docs/assets/priority_wearables_status_001.md](docs/assets/priority_wearables_status_001.md) (new priority queue, 10 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority planting stocks 002: [docs/assets/priority_resources_status_002.md](docs/assets/priority_resources_status_002.md) (new priority queue, 28 verified primaries). Use named IDs independently and load only the required LOD.

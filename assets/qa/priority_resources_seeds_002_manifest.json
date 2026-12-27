@@ -1,0 +1,660 @@
+{
+  "asset_count": 28,
+  "assets": [
+    {
+      "id": "PRS-000020",
+      "name": "Sugarcane seed-sett planting material",
+      "queue_row": "| 1 | Crops and seed stocks | Sugarcane seed-sett planting material | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 1,
+      "lod_triangles": {
+        "MASTER": 1512,
+        "R0": 720,
+        "R1": 324,
+        "R2": 180
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000021",
+      "name": "Rice paddy seed stock",
+      "queue_row": "| 4 | Crops and seed stocks | Rice paddy seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 4,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000022",
+      "name": "Wheat seed stock",
+      "queue_row": "| 5 | Crops and seed stocks | Wheat seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 5,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000023",
+      "name": "Maize seed stock",
+      "queue_row": "| 6 | Crops and seed stocks | Maize seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 6,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000024",
+      "name": "Millet seed stock",
+      "queue_row": "| 7 | Crops and seed stocks | Millet seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 7,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000025",
+      "name": "Sorghum seed stock",
+      "queue_row": "| 8 | Crops and seed stocks | Sorghum seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 8,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000026",
+      "name": "Chickpea seed stock",
+      "queue_row": "| 9 | Crops and seed stocks | Chickpea seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 9,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000027",
+      "name": "Lentil seed stock",
+      "queue_row": "| 10 | Crops and seed stocks | Lentil seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 10,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000028",
+      "name": "Soybean seed stock",
+      "queue_row": "| 11 | Crops and seed stocks | Soybean seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 11,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000029",
+      "name": "Mustard seed stock",
+      "queue_row": "| 12 | Crops and seed stocks | Mustard seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 12,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000030",
+      "name": "Sesame seed stock",
+      "queue_row": "| 13 | Crops and seed stocks | Sesame seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 13,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000031",
+      "name": "Groundnut seed stock",
+      "queue_row": "| 14 | Crops and seed stocks | Groundnut seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 14,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000032",
+      "name": "Sunflower seed stock",
+      "queue_row": "| 15 | Crops and seed stocks | Sunflower seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 15,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000033",
+      "name": "Potato seed tubers",
+      "queue_row": "| 16 | Crops and seed stocks | Potato seed tubers | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 16,
+      "lod_triangles": {
+        "MASTER": 1920,
+        "R0": 672,
+        "R1": 336,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000034",
+      "name": "Sweet potato slips",
+      "queue_row": "| 17 | Crops and seed stocks | Sweet potato slips | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 17,
+      "lod_triangles": {
+        "MASTER": 588,
+        "R0": 300,
+        "R1": 132,
+        "R2": 76
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000035",
+      "name": "Onion seed stock",
+      "queue_row": "| 18 | Crops and seed stocks | Onion seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 18,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000036",
+      "name": "Garlic cloves planting stock",
+      "queue_row": "| 19 | Crops and seed stocks | Garlic cloves planting stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 19,
+      "lod_triangles": {
+        "MASTER": 1584,
+        "R0": 336,
+        "R1": 144,
+        "R2": 40
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000037",
+      "name": "Tomato seed stock",
+      "queue_row": "| 20 | Crops and seed stocks | Tomato seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 20,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000038",
+      "name": "Okra seed stock",
+      "queue_row": "| 23 | Crops and seed stocks | Okra seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 23,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000039",
+      "name": "Carrot seed stock",
+      "queue_row": "| 26 | Crops and seed stocks | Carrot seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 26,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000040",
+      "name": "Spinach seed stock",
+      "queue_row": "| 27 | Crops and seed stocks | Spinach seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 27,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000041",
+      "name": "Coriander seed stock",
+      "queue_row": "| 28 | Crops and seed stocks | Coriander seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 28,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000042",
+      "name": "Cumin seed stock",
+      "queue_row": "| 29 | Crops and seed stocks | Cumin seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 29,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000043",
+      "name": "Turmeric rhizome stock",
+      "queue_row": "| 30 | Crops and seed stocks | Turmeric rhizome stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 30,
+      "lod_triangles": {
+        "MASTER": 3024,
+        "R0": 720,
+        "R1": 324,
+        "R2": 80
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000044",
+      "name": "Ginger rhizome stock",
+      "queue_row": "| 31 | Crops and seed stocks | Ginger rhizome stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 31,
+      "lod_triangles": {
+        "MASTER": 3024,
+        "R0": 720,
+        "R1": 324,
+        "R2": 80
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000045",
+      "name": "Banana planting suckers",
+      "queue_row": "| 32 | Crops and seed stocks | Banana planting suckers | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 32,
+      "lod_triangles": {
+        "MASTER": 1260,
+        "R0": 496,
+        "R1": 276,
+        "R2": 136
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000046",
+      "name": "Grape cuttings",
+      "queue_row": "| 39 | Crops and seed stocks | Grape cuttings | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 39,
+      "lod_triangles": {
+        "MASTER": 4536,
+        "R0": 1440,
+        "R1": 648,
+        "R2": 300
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    },
+    {
+      "id": "PRS-000047",
+      "name": "Sugar beet seed stock",
+      "queue_row": "| 40 | Crops and seed stocks | Sugar beet seed stock | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | \u2b1c Check existing \u2192 create only if missing |",
+      "number": 40,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative planting stock display; not literal seed quantity or growth simulation"
+    }
+  ],
+  "shared_material": "vertex palette; no runtime textures",
+  "blender": "4.3.2",
+  "godot_version": "4.8.stable Compatibility headless",
+  "actual_godot_import_meshes": {
+    "PRS-000020_R0": 720,
+    "PRS-000020_R1": 324,
+    "PRS-000020_R2": 180,
+    "PRS-000021_R0": 1328,
+    "PRS-000021_R1": 420,
+    "PRS-000021_R2": 132,
+    "PRS-000022_R0": 1328,
+    "PRS-000022_R1": 420,
+    "PRS-000022_R2": 132,
+    "PRS-000023_R0": 1328,
+    "PRS-000023_R1": 420,
+    "PRS-000023_R2": 132,
+    "PRS-000024_R0": 1328,
+    "PRS-000024_R1": 420,
+    "PRS-000024_R2": 132,
+    "PRS-000025_R0": 1328,
+    "PRS-000025_R1": 420,
+    "PRS-000025_R2": 132,
+    "PRS-000026_R0": 1328,
+    "PRS-000026_R1": 420,
+    "PRS-000026_R2": 132,
+    "PRS-000027_R0": 1328,
+    "PRS-000027_R1": 420,
+    "PRS-000027_R2": 132,
+    "PRS-000028_R0": 1328,
+    "PRS-000028_R1": 420,
+    "PRS-000028_R2": 132,
+    "PRS-000029_R0": 1328,
+    "PRS-000029_R1": 420,
+    "PRS-000029_R2": 132,
+    "PRS-000030_R0": 1328,
+    "PRS-000030_R1": 420,
+    "PRS-000030_R2": 132,
+    "PRS-000031_R0": 1328,
+    "PRS-000031_R1": 420,
+    "PRS-000031_R2": 132,
+    "PRS-000032_R0": 1328,
+    "PRS-000032_R1": 420,
+    "PRS-000032_R2": 132,
+    "PRS-000033_R0": 672,
+    "PRS-000033_R1": 336,
+    "PRS-000033_R2": 120,
+    "PRS-000034_R0": 300,
+    "PRS-000034_R1": 132,
+    "PRS-000034_R2": 76,
+    "PRS-000035_R0": 1328,
+    "PRS-000035_R1": 420,
+    "PRS-000035_R2": 132,
+    "PRS-000036_R0": 336,
+    "PRS-000036_R1": 144,
+    "PRS-000036_R2": 40,
+    "PRS-000037_R0": 1328,
+    "PRS-000037_R1": 420,
+    "PRS-000037_R2": 132,
+    "PRS-000038_R0": 1328,
+    "PRS-000038_R1": 420,
+    "PRS-000038_R2": 132,
+    "PRS-000039_R0": 1328,
+    "PRS-000039_R1": 420,
+    "PRS-000039_R2": 132,
+    "PRS-000040_R0": 1328,
+    "PRS-000040_R1": 420,
+    "PRS-000040_R2": 132,
+    "PRS-000041_R0": 1328,
+    "PRS-000041_R1": 420,
+    "PRS-000041_R2": 132,
+    "PRS-000042_R0": 1328,
+    "PRS-000042_R1": 420,
+    "PRS-000042_R2": 132,
+    "PRS-000043_R0": 720,
+    "PRS-000043_R1": 324,
+    "PRS-000043_R2": 80,
+    "PRS-000044_R0": 720,
+    "PRS-000044_R1": 324,
+    "PRS-000044_R2": 80,
+    "PRS-000045_R0": 496,
+    "PRS-000045_R1": 276,
+    "PRS-000045_R2": 136,
+    "PRS-000046_R0": 1440,
+    "PRS-000046_R1": 648,
+    "PRS-000046_R2": 300,
+    "PRS-000047_R0": 1328,
+    "PRS-000047_R1": 420,
+    "PRS-000047_R2": 132
+  },
+  "source_meshes": 112,
+  "visual_review": "all 28 R0 stock specimens inspected; sweet potato slips enlarged actual leaves; duplicate turmeric/ginger geometry fixed by differentiated rhizome morphology",
+  "geometry_report": "geometry.json",
+  "icons_atlas": {
+    "PRS-000020": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "PRS-000021": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "PRS-000022": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "PRS-000023": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "PRS-000024": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "PRS-000025": [
+      640,
+      0,
+      128,
+      128
+    ],
+    "PRS-000026": [
+      768,
+      0,
+      128,
+      128
+    ],
+    "PRS-000027": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "PRS-000028": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "PRS-000029": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "PRS-000030": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "PRS-000031": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "PRS-000032": [
+      640,
+      128,
+      128,
+      128
+    ],
+    "PRS-000033": [
+      768,
+      128,
+      128,
+      128
+    ],
+    "PRS-000034": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "PRS-000035": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "PRS-000036": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "PRS-000037": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "PRS-000038": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "PRS-000039": [
+      640,
+      256,
+      128,
+      128
+    ],
+    "PRS-000040": [
+      768,
+      256,
+      128,
+      128
+    ],
+    "PRS-000041": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "PRS-000042": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "PRS-000043": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "PRS-000044": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "PRS-000045": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "PRS-000046": [
+      640,
+      384,
+      128,
+      128
+    ],
+    "PRS-000047": [
+      768,
+      384,
+      128,
+      128
+    ]
+  },
+  "physical_android_fps": "not measured"
+}
