@@ -30,10 +30,10 @@
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 296 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
-| Animals and wildlife – priority additions | 34 | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| Animals and wildlife – priority additions | 42 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
-| **TOTAL** | **3270** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3278** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3530,3 +3530,17 @@
 | ✅ | PAN-000032 | Lanternback beetle | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
 | ✅ | PAN-000033 | Sparkspine salamander | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
 | ✅ | PAN-000034 | Pollinating butterfly primary animal model | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+
+
+### Priority fictional larger wildlife 005 — 8 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PAN-000035 | Aetherhorn grazer | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | PAN-000036 | Stonehoof bison | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | PAN-000037 | Cloudstep antelope | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | PAN-000038 | Thundermane elk | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | PAN-000039 | Mistmane yak | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | PAN-000040 | Rootsnout boar | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | PAN-000041 | Bloomtail fox | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | PAN-000042 | Frostwhisker hare | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |

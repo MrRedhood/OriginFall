@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Priority_Fictional_Grazers_001.blend",
+  "parts": [
+    {
+      "path": "Priority_Fictional_Grazers_001.blend.part01",
+      "size": 2700000,
+      "sha256": "15f82cdef050191af226df243b4d80bd4a37b7559492261820ffcd68c2bb80d9"
+    },
+    {
+      "path": "Priority_Fictional_Grazers_001.blend.part02",
+      "size": 2661318,
+      "sha256": "933c1d466b6fa5efbc1ab15c88490c44cc21fed26f5b431d41bfe4de825db844"
+    }
+  ],
+  "size": 5361318,
+  "sha256": "2da84eb6c4cbdd504f7adf5184bcb4dcd03ad27726d77079aef55ccb19d449e3",
+  "note": "Lossless transport segments; concatenate in list order and verify SHA before opening."
+}

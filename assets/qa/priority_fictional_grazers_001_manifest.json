@@ -1,0 +1,126 @@
+{
+  "primary_count": 8,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000035",
+      "name": "Aetherhorn grazer",
+      "kind": "grazer",
+      "scale": 1.1,
+      "triangles": {
+        "MASTER": 20688,
+        "R0": 1342,
+        "R1": 422,
+        "R2": 278
+      },
+      "bones": 12,
+      "clips": 3,
+      "limits": "Bounded head/tail gesture clips, no full locomotion or gameplay."
+    },
+    {
+      "id": "PAN-000036",
+      "name": "Stonehoof bison",
+      "kind": "bison",
+      "scale": 1.5,
+      "triangles": {
+        "MASTER": 20112,
+        "R0": 1246,
+        "R1": 390,
+        "R2": 246
+      },
+      "bones": 12,
+      "clips": 3,
+      "limits": "Bounded head/tail gesture clips, no full locomotion or gameplay."
+    },
+    {
+      "id": "PAN-000037",
+      "name": "Cloudstep antelope",
+      "kind": "antelope",
+      "scale": 1.26,
+      "triangles": {
+        "MASTER": 20112,
+        "R0": 1246,
+        "R1": 390,
+        "R2": 246
+      },
+      "bones": 12,
+      "clips": 3,
+      "limits": "Bounded head/tail gesture clips, no full locomotion or gameplay."
+    },
+    {
+      "id": "PAN-000038",
+      "name": "Thundermane elk",
+      "kind": "elk",
+      "scale": 1.5,
+      "triangles": {
+        "MASTER": 20544,
+        "R0": 1426,
+        "R1": 438,
+        "R2": 246
+      },
+      "bones": 12,
+      "clips": 3,
+      "limits": "Bounded head/tail gesture clips, no full locomotion or gameplay."
+    },
+    {
+      "id": "PAN-000039",
+      "name": "Mistmane yak",
+      "kind": "yak",
+      "scale": 1.27,
+      "triangles": {
+        "MASTER": 20452,
+        "R0": 1358,
+        "R1": 414,
+        "R2": 270
+      },
+      "bones": 12,
+      "clips": 3,
+      "limits": "Bounded head/tail gesture clips, no full locomotion or gameplay."
+    },
+    {
+      "id": "PAN-000040",
+      "name": "Rootsnout boar",
+      "kind": "boar",
+      "scale": 0.8,
+      "triangles": {
+        "MASTER": 18928,
+        "R0": 1196,
+        "R1": 414,
+        "R2": 198
+      },
+      "bones": 12,
+      "clips": 3,
+      "limits": "Bounded head/tail gesture clips, no full locomotion or gameplay."
+    },
+    {
+      "id": "PAN-000041",
+      "name": "Bloomtail fox",
+      "kind": "fox",
+      "scale": 0.52,
+      "triangles": {
+        "MASTER": 19994,
+        "R0": 1264,
+        "R1": 344,
+        "R2": 200
+      },
+      "bones": 12,
+      "clips": 3,
+      "limits": "Bounded head/tail gesture clips, no full locomotion or gameplay."
+    },
+    {
+      "id": "PAN-000042",
+      "name": "Frostwhisker hare",
+      "kind": "hare",
+      "scale": 0.37,
+      "triangles": {
+        "MASTER": 19360,
+        "R0": 1110,
+        "R1": 314,
+        "R2": 170
+      },
+      "bones": 12,
+      "clips": 3,
+      "limits": "Bounded head/tail gesture clips, no full locomotion or gameplay."
+    }
+  ]
+}

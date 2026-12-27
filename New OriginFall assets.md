@@ -979,15 +979,9 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 | # | Status | Species concept | Habitat | Use and ecosystem role | Threat | Dependencies |
 |---:|---|---|---|---|---|---|
-| 1 | ⬜ Review/create | Aetherhorn grazer | Temperate uplands | Draft hauling and wool-like insulation fiber | Grass and mineral salt | Low | Domestication, pasture, yoke, shearer |
 | 2 | ⬜ Review/create | Mossback terrapin | Wetland | Slow freight and reed seed dispersal | Aquatic plants | Low | Wetland husbandry and conservation |
 | 3 | ⬜ Review/create | Embercrest fowl | Volcanic scrub | Heat-resistant eggs and insect control | Seeds and insects | Low | Coop and safe volcanic-range husbandry |
-| 5 | ⬜ Review/create | Thundermane elk | Storm plains | Migratory ecosystem keystone and rare shed antler craft | Grasses and browse | Medium | Wildlife corridor and ranger monitoring |
-| 7 | ⬜ Review/create | Stonehoof bison | Rocky steppe | Heavy draft power and soil disturbance | Grasses | Medium | Reinforced yoke and open grazing |
-| 8 | ⬜ Review/create | Frostwhisker hare | Tundra | Cold-adapted fur and predator-prey ecology | Lichen and shoots | Low | Ethical breeding or wildlife reserve |
 | 10 | ⬜ Review/create | Sunsail lizard | Desert | Pest control and thermal adaptation research | Insects | Low | Dry terrarium and ecology study |
-| 11 | ⬜ Review/create | Rootsnout boar | Deep forest | Truffle discovery and soil turnover | Roots and fungi | Medium | Tracking and non-destructive foraging |
-| 12 | ⬜ Review/create | Cloudstep antelope | High plateau | Fast courier mount where domesticated | Alpine grasses | Medium | Selective breeding and veterinary care |
 | 14 | ⬜ Review/create | Ironhide pangolin | Savanna | Termite regulation and protective shed scale craft | Termites | Low | Protected habitat; no forced harvesting |
 | 15 | ⬜ Review/create | Nectarcrest drake | Tropical river | Seed dispersal and ceremonial plumage from natural molt | Fruit and aquatic insects | Low | Conservation breeding |
 | 16 | ⬜ Review/create | Ashburrow mole | Volcanic soils | Aerates soil and reveals mineral seams | Invertebrates | Low | Survey monitoring; not a mining machine |
@@ -995,8 +989,6 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 | 18 | ⬜ Review/create | Dunewalker strider | Arid dunes | Light caravan freight and desert scouting | Hardy desert plants | Medium | Saddle, harness and water logistics |
 | 20 | ⬜ Review/create | Barkshield tortoise | Old forest | Seed distribution and slow terrain rehabilitation | Fruit and foliage | Low | Habitat corridors |
 | 21 | ⬜ Review/create | Echoowl | Night forest | Rodent control and acoustic surveying | Small rodents | Low | Perch habitat and acoustic monitoring |
-| 22 | ⬜ Review/create | Mistmane yak | Cold mountains | Pack transport and high-altitude milk/fiber | Alpine grasses | Medium | Mountain stables and dairy |
-| 24 | ⬜ Review/create | Bloomtail fox | Flowering woodland | Seed dispersal and ecosystem indicator | Fruit and small prey | Low | Protected wildlife management |
 
 ### Fictional metals and minerals — material chains
 
@@ -2286,3 +2278,19 @@ Latest checked primary count: **3261**. These checked rows are no longer in the 
 | ✅ Reuse | Domestic camel — rigged adult | FAU-000021 | Existing verified adult Dromedary rig and 15 clips in docs/assets/fauna_status.md; domestic use and harness fit separate. |
 
 Latest checked primary count: **3270**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority fictional larger wildlife 005
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Aetherhorn grazer | PAN-000035 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | Stonehoof bison | PAN-000036 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | Cloudstep antelope | PAN-000037 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | Thundermane elk | PAN-000038 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | Mistmane yak | PAN-000039 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | Rootsnout boar | PAN-000040 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | Bloomtail fox | PAN-000041 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+| ✅ | Frostwhisker hare | PAN-000042 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+
+Latest checked primary count: **3278**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
