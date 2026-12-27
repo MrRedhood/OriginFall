@@ -17,7 +17,7 @@
 | Household | 30 | [household_status.md](docs/assets/household_status.md) |
 | Infrastructure | 44 | [infrastructure_status.md](docs/assets/infrastructure_status.md) |
 | Lighting | 62 | [lighting_status.md](docs/assets/lighting_status.md) |
-| Vehicles | 110 | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| Vehicles | 128 | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 5 | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
 | Transport equipment | 26 | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
@@ -34,7 +34,7 @@
 | Mining-site exteriors | 15 | [Priority Gravemica cave exterior replacement](docs/assets/priority_gravemica_cave_exterior.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3532** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3550** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3917,3 +3917,27 @@
 | ✅ | BLD-007126 | Space greenhouse exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
 | ✅ | BLD-007131 | Regolith-shielded habitat exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
 | ✅ | BLD-007151 | Rotating space settlement exterior | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+
+
+### Legacy priority civilian road and farm vehicles 002 — 18 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | VEH-000146 | Recumbent touring tricycle | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000153 | Three-wheeled passenger taxi | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000156 | Accessible low-floor van | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000158 | Livestock transport truck | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000159 | Cement mixer truck | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000160 | Waste collection truck | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000161 | Mobile crane truck | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000162 | Road grader | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000163 | Tracked bulldozer | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000164 | Hydraulic excavator | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000165 | Forklift loader | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000166 | Electric warehouse tug | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000167 | Rotary tiller attachment | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000169 | Disc harrow attachment | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000172 | Cotton picker | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000173 | Olive shaker harvester | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000176 | Irrigation reel trailer | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+| ✅ | VEH-000218 | Self-driving municipal snowplow | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
