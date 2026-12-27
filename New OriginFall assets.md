@@ -1,6 +1,6 @@
 # New OriginFall assets
 
-**Latest verified production checkpoint (27 December 2026): 3,431 unique checked primary assets; 948 newly created in this run.** All named pending art requests except the Gravemica cavern extraction chamber are now addressed by a checked primary, genuine material variant or documented visual reuse. See [run report](docs/assets/priority_production_run_20261227.md). The original category allocations below remain planning targets; they are not independently completed design lists.
+**Latest verified production checkpoint (27 December 2026): 3,432 unique checked primary assets; 949 newly created in this run.** All individually named priority requests have been addressed as checked primary art, visually appropriate reuse/variants, or the owner-approved exterior-only cave entrance replacement. See [run report](docs/assets/priority_production_run_20261227.md). Original category allocations below remain planning targets, not individually approved named designs.
 
 **Repository:** `MrRedhood/OriginFall` (private)  
 **Branch:** `main`  
@@ -828,7 +828,6 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 | # | Status | Structure | Purpose | Supports |
 |---:|---|---|---|---|
-| 9 | ⬜ Review/create | Gravemica cavern extraction chamber | Extracts layered dampening mineral | Gravemica |
 
 ### World consistency and asset production gates
 
@@ -2419,3 +2418,14 @@ Latest checked primary count: **3431**. These checked rows are no longer in the 
 | ✅ Reuse | Abaca plantation module | PBL-000124 + PLT-000144 | Existing banana-family plantation layout plus checked abaca primary. Plot geometry composition only; species-specific close-up replacement later. |
 
 Latest checked primary count: **3431**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority Gravemica cave exterior replacement
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Gravemica cavern extraction chamber — exterior entrance | PRS-000117 | [Priority Gravemica cave exterior replacement](docs/assets/priority_gravemica_cave_exterior.md) |
+
+Latest checked primary count: **3432**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+**Owner clarification:** caves also remain exterior-only. No explorable internal chamber or indoor geometry is authorized. The prior Gravemica chamber request is fulfilled solely as an exterior mouth and exposed formation.

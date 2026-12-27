@@ -1,0 +1,30 @@
+{
+  "meshes": [
+    {
+      "node": "PRS-000117_R0",
+      "triangles": 1907,
+      "vertices": 5632,
+      "degenerate": 0,
+      "geometry_sha256": "e15ce0186b664645a7d36ea2e05e2c4cf89f3f844ea0f3700553615c54c7306c"
+    },
+    {
+      "node": "PRS-000117_R1",
+      "triangles": 783,
+      "vertices": 2284,
+      "degenerate": 0,
+      "geometry_sha256": "f80bed6c9a90537bdbfffe19cae5216981e8d9f25d5575095271d263ec674388"
+    },
+    {
+      "node": "PRS-000117_R2",
+      "triangles": 267,
+      "vertices": 748,
+      "degenerate": 0,
+      "geometry_sha256": "e43670eccd32a6bba98aee3cb255e9233c908fb14423aeb68c14b77b3b306c41"
+    }
+  ],
+  "unique_geometry": 3,
+  "materials": 1,
+  "texture_bytes": 0,
+  "bytes": 332852,
+  "sha256": "3c13812551188e5e128569eebae6e14319eec882a9b270e3071e25426a877e1a"
+}

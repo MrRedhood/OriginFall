@@ -979,3 +979,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - [Priority production run, 27 December 2026](docs/assets/priority_production_run_20261227.md): 3,431 distinct checked primaries; 948 new, exact queue audit, pending cavern interior conflict; no game implementation. Resume only from current priority queue and separately authorized named additions; keep all completed IDs invariant.
+
+
+- Priority Gravemica cave exterior replacement: [docs/assets/priority_gravemica_cave_exterior.md](docs/assets/priority_gravemica_cave_exterior.md) (new priority queue, 1 verified primaries). Use named IDs independently and load only the required LOD.

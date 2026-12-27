@@ -1,0 +1,16 @@
+{
+  "id": "PRS-000117",
+  "name": "Gravemica cavern extraction chamber \u2014 exterior entrance",
+  "source_row": "| 9 | \u2b1c Review/create | Gravemica cavern extraction chamber | Extracts layered dampening mineral | Gravemica |",
+  "lod_triangles": {
+    "MASTER": 16609,
+    "R0": 1907,
+    "R1": 783,
+    "R2": 267
+  },
+  "material_count": 1,
+  "runtime_textures": 0,
+  "placement": "independent exterior cliff entrance at origin; opaque dark mouth, no interior geometry, gameplay, or extraction system",
+  "related_checked_mineral": "PRS-000103",
+  "blender": "4.3.2"
+}

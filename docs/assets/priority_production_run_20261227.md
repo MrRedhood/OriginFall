@@ -28,3 +28,9 @@ The 300 named prepared foods resolve to 296 distinct primary visuals plus four s
 Exactly one explicitly named active queue item remains pending: **Gravemica cavern extraction chamber**. The owner supplied an exterior-only art rule; an actual cavern interior needs the owner to resolve cave visibility/permission. A generic external cave mount is not a completed interior chamber. The old broad terrain/cave/clothing/tool category allocations are planning targets rather than individually approved named designs. They are not claimed completed. Do not manufacture filler to reach 1,000; await specific approved named priority additions or a clear mandate to enumerate useful remaining designs.
 
 [New priority queue](../../New%20OriginFall%20assets.md) · [Completed register](../../completed%20assets.md) · [Final reuse record](priority_final_reuse_20261227.md).
+
+
+## Follow-up — final exterior cave asset
+
+The owner clarified that even natural caves must be exterior-only, because players see only the outside. The previous Gravemica cavern extraction chamber request has therefore been converted to an exterior entrance and exposed mineral formation (PRS-000117), with an opaque dark mouth and no interior meshes. The Blender source and three exact Godot-imported exterior LODs (1,907 / 783 / 267 triangles) passed unique geometry and zero-degeneracy checks, with visual inspection. The new total is **3,432** unique checked primaries, **949** created in the sustained run; the previous 948 milestone remains its historical snapshot. All individually named priority entries are reconciled. See [Gravemica exterior art](priority_gravemica_cave_exterior.md). Unnamed category allocations and actual game integration remain future work.
+

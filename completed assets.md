@@ -31,10 +31,10 @@
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 296 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
 | Animals and wildlife – priority additions | 60 | [Priority final fictional, river and honeybee fauna 009](docs/assets/priority_final_fauna_009.md) |
-| Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| Mining-site exteriors | 15 | [Priority Gravemica cave exterior replacement](docs/assets/priority_gravemica_cave_exterior.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3431** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3432** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3792,3 +3792,10 @@
 | ✅ Reuse | PBL-000120 + PLT-000142 | Ramie cultivation plot | [Final named priority visual reuse reconciliation](docs/assets/priority_final_reuse_20261227.md) |
 | ✅ Reuse | PBL-000120 + PLT-000042 | Nettle fibre cultivation plot | [Final named priority visual reuse reconciliation](docs/assets/priority_final_reuse_20261227.md) |
 | ✅ Reuse | PBL-000124 + PLT-000144 | Abaca plantation module | [Final named priority visual reuse reconciliation](docs/assets/priority_final_reuse_20261227.md) |
+
+
+### Priority Gravemica cave exterior replacement — 1 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PRS-000117 | Gravemica cavern extraction chamber — exterior entrance | [Priority Gravemica cave exterior replacement](docs/assets/priority_gravemica_cave_exterior.md) |
