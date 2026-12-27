@@ -637,3 +637,122 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 4. A proposed item that is already represented in the existing asset catalog should be marked as **reuse existing**, not produced twice. If a mechanic is unsupported, keep the candidate planned until the simulation dependency is defined.
 5. These additions span multiple categories, including buildings, water, energy, lighting, mobility, flora, fauna, infrastructure and tools. **Do not add their count to the 1,170 target** without explicit user approval; do not modify `completed assets.md` merely for planning.
 6. Source documents are planning references and may include superseded assumptions. Follow the latest canon, exterior-only and Android baseline requirements. No game implementation is authorized by this document edit.
+
+
+## Cross-check against `completed assets.md` — 101 curated concepts
+
+**Audit:** 27 December 2026. Compared the 101 curated candidate names and functions against all **2,483 checked primary ID/name rows** in `completed assets.md`. Matches below indicate a **created visual** (not functional gameplay). A partial match may cover only one module or one step in the proposed asset's chain. An unconfirmed match means no sufficiently direct checked equivalent was identified in this name/function review; it does **not** prove no usable existing asset or shared module exists. Recheck canonical source records and geometry before producing duplicates.
+
+**Result:** 8 reusable direct visual matches; 11 partial/reusable matches needing review or additional support; 82 concepts without a confirmed direct completed visual. **All 101 concepts remain documented in the new-asset plan, but existing visuals are not new creation tasks.**
+
+| # | Candidate | Audit classification | Checked existing primary / next action |
+|---:|---|---|---|
+| 1 | Watershed outlet and stream junction | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 2 | River ford crossing | REUSE EXISTING | INF-000021 — Stepping-stone ford |
+| 3 | Floodplain embankment segment | PARTIAL / REUSE | WTR-000047 — Earth embankment segment |
+| 4 | Coastal tidal inlet | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 5 | Wetland reedbed habitat | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 6 | Terraced hillside field | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 7 | Rockfall and landslide scar | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 8 | Geological survey outcrop | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 9 | Communal seed store | REUSE EXISTING | BLD-000043 — Raised Seed Store |
+| 10 | Granary with pest-proof exterior | PARTIAL / REUSE | BLD-000027 — Community Granary |
+| 11 | Irrigation diversion gate | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 12 | Threshing and winnowing yard | PARTIAL / REUSE | FOD-000018 — Winnowing station |
+| 13 | Orchard nursery | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 14 | Greenhouse exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 15 | Cold-chain distribution warehouse | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 16 | Community food preservation house | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 17 | Rotational grazing paddock | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 18 | Livestock watering station | PARTIAL / REUSE | BLD-000059 — Animal Watering Trough |
+| 19 | Milking and collection shelter | REUSE EXISTING | BLD-000101 — Milking Shelter |
+| 20 | Shearing and wool sorting yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 21 | Animal quarantine enclosure | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 22 | Veterinary field clinic exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 23 | Beehive and apiary module | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 24 | Fish hatchery or managed pond | PARTIAL / REUSE | BLD-000611 — River Fish Hatchery |
+| 25 | Herbal care shelter | REUSE EXISTING | BLD-000801 — Herbal Care Care Shelter |
+| 26 | Public bath and washing point | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 27 | Village clinic exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 28 | General hospital exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 29 | Ambulance dispatch depot | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 30 | Fire watch and response station | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 31 | Firefighting water cistern | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 32 | Public health laboratory exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 33 | Clay extraction pit | REUSE EXISTING | BLD-000168 — Clay Hand-Digging Pit |
+| 34 | Brick drying and kiln yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 35 | Limestone quarry and lime kiln | PARTIAL / REUSE | BLD-000172 — Limestone Quarry (quarry only; lime kiln still needed) |
+| 36 | Cement clinker works | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 37 | Concrete batching yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 38 | Silica sand quarry | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 39 | Glass furnace and annealing house | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 40 | Iron bloomery and charcoal yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 41 | Blast furnace and steelworks exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 42 | Metal scrap sorting yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 43 | Lumber seasoning yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 44 | Industrial maintenance workshop | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 45 | Village water pump and hand well | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 46 | Water treatment and distribution works | PARTIAL / REUSE | BLD-000666 — Brackish Water Treatment Works (treatment only; distribution needs validation) |
+| 47 | Sewer lift station | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 48 | Wastewater treatment and sludge yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 49 | Stormwater retention basin | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 50 | Grid substation and transformer yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 51 | Power-line pole and underground junction | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 52 | District battery and microgrid cabinet | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 53 | Biogas digester with generator | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 54 | Solar farm inverter and maintenance kiosk | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 55 | Hydropower intake and penstock | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 56 | Nuclear cooling and spent-fuel service exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 57 | Household waste collection point | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 58 | Refuse cart and sorting bay | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 59 | Garbage truck loading and transfer depot | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 60 | Recycling and material recovery yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 61 | Composting and organics processing site | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 62 | Engineered landfill and leachate treatment exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 63 | Industrial hazardous-waste holding area | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 64 | Pack-animal loading yard | REUSE EXISTING | BLD-000752 — Pack Animal Loading Depot |
+| 65 | River ferry landing and mooring | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 66 | Fishing dock and catch landing | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 67 | Shipbuilding and repair slipway | REUSE EXISTING | INF-000063 — Shipbuilding slipway |
+| 68 | Roadside caravan rest station | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 69 | Rail freight siding and loading platform | PARTIAL / REUSE | BLD-000756 — Rail Loading Depot |
+| 70 | Bus stop and accessible shelter | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 71 | Emergency service vehicle depot | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 72 | Intermodal freight transfer terminal | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 73 | Electric fleet charging depot | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 74 | Council gathering shelter | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 75 | Public market and barter stalls | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 76 | Merchant warehouse and trading house | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 77 | Public records and archive building | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 78 | Apprenticeship workshop | PARTIAL / REUSE | BLD-000861 — Literacy Apprenticeship Workshop |
+| 79 | Schoolhouse with exterior yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 80 | Technical college campus exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 81 | University research campus exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 82 | Mineral assay and geology lab exterior | REUSE EXISTING | BLD-000199 — Mineral Assay Laboratory |
+| 83 | Public library exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 84 | Bank and trade-finance office exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 85 | Telecommunications exchange and tower | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 86 | Seasonal nomadic shelter | PARTIAL / REUSE | BLD-001341 — Hot Sand Desert Nomadic Seasonal Residence |
+| 87 | Multi-family courtyard dwelling | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 88 | Worker housing row | PARTIAL / REUSE | BLD-000981 — Forest Worker Housing |
+| 89 | Apartment block with service connections | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 90 | Mixed-use commercial and residential tower | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 91 | High-rise emergency access and utility core exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 92 | Advanced mega-skyscraper exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 93 | District heating/cooling utility plant | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 94 | Astronomical observation platform | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 95 | Experimental forge and materials testing yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 96 | Electrical engineering test house | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 97 | Electronics research building exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 98 | Data center exterior with cooling plant | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 99 | Quantum research facility exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 100 | Robotics maintenance and automation depot | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+| 101 | Advanced materials research plant exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
+
+### Instructions for next asset creation batch
+
+- **Prioritize the NOT CONFIRMED rows** as candidates for missing assets, but cross-check the complete building registry, original MD specifications, geometry and host modules before modeling. Some are terrain/procedural features or simulation-only data and do not warrant a unique mesh.
+- **REUSE EXISTING**: do not create a second primary visual for the same purpose; add missing gameplay functionality separately when authorized.
+- **PARTIAL / REUSE**: retain the existing checked asset and add only missing supporting components or distinct functionality when justified (for example, a quarry does not automatically include a lime kiln).
+- Keep `completed assets.md` unchanged for planned items. Mark `✅` there only after Blender source, optimized GLB and visual/import QA verify a **new** unique primary.
+- All 101 curated candidates and their gameplay uses are preserved in the preceding table. This audit is a cross-reference, not an instruction to delete or replace any prior assets.
