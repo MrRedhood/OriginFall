@@ -1790,3 +1790,129 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 - **New active named planning entries: 906.** These are not all unique missing 3D models.
 - Original approved category allocations: **1,170 slots**; combined slots and named planning entries: **2076** (not a verified unique mesh count).
 - Completed checked primary visuals: **2,483** at audit; none newly marked complete.
+
+
+## Poultry and farm birds — chickens, hens, turkeys, ducks, geese and related supply chains
+
+**Added 94 named creation-review concepts** spanning species/life stages, eggs/feed/products, distinct housing, husbandry tools, food shops and distribution. **Audit first:** `completed assets.md` already checks `BLD-000056` Poultry Coop, `BLD-000555` Chicken Breeding Shelter, `BLD-000556` Duck Breeding Shelter, `BLD-000565` Chicken Feed Preparation House, `BLD-000566` Duck Feed Preparation House, `BLD-000575` Chicken Animal Housing Facility, `BLD-000576` Duck Animal Housing Facility, `BLD-000585/586` veterinary stations, `BLD-000595/596` product collection houses, `BLD-000356` Poultry Processing Shelter and `FOD-000053` Egg washing and grading station. **Reuse these, do not recreate them.** Chicken and duck primary species were already proposed in earlier new-asset sections: entries below add explicit hen/rooster/chick and female/drake/duckling *life-stage or appearance variants*; do not count variants as separate species unless unique meshes are required.
+
+| # | Status | Category | Proposed item | Usage |
+|---:|---|---|---|---|
+| 1 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic chicken — adult hen | Egg laying, brooding, meat, pest control |
+| 2 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic chicken — rooster | Breeding and flock social behavior |
+| 3 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic chicken — chick | Hatching and juvenile growth |
+| 4 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic turkey — adult hen | Eggs, breeding and meat |
+| 5 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic turkey — adult tom | Breeding display and meat |
+| 6 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic turkey — poult | Turkey juvenile growth |
+| 7 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic duck — female | Eggs, meat and aquatic pest control |
+| 8 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic duck — drake | Breeding and aquatic foraging |
+| 9 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic duck — duckling | Juvenile duck lifecycle |
+| 10 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic goose — female | Eggs, grazing and flock alert |
+| 11 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic goose — gander | Breeding and flock defense |
+| 12 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic goose — gosling | Goose juvenile lifecycle |
+| 13 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic quail — adult | Small-space egg and meat production |
+| 14 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic quail — chick | Quail juvenile lifecycle |
+| 15 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic guinea fowl — adult | Tick/insect control, eggs and meat |
+| 16 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic guinea fowl — keet | Guinea fowl juvenile lifecycle |
+| 17 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic pigeon — adult | Messaging where trained, manure and breeding |
+| 18 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic pigeon — squab | Pigeon juvenile lifecycle |
+| 19 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic peafowl — peahen | Breeding and ornamental ecology |
+| 20 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic peafowl — peacock | Courtship display and ornamental ecology |
+| 21 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic ostrich — adult | Large bird farming, eggs and feathers |
+| 22 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic emu — adult | Large bird farming and husbandry |
+| 23 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic Muscovy duck — adult | Waterfowl farming and insect control |
+| 24 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic bantam chicken — adult | Small breed egg production and ornamental breeding |
+| 25 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Fertile chicken egg | Incubation input |
+| 26 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Table chicken egg | Household and shop food |
+| 27 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Duck egg | Cooking and preservation |
+| 28 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Goose egg | Cooking and preservation |
+| 29 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Turkey egg | Breeding and food |
+| 30 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Quail egg | Small egg food and market |
+| 31 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Ostrich egg | Large specialty food and craft shell |
+| 32 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Hatching egg tray | Transport and incubator feed |
+| 33 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Day-old chick crate | Safe hatchery transport |
+| 34 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Chicken feed grain mix | Poultry nutrition |
+| 35 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Turkey starter feed | Turkey juvenile nutrition |
+| 36 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Waterfowl feed pellet | Duck and goose nutrition |
+| 37 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Calcium oyster-shell grit | Eggshell health |
+| 38 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Poultry bedding straw | Hygiene and compost |
+| 39 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Chicken meat carcass product | Butcher and kitchen ingredient |
+| 40 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Turkey meat product | Butcher and kitchen ingredient |
+| 41 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Duck meat product | Butcher and kitchen ingredient |
+| 42 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Goose meat product | Butcher and kitchen ingredient |
+| 43 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Poultry feather bundle | Insulation and craft input |
+| 44 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Down feather bundle | Warm clothing and bedding |
+| 45 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Poultry manure compost stock | Soil fertility with safe treatment |
+| 46 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Egg carton pack | Retail and transport packaging |
+| 47 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Turkey range shelter | Turkey-specific spacious housing |
+| 48 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Turkey breeding and nesting paddock | Turkey egg and breeding cycle |
+| 49 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Quail multi-tier rearing enclosure | Quail housing and egg collection |
+| 50 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Guinea fowl roost and shelter | Flock roost and insect foraging |
+| 51 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Pigeon loft and nesting tower | Pigeon breeding and navigation |
+| 52 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Peafowl aviary and display habitat | Ornamental bird welfare |
+| 53 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Ostrich fenced paddock and shade | Large-bird safe housing |
+| 54 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Emu fenced paddock and shade | Large-bird safe housing |
+| 55 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Waterfowl pond filtration module | Duck and goose water quality |
+| 56 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Mobile pasture poultry tractor coop | Rotational chicken grazing |
+| 57 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Chick brooder heat shelter | Young bird temperature management |
+| 58 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Poultry quarantine isolation pen | Disease containment |
+| 59 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Predator-resistant run and mesh fencing | Protects poultry from predators |
+| 60 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Poultry dust-bath and enrichment station | Natural chicken behavior |
+| 61 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Poultry water trough and nipple line | Safe drinking water |
+| 62 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Turkey handling and veterinary chute | Humane bird handling |
+| 63 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry egg incubator cabinet | Temperature-controlled hatching |
+| 64 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Automatic egg turner rack | Incubation egg rotation |
+| 65 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Chick brooder heat lamp and guard | Chick thermal care |
+| 66 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Egg candling inspection lamp | Checks egg development |
+| 67 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Automatic poultry feed hopper | Measured feed delivery |
+| 68 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry feed grinder and mixer | Processes grain into balanced feed |
+| 69 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry water-line filter and pump | Clean water supply |
+| 70 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Egg collection conveyor module | Transfers eggs safely |
+| 71 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Egg washing and sanitation accessory | Reuses existing egg wash facility |
+| 72 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Egg tray and carton packing machine | Retail packaging |
+| 73 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry manure belt and scraper | Hygienic waste collection |
+| 74 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry house ventilation fan | Air quality and thermal comfort |
+| 75 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry barn environmental controller | Temperature/humidity monitoring |
+| 76 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Portable poultry weighing scale | Growth and welfare monitoring |
+| 77 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry vaccination and examination kit | Veterinary prevention and diagnosis |
+| 78 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Humane bird transport crate | Safe flock transport |
+| 79 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry fencing hand tool set | Fence and run maintenance |
+| 80 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Feed scoop and measuring bucket | Manual husbandry work |
+| 81 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Poultry nest box module | Egg-laying space |
+| 82 | ⬜ Check existing and earlier queue → create only if missing | Machinery and farming tools | Egg grading inspection table | Egg sorting and quality control |
+| 83 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry hatchery exterior | Breeding service with incubation equipment |
+| 84 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Turkey farm market stall | Turkey and turkey egg retail |
+| 85 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Fresh egg market stall | Chicken/duck/quail egg retail |
+| 86 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry butcher counter and storefront | Prepared poultry meat sales |
+| 87 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Roast chicken takeaway shop | Cooked chicken sales |
+| 88 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Turkey roast and deli shop | Cooked turkey sales |
+| 89 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Duck and goose specialty food shop | Regional waterfowl food trade |
+| 90 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Egg-based bakery retail stall | Pastries and egg-based foods |
+| 91 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry cold-chain delivery crate | Refrigerated poultry distribution |
+| 92 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry byproduct feather cleaning line | Cleans feathers for insulation |
+| 93 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Egg powder dehydration equipment | Shelf-stable food processing |
+| 94 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry feed and supply shop | Sells feed, grit and equipment |
+
+### Poultry production and husbandry chains
+
+- **Chicken:** breeding flock (hen + rooster) → fertile eggs → incubation → chicks → rearing → laying hens / meat birds → eggs, poultry meat, feathers and treated manure → packing, transport, food shops and recipes.
+- **Turkey:** breeding turkeys → fertile eggs → poults → pasture/rearing → turkey eggs/meat/feathers → butcher, deli and retail. Turkey housing must allow larger body size and suitable welfare.
+- **Duck and goose:** breeding and pond access → eggs/ducklings/goslings → rearing → eggs/meat/down → food shops, feather products and trade; water hygiene and seasonal feeding are required.
+- **Quail, guinea fowl, pigeons, peafowl, ostrich and emu:** species-specific feed, egg production, enclosure size, disease, climate, breeding and ecology; not all species are suited to the same production method.
+- **Crops and machinery dependencies:** grain/maize/soy crops → feed milling → poultry feeding → eggs/meat → cold-chain storage, sanitation, packing, transport and food retail. Poultry manure → compost → crop soil improvement.
+
+### Implementation and art rules
+
+1. Poultry models must distinguish species from sex, breed and age variants. Use rig/animation/material sharing where possible; never mark chicken and hen as two biological species.
+2. For every bird, track lifespan, eggs, fertility, incubation, sex, juvenile growth, flock behavior, diet, stress, illness, mortality, manure, predator risk, welfare and local ecology.
+3. Existing checked buildings and egg washing station are reusable; new egg grading *equipment* must be a distinct justified prop, not a duplicate facility. Do not double-count earlier `Domestic chicken primary animal model`, `Poultry coop with nesting boxes`, `Duck shelter and pond access`, `Goose shelter and grazing enclosure` or `Poultry egg collection and grading equipment` concepts.
+4. Art assets remain exterior-first and Android optimized: one rigged primary per genuinely distinct species, low-cost LODs, instanced flock agents and shared animation cycles; juvenile/sex variants may reuse rigs.
+5. Eggs, meat, feed, manure and feathers are resource/inventory entries; only create separate Blender meshes where visible world interaction needs them. No newly added entry is checked complete.
+
+### Planning totals after poultry expansion
+
+- Previously named planning entries: **906**.
+- Added poultry creation-review concepts: **94** (includes potential overlaps/variants needing deduplication).
+- **New named planning entries: 1000.**
+- Original approved category allocation: **1,170 slots**; combined slots and entries: **2170**. Neither number is a verified unique missing 3D-model count.
+- Checked completed primary visuals at audit: **2,483**; unchanged.
