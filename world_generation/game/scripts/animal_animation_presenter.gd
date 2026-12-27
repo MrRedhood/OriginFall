@@ -27,6 +27,13 @@ var _cache: Dictionary = {}
 var _cache_order: Array[String] = []
 var _near_count: int = 0
 var _last_error: String = ""
+## Preview requests pack I/O asynchronously. Deterministic unit tests retain
+## explicit synchronous mode. Neither mode changes ecology.
+var async_pack_loading:bool=false
+var _pending_packs:Dictionary={}
+var _failed_packs:Dictionary={}
+const MAX_PENDING_PACKS:=2
+
 
 func _ready() -> void:
     _initialize_registry()
@@ -89,16 +96,52 @@ func _pack(path: String) -> PackedScene:
     if not ResourceLoader.exists(path):
         _last_error = "Missing staged animal asset: " + path
         return null
+    if async_pack_loading:
+        if _failed_packs.has(path):
+            _last_error = "Animal asset failed import: " + path
+            return null
+        if not _pending_packs.has(path) and _pending_packs.size() < MAX_PENDING_PACKS:
+            var status:=ResourceLoader.load_threaded_request(path,"PackedScene",true,ResourceLoader.CACHE_MODE_IGNORE)
+            if status==OK:_pending_packs[path]=true
+            else:_failed_packs[path]=true
+        _last_error = "Preparing animal asset: " + path
+        return null
     var pack = ResourceLoader.load(path, "PackedScene", ResourceLoader.CACHE_MODE_REUSE) as PackedScene
     if pack == null:
         _last_error = "Animal asset invalid: " + path
         return null
-    _cache[path] = pack
-    _cache_order.append(path)
-    while _cache_order.size() > maxi(1, pack_cache_limit):
-        var evicted: String = _cache_order.pop_front()
-        _cache.erase(evicted)
+    _cache_pack(path,pack)
     return pack
+
+func _cache_pack(path:String,pack:PackedScene)->void:
+    _cache[path]=pack
+    _cache_order.erase(path)
+    _cache_order.append(path)
+    while _cache_order.size() > maxi(1,pack_cache_limit):
+        var evicted:String=_cache_order.pop_front()
+        _cache.erase(evicted)
+
+func _process(_delta:float)->void:
+    if not async_pack_loading:return
+    for path in _pending_packs.keys():
+        var status:=ResourceLoader.load_threaded_get_status(path)
+        if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS:continue
+        _pending_packs.erase(path)
+        if status==ResourceLoader.THREAD_LOAD_LOADED:
+            var pack:=ResourceLoader.load_threaded_get(path) as PackedScene
+            if pack!=null:_cache_pack(path,pack)
+            else:_failed_packs[path]=true
+        else:_failed_packs[path]=true
+        break # one resolved pack per frame
+
+func _exit_tree()->void:
+    # Drain outstanding ResourceLoader tickets only on teardown.
+    for path in _pending_packs:
+        var status:=ResourceLoader.load_threaded_get_status(path)
+        if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS or status==ResourceLoader.THREAD_LOAD_LOADED:
+            ResourceLoader.load_threaded_get(path)
+    _pending_packs.clear()
+
 
 func _remember_ancestors(node: Node, model: Node, keep: Dictionary) -> void:
     var current: Node = node

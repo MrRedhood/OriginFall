@@ -1,0 +1,353 @@
+{
+  "batch": "034_041",
+  "asset_count": 8,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "APE-000034",
+      "row": 34,
+      "old_id": "support:INF-000105:pallet",
+      "source": "docs/transport/originfall_transport_infrastructure_networks_batch_001_INF_000001_000128.md.gz",
+      "source_name": "Distribution warehouse",
+      "name": "Wooden freight pallet stack",
+      "category": "Advanced civilian logistics, equipment and support props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 656,
+            "verts": 434,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 528,
+            "verts": 352,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 324,
+            "verts": 216,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 192,
+            "verts": 128,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000035",
+      "row": 35,
+      "old_id": "support:INF-000105:warehouse-tote",
+      "source": "docs/transport/originfall_transport_infrastructure_networks_batch_001_INF_000001_000128.md.gz",
+      "source_name": "Distribution warehouse",
+      "name": "Stackable reusable warehouse tote set",
+      "category": "Advanced civilian logistics, equipment and support props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 912,
+            "verts": 608,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 912,
+            "verts": 608,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 324,
+            "verts": 216,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 216,
+            "verts": 144,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000036",
+      "row": 36,
+      "old_id": "support:INF-000113:rigid-crate",
+      "source": "docs/transport/originfall_transport_infrastructure_networks_batch_001_INF_000001_000128.md.gz",
+      "source_name": "Robotic cargo transfer hub",
+      "name": "Rigid sealed reusable freight crate",
+      "category": "Advanced civilian logistics, equipment and support props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 752,
+            "verts": 400,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 392,
+            "verts": 220,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 168,
+            "verts": 96,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 84,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000037",
+      "row": 37,
+      "old_id": "support:INF-000067:dry-container",
+      "source": "docs/transport/originfall_transport_infrastructure_networks_batch_001_INF_000001_000128.md.gz",
+      "source_name": "Container terminal",
+      "name": "Dry freight intermodal container exterior",
+      "category": "Advanced civilian logistics, equipment and support props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 916,
+            "verts": 604,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 700,
+            "verts": 464,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 468,
+            "verts": 312,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 300,
+            "verts": 200,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000038",
+      "row": 38,
+      "old_id": "support:INF-000105:cartons",
+      "source": "docs/transport/originfall_transport_infrastructure_networks_batch_001_INF_000001_000128.md.gz",
+      "source_name": "Distribution warehouse",
+      "name": "Corrugated parcel carton stock stack",
+      "category": "Advanced civilian logistics, equipment and support props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 192,
+            "verts": 128,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 192,
+            "verts": 128,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 132,
+            "verts": 88,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 84,
+            "verts": 56,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000039",
+      "row": 39,
+      "old_id": "support:INF-000105:wire-cage-trolley",
+      "source": "docs/transport/originfall_transport_infrastructure_networks_batch_001_INF_000001_000128.md.gz",
+      "source_name": "Distribution warehouse",
+      "name": "Rolling wire-cage freight trolley",
+      "category": "Advanced civilian logistics, equipment and support props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2444,
+            "verts": 1294,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1080,
+            "verts": 612,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 636,
+            "verts": 376,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 324,
+            "verts": 208,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000040",
+      "row": 40,
+      "old_id": "support:INF-000105:insulated-carrier",
+      "source": "docs/transport/originfall_transport_infrastructure_networks_batch_001_INF_000001_000128.md.gz",
+      "source_name": "Distribution warehouse",
+      "name": "Reusable insulated parcel carrier",
+      "category": "Advanced civilian logistics, equipment and support props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 628,
+            "verts": 326,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 310,
+            "verts": 167,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 184,
+            "verts": 102,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 150,
+            "verts": 85,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000041",
+      "row": 41,
+      "old_id": "support:INF-000108:bulk-liquid-tote",
+      "source": "docs/transport/originfall_transport_infrastructure_networks_batch_001_INF_000001_000128.md.gz",
+      "source_name": "Water tanker filling station",
+      "name": "Sealed bulk liquid transport tote",
+      "category": "Advanced civilian logistics, equipment and support props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1420,
+            "verts": 772,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 796,
+            "verts": 460,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 452,
+            "verts": 272,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 252,
+            "verts": 156,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "93242e78f63916f8289402164f1f9023d673237d1dd3149e4be083e72f32375f",
+  "glb_sha256": "d409cf89938fc31be40322dc85728ce6ef23e850befef86ea384d3d5ceaf64f6"
+}

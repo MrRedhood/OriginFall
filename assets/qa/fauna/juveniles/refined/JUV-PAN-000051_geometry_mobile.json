@@ -1,0 +1,180 @@
+{
+  "id": "JUV-PAN-000051",
+  "path": "Lamb_mobile.glb",
+  "sha256": "6520fb30d59b85ff335928b5eef3ab0ec0dff611c548830660f0862ddae6a9b7",
+  "bytes": 1818740,
+  "meshes": [
+    {
+      "name": "JUV-PAN-000051_R0",
+      "triangles": 2794,
+      "vertices": 2805,
+      "degenerate": 0,
+      "mesh_sha256": "adbcd99fcd24a40af44cfa0d7cdf52fc0ca222c0487cc90a3a6ee5de00b7ee5d",
+      "bounds": [
+        [
+          -0.12696972489356995,
+          0.12856490910053253
+        ],
+        [
+          0.004000000189989805,
+          0.5077434182167053
+        ],
+        [
+          -0.2945212125778198,
+          0.45112577080726624
+        ]
+      ]
+    },
+    {
+      "name": "JUV-PAN-000051_R1",
+      "triangles": 416,
+      "vertices": 502,
+      "degenerate": 0,
+      "mesh_sha256": "bf5ece3ceccc7fd3b6237e9d7742fe08f19a84fd82fa93349766291b7d712168",
+      "bounds": [
+        [
+          -0.1270419955253601,
+          0.12789149582386017
+        ],
+        [
+          9.981174662243575e-05,
+          0.505733072757721
+        ],
+        [
+          -0.29935047030448914,
+          0.45109641551971436
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": {
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "climb_step": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 23
+    },
+    "death": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 19
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "graze_walk": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 22
+    },
+    "hop": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "hurt": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "ledge_step": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "listen": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 22
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 22
+    }
+  },
+  "materials": 2,
+  "images": [
+    {
+      "name": "sheep_HQ_normal",
+      "size": [
+        768,
+        768
+      ],
+      "bytes": 450625,
+      "resident_rgba8_bytes": 2359296
+    },
+    {
+      "name": "sheep_HQ_diffuse",
+      "size": [
+        768,
+        768
+      ],
+      "bytes": 419435,
+      "resident_rgba8_bytes": 2359296
+    },
+    {
+      "name": "sheep_R1_normal",
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 113850,
+      "resident_rgba8_bytes": 262144
+    },
+    {
+      "name": "sheep_R1_diffuse",
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 69455,
+      "resident_rgba8_bytes": 262144
+    }
+  ],
+  "resident_rgba8_bytes": 5242880,
+  "physical_android": "unverified"
+}

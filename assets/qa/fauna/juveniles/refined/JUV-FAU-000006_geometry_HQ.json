@@ -1,0 +1,123 @@
+{
+  "id": "JUV-FAU-000006",
+  "path": "Grey_Wolf_juvenile_HQ.glb",
+  "sha256": "8501aa8f3c8c85c0e9badc4db4c9f161f9922e313c9d0fabc57395fccad32e00",
+  "bytes": 1942064,
+  "meshes": [
+    {
+      "name": "JUV-FAU-000006_HQ",
+      "triangles": 6744,
+      "vertices": 5397,
+      "degenerate": 0,
+      "mesh_sha256": "3d5fd4c14f85403d33a8d300b1b99ee4fce730e10572c23d6ec4b4bd9f13be72",
+      "bounds": [
+        [
+          -0.09669347107410431,
+          0.09719246625900269
+        ],
+        [
+          0.0005308059044182301,
+          0.4688096046447754
+        ],
+        [
+          -0.3761962950229645,
+          0.39820626378059387
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw",
+    "tail0",
+    "tail1",
+    "tail2"
+  ],
+  "clips": {
+    "social_rub": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "groom": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "sniff_walk": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 21
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 21
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 21
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 21
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 7
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "wolf_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 546731,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "wolf_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 702517,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

@@ -1,6 +1,6 @@
 # New OriginFall assets
 
-**Latest verified production checkpoint (27 December 2026): 3,979 distinct checked primary assets.** Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Zero pending named entries. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
+**Latest verified production checkpoint (27 December 2026): 3,995 distinct checked primary assets.** Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Zero pending named entries. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
 
 **Repository:** `MrRedhood/OriginFall` (private)  
 **Branch:** `main`  
@@ -3157,3 +3157,25 @@ Canonically checked BLD-000038 already represented a 100 m packed-earth dirt roa
 | ✅ | APE-000031 | Copper electrical busbar stock | [verified art](docs/assets/advanced_civilian_stock_027_033_status.md) |
 | ✅ | APE-000032 | Steel composite panel stock | [verified art](docs/assets/advanced_civilian_stock_027_033_status.md) |
 | ✅ | APE-000033 | Copper fastening hardware tray | [verified art](docs/assets/advanced_civilian_stock_027_033_status.md) |
+
+
+## Overnight verified additional civilian logistics, worker and fictional source stock — 16 new primaries
+
+| Status | Primary ID | Asset | Evidence |
+|---|---|---|---|
+| ✅ | APE-000034 | Wooden freight pallet stack | [verified art](docs/assets/advanced_civilian_stock_034_041_status.md) |
+| ✅ | APE-000035 | Stackable reusable warehouse tote set | [verified art](docs/assets/advanced_civilian_stock_034_041_status.md) |
+| ✅ | APE-000036 | Rigid sealed reusable freight crate | [verified art](docs/assets/advanced_civilian_stock_034_041_status.md) |
+| ✅ | APE-000037 | Dry freight intermodal container exterior | [verified art](docs/assets/advanced_civilian_stock_034_041_status.md) |
+| ✅ | APE-000038 | Corrugated parcel carton stock stack | [verified art](docs/assets/advanced_civilian_stock_034_041_status.md) |
+| ✅ | APE-000039 | Rolling wire-cage freight trolley | [verified art](docs/assets/advanced_civilian_stock_034_041_status.md) |
+| ✅ | APE-000040 | Reusable insulated parcel carrier | [verified art](docs/assets/advanced_civilian_stock_034_041_status.md) |
+| ✅ | APE-000041 | Sealed bulk liquid transport tote | [verified art](docs/assets/advanced_civilian_stock_034_041_status.md) |
+| ✅ | APE-000042 | Robotic exosuit work harness | [verified art](docs/assets/advanced_civilian_stock_042_045_status.md) |
+| ✅ | APE-000043 | Modern handheld communication phone stock | [verified art](docs/assets/advanced_civilian_stock_042_045_status.md) |
+| ✅ | APE-000044 | Orbital cargo staging restraint rack | [verified art](docs/assets/advanced_civilian_stock_042_045_status.md) |
+| ✅ | APE-000045 | Sealed modular civilian battery pack stock | [verified art](docs/assets/advanced_civilian_stock_042_045_status.md) |
+| ✅ | APE-000046 | Fictional Aetherstone specimen stock | [verified art](docs/assets/advanced_civilian_stock_046_049_status.md) |
+| ✅ | APE-000047 | Fictional Lumicrystal cluster stock | [verified art](docs/assets/advanced_civilian_stock_046_049_status.md) |
+| ✅ | APE-000048 | Fictional Frostbloom fibre harvest stock | [verified art](docs/assets/advanced_civilian_stock_046_049_status.md) |
+| ✅ | APE-000049 | Fictional Echomoss harvest stock | [verified art](docs/assets/advanced_civilian_stock_046_049_status.md) |

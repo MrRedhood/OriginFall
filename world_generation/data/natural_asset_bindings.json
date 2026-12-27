@@ -1,363 +1,118 @@
 [
   {
+    "id": "CRP-000149",
+    "name": "Spelt",
+    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+  },
+  {
+    "id": "CRP-000150",
+    "name": "Pearl millet",
+    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+  },
+  {
+    "id": "CRP-000151",
+    "name": "Finger millet",
+    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+  },
+  {
+    "id": "CRP-000152",
+    "name": "Black gram",
+    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+  },
+  {
+    "id": "CRP-000153",
+    "name": "Lupin",
+    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+  },
+  {
+    "id": "CRP-000154",
+    "name": "Adzuki bean",
+    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+  },
+  {
+    "id": "CRP-000156",
+    "name": "Winged bean",
+    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+  },
+  {
+    "id": "CRP-000164",
+    "name": "Zucchini",
+    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+  },
+  {
+    "id": "CRP-000169",
+    "name": "Strawberry cultivated",
+    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+  },
+  {
+    "id": "CRP-000173",
+    "name": "Kiwi fruit",
+    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+  },
+  {
+    "id": "CRP-000175",
+    "name": "Pistachio",
+    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+  },
+  {
+    "id": "CRP-000176",
+    "name": "Almond",
+    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+  },
+  {
+    "id": "CRP-000178",
+    "name": "Sunflower",
+    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+  },
+  {
+    "id": "CRP-000179",
+    "name": "Rapeseed",
+    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+  },
+  {
+    "id": "CRP-000180",
+    "name": "Sesame",
+    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+  },
+  {
+    "id": "CRP-000181",
+    "name": "Safflower",
+    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+  },
+  {
+    "id": "CRP-000182",
+    "name": "Castor bean",
+    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+  },
+  {
+    "id": "CRP-000183",
+    "name": "Oil palm",
+    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+  },
+  {
+    "id": "CRP-000184",
+    "name": "Mustard seed",
+    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+  },
+  {
+    "id": "CRP-000185",
+    "name": "Niger seed",
+    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+  },
+  {
+    "id": "CRP-000188",
+    "name": "Napier grass",
+    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+  },
+  {
+    "id": "CRP-000191",
+    "name": "Vetiver",
+    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+  },
+  {
     "id": "PLT-000001",
     "name": "Wild apple",
     "path": "assets/runtime/flora/Wild_Fruits_Flora_001.glb"
-  },
-  {
-    "id": "PLT-000017",
-    "name": "Baobab fruit",
-    "path": "assets/runtime/flora/Wild_Fruits_Flora_002.glb"
-  },
-  {
-    "id": "PLT-000018",
-    "name": "Marula fruit",
-    "path": "assets/runtime/flora/Wild_Fruits_Flora_002.glb"
-  },
-  {
-    "id": "PLT-000020",
-    "name": "Wild mango",
-    "path": "assets/runtime/flora/Wild_Fruits_Flora_002.glb"
-  },
-  {
-    "id": "PLT-000021",
-    "name": "Breadfruit",
-    "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
-  },
-  {
-    "id": "PLT-000025",
-    "name": "Prickly pear fruit",
-    "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
-  },
-  {
-    "id": "PLT-000026",
-    "name": "Acorn",
-    "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
-  },
-  {
-    "id": "PLT-000028",
-    "name": "Beechnut",
-    "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
-  },
-  {
-    "id": "PLT-000031",
-    "name": "Pine nut",
-    "path": "assets/runtime/flora/Nut_Trees_Flora_004.glb"
-  },
-  {
-    "id": "PLT-000035",
-    "name": "Coconut",
-    "path": "assets/runtime/flora/Nut_Trees_Flora_004.glb"
-  },
-  {
-    "id": "PLT-000045",
-    "name": "Cattail rhizome",
-    "path": "assets/runtime/flora/Wild_Herbs_Flora_005.glb"
-  },
-  {
-    "id": "PLT-000052",
-    "name": "Fiddlehead fern",
-    "path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb"
-  },
-  {
-    "id": "PLT-000055",
-    "name": "Willow bark",
-    "path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb"
-  },
-  {
-    "id": "PLT-000065",
-    "name": "Aloe leaf",
-    "path": "assets/runtime/flora/Medicinal_Grains_Flora_007.glb"
-  },
-  {
-    "id": "PLT-000066",
-    "name": "Juniper berry",
-    "path": "assets/runtime/flora/Medicinal_Grains_Flora_007.glb"
-  },
-  {
-    "id": "PLT-000147",
-    "name": "Birch",
-    "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
-  },
-  {
-    "id": "PLT-000149",
-    "name": "Maple",
-    "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
-  },
-  {
-    "id": "PLT-000155",
-    "name": "Pine",
-    "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
-  },
-  {
-    "id": "PLT-000156",
-    "name": "Spruce",
-    "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
-  },
-  {
-    "id": "PLT-000157",
-    "name": "Fir",
-    "path": "assets/runtime/flora/Timber_Palm_Flora_016.glb"
-  },
-  {
-    "id": "PLT-000159",
-    "name": "Larch",
-    "path": "assets/runtime/flora/Timber_Palm_Flora_016.glb"
-  },
-  {
-    "id": "PLT-000163",
-    "name": "Bamboo",
-    "path": "assets/runtime/flora/Timber_Palm_Flora_016.glb"
-  },
-  {
-    "id": "PLT-000171",
-    "name": "Common reed",
-    "path": "assets/runtime/flora/Wetland_Marine_Flora_017.glb"
-  },
-  {
-    "id": "PLT-000175",
-    "name": "Sedge",
-    "path": "assets/runtime/flora/Wetland_Marine_Flora_017.glb"
-  },
-  {
-    "id": "PLT-000190",
-    "name": "Acacia",
-    "path": "assets/runtime/flora/Aquatic_Woodland_Flora_018.glb"
-  },
-  {
-    "id": "PLT-000195",
-    "name": "Mangrove red",
-    "path": "assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb"
-  },
-  {
-    "id": "PLT-000196",
-    "name": "Mangrove black",
-    "path": "assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb"
-  },
-  {
-    "id": "PLT-000211",
-    "name": "Saguaro cactus",
-    "path": "assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb"
-  },
-  {
-    "id": "PLT-000216",
-    "name": "Heather",
-    "path": "assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb"
-  },
-  {
-    "id": "PLT-000250",
-    "name": "Timothy grass",
-    "path": "assets/runtime/flora/Field_Forage_Vegetable_Flora_023.glb"
-  },
-  {
-    "id": "PLT-000251",
-    "name": "Ryegrass",
-    "path": "assets/runtime/flora/Energy_Aquatic_Flora_024.glb"
-  },
-  {
-    "id": "PLT-000252",
-    "name": "Switchgrass",
-    "path": "assets/runtime/flora/Energy_Aquatic_Flora_024.glb"
-  },
-  {
-    "id": "PLT-000270",
-    "name": "Moss cushion",
-    "path": "assets/runtime/flora/Wetland_Epiphyte_Bryophyte_Flora_025.glb"
-  },
-  {
-    "id": "PLT-000271",
-    "name": "Sphagnum moss",
-    "path": "assets/runtime/flora/Wetland_Epiphyte_Bryophyte_Flora_025.glb"
-  },
-  {
-    "id": "PLT-000274",
-    "name": "Tree fern",
-    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
-  },
-  {
-    "id": "PLT-000277",
-    "name": "Arctic willow",
-    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
-  },
-  {
-    "id": "PLT-000278",
-    "name": "Dwarf birch",
-    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
-  },
-  {
-    "id": "PLT-000280",
-    "name": "Snow grass",
-    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
-  },
-  {
-    "id": "PRS-000142",
-    "name": "metal deposit display",
-    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
-  },
-  {
-    "id": "PRS-000143",
-    "name": "metal deposit display",
-    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
-  },
-  {
-    "id": "PRS-000144",
-    "name": "metal deposit display",
-    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
-  },
-  {
-    "id": "PRS-000148",
-    "name": "metal deposit display",
-    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
-  },
-  {
-    "id": "PRS-000149",
-    "name": "metal deposit display",
-    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
-  },
-  {
-    "id": "PRS-000152",
-    "name": "metal deposit display",
-    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
-  },
-  {
-    "id": "PRS-000153",
-    "name": "metal deposit display",
-    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
-  },
-  {
-    "id": "PRS-000154",
-    "name": "metal deposit display",
-    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
-  },
-  {
-    "id": "PRS-000003",
-    "name": "Gold-bearing quartz vein outcrop",
-    "path": "assets/runtime/resources/Priority_Resources_Geology_001.glb"
-  },
-  {
-    "id": "PRS-000129",
-    "name": "Granite boulder stock",
-    "path": "assets/runtime/resources/Legacy_Rocks_010.glb"
-  },
-  {
-    "id": "TRN-000014",
-    "name": "Limestone cave karst entrance exterior",
-    "path": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb"
-  },
-  {
-    "id": "PLT-000123",
-    "name": "Date palm",
-    "path": "assets/runtime/flora/Mediterranean_Tropical_Flora_013.glb"
-  },
-  {
-    "id": "PLT-000256",
-    "name": "Eelgrass",
-    "path": "assets/runtime/flora/Energy_Aquatic_Flora_024.glb"
-  },
-  {
-    "id": "PLT-000281",
-    "name": "Edelweiss",
-    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
-  },
-  {
-    "id": "PLT-000282",
-    "name": "Moonleaf shrub",
-    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
-  },
-  {
-    "id": "PLT-000283",
-    "name": "Ironroot tree",
-    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
-  },
-  {
-    "id": "PLT-000284",
-    "name": "Mistcap reed",
-    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
-  },
-  {
-    "id": "PLT-000285",
-    "name": "Starglass cactus",
-    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
-  },
-  {
-    "id": "PLT-000286",
-    "name": "Glowfern",
-    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
-  },
-  {
-    "id": "PLT-000287",
-    "name": "Stormbark cedar",
-    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
-  },
-  {
-    "id": "PLT-000288",
-    "name": "Deepwater ribbonweed",
-    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
-  },
-  {
-    "id": "PLT-000289",
-    "name": "Amberfruit vine",
-    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
-  },
-  {
-    "id": "PLT-000290",
-    "name": "Ashflower bush",
-    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
-  },
-  {
-    "id": "PLT-000291",
-    "name": "Frostsilk grass",
-    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
-  },
-  {
-    "id": "PLT-000292",
-    "name": "Skyvine",
-    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
-  },
-  {
-    "id": "PLT-000293",
-    "name": "Duskberry shrub",
-    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
-  },
-  {
-    "id": "PRS-000012",
-    "name": "Verified geological exterior visual detail",
-    "path": "assets/runtime/resources/Priority_Resources_Geology_001.glb"
-  },
-  {
-    "id": "PRS-000104",
-    "name": "Verified geological exterior visual detail",
-    "path": "assets/runtime/resources/Priority_Resources_Minerals_007.glb"
-  },
-  {
-    "id": "PRS-000103",
-    "name": "Verified geological exterior visual detail",
-    "path": "assets/runtime/resources/Priority_Resources_Minerals_007.glb"
-  },
-  {
-    "id": "PRS-000130",
-    "name": "Verified geological exterior visual detail",
-    "path": "assets/runtime/resources/Legacy_Rocks_010.glb"
-  },
-  {
-    "id": "PRS-000131",
-    "name": "Verified geological exterior visual detail",
-    "path": "assets/runtime/resources/Legacy_Rocks_010.glb"
-  },
-  {
-    "id": "PRS-000163",
-    "name": "Verified geological exterior visual detail",
-    "path": "assets/runtime/resources/Legacy_Minerals_Gems_012.glb"
-  },
-  {
-    "id": "PRS-000122",
-    "name": "Verified geological exterior visual detail",
-    "path": "assets/runtime/resources/Legacy_Rocks_010.glb"
-  },
-  {
-    "id": "PRS-000158",
-    "name": "Verified geological exterior visual detail",
-    "path": "assets/runtime/resources/Legacy_Minerals_Gems_012.glb"
   },
   {
     "id": "PLT-000002",
@@ -435,9 +190,29 @@
     "path": "assets/runtime/flora/Wild_Fruits_Flora_002.glb"
   },
   {
+    "id": "PLT-000017",
+    "name": "Baobab fruit",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_002.glb"
+  },
+  {
+    "id": "PLT-000018",
+    "name": "Marula fruit",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_002.glb"
+  },
+  {
     "id": "PLT-000019",
     "name": "Tamarind pod",
     "path": "assets/runtime/flora/Wild_Fruits_Flora_002.glb"
+  },
+  {
+    "id": "PLT-000020",
+    "name": "Wild mango",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_002.glb"
+  },
+  {
+    "id": "PLT-000021",
+    "name": "Breadfruit",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
   },
   {
     "id": "PLT-000022",
@@ -455,8 +230,23 @@
     "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
   },
   {
+    "id": "PLT-000025",
+    "name": "Prickly pear fruit",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
+  },
+  {
+    "id": "PLT-000026",
+    "name": "Acorn",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
+  },
+  {
     "id": "PLT-000027",
     "name": "Hazelnut",
+    "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
+  },
+  {
+    "id": "PLT-000028",
+    "name": "Beechnut",
     "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
   },
   {
@@ -470,6 +260,11 @@
     "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb"
   },
   {
+    "id": "PLT-000031",
+    "name": "Pine nut",
+    "path": "assets/runtime/flora/Nut_Trees_Flora_004.glb"
+  },
+  {
     "id": "PLT-000032",
     "name": "Hickory nut",
     "path": "assets/runtime/flora/Nut_Trees_Flora_004.glb"
@@ -477,6 +272,11 @@
   {
     "id": "PLT-000033",
     "name": "Pecan",
+    "path": "assets/runtime/flora/Nut_Trees_Flora_004.glb"
+  },
+  {
+    "id": "PLT-000035",
+    "name": "Coconut",
     "path": "assets/runtime/flora/Nut_Trees_Flora_004.glb"
   },
   {
@@ -525,6 +325,11 @@
     "path": "assets/runtime/flora/Wild_Herbs_Flora_005.glb"
   },
   {
+    "id": "PLT-000045",
+    "name": "Cattail rhizome",
+    "path": "assets/runtime/flora/Wild_Herbs_Flora_005.glb"
+  },
+  {
     "id": "PLT-000046",
     "name": "Burdock root",
     "path": "assets/runtime/flora/Wild_Herbs_Flora_005.glb"
@@ -555,6 +360,11 @@
     "path": "assets/runtime/flora/Wild_Herbs_Flora_005.glb"
   },
   {
+    "id": "PLT-000052",
+    "name": "Fiddlehead fern",
+    "path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb"
+  },
+  {
     "id": "PLT-000053",
     "name": "Yarrow",
     "path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb"
@@ -562,6 +372,11 @@
   {
     "id": "PLT-000054",
     "name": "Chamomile",
+    "path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb"
+  },
+  {
+    "id": "PLT-000055",
+    "name": "Willow bark",
     "path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb"
   },
   {
@@ -607,6 +422,16 @@
   {
     "id": "PLT-000064",
     "name": "Echinacea",
+    "path": "assets/runtime/flora/Medicinal_Grains_Flora_007.glb"
+  },
+  {
+    "id": "PLT-000065",
+    "name": "Aloe leaf",
+    "path": "assets/runtime/flora/Medicinal_Grains_Flora_007.glb"
+  },
+  {
+    "id": "PLT-000066",
+    "name": "Juniper berry",
     "path": "assets/runtime/flora/Medicinal_Grains_Flora_007.glb"
   },
   {
@@ -890,6 +715,11 @@
     "path": "assets/runtime/flora/Mediterranean_Tropical_Flora_013.glb"
   },
   {
+    "id": "PLT-000123",
+    "name": "Date palm",
+    "path": "assets/runtime/flora/Mediterranean_Tropical_Flora_013.glb"
+  },
+  {
     "id": "PLT-000124",
     "name": "Banana plant",
     "path": "assets/runtime/flora/Mediterranean_Tropical_Flora_013.glb"
@@ -995,6 +825,16 @@
     "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
   },
   {
+    "id": "PLT-000147",
+    "name": "Birch",
+    "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
+  },
+  {
+    "id": "PLT-000149",
+    "name": "Maple",
+    "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
+  },
+  {
     "id": "PLT-000150",
     "name": "Ash",
     "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
@@ -1010,8 +850,28 @@
     "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
   },
   {
+    "id": "PLT-000155",
+    "name": "Pine",
+    "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
+  },
+  {
+    "id": "PLT-000156",
+    "name": "Spruce",
+    "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb"
+  },
+  {
+    "id": "PLT-000157",
+    "name": "Fir",
+    "path": "assets/runtime/flora/Timber_Palm_Flora_016.glb"
+  },
+  {
     "id": "PLT-000158",
     "name": "Cedar",
+    "path": "assets/runtime/flora/Timber_Palm_Flora_016.glb"
+  },
+  {
+    "id": "PLT-000159",
+    "name": "Larch",
     "path": "assets/runtime/flora/Timber_Palm_Flora_016.glb"
   },
   {
@@ -1022,6 +882,11 @@
   {
     "id": "PLT-000162",
     "name": "Mahogany",
+    "path": "assets/runtime/flora/Timber_Palm_Flora_016.glb"
+  },
+  {
+    "id": "PLT-000163",
+    "name": "Bamboo",
     "path": "assets/runtime/flora/Timber_Palm_Flora_016.glb"
   },
   {
@@ -1050,6 +915,11 @@
     "path": "assets/runtime/flora/Wetland_Marine_Flora_017.glb"
   },
   {
+    "id": "PLT-000171",
+    "name": "Common reed",
+    "path": "assets/runtime/flora/Wetland_Marine_Flora_017.glb"
+  },
+  {
     "id": "PLT-000173",
     "name": "Papyrus",
     "path": "assets/runtime/flora/Wetland_Marine_Flora_017.glb"
@@ -1057,6 +927,11 @@
   {
     "id": "PLT-000174",
     "name": "Bulrush",
+    "path": "assets/runtime/flora/Wetland_Marine_Flora_017.glb"
+  },
+  {
+    "id": "PLT-000175",
+    "name": "Sedge",
     "path": "assets/runtime/flora/Wetland_Marine_Flora_017.glb"
   },
   {
@@ -1125,6 +1000,11 @@
     "path": "assets/runtime/flora/Aquatic_Woodland_Flora_018.glb"
   },
   {
+    "id": "PLT-000190",
+    "name": "Acacia",
+    "path": "assets/runtime/flora/Aquatic_Woodland_Flora_018.glb"
+  },
+  {
     "id": "PLT-000192",
     "name": "Eucalyptus",
     "path": "assets/runtime/flora/Aquatic_Woodland_Flora_018.glb"
@@ -1137,6 +1017,16 @@
   {
     "id": "PLT-000194",
     "name": "Redwood",
+    "path": "assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb"
+  },
+  {
+    "id": "PLT-000195",
+    "name": "Mangrove red",
+    "path": "assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb"
+  },
+  {
+    "id": "PLT-000196",
+    "name": "Mangrove black",
     "path": "assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb"
   },
   {
@@ -1190,13 +1080,13 @@
     "path": "assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb"
   },
   {
-    "id": "PLT-000212",
-    "name": "Agave",
+    "id": "PLT-000211",
+    "name": "Saguaro cactus",
     "path": "assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb"
   },
   {
-    "id": "PLT-000217",
-    "name": "Gorse",
+    "id": "PLT-000212",
+    "name": "Agave",
     "path": "assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb"
   },
   {
@@ -1207,6 +1097,16 @@
   {
     "id": "PLT-000215",
     "name": "Sagebrush",
+    "path": "assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb"
+  },
+  {
+    "id": "PLT-000216",
+    "name": "Heather",
+    "path": "assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb"
+  },
+  {
+    "id": "PLT-000217",
+    "name": "Gorse",
     "path": "assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb"
   },
   {
@@ -1355,6 +1255,21 @@
     "path": "assets/runtime/flora/Field_Forage_Vegetable_Flora_023.glb"
   },
   {
+    "id": "PLT-000250",
+    "name": "Timothy grass",
+    "path": "assets/runtime/flora/Field_Forage_Vegetable_Flora_023.glb"
+  },
+  {
+    "id": "PLT-000251",
+    "name": "Ryegrass",
+    "path": "assets/runtime/flora/Energy_Aquatic_Flora_024.glb"
+  },
+  {
+    "id": "PLT-000252",
+    "name": "Switchgrass",
+    "path": "assets/runtime/flora/Energy_Aquatic_Flora_024.glb"
+  },
+  {
     "id": "PLT-000253",
     "name": "Miscanthus",
     "path": "assets/runtime/flora/Energy_Aquatic_Flora_024.glb"
@@ -1362,6 +1277,11 @@
   {
     "id": "PLT-000254",
     "name": "Jatropha",
+    "path": "assets/runtime/flora/Energy_Aquatic_Flora_024.glb"
+  },
+  {
+    "id": "PLT-000256",
+    "name": "Eelgrass",
     "path": "assets/runtime/flora/Energy_Aquatic_Flora_024.glb"
   },
   {
@@ -1425,6 +1345,16 @@
     "path": "assets/runtime/flora/Wetland_Epiphyte_Bryophyte_Flora_025.glb"
   },
   {
+    "id": "PLT-000270",
+    "name": "Moss cushion",
+    "path": "assets/runtime/flora/Wetland_Epiphyte_Bryophyte_Flora_025.glb"
+  },
+  {
+    "id": "PLT-000271",
+    "name": "Sphagnum moss",
+    "path": "assets/runtime/flora/Wetland_Epiphyte_Bryophyte_Flora_025.glb"
+  },
+  {
     "id": "PLT-000272",
     "name": "Liverwort",
     "path": "assets/runtime/flora/Wetland_Epiphyte_Bryophyte_Flora_025.glb"
@@ -1432,6 +1362,11 @@
   {
     "id": "PLT-000273",
     "name": "Fern bracken",
+    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
+  },
+  {
+    "id": "PLT-000274",
+    "name": "Tree fern",
     "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
   },
   {
@@ -1445,118 +1380,188 @@
     "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
   },
   {
+    "id": "PLT-000277",
+    "name": "Arctic willow",
+    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
+  },
+  {
+    "id": "PLT-000278",
+    "name": "Dwarf birch",
+    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
+  },
+  {
     "id": "PLT-000279",
     "name": "Arctic poppy",
     "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
   },
   {
-    "id": "CRP-000149",
-    "name": "Spelt",
-    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+    "id": "PLT-000280",
+    "name": "Snow grass",
+    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
   },
   {
-    "id": "CRP-000150",
-    "name": "Pearl millet",
-    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+    "id": "PLT-000281",
+    "name": "Edelweiss",
+    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
   },
   {
-    "id": "CRP-000151",
-    "name": "Finger millet",
-    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+    "id": "PLT-000282",
+    "name": "Moonleaf shrub",
+    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
   },
   {
-    "id": "CRP-000152",
-    "name": "Black gram",
-    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+    "id": "PLT-000283",
+    "name": "Ironroot tree",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
   },
   {
-    "id": "CRP-000153",
-    "name": "Lupin",
-    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+    "id": "PLT-000284",
+    "name": "Mistcap reed",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
   },
   {
-    "id": "CRP-000154",
-    "name": "Adzuki bean",
-    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+    "id": "PLT-000285",
+    "name": "Starglass cactus",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
   },
   {
-    "id": "CRP-000156",
-    "name": "Winged bean",
-    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+    "id": "PLT-000286",
+    "name": "Glowfern",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
   },
   {
-    "id": "CRP-000164",
-    "name": "Zucchini",
-    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+    "id": "PLT-000287",
+    "name": "Stormbark cedar",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
   },
   {
-    "id": "CRP-000169",
-    "name": "Strawberry cultivated",
-    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+    "id": "PLT-000288",
+    "name": "Deepwater ribbonweed",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
   },
   {
-    "id": "CRP-000173",
-    "name": "Kiwi fruit",
-    "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb"
+    "id": "PLT-000289",
+    "name": "Amberfruit vine",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
   },
   {
-    "id": "CRP-000175",
-    "name": "Pistachio",
-    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+    "id": "PLT-000290",
+    "name": "Ashflower bush",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
   },
   {
-    "id": "CRP-000176",
-    "name": "Almond",
-    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+    "id": "PLT-000291",
+    "name": "Frostsilk grass",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
   },
   {
-    "id": "CRP-000178",
-    "name": "Sunflower",
-    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+    "id": "PLT-000292",
+    "name": "Skyvine",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
   },
   {
-    "id": "CRP-000179",
-    "name": "Rapeseed",
-    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+    "id": "PLT-000293",
+    "name": "Duskberry shrub",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
   },
   {
-    "id": "CRP-000180",
-    "name": "Sesame",
-    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+    "id": "PRS-000003",
+    "name": "Gold-bearing quartz vein outcrop",
+    "path": "assets/runtime/resources/Priority_Resources_Geology_001.glb"
   },
   {
-    "id": "CRP-000181",
-    "name": "Safflower",
-    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+    "id": "PRS-000012",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Priority_Resources_Geology_001.glb"
   },
   {
-    "id": "CRP-000182",
-    "name": "Castor bean",
-    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+    "id": "PRS-000103",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Priority_Resources_Minerals_007.glb"
   },
   {
-    "id": "CRP-000183",
-    "name": "Oil palm",
-    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+    "id": "PRS-000104",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Priority_Resources_Minerals_007.glb"
   },
   {
-    "id": "CRP-000184",
-    "name": "Mustard seed",
-    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+    "id": "PRS-000117",
+    "name": "Gravemica cavern extraction chamber — exterior entrance",
+    "path": "assets/runtime/resources/Gravemica_Cave_Exterior.glb"
   },
   {
-    "id": "CRP-000185",
-    "name": "Niger seed",
-    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+    "id": "PRS-000122",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Legacy_Rocks_010.glb"
   },
   {
-    "id": "CRP-000188",
-    "name": "Napier grass",
-    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+    "id": "PRS-000129",
+    "name": "Granite boulder stock",
+    "path": "assets/runtime/resources/Legacy_Rocks_010.glb"
   },
   {
-    "id": "CRP-000191",
-    "name": "Vetiver",
-    "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb"
+    "id": "PRS-000130",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Legacy_Rocks_010.glb"
+  },
+  {
+    "id": "PRS-000131",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Legacy_Rocks_010.glb"
+  },
+  {
+    "id": "PRS-000142",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000143",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000144",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000148",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000149",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000152",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000153",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000154",
+    "name": "metal deposit display",
+    "path": "assets/runtime/resources/Legacy_Ores_011.glb"
+  },
+  {
+    "id": "PRS-000158",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Legacy_Minerals_Gems_012.glb"
+  },
+  {
+    "id": "PRS-000163",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Legacy_Minerals_Gems_012.glb"
+  },
+  {
+    "id": "TRN-000014",
+    "name": "Limestone cave karst entrance exterior",
+    "path": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb"
   }
 ]

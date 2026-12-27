@@ -5,6 +5,7 @@ const PATH:="res://data/production_catalog.json"
 var _data:Dictionary={}
 var _recipes:Dictionary={}
 var _outputs:Dictionary={}
+var _inputs:Dictionary={}
 var _stations:Dictionary={}
 var valid:bool=false
 var digest:String=""
@@ -41,6 +42,9 @@ func _init(path:String=PATH)->void:
 		_recipes[r.id]=r.duplicate(true)
 		if not _stations.has(r.workstation):_stations[r.workstation]=[]
 		_stations[r.workstation].append(r.id)
+		for ingredient in r.inputs:
+			if not _inputs.has(ingredient):_inputs[ingredient]=[]
+			_inputs[ingredient].append(r.id)
 		for out in r.outputs:
 			if not _outputs.has(out):_outputs[out]=[]
 			_outputs[out].append(r.id)
@@ -103,3 +107,9 @@ func technology(id:String)->Dictionary:
 	return {}
 func dependency_report()->Dictionary:
 	return _data.get("dependency_report",{}).duplicate(true) if valid else {}
+
+func recipes_using(id:String)->Array[Dictionary]:
+	var out:Array[Dictionary]=[]
+	if valid:
+		for key in _inputs.get(id,[]):out.append(_recipes[key].duplicate(true))
+	return out

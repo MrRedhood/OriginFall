@@ -1,0 +1,141 @@
+{
+  "id": "JUV-PAN-000024",
+  "path": "DonkeyFoal_HQ.glb",
+  "sha256": "28d439c0e91a05b2d7d8e8bb674f8fb92f7d45ed831fb26616fe2beafe350d11",
+  "bytes": 2131052,
+  "meshes": [
+    {
+      "name": "JUV-PAN-000024_HQ",
+      "triangles": 7998,
+      "vertices": 6193,
+      "degenerate": 0,
+      "mesh_sha256": "c9637234604d0e512ccf63c4c8e25ab7709c1d8c75d4975099b82b3a993df7a4",
+      "bounds": [
+        [
+          -0.13314054906368256,
+          0.133574977517128
+        ],
+        [
+          0.004260371904820204,
+          1.1287682056427002
+        ],
+        [
+          -0.4264674186706543,
+          0.6734050512313843
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": {
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "death": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 19
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "graze_walk": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 22
+    },
+    "groom": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "hurt": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "kick_defense": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "listen": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "stretch": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 22
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 22
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "donkey_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 542809,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "donkey_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 662677,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

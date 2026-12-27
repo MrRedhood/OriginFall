@@ -1,0 +1,119 @@
+{
+  "id": "JUV-FAU-000004",
+  "path": "Bengal_Tiger_juvenile_HQ.glb",
+  "sha256": "0db641c7f08def8856f128b43f40e33dda608e0657716e62009dbe7e9dbacbc1",
+  "bytes": 2060968,
+  "meshes": [
+    {
+      "name": "JUV-FAU-000004_HQ",
+      "triangles": 7231,
+      "vertices": 6226,
+      "degenerate": 0,
+      "mesh_sha256": "5c7cd75b8d6ce794567bb306da8e17c133d0a6e92a00aa49f6c624817b8e9a2b",
+      "bounds": [
+        [
+          -0.17806224524974823,
+          0.17856864631175995
+        ],
+        [
+          0.0,
+          0.5624129772186279
+        ],
+        [
+          -0.7188884019851685,
+          0.5032364726066589
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw",
+    "tail0",
+    "tail1",
+    "tail2"
+  ],
+  "clips": {
+    "social_rub": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "groom": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 21
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 21
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 21
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 7
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "tiger_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 549515,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "tiger_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 811003,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

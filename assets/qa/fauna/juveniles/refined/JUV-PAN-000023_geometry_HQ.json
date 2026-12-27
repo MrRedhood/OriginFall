@@ -1,0 +1,141 @@
+{
+  "id": "JUV-PAN-000023",
+  "path": "Foal_HQ.glb",
+  "sha256": "61e71cbbc832f81c224f58fcbcbe3545716da270537095967d5b3050465be1dd",
+  "bytes": 2174968,
+  "meshes": [
+    {
+      "name": "JUV-PAN-000023_HQ",
+      "triangles": 7860,
+      "vertices": 6115,
+      "degenerate": 0,
+      "mesh_sha256": "85e465e8f54b4fc8159d356e9520faf1f569d9a6e2361a36ce77e63b69c3d114",
+      "bounds": [
+        [
+          -0.18901517987251282,
+          0.18953204154968262
+        ],
+        [
+          0.004546196665614843,
+          1.4069727659225464
+        ],
+        [
+          -0.5978432297706604,
+          0.9490898847579956
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": {
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "death": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 19
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "graze_walk": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 22
+    },
+    "groom": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "hurt": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "kick_defense": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "listen": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "stretch": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 22
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 22
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "horse_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 566570,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "horse_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 687485,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

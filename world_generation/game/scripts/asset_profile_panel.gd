@@ -5,6 +5,10 @@ var title_label:Label
 var body:RichTextLabel
 var current:Dictionary={}
 var close_button:Button
+var action_bar:VBoxContainer
+var action_dispatch:Callable
+var visuals=preload("res://game/scripts/resource_visuals.gd").new()
+var icon:TextureRect
 
 func _ready()->void:
 	set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
@@ -17,21 +21,33 @@ func _ready()->void:
 	var header:=HBoxContainer.new();box.add_child(header)
 	title_label=Label.new();title_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;title_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;title_label.add_theme_font_size_override("font_size",21);header.add_child(title_label)
 	close_button=Button.new();close_button.text="Close";close_button.custom_minimum_size=Vector2(62,44);header.add_child(close_button);close_button.pressed.connect(close_profile)
+	icon=TextureRect.new();icon.custom_minimum_size=Vector2(78,78);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;box.add_child(icon);icon.hide()
+	action_bar=VBoxContainer.new();box.add_child(action_bar)
 	body=RichTextLabel.new();body.bbcode_enabled=false;body.scroll_active=true;body.selection_enabled=true;body.size_flags_vertical=Control.SIZE_EXPAND_FILL;body.add_theme_font_size_override("normal_font_size",16);body.add_theme_color_override("default_color",Color("#ecf5ef"));box.add_child(body)
 	hide()
 
 func close_profile()->void:
-	current={};hide()
+	current={};action_dispatch=Callable();hide()
 
 func _line(lines:Array[String],caption:String,value:Variant)->void:
 	if value==null:return
 	var v:=str(value)
 	if not v.is_empty():lines.append(caption+"\n"+v)
 
-func open_profile(profile:Dictionary)->bool:
+func open_profile(profile:Dictionary,actions:Array=[],dispatcher:Callable=Callable())->bool:
 	if profile.is_empty() or title_label==null:return false
 	current=profile.duplicate(true)
+	action_dispatch=dispatcher
+	for child in action_bar.get_children():action_bar.remove_child(child);child.queue_free()
+	for action in actions:
+		var button:=Button.new();button.text=str(action.get("label","Gather"));button.custom_minimum_size=Vector2(0,42);action_bar.add_child(button)
+		button.pressed.connect(func():
+			if action_dispatch.is_valid():action_dispatch.call(str(action.get("kind",""))))
+
 	title_label.text=str(profile.get("name","Unknown asset"))
+	icon.texture=visuals.asset_icon(str(profile.get("asset_id","")))
+	if icon.texture==null:icon.texture=visuals.resource_icon(str(profile.get("resource_id","")))
+	icon.visible=icon.texture!=null
 	var lines:Array[String]=[]
 	_line(lines,"Category",profile.get("category",""))
 	_line(lines,"Description",profile.get("description",""))
@@ -49,6 +65,10 @@ func open_profile(profile:Dictionary)->bool:
 	var observed:Dictionary=profile.get("observed",{})
 	for key in observed:
 		_line(lines,str(key),observed[key])
+	if not profile.get("linked_resources",[]).is_empty():
+		lines.append("Canonical resource stock\n"+", ".join(profile.linked_resources))
+	if not profile.get("used_in",[]).is_empty():
+		lines.append("Used in verified game recipes\n"+", ".join(profile.used_in))
 	var recipes:Array=profile.get("recipes",[])
 	if not recipes.is_empty():
 		lines.append("Available catalog recipes\n"+ "\n\n".join(recipes))

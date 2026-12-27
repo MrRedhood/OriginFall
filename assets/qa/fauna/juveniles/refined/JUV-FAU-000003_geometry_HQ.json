@@ -1,0 +1,119 @@
+{
+  "id": "JUV-FAU-000003",
+  "path": "African_Lion_juvenile_HQ.glb",
+  "sha256": "32e7a92c9c6e380be17ac88bf2fad3b30980694a784c225a9f65450e24f49bad",
+  "bytes": 1847424,
+  "meshes": [
+    {
+      "name": "JUV-FAU-000003_HQ",
+      "triangles": 5772,
+      "vertices": 5512,
+      "degenerate": 0,
+      "mesh_sha256": "cca5e3f9ddf42dffbda161c292db0027ef2ee40b35014d1da8117ee99227f24c",
+      "bounds": [
+        [
+          -0.16834932565689087,
+          0.16631802916526794
+        ],
+        [
+          0.0,
+          0.5727059841156006
+        ],
+        [
+          -0.6931132674217224,
+          0.5082329511642456
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw",
+    "tail0",
+    "tail1",
+    "tail2"
+  ],
+  "clips": {
+    "social_rub": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "groom": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 21
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 21
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 21
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 7
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "lion_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 558513,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "lion_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 634477,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

@@ -1,0 +1,119 @@
+{
+  "id": "JUV-FAU-000007",
+  "path": "Red_Fox_juvenile_HQ.glb",
+  "sha256": "8716b20c97686c2e13424ad3d3c75f3287e7203572901fa66cbd52c5d13fb86d",
+  "bytes": 1890956,
+  "meshes": [
+    {
+      "name": "JUV-FAU-000007_HQ",
+      "triangles": 6346,
+      "vertices": 5262,
+      "degenerate": 0,
+      "mesh_sha256": "93483ddced31815598d8e6dfe5d660c45ba7b5477d40c0f48ce2421987992628",
+      "bounds": [
+        [
+          -0.057170405983924866,
+          0.06041952967643738
+        ],
+        [
+          0.0,
+          0.23979505896568298
+        ],
+        [
+          -0.293266624212265,
+          0.22098614275455475
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw",
+    "tail0",
+    "tail1",
+    "tail2"
+  ],
+  "clips": {
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "groom": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "sniff_walk": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 21
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 21
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 21
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 21
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 7
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "fox_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 531525,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "fox_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 702838,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

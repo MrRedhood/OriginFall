@@ -35,10 +35,11 @@ var placed_animals:=0
 var ready_for_life:=false
 var harvest_id:=""
 var calendar_target:=0
+var calendar_gate:Callable
 var fall_ids:Dictionary={}
 
 func _ready()->void:
-	presenter=Presenter.new();presenter.max_entities=24;presenter.set_detail_limit(12);add_child(presenter)
+	presenter=Presenter.new();presenter.max_entities=24;presenter.set_detail_limit(12);presenter.async_pack_loading=true;add_child(presenter)
 
 func focus(w,lat:float,lon:float)->void:
 	# Queue the latest requested region. No render-only input creates repeated
@@ -66,7 +67,7 @@ func _begin_focus()->void:
 		if not _reset(q.world):return
 	focus_lat=q.lat;focus_lon=q.lon
 	focus_key=ecology.key(ecology.tile(focus_lat,focus_lon))
-	var s:Dictionary=world.sample(focus_lat,focus_lon,ecology.tick/Ecology.DAY_TICKS);climate=s.get("climate",{})
+	var s:Dictionary=world.sample(focus_lat,focus_lon,180+ecology.tick/Ecology.DAY_TICKS);climate=s.get("climate",{})
 	# Only pure RefCounted geography/stock state runs here; no SceneTree, nodes or GPU.
 	focus_job=Thread.new()
 	presenter.visible=false
@@ -186,7 +187,7 @@ func _publish()->void:
 	presenter.visible=true
 	last_published=ecology.tick
 	_refresh_plants()
-	var s:Dictionary=world.sample(focus_lat,focus_lon,ecology.tick/Ecology.DAY_TICKS);climate=s.get("climate",{})
+	var s:Dictionary=world.sample(focus_lat,focus_lon,180+ecology.tick/Ecology.DAY_TICKS);climate=s.get("climate",{})
 	ready_for_life=true
 	if message in ["Preparing local life","Initializing ecology","Materializing seeded wildlife and vegetation"]:
 		message="Living world active"
@@ -226,18 +227,24 @@ func _process(delta:float)->void:
 	if ecology==null:return
 	if _at_boundary() and pending_cut:_apply_cut()
 	if _at_boundary() and pending_save!="none":_apply_save()
+	# A connected independent workshop/loose-source adapter must finish the
+	# previous game day before ecology advances another one. No skipped daily
+	# regeneration, regardless of frame or work-budget chunk size.
+	if calendar_gate.is_valid() and not bool(calendar_gate.call(int(ecology.tick)/Ecology.DAY_TICKS)):
+		_present(delta)
+		return
 	if calendar_target>ecology.tick/Ecology.DAY_TICKS:
 		if not ecology.pending.is_empty():
 			ecology.advance_to(ecology.tick+1,24)
 		else:
-			ecology.advance_days(calendar_target,48)
+			ecology.advance_days(mini(calendar_target,int(ecology.tick)/Ecology.DAY_TICKS+1),48)
 		if ecology.tick/Ecology.DAY_TICKS>=calendar_target:
 			tick_target=ecology.tick;time_debt=0;calendar_target=0;message="Calendar advance completed"
 	else:
 		time_debt+=delta*game_speed
 		var due:=floori(time_debt/Ecology.TICK_SECONDS)
 		if due>0:tick_target+=due;time_debt-=due*Ecology.TICK_SECONDS
-		if tick_target>ecology.tick:ecology.advance_to(tick_target,12)
+		if tick_target>ecology.tick:ecology.advance_to(mini(tick_target,(int(ecology.tick)/Ecology.DAY_TICKS+1)*Ecology.DAY_TICKS),12)
 	if ecology.tick!=last_published:_publish()
 	_present(delta)
 
@@ -247,3 +254,24 @@ func status_text()->String:
 
 func _exit_tree()->void:
 	if focus_job!=null:focus_job.wait_to_finish()
+
+# Atomic multi-system restore supplies already validated fresh owners.
+func apply_independent_restore(restored:Dictionary)->bool:
+	if focus_job!=null or not restored.has("ecology") or not restored.has("plants") or restored.ecology.world!=world:return false
+	ecology=restored.ecology;plants=restored.plants
+	journal=PlantVisual.new(world.world_seed);fall_ids.clear()
+	presenter.clear_entities();actor_snapshots.clear();displays.clear()
+	visual_stages.clear();visual_scales.clear()
+	tick_target=ecology.tick;time_debt=0;calendar_target=0;pending_cut=false;pending_save="none"
+	message="World restored";_publish()
+	var ids:Array=[]
+	for group in watched_by_chunk.values():ids.append_array(group.keys())
+	vegetation_changed.emit(ids)
+	return true
+
+func accept_gather_visual(source_id:String,asset_id:String,kind:String)->void:
+	# Called only after authoritative source + inventory receipt commit.
+	if kind=="wood" and journal.transition_accepted(source_id,asset_id,"fell",visual_seconds,1.4):
+		fall_ids[source_id]=asset_id
+		harvest_id=source_id;vegetation_changed.emit([source_id])
+	_refresh_plants()

@@ -8,7 +8,9 @@ const DAY_TICKS:=21600
 const TILE_M:=512.0
 const MAX_PATCHES:=512
 const MAX_ENTITIES:=4096
-const MAX_PLANT_SOURCES:=128
+const MAX_PLANT_SOURCES:=128 # automatic baseline only
+const MAX_EXPLICIT_PLANT_SOURCES:=32
+const MAX_TOTAL_PLANT_SOURCES:=MAX_PLANT_SOURCES+MAX_EXPLICIT_PLANT_SOURCES
 const MAX_FILE_BYTES:=24000000
 var world
 var plants # OriginFallPlantEcology: optional during isolated animal tests
@@ -18,6 +20,7 @@ var profiles:Dictionary={}
 var entities:Dictionary={}
 var patches:Dictionary={}
 var plant_locations:Dictionary={}
+var last_registration_error:=""
 var active:Dictionary={}
 var occupants:Dictionary={}
 var managed_receipts:Dictionary={}
@@ -202,20 +205,82 @@ func _materialize_patch_plants(t:Vector2i,k:String)->void:
 		if patches[k].plant_ids.size()>=MAX_PLANT_SOURCES:break
 		register_plant(item)
 
-func register_plant(item:Dictionary)->bool:
-	if plants==null or not str(item.get("id","")).begins_with("PLANT:") or not item.has("lat"):return false
+## Representative daily growth gates, not a species physiological model.
+## Calendar season/light from actual deterministic climate; no geography change.
+const WARM_ANNUAL_FORMS=["maize","rice","millet","sorghum","pearl_millet","finger_millet","foxtail_millet","proso_millet","teff","amaranth","soy","kidney","blackbean","mung","cowpea","pigeonpea","peanut","black_gram","adzuki","winged_bean","cucumber","pumpkin","squash","tomato","eggplant","okra","zucchini","cotton_white_boll","jute_straight_stem","kenaf","sesame","sunflower","niger"]
+const TROPICAL_FORMS=["palm","oil_palm","date_palm","banana","abaca","papaya","tree_mango","orchard_mango","tree_breadfruit","tree_jackfruit","tree_brazil","tree_cashew","tree_macadamia","tree_shea","tree_kola","tree_baobab","tree_savanna","cacao_tree","coffee_shrub","tea_shrub","orange","lemon","lime","pineapple","avocado","red_mangrove","black_mangrove","rubber","teak","mahogany","ebony","sandalwood","sugarcane","rattan","cinnamon","clove","nutmeg","vanilla_orchid","black_pepper","ginger","turmeric","lotus","water_hyacinth"]
+const COLD_FORMS=["arctic_willow","dwarf_birch","arctic_poppy","snow_grass","frostsilk_grass","moss_cushion","sphagnum","liverwort","clubmoss","kelp","giant_kelp","nori","dulse","sea_lettuce","eelgrass"]
+const DRY_FORMS=["cactus","saguaro","agave","aloe","starglass_cactus","sisal_sword_rosette","creosote","sagebrush"]
+const SPRING_BLOOM_FORMS=["tree_wide","tree_column","tree_multi","tree_irregular","orchard_apple","orchard_pear","peach","plum","apricot","cherry","almond"]
+const EVERGREEN_FORMS=["scots_pine","spruce","fir","cedar","tree_stone_pine","coast_redwood","giant_sequoia","juniper","stormbark_cedar"]
+
+func plant_habitat_for_weather(asset:String,sample:Dictionary)->Dictionary:
+	if plants==null or not plants.profiles.has(asset):return {}
+	var p:Dictionary=plants.profiles[asset]
+	var form:String=p.form
+	var climate:Dictionary=sample.get("climate",{})
+	var temp:float=float(climate.get("temperature_c",sample.temp))
+	var moisture:float=float(sample.get("soil_moisture",sample.moisture))
+	var season:int=int(climate.get("season_slot",-1))
+	var light:float=float(climate.get("daylight_hours",12.0))
+	var tropical:bool=form in TROPICAL_FORMS
+	var warm_annual:bool=p.annual and form in WARM_ANNUAL_FORMS
+	var minimum:float=5.0
+	if warm_annual:minimum=10.0
+	elif tropical:minimum=12.0
+	elif form in COLD_FORMS:minimum=1.0
+	elif p.annual:minimum=4.0
+	var active:bool=temp>=minimum and light>=6.0 and not bool(climate.get("freeze",false))
+	if bool(climate.get("drought",false)) and form not in DRY_FORMS:active=false
+	# Temperate deciduous wood remains dormant during its actual local
+	# winter, including a brief warm spell. Evergreens use climate threshold.
+	if p.wood_capacity>0 and not tropical and form not in EVERGREEN_FORMS and season==3:active=false
+	var cold_tolerant_dormant:=false
+	if not p.annual and not tropical and not active and asset.begins_with("PLT-"):
+		var plant_number:=int(asset.substr(4))
+		for rule in world.habitat.FLORA_RULES:
+			if plant_number in rule[0] and float(rule[5])<=0.0 and temp<minimum and temp>=float(rule[5])-3.0:
+				cold_tolerant_dormant=true;break
+	var viable:=true
+	# Warm annual/tropical freezing exposure counts as stress; existing
+	# species growth profiles decide consecutive stress mortality.
+	if (warm_annual or tropical) and temp<=0.0:viable=false
+	var bloom:=active and temp>5.0 and moisture>.18
+	if not tropical and form in SPRING_BLOOM_FORMS and season>=0 and season<=3:
+		bloom=bloom and season==0
+	elif not tropical and p.wood_capacity>0 and season>=0 and season<=3:
+		bloom=bloom and season in [0,1]
+	return {"temperature_c":temp,"humidity":moisture,"water":sample.water,"suitable":viable,"bloom":bloom,"growth_active":active,"dormant_survival":cold_tolerant_dormant}
+
+func register_plant(item:Dictionary,explicitly_selected:bool=false)->bool:
+	last_registration_error=""
+	if plants==null or not str(item.get("id","")).begins_with("PLANT:") or not item.has("lat"):
+		last_registration_error="Invalid plant source";return false
 	var id:String=item.id
 	if plant_locations.has(id):return true
 	var lat:float=item.lat;var lon:float=item.lon
 	var k:=_tile_key(lat,lon)
 	if not patches.has(k):
-		if not _ensure_patch(tile(lat,lon),false):return false
-	if patches[k].plant_ids.size()>=MAX_PLANT_SOURCES:return false
+		if not _ensure_patch(tile(lat,lon),false):
+			last_registration_error="Ecology patch registry capacity reached";return false
+	# Automatic population remains at the original 128. A caller may use the
+	# extra slots ONLY after proving a real selected procedural plant identity.
+	# The PlantEcology global population cap still applies.
+	var cap:=MAX_TOTAL_PLANT_SOURCES if explicitly_selected else MAX_PLANT_SOURCES
+	if patches[k].plant_ids.size()>=cap:
+		last_registration_error="Local finite plant source capacity reached";return false
+	if plants.plants.size()>=plants.MAX_PLANTS:
+		last_registration_error="World materialized plant capacity reached";return false
 	var s:Dictionary=world.sample(lat,lon,180)
 	var habitat_data:Dictionary={"temperature_c":s.temp,"humidity":s.get("soil_moisture",s.moisture),"water":s.water,"landform_id":s.get("landform_id",0),"latitude":lat,"longitude":lon,"soil_fertility":s.get("soil_fertility",.4)}
-	if not plants.register_initial(id,item.asset,habitat_data,false):return false
+	if not plants.register_initial(id,item.asset,habitat_data,false):
+		last_registration_error="Plant habitat, identity or timing rejected";return false
 	plant_locations[id]={"lat":lat,"lon":lon,"asset":item.asset,"tile":k}
 	patches[k].plant_ids.append(id)
+	# Home baseline and identity remain day180; current seasonal weather
+	# comes from actual completed simulation calendar.
+	var current:Dictionary=world.sample(lat,lon,180+tick/DAY_TICKS)
+	plants.update_habitat(id,plant_habitat_for_weather(item.asset,current))
 	return true
 
 func _new_actor(id:String,pr:Dictionary,lat:float,lon:float,owner:String,rng:RandomNumberGenerator,juvenile:bool=false,sex_hint:String="")->Dictionary:
@@ -529,7 +594,7 @@ func advance_to(target_tick:int,budget:int)->Dictionary:
 				while plant_weather_cursor<plant_weather_ids.size() and work<budget:
 					var loc:Dictionary=plant_locations[plant_weather_ids[plant_weather_cursor]]
 					var h:Dictionary=world.sample(loc.lat,loc.lon,180+day_target)
-					plants.update_habitat(plant_weather_ids[plant_weather_cursor],{"temperature_c":h.temp,"humidity":h.get("soil_moisture",h.moisture),"water":h.water,"suitable":true,"bloom":h.temp>5 and h.moisture>.18})
+					plants.update_habitat(plant_weather_ids[plant_weather_cursor],plant_habitat_for_weather(loc.asset,h))
 					plant_weather_cursor+=1;work+=1
 				if plant_weather_cursor<plant_weather_ids.size():break
 				plant_weather_ids.clear();plant_weather_cursor=0;plant_weather_day=day_target
@@ -599,10 +664,74 @@ func save(path:String)->Error:
 	if error!=OK:return error
 	return DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp),ProjectSettings.globalize_path(path))
 
+func _natural_plant_point(id:String)->Array[float]:
+	# Exact versioned initial-distribution test, equivalent to natural_instances
+	# ownership before chunk culling. Avoid expensive four-chunk generation per
+	# saved source and never authorize a different asset at the same location.
+	var parts:=id.split(":")
+	if parts.size()!=4 or parts[0]!="PLANT" or parts[1]!=str(world.world_seed) or not parts[2].is_valid_int() or not parts[3].is_valid_int():return []
+	var row:=int(parts[2]);var col:=int(parts[3])
+	var step:float=16.0/world.RADIUS_M
+	if row<0 or row>floori(PI/step):return []
+	var center_lat:float=-PI/2+(row+.5)*step
+	var circumference:float=TAU*world.RADIUS_M*maxf(0.0,cos(center_lat))
+	if circumference<2000:return []
+	var ncols:=maxi(1,roundi(circumference/16.0))
+	if col<0 or col>=ncols:return []
+	var expected_lat:float=clampf(-PI/2+(row+.15+.7*world.plant_noise(row,col,0,31))*step,-PI/2,PI/2)
+	var expected_lon:float=(col+.15+.7*world.plant_noise(row,col,0,32))*TAU/ncols-PI
+	return [expected_lat,expected_lon]
+
+func _saved_natural_plant_matches(id:String,asset:String,lat:float,lon:float)->bool:
+	var exact:=_natural_plant_point(id)
+	if exact.is_empty() or world.distance_m(lat,lon,exact[0],exact[1])>=.05:return false
+	var parts:=id.split(":");var row:=int(parts[2]);var col:=int(parts[3]);var expected_lat:float=exact[0];var expected_lon:float=exact[1]
+
+	var f:Dictionary=world.sample(expected_lat,expected_lon,180)
+	if f.water!="none" or (f.biome==8 and f.get("landform_id",0)!=46):return false
+	var pool:Array=f.get("vegetation_pool",world.POOLS.get(f.biome,[]))
+	if world.environment_revision>0:pool=world.habitat.flora_eligible(pool,f,expected_lat)
+	if pool.is_empty():return false
+	var density:=.22
+	if f.biome in [1,2,3,11]:density=.88 if f.forest_id>0 else .38
+	if f.biome in [6,9,10,13]:density=.10
+	if world.plant_noise(row,col,0,33)>density:return false
+	var pick:=int(world.plant_noise(row,col,0,34)*pool.size())
+	return asset=="PLT-%06d"%int(pool[pick])
+
+func _validate_plant_ownership(data:Dictionary)->bool:
+	if typeof(data.get("test_mode"))!=TYPE_BOOL or data.test_mode!=test_mode:return false
+	var locations:Dictionary=data.plant_locations
+	var stocks:Dictionary={}
+	if plants!=null:
+		if not data.get("plants") is Dictionary or not data.plants.get("plants") is Dictionary:return false
+		stocks=data.plants.plants
+		if stocks.size()!=locations.size() or stocks.size()>plants.MAX_PLANTS:return false
+	elif not locations.is_empty():return false
+	var owned:Dictionary={}
+	for key_id in data.patches:
+		if not key_id is String:return false
+		var patch=data.patches[key_id]
+		if not patch is Dictionary or patch.get("key")!=key_id or not patch.get("plant_ids") is Array or patch.plant_ids.size()>MAX_TOTAL_PLANT_SOURCES:return false
+		for id in patch.plant_ids:
+			if not id is String or owned.has(id) or not locations.has(id) or not stocks.has(id):return false
+			var loc=locations[id];var stock=stocks[id]
+			if not loc is Dictionary or not stock is Dictionary or loc.get("tile")!=key_id or not loc.get("asset") is String or stock.get("asset")!=loc.asset:return false
+			if typeof(loc.get("lat")) not in [TYPE_INT,TYPE_FLOAT] or typeof(loc.get("lon")) not in [TYPE_INT,TYPE_FLOAT]:return false
+			var lat:=float(loc.lat);var lon:=float(loc.lon)
+			if not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI or _tile_key(lat,lon)!=key_id:return false
+			if not id.begins_with("PLANT:"+str(world.world_seed)+":"):return false
+			# Synthetic tests are explicitly fixed when initializing the owner;
+			# a canonical save cannot flip its test_mode to bypass identity.
+			if not test_mode and not _saved_natural_plant_matches(id,loc.asset,lat,lon):return false
+			owned[id]=true
+	return owned.size()==locations.size()
+
 func restore(data:Dictionary)->bool:
 	if int(data.get("version",0))!=SCHEMA or int(data.get("timing_version",0))!=2 or data.get("lifecycle_profile_sha256","")!=profile_digest or data.get("seed","")!=str(world.world_seed) or data.get("atlas","")!=world.atlas_hash() or data.get("environment","")!=world.environment_hash():return false
 	if not data.get("entities") is Dictionary or not data.get("patches") is Dictionary or data.entities.size()>MAX_ENTITIES or data.patches.size()>MAX_PATCHES:return false
-	if not data.get("pending") is Array or not data.get("plant_locations") is Dictionary or data.plant_locations.size()>MAX_PATCHES*MAX_PLANT_SOURCES:return false
+	if not data.get("pending") is Array or not data.get("plant_locations") is Dictionary or data.plant_locations.size()>MAX_PATCHES*MAX_TOTAL_PLANT_SOURCES:return false
+	if not _validate_plant_ownership(data):return false
 	if data.get("tick",-1)<0 or data.get("cursor",-1)<0 or data.cursor>data.pending.size():return false
 	if not data.get("fast_order",[]) is Array or not data.get("birth_events",{}) is Dictionary or not data.get("plant_weather_ids",[]) is Array:return false
 	var fd:int=int(data.get("fast_day",0));var fc:int=int(data.get("fast_cursor",0));var fo:Array=data.get("fast_order",[])
@@ -622,6 +751,7 @@ func restore(data:Dictionary)->bool:
 		seen[id]=true
 	for k in data.patches:
 		var p:Dictionary=data.patches[k]
+		if not p.get("plant_ids") is Array or p.plant_ids.size()>MAX_TOTAL_PLANT_SOURCES:return false
 		if p.get("plankton",-1)<0 or p.plankton>p.plankton_capacity or p.plankton_initial+p.plankton_regenerated-p.plankton_consumed!=p.plankton:return false
 	for id in data.entities:
 		var a:Dictionary=data.entities[id]
@@ -633,6 +763,14 @@ func restore(data:Dictionary)->bool:
 		if lifecycle!=null and not lifecycle.validate_actor(a):return false
 	if plants!=null and not plants.restore(data.get("plants",{})):return false
 	entities=data.entities.duplicate(true);patches=data.patches.duplicate(true);pending=data.pending.duplicate(true);active=data.active.duplicate(true);plant_locations=data.plant_locations.duplicate(true)
+	# Validated immutable canonical plant anchors are exactly reconstructible.
+	# Keep explicitly synthetic/noncanonical positions unchanged. Moving animal
+	# coordinates are intentionally never rounded or reconstructed here.
+	for id in plant_locations:
+		var point:=_natural_plant_point(id)
+		var loc:Dictionary=plant_locations[id]
+		if not point.is_empty() and world.distance_m(float(loc.lat),float(loc.lon),point[0],point[1])<.05:
+			loc.lat=point[0];loc.lon=point[1]
 	managed_receipts=data.managed_receipts.duplicate(true);managed_feed=data.managed_feed.duplicate(true);event_counts=data.events.duplicate(true);tick=int(data.tick);cursor=int(data.cursor);managed_counter=int(data.managed_counter);birth_counter=int(data.birth_counter);test_mode=data.test_mode;fast_day=int(data.get("fast_day",0));fast_order=data.get("fast_order",[]).duplicate();fast_cursor=int(data.get("fast_cursor",0));fast_fraction=float(data.get("fast_fraction",1.0));capacity_rejections=int(data.capacity_rejections);birth_events=data.get("birth_events",{}).duplicate(true);wood_harvested=int(data.get("wood_harvested",0));plant_weather_day=int(data.get("plant_weather_day",0));plant_weather_cursor=int(data.get("plant_weather_cursor",0));plant_weather_ids=data.get("plant_weather_ids",[]).duplicate()
 	_reindex()
 	return true
@@ -726,7 +864,7 @@ func advance_days(target_day:int,budget:int)->Dictionary:
 					var id:String=plant_weather_ids[plant_weather_cursor]
 					var loc:Dictionary=plant_locations[id]
 					var s:Dictionary=world.sample(loc.lat,loc.lon,180+fast_day)
-					plants.update_habitat(id,{"temperature_c":s.temp,"humidity":s.get("soil_moisture",s.moisture),"water":s.water,"suitable":true,"bloom":s.temp>5 and s.moisture>.18})
+					plants.update_habitat(id,plant_habitat_for_weather(loc.asset,s))
 					plant_weather_cursor+=1;work+=1
 				if plant_weather_cursor<plant_weather_ids.size():break
 				plant_weather_ids.clear();plant_weather_cursor=0;plant_weather_day=fast_day

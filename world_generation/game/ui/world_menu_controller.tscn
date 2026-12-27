@@ -1,0 +1,6 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://game/ui/world_menu_controller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://planet_preview.tscn" id="2"]
+[node name="OriginFallSessionMenu" type="Node"]
+script = ExtResource("1")
+world_scene = ExtResource("2")

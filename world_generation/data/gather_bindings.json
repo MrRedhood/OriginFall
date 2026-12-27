@@ -1,0 +1,1382 @@
+{
+  "schema": 1,
+  "profiles": {
+    "PLT-000001": {
+      "name": "Wild apple",
+      "lanes": {
+        "edible": "wild_apple"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000002": {
+      "name": "Wild pear",
+      "lanes": {
+        "edible": "wild_pear"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000003": {
+      "name": "Crabapple",
+      "lanes": {
+        "edible": "crabapple"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000004": {
+      "name": "Blackberry",
+      "lanes": {
+        "edible": "blackberry"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000005": {
+      "name": "Raspberry",
+      "lanes": {
+        "edible": "raspberry"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000006": {
+      "name": "Blueberry",
+      "lanes": {
+        "edible": "blueberry"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000008": {
+      "name": "Wild strawberry",
+      "lanes": {
+        "edible": "wild_strawberry"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000011": {
+      "name": "Rose hip",
+      "lanes": {
+        "edible": "rose_hip"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000012": {
+      "name": "Bilberry",
+      "lanes": {
+        "edible": "bilberry"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000013": {
+      "name": "Lingonberry",
+      "lanes": {
+        "edible": "lingonberry"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000014": {
+      "name": "Cloudberry",
+      "lanes": {
+        "edible": "cloudberry"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000015": {
+      "name": "Mulberry",
+      "lanes": {
+        "edible": "mulberry"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000016": {
+      "name": "Wild fig",
+      "lanes": {
+        "edible": "wild_fig"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000017": {
+      "name": "Baobab fruit",
+      "lanes": {
+        "edible": "baobab_fruit"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000018": {
+      "name": "Marula fruit",
+      "lanes": {
+        "edible": "marula_fruit"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000019": {
+      "name": "Tamarind pod",
+      "lanes": {
+        "edible": "tamarind_pod"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000020": {
+      "name": "Wild mango",
+      "lanes": {
+        "edible": "wild_mango"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000021": {
+      "name": "Breadfruit",
+      "lanes": {
+        "edible": "breadfruit",
+        "wood": "breadfruit_tree_log"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000022": {
+      "name": "Jackfruit",
+      "lanes": {
+        "edible": "jackfruit",
+        "wood": "jackfruit_tree_log"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000023": {
+      "name": "Guava",
+      "lanes": {
+        "edible": "guava"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000024": {
+      "name": "Passion fruit",
+      "lanes": {
+        "edible": "passion_fruit"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000026": {
+      "name": "Acorn",
+      "lanes": {
+        "wood": "oak_log"
+      },
+      "evidence": {
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000027": {
+      "name": "Hazelnut",
+      "lanes": {
+        "edible": "hazelnut"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000028": {
+      "name": "Beechnut",
+      "lanes": {
+        "wood": "beech_log"
+      },
+      "evidence": {
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000029": {
+      "name": "Chestnut",
+      "lanes": {
+        "edible": "chestnut",
+        "wood": "chestnut_log"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000030": {
+      "name": "Walnut",
+      "lanes": {
+        "edible": "walnut"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000031": {
+      "name": "Pine nut",
+      "lanes": {
+        "edible": "pine_nut",
+        "wood": "stone_pine_log"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000032": {
+      "name": "Hickory nut",
+      "lanes": {
+        "edible": "hickory_nut"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000033": {
+      "name": "Pecan",
+      "lanes": {
+        "edible": "pecan"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000035": {
+      "name": "Coconut",
+      "lanes": {
+        "edible": "coconut"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000036": {
+      "name": "Brazil nut",
+      "lanes": {
+        "edible": "brazil_nut"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000038": {
+      "name": "Macadamia nut",
+      "lanes": {
+        "edible": "macadamia_nut"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000041": {
+      "name": "Dandelion leaf",
+      "lanes": {
+        "edible": "dandelion_leaf"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000048": {
+      "name": "Watercress",
+      "lanes": {
+        "edible": "watercress"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000050": {
+      "name": "Purslane",
+      "lanes": {
+        "edible": "purslane"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000068": {
+      "name": "Einkorn wheat",
+      "lanes": {
+        "edible": "einkorn_wheat",
+        "seed": "einkorn_wheat"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000069": {
+      "name": "Emmer wheat",
+      "lanes": {
+        "edible": "emmer_wheat",
+        "seed": "emmer_wheat"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000070": {
+      "name": "Bread wheat",
+      "lanes": {
+        "edible": "bread_wheat",
+        "seed": "bread_wheat"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000071": {
+      "name": "Durum wheat",
+      "lanes": {
+        "edible": "durum_wheat",
+        "seed": "durum_wheat"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000072": {
+      "name": "Barley",
+      "lanes": {
+        "edible": "barley",
+        "seed": "barley"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000073": {
+      "name": "Rye",
+      "lanes": {
+        "edible": "rye",
+        "seed": "rye"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000074": {
+      "name": "Oats",
+      "lanes": {
+        "edible": "oats",
+        "seed": "oats"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000075": {
+      "name": "Rice",
+      "lanes": {
+        "edible": "rice",
+        "seed": "rice"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000076": {
+      "name": "Millet",
+      "lanes": {
+        "edible": "millet",
+        "seed": "millet"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000077": {
+      "name": "Sorghum",
+      "lanes": {
+        "edible": "sorghum",
+        "seed": "sorghum"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000078": {
+      "name": "Maize",
+      "lanes": {
+        "edible": "maize",
+        "seed": "maize"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000079": {
+      "name": "Quinoa",
+      "lanes": {
+        "edible": "quinoa",
+        "seed": "quinoa"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000080": {
+      "name": "Buckwheat",
+      "lanes": {
+        "edible": "buckwheat",
+        "seed": "buckwheat"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000081": {
+      "name": "Teff",
+      "lanes": {
+        "edible": "teff",
+        "seed": "teff"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000082": {
+      "name": "Amaranth grain",
+      "lanes": {
+        "edible": "amaranth_grain",
+        "seed": "amaranth_grain"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000083": {
+      "name": "Lentil",
+      "lanes": {
+        "edible": "lentil",
+        "seed": "lentil"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000084": {
+      "name": "Chickpea",
+      "lanes": {
+        "edible": "chickpea",
+        "seed": "chickpea"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000085": {
+      "name": "Pea",
+      "lanes": {
+        "edible": "pea",
+        "seed": "pea"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000086": {
+      "name": "Fava bean",
+      "lanes": {
+        "edible": "fava_bean",
+        "seed": "fava_bean"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000087": {
+      "name": "Soybean",
+      "lanes": {
+        "edible": "soybean",
+        "seed": "soybean"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000088": {
+      "name": "Kidney bean",
+      "lanes": {
+        "edible": "kidney_bean",
+        "seed": "kidney_bean"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000089": {
+      "name": "Black bean",
+      "lanes": {
+        "edible": "black_bean",
+        "seed": "black_bean"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000090": {
+      "name": "Mung bean",
+      "lanes": {
+        "edible": "mung_bean",
+        "seed": "mung_bean"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000091": {
+      "name": "Cowpea",
+      "lanes": {
+        "edible": "cowpea",
+        "seed": "cowpea"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000092": {
+      "name": "Pigeon pea",
+      "lanes": {
+        "edible": "pigeon_pea",
+        "seed": "pigeon_pea"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000093": {
+      "name": "Peanut",
+      "lanes": {
+        "edible": "peanut",
+        "seed": "peanut"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "seed": "Explicit crop grain/legume/seed ID; reproduction reserve"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000106": {
+      "name": "Cabbage",
+      "lanes": {
+        "edible": "cabbage"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000107": {
+      "name": "Kale",
+      "lanes": {
+        "edible": "kale"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000108": {
+      "name": "Lettuce",
+      "lanes": {
+        "edible": "lettuce"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000115": {
+      "name": "Spinach",
+      "lanes": {
+        "edible": "spinach"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000116": {
+      "name": "Apple tree",
+      "lanes": {
+        "edible": "cultivated_apple",
+        "wood": "apple_tree_log"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000117": {
+      "name": "Pear tree",
+      "lanes": {
+        "edible": "cultivated_pear",
+        "wood": "pear_tree_log"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000118": {
+      "name": "Peach",
+      "lanes": {
+        "edible": "peach",
+        "wood": "peach_tree_log"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000119": {
+      "name": "Plum",
+      "lanes": {
+        "edible": "plum"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000120": {
+      "name": "Apricot",
+      "lanes": {
+        "edible": "apricot",
+        "wood": "apricot_tree_log"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000121": {
+      "name": "Cherry",
+      "lanes": {
+        "edible": "cherry"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000122": {
+      "name": "Olive tree",
+      "lanes": {
+        "edible": "olive",
+        "wood": "olive_tree_log"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000123": {
+      "name": "Date palm",
+      "lanes": {
+        "edible": "date"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000124": {
+      "name": "Banana plant",
+      "lanes": {
+        "edible": "banana"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000125": {
+      "name": "Orange",
+      "lanes": {
+        "edible": "orange"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000126": {
+      "name": "Lemon",
+      "lanes": {
+        "edible": "lemon"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000127": {
+      "name": "Lime",
+      "lanes": {
+        "edible": "lime"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000128": {
+      "name": "Grapevine",
+      "lanes": {
+        "edible": "grape"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000129": {
+      "name": "Pomegranate",
+      "lanes": {
+        "edible": "pomegranate"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000130": {
+      "name": "Mango",
+      "lanes": {
+        "edible": "mango",
+        "wood": "mango_tree_log"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID",
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000131": {
+      "name": "Pineapple",
+      "lanes": {
+        "edible": "pineapple"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000134": {
+      "name": "Tea shrub",
+      "lanes": {
+        "edible": "tea_leaf"
+      },
+      "evidence": {
+        "edible": "Explicit plant/crop prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000147": {
+      "name": "Birch",
+      "lanes": {
+        "wood": "birch_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000149": {
+      "name": "Maple",
+      "lanes": {
+        "wood": "maple_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000150": {
+      "name": "Ash",
+      "lanes": {
+        "wood": "ash_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000151": {
+      "name": "Elm",
+      "lanes": {
+        "wood": "elm_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000154": {
+      "name": "Poplar",
+      "lanes": {
+        "wood": "poplar_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000155": {
+      "name": "Pine",
+      "lanes": {
+        "wood": "pine_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000156": {
+      "name": "Spruce",
+      "lanes": {
+        "wood": "spruce_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000157": {
+      "name": "Fir",
+      "lanes": {
+        "wood": "fir_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000158": {
+      "name": "Cedar",
+      "lanes": {
+        "wood": "cedar_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000159": {
+      "name": "Larch",
+      "lanes": {
+        "wood": "larch_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000161": {
+      "name": "Teak",
+      "lanes": {
+        "wood": "teak_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000162": {
+      "name": "Mahogany",
+      "lanes": {
+        "wood": "mahogany_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000165": {
+      "name": "Rubber tree",
+      "lanes": {
+        "wood": "rubber_tree_log"
+      },
+      "evidence": {
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000169": {
+      "name": "Ebony",
+      "lanes": {
+        "wood": "ebony_log"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000170": {
+      "name": "Sandalwood",
+      "lanes": {
+        "wood": "sandalwood_heartwood"
+      },
+      "evidence": {
+        "wood": "Explicit botanical prior resource ID"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000193": {
+      "name": "Sequoia",
+      "lanes": {
+        "wood": "sequoia_log"
+      },
+      "evidence": {
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000194": {
+      "name": "Redwood",
+      "lanes": {
+        "wood": "coast_redwood_log"
+      },
+      "evidence": {
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000283": {
+      "name": "Ironroot tree",
+      "lanes": {
+        "wood": "ironroot_timber"
+      },
+      "evidence": {
+        "wood": "Checked botanical archetype and exact canonical same tree stock correspondence"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "CRP-000149": {
+      "name": "Spelt",
+      "lanes": {
+        "edible": "spelt_wheat_grain",
+        "seed": "spelt_wheat_grain"
+      },
+      "evidence": {
+        "edible": "Exact named crop grain/seed resource catalog correspondence",
+        "seed": "Exact named grain/seed resource correspondence; reproduction reserve"
+      },
+      "source_document": "docs/ecology/agriculture/originfall_crops_cultivation_seasons_harvest_master_plan_001_CRP_000001_000193.md.gz"
+    },
+    "CRP-000150": {
+      "name": "Pearl millet",
+      "lanes": {
+        "edible": "pearl_millet_grain",
+        "seed": "pearl_millet_grain"
+      },
+      "evidence": {
+        "edible": "Exact named crop grain/seed resource catalog correspondence",
+        "seed": "Exact named grain/seed resource correspondence; reproduction reserve"
+      },
+      "source_document": "docs/ecology/agriculture/originfall_crops_cultivation_seasons_harvest_master_plan_001_CRP_000001_000193.md.gz"
+    },
+    "CRP-000151": {
+      "name": "Finger millet",
+      "lanes": {
+        "edible": "finger_millet_grain",
+        "seed": "finger_millet_grain"
+      },
+      "evidence": {
+        "edible": "Exact named crop grain/seed resource catalog correspondence",
+        "seed": "Exact named grain/seed resource correspondence; reproduction reserve"
+      },
+      "source_document": "docs/ecology/agriculture/originfall_crops_cultivation_seasons_harvest_master_plan_001_CRP_000001_000193.md.gz"
+    },
+    "CRP-000152": {
+      "name": "Black gram",
+      "lanes": {
+        "edible": "urad_bean_seed",
+        "seed": "urad_bean_seed"
+      },
+      "evidence": {
+        "edible": "Exact named crop grain/seed resource catalog correspondence",
+        "seed": "Exact named grain/seed resource correspondence; reproduction reserve"
+      },
+      "source_document": "docs/ecology/agriculture/originfall_crops_cultivation_seasons_harvest_master_plan_001_CRP_000001_000193.md.gz"
+    },
+    "CRP-000154": {
+      "name": "Adzuki bean",
+      "lanes": {
+        "edible": "adzuki_bean_seed",
+        "seed": "adzuki_bean_seed"
+      },
+      "evidence": {
+        "edible": "Exact named crop grain/seed resource catalog correspondence",
+        "seed": "Exact named grain/seed resource correspondence; reproduction reserve"
+      },
+      "source_document": "docs/ecology/agriculture/originfall_crops_cultivation_seasons_harvest_master_plan_001_CRP_000001_000193.md.gz"
+    },
+    "CRP-000178": {
+      "name": "Sunflower",
+      "lanes": {
+        "edible": "sunflower_seed",
+        "seed": "sunflower_seed"
+      },
+      "evidence": {
+        "edible": "Exact named crop grain/seed resource catalog correspondence",
+        "seed": "Exact named grain/seed resource correspondence; reproduction reserve"
+      },
+      "source_document": "docs/ecology/agriculture/originfall_crops_cultivation_seasons_harvest_master_plan_001_CRP_000001_000193.md.gz"
+    },
+    "CRP-000179": {
+      "name": "Rapeseed",
+      "lanes": {
+        "edible": "rapeseed_seed",
+        "seed": "rapeseed_seed"
+      },
+      "evidence": {
+        "edible": "Exact named crop grain/seed resource catalog correspondence",
+        "seed": "Exact named grain/seed resource correspondence; reproduction reserve"
+      },
+      "source_document": "docs/ecology/agriculture/originfall_crops_cultivation_seasons_harvest_master_plan_001_CRP_000001_000193.md.gz"
+    },
+    "CRP-000180": {
+      "name": "Sesame",
+      "lanes": {
+        "edible": "sesame_seed",
+        "seed": "sesame_seed"
+      },
+      "evidence": {
+        "edible": "Exact named crop grain/seed resource catalog correspondence",
+        "seed": "Exact named grain/seed resource correspondence; reproduction reserve"
+      },
+      "source_document": "docs/ecology/agriculture/originfall_crops_cultivation_seasons_harvest_master_plan_001_CRP_000001_000193.md.gz"
+    },
+    "CRP-000181": {
+      "name": "Safflower",
+      "lanes": {
+        "seed": "safflower_seed"
+      },
+      "evidence": {
+        "seed": "Exact named grain/seed resource correspondence; reproduction reserve"
+      },
+      "source_document": "docs/ecology/agriculture/originfall_crops_cultivation_seasons_harvest_master_plan_001_CRP_000001_000193.md.gz"
+    },
+    "CRP-000184": {
+      "name": "Mustard seed",
+      "lanes": {
+        "edible": "mustard_seed",
+        "seed": "mustard_seed"
+      },
+      "evidence": {
+        "edible": "Exact named crop grain/seed resource catalog correspondence",
+        "seed": "Exact named grain/seed resource correspondence; reproduction reserve"
+      },
+      "source_document": "docs/ecology/agriculture/originfall_crops_cultivation_seasons_harvest_master_plan_001_CRP_000001_000193.md.gz"
+    }
+  },
+  "unmapped_profiles_count": 183,
+  "unmapped_profiles": [
+    "PLT-000007",
+    "PLT-000009",
+    "PLT-000010",
+    "PLT-000025",
+    "PLT-000037",
+    "PLT-000039",
+    "PLT-000040",
+    "PLT-000042",
+    "PLT-000043",
+    "PLT-000044",
+    "PLT-000045",
+    "PLT-000046",
+    "PLT-000047",
+    "PLT-000049",
+    "PLT-000051",
+    "PLT-000052",
+    "PLT-000053",
+    "PLT-000054",
+    "PLT-000055",
+    "PLT-000056",
+    "PLT-000057",
+    "PLT-000058",
+    "PLT-000059",
+    "PLT-000060",
+    "PLT-000061",
+    "PLT-000062",
+    "PLT-000063",
+    "PLT-000064",
+    "PLT-000065",
+    "PLT-000066",
+    "PLT-000067",
+    "PLT-000094",
+    "PLT-000095",
+    "PLT-000096",
+    "PLT-000097",
+    "PLT-000098",
+    "PLT-000099",
+    "PLT-000100",
+    "PLT-000101",
+    "PLT-000102",
+    "PLT-000103",
+    "PLT-000104",
+    "PLT-000105",
+    "PLT-000109",
+    "PLT-000110",
+    "PLT-000111",
+    "PLT-000112",
+    "PLT-000113",
+    "PLT-000114",
+    "PLT-000132",
+    "PLT-000133",
+    "PLT-000135",
+    "PLT-000136",
+    "PLT-000137",
+    "PLT-000138",
+    "PLT-000139",
+    "PLT-000140",
+    "PLT-000141",
+    "PLT-000142",
+    "PLT-000143",
+    "PLT-000144",
+    "PLT-000163",
+    "PLT-000166",
+    "PLT-000168",
+    "PLT-000171",
+    "PLT-000173",
+    "PLT-000174",
+    "PLT-000175",
+    "PLT-000176",
+    "PLT-000177",
+    "PLT-000178",
+    "PLT-000179",
+    "PLT-000180",
+    "PLT-000181",
+    "PLT-000182",
+    "PLT-000183",
+    "PLT-000185",
+    "PLT-000186",
+    "PLT-000187",
+    "PLT-000188",
+    "PLT-000189",
+    "PLT-000190",
+    "PLT-000192",
+    "PLT-000195",
+    "PLT-000196",
+    "PLT-000197",
+    "PLT-000198",
+    "PLT-000199",
+    "PLT-000200",
+    "PLT-000201",
+    "PLT-000202",
+    "PLT-000203",
+    "PLT-000206",
+    "PLT-000208",
+    "PLT-000209",
+    "PLT-000211",
+    "PLT-000212",
+    "PLT-000217",
+    "PLT-000214",
+    "PLT-000215",
+    "PLT-000216",
+    "PLT-000218",
+    "PLT-000221",
+    "PLT-000222",
+    "PLT-000223",
+    "PLT-000224",
+    "PLT-000225",
+    "PLT-000226",
+    "PLT-000227",
+    "PLT-000228",
+    "PLT-000229",
+    "PLT-000230",
+    "PLT-000232",
+    "PLT-000233",
+    "PLT-000234",
+    "PLT-000235",
+    "PLT-000236",
+    "PLT-000237",
+    "PLT-000238",
+    "PLT-000239",
+    "PLT-000240",
+    "PLT-000241",
+    "PLT-000242",
+    "PLT-000243",
+    "PLT-000244",
+    "PLT-000245",
+    "PLT-000246",
+    "PLT-000247",
+    "PLT-000248",
+    "PLT-000249",
+    "PLT-000250",
+    "PLT-000251",
+    "PLT-000252",
+    "PLT-000253",
+    "PLT-000254",
+    "PLT-000256",
+    "PLT-000257",
+    "PLT-000258",
+    "PLT-000259",
+    "PLT-000260",
+    "PLT-000262",
+    "PLT-000263",
+    "PLT-000264",
+    "PLT-000265",
+    "PLT-000266",
+    "PLT-000267",
+    "PLT-000268",
+    "PLT-000269",
+    "PLT-000270",
+    "PLT-000271",
+    "PLT-000272",
+    "PLT-000273",
+    "PLT-000274",
+    "PLT-000275",
+    "PLT-000276",
+    "PLT-000277",
+    "PLT-000278",
+    "PLT-000279",
+    "PLT-000280",
+    "PLT-000281",
+    "PLT-000282",
+    "PLT-000284",
+    "PLT-000285",
+    "PLT-000286",
+    "PLT-000287",
+    "PLT-000288",
+    "PLT-000289",
+    "PLT-000290",
+    "PLT-000291",
+    "PLT-000292",
+    "PLT-000293",
+    "CRP-000153",
+    "CRP-000156",
+    "CRP-000164",
+    "CRP-000169",
+    "CRP-000173",
+    "CRP-000175",
+    "CRP-000176",
+    "CRP-000182",
+    "CRP-000183",
+    "CRP-000185",
+    "CRP-000188",
+    "CRP-000191"
+  ],
+  "source": "Canonical botanical/crop prior-ID references; exact resource ID check; no arbitrary edible or raw materials grants"
+}

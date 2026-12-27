@@ -1,0 +1,123 @@
+{
+  "id": "JUV-FAU-000008",
+  "path": "Brown_Bear_juvenile_HQ.glb",
+  "sha256": "d9a8edfdc745cc43d226f4701f5956dad6aaac9e2d499bebe96bc3a40dfc7cf7",
+  "bytes": 2050588,
+  "meshes": [
+    {
+      "name": "JUV-FAU-000008_HQ",
+      "triangles": 6396,
+      "vertices": 5326,
+      "degenerate": 0,
+      "mesh_sha256": "23a8d8955b301d5867e6e0a9f22e94683673024eb97a6c4338ad358b398bb1b1",
+      "bounds": [
+        [
+          -0.1494104564189911,
+          0.1495155394077301
+        ],
+        [
+          0.0,
+          0.48439866304397583
+        ],
+        [
+          -0.3576648235321045,
+          0.5342377424240112
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw",
+    "tail0",
+    "tail1",
+    "tail2"
+  ],
+  "clips": {
+    "forage_dig": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "groom": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "sniff_walk": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 21
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 21
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 21
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 21
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 7
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "bear_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 613541,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "bear_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 736241,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

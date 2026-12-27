@@ -307,3 +307,9 @@ func restore(s:Dictionary)->bool:
 	return true
 
 func jobs_snapshot()->Dictionary:return _jobs.duplicate(true)
+
+
+func can_credit_external(id:String,quantity:int,receipt_id:String)->bool:
+	if not catalog.valid or _pending or receipt_id.begins_with("production:") or not _receipt_available(receipt_id):return false
+	return catalog.has_resource(id) and quantity>0 and quantity<=MAX_STOCK and available(id)<=MAX_STOCK-quantity
+

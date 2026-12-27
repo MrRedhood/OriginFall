@@ -1,0 +1,497 @@
+{
+  "id": "JUV-FAU-000008",
+  "adult_id": "FAU-000008",
+  "name": "Brown bear cub",
+  "mode": "Wild detailed adult source warped to original juvenile rest rig, age-specific maturity removal",
+  "original_juvenile_source_sha256": "5c1d6e6e1dcf220cf368ccbf748cd72c5ef2c24a21de484b26d48424a3c5ace3",
+  "adult_hq_source_sha256": "6589f14fffac599962da095e778d5fe31ea8cd8126d8a3047e4d2ae4d6b514be",
+  "source_blend": "Brown_Bear_juvenile_REFINED.blend",
+  "runtime_glb": "Brown_Bear_juvenile.glb",
+  "hq_glb": "Brown_Bear_juvenile_HQ.glb",
+  "bones": 23,
+  "clips": [
+    "alert",
+    "drink",
+    "forage_dig",
+    "groom",
+    "idle",
+    "rest",
+    "rise",
+    "run",
+    "sniff_walk",
+    "trot",
+    "walk"
+  ],
+  "triangle_counts": {
+    "R0": 2850,
+    "R1": 312,
+    "HQ": 6396
+  },
+  "adult_mapped_juvenile_height": 0.48439866304397583,
+  "before_bounds": [
+    [
+      -0.15009906888008118,
+      0.14890919625759125
+    ],
+    [
+      -0.5457911491394043,
+      0.35645121335983276
+    ],
+    [
+      0.0,
+      0.47219881415367126
+    ]
+  ],
+  "after_bounds": [
+    [
+      -0.15004146099090576,
+      0.1501694619655609
+    ],
+    [
+      -0.5356963276863098,
+      0.3570224940776825
+    ],
+    [
+      -0.0016120278742164373,
+      0.48439866304397583
+    ]
+  ],
+  "mature_features_removed": [],
+  "limitations": "Original authored HQ texture/normal with improved age anatomy and actual shape. Representative natural mobile game art, not photographic; optional HQ separately streamed; no physical Android validation.",
+  "skin_repair": {
+    "initial": {
+      "HQ": {
+        "alert": {
+          "max_edge_stretch": 1.4456,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 2.5315,
+          "edge_observations_gt2": 51
+        },
+        "forage_dig": {
+          "max_edge_stretch": 2.2802,
+          "edge_observations_gt2": 18
+        },
+        "groom": {
+          "max_edge_stretch": 2.7744,
+          "edge_observations_gt2": 64
+        },
+        "idle": {
+          "max_edge_stretch": 1.1166,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 2.5353,
+          "edge_observations_gt2": 34
+        },
+        "rise": {
+          "max_edge_stretch": 2.5605,
+          "edge_observations_gt2": 32
+        },
+        "run": {
+          "max_edge_stretch": 3.9144,
+          "edge_observations_gt2": 117
+        },
+        "sniff_walk": {
+          "max_edge_stretch": 3.7734,
+          "edge_observations_gt2": 191
+        },
+        "trot": {
+          "max_edge_stretch": 4.3579,
+          "edge_observations_gt2": 176
+        },
+        "walk": {
+          "max_edge_stretch": 3.5089,
+          "edge_observations_gt2": 85
+        }
+      },
+      "R0": {
+        "alert": {
+          "max_edge_stretch": 1.4456,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 2.5315,
+          "edge_observations_gt2": 32
+        },
+        "forage_dig": {
+          "max_edge_stretch": 2.174,
+          "edge_observations_gt2": 7
+        },
+        "groom": {
+          "max_edge_stretch": 2.7744,
+          "edge_observations_gt2": 45
+        },
+        "idle": {
+          "max_edge_stretch": 1.1166,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 2.3096,
+          "edge_observations_gt2": 20
+        },
+        "rise": {
+          "max_edge_stretch": 2.2963,
+          "edge_observations_gt2": 20
+        },
+        "run": {
+          "max_edge_stretch": 2.4817,
+          "edge_observations_gt2": 52
+        },
+        "sniff_walk": {
+          "max_edge_stretch": 3.1844,
+          "edge_observations_gt2": 109
+        },
+        "trot": {
+          "max_edge_stretch": 2.8713,
+          "edge_observations_gt2": 89
+        },
+        "walk": {
+          "max_edge_stretch": 2.8025,
+          "edge_observations_gt2": 33
+        }
+      },
+      "R1": {
+        "alert": {
+          "max_edge_stretch": 1.1067,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.5374,
+          "edge_observations_gt2": 0
+        },
+        "forage_dig": {
+          "max_edge_stretch": 1.4074,
+          "edge_observations_gt2": 0
+        },
+        "groom": {
+          "max_edge_stretch": 1.5996,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.0197,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 1.5164,
+          "edge_observations_gt2": 0
+        },
+        "rise": {
+          "max_edge_stretch": 1.5122,
+          "edge_observations_gt2": 0
+        },
+        "run": {
+          "max_edge_stretch": 1.563,
+          "edge_observations_gt2": 0
+        },
+        "sniff_walk": {
+          "max_edge_stretch": 1.7353,
+          "edge_observations_gt2": 0
+        },
+        "trot": {
+          "max_edge_stretch": 1.6569,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.6512,
+          "edge_observations_gt2": 0
+        }
+      }
+    },
+    "after_weight_smoothing": {
+      "HQ": {
+        "alert": {
+          "max_edge_stretch": 1.4456,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 2.5315,
+          "edge_observations_gt2": 32
+        },
+        "forage_dig": {
+          "max_edge_stretch": 2.174,
+          "edge_observations_gt2": 12
+        },
+        "groom": {
+          "max_edge_stretch": 2.7744,
+          "edge_observations_gt2": 37
+        },
+        "idle": {
+          "max_edge_stretch": 1.1166,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 2.3096,
+          "edge_observations_gt2": 16
+        },
+        "rise": {
+          "max_edge_stretch": 2.2963,
+          "edge_observations_gt2": 16
+        },
+        "run": {
+          "max_edge_stretch": 2.4285,
+          "edge_observations_gt2": 39
+        },
+        "sniff_walk": {
+          "max_edge_stretch": 2.7707,
+          "edge_observations_gt2": 71
+        },
+        "trot": {
+          "max_edge_stretch": 2.814,
+          "edge_observations_gt2": 58
+        },
+        "walk": {
+          "max_edge_stretch": 2.4061,
+          "edge_observations_gt2": 14
+        }
+      },
+      "R0": {
+        "alert": {
+          "max_edge_stretch": 1.4456,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 2.5315,
+          "edge_observations_gt2": 25
+        },
+        "forage_dig": {
+          "max_edge_stretch": 2.174,
+          "edge_observations_gt2": 5
+        },
+        "groom": {
+          "max_edge_stretch": 2.7744,
+          "edge_observations_gt2": 26
+        },
+        "idle": {
+          "max_edge_stretch": 1.1166,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 2.3096,
+          "edge_observations_gt2": 12
+        },
+        "rise": {
+          "max_edge_stretch": 2.2963,
+          "edge_observations_gt2": 12
+        },
+        "run": {
+          "max_edge_stretch": 2.4285,
+          "edge_observations_gt2": 24
+        },
+        "sniff_walk": {
+          "max_edge_stretch": 2.7707,
+          "edge_observations_gt2": 49
+        },
+        "trot": {
+          "max_edge_stretch": 2.5263,
+          "edge_observations_gt2": 36
+        },
+        "walk": {
+          "max_edge_stretch": 2.3753,
+          "edge_observations_gt2": 6
+        }
+      },
+      "R1": {
+        "alert": {
+          "max_edge_stretch": 1.1067,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.5374,
+          "edge_observations_gt2": 0
+        },
+        "forage_dig": {
+          "max_edge_stretch": 1.4074,
+          "edge_observations_gt2": 0
+        },
+        "groom": {
+          "max_edge_stretch": 1.5996,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.0197,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 1.5164,
+          "edge_observations_gt2": 0
+        },
+        "rise": {
+          "max_edge_stretch": 1.5122,
+          "edge_observations_gt2": 0
+        },
+        "run": {
+          "max_edge_stretch": 1.563,
+          "edge_observations_gt2": 0
+        },
+        "sniff_walk": {
+          "max_edge_stretch": 1.7353,
+          "edge_observations_gt2": 0
+        },
+        "trot": {
+          "max_edge_stretch": 1.6569,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.6512,
+          "edge_observations_gt2": 0
+        }
+      }
+    },
+    "final": {
+      "HQ": {
+        "alert": {
+          "max_edge_stretch": 1.4456,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 2.5315,
+          "edge_observations_gt2": 32
+        },
+        "forage_dig": {
+          "max_edge_stretch": 2.174,
+          "edge_observations_gt2": 12
+        },
+        "groom": {
+          "max_edge_stretch": 2.6159,
+          "edge_observations_gt2": 32
+        },
+        "idle": {
+          "max_edge_stretch": 1.1166,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 2.3096,
+          "edge_observations_gt2": 16
+        },
+        "rise": {
+          "max_edge_stretch": 2.2963,
+          "edge_observations_gt2": 16
+        },
+        "run": {
+          "max_edge_stretch": 2.4285,
+          "edge_observations_gt2": 39
+        },
+        "sniff_walk": {
+          "max_edge_stretch": 2.5987,
+          "edge_observations_gt2": 55
+        },
+        "trot": {
+          "max_edge_stretch": 2.6421,
+          "edge_observations_gt2": 30
+        },
+        "walk": {
+          "max_edge_stretch": 2.4061,
+          "edge_observations_gt2": 14
+        }
+      },
+      "R0": {
+        "alert": {
+          "max_edge_stretch": 1.4456,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 2.5315,
+          "edge_observations_gt2": 25
+        },
+        "forage_dig": {
+          "max_edge_stretch": 2.174,
+          "edge_observations_gt2": 5
+        },
+        "groom": {
+          "max_edge_stretch": 2.6159,
+          "edge_observations_gt2": 24
+        },
+        "idle": {
+          "max_edge_stretch": 1.1166,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 2.3096,
+          "edge_observations_gt2": 12
+        },
+        "rise": {
+          "max_edge_stretch": 2.2963,
+          "edge_observations_gt2": 12
+        },
+        "run": {
+          "max_edge_stretch": 2.4285,
+          "edge_observations_gt2": 24
+        },
+        "sniff_walk": {
+          "max_edge_stretch": 2.5987,
+          "edge_observations_gt2": 37
+        },
+        "trot": {
+          "max_edge_stretch": 2.3468,
+          "edge_observations_gt2": 19
+        },
+        "walk": {
+          "max_edge_stretch": 2.3753,
+          "edge_observations_gt2": 6
+        }
+      },
+      "R1": {
+        "alert": {
+          "max_edge_stretch": 1.1067,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.5374,
+          "edge_observations_gt2": 0
+        },
+        "forage_dig": {
+          "max_edge_stretch": 1.4074,
+          "edge_observations_gt2": 0
+        },
+        "groom": {
+          "max_edge_stretch": 1.5572,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.0197,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 1.5164,
+          "edge_observations_gt2": 0
+        },
+        "rise": {
+          "max_edge_stretch": 1.5122,
+          "edge_observations_gt2": 0
+        },
+        "run": {
+          "max_edge_stretch": 1.563,
+          "edge_observations_gt2": 0
+        },
+        "sniff_walk": {
+          "max_edge_stretch": 1.691,
+          "edge_observations_gt2": 0
+        },
+        "trot": {
+          "max_edge_stretch": 1.6022,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.6512,
+          "edge_observations_gt2": 0
+        }
+      }
+    },
+    "vertices_relaxed": {
+      "HQ": 839,
+      "R0": 525,
+      "R1": 0
+    },
+    "amplitude_changes": {
+      "groom": 0.9298917944093777,
+      "trot": 0.9095920617420066,
+      "sniff_walk": 0.931834867566499
+    },
+    "observations_before": 1175,
+    "observations_after": 410,
+    "maximum_before": 4.3579,
+    "maximum_after": 2.6421
+  }
+}

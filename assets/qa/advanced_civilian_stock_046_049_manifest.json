@@ -1,0 +1,181 @@
+{
+  "batch": "046_049",
+  "asset_count": 4,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "APE-000046",
+      "row": 46,
+      "old_id": "aetherstone",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Aetherstone",
+      "name": "Fictional Aetherstone specimen stock",
+      "category": "Advanced fictional recipe input stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 432,
+            "verts": 224,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 310,
+            "verts": 163,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 184,
+            "verts": 100,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 96,
+            "verts": 52,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000047",
+      "row": 47,
+      "old_id": "lumicrystal",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Lumicrystal",
+      "name": "Fictional Lumicrystal cluster stock",
+      "category": "Advanced fictional recipe input stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 576,
+            "verts": 316,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 376,
+            "verts": 206,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 184,
+            "verts": 104,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 108,
+            "verts": 62,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000048",
+      "row": 48,
+      "old_id": "frostbloom_fiber",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Frostbloom fiber",
+      "name": "Fictional Frostbloom fibre harvest stock",
+      "category": "Advanced fictional recipe input stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 5120,
+            "verts": 2584,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1430,
+            "verts": 733,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 560,
+            "verts": 294,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 78,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000049",
+      "row": 49,
+      "old_id": "echomoss",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Echomoss",
+      "name": "Fictional Echomoss harvest stock",
+      "category": "Advanced fictional recipe input stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 7944,
+            "verts": 4182,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 2568,
+            "verts": 1398,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 612,
+            "verts": 348,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 288,
+            "verts": 168,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "da93c7657461b8f798c010a3b99a1bb1f47e37f127a93910c3eefb91cb47b53b",
+  "glb_sha256": "a7c614f57b03c3c86d8e13a895f08df56d3bd1b930a6b4f6ada956cef6c31755"
+}

@@ -1,0 +1,313 @@
+{
+  "asset_count": 0,
+  "noncounted_material_variant_count": 12,
+  "canonical_primary_id": "PRS-000182",
+  "source_sha256": "a1769708588649d3f333b6b65570a1792390db4af2334b9ab0da8e0bde0a9de0",
+  "variants": [
+    {
+      "key": "TIN",
+      "resource_ids": [
+        "tin_ingot"
+      ],
+      "palette_linear": [
+        0.58,
+        0.65,
+        0.69
+      ],
+      "metallic": 0.9,
+      "roughness": 0.45,
+      "triangle_counts": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "791e88612f0cf3a441cbd6bd20657d4fe85dd6798df72d519f78da8054723da1",
+        "R0": "c9be8ef20de24ab6e1547c8cf8772dfd3e96d94f9574759cae63a910ef83bbf9",
+        "R1": "db6ba1ad46171a4e5e4129f2242544a2f9c0acdb04be935a2c1b1fe92ea598fd",
+        "R2": "7e19929e87226f0d78cb537a6ca677dd00b94502e47bf5dfb7672f99d523e694"
+      }
+    },
+    {
+      "key": "BRONZE",
+      "resource_ids": [
+        "bronze_ingot",
+        "cast_bronze"
+      ],
+      "palette_linear": [
+        0.48,
+        0.28,
+        0.14
+      ],
+      "metallic": 0.9,
+      "roughness": 0.46,
+      "triangle_counts": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "791e88612f0cf3a441cbd6bd20657d4fe85dd6798df72d519f78da8054723da1",
+        "R0": "c9be8ef20de24ab6e1547c8cf8772dfd3e96d94f9574759cae63a910ef83bbf9",
+        "R1": "db6ba1ad46171a4e5e4129f2242544a2f9c0acdb04be935a2c1b1fe92ea598fd",
+        "R2": "7e19929e87226f0d78cb537a6ca677dd00b94502e47bf5dfb7672f99d523e694"
+      }
+    },
+    {
+      "key": "PIG_IRON",
+      "resource_ids": [
+        "pig_iron"
+      ],
+      "palette_linear": [
+        0.14,
+        0.16,
+        0.17
+      ],
+      "metallic": 0.9,
+      "roughness": 0.68,
+      "triangle_counts": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "791e88612f0cf3a441cbd6bd20657d4fe85dd6798df72d519f78da8054723da1",
+        "R0": "c9be8ef20de24ab6e1547c8cf8772dfd3e96d94f9574759cae63a910ef83bbf9",
+        "R1": "db6ba1ad46171a4e5e4129f2242544a2f9c0acdb04be935a2c1b1fe92ea598fd",
+        "R2": "7e19929e87226f0d78cb537a6ca677dd00b94502e47bf5dfb7672f99d523e694"
+      }
+    },
+    {
+      "key": "CARBON_STEEL",
+      "resource_ids": [
+        "carbon_steel"
+      ],
+      "palette_linear": [
+        0.31,
+        0.34,
+        0.35
+      ],
+      "metallic": 0.9,
+      "roughness": 0.48,
+      "triangle_counts": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "791e88612f0cf3a441cbd6bd20657d4fe85dd6798df72d519f78da8054723da1",
+        "R0": "c9be8ef20de24ab6e1547c8cf8772dfd3e96d94f9574759cae63a910ef83bbf9",
+        "R1": "db6ba1ad46171a4e5e4129f2242544a2f9c0acdb04be935a2c1b1fe92ea598fd",
+        "R2": "7e19929e87226f0d78cb537a6ca677dd00b94502e47bf5dfb7672f99d523e694"
+      }
+    },
+    {
+      "key": "CAST_IRON",
+      "resource_ids": [
+        "cast_iron"
+      ],
+      "palette_linear": [
+        0.2,
+        0.21,
+        0.22
+      ],
+      "metallic": 0.9,
+      "roughness": 0.72,
+      "triangle_counts": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "791e88612f0cf3a441cbd6bd20657d4fe85dd6798df72d519f78da8054723da1",
+        "R0": "c9be8ef20de24ab6e1547c8cf8772dfd3e96d94f9574759cae63a910ef83bbf9",
+        "R1": "db6ba1ad46171a4e5e4129f2242544a2f9c0acdb04be935a2c1b1fe92ea598fd",
+        "R2": "7e19929e87226f0d78cb537a6ca677dd00b94502e47bf5dfb7672f99d523e694"
+      }
+    },
+    {
+      "key": "STAINLESS_STEEL",
+      "resource_ids": [
+        "stainless_steel"
+      ],
+      "palette_linear": [
+        0.63,
+        0.65,
+        0.67
+      ],
+      "metallic": 0.9,
+      "roughness": 0.28,
+      "triangle_counts": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "791e88612f0cf3a441cbd6bd20657d4fe85dd6798df72d519f78da8054723da1",
+        "R0": "c9be8ef20de24ab6e1547c8cf8772dfd3e96d94f9574759cae63a910ef83bbf9",
+        "R1": "db6ba1ad46171a4e5e4129f2242544a2f9c0acdb04be935a2c1b1fe92ea598fd",
+        "R2": "7e19929e87226f0d78cb537a6ca677dd00b94502e47bf5dfb7672f99d523e694"
+      }
+    },
+    {
+      "key": "TOOL_STEEL",
+      "resource_ids": [
+        "tool_steel"
+      ],
+      "palette_linear": [
+        0.35,
+        0.38,
+        0.41
+      ],
+      "metallic": 0.9,
+      "roughness": 0.43,
+      "triangle_counts": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "791e88612f0cf3a441cbd6bd20657d4fe85dd6798df72d519f78da8054723da1",
+        "R0": "c9be8ef20de24ab6e1547c8cf8772dfd3e96d94f9574759cae63a910ef83bbf9",
+        "R1": "db6ba1ad46171a4e5e4129f2242544a2f9c0acdb04be935a2c1b1fe92ea598fd",
+        "R2": "7e19929e87226f0d78cb537a6ca677dd00b94502e47bf5dfb7672f99d523e694"
+      }
+    },
+    {
+      "key": "ALUMINUM",
+      "resource_ids": [
+        "aluminum_ingot"
+      ],
+      "palette_linear": [
+        0.68,
+        0.73,
+        0.75
+      ],
+      "metallic": 0.9,
+      "roughness": 0.38,
+      "triangle_counts": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "791e88612f0cf3a441cbd6bd20657d4fe85dd6798df72d519f78da8054723da1",
+        "R0": "c9be8ef20de24ab6e1547c8cf8772dfd3e96d94f9574759cae63a910ef83bbf9",
+        "R1": "db6ba1ad46171a4e5e4129f2242544a2f9c0acdb04be935a2c1b1fe92ea598fd",
+        "R2": "7e19929e87226f0d78cb537a6ca677dd00b94502e47bf5dfb7672f99d523e694"
+      }
+    },
+    {
+      "key": "ZINC",
+      "resource_ids": [
+        "zinc_ingot"
+      ],
+      "palette_linear": [
+        0.5,
+        0.58,
+        0.63
+      ],
+      "metallic": 0.9,
+      "roughness": 0.52,
+      "triangle_counts": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "791e88612f0cf3a441cbd6bd20657d4fe85dd6798df72d519f78da8054723da1",
+        "R0": "c9be8ef20de24ab6e1547c8cf8772dfd3e96d94f9574759cae63a910ef83bbf9",
+        "R1": "db6ba1ad46171a4e5e4129f2242544a2f9c0acdb04be935a2c1b1fe92ea598fd",
+        "R2": "7e19929e87226f0d78cb537a6ca677dd00b94502e47bf5dfb7672f99d523e694"
+      }
+    },
+    {
+      "key": "LEAD",
+      "resource_ids": [
+        "lead_ingot"
+      ],
+      "palette_linear": [
+        0.25,
+        0.29,
+        0.34
+      ],
+      "metallic": 0.9,
+      "roughness": 0.61,
+      "triangle_counts": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "791e88612f0cf3a441cbd6bd20657d4fe85dd6798df72d519f78da8054723da1",
+        "R0": "c9be8ef20de24ab6e1547c8cf8772dfd3e96d94f9574759cae63a910ef83bbf9",
+        "R1": "db6ba1ad46171a4e5e4129f2242544a2f9c0acdb04be935a2c1b1fe92ea598fd",
+        "R2": "7e19929e87226f0d78cb537a6ca677dd00b94502e47bf5dfb7672f99d523e694"
+      }
+    },
+    {
+      "key": "NICKEL",
+      "resource_ids": [
+        "nickel_ingot"
+      ],
+      "palette_linear": [
+        0.57,
+        0.58,
+        0.53
+      ],
+      "metallic": 0.9,
+      "roughness": 0.4,
+      "triangle_counts": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "791e88612f0cf3a441cbd6bd20657d4fe85dd6798df72d519f78da8054723da1",
+        "R0": "c9be8ef20de24ab6e1547c8cf8772dfd3e96d94f9574759cae63a910ef83bbf9",
+        "R1": "db6ba1ad46171a4e5e4129f2242544a2f9c0acdb04be935a2c1b1fe92ea598fd",
+        "R2": "7e19929e87226f0d78cb537a6ca677dd00b94502e47bf5dfb7672f99d523e694"
+      }
+    },
+    {
+      "key": "BRASS",
+      "resource_ids": [
+        "brass_ingot"
+      ],
+      "palette_linear": [
+        0.7,
+        0.51,
+        0.2
+      ],
+      "metallic": 0.9,
+      "roughness": 0.42,
+      "triangle_counts": {
+        "MASTER": 144,
+        "R0": 96,
+        "R1": 60,
+        "R2": 36
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "791e88612f0cf3a441cbd6bd20657d4fe85dd6798df72d519f78da8054723da1",
+        "R0": "c9be8ef20de24ab6e1547c8cf8772dfd3e96d94f9574759cae63a910ef83bbf9",
+        "R1": "db6ba1ad46171a4e5e4129f2242544a2f9c0acdb04be935a2c1b1fe92ea598fd",
+        "R2": "7e19929e87226f0d78cb537a6ca677dd00b94502e47bf5dfb7672f99d523e694"
+      }
+    }
+  ],
+  "blender": "4.3.2",
+  "blend_sha256": "6c560395291639cd8f0b17d400293451af398474a8ceea24040df84240bcb1de",
+  "glb_sha256": "c086539aaa50094450dba1eff017e35e42ff7f12dd829e649d4514b40243ee8e",
+  "limitations": "Illustrative material appearance of cast ingot stock. Colors/roughness not measured properties; no actual resource recipes, crafting or physical phone FPS tested."
+}

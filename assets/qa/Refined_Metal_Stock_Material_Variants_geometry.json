@@ -1,0 +1,699 @@
+{
+  "additional_primary_count": 0,
+  "noncounted_material_variants": 12,
+  "runtime_nodes": [
+    {
+      "node": "PRS-000182_TIN_R0",
+      "original_node": "PRS-000182_R0",
+      "triangle_count": 96,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "8e8f0b5b62e62ba602a747fc270a1b7ec66160d37256c5c04d8f3e4b6efaa5c1",
+      "roughness": 0.44999998807907104,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.5795536190271378,
+        0.6499605225399137,
+        0.6905749626457691
+      ]
+    },
+    {
+      "node": "PRS-000182_TIN_R1",
+      "original_node": "PRS-000182_R1",
+      "triangle_count": 60,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f1c695070a3bb401c13ecb85728f48e78536e89c33700e636856bc1e71fdda48",
+      "roughness": 0.44999998807907104,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.5798778146505356,
+        0.6495481014251709,
+        0.6899726122617722
+      ]
+    },
+    {
+      "node": "PRS-000182_TIN_R2",
+      "original_node": "PRS-000182_R2",
+      "triangle_count": 36,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f989c20f40eee402e9c8e0c71323b64a0c8fd007be6a9d3d910cfa0a7a09579d",
+      "roughness": 0.44999998807907104,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.5800525024533272,
+        0.6497263063987097,
+        0.6903123383720716
+      ]
+    },
+    {
+      "node": "PRS-000182_BRONZE_R0",
+      "original_node": "PRS-000182_R0",
+      "triangle_count": 96,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "8e8f0b5b62e62ba602a747fc270a1b7ec66160d37256c5c04d8f3e4b6efaa5c1",
+      "roughness": 0.46000000834465027,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.47998890886083245,
+        0.2798528242856264,
+        0.14019662071950734
+      ]
+    },
+    {
+      "node": "PRS-000182_BRONZE_R1",
+      "original_node": "PRS-000182_R1",
+      "triangle_count": 60,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f1c695070a3bb401c13ecb85728f48e78536e89c33700e636856bc1e71fdda48",
+      "roughness": 0.46000000834465027,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.48033966943621637,
+        0.2799076721072197,
+        0.14028262794017793
+      ]
+    },
+    {
+      "node": "PRS-000182_BRONZE_R2",
+      "original_node": "PRS-000182_R2",
+      "triangle_count": 36,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f989c20f40eee402e9c8e0c71323b64a0c8fd007be6a9d3d910cfa0a7a09579d",
+      "roughness": 0.46000000834465027,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.47932224720716476,
+        0.2806370295584202,
+        0.14015881965557733
+      ]
+    },
+    {
+      "node": "PRS-000182_PIG_IRON_R0",
+      "original_node": "PRS-000182_R0",
+      "triangle_count": 96,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "8e8f0b5b62e62ba602a747fc270a1b7ec66160d37256c5c04d8f3e4b6efaa5c1",
+      "roughness": 0.6800000071525574,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.14019662071950734,
+        0.16025789338164032,
+        0.17024986748583615
+      ]
+    },
+    {
+      "node": "PRS-000182_PIG_IRON_R1",
+      "original_node": "PRS-000182_R1",
+      "triangle_count": 60,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f1c695070a3bb401c13ecb85728f48e78536e89c33700e636856bc1e71fdda48",
+      "roughness": 0.6800000071525574,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.14028262794017793,
+        0.16020737998187543,
+        0.17011756598949432
+      ]
+    },
+    {
+      "node": "PRS-000182_PIG_IRON_R2",
+      "original_node": "PRS-000182_R2",
+      "triangle_count": 36,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f989c20f40eee402e9c8e0c71323b64a0c8fd007be6a9d3d910cfa0a7a09579d",
+      "roughness": 0.6800000071525574,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.14015881965557733,
+        0.16019149000446,
+        0.1700667111823956
+      ]
+    },
+    {
+      "node": "PRS-000182_CARBON_STEEL_R0",
+      "original_node": "PRS-000182_R0",
+      "triangle_count": 96,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "8e8f0b5b62e62ba602a747fc270a1b7ec66160d37256c5c04d8f3e4b6efaa5c1",
+      "roughness": 0.47999998927116394,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.310005318839103,
+        0.3402678198181093,
+        0.350159612018615
+      ]
+    },
+    {
+      "node": "PRS-000182_CARBON_STEEL_R1",
+      "original_node": "PRS-000182_R1",
+      "triangle_count": 60,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f1c695070a3bb401c13ecb85728f48e78536e89c33700e636856bc1e71fdda48",
+      "roughness": 0.47999998927116394,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.30977197363972664,
+        0.3401087522506714,
+        0.35018071085214614
+      ]
+    },
+    {
+      "node": "PRS-000182_CARBON_STEEL_R2",
+      "original_node": "PRS-000182_R2",
+      "triangle_count": 36,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f989c20f40eee402e9c8e0c71323b64a0c8fd007be6a9d3d910cfa0a7a09579d",
+      "roughness": 0.47999998927116394,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.31020598734418553,
+        0.33989552905162174,
+        0.3496848866343498
+      ]
+    },
+    {
+      "node": "PRS-000182_CAST_IRON_R0",
+      "original_node": "PRS-000182_R0",
+      "triangle_count": 96,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "8e8f0b5b62e62ba602a747fc270a1b7ec66160d37256c5c04d8f3e4b6efaa5c1",
+      "roughness": 0.7200000286102295,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.19998491159640253,
+        0.20994701934978366,
+        0.22024106956087053
+      ]
+    },
+    {
+      "node": "PRS-000182_CAST_IRON_R1",
+      "original_node": "PRS-000182_R1",
+      "triangle_count": 60,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f1c695070a3bb401c13ecb85728f48e78536e89c33700e636856bc1e71fdda48",
+      "roughness": 0.7200000286102295,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.20010614059865475,
+        0.20975589007139206,
+        0.22022041715681553
+      ]
+    },
+    {
+      "node": "PRS-000182_CAST_IRON_R2",
+      "original_node": "PRS-000182_R2",
+      "triangle_count": 36,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f989c20f40eee402e9c8e0c71323b64a0c8fd007be6a9d3d910cfa0a7a09579d",
+      "roughness": 0.7200000286102295,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.19989867570499578,
+        0.20978508020440736,
+        0.21994599079092345
+      ]
+    },
+    {
+      "node": "PRS-000182_STAINLESS_STEEL_R0",
+      "original_node": "PRS-000182_R0",
+      "triangle_count": 96,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "8e8f0b5b62e62ba602a747fc270a1b7ec66160d37256c5c04d8f3e4b6efaa5c1",
+      "roughness": 0.2800000011920929,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.6298725670203567,
+        0.6499605225399137,
+        0.669765604659915
+      ]
+    },
+    {
+      "node": "PRS-000182_STAINLESS_STEEL_R1",
+      "original_node": "PRS-000182_R1",
+      "triangle_count": 60,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f1c695070a3bb401c13ecb85728f48e78536e89c33700e636856bc1e71fdda48",
+      "roughness": 0.2800000011920929,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.6296117693185806,
+        0.6495481014251709,
+        0.6703766360878944
+      ]
+    },
+    {
+      "node": "PRS-000182_STAINLESS_STEEL_R2",
+      "original_node": "PRS-000182_R2",
+      "triangle_count": 36,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f989c20f40eee402e9c8e0c71323b64a0c8fd007be6a9d3d910cfa0a7a09579d",
+      "roughness": 0.2800000011920929,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.630526160200437,
+        0.6497263063987097,
+        0.6695480048656464
+      ]
+    },
+    {
+      "node": "PRS-000182_TOOL_STEEL_R0",
+      "original_node": "PRS-000182_R0",
+      "triangle_count": 96,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "8e8f0b5b62e62ba602a747fc270a1b7ec66160d37256c5c04d8f3e4b6efaa5c1",
+      "roughness": 0.4300000071525574,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.350159612018615,
+        0.38005121191963553,
+        0.4099747142754495
+      ]
+    },
+    {
+      "node": "PRS-000182_TOOL_STEEL_R1",
+      "original_node": "PRS-000182_R1",
+      "triangle_count": 60,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f1c695070a3bb401c13ecb85728f48e78536e89c33700e636856bc1e71fdda48",
+      "roughness": 0.4300000071525574,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.35018071085214614,
+        0.38016072288155556,
+        0.409609392285347
+      ]
+    },
+    {
+      "node": "PRS-000182_TOOL_STEEL_R2",
+      "original_node": "PRS-000182_R2",
+      "triangle_count": 36,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f989c20f40eee402e9c8e0c71323b64a0c8fd007be6a9d3d910cfa0a7a09579d",
+      "roughness": 0.4300000071525574,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.3496848866343498,
+        0.3802562666436036,
+        0.4100883975625038
+      ]
+    },
+    {
+      "node": "PRS-000182_ALUMINUM_R0",
+      "original_node": "PRS-000182_R0",
+      "triangle_count": 96,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "8e8f0b5b62e62ba602a747fc270a1b7ec66160d37256c5c04d8f3e4b6efaa5c1",
+      "roughness": 0.3799999952316284,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.6800678931176662,
+        0.729645929299295,
+        0.7501079123467207
+      ]
+    },
+    {
+      "node": "PRS-000182_ALUMINUM_R1",
+      "original_node": "PRS-000182_R1",
+      "triangle_count": 60,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f1c695070a3bb401c13ecb85728f48e78536e89c33700e636856bc1e71fdda48",
+      "roughness": 0.3799999952316284,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.6799563258886338,
+        0.7292374566197395,
+        0.7502168148756028
+      ]
+    },
+    {
+      "node": "PRS-000182_ALUMINUM_R2",
+      "original_node": "PRS-000182_R2",
+      "triangle_count": 36,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f989c20f40eee402e9c8e0c71323b64a0c8fd007be6a9d3d910cfa0a7a09579d",
+      "roughness": 0.3799999952316284,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.680188849568367,
+        0.7302167316277822,
+        0.75112966944774
+      ]
+    },
+    {
+      "node": "PRS-000182_ZINC_R0",
+      "original_node": "PRS-000182_R0",
+      "triangle_count": 96,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "8e8f0b5b62e62ba602a747fc270a1b7ec66160d37256c5c04d8f3e4b6efaa5c1",
+      "roughness": 0.5199999809265137,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.5000346396118402,
+        0.5795536190271378,
+        0.6298725670203567
+      ]
+    },
+    {
+      "node": "PRS-000182_ZINC_R1",
+      "original_node": "PRS-000182_R1",
+      "triangle_count": 60,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f1c695070a3bb401c13ecb85728f48e78536e89c33700e636856bc1e71fdda48",
+      "roughness": 0.5199999809265137,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.49932699725031854,
+        0.5798778146505356,
+        0.6296117693185806
+      ]
+    },
+    {
+      "node": "PRS-000182_ZINC_R2",
+      "original_node": "PRS-000182_R2",
+      "triangle_count": 36,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f989c20f40eee402e9c8e0c71323b64a0c8fd007be6a9d3d910cfa0a7a09579d",
+      "roughness": 0.5199999809265137,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.5006526360909144,
+        0.5800525024533272,
+        0.630526160200437
+      ]
+    },
+    {
+      "node": "PRS-000182_LEAD_R0",
+      "original_node": "PRS-000182_R0",
+      "triangle_count": 96,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "8e8f0b5b62e62ba602a747fc270a1b7ec66160d37256c5c04d8f3e4b6efaa5c1",
+      "roughness": 0.6100000143051147,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.25013582222163677,
+        0.29012058721855283,
+        0.3402678198181093
+      ]
+    },
+    {
+      "node": "PRS-000182_LEAD_R1",
+      "original_node": "PRS-000182_R1",
+      "triangle_count": 60,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f1c695070a3bb401c13ecb85728f48e78536e89c33700e636856bc1e71fdda48",
+      "roughness": 0.6100000143051147,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.2504175953567028,
+        0.28977579772472384,
+        0.3401087522506714
+      ]
+    },
+    {
+      "node": "PRS-000182_LEAD_R2",
+      "original_node": "PRS-000182_R2",
+      "triangle_count": 36,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f989c20f40eee402e9c8e0c71323b64a0c8fd007be6a9d3d910cfa0a7a09579d",
+      "roughness": 0.6100000143051147,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.24945074009398618,
+        0.2901020882030328,
+        0.33989552905162174
+      ]
+    },
+    {
+      "node": "PRS-000182_NICKEL_R0",
+      "original_node": "PRS-000182_R0",
+      "triangle_count": 96,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "8e8f0b5b62e62ba602a747fc270a1b7ec66160d37256c5c04d8f3e4b6efaa5c1",
+      "roughness": 0.4000000059604645,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.5695771304890513,
+        0.5795536190271378,
+        0.5298470300622284
+      ]
+    },
+    {
+      "node": "PRS-000182_NICKEL_R1",
+      "original_node": "PRS-000182_R1",
+      "triangle_count": 60,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f1c695070a3bb401c13ecb85728f48e78536e89c33700e636856bc1e71fdda48",
+      "roughness": 0.4000000059604645,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.5700477972626686,
+        0.5798778146505356,
+        0.5295933678746223
+      ]
+    },
+    {
+      "node": "PRS-000182_NICKEL_R2",
+      "original_node": "PRS-000182_R2",
+      "triangle_count": 36,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f989c20f40eee402e9c8e0c71323b64a0c8fd007be6a9d3d910cfa0a7a09579d",
+      "roughness": 0.4000000059604645,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.5695189038912455,
+        0.5800525024533272,
+        0.5302125451465448
+      ]
+    },
+    {
+      "node": "PRS-000182_BRASS_R0",
+      "original_node": "PRS-000182_R0",
+      "triangle_count": 96,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "8e8f0b5b62e62ba602a747fc270a1b7ec66160d37256c5c04d8f3e4b6efaa5c1",
+      "roughness": 0.41999998688697815,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.6997313760221004,
+        0.5100382803939283,
+        0.19998491159640253
+      ]
+    },
+    {
+      "node": "PRS-000182_BRASS_R1",
+      "original_node": "PRS-000182_R1",
+      "triangle_count": 60,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f1c695070a3bb401c13ecb85728f48e78536e89c33700e636856bc1e71fdda48",
+      "roughness": 0.41999998688697815,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.6997310176491738,
+        0.510099197179079,
+        0.20010614059865475
+      ]
+    },
+    {
+      "node": "PRS-000182_BRASS_R2",
+      "original_node": "PRS-000182_R2",
+      "triangle_count": 36,
+      "zero_degenerate": true,
+      "matching_original_triangle_coordinate_hash": "f989c20f40eee402e9c8e0c71323b64a0c8fd007be6a9d3d910cfa0a7a09579d",
+      "roughness": 0.41999998688697815,
+      "metallic": 0.8999999761581421,
+      "mean_vertex_rgb": [
+        0.7005686933795611,
+        0.5099093578755856,
+        0.19989867570499578
+      ]
+    }
+  ],
+  "all_geometry_matches_original_primary": true,
+  "materials": 12,
+  "textures": 0,
+  "blender_reopened_meshes": 48,
+  "real_godot_import": {
+    "PRS-000182_ALUMINUM_R0": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.379999995231628,
+      "triangles": 96
+    },
+    "PRS-000182_ALUMINUM_R1": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.379999995231628,
+      "triangles": 60
+    },
+    "PRS-000182_ALUMINUM_R2": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.379999995231628,
+      "triangles": 36
+    },
+    "PRS-000182_BRASS_R0": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.419999986886978,
+      "triangles": 96
+    },
+    "PRS-000182_BRASS_R1": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.419999986886978,
+      "triangles": 60
+    },
+    "PRS-000182_BRASS_R2": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.419999986886978,
+      "triangles": 36
+    },
+    "PRS-000182_BRONZE_R0": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.46000000834465,
+      "triangles": 96
+    },
+    "PRS-000182_BRONZE_R1": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.46000000834465,
+      "triangles": 60
+    },
+    "PRS-000182_BRONZE_R2": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.46000000834465,
+      "triangles": 36
+    },
+    "PRS-000182_CARBON_STEEL_R0": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.479999989271164,
+      "triangles": 96
+    },
+    "PRS-000182_CARBON_STEEL_R1": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.479999989271164,
+      "triangles": 60
+    },
+    "PRS-000182_CARBON_STEEL_R2": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.479999989271164,
+      "triangles": 36
+    },
+    "PRS-000182_CAST_IRON_R0": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.720000028610229,
+      "triangles": 96
+    },
+    "PRS-000182_CAST_IRON_R1": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.720000028610229,
+      "triangles": 60
+    },
+    "PRS-000182_CAST_IRON_R2": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.720000028610229,
+      "triangles": 36
+    },
+    "PRS-000182_LEAD_R0": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.610000014305115,
+      "triangles": 96
+    },
+    "PRS-000182_LEAD_R1": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.610000014305115,
+      "triangles": 60
+    },
+    "PRS-000182_LEAD_R2": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.610000014305115,
+      "triangles": 36
+    },
+    "PRS-000182_NICKEL_R0": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.400000005960464,
+      "triangles": 96
+    },
+    "PRS-000182_NICKEL_R1": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.400000005960464,
+      "triangles": 60
+    },
+    "PRS-000182_NICKEL_R2": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.400000005960464,
+      "triangles": 36
+    },
+    "PRS-000182_PIG_IRON_R0": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.680000007152557,
+      "triangles": 96
+    },
+    "PRS-000182_PIG_IRON_R1": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.680000007152557,
+      "triangles": 60
+    },
+    "PRS-000182_PIG_IRON_R2": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.680000007152557,
+      "triangles": 36
+    },
+    "PRS-000182_STAINLESS_STEEL_R0": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.280000001192093,
+      "triangles": 96
+    },
+    "PRS-000182_STAINLESS_STEEL_R1": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.280000001192093,
+      "triangles": 60
+    },
+    "PRS-000182_STAINLESS_STEEL_R2": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.280000001192093,
+      "triangles": 36
+    },
+    "PRS-000182_TIN_R0": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.449999988079071,
+      "triangles": 96
+    },
+    "PRS-000182_TIN_R1": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.449999988079071,
+      "triangles": 60
+    },
+    "PRS-000182_TIN_R2": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.449999988079071,
+      "triangles": 36
+    },
+    "PRS-000182_TOOL_STEEL_R0": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.430000007152557,
+      "triangles": 96
+    },
+    "PRS-000182_TOOL_STEEL_R1": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.430000007152557,
+      "triangles": 60
+    },
+    "PRS-000182_TOOL_STEEL_R2": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.430000007152557,
+      "triangles": 36
+    },
+    "PRS-000182_ZINC_R0": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.519999980926514,
+      "triangles": 96
+    },
+    "PRS-000182_ZINC_R1": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.519999980926514,
+      "triangles": 60
+    },
+    "PRS-000182_ZINC_R2": {
+      "metallic": 0.899999976158142,
+      "roughness": 0.519999980926514,
+      "triangles": 36
+    }
+  },
+  "glb_sha256": "c086539aaa50094450dba1eff017e35e42ff7f12dd829e649d4514b40243ee8e",
+  "glb_bytes": 207048,
+  "limitations": "Visual colors only, same checked geometry. Physical phone FPS and material properties unverified."
+}

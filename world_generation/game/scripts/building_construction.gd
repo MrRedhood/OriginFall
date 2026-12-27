@@ -1,0 +1,540 @@
+class_name OriginFallConstruction
+extends RefCounted
+## Replaceable local construction authority. No Node, rendering, network or NPC simulation.
+## Quantities are canonical abstract stock units; labor by explicitly allocated player crew.
+const SCHEMA := 1
+const MAX_INSTANCES := 1024
+const MAX_CREW := 16
+const HOURS_PER_DAY := 8
+const MAX_ADVANCE_DAYS := 3660
+const MIN_OPERATIONAL_CONDITION := 3000
+const MAX_CONDITION := 10000
+const SAFE_NUMBER := 1000000000
+const ERA_ORDER := ["Stone Age","Neolithic","Copper Age","Bronze Age","Iron Age","Classical","Medieval","Industrial","Modern","Space Age","Far Future"]
+var _world
+var _stock
+var _defs: Dictionary = {}
+var _catalog: Dictionary = {}
+var _records: Dictionary = {}
+var _serial := 0
+var _recipe_serial := 0
+var _day := 0
+var _pending: Dictionary = {}
+var _crew_total := 2
+var _world_seed := 0
+var _calendar_enabled:=false
+var _calendar_offset:=0
+
+func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_total:int=2)->bool:
+	if world == null or production == null or not world.has_method("assess_site") or not world.has_method("distance_m") or not world.has_method("sample") or not production.has_method("reserve_inputs") or not production.has_method("available") or not production.has_method("reservation") or not production.has_method("consume_reservation") or not production.has_method("release_reservation"):
+		return false
+	if int(catalog.get("schema_version",0)) != SCHEMA or not catalog.get("records",null) is Array or initial_day<0 or initial_day>40000000 or crew_total<0 or crew_total>MAX_CREW: return false
+	var validated:Dictionary={}
+	for row in catalog.records:
+		if not row is Dictionary or not _valid_def(row,production) or validated.has(row.id):return false
+		validated[row.id]=row.duplicate(true)
+	if validated.is_empty():return false
+	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
+	_records={};_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
+	_calendar_enabled=false
+	_calendar_offset=int(production.get("clock"))-initial_day*24 if production.get("clock")!=null else 0
+	return true
+
+func _whole(v)->bool:
+	return (v is int or v is float) and is_finite(float(v)) and float(int(v))==float(v) and absf(float(v))<=SAFE_NUMBER
+
+func _valid_requirements(r,production)->bool:
+	if not r is Dictionary or r.is_empty():return false
+	for key in r:
+		if not key is String or key.length()==0 or not _whole(r[key]) or int(r[key])<=0:return false
+		if production.has_method("resource") and production.resource(key).is_empty():return false
+	return true
+
+func _valid_def(r:Dictionary,production)->bool:
+	var id:String=str(r.get("id",""))
+	if (not id.begins_with("BLD-") and not id.begins_with("PBL-")) or id.length()!=10 or not id.substr(4).is_valid_int() or str(r.get("name","")).is_empty() or str(r.get("era","")) not in ERA_ORDER:return false
+	for k in ["width_m","depth_m","site_width_m","site_depth_m","max_slope_deg"]:
+		if not (r.get(k,null) is int or r.get(k,null) is float) or not is_finite(float(r[k])) or float(r[k])<1 or float(r[k])>2000:return false
+	if float(r.site_width_m)<float(r.width_m) or float(r.site_depth_m)<float(r.depth_m):return false
+	if not _whole(r.get("wear_per_day",null)) or int(r.wear_per_day)<=0 or int(r.wear_per_day)>MAX_CONDITION:return false
+	if not _whole(r.get("capacity",null)) or int(r.capacity)<0:return false
+	if not r.get("techs",null) is Array or not r.get("stages",null) is Array or r.stages.is_empty() or r.stages.size()>16 or not _valid_requirements(r.get("maintenance",null),production):return false
+	if str(r.get("site_rule","")) not in ["drained","dry","reed_edge","wetland_edge"]:return false
+	if not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	if not r.get("mesh_roles",null) is Dictionary:return false
+	for tech in r.techs:
+		if not tech is String or tech.is_empty():return false
+	for stage in r.stages:
+		if not stage is Dictionary or str(stage.get("name","")).is_empty() or not _whole(stage.get("labor_hours",null)) or int(stage.labor_hours)<=0 or not _valid_requirements(stage.get("materials",null),production):return false
+	return true
+
+func definitions()->Array:
+	var out:Array=[]
+	for k in _defs:out.append(_defs[k].duplicate(true))
+	return out
+
+func definition(id:String)->Dictionary:
+	return _defs.get(id,{}).duplicate(true)
+
+func current_day()->int:return _day
+func crew_capacity()->int:return _crew_total
+func pending_work()->bool:
+	return not _pending.is_empty() or (_calendar_enabled and (int(_stock.clock)!=_calendar_offset+_day*24 or (_stock.has_method("is_tick_pending") and _stock.is_tick_pending())))
+
+func _result(ok:bool, reason:String="", extra:Dictionary={})->Dictionary:
+	var r={"ok":ok,"reason":reason}
+	r.merge(extra,true)
+	return r
+
+func _coord_valid(lat:float,lon:float)->bool:return is_finite(lat) and is_finite(lon) and absf(lat)<=PI/2 and lon>=-PI and lon<=PI
+func _radius(d:Dictionary)->float:return sqrt(float(d.site_width_m)*float(d.site_width_m)+float(d.site_depth_m)*float(d.site_depth_m))/2.0
+func _missing(requirements:Dictionary)->Dictionary:
+	var lacking:Dictionary={}
+	for k in requirements:
+		var deficit:=int(requirements[k])-int(_stock.available(k))
+		if deficit>0:lacking[k]=deficit
+	return lacking
+
+func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:String="Stone Age")->Dictionary:
+	if not _defs.has(definition_id) or _world==null or not _coord_valid(lat,lon) or day<0 or day>SAFE_NUMBER:
+		return _result(false,"invalid_definition_or_location",{"result":"prohibited","blockers":["invalid_definition_or_location"]})
+	var d:Dictionary=_defs[definition_id]
+	var radius:=_radius(d)
+	var site:Dictionary=_world.assess_site(lat,lon,radius*2.0,day)
+	var sample:Dictionary=_world.sample(lat,lon,day)
+	var blockers:Array[String]=[]
+	var cautions:Array[String]=[]
+	if not is_finite(float(sample.get("height",INF))):blockers.append("invalid terrain elevation")
+	if bool(site.get("submerged",true)):blockers.append("footprint crosses water")
+	if not is_finite(float(site.get("slope_degrees",INF))) or float(site.get("slope_degrees",INF))<0 or float(site.get("slope_degrees",INF))>float(d.max_slope_deg):blockers.append("slope exceeds "+str(d.max_slope_deg)+" degrees")
+	if ERA_ORDER.find(era)<ERA_ORDER.find(str(d.era)):blockers.append("requires "+str(d.era))
+	for t in d.techs:
+		if t not in techs:blockers.append("requires technology "+str(t))
+	var moisture:=float(sample.get("soil_moisture",sample.get("moisture",0.5)))
+	var climate=sample.get("climate",{})
+	if str(site.get("result","prohibited"))=="prohibited":blockers.append("terrain prohibits construction")
+	match str(d.site_rule):
+		"drained":
+			if moisture>0.82:blockers.append("saturated ground")
+			elif moisture>0.67:cautions.append("damp ground may accelerate wear")
+		"dry":
+			if moisture>0.70:blockers.append("earthen masonry requires dry ground")
+			elif moisture>0.50:cautions.append("moist soil requires upkeep")
+		"reed_edge":
+			if moisture>0.82:blockers.append("saturated footing")
+			if float(site.get("water_distance_m",INF))>1000 and int(sample.get("biome",-1))!=11:cautions.append("far from freshwater reed habitat")
+		"wetland_edge":
+			if int(sample.get("biome",-1))!=11 and float(site.get("water_distance_m",INF))>1000:blockers.append("requires wetland or freshwater margin")
+			if moisture>0.92:blockers.append("unstable saturated footing")
+			cautions.append("raised floor has limited flood protection")
+	if climate is Dictionary and bool(climate.get("storm",false)):cautions.append("storm exposure")
+	for hazard in site.get("hazards",[]):
+		var h:=str(hazard)
+		if h not in cautions:cautions.append(h)
+	if str(site.get("result","suitable"))=="conditional" and cautions.is_empty():cautions.append("terrain hazard assessment is conditional")
+	for k in _records:
+		var a:Dictionary=_records[k]
+		if str(a.status)=="cancelled":continue
+		var other:Dictionary=_defs[a.definition_id]
+		if float(_world.distance_m(lat,lon,float(a.lat),float(a.lon)))<radius+_radius(other)+1.0:
+			blockers.append("overlaps "+str(a.id));break
+	var decision:="prohibited" if not blockers.is_empty() else "conditional" if not cautions.is_empty() else "suitable"
+	var result:Dictionary={"result":decision,"blockers":blockers,"cautions":cautions,"slope_degrees":float(site.get("slope_degrees",0)),"submerged":bool(site.get("submerged",false)),"material_shortage":_missing(d.stages[0].materials),"height_m":float(sample.get("height",0.0)),"soil":str(site.get("soil","unknown")),"landform":str(site.get("landform","terrain")),"site_rule":d.site_rule}
+	return _result(decision!="prohibited","site_prohibited" if decision=="prohibited" else "",result)
+
+func _sum_crew(except_id:String="")->int:
+	var n:=0
+	if _stock.has_method("active_jobs"):
+		for jid in _stock.active_jobs():
+			var job:Dictionary=_stock.job(jid)
+			n+=int(job.get("workers",0))
+	for k in _records:
+		if k!=except_id and _records[k].status in ["planned","building","repairing"]:n+=int(_records[k].crew)
+	return n
+
+func place(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],accept_conditional:bool=false,era:String="Stone Age")->Dictionary:
+	if pending_work() or day!=_day:return _result(false,"clock_busy_or_day_mismatch")
+	if not _valid_techs(techs):return _result(false,"invalid_technology_list")
+	if _records.size()>=MAX_INSTANCES:return _result(false,"building_record_capacity")
+	var s:=assess(definition_id,lat,lon,day,techs,era)
+	if not s.ok:return s
+	if s.result=="conditional" and not accept_conditional:return _result(false,"conditional_site_requires_confirmation",{"assessment":s})
+	_serial+=1
+	var id:="BUILD-%08d"%_serial
+	var d:Dictionary=_defs[definition_id]
+	_records[id]={"id":id,"definition_id":definition_id,"lat":lat,"lon":lon,"height_m":s.height_m,"created_day":_day,"last_day":_day,"status":"planned","stage_index":0,"stage_labor":0,"crew":mini(1,maxi(0,_crew_total-_sum_crew())),"condition":MAX_CONDITION,"repair_serial":0,"repair_active":false,"repair_labor":0,"repair_log":[],"receipt":"","blocker":"","cancelled_stage":-1,"cancelled_receipt_status":"","site_conditional":s.result=="conditional","accepted_techs":techs.duplicate(),"construction_era":era}
+	return _result(true,"",{"instance":get_instance(id),"assessment":s})
+
+func get_instance(id:String)->Dictionary:return _records.get(id,{}).duplicate(true)
+
+func list_instances(include_cancelled:bool=false)->Array:
+	var out:Array=[]
+	for k in _records:
+		if include_cancelled or _records[k].status!="cancelled":out.append(_records[k].duplicate(true))
+	return out
+
+func set_crew(id:String,count:int)->Dictionary:
+	if pending_work() or not _records.has(id) or count<0 or count>MAX_CREW:return _result(false,"bad_crew_or_clock_busy")
+	var r:Dictionary=_records[id]
+	if r.status not in ["planned","building","repairing"]:return _result(false,"not_under_work")
+	if _sum_crew(id)+count>_crew_total:return _result(false,"crew_capacity")
+	r.crew=count
+	return _result(true)
+
+func _stage_receipt(id:String,idx:int)->String:return "build:"+id+":stage:"+str(idx)
+func _repair_receipt(id:String,serial:int)->String:return "build:"+id+":repair:"+str(serial)
+func _reserved(receipt:String,req:Dictionary,status:String)->bool:
+	var a:Dictionary=_stock.reservation(receipt)
+	if str(a.get("status",""))!=status or not a.get("requirements",null) is Dictionary:return false
+	var actual:Dictionary=a.requirements
+	if actual.size()!=req.size():return false
+	for key in req:
+		if not actual.has(key) or int(actual[key])!=int(req[key]):return false
+	return true
+
+func _reserve(r:Dictionary,receipt:String,req:Dictionary)->bool:
+	if not str(r.receipt).is_empty():
+		return r.receipt==receipt and _reserved(receipt,req,"reserved")
+	if not _stock.reserve_inputs(req,receipt):
+		r.blocker="materials: "+JSON.stringify(_missing(req))
+		return false
+	if not _reserved(receipt,req,"reserved"):
+		r.blocker="ledger reservation invalid"
+		return false
+	r.receipt=receipt
+	return true
+
+func _consume(r:Dictionary,receipt:String,req:Dictionary)->bool:
+	if not _reserved(receipt,req,"reserved") or not _stock.consume_reservation(receipt) or not _reserved(receipt,req,"consumed"):
+		r.blocker="ledger consumption invalid";return false
+	r.receipt=""
+	return true
+
+func cancel(id:String)->Dictionary:
+	if pending_work() or not _records.has(id):return _result(false,"clock_busy_or_unknown_building")
+	var r:Dictionary=_records[id]
+	if r.status not in ["planned","building"]:return _result(false,"cannot_cancel_completed_building_or_repair")
+	var d:Dictionary=_defs[r.definition_id]
+	var receipt_status:=""
+	if not str(r.receipt).is_empty():
+		var req:Dictionary=d.stages[int(r.stage_index)].materials
+		if not _reserved(str(r.receipt),req,"reserved") or not _stock.release_reservation(str(r.receipt)) or not _reserved(str(r.receipt),req,"released"):return _result(false,"ledger_release_failed")
+		r.receipt="";receipt_status="released"
+	r.cancelled_stage=int(r.stage_index);r.cancelled_receipt_status=receipt_status
+	r.status="cancelled";r.crew=0;r.blocker="cancelled; completed stages consumed"
+	return _result(true)
+
+func request_repair(id:String)->Dictionary:
+	if pending_work() or not _records.has(id):return _result(false,"clock_busy_or_unknown_building")
+	var r:Dictionary=_records[id]
+	if r.status!="complete" or int(r.condition)>=MAX_CONDITION:return _result(false,"repair_not_needed_or_unavailable")
+	if _stock.has_method("station_busy") and _stock.station_busy(id):return _result(false,"finish_production_first")
+	if int(r.repair_serial)>=4096:return _result(false,"repair_history_capacity")
+	r.repair_serial=int(r.repair_serial)+1;r.repair_active=true;r.repair_labor=0;r.status="repairing";r.crew=mini(1,maxi(0,_crew_total-_sum_crew(id)));r.blocker=""
+	return _result(true,"",{"instance":get_instance(id)})
+
+func _work_day(r:Dictionary,day:int)->void:
+	if r.status=="cancelled":return
+	if int(r.last_day)>=day:return
+	r.last_day=day
+	var d:Dictionary=_defs[r.definition_id]
+	if r.status=="complete":
+		var current:=int(r.condition)
+		var wear:=int(d.wear_per_day)
+		if bool(r.site_conditional):wear+=maxi(1,wear/2)
+		r.condition=maxi(0,current-wear)
+		if int(r.condition)<MIN_OPERATIONAL_CONDITION:r.blocker="condition too poor to operate; repair required"
+		return
+	if int(r.crew)<=0:r.blocker="assign available crew";return
+	var available_work:=int(r.crew)*HOURS_PER_DAY
+	if r.status=="repairing":
+		var req:Dictionary=d.maintenance
+		var rec:=_repair_receipt(str(r.id),int(r.repair_serial))
+		if not _reserve(r,rec,req):return
+		var needed:=maxi(8,int(d.stages[0].labor_hours)/4)
+		r.repair_labor=mini(needed,int(r.repair_labor)+available_work)
+		r.blocker=""
+		if int(r.repair_labor)>=needed:
+			if not _consume(r,rec,req):return
+			r.condition=MAX_CONDITION;r.repair_active=false;r.repair_labor=0;r.crew=0;r.status="complete";r.repair_log.append({"serial":int(r.repair_serial),"day":day})
+		return
+	var i:=int(r.stage_index)
+	var stage:Dictionary=d.stages[i]
+	var rec:=_stage_receipt(str(r.id),i)
+	if not _reserve(r,rec,stage.materials):return
+	r.status="building"
+	r.stage_labor=mini(int(stage.labor_hours),int(r.stage_labor)+available_work)
+	r.blocker=""
+	if int(r.stage_labor)==int(stage.labor_hours):
+		if not _consume(r,rec,stage.materials):return
+		r.stage_index=i+1;r.stage_labor=0
+		if int(r.stage_index)==d.stages.size():r.status="complete";r.crew=0;r.condition=MAX_CONDITION
+
+func advance_budget(target_day:int,budget:int)->Dictionary:
+	if target_day<_day or target_day>SAFE_NUMBER or budget<1 or budget>100000:return _result(false,"invalid_target_or_budget")
+	if _stock.has_method("is_tick_pending") and _stock.is_tick_pending():return _result(false,"production_hour_in_progress")
+	if not _pending.is_empty() and target_day<int(_pending.day):return _result(false,"target_before_pending_day")
+	var limit:=mini(target_day,_day+MAX_ADVANCE_DAYS)
+	var work:=0
+	while work<budget and (_day<limit or not _pending.is_empty()):
+		if _pending.is_empty():
+			var ids:Array=_records.keys();ids.sort()
+			_pending={"day":_day+1,"ids":ids,"cursor":0}
+		var p:Dictionary=_pending
+		if int(p.cursor)<p.ids.size():
+			_work_day(_records[p.ids[int(p.cursor)]],int(p.day))
+			p.cursor=int(p.cursor)+1
+			work+=1
+		else:
+			_day=int(p.day);_pending={}
+			work+=1
+	return _result(true,"",{"day":_day,"work":work,"pending":not _pending.is_empty() or _day<target_day})
+
+func workstations()->Array:
+	var out:Array=[]
+	for k in _records:
+		var r:Dictionary=_records[k]
+		if is_operational(k) and _defs[r.definition_id].role=="processing":
+			out.append({"id":k,"definition_id":r.definition_id,"name":_defs[r.definition_id].name})
+	return out
+
+func is_operational(id:String)->bool:
+	return _records.has(id) and _records[id].status=="complete" and int(_records[id].condition)>=MIN_OPERATIONAL_CONDITION
+
+func progress(id:String)->Dictionary:
+	if not _records.has(id):return {}
+	var r:Dictionary=_records[id];var d:Dictionary=_defs[r.definition_id]
+	var total:=0;var done:=0
+	for i in d.stages.size():
+		var h:=int(d.stages[i].labor_hours);total+=h
+		if i<int(r.stage_index):done+=h
+		elif i==int(r.stage_index):done+=int(r.stage_labor)
+	var stage_name:="Finished" if int(r.stage_index)>=d.stages.size() else str(d.stages[int(r.stage_index)].name)
+	var shortage:Dictionary={}
+	if r.status in ["planned","building"] and str(r.receipt).is_empty() and int(r.stage_index)<d.stages.size():shortage=_missing(d.stages[int(r.stage_index)].materials)
+	if r.status=="repairing":stage_name="Maintenance";shortage=_missing(d.maintenance) if str(r.receipt).is_empty() else {}
+	return {"labor_done":done,"labor_total":total,"stage_name":stage_name,"condition_percent":float(r.condition)/100.0,"blocker":r.blocker,"material_shortage":shortage,"operational":is_operational(id),"status":r.status}
+
+func snapshot()->Dictionary:
+	return {"schema_version":SCHEMA,"catalog_fingerprint":catalog_fingerprint(),"world_seed":_world_seed,"day":_day,"serial":_serial,"recipe_serial":_recipe_serial,"calendar_enabled":_calendar_enabled,"calendar_offset":_calendar_offset,"crew_capacity":_crew_total,"pending":_pending.duplicate(true),"buildings":list_instances(true)}
+
+func _expected_receipts(records:Dictionary)->Dictionary:
+	var out:Dictionary={}
+	for k in records:
+		var r:Dictionary=records[k];var d:Dictionary=_defs[r.definition_id]
+		for i in int(r.stage_index):
+			out[_stage_receipt(str(r.id),i)]={"status":"consumed","requirements":d.stages[i].materials}
+		var i:=int(r.stage_index)
+		if r.status=="cancelled" and r.cancelled_receipt_status=="released":
+			out[_stage_receipt(str(r.id),i)]={"status":"released","requirements":d.stages[i].materials}
+		if r.status in ["planned","building"] and not str(r.receipt).is_empty():
+			out[_stage_receipt(str(r.id),i)]={"status":"reserved","requirements":d.stages[i].materials}
+		for event in r.repair_log:
+			out[_repair_receipt(str(r.id),int(event.serial))]={"status":"consumed","requirements":d.maintenance}
+		if r.status=="repairing" and not str(r.receipt).is_empty():
+			out[_repair_receipt(str(r.id),int(r.repair_serial))]={"status":"reserved","requirements":d.maintenance}
+	return out
+
+func _valid_record(r:Dictionary,day:int,serial:int)->bool:
+	for k in ["id","definition_id","status","receipt","blocker","cancelled_receipt_status","construction_era"]:
+		if not r.get(k,null) is String:return false
+	if not str(r.id).begins_with("BUILD-") or str(r.id).length()!=14 or not str(r.id).substr(6).is_valid_int():return false
+	var n:=int(str(r.id).substr(6))
+	if n<1 or n>serial or str(r.id)!="BUILD-%08d"%n or not _defs.has(r.definition_id):return false
+	var d:Dictionary=_defs[r.definition_id]
+	for k in ["lat","lon","height_m"]:
+		if not r.get(k,null) is float and not r.get(k,null) is int:return false
+		if not is_finite(float(r[k])):return false
+	if not _coord_valid(float(r.lat),float(r.lon)):return false
+	for k in ["created_day","last_day","stage_index","stage_labor","crew","condition","repair_serial","repair_labor","cancelled_stage"]:
+		if not _whole(r.get(k,null)):return false
+	if int(r.created_day)<0 or int(r.created_day)>day or int(r.last_day)<int(r.created_day) or int(r.last_day)>day+1:return false
+	if int(r.crew)<0 or int(r.crew)>MAX_CREW or int(r.condition)<0 or int(r.condition)>MAX_CONDITION or int(r.repair_serial)<0 or int(r.repair_serial)>4096 or int(r.repair_labor)<0:return false
+	if not r.get("repair_log",null) is Array or not r.get("repair_active",null) is bool or not r.get("site_conditional",null) is bool or not _valid_techs(r.get("accepted_techs",null)):return false
+	if ERA_ORDER.find(str(r.construction_era))<ERA_ORDER.find(str(d.era)):return false
+	for t in d.techs:
+		if t not in r.accepted_techs:return false
+	var i:=int(r.stage_index)
+	if i<0 or i>d.stages.size() or int(r.stage_labor)<0:return false
+	var active:=str(r.status) in ["planned","building"]
+	var completed:=str(r.status) in ["complete","repairing"]
+	if not active and not completed and r.status!="cancelled":return false
+	if active or r.status=="cancelled":
+		if i>=d.stages.size() or int(r.stage_labor)>int(d.stages[i].labor_hours) or int(r.condition)!=MAX_CONDITION or int(r.repair_serial)!=0 or int(r.repair_labor)!=0 or bool(r.repair_active):return false
+		if r.status=="planned" and (i!=0 or int(r.stage_labor)!=0 or not str(r.receipt).is_empty()):return false
+		if active and not str(r.receipt).is_empty() and str(r.receipt)!=_stage_receipt(str(r.id),i):return false
+		if active and str(r.receipt).is_empty() and int(r.stage_labor)!=0:return false
+		if r.status=="cancelled":
+			if int(r.crew)!=0 or not str(r.receipt).is_empty() or int(r.cancelled_stage)!=i or str(r.cancelled_receipt_status) not in ["","released"]:return false
+			if int(r.stage_labor)>0 and r.cancelled_receipt_status!="released":return false
+	if r.status!="cancelled" and (int(r.cancelled_stage)!=-1 or not str(r.cancelled_receipt_status).is_empty()):return false
+	if completed:
+		if i!=d.stages.size() or int(r.stage_labor)!=0:return false
+		if r.status=="complete" and (bool(r.repair_active) or int(r.repair_labor)!=0 or int(r.crew)!=0 or not str(r.receipt).is_empty()):return false
+		if r.status=="repairing":
+			if not bool(r.repair_active) or int(r.repair_serial)<1 or int(r.condition)>=MAX_CONDITION or int(r.repair_labor)>maxi(8,int(d.stages[0].labor_hours)/4):return false
+			if not str(r.receipt).is_empty() and str(r.receipt)!=_repair_receipt(str(r.id),int(r.repair_serial)):return false
+			if str(r.receipt).is_empty() and int(r.repair_labor)>0:return false
+	var expected_logs:=int(r.repair_serial)-(1 if bool(r.repair_active) else 0)
+	if expected_logs!=r.repair_log.size():return false
+	var previous_day:=int(r.created_day)
+	for j in r.repair_log.size():
+		var ev=r.repair_log[j]
+		if not ev is Dictionary or not _whole(ev.get("serial",null)) or int(ev.serial)!=j+1 or not _whole(ev.get("day",null)) or int(ev.day)<previous_day or int(ev.day)>int(r.last_day):return false
+		previous_day=int(ev.day)
+	return true
+
+func restore(data:Dictionary)->bool:
+	# Validate incoming building state and existing production escrow without changing either.
+	# Caller must configure same world and restore production before construction.
+	if _world==null or _stock==null or not _whole(data.get("schema_version",null)) or int(data.schema_version)!=SCHEMA or str(data.get("catalog_fingerprint",""))!=catalog_fingerprint():return false
+	if not data.get("world_seed",null) is int and not data.get("world_seed",null) is float:return false
+	if not is_finite(float(data.world_seed)) or float(int(data.world_seed))!=float(data.world_seed):return false
+	if not data.get("calendar_enabled",null) is bool or not _whole(data.get("calendar_offset",null)):return false
+	for k in ["day","serial","crew_capacity","recipe_serial"]:
+		if not _whole(data.get(k,null)):return false
+	if int(data.world_seed)!=_world_seed or int(data.recipe_serial)<0 or int(data.day)<0 or int(data.serial)<0 or int(data.serial)>MAX_INSTANCES or int(data.crew_capacity)<0 or int(data.crew_capacity)>MAX_CREW:return false
+	if not data.get("buildings",null) is Array or data.buildings.size()!=int(data.serial) or not data.get("pending",null) is Dictionary:return false
+	var records:Dictionary={}
+	var day:=int(data.day);var used_crew:=0
+	for r in data.buildings:
+		if not r is Dictionary or not _valid_record(r,day,int(data.serial)) or records.has(r.id):return false
+		var copy:Dictionary=r.duplicate(true)
+		for key in ["created_day","last_day","stage_index","stage_labor","crew","condition","repair_serial","repair_labor","cancelled_stage"]:copy[key]=int(copy[key])
+		for key in ["lat","lon","height_m"]:copy[key]=float(copy[key])
+		for event in copy.repair_log:event.serial=int(event.serial);event.day=int(event.day)
+		records[r.id]=copy
+		if r.status in ["planned","building","repairing"]:used_crew+=int(r.crew)
+	if _stock.has_method("jobs_snapshot"):
+		var actual_jobs:Dictionary=_stock.jobs_snapshot()
+		var count:=0
+		for jid in actual_jobs:
+			var job:Dictionary=actual_jobs[jid]
+			if str(jid).begins_with("BUILDJOB-"):
+				count+=1
+				var job_n:=str(jid).substr(9)
+				if job_n.length()!=8 or not job_n.is_valid_int() or int(job_n)<1 or int(job_n)>int(data.recipe_serial):return false
+				var inst:=str(job.get("station_instance",""))
+				if not records.has(inst) or str(records[inst].definition_id)!=str(job.get("station_type","")) or records[inst].status not in ["complete","repairing"]:return false
+			if str(job.get("status","")) in ["running","blocked_output"]:used_crew+=int(job.get("workers",0))
+		if count!=int(data.recipe_serial):return false
+	if used_crew>int(data.crew_capacity):return false
+	var pending:Dictionary=data.pending
+	if bool(data.calendar_enabled):
+		var now:=int(_stock.clock);var boundary:=int(data.calendar_offset)+day*24
+		if now<boundary or now>boundary+24 or (not pending.is_empty() and now!=boundary+24):return false
+	var processed:Dictionary={}
+	if not pending.is_empty():
+		if not _whole(pending.get("day",null)) or int(pending.day)!=day+1 or not pending.get("ids",null) is Array or not _whole(pending.get("cursor",null)):return false
+		var ids:Array=records.keys();ids.sort()
+		if pending.ids!=ids or int(pending.cursor)<0 or int(pending.cursor)>ids.size():return false
+		for i in int(pending.cursor):processed[pending.ids[i]]=true
+	for k in records:
+		var a:Dictionary=records[k]
+		if a.status!="cancelled" and int(a.last_day)!=day+(1 if processed.has(k) else 0):return false
+	# Check placement overlap, without re-evaluating historical weather or resource availability.
+	var ids:Array=records.keys();ids.sort()
+	for i in ids.size():
+		var a:Dictionary=records[ids[i]]
+		if a.status=="cancelled":continue
+		for j in range(i+1,ids.size()):
+			var b:Dictionary=records[ids[j]]
+			if b.status=="cancelled":continue
+			if float(_world.distance_m(float(a.lat),float(a.lon),float(b.lat),float(b.lon)))<_radius(_defs[a.definition_id])+_radius(_defs[b.definition_id])+1.0:return false
+	var expected:=_expected_receipts(records)
+	for receipt in expected:
+		if not _reserved(receipt,expected[receipt].requirements,expected[receipt].status):return false
+	if _stock.has_method("reservations_snapshot"):
+		var all_reservations:Dictionary=_stock.reservations_snapshot()
+		for receipt in all_reservations:
+			if str(receipt).begins_with("build:") and not expected.has(receipt):return false
+	_records=records;_day=day;_serial=int(data.serial);_recipe_serial=int(data.recipe_serial);_calendar_enabled=bool(data.calendar_enabled);_calendar_offset=int(data.calendar_offset);_crew_total=int(data.crew_capacity);_pending=pending.duplicate(true)
+	if not _pending.is_empty():_pending.day=int(_pending.day);_pending.cursor=int(_pending.cursor)
+	return true
+
+func catalog_fingerprint()->String:
+	return JSON.stringify(_catalog).sha256_text()
+
+func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,workers:int=1)->Dictionary:
+	if not is_operational(instance_id):return {"ready":false,"reasons":["Building must be complete and operational"],"missing":{}}
+	if pending_work():return {"ready":false,"reasons":["Construction clock busy"],"missing":{}}
+	if workers<1 or workers+_sum_crew()>_crew_total:return {"ready":false,"reasons":["Insufficient assigned manual workforce"],"missing":{}}
+	if not _stock.has_method("quote"):return {"ready":false,"reasons":["Production engine unavailable"],"missing":{}}
+	return _stock.quote(recipe_id,str(_records[instance_id].definition_id),techs,era,workers,instance_id)
+
+func start_recipe(instance_id:String,recipe_id:String,techs:Array,era:String,workers:int=1)->Dictionary:
+	var q:=recipe_quote(instance_id,recipe_id,techs,era,workers)
+	if not q.ready:return _result(false,"recipe_blocked",{"quote":q})
+	if _recipe_serial>=99999999:return _result(false,"recipe_id_capacity")
+	var job_id:="BUILDJOB-%08d"%(_recipe_serial+1)
+	if not _stock.start(recipe_id,job_id,str(_records[instance_id].definition_id),techs,workers,era,instance_id):return _result(false,str(_stock.last_error))
+	_recipe_serial+=1
+	return _result(true,"",{"job_id":job_id,"job":_stock.job(job_id)})
+
+func cancel_recipe(job_id:String)->Dictionary:
+	if pending_work() or not job_id.begins_with("BUILDJOB-"):return _result(false,"invalid_job_or_clock_busy")
+	var job:Dictionary=_stock.job(job_id)
+	if job.is_empty() or not _records.has(str(job.station_instance)):return _result(false,"unknown_local_job")
+	return _result(_stock.cancel(job_id),str(_stock.last_error))
+
+func workforce_snapshot()->Dictionary:
+	var used:=_sum_crew()
+	return {"capacity":_crew_total,"used":used,"available":maxi(0,_crew_total-used)}
+
+func _valid_techs(techs)->bool:
+	if not techs is Array or techs.size()>256:return false
+	for t in techs:
+		if not t is String or t.is_empty() or t.length()>120:return false
+	return true
+
+func execute_command(cmd:Dictionary)->Dictionary:
+	# Stable command boundary, suitable for replacement with a future native adapter.
+	# caller, not presenter/UI, supplies current technology and era entitlement.
+	if not _whole(cmd.get("api",null)) or int(cmd.api)!=SCHEMA:return _result(false,"unsupported_command_api")
+	match str(cmd.get("action","")):
+		"place":
+			if not _valid_techs(cmd.get("techs",null)) or not cmd.get("accept_conditional",false) is bool or not cmd.get("definition_id",null) is String or not cmd.get("era","Stone Age") is String or not _whole(cmd.get("day",null)) or not (cmd.get("lat",null) is int or cmd.get("lat",null) is float) or not (cmd.get("lon",null) is int or cmd.get("lon",null) is float):return _result(false,"invalid_command")
+			return place(str(cmd.get("definition_id","")),float(cmd.lat),float(cmd.lon),int(cmd.day),cmd.techs,bool(cmd.get("accept_conditional",false)),str(cmd.get("era","Stone Age")))
+		"set_crew":
+			if not _whole(cmd.get("workers",null)):return _result(false,"invalid_command")
+			return set_crew(str(cmd.get("instance_id","")),int(cmd.workers))
+		"cancel":return cancel(str(cmd.get("instance_id","")))
+		"repair":return request_repair(str(cmd.get("instance_id","")))
+		"start_recipe":
+			if not _valid_techs(cmd.get("techs",null)) or not cmd.get("instance_id",null) is String or not cmd.get("recipe_id",null) is String or not cmd.get("era","Stone Age") is String or not _whole(cmd.get("workers",null)):return _result(false,"invalid_command")
+			return start_recipe(str(cmd.get("instance_id","")),str(cmd.get("recipe_id","")),cmd.techs,str(cmd.get("era","Stone Age")),int(cmd.workers))
+		"cancel_recipe":return cancel_recipe(str(cmd.get("job_id","")))
+	return _result(false,"unknown_action")
+
+func advance_calendar(target_day:int,budget:int)->Dictionary:
+	# Recommended production integration: one authoritative ordered calendar.
+	# Each day first completes its 24 workshop hours; then all building work,
+	# maintenance wear and station availability are committed in ID order.
+	# UI cannot mutate between the two boundaries. No wall-clock dependence.
+	if not _stock.has_method("advance_budget") or _stock.get("clock")==null:return _result(false,"production_calendar_unavailable")
+	if target_day<_day or (pending_work() and target_day<=_day) or target_day>40000000 or budget<1 or budget>100000:return _result(false,"invalid_calendar_target")
+	if not _calendar_enabled:
+		if not _pending.is_empty() or _stock.is_tick_pending() or int(_stock.clock)!=_calendar_offset+_day*24:return _result(false,"calendar_sync_required")
+		_calendar_enabled=true
+	var work:=0
+	while work<budget and (_day<target_day or pending_work()):
+		var boundary:=_calendar_offset+(_day+1)*24
+		if boundary>SAFE_NUMBER:return _result(false,"production_clock_limit",{"day":_day,"work":work})
+		if int(_stock.clock)<boundary or _stock.is_tick_pending():
+			# A condition-failed station may not start the next production day.
+			# Return escrow through the production authority. On capacity failure,
+			# preserve job and pause calendar explicitly rather than advancing it.
+			if not _stock.is_tick_pending():
+				for jid in _stock.active_jobs():
+					var j:Dictionary=_stock.job(jid)
+					if str(jid).begins_with("BUILDJOB-") and not is_operational(str(j.station_instance)):
+						if not _stock.cancel(jid):return _result(false,"damaged_station_has_unresolved_escrow",{"job_id":jid,"day":_day,"work":work})
+			var q:Dictionary=_stock.advance_budget(boundary,budget-work)
+			work+=int(q.work)
+			if not q.complete:break
+		if work>=budget:break
+		var b:=advance_budget(_day+1,budget-work)
+		if not b.ok:return b
+		work+=int(b.work)
+		if bool(b.pending):break
+	return _result(true,"",{"day":_day,"work":work,"pending":_day<target_day or pending_work(),"production_clock":int(_stock.clock)})

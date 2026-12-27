@@ -23,11 +23,18 @@ func _init(seed:int=0)->void:
 func _id_ok(id:String)->bool:
 	return not id.is_empty() and id.length()<=160 and (not id.begins_with("PLANT:") or id.begins_with("PLANT:"+str(world_seed)+":"))
 
+func _weather_precision(value:float)->float:
+	# Quantize ONLY derived environmental scalar samples. This keeps identical
+	# weather values after JSON floating-point roundtrip, never changes stocks,
+	# age, species, development or source location.
+	var normalized:=roundf(value*1000000.0)/1000000.0
+	return 0.0 if normalized==0.0 else normalized
+
 func _habitat(input:Dictionary)->Dictionary:
 	var temperature:float=input.get("temperature_c",input.get("temp",20.0))
 	var moisture:float=input.get("humidity",input.get("moisture",0.5))
 	if not is_finite(temperature) or not is_finite(moisture):return {}
-	return {"temperature":clampf(temperature,-100,100),"moisture":clampf(moisture,0,1),"water":str(input.get("water","none")),"suitable":bool(input.get("suitable",true)),"bloom":bool(input.get("bloom",true)),"growth_active":bool(input.get("growth_active",true))}
+	return {"temperature":_weather_precision(clampf(temperature,-100,100)),"moisture":_weather_precision(clampf(moisture,0,1)),"water":str(input.get("water","none")),"suitable":bool(input.get("suitable",true)),"bloom":bool(input.get("bloom",true)),"growth_active":bool(input.get("growth_active",true)),"dormant_survival":bool(input.get("dormant_survival",false))}
 
 func register_initial(id:String,asset:String,habitat:Dictionary={},planted:bool=false)->bool:
 	if not _id_ok(id) or not profiles.has(asset):return false
@@ -73,7 +80,11 @@ func _suitable(r:Dictionary)->bool:
 	if p.water_habitat and h.water!=home.water:return false
 	# Regional habitat eligibility is determined by world catalog. Local
 	# changing climate acts relative to its registered normal, provisional.
-	return absf(float(h.temperature)-float(home.temperature))<=25.0 and float(h.moisture)>=maxf(0.02,float(home.moisture)*0.35)
+	var temperature_ok:=absf(float(h.temperature)-float(home.temperature))<=25.0
+	# Trusted daily habitat adapter uses canonical species winter envelope
+	# for dormant hardy perennials, not a generic cold immunity.
+	if not bool(h.get("growth_active",true)) and bool(h.get("dormant_survival",false)):temperature_ok=true
+	return temperature_ok and float(h.moisture)>=maxf(0.02,float(home.moisture)*0.35)
 
 func view(id:String)->Dictionary:
 	return plants.get(id,{}).duplicate(true)
@@ -188,7 +199,7 @@ func _step_plant(id:String,at:int)->void:
 	var prior:=visual_stage(id)
 	var prior_growth:int=r.growth
 	if r.stage in ["dead","felled"]:
-		if r.natural_regeneration:_plant_seed(id,at)
+		if r.natural_regeneration and r.habitat.growth_active:_plant_seed(id,at)
 		return
 	r.age=int(r.age)+1
 	if r.age>=int(p.lifespan_days):
@@ -260,7 +271,7 @@ func restore(s:Dictionary)->bool:
 		if typeof(r.get("natural_regeneration"))!=TYPE_BOOL:return false
 		for key in ["habitat","home"]:
 			var h=r.get(key)
-			if not h is Dictionary or typeof(h.get("suitable"))!=TYPE_BOOL or not h.get("water") is String or typeof(h.get("bloom",true))!=TYPE_BOOL or typeof(h.get("growth_active",true))!=TYPE_BOOL:return false
+			if not h is Dictionary or typeof(h.get("suitable"))!=TYPE_BOOL or not h.get("water") is String or typeof(h.get("bloom",true))!=TYPE_BOOL or typeof(h.get("growth_active",true))!=TYPE_BOOL or typeof(h.get("dormant_survival",false))!=TYPE_BOOL:return false
 			if typeof(h.get("temperature")) not in [TYPE_INT,TYPE_FLOAT] or typeof(h.get("moisture")) not in [TYPE_INT,TYPE_FLOAT]:return false
 			if not is_finite(float(h.temperature)) or absf(float(h.temperature))>100 or not is_finite(float(h.moisture)) or float(h.moisture)<0 or float(h.moisture)>1:return false
 	var ids:Array=s.pending_ids
@@ -281,8 +292,38 @@ func restore(s:Dictionary)->bool:
 		for k in ["habitat","home"]:
 			plants[id][k].bloom=bool(plants[id][k].get("bloom",true))
 			plants[id][k].growth_active=bool(plants[id][k].get("growth_active",true))
-			plants[id][k].temperature=float(plants[id][k].temperature)
-			plants[id][k].moisture=float(plants[id][k].moisture)
+			plants[id][k].dormant_survival=bool(plants[id][k].get("dormant_survival",false))
+			plants[id][k].temperature=_weather_precision(float(plants[id][k].temperature))
+			plants[id][k].moisture=_weather_precision(float(plants[id][k].moisture))
 	clock=int(s.clock);pending=bool(s.pending)
 	ordered_ids.assign(sorted);cursor=int(s.cursor);changed=c
 	return true
+
+func transfer_stock(id:String,kind:String,quantity:int,sink:Callable)->int:
+	## Atomic synchronous cross-owner transfer. The trusted sink may only
+	## credit the exact returned units and return true on committed receipt.
+	## If sink declines, restore only the affected source row and changed
+	## flag, never copy or replace the entire world. No asynchronous calls.
+	if pending or quantity<=0 or not plants.has(id) or not sink.is_valid():return 0
+	var before:Dictionary=plants[id].duplicate(true)
+	var was_changed:=changed.has(id)
+	var amount:=0
+	match kind:
+		"edible":
+			if int(before.edible)<quantity:return 0
+			amount=consume_forage(id,quantity,"any_plant")
+		"seed":
+			if int(before.seeds)<quantity:return 0
+			amount=collect_seed(id,quantity)
+		"wood":
+			if int(before.wood)!=quantity:return 0 # whole-tree removal
+			amount=fell(id)
+		_:return 0
+	if amount<=0:return 0
+	var accepted=false
+	if amount==quantity:accepted=sink.call(amount)
+	if typeof(accepted)==TYPE_BOOL and accepted:return amount
+	plants[id]=before
+	if was_changed:changed[id]=true
+	else:changed.erase(id)
+	return 0

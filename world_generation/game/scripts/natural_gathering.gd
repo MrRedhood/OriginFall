@@ -1,0 +1,185 @@
+class_name OriginFallNaturalGathering
+extends RefCounted
+## Player-facing natural-source receipts. No independent resource stock owner.
+## Living ecology owns finite source; production is sole destination stock.
+const API_VERSION:=1
+const SCHEMA:=1
+const MAX_RECEIPTS:=50000
+const REACH_M:=160.0
+const PATH:="res://data/gather_bindings.json"
+var ecology
+var production
+var world
+var plants
+var bindings:Dictionary={}
+var binding_digest:String=""
+var valid:=false
+var receipts:Dictionary={}
+var last_registration_error:=""
+func _init(source_ecology,stock_backend)->void:
+	ecology=source_ecology;production=stock_backend
+	if ecology==null or production==null:return
+	world=ecology.world;plants=ecology.plants
+	if world==null or plants==null or not production.catalog.valid:return
+	var data=JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	if not data is Dictionary or data.get("schema")!=SCHEMA or not data.get("profiles") is Dictionary:return
+	for asset in data.profiles:
+		if not plants.profiles.has(asset):return
+		var row:Dictionary=data.profiles[asset]
+		if not row.get("lanes") is Dictionary:return
+		for kind in row.lanes:
+			if kind not in ["edible","wood","seed"] or not row.lanes[kind] is String or not production.catalog.has_resource(row.lanes[kind]):return
+			if kind=="edible" and int(plants.profiles[asset].edible_capacity)==0:return
+			if kind=="wood" and int(plants.profiles[asset].wood_capacity)==0:return
+	bindings=data.profiles;binding_digest=FileAccess.get_sha256(PATH);valid=true
+
+func _boundary()->bool:
+	return valid and not plants.pending and ecology.pending.is_empty() and ecology.fast_day==0 and not production.is_tick_pending()
+
+func _position_ok(lat:float,lon:float)->bool:
+	return is_finite(lat) and is_finite(lon) and absf(lat)<=PI/2 and absf(lon)<=PI
+
+func _request_ok(id:String)->bool:
+	if id.is_empty() or id.length()>80:return false
+	for ch in id:
+		if not ch in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-:":return false
+	return true
+
+func _receipt_id(request_id:String)->String:
+	return "gather:"+str(world.world_seed)+":"+request_id
+
+func _failure(reason:String)->Dictionary:
+	return {"ok":false,"error":reason,"units":0}
+
+func quote(source_id:String,kind:String,actor_lat:float,actor_lon:float,era:String,permitted:bool=false)->Dictionary:
+	if not permitted:return {"ready":false,"reason":"Explicit gathering access is required"}
+	if not _boundary():return {"ready":false,"reason":"Wait for the current simulation step"}
+	if not _position_ok(actor_lat,actor_lon):return {"ready":false,"reason":"Invalid player location"}
+	if not ecology.plant_locations.has(source_id):
+		return {"ready":false,"reason":"No authoritative finite plant source; geology and water gathering are not yet enabled"}
+	var loc:Dictionary=ecology.plant_locations[source_id]
+	var state:Dictionary=plants.view(source_id)
+	if state.is_empty() or loc.get("asset")!=state.get("asset"):return {"ready":false,"reason":"Unvalidated source"}
+	var distance:float=world.distance_m(actor_lat,actor_lon,float(loc.lat),float(loc.lon))
+	if not is_finite(distance) or distance>REACH_M:return {"ready":false,"reason":"Source is outside gathering reach"}
+	var mapping:Dictionary=bindings.get(state.asset,{})
+	var resource_id:String=mapping.get("lanes",{}).get(kind,"")
+	if resource_id.is_empty():return {"ready":false,"reason":"No verified canonical resource stock lane for this species and action"}
+	var meta:Dictionary=production.resource(resource_id)
+	if not production.catalog.era_allows(era,meta.get("era","")):return {"ready":false,"reason":"Requires "+str(meta.get("era","supported era"))}
+	if state.stage!="mature":return {"ready":false,"reason":"Source is not mature and harvest-ready"}
+	var field:String={"edible":"edible","seed":"seeds","wood":"wood"}.get(kind,"")
+	var available_units:int=int(state.get(field,0))
+	if available_units<=0:return {"ready":false,"reason":"Source stock depleted"}
+	var room:int=production.MAX_STOCK-production.available(resource_id)
+	if room<=0 or (kind=="wood" and room<available_units):return {"ready":false,"reason":"Insufficient destination capacity"}
+	return {"ready":true,"reason":"","source_id":source_id,"asset":state.asset,"generation":state.generation,"kind":kind,"resource_id":resource_id,"resource_name":meta.name,"available":mini(room,available_units),"source_stock":available_units,"whole":kind=="wood","distance_m":distance,"location":{"lat":loc.lat,"lon":loc.lon},"evidence":mapping.evidence[kind]}
+
+func register_candidate(item:Dictionary,actor_lat:float,actor_lon:float,permitted:bool=false)->bool:
+	## Explicit selection can materialize a genuine procedural source.
+	## Verify against actual deterministic geography before registration.
+	last_registration_error=""
+	if not permitted or not _boundary() or not _position_ok(actor_lat,actor_lon):
+		last_registration_error="Gathering not authorized or simulation step incomplete";return false
+	if not item.get("id") is String or not str(item.id).begins_with("PLANT:") or not item.get("asset") is String or not item.has("lat") or not item.has("lon"):
+		last_registration_error="Invalid selected plant identity";return false
+	if typeof(item.lat) not in [TYPE_FLOAT,TYPE_INT] or typeof(item.lon) not in [TYPE_FLOAT,TYPE_INT]:
+		last_registration_error="Invalid plant location";return false
+	var lat:=float(item.lat);var lon:=float(item.lon)
+	if not _position_ok(lat,lon) or world.distance_m(actor_lat,actor_lon,lat,lon)>REACH_M:
+		last_registration_error="Plant outside gathering reach";return false
+	if ecology.plant_locations.has(item.id):
+		var known:Dictionary=ecology.plant_locations[item.id]
+		var matches:bool=known.asset==item.asset and world.distance_m(lat,lon,known.lat,known.lon)<.05
+		if not matches:last_registration_error="Existing source identity mismatch"
+		return matches
+	if not bindings.has(item.asset):
+		last_registration_error="No verified canonical stock mapping for species";return false
+	var view=world.render_snapshot();view.set_anchor(lat,lon)
+	for z in range(-1,1):
+		for x in range(-1,1):
+			for row in view.natural_instances(Vector2i(x,z),180):
+				if row.id==item.id and row.asset==item.asset and row.has("lat") and world.distance_m(lat,lon,row.lat,row.lon)<.05:
+					if ecology.register_plant(row,true):return true
+					last_registration_error=ecology.last_registration_error
+					return false
+	last_registration_error="Selected source does not match deterministic procedural identity"
+	return false
+
+func gather(command:Dictionary,actor_lat:float,actor_lon:float,era:String,permitted:bool=false)->Dictionary:
+	if not permitted:return _failure("Explicit gathering access is required")
+	if command.get("api")!=API_VERSION or command.get("action")!="gather_plant" or not command.get("request_id") is String or not _request_ok(command.request_id) or not command.get("source_id") is String or command.get("kind") not in ["edible","wood","seed"]:return _failure("Invalid gathering command")
+	var quantity=command.get("quantity")
+	if typeof(quantity) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(quantity)) or float(quantity)!=floorf(float(quantity)) or quantity<1 or quantity>1000000:return _failure("Invalid requested stock units")
+	var id:String=command.request_id
+	if receipts.has(id):
+		var old:Dictionary=receipts[id]
+		if old.source_id!=command.source_id or old.kind!=command.kind or old.units!=int(quantity):return _failure("Conflicting replay request")
+		var replay:=old.duplicate(true);replay.ok=true;replay.replayed=true
+		return replay
+	if receipts.size()>=MAX_RECEIPTS:return _failure("Gathering receipt limit reached")
+	var q:=quote(command.source_id,command.kind,actor_lat,actor_lon,era,true)
+	if not q.ready:return _failure(q.reason)
+	if quantity>q.available or (q.whole and quantity!=q.source_stock):return _failure("Requested units exceed stock or require complete tree harvest")
+	var receipt_id:=_receipt_id(id)
+	if not production.can_credit_external(q.resource_id,int(quantity),receipt_id):return _failure("Unavailable destination receipt or capacity")
+	var transferred:int=plants.transfer_stock(command.source_id,command.kind,int(quantity),func(amount:int)->bool:
+		return production.credit_external(q.resource_id,amount,receipt_id))
+	if transferred!=int(quantity):return _failure("Stock transfer declined; source unchanged")
+	if command.kind=="wood":ecology.wood_harvested+=transferred
+	var record:Dictionary={"request_id":id,"receipt_id":receipt_id,"source_id":command.source_id,"asset":q.asset,"generation":int(q.generation),"kind":command.kind,"resource_id":q.resource_id,"units":transferred,"ecology_tick":int(ecology.tick),"production_hour":int(production.clock)}
+	receipts[id]=record
+	var result:=record.duplicate(true);result.ok=true;result.replayed=false
+	return result
+
+func snapshot()->Dictionary:
+	return {"schema":SCHEMA,"api":API_VERSION,"seed":str(world.world_seed) if world!=null else "","binding_digest":binding_digest,"receipts":receipts.duplicate(true)}
+
+func _whole(x:Variant,lo:int,hi:int)->bool:
+	return typeof(x) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(x)) and float(x)==floorf(float(x)) and float(x)>=lo and float(x)<=hi
+
+func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionary)->bool:
+	# Pure preflight for root's one-envelope save, before any owner mutation.
+	if not valid or data.get("schema")!=SCHEMA or data.get("api")!=API_VERSION or data.get("seed")!=str(world.world_seed) or data.get("binding_digest")!=binding_digest or not data.get("receipts") is Dictionary:return false
+	if data.receipts.size()>MAX_RECEIPTS or not stock_save.get("external") is Dictionary or not life_save.get("plant_locations") is Dictionary or not life_save.get("plants") is Dictionary or not life_save.plants.get("plants") is Dictionary:return false
+	var total_wood:=0;var seen:Dictionary={};var wood_generations:Dictionary={}
+	for id in data.receipts:
+		var r=data.receipts[id]
+		if not id is String or not _request_ok(id) or not r is Dictionary or r.get("request_id")!=id or r.get("receipt_id")!=_receipt_id(id):return false
+		if not r.get("source_id") is String or not life_save.plant_locations.has(r.source_id) or not life_save.plants.plants.has(r.source_id):return false
+		if not r.source_id.begins_with("PLANT:"+str(world.world_seed)+":"):return false
+		var parts:Array=r.source_id.split(":")
+		if parts.size()!=4:return false
+		if not bool(life_save.get("test_mode",false)) and (not str(parts[2]).is_valid_int() or not str(parts[3]).is_valid_int()):return false
+		var loc:Dictionary=life_save.plant_locations[r.source_id];var state:Dictionary=life_save.plants.plants[r.source_id]
+		if typeof(loc.get("lat")) not in [TYPE_INT,TYPE_FLOAT] or typeof(loc.get("lon")) not in [TYPE_INT,TYPE_FLOAT] or not _position_ok(float(loc.lat),float(loc.lon)):return false
+		if r.get("asset")!=loc.get("asset") or r.asset!=state.get("asset") or not bindings.has(r.asset):return false
+		if r.get("kind") not in ["edible","wood","seed"] or not bindings[r.asset].lanes.has(r.kind) or r.get("resource_id")!=bindings[r.asset].lanes[r.kind]:return false
+		if not _whole(r.get("generation"),0,int(state.get("generation",-1))) or not _whole(r.get("units"),1,1000000) or not _whole(r.get("ecology_tick"),0,int(life_save.get("tick",-1))) or not _whole(r.get("production_hour"),0,int(stock_save.get("clock",-1))):return false
+		var profile:Dictionary=plants.profiles[r.asset]
+		if r.kind=="edible" and int(r.units)>int(profile.edible_capacity):return false
+		if r.kind=="seed" and int(r.units)>plants.MAX_SEEDS:return false
+		if r.kind=="wood":
+			if int(r.units)!=int(profile.wood_capacity):return false
+			var source_generation:String=r.source_id+":"+str(int(r.generation))
+			if wood_generations.has(source_generation):return false
+			wood_generations[source_generation]=true
+		if not stock_save.external.has(r.receipt_id) or seen.has(r.receipt_id):return false
+		var receipt:Dictionary=stock_save.external[r.receipt_id]
+		if receipt.get("resource")!=r.resource_id or receipt.get("quantity")!=r.units or receipt.get("hour")!=r.production_hour:return false
+		seen[r.receipt_id]=true
+		if r.kind=="wood":total_wood+=int(r.units)
+	for ext in stock_save.external:
+		if str(ext).begins_with("gather:") and not seen.has(ext):return false
+	# Prior visual-only timber cut counters may coexist; they cannot be below
+	# authoritative accepted player receipts. Full biological historical yield
+	# replay is not reconstructible from current regenerated stock alone.
+	return total_wood<=int(life_save.get("wood_harvested",-1))
+
+func restore(data:Dictionary)->bool:
+	if not validate_snapshot(data,production.snapshot(),ecology.snapshot()):return false
+	var next:Dictionary=data.receipts.duplicate(true)
+	for id in next:
+		for key in ["generation","units","ecology_tick","production_hour"]:next[id][key]=int(next[id][key])
+	receipts=next
+	return true

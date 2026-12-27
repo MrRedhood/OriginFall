@@ -1,0 +1,6 @@
+[
+ {"id":"APE-000046","name":"Fictional Aetherstone specimen stock","old_id":"aetherstone","source_name":"Aetherstone","source":"docs/resource_catalog_cumulative_001_004.md","use":"Exact canonical fictional input to Voidglass recipe; illustrative rare mineral stock only, no new resource properties"},
+ {"id":"APE-000047","name":"Fictional Lumicrystal cluster stock","old_id":"lumicrystal","source_name":"Lumicrystal","source":"docs/resource_catalog_cumulative_001_004.md","use":"Exact canonical fictional input to Voidglass recipe; illustrative rare crystal stock only, no actual light emission or physical properties claimed"},
+ {"id":"APE-000048","name":"Fictional Frostbloom fibre harvest stock","old_id":"frostbloom_fiber","source_name":"Frostbloom fiber","source":"docs/resource_catalog_cumulative_001_004.md","use":"Exact canonical fictional input to Xenofiber recipe; illustrative harvested fibre bundle only, no new species biology or material traits"},
+ {"id":"APE-000049","name":"Fictional Echomoss harvest stock","old_id":"echomoss","source_name":"Echomoss","source":"docs/resource_catalog_cumulative_001_004.md","use":"Exact canonical fictional input to Xenofiber recipe; illustrative harvested moss-like stock only, no new species biology or resource properties"}
+]

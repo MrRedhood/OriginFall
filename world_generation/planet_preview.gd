@@ -1,12 +1,53 @@
 extends Node3D
+signal world_return
+signal world_saved(seed:int,game_day:int)
+var requested_start_seed:=0
+var requested_restore:=false
+var menu_managed:=false
+var menu_button:Button
+var leave_dialog:ConfirmationDialog
+var clock_picker:OptionButton
+var local_clock_label:Label
+
+func set_requested_world(seed:int,restore:bool)->void:
+	# Controller configures this before adding the scene to the tree.
+	if is_inside_tree():return
+	requested_start_seed=seed;requested_restore=restore;menu_managed=true
 ## Development-only interactive world inspection, not game implementation.
 const World=preload("res://planet_world.gd")
 const Living=preload("res://game/scripts/living_world.gd")
 const Motion=preload("res://vegetation_motion.gd")
+const Solar=preload("res://game/scripts/solar_presentation.gd")
+var sun_light:DirectionalLight3D
+var sky_environment:Environment
+var last_solar_tick:=-1
+var last_solar_target:=Vector3(INF,INF,INF)
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
 const Pick=preload("res://game/scripts/asset_pick.gd")
 const ProductionCatalog=preload("res://production_catalog.gd")
+const IndependentSession=preload("res://game/scripts/independent_session.gd")
+const ConstructionPanel=preload("res://game/scripts/construction_panel.gd")
+const BuildingPresenter=preload("res://game/scripts/building_presenter.gd")
+const RecipeBook=preload("res://game/scripts/recipe_book_panel.gd")
+const GatherPanel=preload("res://game/scripts/nearby_gather_panel.gd")
+var gather_panel
+var pending_discovery:=false
+var pending_loose:=""
+var recipe_book
+var workshop
+var construction_panel
+var building_presenter
+var workshop_status:Label
+var workshop_button:Button
+var workshop_save:=""
+var pending_gather:Dictionary={}
+var selected_natural_id:=""
+var workshop_dirty:=true
+var workshop_view_wait:=false
+var workshop_last_day:=-1
+var ui_root:Control
+
 var profile_catalog
 var profile_panel
 var pointer_start:=Vector2.ZERO
@@ -65,11 +106,11 @@ func _ready()->void:
 	water_material.vertex_color_use_as_albedo=true
 	water_material.roughness=0.24
 	water_material.cull_mode=BaseMaterial3D.CULL_DISABLED
-	var sun:=DirectionalLight3D.new()
-	sun.rotation_degrees=Vector3(-42,-36,0);sun.light_energy=1.15
-	add_child(sun)
+	sun_light=DirectionalLight3D.new()
+	sun_light.rotation_degrees=Vector3(-42,-36,0);sun_light.light_energy=1.15
+	add_child(sun_light)
 	var env:=WorldEnvironment.new()
-	env.environment=Environment.new()
+	env.environment=Environment.new();sky_environment=env.environment
 	env.environment.background_mode=Environment.BG_COLOR
 	env.environment.background_color=Color("#a1c3d1")
 	env.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
@@ -80,26 +121,68 @@ func _ready()->void:
 	camera.near=0.5;camera.far=2500.0;camera.fov=52
 	add_child(camera);camera.current=true
 	var layer:=CanvasLayer.new();add_child(layer)
-	var root:=Control.new();root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.mouse_filter=Control.MOUSE_FILTER_IGNORE;layer.add_child(root)
-	living=Living.new();add_child(living);living.vegetation_changed.connect(_vegetation_changed)
+	var root:=Control.new();root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.mouse_filter=Control.MOUSE_FILTER_IGNORE;layer.add_child(root);ui_root=root
+	living=Living.new();add_child(living);living.vegetation_changed.connect(_vegetation_changed);living.calendar_gate=_calendar_gate
 	profile_catalog=Profiles.new(ProductionCatalog.new())
+	building_presenter=BuildingPresenter.new();add_child(building_presenter)
+	construction_panel=ConstructionPanel.new();root.add_child(construction_panel)
+	construction_panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	construction_panel.offset_left=-390;construction_panel.offset_right=-12;construction_panel.offset_top=142;construction_panel.offset_bottom=-12
+	construction_panel.hide()
+	_setup_workshop()
+	workshop_button=Button.new();workshop_button.text="Build & craft";workshop_button.position=Vector2(18,144);workshop_button.custom_minimum_size=Vector2(125,40);root.add_child(workshop_button);workshop_button.pressed.connect(_toggle_workshop)
+	workshop_status=Label.new();workshop_status.position=Vector2(445,153);workshop_status.add_theme_color_override("font_outline_color",Color("#17282b"));workshop_status.add_theme_constant_override("outline_size",5);root.add_child(workshop_status)
+	recipe_book=RecipeBook.new();root.add_child(recipe_book)
+	recipe_book.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	recipe_book.offset_left=-430;recipe_book.offset_right=-12;recipe_book.offset_top=142;recipe_book.offset_bottom=-12
+	recipe_book.bind(profile_catalog.production_catalog)
+	var guide:=Button.new();guide.text="Recipe guide";guide.position=Vector2(158,144);guide.custom_minimum_size=Vector2(125,40);root.add_child(guide);guide.pressed.connect(_toggle_recipe_book)
+	gather_panel=GatherPanel.new();root.add_child(gather_panel)
+	gather_panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	gather_panel.offset_left=-420;gather_panel.offset_right=-12;gather_panel.offset_top=142;gather_panel.offset_bottom=-12
+	gather_panel.collect_requested.connect(func(id):pending_loose=id)
+	gather_panel.refresh_requested.connect(func():pending_discovery=true)
+	var nearby:=Button.new();nearby.text="Gather nearby";nearby.position=Vector2(298,144);nearby.custom_minimum_size=Vector2(137,40);root.add_child(nearby);nearby.pressed.connect(func():pending_discovery=true;living.message="Discovering reachable sources")
 	profile_panel=ProfilePanel.new();root.add_child(profile_panel)
 	var vb=JSON.parse_string(FileAccess.get_file_as_string("res://data/vegetation_motion_bindings.json"))
 	if vb is Dictionary:vegetation_bindings=vb
 	label=Label.new();label.position=Vector2(18,12);label.add_theme_font_size_override("font_size",18);label.add_theme_color_override("font_color",Color.WHITE);label.add_theme_color_override("font_outline_color",Color("#17282b"));label.add_theme_constant_override("outline_size",6);root.add_child(label)
 	var globe:=Button.new();globe.text="Planet map";globe.position=Vector2(18,76);root.add_child(globe);globe.pressed.connect(_toggle_map)
 	new_button=Button.new();new_button.text="New planet";new_button.position=Vector2(284,76);root.add_child(new_button);new_button.pressed.connect(_start_new)
-	var seasons:=Button.new();seasons.text="Next season";seasons.position=Vector2(148,76);root.add_child(seasons);seasons.pressed.connect(_season)
-	var cut:=Button.new();cut.text="Cut tree";cut.position=Vector2(405,76);root.add_child(cut);cut.pressed.connect(func():living.cut_nearest())
-	var save_life:=Button.new();save_life.text="Save life";save_life.position=Vector2(505,76);root.add_child(save_life);save_life.pressed.connect(func():living.request_save())
-	var restore_life:=Button.new();restore_life.text="Load life";restore_life.position=Vector2(605,76);root.add_child(restore_life);restore_life.pressed.connect(func():living.request_restore())
+	new_button.visible=not menu_managed
+	var seasons:=Button.new();seasons.text="+91 days";seasons.position=Vector2(148,76);root.add_child(seasons);seasons.pressed.connect(_season)
+	var cut:=Button.new();cut.text="Cut tree";cut.position=Vector2(405,76);root.add_child(cut);cut.pressed.connect(_queue_nearest_tree)
+	var save_life:=Button.new();save_life.text="Save world";save_life.position=Vector2(505,76);root.add_child(save_life);save_life.pressed.connect(func():workshop_save="save")
+	var restore_life:=Button.new();restore_life.text="Load world";restore_life.position=Vector2(605,76);root.add_child(restore_life);restore_life.pressed.connect(func():workshop_save="restore")
 	var days:=Button.new();days.text="+30 days";days.position=Vector2(710,76);root.add_child(days);days.pressed.connect(func():living.request_days(30))
 	var year:=Button.new();year.text="+1 year";year.position=Vector2(825,76);root.add_child(year);year.pressed.connect(func():living.request_days(365))
 	life_label=Label.new();life_label.position=Vector2(18,112);life_label.add_theme_color_override("font_outline_color",Color("#17282b"));life_label.add_theme_constant_override("outline_size",5);root.add_child(life_label)
+	if menu_managed:
+		menu_button=Button.new();menu_button.text="Menu";menu_button.position=Vector2(884,12);menu_button.custom_minimum_size=Vector2(60,42);root.add_child(menu_button)
+		leave_dialog=ConfirmationDialog.new();leave_dialog.title="Return to menu?";leave_dialog.dialog_text="Unsaved progress will be lost. Save world before leaving if you want to keep the current state.";root.add_child(leave_dialog)
+		menu_button.pressed.connect(func():
+			if worker==null and living.focus_job==null:leave_dialog.popup_centered())
+		leave_dialog.confirmed.connect(func():
+			if worker==null:world_return.emit())
+	var clock_bar:=HBoxContainer.new();clock_bar.position=Vector2(18,548);clock_bar.add_theme_constant_override("separation",8);root.add_child(clock_bar)
+	clock_picker=OptionButton.new();clock_picker.custom_minimum_size=Vector2(128,42)
+	for speed in ["Paused","1×","8×","30×","120×"]:clock_picker.add_item(speed)
+	clock_picker.select(2);clock_bar.add_child(clock_picker)
+	clock_picker.item_selected.connect(func(i):living.game_speed=[0.0,1.0,8.0,30.0,120.0][i])
+	local_clock_label=Label.new();local_clock_label.add_theme_color_override("font_outline_color",Color("#17282b"));local_clock_label.add_theme_constant_override("outline_size",5);clock_bar.add_child(local_clock_label)
 	map=TextureRect.new();map.texture=ImageTexture.create_from_image(world.environment_map_image());map.position=Vector2(12,145);map.size=Vector2(760,380);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://data/natural_asset_bindings.json"))
 	for row in data:binds[row.id]=row.path.get_file()
 	binds["PRS-000117"]="Gravemica_Cave_Exterior.glb"
+	if requested_start_seed!=0 and requested_start_seed!=world.world_seed:
+		generation_seed=requested_start_seed
+		new_button.disabled=true;label.text="Generating saved/new 10 trillion km² planet offline…"
+		worker=Thread.new();worker.start(_generate.bind(generation_seed))
+	else:
+		_initial_focus()
+		if requested_restore:workshop_save="restore";requested_restore=false
+
+func _initial_focus()->void:
 	# Deterministically choose an actual eligible wooded habitat, not merely a
 	# macro biome label. This gives the living preview an honest tree fixture.
 	var found:=false
@@ -120,6 +203,9 @@ func _ready()->void:
 func _toggle_map()->void:
 	map_open=not map_open;map.visible=map_open
 	if map_open and profile_panel!=null:profile_panel.close_profile()
+	if map_open and construction_panel!=null:construction_panel.hide()
+	if map_open and recipe_book!=null:recipe_book.hide()
+	if map_open and gather_panel!=null:gather_panel.hide()
 
 func _map_click(event:InputEvent)->void:
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
@@ -128,11 +214,12 @@ func _map_click(event:InputEvent)->void:
 		_toggle_map()
 
 func _season()->void:
-	day=(day+91)%365
-	_jump(world.anchor_lat,world.anchor_lon)
+	if living!=null:living.request_days(91)
 
 func _jump(lat:float,lon:float)->void:
 	stream_revision+=1
+	last_solar_tick=-1
+	workshop_dirty=true
 	if profile_panel!=null:profile_panel.close_profile()
 	for node in chunks.values():node.queue_free()
 	chunks.clear();pending.clear();decoration_queue.clear();chunk_natural.clear();plant_chunks.clear();dirty_chunks.clear();falling_nodes.clear()
@@ -168,18 +255,41 @@ func _schedule()->void:
 	for key in needed:
 		if not chunks.has(key) and not (chunk_worker!=null and job_revision==stream_revision and key==job_cell):pending.append(key)
 	pending.sort_custom(func(a,b):return a.distance_squared_to(c)<b.distance_squared_to(c))
+	workshop_dirty=true
 	if living!=null:
 		var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
 		living.focus(world,ll[0],ll[1])
 
+func _update_solar()->void:
+	if living==null or living.ecology==null or living.focus_job!=null or sun_light==null:return
+	var tick:int=living.ecology.tick
+	if last_solar_tick>=0 and abs(tick-last_solar_tick)<24 and last_solar_target.distance_to(target)<8:return
+	last_solar_tick=tick;last_solar_target=target
+	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+	var sky:=Solar.state(ll[0],ll[1],tick,living.climate)
+	day=int(sky.day)
+	var light_position:Vector3=sky.direction*1000.0
+	var axis:=Vector3.FORWARD if absf(sky.direction.y)>.99 else Vector3.UP
+	sun_light.look_at_from_position(light_position,Vector3.ZERO,axis)
+	sun_light.light_energy=float(sky.sun_energy);sun_light.light_color=sky.sun_color
+	sky_environment.background_color=sky.sky
+	sky_environment.ambient_light_energy=float(sky.ambient_energy)
+	if local_clock_label!=null:
+		var hh:=floori(float(sky.local_hour));var mm:=floori((float(sky.local_hour)-hh)*60)
+		local_clock_label.text="%02d:%02d local • game day %d"%[hh,mm,tick/21600]
+	_update_camera()
+
 func _process(_delta:float)->void:
+	_update_solar()
 	if living!=null and life_label!=null:life_label.text=living.status_text()
+	_process_workshop()
 	_update_vegetation_motion()
 	if worker!=null:
 		if not worker.is_alive():
 			var generated=worker.wait_to_finish();worker=null;new_button.disabled=false
 			if generated!=null:
-				world=generated;map.texture=ImageTexture.create_from_image(world.environment_map_image());_jump(0.18,0.4)
+				world=generated;_setup_workshop();map.texture=ImageTexture.create_from_image(world.environment_map_image());_initial_focus()
+				if requested_restore:workshop_save="restore";requested_restore=false
 			else:label.text="Generation did not meet feature quotas. Try another seed."
 		return
 	_process_dirty_vegetation()
@@ -360,7 +470,7 @@ func _inspect_candidates()->Array:
 				var item:Dictionary=items[i]
 				candidates.append({"id":item.id,"asset":item.asset,"kind":"natural","bounds":mm.mesh.get_aabb(),"transform":xf})
 	if living!=null and living.presenter!=null:candidates.append_array(living.presenter.inspection_candidates())
-	if has_method("construction_inspection_candidates"):candidates.append_array(call("construction_inspection_candidates"))
+	candidates.append_array(construction_inspection_candidates())
 	return candidates
 
 func inspect_screen(pos:Vector2)->Dictionary:
@@ -376,6 +486,9 @@ func inspect_screen(pos:Vector2)->Dictionary:
 			if actor.get("represented_count",1)>1:observed["Visible group represents"]=int(actor.represented_count)
 			break
 		if profile_catalog.definition(asset).is_empty():asset=str(hit.get("adult",asset))
+	elif hit.kind=="building" and workshop!=null:
+		var state:Dictionary=workshop.construction.progress(hit.id)
+		observed={"Construction status":state.get("status","unknown"),"Current stage":state.get("stage_name",""),"Labor":"%d / %d"%[int(state.get("labor_done",0)),int(state.get("labor_total",0))],"Condition":"%.1f%%"%float(state.get("condition_percent",0))}
 	elif hit.kind=="natural":
 		observed["World object"]="Observed exterior at current location"
 		if living!=null and living.focus_job==null and living.plants!=null:
@@ -391,7 +504,10 @@ func _tap_profile(pos:Vector2)->void:
 	if Time.get_ticks_msec()-last_pick_ms<100:return
 	last_pick_ms=Time.get_ticks_msec()
 	var selected:=inspect_screen(pos)
-	if not selected.is_empty():profile_panel.open_profile(selected)
+	if not selected.is_empty():
+		construction_panel.hide();recipe_book.hide();gather_panel.hide()
+		selected_natural_id=str(selected.get("instance_id",""))
+		profile_panel.open_profile(selected,_gather_actions(selected),_queue_selected_gather)
 
 func _unhandled_input(e:InputEvent)->void:
 	if map_open:return
@@ -432,8 +548,153 @@ func _unhandled_input(e:InputEvent)->void:
 	target.y=world.local_sample(target.x,target.z,day).height-world.anchor_height
 	_update_camera();_schedule()
 
+func _setup_workshop()->void:
+	workshop=IndependentSession.new()
+	if not workshop.configure(world,profile_catalog.production_catalog):return
+	building_presenter.bind(world,workshop.construction)
+	construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
+	workshop_dirty=true;workshop_last_day=-1;workshop_save="";pending_gather={};selected_natural_id="";pending_discovery=false;pending_loose=""
+
+func _workshop_context()->Dictionary:
+	if workshop==null or not workshop.ready:return {}
+	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+	return workshop.context(ll[0],ll[1])
+
+func _calendar_gate(game_day:int)->bool:
+	return workshop==null or not workshop.ready or workshop.synchronized(game_day)
+
+func _current_game_day()->int:
+	if living==null or living.ecology==null:return 0
+	return int(living.ecology.tick)/21600
+
+func _workshop_command(cmd:Dictionary)->Dictionary:
+	if living==null or living.focus_job!=null or not living.ready_for_life or workshop==null:return {"ok":false,"reason":"World is preparing"}
+	var result:Dictionary=workshop.command(cmd,_current_game_day())
+	workshop_dirty=true
+	return result
+
+func _toggle_recipe_book()->void:
+	if recipe_book==null:return
+	if gather_panel!=null:gather_panel.hide()
+	if profile_panel!=null:profile_panel.close_profile()
+	construction_panel.hide()
+	recipe_book.visible=not recipe_book.visible
+
+func _toggle_workshop()->void:
+	if workshop==null or not workshop.ready:return
+	if recipe_book!=null:recipe_book.hide()
+	if gather_panel!=null:gather_panel.hide()
+	if profile_panel!=null:profile_panel.close_profile()
+	construction_panel.visible=not construction_panel.visible
+	if construction_panel.visible:construction_panel.refresh()
+
+func _process_workshop()->void:
+	if workshop==null or not workshop.ready or living==null or living.ecology==null or living.focus_job!=null or living.world!=world:return
+	var d:=_current_game_day()
+	workshop.ensure_gathering(living.ecology)
+	var old:int=workshop.construction.current_day()
+	if not workshop.synchronized(d):
+		var result:Dictionary=workshop.advance(d,48)
+		if not result.ok and workshop_status!=null:workshop_status.text="Workshop blocked: "+str(result.get("reason",""))
+	if workshop.construction.current_day()!=old:workshop_dirty=true
+	if workshop_dirty or workshop_view_wait:
+		var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+		var r:Dictionary=building_presenter.refresh(ll[0],ll[1])
+		workshop_view_wait=int(r.get("unresolved",0))>0
+		workshop_dirty=false
+		if construction_panel.visible:construction_panel.refresh()
+	if workshop_status!=null and workshop.last_error.is_empty():
+		workshop_status.text="Manual workshop  •  Day %d  •  %d buildings"%[workshop.construction.current_day(),workshop.construction.list_instances().size()]
+	if not pending_gather.is_empty() and living._at_boundary() and workshop.synchronized(d):
+		var request:=pending_gather;pending_gather={}
+		var c:=_workshop_context()
+		var result:Dictionary=workshop.gather_plant(living.ecology,request.item,request.kind,c.lat,c.lon)
+		if result.ok:
+			living.accept_gather_visual(result.source_id,result.asset,result.kind)
+			living.message="Recovered %d %s stock units"%[int(result.units),workshop.production.resource(result.resource_id).get("name",result.resource_id)]
+			workshop_dirty=true
+		else:living.message="Gathering blocked: "+str(result.get("error","Unknown blocker"))
+		if profile_panel.visible:profile_panel.close_profile()
+	if pending_loose!="" and living._at_boundary() and workshop.synchronized(d):
+		var source:=pending_loose;pending_loose=""
+		var context:=_workshop_context()
+		var result:Dictionary=workshop.gather_loose(source,context.lat,context.lon,d)
+		living.message="Collected %d units of %s"%[int(result.get("units",0)),str(result.get("resource_id",""))] if result.ok else "Gathering blocked: "+str(result.get("error",""))
+		pending_discovery=true;workshop_dirty=true
+	if pending_discovery and living._at_boundary() and workshop.synchronized(d) and workshop.loose!=null:
+		pending_discovery=false
+		var context:=_workshop_context()
+		var found:Array=workshop.loose.discover(context.lat,context.lon,IndependentSession.ERA,true)
+		profile_panel.close_profile();recipe_book.hide();construction_panel.hide()
+		gather_panel.show_sources(found,workshop.catalog)
+	if workshop_save!="" and living._at_boundary() and workshop.synchronized(d):
+		var path:="user://originfall_world_%s.json"%world.world_seed
+		var op:=workshop_save;workshop_save=""
+		if op=="save":
+			var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+			var saved:bool=workshop.save(living.ecology,path,{"lat":ll[0],"lon":ll[1],"zoom":zoom})
+			living.message="World saved" if saved else "World save failed"
+			if saved:world_saved.emit(world.world_seed,d)
+		else:
+			var restored:Dictionary=workshop.restore_file(path)
+			if restored.is_empty():living.message="No compatible world save"
+			elif living.apply_independent_restore(restored):
+				building_presenter.bind(world,workshop.construction)
+				construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
+				workshop_dirty=true
+				var view:Dictionary=restored.get("view",{})
+				if not view.is_empty():zoom=float(view.zoom);_jump(float(view.lat),float(view.lon))
+
+func _natural_candidate(id:String)->Dictionary:
+	if not plant_chunks.has(id):return {}
+	for row in chunk_natural.get(plant_chunks[id],[]):
+		if row.id==id:return row.duplicate(true)
+	return {}
+
+func _gather_actions(profile:Dictionary)->Array:
+	var result:Array=[]
+	var id:String=profile.get("instance_id","")
+	if not id.begins_with("PLANT:") or workshop==null or workshop.gathering==null:return result
+	var item:=_natural_candidate(id)
+	if item.is_empty():return result
+	var mapping:Dictionary=workshop.gathering.bindings.get(item.asset,{})
+	for kind in mapping.get("lanes",{}):
+		var rid:String=mapping.lanes[kind]
+		var name:String=workshop.production.resource(rid).get("name",rid)
+		result.append({"kind":kind,"label":("Fell for "+name) if kind=="wood" else ("Collect "+name)})
+	return result
+
+func _queue_selected_gather(kind:String)->void:
+	if not pending_gather.is_empty():return
+	var item:=_natural_candidate(selected_natural_id)
+	if item.is_empty():return
+	pending_gather={"item":item,"kind":kind}
+	living.message="Gathering request queued"
+
+func _queue_nearest_tree()->void:
+	if workshop==null or workshop.gathering==null or not pending_gather.is_empty():return
+	var context:=_workshop_context();var best:=160.0;var selected:Dictionary={}
+	for items in chunk_natural.values():
+		for row in items:
+			if not row.has("lat") or not row.has("lon") or not workshop.gathering.bindings.get(row.asset,{}).get("lanes",{}).has("wood"):continue
+			if living.vegetation_visual(row.id,row.asset).get("state")!="mature":continue
+			var dist:float=world.distance_m(context.lat,context.lon,row.lat,row.lon)
+			if dist<best:best=dist;selected=row
+	if selected.is_empty():living.message="No mapped reachable mature tree";return
+	pending_gather={"item":selected.duplicate(true),"kind":"wood"};living.message="Tree harvest queued"
+
+func construction_inspection_candidates()->Array:
+	var result:Array=[]
+	if workshop==null or not workshop.ready:return result
+	for node in building_presenter.get_children():
+		if not node is MeshInstance3D or not node.is_visible_in_tree() or node.is_queued_for_deletion() or node.mesh==null:continue
+		var row:Dictionary=workshop.construction.get_instance(str(node.name))
+		if row.is_empty():continue
+		result.append({"id":row.id,"asset":row.definition_id,"kind":"building","bounds":node.get_aabb(),"transform":node.global_transform})
+	return result
+
 func _start_new()->void:
-	if worker!=null:return
+	if worker!=null or menu_managed:return
 	generation_seed=int(Time.get_unix_time_from_system())*1000+int(randi()%1000)
 	new_button.disabled=true;label.text="Generating new 10 trillion km² planet offline…"
 	worker=Thread.new();worker.start(_generate.bind(generation_seed))
@@ -444,3 +705,16 @@ func _generate(seed:int):
 func _exit_tree()->void:
 	if worker!=null:worker.wait_to_finish()
 	if chunk_worker!=null:chunk_worker.wait_to_finish()
+	for path in pack_requests.values():
+		var status:=ResourceLoader.load_threaded_get_status(path)
+		if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS or status==ResourceLoader.THREAD_LOAD_LOADED:ResourceLoader.load_threaded_get(path)
+	pack_requests.clear()
+
+func _notification(what:int)->void:
+	if what==NOTIFICATION_WM_GO_BACK_REQUEST and menu_managed:
+		if map_open:_toggle_map()
+		elif profile_panel!=null and profile_panel.visible:profile_panel.close_profile()
+		elif construction_panel!=null and construction_panel.visible:construction_panel.hide()
+		elif recipe_book!=null and recipe_book.visible:recipe_book.hide()
+		elif gather_panel!=null and gather_panel.visible:gather_panel.hide()
+		elif is_instance_valid(leave_dialog) and worker==null:leave_dialog.popup_centered()

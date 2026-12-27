@@ -158,7 +158,7 @@
         "idle"
       ],
       "profile": "large",
-      "sha256": "1da05a208eab35f1eb21a3ec3b7a3436ba8585975b10e76c4d2659c44b9eba67",
+      "sha256": "a109bc88b9e2ac0e1fa5aad959cd9d561f28f96dca77ba0c2b02dae46044cb81",
       "yaw_offset_radians": 0,
       "clip_mapping": {
         "idle": "idle",
@@ -272,7 +272,7 @@
         "idle"
       ],
       "profile": "large",
-      "sha256": "e672c569b06c948746880e0dd66ebee2511e61b1ace656cd2e780dab6ebc04ee",
+      "sha256": "76616b277de61509c89cf4c2682807923c0f3315e50fef576ca3baa295416966",
       "yaw_offset_radians": 0,
       "clip_mapping": {
         "idle": "idle",
@@ -385,7 +385,7 @@
         "idle"
       ],
       "profile": "large",
-      "sha256": "fc275b8fcc38cf90c95950643140099d86326cf35f612c7e3b1cc5a9fefc09d1",
+      "sha256": "c70921437f739a8acb6afd1ecce24adadb9f4c3b5e1889aa4c930a916a348ca2",
       "yaw_offset_radians": 0,
       "clip_mapping": {
         "idle": "idle",
@@ -499,7 +499,7 @@
         "idle"
       ],
       "profile": "large",
-      "sha256": "8308a7bbb1e883722087ae9736fd17e3620483b6283233ae30b9ea7c49954bb8",
+      "sha256": "a36745d93c507a86c7adcf799ea9e949e9247be630cbca18be5f0a71bac31ddc",
       "yaw_offset_radians": 0,
       "clip_mapping": {
         "idle": "idle",
@@ -612,7 +612,7 @@
         "idle"
       ],
       "profile": "large",
-      "sha256": "bda34bb7ae4b2dc2c0884f8e845e9cd0303e067659ba864d7a0030cdd0a697c5",
+      "sha256": "6414ff462c5cc1815cc8e0ae0383468d7e13455f17df643db20b0f77fdfa657e",
       "yaw_offset_radians": 0,
       "clip_mapping": {
         "idle": "idle",
@@ -726,7 +726,7 @@
         "idle"
       ],
       "profile": "large",
-      "sha256": "56fffb5f15dacdfeb70971b2d7d449fcb09c81e6dab66280369611698d31d27d",
+      "sha256": "9b76dfeea6967e11c21ca2d4bfc3623be590120aba95775f2c7e61c97d73cb3b",
       "yaw_offset_radians": 0,
       "clip_mapping": {
         "idle": "idle",
@@ -1312,7 +1312,7 @@
         "walk"
       ],
       "profile": "large",
-      "sha256": "c6db571b017d7c754b240819828a40f81aaf8d87835f6aec2c29431318c03381",
+      "sha256": "c41b8297f5268a97ec9d5c8e31adb0b8a341f0f03a9d487b9b4d5c3317517188",
       "yaw_offset_radians": 0,
       "clip_mapping": {},
       "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
@@ -1423,7 +1423,7 @@
         "walk"
       ],
       "profile": "large",
-      "sha256": "57ddd911eed9de1ef7e50c54fde278417c0a587894e203eb26106153e85c28d4",
+      "sha256": "2e479e84dd871612048d10e772a067e909a5a6ecad1f195c369915eb2d36f3a4",
       "yaw_offset_radians": 0,
       "clip_mapping": {},
       "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
@@ -1534,7 +1534,7 @@
         "walk"
       ],
       "profile": "large",
-      "sha256": "11a7230b4f7bc090b7bed13d0ed0de1643a8188808869d3ae1b6c6bcf7fb195c",
+      "sha256": "aeec427b8a42afe1f0cd37de7c0d3687729455c5d3b79d00b210dfdea7d7c97a",
       "yaw_offset_radians": 0,
       "clip_mapping": {},
       "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
@@ -1645,7 +1645,7 @@
         "walk"
       ],
       "profile": "large",
-      "sha256": "19ec2f88402747ad808f0a069c8b57684de8e3bfa6c15223e7aa0c4ee5d77daf",
+      "sha256": "f443cb6ee85d4b9182f4880a454b6464bcaf9e26bbbc01541b9516e5686d72e1",
       "yaw_offset_radians": 0,
       "clip_mapping": {},
       "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
@@ -1863,7 +1863,7 @@
         "walk"
       ],
       "profile": "large",
-      "sha256": "142aef4bdedcd723b8b90e2c1a1466b269daba740989d4964c614b51fda3738f",
+      "sha256": "659ba4c4b5baa4a6ea3a05d58e6079edec4c3f6f274ab2ed81aca0ac5fb357c8",
       "yaw_offset_radians": 0,
       "clip_mapping": {},
       "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
@@ -1974,7 +1974,7 @@
         "walk"
       ],
       "profile": "large",
-      "sha256": "710149f3b76582c91fa72e6bde3cf747327eeea77475404a4ba23e6559f6e6b1",
+      "sha256": "6520fb30d59b85ff335928b5eef3ab0ec0dff611c548830660f0862ddae6a9b7",
       "yaw_offset_radians": 0,
       "clip_mapping": {},
       "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
@@ -2085,7 +2085,7 @@
         "walk"
       ],
       "profile": "large",
-      "sha256": "de50f10121a3f2a984751389864bee020d78b319f1f22e028774dbed776c52af",
+      "sha256": "4e988597d62c2b393bdc661033e583b36c11c964fd0d2a354c0a802fc620841b",
       "yaw_offset_radians": 0,
       "clip_mapping": {},
       "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",

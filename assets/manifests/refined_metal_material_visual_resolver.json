@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "counted_primary_additions": 0,
+  "material_variant_count": 12,
+  "resource_mappings": {
+    "tin_ingot": {
+      "name": "Tin ingot",
+      "resource_id": "tin_ingot",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_TIN_R0",
+        "R1": "PRS-000182_TIN_R1",
+        "R2": "PRS-000182_TIN_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Bronze Age",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "bronze_ingot": {
+      "name": "Bronze ingot",
+      "resource_id": "bronze_ingot",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_BRONZE_R0",
+        "R1": "PRS-000182_BRONZE_R1",
+        "R2": "PRS-000182_BRONZE_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Bronze Age",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "cast_bronze": {
+      "name": "Cast bronze",
+      "resource_id": "cast_bronze",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_BRONZE_R0",
+        "R1": "PRS-000182_BRONZE_R1",
+        "R2": "PRS-000182_BRONZE_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Bronze Age",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "pig_iron": {
+      "name": "Pig iron",
+      "resource_id": "pig_iron",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_PIG_IRON_R0",
+        "R1": "PRS-000182_PIG_IRON_R1",
+        "R2": "PRS-000182_PIG_IRON_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Iron Age",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "carbon_steel": {
+      "name": "Carbon steel",
+      "resource_id": "carbon_steel",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_CARBON_STEEL_R0",
+        "R1": "PRS-000182_CARBON_STEEL_R1",
+        "R2": "PRS-000182_CARBON_STEEL_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Iron Age",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "cast_iron": {
+      "name": "Cast iron",
+      "resource_id": "cast_iron",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_CAST_IRON_R0",
+        "R1": "PRS-000182_CAST_IRON_R1",
+        "R2": "PRS-000182_CAST_IRON_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Industrial",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "stainless_steel": {
+      "name": "Stainless steel",
+      "resource_id": "stainless_steel",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_STAINLESS_STEEL_R0",
+        "R1": "PRS-000182_STAINLESS_STEEL_R1",
+        "R2": "PRS-000182_STAINLESS_STEEL_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Industrial",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "tool_steel": {
+      "name": "Tool steel",
+      "resource_id": "tool_steel",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_TOOL_STEEL_R0",
+        "R1": "PRS-000182_TOOL_STEEL_R1",
+        "R2": "PRS-000182_TOOL_STEEL_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Industrial",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "aluminum_ingot": {
+      "name": "Aluminum ingot",
+      "resource_id": "aluminum_ingot",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_ALUMINUM_R0",
+        "R1": "PRS-000182_ALUMINUM_R1",
+        "R2": "PRS-000182_ALUMINUM_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Industrial",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "zinc_ingot": {
+      "name": "Zinc ingot",
+      "resource_id": "zinc_ingot",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_ZINC_R0",
+        "R1": "PRS-000182_ZINC_R1",
+        "R2": "PRS-000182_ZINC_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Industrial",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "lead_ingot": {
+      "name": "Lead ingot",
+      "resource_id": "lead_ingot",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_LEAD_R0",
+        "R1": "PRS-000182_LEAD_R1",
+        "R2": "PRS-000182_LEAD_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Industrial",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "nickel_ingot": {
+      "name": "Nickel ingot",
+      "resource_id": "nickel_ingot",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_NICKEL_R0",
+        "R1": "PRS-000182_NICKEL_R1",
+        "R2": "PRS-000182_NICKEL_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Industrial",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "brass_ingot": {
+      "name": "Brass ingot",
+      "resource_id": "brass_ingot",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_BRASS_R0",
+        "R1": "PRS-000182_BRASS_R1",
+        "R2": "PRS-000182_BRASS_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint.",
+      "canonical_era": "Industrial",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "refined_copper": {
+      "name": "Refined copper",
+      "resource_id": "refined_copper",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Legacy_Construction_Stocks_013.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_R0",
+        "R1": "PRS-000182_R1",
+        "R2": "PRS-000182_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Checked original copper exemplar, no new surface.",
+      "canonical_era": "Copper Age",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "copper_ingot": {
+      "name": "Copper ingot",
+      "resource_id": "copper_ingot",
+      "canonical_primary_id": "PRS-000182",
+      "runtime_glb": "assets/runtime/resources/Legacy_Construction_Stocks_013.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_R0",
+        "R1": "PRS-000182_R1",
+        "R2": "PRS-000182_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Checked original copper exemplar, no new surface.",
+      "canonical_era": "Copper Age",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "wrought_iron": {
+      "name": "Wrought iron",
+      "resource_id": "wrought_iron",
+      "canonical_primary_id": "PRS-000183",
+      "runtime_glb": "assets/runtime/resources/Legacy_Construction_Stocks_013.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000183_R0",
+        "R1": "PRS-000183_R1",
+        "R2": "PRS-000183_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Checked wrought iron bar stock, not cast ingot substitution.",
+      "canonical_era": "Iron Age",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    },
+    "titanium_sponge": {
+      "name": "Titanium sponge",
+      "resource_id": "titanium_sponge",
+      "canonical_primary_id": "PRS-000184",
+      "runtime_glb": "assets/runtime/resources/Legacy_Construction_Stocks_013.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000184_R0",
+        "R1": "PRS-000184_R1",
+        "R2": "PRS-000184_R2"
+      },
+      "counted_as_new_primary": false,
+      "status": "Checked titanium sponge stock, not cast ingot substitution.",
+      "canonical_era": "Industrial",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md"
+    }
+  },
+  "unresolved": {
+    "tungsten_carbide": "Not represented as an ingot: carbide is not equivalent to cast metal ingot. Retain explicit unresolved visual until appropriate compact or tooling-stock art is verified."
+  },
+  "resolver_contract": "Resolve exact canonical resource_id first, then select appropriate runtime_nodes tier from mapped runtime_glb. Keep independent resource identity even when geometry or material representation is shared. Never substitute copper tint for mapped alternate metal. Unknown IDs stay unresolved; do not silently fallback. Load only selected tier, not all variants."
+}

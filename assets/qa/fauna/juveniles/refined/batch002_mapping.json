@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "JUV-FAU-000003",
+    "variant_id": "JUV-FAU-000003",
+    "adult_id": "FAU-000003",
+    "species_id": "FAU-000003",
+    "name": "African lion cub",
+    "repository_path": "assets/runtime/fauna/juveniles/African_Lion_juvenile.glb",
+    "path": "res://assets/runtime/fauna/juveniles/African_Lion_juvenile.glb",
+    "mesh": "JUV-FAU-000003_R0",
+    "lods": [
+      "JUV-FAU-000003_R0",
+      "JUV-FAU-000003_R1"
+    ],
+    "rig": "JUV-FAU-000003_RIG",
+    "native_clips": [
+      "alert",
+      "drink",
+      "groom",
+      "idle",
+      "rest",
+      "rise",
+      "run",
+      "social_rub",
+      "trot",
+      "walk"
+    ],
+    "clip_mapping": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": "run",
+      "flee": "run",
+      "drink": "drink",
+      "rest": "rest",
+      "alert": "alert",
+      "social": "social_rub"
+    },
+    "bone_count": 23,
+    "bones": [
+      "root",
+      "pelvis",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "earL",
+      "earR",
+      "frontLUpper",
+      "frontLLower",
+      "frontLPaw",
+      "frontRUpper",
+      "frontRLower",
+      "frontRPaw",
+      "hindLUpper",
+      "hindLLower",
+      "hindLPaw",
+      "hindRUpper",
+      "hindRLower",
+      "hindRPaw",
+      "tail0",
+      "tail1",
+      "tail2"
+    ],
+    "sha256": "76616b277de61509c89cf4c2682807923c0f3315e50fef576ca3baa295416966",
+    "blend_path": "assets/blender/fauna/juveniles/refined/African_Lion_juvenile_REFINED.blend",
+    "blend_sha256": "607c3fa5267072cd190e28b2b832150e367cca5602595973eb0ca7be8eab41e7",
+    "adult_sha256": "7f2b060fa5060da926cc3847c2a58211731559aa678c07e64184ef351480c17a",
+    "triangle_counts": {
+      "R0": 2850,
+      "R1": 326,
+      "HQ": 5772
+    },
+    "juvenile_height": 0.5356022715568542,
+    "age_scale_baked": true,
+    "qa_status": "verified",
+    "godot_motion": {
+      "alert": {
+        "moved_bones": 8,
+        "duration": 3.04166674613953
+      },
+      "drink": {
+        "moved_bones": 20,
+        "duration": 3.04166674613953
+      },
+      "groom": {
+        "moved_bones": 20,
+        "duration": 3.04166674613953
+      },
+      "idle": {
+        "moved_bones": 6,
+        "duration": 3.04166674613953
+      },
+      "rest": {
+        "moved_bones": 19,
+        "duration": 3.04166674613953
+      },
+      "rise": {
+        "moved_bones": 19,
+        "duration": 3.04166674613953
+      },
+      "run": {
+        "moved_bones": 20,
+        "duration": 1.04166662693024
+      },
+      "social_rub": {
+        "moved_bones": 8,
+        "duration": 3.04166674613953
+      },
+      "trot": {
+        "moved_bones": 20,
+        "duration": 1.375
+      },
+      "walk": {
+        "moved_bones": 20,
+        "duration": 2.04166674613953
+      }
+    },
+    "pose_checks": {
+      "variant_id": "JUV-FAU-000003",
+      "edge_threshold_m": 0.0026780113577842715,
+      "clips": {
+        "alert": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.2099,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0134
+        },
+        "drink": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.2795,
+          "edge_observations_gt2": 4,
+          "max_abs_floor_m": 0.0097
+        },
+        "groom": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.8596,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0114
+        },
+        "idle": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.043,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0134
+        },
+        "rest": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.281,
+          "edge_observations_gt2": 2,
+          "max_abs_floor_m": 0.0054
+        },
+        "rise": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.2594,
+          "edge_observations_gt2": 2,
+          "max_abs_floor_m": 0.005
+        },
+        "run": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.1766,
+          "edge_observations_gt2": 3,
+          "max_abs_floor_m": 0.0094
+        },
+        "social_rub": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.3459,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0134
+        },
+        "trot": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.1659,
+          "edge_observations_gt2": 4,
+          "max_abs_floor_m": 0.0105
+        },
+        "walk": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.2628,
+          "edge_observations_gt2": 2,
+          "max_abs_floor_m": 0.013
+        }
+      }
+    },
+    "hq_mesh": "JUV-FAU-000003_HQ",
+    "hq_repository_path": "assets/runtime/fauna/juveniles/African_Lion_juvenile_HQ.glb",
+    "hq_path": "res://assets/runtime/fauna/juveniles/African_Lion_juvenile_HQ.glb",
+    "hq_sha256": "32e7a92c9c6e380be17ac88bf2fad3b30980694a784c225a9f65450e24f49bad",
+    "resident_rgba8_mobile_bytes": 5242880,
+    "resident_rgba8_hq_bytes": 8388608,
+    "rest_shape_repair": {},
+    "skin_repair": {
+      "before_count": 400,
+      "after_count": 28,
+      "max_before": 3.2764,
+      "max_after": 2.5969
+    },
+    "physical_android": "unverified"
+  },
+  {
+    "id": "JUV-FAU-000004",
+    "variant_id": "JUV-FAU-000004",
+    "adult_id": "FAU-000004",
+    "species_id": "FAU-000004",
+    "name": "Bengal tiger cub",
+    "repository_path": "assets/runtime/fauna/juveniles/Bengal_Tiger_juvenile.glb",
+    "path": "res://assets/runtime/fauna/juveniles/Bengal_Tiger_juvenile.glb",
+    "mesh": "JUV-FAU-000004_R0",
+    "lods": [
+      "JUV-FAU-000004_R0",
+      "JUV-FAU-000004_R1"
+    ],
+    "rig": "JUV-FAU-000004_RIG",
+    "native_clips": [
+      "alert",
+      "drink",
+      "groom",
+      "idle",
+      "rest",
+      "rise",
+      "run",
+      "social_rub",
+      "trot",
+      "walk"
+    ],
+    "clip_mapping": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": "run",
+      "flee": "run",
+      "drink": "drink",
+      "rest": "rest",
+      "alert": "alert",
+      "social": "social_rub"
+    },
+    "bone_count": 23,
+    "bones": [
+      "root",
+      "pelvis",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "earL",
+      "earR",
+      "frontLUpper",
+      "frontLLower",
+      "frontLPaw",
+      "frontRUpper",
+      "frontRLower",
+      "frontRPaw",
+      "hindLUpper",
+      "hindLLower",
+      "hindLPaw",
+      "hindRUpper",
+      "hindRLower",
+      "hindRPaw",
+      "tail0",
+      "tail1",
+      "tail2"
+    ],
+    "sha256": "c70921437f739a8acb6afd1ecce24adadb9f4c3b5e1889aa4c930a916a348ca2",
+    "blend_path": "assets/blender/fauna/juveniles/refined/Bengal_Tiger_juvenile_REFINED.blend",
+    "blend_sha256": "ef6a2bf2fe619405c3674a513d40e82021c855d2bb624b812b31193249e78a71",
+    "adult_sha256": "baf00f71ab85f6edb3633ad85a6435e73f6223b91d7201cef3eeb9103649f8b2",
+    "triangle_counts": {
+      "R0": 2850,
+      "R1": 353,
+      "HQ": 7231
+    },
+    "juvenile_height": 0.5278998613357544,
+    "age_scale_baked": true,
+    "qa_status": "verified",
+    "godot_motion": {
+      "alert": {
+        "moved_bones": 8,
+        "duration": 3.04166674613953
+      },
+      "drink": {
+        "moved_bones": 20,
+        "duration": 3.04166674613953
+      },
+      "groom": {
+        "moved_bones": 20,
+        "duration": 3.04166674613953
+      },
+      "idle": {
+        "moved_bones": 6,
+        "duration": 3.04166674613953
+      },
+      "rest": {
+        "moved_bones": 19,
+        "duration": 3.04166674613953
+      },
+      "rise": {
+        "moved_bones": 19,
+        "duration": 3.04166674613953
+      },
+      "run": {
+        "moved_bones": 20,
+        "duration": 1.04166662693024
+      },
+      "social_rub": {
+        "moved_bones": 8,
+        "duration": 3.04166674613953
+      },
+      "trot": {
+        "moved_bones": 20,
+        "duration": 1.375
+      },
+      "walk": {
+        "moved_bones": 20,
+        "duration": 2.04166674613953
+      }
+    },
+    "pose_checks": {
+      "variant_id": "JUV-FAU-000004",
+      "edge_threshold_m": 0.0026394993066787722,
+      "clips": {
+        "alert": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.0614,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.006
+        },
+        "drink": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.0614,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.0033
+        },
+        "groom": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.0614,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.0049
+        },
+        "idle": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.0614,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.006
+        },
+        "rest": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.2119,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.0081
+        },
+        "rise": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.191,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.0068
+        },
+        "run": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.0648,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.0085
+        },
+        "social_rub": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.0614,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.006
+        },
+        "trot": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.0623,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.0059
+        },
+        "walk": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.0622,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.0063
+        }
+      }
+    },
+    "hq_mesh": "JUV-FAU-000004_HQ",
+    "hq_repository_path": "assets/runtime/fauna/juveniles/Bengal_Tiger_juvenile_HQ.glb",
+    "hq_path": "res://assets/runtime/fauna/juveniles/Bengal_Tiger_juvenile_HQ.glb",
+    "hq_sha256": "0db641c7f08def8856f128b43f40e33dda608e0657716e62009dbe7e9dbacbc1",
+    "resident_rgba8_mobile_bytes": 5242880,
+    "resident_rgba8_hq_bytes": 8388608,
+    "rest_shape_repair": {},
+    "skin_repair": {
+      "before_count": 559,
+      "after_count": 10,
+      "max_before": 8.0277,
+      "max_after": 2.6081
+    },
+    "physical_android": "unverified"
+  },
+  {
+    "id": "JUV-FAU-000006",
+    "variant_id": "JUV-FAU-000006",
+    "adult_id": "FAU-000006",
+    "species_id": "FAU-000006",
+    "name": "Grey wolf pup",
+    "repository_path": "assets/runtime/fauna/juveniles/Grey_Wolf_juvenile.glb",
+    "path": "res://assets/runtime/fauna/juveniles/Grey_Wolf_juvenile.glb",
+    "mesh": "JUV-FAU-000006_R0",
+    "lods": [
+      "JUV-FAU-000006_R0",
+      "JUV-FAU-000006_R1"
+    ],
+    "rig": "JUV-FAU-000006_RIG",
+    "native_clips": [
+      "alert",
+      "drink",
+      "groom",
+      "idle",
+      "rest",
+      "rise",
+      "run",
+      "sniff_walk",
+      "social_rub",
+      "trot",
+      "walk"
+    ],
+    "clip_mapping": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": "run",
+      "flee": "run",
+      "drink": "drink",
+      "rest": "rest",
+      "alert": "alert",
+      "social": "social_rub"
+    },
+    "bone_count": 23,
+    "bones": [
+      "root",
+      "pelvis",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "earL",
+      "earR",
+      "frontLUpper",
+      "frontLLower",
+      "frontLPaw",
+      "frontRUpper",
+      "frontRLower",
+      "frontRPaw",
+      "hindLUpper",
+      "hindLLower",
+      "hindLPaw",
+      "hindRUpper",
+      "hindRLower",
+      "hindRPaw",
+      "tail0",
+      "tail1",
+      "tail2"
+    ],
+    "sha256": "a36745d93c507a86c7adcf799ea9e949e9247be630cbca18be5f0a71bac31ddc",
+    "blend_path": "assets/blender/fauna/juveniles/refined/Grey_Wolf_juvenile_REFINED.blend",
+    "blend_sha256": "590624d7c227ee390178c04af76d1e2ce9b593454e39af5b9efc6191a68d0c30",
+    "adult_sha256": "af831f02567f9f4e2adc27976f12046c93f1733ef2699dbe28c013db5c8fa6de",
+    "triangle_counts": {
+      "R0": 2850,
+      "R1": 322,
+      "HQ": 6744
+    },
+    "juvenile_height": 0.45674902526661754,
+    "age_scale_baked": true,
+    "qa_status": "verified",
+    "godot_motion": {
+      "alert": {
+        "moved_bones": 8,
+        "duration": 3.04166674613953
+      },
+      "drink": {
+        "moved_bones": 20,
+        "duration": 3.04166674613953
+      },
+      "groom": {
+        "moved_bones": 20,
+        "duration": 3.04166674613953
+      },
+      "idle": {
+        "moved_bones": 6,
+        "duration": 3.04166674613953
+      },
+      "rest": {
+        "moved_bones": 19,
+        "duration": 3.04166674613953
+      },
+      "rise": {
+        "moved_bones": 19,
+        "duration": 3.04166674613953
+      },
+      "run": {
+        "moved_bones": 20,
+        "duration": 1.04166662693024
+      },
+      "sniff_walk": {
+        "moved_bones": 20,
+        "duration": 2.70833325386047
+      },
+      "social_rub": {
+        "moved_bones": 8,
+        "duration": 3.04166674613953
+      },
+      "trot": {
+        "moved_bones": 20,
+        "duration": 1.375
+      },
+      "walk": {
+        "moved_bones": 20,
+        "duration": 2.04166674613953
+      }
+    },
+    "pose_checks": {
+      "variant_id": "JUV-FAU-000006",
+      "edge_threshold_m": 0.002283745126333088,
+      "clips": {
+        "alert": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.1657,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0087
+        },
+        "drink": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.8853,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0056
+        },
+        "groom": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.7918,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0069
+        },
+        "idle": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.0648,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0087
+        },
+        "rest": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.2002,
+          "edge_observations_gt2": 6,
+          "max_abs_floor_m": 0.0192
+        },
+        "rise": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.172,
+          "edge_observations_gt2": 5,
+          "max_abs_floor_m": 0.0183
+        },
+        "run": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.2177,
+          "edge_observations_gt2": 4,
+          "max_abs_floor_m": 0.0081
+        },
+        "sniff_walk": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.3282,
+          "edge_observations_gt2": 2,
+          "max_abs_floor_m": 0.002
+        },
+        "social_rub": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.2483,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0087
+        },
+        "trot": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.153,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.0068
+        },
+        "walk": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.1671,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.0078
+        }
+      }
+    },
+    "hq_mesh": "JUV-FAU-000006_HQ",
+    "hq_repository_path": "assets/runtime/fauna/juveniles/Grey_Wolf_juvenile_HQ.glb",
+    "hq_path": "res://assets/runtime/fauna/juveniles/Grey_Wolf_juvenile_HQ.glb",
+    "hq_sha256": "8501aa8f3c8c85c0e9badc4db4c9f161f9922e313c9d0fabc57395fccad32e00",
+    "resident_rgba8_mobile_bytes": 5242880,
+    "resident_rgba8_hq_bytes": 8388608,
+    "rest_shape_repair": {},
+    "skin_repair": {
+      "before_count": 1655,
+      "after_count": 82,
+      "max_before": 9.0315,
+      "max_after": 2.6002
+    },
+    "physical_android": "unverified"
+  },
+  {
+    "id": "JUV-FAU-000007",
+    "variant_id": "JUV-FAU-000007",
+    "adult_id": "FAU-000007",
+    "species_id": "FAU-000007",
+    "name": "Red fox kit",
+    "repository_path": "assets/runtime/fauna/juveniles/Red_Fox_juvenile.glb",
+    "path": "res://assets/runtime/fauna/juveniles/Red_Fox_juvenile.glb",
+    "mesh": "JUV-FAU-000007_R0",
+    "lods": [
+      "JUV-FAU-000007_R0",
+      "JUV-FAU-000007_R1"
+    ],
+    "rig": "JUV-FAU-000007_RIG",
+    "native_clips": [
+      "alert",
+      "drink",
+      "groom",
+      "idle",
+      "rest",
+      "rise",
+      "run",
+      "sniff_walk",
+      "trot",
+      "walk"
+    ],
+    "clip_mapping": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": "run",
+      "flee": "run",
+      "drink": "drink",
+      "rest": "rest",
+      "alert": "alert",
+      "social": "groom"
+    },
+    "bone_count": 23,
+    "bones": [
+      "root",
+      "pelvis",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "earL",
+      "earR",
+      "frontLUpper",
+      "frontLLower",
+      "frontLPaw",
+      "frontRUpper",
+      "frontRLower",
+      "frontRPaw",
+      "hindLUpper",
+      "hindLLower",
+      "hindLPaw",
+      "hindRUpper",
+      "hindRLower",
+      "hindRPaw",
+      "tail0",
+      "tail1",
+      "tail2"
+    ],
+    "sha256": "6414ff462c5cc1815cc8e0ae0383468d7e13455f17df643db20b0f77fdfa657e",
+    "blend_path": "assets/blender/fauna/juveniles/refined/Red_Fox_juvenile_REFINED.blend",
+    "blend_sha256": "1abe4839999149e58980fdb21a3a7ce049a3a56e4413783705b58b3c11cd804c",
+    "adult_sha256": "272b332dec16d3dfdb1448360f02ed56539fd9f9a5179acce0cd63f8e0f13714",
+    "triangle_counts": {
+      "R0": 2850,
+      "R1": 306,
+      "HQ": 6346
+    },
+    "juvenile_height": 0.23377829790115356,
+    "age_scale_baked": true,
+    "qa_status": "verified",
+    "godot_motion": {
+      "alert": {
+        "moved_bones": 8,
+        "duration": 3.04166674613953
+      },
+      "drink": {
+        "moved_bones": 20,
+        "duration": 3.04166674613953
+      },
+      "groom": {
+        "moved_bones": 20,
+        "duration": 3.04166674613953
+      },
+      "idle": {
+        "moved_bones": 6,
+        "duration": 3.04166674613953
+      },
+      "rest": {
+        "moved_bones": 19,
+        "duration": 3.04166674613953
+      },
+      "rise": {
+        "moved_bones": 19,
+        "duration": 3.04166674613953
+      },
+      "run": {
+        "moved_bones": 20,
+        "duration": 1.04166662693024
+      },
+      "sniff_walk": {
+        "moved_bones": 20,
+        "duration": 2.70833325386047
+      },
+      "trot": {
+        "moved_bones": 20,
+        "duration": 1.375
+      },
+      "walk": {
+        "moved_bones": 20,
+        "duration": 2.04166674613953
+      }
+    },
+    "pose_checks": {
+      "variant_id": "JUV-FAU-000007",
+      "edge_threshold_m": 0.0011688914895057678,
+      "clips": {
+        "alert": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.1554,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0038
+        },
+        "drink": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.2032,
+          "edge_observations_gt2": 2,
+          "max_abs_floor_m": 0.002
+        },
+        "groom": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.3204,
+          "edge_observations_gt2": 2,
+          "max_abs_floor_m": 0.0028
+        },
+        "idle": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.1409,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0038
+        },
+        "rest": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.3474,
+          "edge_observations_gt2": 9,
+          "max_abs_floor_m": 0.0072
+        },
+        "rise": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.3089,
+          "edge_observations_gt2": 7,
+          "max_abs_floor_m": 0.0068
+        },
+        "run": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.0122,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.0022
+        },
+        "sniff_walk": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.169,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.0036
+        },
+        "trot": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.1623,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.002
+        },
+        "walk": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.1558,
+          "edge_observations_gt2": 1,
+          "max_abs_floor_m": 0.0023
+        }
+      }
+    },
+    "hq_mesh": "JUV-FAU-000007_HQ",
+    "hq_repository_path": "assets/runtime/fauna/juveniles/Red_Fox_juvenile_HQ.glb",
+    "hq_path": "res://assets/runtime/fauna/juveniles/Red_Fox_juvenile_HQ.glb",
+    "hq_sha256": "8716b20c97686c2e13424ad3d3c75f3287e7203572901fa66cbd52c5d13fb86d",
+    "resident_rgba8_mobile_bytes": 5242880,
+    "resident_rgba8_hq_bytes": 8388608,
+    "rest_shape_repair": {},
+    "skin_repair": {
+      "before_count": 922,
+      "after_count": 31,
+      "max_before": 3.7408,
+      "max_after": 2.8911
+    },
+    "physical_android": "unverified"
+  },
+  {
+    "id": "JUV-FAU-000008",
+    "variant_id": "JUV-FAU-000008",
+    "adult_id": "FAU-000008",
+    "species_id": "FAU-000008",
+    "name": "Brown bear cub",
+    "repository_path": "assets/runtime/fauna/juveniles/Brown_Bear_juvenile.glb",
+    "path": "res://assets/runtime/fauna/juveniles/Brown_Bear_juvenile.glb",
+    "mesh": "JUV-FAU-000008_R0",
+    "lods": [
+      "JUV-FAU-000008_R0",
+      "JUV-FAU-000008_R1"
+    ],
+    "rig": "JUV-FAU-000008_RIG",
+    "native_clips": [
+      "alert",
+      "drink",
+      "forage_dig",
+      "groom",
+      "idle",
+      "rest",
+      "rise",
+      "run",
+      "sniff_walk",
+      "trot",
+      "walk"
+    ],
+    "clip_mapping": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": "run",
+      "flee": "run",
+      "eat": "forage_dig",
+      "drink": "drink",
+      "rest": "rest",
+      "alert": "alert",
+      "social": "groom"
+    },
+    "bone_count": 23,
+    "bones": [
+      "root",
+      "pelvis",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "earL",
+      "earR",
+      "frontLUpper",
+      "frontLLower",
+      "frontLPaw",
+      "frontRUpper",
+      "frontRLower",
+      "frontRPaw",
+      "hindLUpper",
+      "hindLLower",
+      "hindLPaw",
+      "hindRUpper",
+      "hindRLower",
+      "hindRPaw",
+      "tail0",
+      "tail1",
+      "tail2"
+    ],
+    "sha256": "9b76dfeea6967e11c21ca2d4bfc3623be590120aba95775f2c7e61c97d73cb3b",
+    "blend_path": "assets/blender/fauna/juveniles/refined/Brown_Bear_juvenile_REFINED.blend",
+    "blend_sha256": "7e85d2d08bc509a75ca04b9615f85c9fb35b626089517a16e4fcbeb7b17c4a7d",
+    "adult_sha256": "808ae2f1287886d30c577ba23a28b4cf5a2f3a08680deacb07ed3070e0d4993f",
+    "triangle_counts": {
+      "R0": 2850,
+      "R1": 312,
+      "HQ": 6396
+    },
+    "juvenile_height": 0.47219881415367126,
+    "age_scale_baked": true,
+    "qa_status": "verified",
+    "godot_motion": {
+      "alert": {
+        "moved_bones": 8,
+        "duration": 3.04166674613953
+      },
+      "drink": {
+        "moved_bones": 20,
+        "duration": 3.04166674613953
+      },
+      "forage_dig": {
+        "moved_bones": 20,
+        "duration": 3.04166674613953
+      },
+      "groom": {
+        "moved_bones": 20,
+        "duration": 3.04166674613953
+      },
+      "idle": {
+        "moved_bones": 6,
+        "duration": 3.04166674613953
+      },
+      "rest": {
+        "moved_bones": 19,
+        "duration": 3.04166674613953
+      },
+      "rise": {
+        "moved_bones": 19,
+        "duration": 3.04166674613953
+      },
+      "run": {
+        "moved_bones": 20,
+        "duration": 1.04166662693024
+      },
+      "sniff_walk": {
+        "moved_bones": 20,
+        "duration": 2.70833325386047
+      },
+      "trot": {
+        "moved_bones": 20,
+        "duration": 1.375
+      },
+      "walk": {
+        "moved_bones": 20,
+        "duration": 2.04166674613953
+      }
+    },
+    "pose_checks": {
+      "variant_id": "JUV-FAU-000008",
+      "edge_threshold_m": 0.0023609940707683564,
+      "clips": {
+        "alert": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.2487,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0216
+        },
+        "drink": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.0717,
+          "edge_observations_gt2": 2,
+          "max_abs_floor_m": 0.0113
+        },
+        "forage_dig": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.8063,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0203
+        },
+        "groom": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.982,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0204
+        },
+        "idle": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.0451,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0216
+        },
+        "rest": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.034,
+          "edge_observations_gt2": 2,
+          "max_abs_floor_m": 0.0071
+        },
+        "rise": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.0268,
+          "edge_observations_gt2": 2,
+          "max_abs_floor_m": 0.0085
+        },
+        "run": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.121,
+          "edge_observations_gt2": 2,
+          "max_abs_floor_m": 0.0132
+        },
+        "sniff_walk": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.4573,
+          "edge_observations_gt2": 12,
+          "max_abs_floor_m": 0.0156
+        },
+        "trot": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.2533,
+          "edge_observations_gt2": 5,
+          "max_abs_floor_m": 0.0203
+        },
+        "walk": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.2196,
+          "edge_observations_gt2": 4,
+          "max_abs_floor_m": 0.0214
+        }
+      }
+    },
+    "hq_mesh": "JUV-FAU-000008_HQ",
+    "hq_repository_path": "assets/runtime/fauna/juveniles/Brown_Bear_juvenile_HQ.glb",
+    "hq_path": "res://assets/runtime/fauna/juveniles/Brown_Bear_juvenile_HQ.glb",
+    "hq_sha256": "d9a8edfdc745cc43d226f4701f5956dad6aaac9e2d499bebe96bc3a40dfc7cf7",
+    "resident_rgba8_mobile_bytes": 5242880,
+    "resident_rgba8_hq_bytes": 8388608,
+    "rest_shape_repair": {},
+    "skin_repair": {
+      "before_count": 1175,
+      "after_count": 410,
+      "max_before": 4.3579,
+      "max_after": 2.6421
+    },
+    "physical_android": "unverified"
+  }
+]

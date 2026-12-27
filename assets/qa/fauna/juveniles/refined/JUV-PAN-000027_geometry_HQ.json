@@ -1,0 +1,141 @@
+{
+  "id": "JUV-PAN-000027",
+  "path": "BuffaloCalf_HQ.glb",
+  "sha256": "5b52c91c89c19cce55ee59ab32358ebfd974cf8856277bcd396627eca804c91f",
+  "bytes": 2166136,
+  "meshes": [
+    {
+      "name": "JUV-PAN-000027_HQ",
+      "triangles": 7140,
+      "vertices": 5949,
+      "degenerate": 0,
+      "mesh_sha256": "5d15770240006c78f2935ce0d5306af30d69b33c7ca404351cebca74339fc97b",
+      "bounds": [
+        [
+          -0.2981189787387848,
+          0.29820719361305237
+        ],
+        [
+          0.00419609434902668,
+          1.029787302017212
+        ],
+        [
+          -0.7121362090110779,
+          0.9837524890899658
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": {
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "death": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 19
+    },
+    "defense_display": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "graze_walk": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 22
+    },
+    "hurt": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "listen": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "stretch": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 22
+    },
+    "wade": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 22
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "waterbuffalo_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 570268,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "waterbuffalo_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 673346,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

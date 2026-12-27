@@ -1,0 +1,987 @@
+{
+  "schema": 1,
+  "packs": {
+    "advanced_civilian_stock_001_009_icons.png": {
+      "repository_path": "assets/icons/advanced/advanced_civilian_stock_001_009_icons.png",
+      "sha256": "6faec87d8659cb2c5e363c4b5c10af34e956af217276a53ff9a665519bde5c72"
+    },
+    "advanced_civilian_stock_010_017_icons.png": {
+      "repository_path": "assets/icons/advanced/advanced_civilian_stock_010_017_icons.png",
+      "sha256": "7344ea758e20975c6f54825829ca61e0088dc46cca722293e03661a9fcee2b1e"
+    },
+    "advanced_civilian_stock_018_026_icons.png": {
+      "repository_path": "assets/icons/advanced/advanced_civilian_stock_018_026_icons.png",
+      "sha256": "e679f041c8cc3a27460adde703f43713e4d71a23b0ec01a6cd73375351ff124f"
+    },
+    "advanced_civilian_stock_027_033_icons.png": {
+      "repository_path": "assets/icons/advanced/advanced_civilian_stock_027_033_icons.png",
+      "sha256": "32761f0c8abeb31ff2703639d269624d2c423b862eefc7d61c8598e3a3871c81"
+    },
+    "advanced_civilian_stock_034_041_icons.png": {
+      "repository_path": "assets/icons/advanced/advanced_civilian_stock_034_041_icons.png",
+      "sha256": "ca2f05f3139994f046845f038c9f60ac5bc08faef31abfd978a1536fa2d8f47a"
+    },
+    "advanced_civilian_stock_042_045_icons.png": {
+      "repository_path": "assets/icons/advanced/advanced_civilian_stock_042_045_icons.png",
+      "sha256": "ab111ff2dac5874a9ac39e1325b9bf5678ea915d9446e0789ef4744c21fce05a"
+    },
+    "advanced_civilian_stock_046_049_icons.png": {
+      "repository_path": "assets/icons/advanced/advanced_civilian_stock_046_049_icons.png",
+      "sha256": "9a8292b62c98ada1a817c958697587a6604a6b23c62ad0e85e55c97777dd9b1d"
+    },
+    "Refined_Metal_Stock_Material_Variants.png": {
+      "repository_path": "assets/icons/Refined_Metal_Stock_Material_Variants.png",
+      "sha256": "ae92e05b09a14db62d51e5edbb6678477d20ca8a6989d6d50b501b4e00ba31a0"
+    }
+  },
+  "assets": {
+    "APE-000001": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000001"
+    },
+    "APE-000002": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000002"
+    },
+    "APE-000003": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000003"
+    },
+    "APE-000004": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000004"
+    },
+    "APE-000005": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000005"
+    },
+    "APE-000006": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000006"
+    },
+    "APE-000007": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000007"
+    },
+    "APE-000008": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000008"
+    },
+    "APE-000009": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "APE-000009"
+    },
+    "APE-000010": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000010"
+    },
+    "APE-000011": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000011"
+    },
+    "APE-000012": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000012"
+    },
+    "APE-000013": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000013"
+    },
+    "APE-000014": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000014"
+    },
+    "APE-000015": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000015"
+    },
+    "APE-000016": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000016"
+    },
+    "APE-000017": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000017"
+    },
+    "APE-000018": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000018"
+    },
+    "APE-000019": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000019"
+    },
+    "APE-000020": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000020"
+    },
+    "APE-000021": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000021"
+    },
+    "APE-000022": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000022"
+    },
+    "APE-000023": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000023"
+    },
+    "APE-000024": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000024"
+    },
+    "APE-000025": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000025"
+    },
+    "APE-000026": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "APE-000026"
+    },
+    "APE-000027": {
+      "pack": "advanced_civilian_stock_027_033_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000027"
+    },
+    "APE-000028": {
+      "pack": "advanced_civilian_stock_027_033_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000028"
+    },
+    "APE-000029": {
+      "pack": "advanced_civilian_stock_027_033_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000029"
+    },
+    "APE-000030": {
+      "pack": "advanced_civilian_stock_027_033_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000030"
+    },
+    "APE-000031": {
+      "pack": "advanced_civilian_stock_027_033_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000031"
+    },
+    "APE-000032": {
+      "pack": "advanced_civilian_stock_027_033_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000032"
+    },
+    "APE-000033": {
+      "pack": "advanced_civilian_stock_027_033_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000033"
+    },
+    "APE-000034": {
+      "pack": "advanced_civilian_stock_034_041_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000034"
+    },
+    "APE-000035": {
+      "pack": "advanced_civilian_stock_034_041_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000035"
+    },
+    "APE-000036": {
+      "pack": "advanced_civilian_stock_034_041_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000036"
+    },
+    "APE-000037": {
+      "pack": "advanced_civilian_stock_034_041_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000037"
+    },
+    "APE-000038": {
+      "pack": "advanced_civilian_stock_034_041_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000038"
+    },
+    "APE-000039": {
+      "pack": "advanced_civilian_stock_034_041_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000039"
+    },
+    "APE-000040": {
+      "pack": "advanced_civilian_stock_034_041_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000040"
+    },
+    "APE-000041": {
+      "pack": "advanced_civilian_stock_034_041_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000041"
+    },
+    "APE-000042": {
+      "pack": "advanced_civilian_stock_042_045_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000042"
+    },
+    "APE-000043": {
+      "pack": "advanced_civilian_stock_042_045_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000043"
+    },
+    "APE-000044": {
+      "pack": "advanced_civilian_stock_042_045_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000044"
+    },
+    "APE-000045": {
+      "pack": "advanced_civilian_stock_042_045_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000045"
+    },
+    "APE-000046": {
+      "pack": "advanced_civilian_stock_046_049_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000046"
+    },
+    "APE-000047": {
+      "pack": "advanced_civilian_stock_046_049_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000047"
+    },
+    "APE-000048": {
+      "pack": "advanced_civilian_stock_046_049_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000048"
+    },
+    "APE-000049": {
+      "pack": "advanced_civilian_stock_046_049_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000049"
+    }
+  },
+  "resources": {
+    "copper_wire": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000001"
+    },
+    "insulated_cable": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000002"
+    },
+    "transformer_core": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000003"
+    },
+    "silicon_wafer": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000004"
+    },
+    "silicon_transistor": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000005"
+    },
+    "printed_circuit_board": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000006"
+    },
+    "capacitor": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000007"
+    },
+    "resistor": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000008"
+    },
+    "lithium_ion_battery_cell": {
+      "pack": "advanced_civilian_stock_001_009_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "APE-000009"
+    },
+    "electric_motor": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000010"
+    },
+    "solar_cell": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000011"
+    },
+    "led_emitter": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000012"
+    },
+    "optical_fiber": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000013"
+    },
+    "microprocessor": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000014"
+    },
+    "space_grade_aluminum_panel": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000015"
+    },
+    "radiation_shielding_panel": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000016"
+    },
+    "life_support_filter": {
+      "pack": "advanced_civilian_stock_010_017_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000017"
+    },
+    "polyethylene": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000018"
+    },
+    "voidglass": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000019"
+    },
+    "xenofiber": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000020"
+    },
+    "synthetic_rubber": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000021"
+    },
+    "industrial_lubricant": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000022"
+    },
+    "antiseptic_solution": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000023"
+    },
+    "penicillin": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000024"
+    },
+    "insulin": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000025"
+    },
+    "diagnostic_reagent": {
+      "pack": "advanced_civilian_stock_018_026_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "APE-000026"
+    },
+    "aetherstone": {
+      "pack": "advanced_civilian_stock_046_049_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000046"
+    },
+    "lumicrystal": {
+      "pack": "advanced_civilian_stock_046_049_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000047"
+    },
+    "frostbloom_fiber": {
+      "pack": "advanced_civilian_stock_046_049_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000048"
+    },
+    "echomoss": {
+      "pack": "advanced_civilian_stock_046_049_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "APE-000049"
+    },
+    "tin_ingot": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "TIN",
+      "runtime_node": "PRS-000182_TIN_R0"
+    },
+    "bronze_ingot": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "BRONZE",
+      "runtime_node": "PRS-000182_BRONZE_R0"
+    },
+    "cast_bronze": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "BRONZE",
+      "runtime_node": "PRS-000182_BRONZE_R0"
+    },
+    "pig_iron": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "PIG_IRON",
+      "runtime_node": "PRS-000182_PIG_IRON_R0"
+    },
+    "carbon_steel": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "CARBON_STEEL",
+      "runtime_node": "PRS-000182_CARBON_STEEL_R0"
+    },
+    "cast_iron": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "CAST_IRON",
+      "runtime_node": "PRS-000182_CAST_IRON_R0"
+    },
+    "stainless_steel": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "STAINLESS_STEEL",
+      "runtime_node": "PRS-000182_STAINLESS_STEEL_R0"
+    },
+    "tool_steel": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "TOOL_STEEL",
+      "runtime_node": "PRS-000182_TOOL_STEEL_R0"
+    },
+    "aluminum_ingot": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "ALUMINUM",
+      "runtime_node": "PRS-000182_ALUMINUM_R0"
+    },
+    "zinc_ingot": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "ZINC",
+      "runtime_node": "PRS-000182_ZINC_R0"
+    },
+    "lead_ingot": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "LEAD",
+      "runtime_node": "PRS-000182_LEAD_R0"
+    },
+    "nickel_ingot": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "NICKEL",
+      "runtime_node": "PRS-000182_NICKEL_R0"
+    },
+    "brass_ingot": {
+      "pack": "Refined_Metal_Stock_Material_Variants.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182",
+      "variant": "BRASS",
+      "runtime_node": "PRS-000182_BRASS_R0"
+    }
+  }
+}

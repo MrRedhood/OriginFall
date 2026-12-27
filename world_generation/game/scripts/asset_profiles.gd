@@ -8,11 +8,14 @@ var _cache:Dictionary={}
 var _order:Array[String]=[]
 var _index:Dictionary={}
 var production_catalog
+var _gather_bindings:Dictionary={}
 
 func _init(catalog=null)->void:
 	production_catalog=catalog
 	var parsed=JSON.parse_string(FileAccess.get_file_as_string(BASE+"index.json"))
 	if parsed is Dictionary and parsed.get("schema")==1:_index=parsed
+	var gathered=JSON.parse_string(FileAccess.get_file_as_string("res://data/gather_bindings.json"))
+	if gathered is Dictionary and gathered.get("schema")==1:_gather_bindings=gathered.get("profiles",{})
 
 func _group(group_id:String)->Dictionary:
 	if not _index.get("counts",{}).has(group_id):return {}
@@ -64,5 +67,21 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 	p["instance_id"]=instance_id
 	p["contract"]=1
 	p["observed"]=observed.duplicate(true)
-	p["recipes"]=recipe_lines(p.get("resource_id",""))
+	var resource_ids:Array[String]=[]
+	if not str(p.get("resource_id","")).is_empty():resource_ids.append(str(p.resource_id))
+	for id in _gather_bindings.get(asset_id,{}).get("lanes",{}).values():
+		if str(id) not in resource_ids:resource_ids.append(str(id))
+	var recipes:Array[String]=[]
+	var uses:Array[String]=[]
+	var linked:Array[String]=[]
+	if production_catalog!=null:
+		for id in resource_ids:
+			var meta:Dictionary=production_catalog.resource(id)
+			if not meta.is_empty():linked.append(str(meta.get("name",id))+" ("+id+")")
+			recipes.append_array(recipe_lines(id))
+			for q in production_catalog.recipes_using(id):
+				if str(q.name) not in uses:uses.append(str(q.name))
+	p["recipes"]=recipes
+	p["used_in"]=uses.slice(0,30)
+	p["linked_resources"]=linked
 	return p

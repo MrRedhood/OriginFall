@@ -1,0 +1,642 @@
+{
+  "id": "JUV-PAN-000024",
+  "adult_id": "PAN-000024",
+  "name": "Domestic donkey foal",
+  "mode": "domestic original HQ juvenile refinement",
+  "source_sha256": "128aa0d4172cb9cd859e493835d643bd3c6e21f9cf0319c5e743add4a3060be3",
+  "source_blend": "DonkeyFoal_REFINED.blend",
+  "runtime_glb": "DonkeyFoal_mobile.glb",
+  "hq_glb": "DonkeyFoal_HQ.glb",
+  "bones": 25,
+  "clips": [
+    "alert",
+    "death",
+    "drink",
+    "graze_walk",
+    "groom",
+    "hurt",
+    "idle",
+    "kick_defense",
+    "listen",
+    "rest",
+    "rise",
+    "run",
+    "stretch",
+    "trot",
+    "walk"
+  ],
+  "triangle_counts": {
+    "R0": 2998,
+    "R1": 418,
+    "HQ": 7998
+  },
+  "adult_mapped_juvenile_height": 1.128656029701233,
+  "before_bounds": [
+    [
+      -0.14006051421165466,
+      0.14112664759159088
+    ],
+    [
+      -0.6791970729827881,
+      0.42689284682273865
+    ],
+    [
+      0.004000000189989805,
+      1.1251269578933716
+    ]
+  ],
+  "after_bounds": [
+    [
+      -0.1332792192697525,
+      0.1340162605047226
+    ],
+    [
+      -0.6734050512313843,
+      0.42693066596984863
+    ],
+    [
+      0.004000000189989805,
+      1.128656029701233
+    ]
+  ],
+  "limitations": "High-detail original juvenile HQ geometry refined, new bounded R0, existing corrected district R1. Textured realistic game art; source-based representative species, not photoreal or physically Android-verified.",
+  "skin_repair": {
+    "initial": {
+      "HQ": {
+        "alert": {
+          "max_edge_stretch": 3.3849,
+          "edge_observations_gt2": 5
+        },
+        "death": {
+          "max_edge_stretch": 1.7028,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.7743,
+          "edge_observations_gt2": 0
+        },
+        "graze_walk": {
+          "max_edge_stretch": 3.7199,
+          "edge_observations_gt2": 15
+        },
+        "groom": {
+          "max_edge_stretch": 4.2311,
+          "edge_observations_gt2": 15
+        },
+        "hurt": {
+          "max_edge_stretch": 1.7414,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.7026,
+          "edge_observations_gt2": 0
+        },
+        "kick_defense": {
+          "max_edge_stretch": 2.9856,
+          "edge_observations_gt2": 3
+        },
+        "listen": {
+          "max_edge_stretch": 4.551,
+          "edge_observations_gt2": 7
+        },
+        "rest": {
+          "max_edge_stretch": 1.963,
+          "edge_observations_gt2": 0
+        },
+        "rise": {
+          "max_edge_stretch": 2.6659,
+          "edge_observations_gt2": 4
+        },
+        "run": {
+          "max_edge_stretch": 2.594,
+          "edge_observations_gt2": 19
+        },
+        "stretch": {
+          "max_edge_stretch": 3.2672,
+          "edge_observations_gt2": 5
+        },
+        "trot": {
+          "max_edge_stretch": 2.2436,
+          "edge_observations_gt2": 2
+        },
+        "walk": {
+          "max_edge_stretch": 2.0484,
+          "edge_observations_gt2": 1
+        }
+      },
+      "R0": {
+        "alert": {
+          "max_edge_stretch": 1.76,
+          "edge_observations_gt2": 0
+        },
+        "death": {
+          "max_edge_stretch": 1.5916,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.7832,
+          "edge_observations_gt2": 0
+        },
+        "graze_walk": {
+          "max_edge_stretch": 2.2422,
+          "edge_observations_gt2": 3
+        },
+        "groom": {
+          "max_edge_stretch": 3.1782,
+          "edge_observations_gt2": 2
+        },
+        "hurt": {
+          "max_edge_stretch": 1.5913,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.5917,
+          "edge_observations_gt2": 0
+        },
+        "kick_defense": {
+          "max_edge_stretch": 1.5943,
+          "edge_observations_gt2": 0
+        },
+        "listen": {
+          "max_edge_stretch": 2.1245,
+          "edge_observations_gt2": 1
+        },
+        "rest": {
+          "max_edge_stretch": 1.5913,
+          "edge_observations_gt2": 0
+        },
+        "rise": {
+          "max_edge_stretch": 1.5901,
+          "edge_observations_gt2": 0
+        },
+        "run": {
+          "max_edge_stretch": 2.2067,
+          "edge_observations_gt2": 1
+        },
+        "stretch": {
+          "max_edge_stretch": 1.5924,
+          "edge_observations_gt2": 0
+        },
+        "trot": {
+          "max_edge_stretch": 1.8423,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.5843,
+          "edge_observations_gt2": 0
+        }
+      },
+      "R1": {
+        "alert": {
+          "max_edge_stretch": 1.1645,
+          "edge_observations_gt2": 0
+        },
+        "death": {
+          "max_edge_stretch": 1.106,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.5838,
+          "edge_observations_gt2": 0
+        },
+        "graze_walk": {
+          "max_edge_stretch": 1.6627,
+          "edge_observations_gt2": 0
+        },
+        "groom": {
+          "max_edge_stretch": 1.3669,
+          "edge_observations_gt2": 0
+        },
+        "hurt": {
+          "max_edge_stretch": 1.1619,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.1058,
+          "edge_observations_gt2": 0
+        },
+        "kick_defense": {
+          "max_edge_stretch": 1.2551,
+          "edge_observations_gt2": 0
+        },
+        "listen": {
+          "max_edge_stretch": 1.2356,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 1.2324,
+          "edge_observations_gt2": 0
+        },
+        "rise": {
+          "max_edge_stretch": 1.2272,
+          "edge_observations_gt2": 0
+        },
+        "run": {
+          "max_edge_stretch": 1.4508,
+          "edge_observations_gt2": 0
+        },
+        "stretch": {
+          "max_edge_stretch": 1.2528,
+          "edge_observations_gt2": 0
+        },
+        "trot": {
+          "max_edge_stretch": 1.3393,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.2097,
+          "edge_observations_gt2": 0
+        }
+      }
+    },
+    "after_weight_smoothing": {
+      "HQ": {
+        "alert": {
+          "max_edge_stretch": 1.4963,
+          "edge_observations_gt2": 0
+        },
+        "death": {
+          "max_edge_stretch": 1.2775,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.9878,
+          "edge_observations_gt2": 0
+        },
+        "graze_walk": {
+          "max_edge_stretch": 2.351,
+          "edge_observations_gt2": 2
+        },
+        "groom": {
+          "max_edge_stretch": 1.6859,
+          "edge_observations_gt2": 0
+        },
+        "hurt": {
+          "max_edge_stretch": 1.5932,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.2285,
+          "edge_observations_gt2": 0
+        },
+        "kick_defense": {
+          "max_edge_stretch": 2.4649,
+          "edge_observations_gt2": 2
+        },
+        "listen": {
+          "max_edge_stretch": 1.9959,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 2.1111,
+          "edge_observations_gt2": 1
+        },
+        "rise": {
+          "max_edge_stretch": 2.0879,
+          "edge_observations_gt2": 1
+        },
+        "run": {
+          "max_edge_stretch": 3.2364,
+          "edge_observations_gt2": 8
+        },
+        "stretch": {
+          "max_edge_stretch": 2.0176,
+          "edge_observations_gt2": 1
+        },
+        "trot": {
+          "max_edge_stretch": 2.7047,
+          "edge_observations_gt2": 3
+        },
+        "walk": {
+          "max_edge_stretch": 2.4491,
+          "edge_observations_gt2": 2
+        }
+      },
+      "R0": {
+        "alert": {
+          "max_edge_stretch": 1.5449,
+          "edge_observations_gt2": 0
+        },
+        "death": {
+          "max_edge_stretch": 1.1904,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.7832,
+          "edge_observations_gt2": 0
+        },
+        "graze_walk": {
+          "max_edge_stretch": 1.944,
+          "edge_observations_gt2": 0
+        },
+        "groom": {
+          "max_edge_stretch": 1.7516,
+          "edge_observations_gt2": 0
+        },
+        "hurt": {
+          "max_edge_stretch": 1.4778,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.1098,
+          "edge_observations_gt2": 0
+        },
+        "kick_defense": {
+          "max_edge_stretch": 1.5047,
+          "edge_observations_gt2": 0
+        },
+        "listen": {
+          "max_edge_stretch": 1.8258,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 1.6586,
+          "edge_observations_gt2": 0
+        },
+        "rise": {
+          "max_edge_stretch": 1.6454,
+          "edge_observations_gt2": 0
+        },
+        "run": {
+          "max_edge_stretch": 2.1996,
+          "edge_observations_gt2": 1
+        },
+        "stretch": {
+          "max_edge_stretch": 1.6168,
+          "edge_observations_gt2": 0
+        },
+        "trot": {
+          "max_edge_stretch": 1.9599,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.5304,
+          "edge_observations_gt2": 0
+        }
+      },
+      "R1": {
+        "alert": {
+          "max_edge_stretch": 1.1645,
+          "edge_observations_gt2": 0
+        },
+        "death": {
+          "max_edge_stretch": 1.106,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.5838,
+          "edge_observations_gt2": 0
+        },
+        "graze_walk": {
+          "max_edge_stretch": 1.6627,
+          "edge_observations_gt2": 0
+        },
+        "groom": {
+          "max_edge_stretch": 1.3669,
+          "edge_observations_gt2": 0
+        },
+        "hurt": {
+          "max_edge_stretch": 1.1619,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.1058,
+          "edge_observations_gt2": 0
+        },
+        "kick_defense": {
+          "max_edge_stretch": 1.2551,
+          "edge_observations_gt2": 0
+        },
+        "listen": {
+          "max_edge_stretch": 1.2356,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 1.2324,
+          "edge_observations_gt2": 0
+        },
+        "rise": {
+          "max_edge_stretch": 1.2272,
+          "edge_observations_gt2": 0
+        },
+        "run": {
+          "max_edge_stretch": 1.4508,
+          "edge_observations_gt2": 0
+        },
+        "stretch": {
+          "max_edge_stretch": 1.2528,
+          "edge_observations_gt2": 0
+        },
+        "trot": {
+          "max_edge_stretch": 1.3393,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.2097,
+          "edge_observations_gt2": 0
+        }
+      }
+    },
+    "final": {
+      "HQ": {
+        "alert": {
+          "max_edge_stretch": 1.4963,
+          "edge_observations_gt2": 0
+        },
+        "death": {
+          "max_edge_stretch": 1.2775,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.9878,
+          "edge_observations_gt2": 0
+        },
+        "graze_walk": {
+          "max_edge_stretch": 2.351,
+          "edge_observations_gt2": 2
+        },
+        "groom": {
+          "max_edge_stretch": 1.6859,
+          "edge_observations_gt2": 0
+        },
+        "hurt": {
+          "max_edge_stretch": 1.5932,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.2285,
+          "edge_observations_gt2": 0
+        },
+        "kick_defense": {
+          "max_edge_stretch": 2.4649,
+          "edge_observations_gt2": 2
+        },
+        "listen": {
+          "max_edge_stretch": 1.9959,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 2.1111,
+          "edge_observations_gt2": 1
+        },
+        "rise": {
+          "max_edge_stretch": 2.0879,
+          "edge_observations_gt2": 1
+        },
+        "run": {
+          "max_edge_stretch": 2.6968,
+          "edge_observations_gt2": 3
+        },
+        "stretch": {
+          "max_edge_stretch": 2.0176,
+          "edge_observations_gt2": 1
+        },
+        "trot": {
+          "max_edge_stretch": 2.6243,
+          "edge_observations_gt2": 3
+        },
+        "walk": {
+          "max_edge_stretch": 2.4491,
+          "edge_observations_gt2": 2
+        }
+      },
+      "R0": {
+        "alert": {
+          "max_edge_stretch": 1.5449,
+          "edge_observations_gt2": 0
+        },
+        "death": {
+          "max_edge_stretch": 1.1904,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.7832,
+          "edge_observations_gt2": 0
+        },
+        "graze_walk": {
+          "max_edge_stretch": 1.944,
+          "edge_observations_gt2": 0
+        },
+        "groom": {
+          "max_edge_stretch": 1.7516,
+          "edge_observations_gt2": 0
+        },
+        "hurt": {
+          "max_edge_stretch": 1.4778,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.1098,
+          "edge_observations_gt2": 0
+        },
+        "kick_defense": {
+          "max_edge_stretch": 1.5047,
+          "edge_observations_gt2": 0
+        },
+        "listen": {
+          "max_edge_stretch": 1.8258,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 1.6586,
+          "edge_observations_gt2": 0
+        },
+        "rise": {
+          "max_edge_stretch": 1.6454,
+          "edge_observations_gt2": 0
+        },
+        "run": {
+          "max_edge_stretch": 1.9023,
+          "edge_observations_gt2": 0
+        },
+        "stretch": {
+          "max_edge_stretch": 1.6168,
+          "edge_observations_gt2": 0
+        },
+        "trot": {
+          "max_edge_stretch": 1.9143,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.5304,
+          "edge_observations_gt2": 0
+        }
+      },
+      "R1": {
+        "alert": {
+          "max_edge_stretch": 1.1645,
+          "edge_observations_gt2": 0
+        },
+        "death": {
+          "max_edge_stretch": 1.106,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.5838,
+          "edge_observations_gt2": 0
+        },
+        "graze_walk": {
+          "max_edge_stretch": 1.6627,
+          "edge_observations_gt2": 0
+        },
+        "groom": {
+          "max_edge_stretch": 1.3669,
+          "edge_observations_gt2": 0
+        },
+        "hurt": {
+          "max_edge_stretch": 1.1619,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.1058,
+          "edge_observations_gt2": 0
+        },
+        "kick_defense": {
+          "max_edge_stretch": 1.2551,
+          "edge_observations_gt2": 0
+        },
+        "listen": {
+          "max_edge_stretch": 1.2356,
+          "edge_observations_gt2": 0
+        },
+        "rest": {
+          "max_edge_stretch": 1.2324,
+          "edge_observations_gt2": 0
+        },
+        "rise": {
+          "max_edge_stretch": 1.2272,
+          "edge_observations_gt2": 0
+        },
+        "run": {
+          "max_edge_stretch": 1.3272,
+          "edge_observations_gt2": 0
+        },
+        "stretch": {
+          "max_edge_stretch": 1.2528,
+          "edge_observations_gt2": 0
+        },
+        "trot": {
+          "max_edge_stretch": 1.3216,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.2097,
+          "edge_observations_gt2": 0
+        }
+      }
+    },
+    "vertices_relaxed": {
+      "HQ": 379,
+      "R0": 132,
+      "R1": 0
+    },
+    "amplitude_changes": {
+      "run": 0.7377928814165622,
+      "trot": 0.95
+    },
+    "observations_before": 83,
+    "observations_after": 15,
+    "maximum_before": 4.551,
+    "maximum_after": 2.6968
+  }
+}

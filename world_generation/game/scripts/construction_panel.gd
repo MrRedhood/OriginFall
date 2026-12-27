@@ -1,0 +1,291 @@
+class_name OriginFallConstructionPanel
+extends PanelContainer
+## Scene-independent player interface. Reads copied snapshots, sends commands to
+## injected authority/dispatcher; does not own inventory, clock or simulation.
+var _authority
+var _production
+var _context:Callable
+var _dispatch:Callable
+var _ready_ui:=false
+var _defs:Array=[]
+var _instances:Array=[]
+var _jobs:Array=[]
+var _recipes:Array=[]
+var _def_picker:OptionButton
+var _instance_picker:OptionButton
+var _recipe_picker:OptionButton
+var _job_picker:OptionButton
+var _site_label:RichTextLabel
+var _work_label:RichTextLabel
+var _recipe_label:RichTextLabel
+var _stock_label:RichTextLabel
+var _stock_search:LineEdit
+var _job_detail:RichTextLabel
+var _message:Label
+var _condition:CheckBox
+var _crew:SpinBox
+var _recipe_workers:SpinBox
+var _place:Button
+var _set_crew:Button
+var _cancel:Button
+var _repair:Button
+var _start:Button
+var _cancel_recipe:Button
+var _last_message:=""
+var _last_ok:=true
+var _current_def:=""
+var _current_instance:=""
+var _current_recipe:=""
+var _current_job:=""
+
+func bind(authority,production,context_provider:Callable,command_dispatch:Callable=Callable())->bool:
+	if authority==null or production==null or not context_provider.is_valid():return false
+	_authority=authority;_production=production;_context=context_provider
+	_dispatch=command_dispatch if command_dispatch.is_valid() else Callable(authority,"execute_command")
+	if not _ready_ui:_build_ui()
+	refresh()
+	return true
+
+func _ready()->void:
+	if not _ready_ui:_build_ui()
+
+func _heading(parent:Container,text_value:String)->void:
+	var l:=Label.new();l.text=text_value;l.add_theme_font_size_override("font_size",18);parent.add_child(l)
+
+func _button(parent:Container,text_value:String,callback:Callable)->Button:
+	var b:=Button.new();b.text=text_value;b.custom_minimum_size=Vector2(0,42);b.size_flags_horizontal=Control.SIZE_EXPAND_FILL;parent.add_child(b);b.pressed.connect(callback);return b
+
+func _info(parent:Container,min_height:float)->RichTextLabel:
+	var l:=RichTextLabel.new();l.fit_content=true;l.scroll_active=false;l.bbcode_enabled=false;l.custom_minimum_size=Vector2(0,min_height);l.size_flags_horizontal=Control.SIZE_EXPAND_FILL;parent.add_child(l);return l
+
+func _option(parent:Container,callback:Callable)->OptionButton:
+	var picker:=OptionButton.new();picker.fit_to_longest_item=false;picker.custom_minimum_size=Vector2(0,42);picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;parent.add_child(picker);picker.item_selected.connect(callback);return picker
+
+func _build_ui()->void:
+	_ready_ui=true
+	custom_minimum_size=Vector2(300,0)
+	var skin:=StyleBoxFlat.new();skin.bg_color=Color("#17232b");skin.border_color=Color("#466077");skin.set_border_width_all(1);skin.set_corner_radius_all(12);skin.content_margin_left=12;skin.content_margin_right=12;skin.content_margin_top=10;skin.content_margin_bottom=10
+	add_theme_stylebox_override("panel",skin)
+	var scroll:=ScrollContainer.new();scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;add_child(scroll)
+	var col:=VBoxContainer.new();col.size_flags_horizontal=Control.SIZE_EXPAND_FILL;col.add_theme_constant_override("separation",8);scroll.add_child(col)
+	_heading(col,"Construction")
+	_def_picker=_option(col,_select_def)
+	_site_label=_info(col,70)
+	_condition=CheckBox.new();_condition.text="Accept conditional site risks";col.add_child(_condition)
+	_place=_button(col,"Place selected building",_place_selected)
+	_heading(col,"Construction & maintenance")
+	_instance_picker=_option(col,_select_instance)
+	_work_label=_info(col,70)
+	var workers_row:=HBoxContainer.new();col.add_child(workers_row)
+	var wl:=Label.new();wl.text="Work crew";workers_row.add_child(wl)
+	_crew=SpinBox.new();_crew.min_value=0;_crew.max_value=16;_crew.step=1;_crew.size_flags_horizontal=Control.SIZE_EXPAND_FILL;workers_row.add_child(_crew)
+	_set_crew=_button(workers_row,"Apply",_apply_crew)
+	var actions:=HBoxContainer.new();col.add_child(actions)
+	_cancel=_button(actions,"Cancel project",_cancel_selected)
+	_repair=_button(actions,"Repair",_repair_selected)
+	_heading(col,"Production")
+	_recipe_picker=_option(col,_select_recipe)
+	var rw:=HBoxContainer.new();col.add_child(rw)
+	var rwl:=Label.new();rwl.text="Workshop crew";rw.add_child(rwl)
+	_recipe_workers=SpinBox.new();_recipe_workers.min_value=1;_recipe_workers.max_value=4;_recipe_workers.step=1;_recipe_workers.value=1;_recipe_workers.size_flags_horizontal=Control.SIZE_EXPAND_FILL;rw.add_child(_recipe_workers)
+	_recipe_workers.value_changed.connect(func(_value):_refresh_recipe())
+	_recipe_label=_info(col,70)
+	_start=_button(col,"Start production",_start_selected)
+	_job_picker=_option(col,_select_job)
+	_job_detail=_info(col,45)
+	_cancel_recipe=_button(col,"Cancel selected production",_cancel_job)
+	_heading(col,"Available stocks")
+	_stock_search=LineEdit.new();_stock_search.placeholder_text="Search stocked resource";_stock_search.custom_minimum_size=Vector2(0,42);col.add_child(_stock_search);_stock_search.text_changed.connect(func(_text):_refresh_stock())
+	_stock_label=_info(col,50)
+	_button(col,"Refresh",refresh)
+	_message=Label.new();_message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(_message)
+
+func _ctx()->Dictionary:
+	if not _context.is_valid():return {}
+	var c=_context.call()
+	return c if c is Dictionary else {}
+
+func _fill(picker:OptionButton,rows:Array,selected:String,labeler:Callable,empty_text:String)->int:
+	picker.clear()
+	var index:=-1
+	for i in rows.size():
+		picker.add_item(str(labeler.call(rows[i])))
+		if str(rows[i].id)==selected:index=i
+	if rows.is_empty():
+		picker.add_item(empty_text);picker.disabled=true;picker.select(0);return -1
+	picker.disabled=false
+	if index<0:index=0
+	picker.select(index)
+	return index
+
+func _resources(req:Dictionary,include_available:bool=false)->String:
+	var labels:PackedStringArray=[]
+	var keys:Array=req.keys();keys.sort()
+	for k in keys:
+		var meta:Dictionary=_production.resource(str(k))
+		var label:=str(meta.get("name",k))+" "+str(int(req[k]))
+		if include_available:label+=" / "+str(_production.available(k))+" avail."
+		labels.append(label)
+	return ", ".join(labels) if not labels.is_empty() else "none"
+
+func refresh()->void:
+	if not _ready_ui or _authority==null:return
+	var current:=_ctx()
+	_defs=_authority.definitions()
+	var di:=_fill(_def_picker,_defs,_current_def,func(d):return str(d.name)+" • "+str(d.era),"No building definitions")
+	_current_def=str(_defs[di].id) if di>=0 else ""
+	_instances=_authority.list_instances()
+	var ii:=_fill(_instance_picker,_instances,_current_instance,func(b):return str(b.id)+" • "+str(_authority.definition(str(b.definition_id)).name),"No placed buildings")
+	_current_instance=str(_instances[ii].id) if ii>=0 else ""
+	_refresh_site()
+	_refresh_instance()
+	_refresh_recipe_list()
+	_refresh_jobs()
+	_refresh_stock()
+	var workforce:Dictionary=_authority.workforce_snapshot()
+	_message.text="Day %s • Crew %s/%s\n%s"%[_authority.current_day(),workforce.used,workforce.capacity,_last_message]
+	_message.add_theme_color_override("font_color",Color("#e6f4e2") if _last_ok else Color("#ffd6a6"))
+	_place.disabled=_place.disabled or _current_def.is_empty() or _authority.pending_work() or not current.has("lat") or not current.has("lon")
+
+func _refresh_stock()->void:
+	if _production==null:return
+	var stock:Dictionary=_production.inventory_snapshot()
+	var keys:Array=stock.keys();keys.sort()
+	var query:=_stock_search.text.strip_edges().to_lower()
+	var shown:Dictionary={}
+	var matches:=0
+	for k in keys:
+		var meta:Dictionary=_production.resource(str(k))
+		if not query.is_empty() and query not in str(k).to_lower() and query not in str(meta.get("name",k)).to_lower():continue
+		matches+=1
+		if shown.size()<30:shown[k]=stock[k]
+	var extra:="\n+"+str(matches-30)+" additional matching types" if matches>30 else ""
+	_stock_label.text=_resources(shown)+extra
+
+func _refresh_site()->void:
+	if _current_def.is_empty():_site_label.text="No building selected.";_place.disabled=true;return
+	var d:Dictionary=_authority.definition(_current_def);var ctx:=_ctx()
+	var total:Dictionary={};var hours:=0
+	for st in d.stages:
+		hours+=int(st.labor_hours)
+		for k in st.materials:total[k]=int(total.get(k,0))+int(st.materials[k])
+	if not ctx.has("lat") or not ctx.has("lon"):
+		_site_label.text="Select a world location.\nTotal: "+str(hours)+" crew-hours\nMaterials: "+_resources(total,true);_place.disabled=true;return
+	var a:Dictionary=_authority.assess(_current_def,float(ctx.lat),float(ctx.lon),int(ctx.get("day",_authority.current_day())),ctx.get("techs",[]),str(ctx.get("era","Stone Age")))
+	var blockers:PackedStringArray=[]
+	for b in a.get("blockers",[]):blockers.append(str(b))
+	var cautions:PackedStringArray=[]
+	for b in a.get("cautions",[]):cautions.append(str(b))
+	_site_label.text="%s • %s° slope • %s\n%s × %s m • %s crew-hours\nMaterials: %s\nFirst stage missing: %s"%[str(a.get("result","unknown")).capitalize(),"%.1f"%float(a.get("slope_degrees",0)),a.get("landform",""),d.site_width_m,d.site_depth_m,hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
+	if not blockers.is_empty():_site_label.text+="\nBlocked: "+"; ".join(blockers)
+	if not cautions.is_empty():_site_label.text+="\nCaution: "+"; ".join(cautions)
+	_place.disabled=not bool(a.ok) or _authority.pending_work()
+
+func _refresh_instance()->void:
+	if _current_instance.is_empty():
+		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_repair.disabled=true;return
+	var b:Dictionary=_authority.get_instance(_current_instance)
+	var p:Dictionary=_authority.progress(_current_instance)
+	_crew.value=int(b.crew)
+	_work_label.text="%s • %s\n%s/%s crew-hours • condition %.1f%%\nCrew: %s | Missing: %s"%[str(b.status).capitalize(),p.stage_name,p.labor_done,p.labor_total,p.condition_percent,b.crew,_resources(p.material_shortage)]
+	if not str(p.blocker).is_empty():_work_label.text+="\nBlocked: "+str(p.blocker)
+	_set_crew.disabled=b.status not in ["planned","building","repairing"] or _authority.pending_work()
+	_cancel.disabled=b.status not in ["planned","building"] or _authority.pending_work()
+	_repair.disabled=b.status!="complete" or float(b.condition)>=10000 or _authority.pending_work() or (_production.has_method("station_busy") and _production.station_busy(_current_instance))
+
+func _refresh_recipe_list()->void:
+	_recipes=[]
+	if not _current_instance.is_empty():
+		var b:Dictionary=_authority.get_instance(_current_instance)
+		_recipes=_production.list_recipes("",str(b.definition_id))
+	var i:=_fill(_recipe_picker,_recipes,_current_recipe,func(r):return str(r.name)+" • "+str(r.era),"No recipes for this building")
+	_current_recipe=str(_recipes[i].id) if i>=0 else ""
+	_refresh_recipe()
+
+func _refresh_recipe()->void:
+	_start.disabled=true
+	if _current_recipe.is_empty():_recipe_label.text="Select a building with a matching recipe. Construction must finish first.";return
+	var r:Dictionary=_production.recipe(_current_recipe)
+	_recipe_workers.max_value=int(r.max_workers)
+	var c:=_ctx()
+	var q:Dictionary=_authority.recipe_quote(_current_instance,_current_recipe,c.get("techs",[]),str(c.get("era","Stone Age")),int(_recipe_workers.value))
+	var reasons:PackedStringArray=[]
+	for reason in q.get("reasons",[]):reasons.append(str(reason))
+	_recipe_label.text="Inputs: "+_resources(r.inputs,true)+"\nOutputs: "+_resources(r.outputs)+"\nMinimum "+str(r.min_hours)+" h • "+str(r.labor_hours)+" crew-hours"
+	if not bool(q.ready):_recipe_label.text+="\nBlocked: "+"; ".join(reasons)+"\nMissing: "+_resources(q.get("missing",{}))
+	_start.disabled=not bool(q.ready)
+
+func _refresh_jobs()->void:
+	_jobs=[]
+	if _production.has_method("jobs_snapshot"):
+		var jobs:Dictionary=_production.jobs_snapshot()
+		var keys:Array=jobs.keys();keys.sort();keys.reverse()
+		for key in keys:
+			if str(key).begins_with("BUILDJOB-") and _jobs.size()<24:_jobs.append(jobs[key])
+	else:
+		for key in _production.active_jobs():
+			if str(key).begins_with("BUILDJOB-"):_jobs.append(_production.job(key))
+	var i:=_fill(_job_picker,_jobs,_current_job,func(j):return str(j.id)+" • "+str(j.status)+" "+str(j.elapsed_hours)+" h","No production history")
+	_current_job=str(_jobs[i].id) if i>=0 else ""
+	_refresh_job_detail()
+
+func _refresh_job_detail()->void:
+	_cancel_recipe.disabled=true
+	if _current_job.is_empty():_job_detail.text="No selected production job.";return
+	var job:Dictionary=_production.job(_current_job)
+	if job.is_empty():return
+	var recipe_row:Dictionary=_production.recipe(str(job.recipe_id))
+	_job_detail.text="%s • %s\nElapsed %s/%s h • Labor %s/%s h • Crew %s\nOutput: %s"%[str(recipe_row.get("name",job.recipe_id)),job.status,job.elapsed_hours,recipe_row.get("min_hours",0),job.labor_done,recipe_row.get("labor_hours",0),job.workers,_resources(recipe_row.get("outputs",{}))]
+	_cancel_recipe.disabled=job.status not in ["running","blocked_output"] or _authority.pending_work()
+
+func _select_def(i:int)->void:
+	if i>=0 and i<_defs.size():_current_def=str(_defs[i].id);_condition.button_pressed=false;_refresh_site()
+func _select_instance(i:int)->void:
+	if i>=0 and i<_instances.size():_current_instance=str(_instances[i].id);_current_recipe="";_refresh_instance();_refresh_recipe_list()
+func _select_recipe(i:int)->void:
+	if i>=0 and i<_recipes.size():_current_recipe=str(_recipes[i].id);_refresh_recipe()
+func _select_job(i:int)->void:
+	if i>=0 and i<_jobs.size():_current_job=str(_jobs[i].id);_refresh_job_detail()
+
+func _send(action:Dictionary)->void:
+	action["api"]=1
+	if not _dispatch.is_valid():return
+	var r=_dispatch.call(action)
+	if not r is Dictionary:_last_ok=false;_last_message="Command returned no result";refresh();return
+	_last_ok=bool(r.get("ok",false))
+	_last_message="Accepted" if _last_ok else str(r.get("reason","Command rejected"))
+	if r.has("instance"):_current_instance=str(r.instance.id)
+	if _last_ok and str(action.action)=="place":_condition.button_pressed=false
+	if r.has("job_id"):_current_job=str(r.job_id)
+	refresh()
+
+func _place_selected()->void:
+	var c:=_ctx()
+	if not c.has("lat") or not c.has("lon"):return
+	_send({"action":"place","definition_id":_current_def,"lat":float(c.lat),"lon":float(c.lon),"day":int(c.get("day",_authority.current_day())),"techs":c.get("techs",[]),"era":str(c.get("era","Stone Age")),"accept_conditional":_condition.button_pressed})
+func _apply_crew()->void:_send({"action":"set_crew","instance_id":_current_instance,"workers":int(_crew.value)})
+func _cancel_selected()->void:_send({"action":"cancel","instance_id":_current_instance})
+func _repair_selected()->void:_send({"action":"repair","instance_id":_current_instance})
+func _start_selected()->void:
+	var c:=_ctx()
+	_send({"action":"start_recipe","instance_id":_current_instance,"recipe_id":_current_recipe,"workers":int(_recipe_workers.value),"techs":c.get("techs",[]),"era":str(c.get("era","Stone Age"))})
+func _cancel_job()->void:_send({"action":"cancel_recipe","job_id":_current_job})
+
+func select_building_definition(id:String)->bool:
+	for i in _defs.size():
+		if str(_defs[i].id)==id:_def_picker.select(i);_select_def(i);return true
+	return false
+func select_building_instance(id:String)->bool:
+	for i in _instances.size():
+		if str(_instances[i].id)==id:_instance_picker.select(i);_select_instance(i);return true
+	return false
+func select_recipe(id:String)->bool:
+	for i in _recipes.size():
+		if str(_recipes[i].id)==id:_recipe_picker.select(i);_select_recipe(i);return true
+	return false
+func select_active_job(id:String)->bool:
+	for i in _jobs.size():
+		if str(_jobs[i].id)==id:_job_picker.select(i);_select_job(i);return true
+	return false
+func shown_state()->Dictionary:
+	return {"definition":_current_def,"instance":_current_instance,"recipe":_current_recipe,"job":_current_job,"message":_last_message,"ok":_last_ok}

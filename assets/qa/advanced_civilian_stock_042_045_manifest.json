@@ -1,0 +1,181 @@
+{
+  "batch": "042_045",
+  "asset_count": 4,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "APE-000042",
+      "row": 42,
+      "old_id": "CLT-000129",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Robotic exosuit work harness",
+      "name": "Robotic exosuit work harness",
+      "category": "Advanced civilian logistics, equipment and support props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2032,
+            "verts": 1088,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 868,
+            "verts": 484,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 576,
+            "verts": 332,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 408,
+            "verts": 244,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000043",
+      "row": 43,
+      "old_id": "support:plan-modern-phone",
+      "source": "plan.md",
+      "source_name": "Modern \u2014 phone, tools, vehicle interaction",
+      "name": "Modern handheld communication phone stock",
+      "category": "Advanced civilian logistics, equipment and support props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 912,
+            "verts": 486,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 480,
+            "verts": 270,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 192,
+            "verts": 104,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 156,
+            "verts": 86,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000044",
+      "row": 44,
+      "old_id": "support:INF-000127:sealed-case-rack",
+      "source": "docs/transport/originfall_transport_infrastructure_networks_batch_001_INF_000001_000128.md.gz",
+      "source_name": "Interplanetary cargo staging hub",
+      "name": "Orbital cargo staging restraint rack",
+      "category": "Advanced civilian logistics, equipment and support props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1132,
+            "verts": 620,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 652,
+            "verts": 380,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 436,
+            "verts": 264,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 300,
+            "verts": 188,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000045",
+      "row": 45,
+      "old_id": "support:ENG-000081:removable-pack",
+      "source": "docs/infrastructure/energy/originfall_energy_power_fuel_stations_master_plan_001.md.gz",
+      "source_name": "Battery swap station",
+      "name": "Sealed modular civilian battery pack stock",
+      "category": "Advanced civilian logistics, equipment and support props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1224,
+            "verts": 636,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 600,
+            "verts": 324,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 328,
+            "verts": 180,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 264,
+            "verts": 148,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "6e8b7ad200d38438129b860168b35d8c104514561af699047fae1a7da3cb6981",
+  "glb_sha256": "373959d7411c59e851b2a4d43c179673f0960a504b97ad8da3be71d29c5b5cff"
+}

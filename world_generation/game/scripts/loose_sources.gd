@@ -1,0 +1,298 @@
+class_name OriginFallLooseSources
+extends RefCounted
+## Sparse finite accessible surface material, raw freshwater and detached
+## branch litter. Not ore reserves, whole river volume or actual hydrology.
+const SCHEMA:=1
+const API_VERSION:=1
+const CELL_M:=32.0
+const REACH_M:=160.0
+const MAX_SITES:=10000
+const MAX_RECEIPTS:=50000
+const MAX_WORK:=4096
+var world
+var ecology
+var production
+var sites:Dictionary={}
+var receipts:Dictionary={}
+var renewable_ids:Array[String]=[]
+var clock:int=0
+var pending:bool=false
+var cursor:int=0
+var valid:=false
+func _init(source_ecology,stock_backend)->void:
+	ecology=source_ecology;production=stock_backend
+	if ecology==null or production==null:return
+	world=ecology.world
+	if world==null or not production.catalog.valid:return
+	for id in ["cobble","river_pebble","river_gravel","river_sand","alluvial_clay","basalt","limestone","river_freshwater","lake_freshwater","oak_branch","oak_leaf","willow_branch","willow_twig","common_reed_fiber"]:
+		if not production.catalog.has_resource(id):return
+	clock=int(ecology.tick)/int(ecology.DAY_TICKS);valid=true
+
+func _whole(x:Variant,lo:int,hi:int)->bool:
+	return typeof(x) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(x)) and float(x)==floorf(float(x)) and float(x)>=lo and float(x)<=hi
+
+func _pos_ok(lat:float,lon:float)->bool:
+	return is_finite(lat) and is_finite(lon) and absf(lat)<=PI/2 and absf(lon)<=PI
+
+func _request_ok(id:String)->bool:
+	if id.is_empty() or id.length()>80:return false
+	for c in id:
+		if not c in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-:":return false
+	return true
+
+func _boundary()->bool:
+	return valid and not pending and ecology.pending.is_empty() and ecology.fast_day==0 and (ecology.plants==null or not ecology.plants.pending) and not production.is_tick_pending() and clock==int(ecology.tick)/int(ecology.DAY_TICKS)
+
+func _site_point(row:int,col:int)->Array[float]:
+	var rows:=ceili(PI*world.RADIUS_M/CELL_M)
+	if row<0 or row>=rows:return []
+	var lat:=clampf(-PI/2+(float(row)+.5)*CELL_M/world.RADIUS_M,-PI/2,PI/2)
+	var columns:=maxi(1,roundi(TAU*world.RADIUS_M*maxf(0.0,cos(lat))/CELL_M))
+	if col<0 or col>=columns:return []
+	return [lat,(float(col)+.5)*TAU/columns-PI]
+
+func _site_indices(lat:float,lon:float)->Array[int]:
+	var row:=floori((lat+PI/2)*world.RADIUS_M/CELL_M)
+	var center_lat:=clampf(-PI/2+(float(row)+.5)*CELL_M/world.RADIUS_M,-PI/2,PI/2)
+	var columns:=maxi(1,roundi(TAU*world.RADIUS_M*maxf(0.0,cos(center_lat))/CELL_M))
+	return [row,clampi(floori(fposmod(lon+PI,TAU)/TAU*columns),0,columns-1)]
+
+func _near_river(lat:float,lon:float)->bool:
+	# Verify actual river water nearby, not merely a blue map or wet soil.
+	for offset in [Vector2(32,0),Vector2(-32,0),Vector2(0,32),Vector2(0,-32),Vector2(32,32),Vector2(-32,32),Vector2(32,-32),Vector2(-32,-32)]:
+		var pt:Array=world.geodesic(lat,lon,offset.x,offset.y)
+		var s:Dictionary=world.sample(pt[0],pt[1],180)
+		if s.water=="river" and s.get("salinity","")=="fresh":return true
+	return false
+
+func _site_definition(row:int,col:int)->Dictionary:
+	var pt:=_site_point(row,col)
+	if pt.is_empty():return {}
+	var lat:float=pt[0];var lon:float=pt[1]
+	var s:Dictionary=world.sample(lat,lon,180)
+	var resource:="";var kind:="stone";var interval:=0;var rate:=0
+	var n:float=world.lattice(row,col,0,681)
+	if s.get("salinity","")=="fresh" and s.water in ["river","freshwater lake"] and float(s.get("water_depth_m",INF))<=3.0:
+		resource="river_freshwater" if s.water=="river" else "lake_freshwater"
+		kind="water";interval=1;rate=4 if s.water=="river" else 2
+	elif s.water=="none" and int(s.get("ocean",0))==0:
+		var shape:int=int(s.get("landform_id",0))
+		if shape in [21,22,23,39] and float(s.get("freshwater_distance_m",INF))<=48.0 and _near_river(lat,lon):
+			resource=["river_pebble","river_gravel","river_sand","alluvial_clay"][mini(3,floori(n*4))]
+		elif shape==16:resource="basalt"
+		elif shape==19:resource="limestone"
+		elif shape in [3,9,12,20,27]:resource="cobble"
+	if resource.is_empty():return {}
+	var capacity:=20+floori(n*17) if kind=="water" else 10+floori(n*13)
+	var source_id:="SITE:%s:%s:%s:%s"%[world.world_seed,row,col,resource]
+	return {"id":source_id,"kind":kind,"resource_id":resource,"lat":lat,"lon":lon,"capacity":capacity,"interval":interval,"rate":rate,"plant_id":"","evidence":"Actual freshwater sampled point" if kind=="water" else "Actual eligible terrestrial landform; finite loose surface material only"}
+
+func _plant_litter_resources(asset:String)->Array[String]:
+	match asset:
+		"PLT-000026":return ["oak_branch","oak_leaf"]
+		"PLT-000055":return ["willow_branch","willow_twig"]
+		"PLT-000171":return ["common_reed_fiber"]
+	return []
+
+func _branch_definition(plant_id:String,resource:String,locations:Dictionary)->Dictionary:
+	if not locations.has(plant_id):return {}
+	var loc:Dictionary=locations[plant_id]
+	if resource not in _plant_litter_resources(str(loc.get("asset",""))):return {}
+	if not plant_id.begins_with("PLANT:"+str(world.world_seed)+":"):return {}
+	var leaf:=resource=="oak_leaf";var reed:=resource=="common_reed_fiber"
+	var capacity:=(5 if leaf else 3 if reed else 4)+posmod((plant_id+resource).hash(),5)
+	return {"id":"LITTER:"+plant_id+":"+resource,"kind":"reed_fiber" if reed else "litter","resource_id":resource,"lat":float(loc.lat),"lon":float(loc.lon),"capacity":capacity,"interval":14 if reed else 7,"rate":1,"plant_id":plant_id,"evidence":"Finite aboveground fiber stock from actual mature common reed" if reed else "Detached leaf or branch-size litter of actual named tree; separate from live trunk"}
+
+func _definition(id:String,locations:Dictionary)->Dictionary:
+	if id.begins_with("LITTER:"):
+		var separator:=id.rfind(":")
+		if separator<=7:return {}
+		return _branch_definition(id.substr(7,separator-7),id.substr(separator+1),locations)
+	var s:=id.split(":")
+	if s.size()!=5 or s[0]!="SITE" or s[1]!=str(world.world_seed) or not s[2].is_valid_int() or not s[3].is_valid_int():return {}
+	var d:=_site_definition(int(s[2]),int(s[3]))
+	if d.get("id","")!=id:return {}
+	return d
+
+func _new_allowed(d:Dictionary)->bool:
+	if d.kind not in ["litter","reed_fiber"]:return true
+	var plant:Dictionary=ecology.plants.view(d.plant_id) if ecology.plants!=null else {}
+	return not plant.is_empty() and plant.stage=="mature"
+
+func discover(lat:float,lon:float,era:String,permitted:bool=false)->Array[Dictionary]:
+	var out:Array[Dictionary]=[]
+	if not permitted or not _boundary() or not _pos_ok(lat,lon):return out
+	var candidates:Dictionary={}
+	for z in range(-2,3):
+		for x in range(-2,3):
+			var pt:Array=world.geodesic(lat,lon,x*CELL_M,z*CELL_M)
+			var ij:=_site_indices(pt[0],pt[1]);var d:=_site_definition(ij[0],ij[1])
+			if not d.is_empty():candidates[d.id]=true
+	# Bounded patch-spatial lookup, not global scan of all plants.
+	var tile:Vector2i=ecology.tile(lat,lon)
+	for z in range(-1,2):
+		for x in range(-1,2):
+			var patch:Dictionary=ecology.patches.get(ecology.key(tile+Vector2i(x,z)),{})
+			for id in patch.get("plant_ids",[]):
+				var loc:Dictionary=ecology.plant_locations.get(id,{})
+				for material in _plant_litter_resources(str(loc.get("asset",""))):
+					var d:=_branch_definition(id,material,ecology.plant_locations)
+					if not d.is_empty():candidates[d.id]=true
+	var ids:=candidates.keys();ids.sort()
+	for id in ids:
+		var q:=quote(id,lat,lon,era,true)
+		if q.ready:out.append(q)
+	out.sort_custom(func(a,b):return a.distance_m<b.distance_m if a.distance_m!=b.distance_m else a.id<b.id)
+	return out
+
+func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false)->Dictionary:
+	if not permitted or not _boundary() or not _pos_ok(lat,lon):return {"ready":false,"reason":"Explicit access and completed ecology day required"}
+	var d:Dictionary=sites[id].definition if sites.has(id) else _definition(id,ecology.plant_locations)
+	if d.is_empty():return {"ready":false,"reason":"No verified loose source at this identity"}
+	if not sites.has(id) and not _new_allowed(d):return {"ready":false,"reason":"No mature named tree for initial detached litter"}
+	var dist:float=world.distance_m(lat,lon,float(d.lat),float(d.lon))
+	if not is_finite(dist) or dist>REACH_M:return {"ready":false,"reason":"Loose material outside gathering reach"}
+	var meta:Dictionary=production.resource(d.resource_id)
+	if not production.catalog.era_allows(era,meta.get("era","")):return {"ready":false,"reason":"Resource era not yet available"}
+	if d.kind=="reed_fiber" and (ecology.plants==null or ecology.plants.view(d.plant_id).get("stage","")!="mature"):return {"ready":false,"reason":"Reed fiber requires mature living plant"}
+	var count:int=int(sites[id].remaining) if sites.has(id) else int(d.capacity)
+	# A water site can retain recorded stock during a season but cannot be
+	# accessed when its actual local water disappears or freezes.
+	if d.kind=="water" and not _water_open(d,clock):return {"ready":false,"reason":"Freshwater unavailable at current local conditions"}
+	var room:int=production.MAX_STOCK-production.available(d.resource_id)
+	if count<=0 or room<=0:return {"ready":false,"reason":"Source exhausted or destination full"}
+	var q:=d.duplicate(true);q.ready=true;q.reason="";q.available=mini(count,room);q.stock=count;q.resource_name=meta.name;q.distance_m=dist
+	return q
+
+func _water_open(d:Dictionary,day:int)->bool:
+	var s:Dictionary=world.sample(float(d.lat),float(d.lon),180+day)
+	var target:="river" if d.resource_id=="river_freshwater" else "freshwater lake"
+	return s.water==target and s.get("salinity","")=="fresh" and float(s.get("water_depth_m",INF))<=3.0 and not bool(s.get("climate",{}).get("freeze",false))
+
+func _receipt_id(id:String)->String:return "loose:"+str(world.world_seed)+":"+id
+func _fail(reason:String)->Dictionary:return {"ok":false,"error":reason,"units":0}
+
+func gather(cmd:Dictionary,lat:float,lon:float,era:String,permitted:bool=false)->Dictionary:
+	if not permitted:return _fail("Gathering access required")
+	if cmd.get("api")!=API_VERSION or cmd.get("action")!="gather_loose" or not cmd.get("request_id") is String or not _request_ok(cmd.request_id) or not cmd.get("source_id") is String or not _whole(cmd.get("quantity"),1,1000000):return _fail("Invalid loose-gather command")
+	var request_id:String=cmd.request_id;var id:String=cmd.source_id;var qty:=int(cmd.quantity)
+	if receipts.has(request_id):
+		var prior:Dictionary=receipts[request_id]
+		if prior.source_id!=id or prior.units!=qty:return _fail("Conflicting replay request")
+		var replay:=prior.duplicate(true);replay.ok=true;replay.replayed=true;return replay
+	if receipts.size()>=MAX_RECEIPTS:return _fail("Receipt cap reached")
+	var q:=quote(id,lat,lon,era,true)
+	if not q.ready:return _fail(q.reason)
+	if qty>q.available:return _fail("Insufficient finite source or destination capacity")
+	var receipt_id:=_receipt_id(request_id)
+	if not production.can_credit_external(q.resource_id,qty,receipt_id):return _fail("Duplicate or unavailable destination receipt")
+	var created:=not sites.has(id)
+	if created:
+		if sites.size()>=MAX_SITES:return _fail("Source registry cap reached")
+		var d:=_definition(id,ecology.plant_locations)
+		sites[id]={"definition":d,"initial":int(d.capacity),"remaining":int(d.capacity),"regenerated":0,"consumed":0,"registered_day":clock,"last_day":clock}
+		if d.interval>0:renewable_ids.insert(renewable_ids.bsearch(id),id)
+	var row:Dictionary=sites[id]
+	row.remaining=int(row.remaining)-qty;row.consumed=int(row.consumed)+qty
+	if not production.credit_external(q.resource_id,qty,receipt_id):
+		if created:sites.erase(id);renewable_ids.erase(id)
+		else:row.remaining=int(row.remaining)+qty;row.consumed=int(row.consumed)-qty
+		return _fail("Destination declined; source unchanged")
+	var rec:Dictionary={"request_id":request_id,"receipt_id":receipt_id,"source_id":id,"resource_id":q.resource_id,"units":qty,"day":clock,"production_hour":int(production.clock)}
+	receipts[request_id]=rec
+	var result:=rec.duplicate(true);result.ok=true;result.replayed=false
+	return result
+
+func _step(id:String,day:int)->void:
+	var row:Dictionary=sites[id];var d:Dictionary=row.definition
+	row.last_day=day
+	if day<=int(row.registered_day) or posmod(day-int(row.registered_day),int(d.interval))!=0:return
+	if row.remaining>=d.capacity:return
+	if d.kind=="water":
+		if not _water_open(d,day):return
+		var s:Dictionary=world.sample(float(d.lat),float(d.lon),180+day)
+		if bool(s.get("climate",{}).get("drought",false)):return
+	elif d.kind in ["litter","reed_fiber"]:
+		var plant:Dictionary=ecology.plants.view(d.plant_id) if ecology.plants!=null else {}
+		if plant.is_empty() or plant.stage!="mature":return
+	else:return
+	var amount:=mini(int(d.rate),int(d.capacity)-int(row.remaining))
+	row.remaining=int(row.remaining)+amount;row.regenerated=int(row.regenerated)+amount
+
+func advance_budget(target_day:int,budget:int)->Dictionary:
+	# Caller advances after ecology has completed each authoritative day, so leaf
+	# regeneration observes the tree's actual state on that day, not future.
+	var today:int=int(ecology.tick)/int(ecology.DAY_TICKS)
+	if valid and renewable_ids.is_empty() and not pending and target_day>=clock and target_day<=today and budget>0:
+		clock=target_day;return {"day":clock,"work":0,"complete":true}
+	if not valid or target_day<clock or target_day>today or target_day>clock+1 or budget<=0 or not ecology.pending.is_empty() or ecology.fast_day!=0 or (ecology.plants!=null and ecology.plants.pending):
+		return {"day":clock,"work":0,"complete":target_day==clock and not pending}
+	var work:=0;var cap:=mini(budget,MAX_WORK)
+	while work<cap and clock<target_day:
+		if not pending:pending=true;cursor=0
+		if cursor<renewable_ids.size():
+			_step(renewable_ids[cursor],clock+1);cursor+=1;work+=1
+		else:clock+=1;pending=false;cursor=0;work+=1
+	if pending and cursor==renewable_ids.size():clock+=1;pending=false;cursor=0
+	return {"day":clock,"work":work,"complete":clock==target_day and not pending}
+
+func snapshot()->Dictionary:
+	return {"schema":SCHEMA,"api":API_VERSION,"world_seed":str(world.world_seed) if world!=null else "","clock":clock,"pending":pending,"cursor":cursor,"sites":sites.duplicate(true),"receipts":receipts.duplicate(true)}
+
+func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)->bool:
+	if not valid or s.get("schema")!=SCHEMA or s.get("api")!=API_VERSION or s.get("world_seed")!=str(world.world_seed) or not s.get("sites") is Dictionary or not s.get("receipts") is Dictionary or not stock_save.get("external") is Dictionary or not life_save.get("plant_locations") is Dictionary:return false
+	var life_day:int=int(life_save.get("tick",-1))/int(ecology.DAY_TICKS)
+	if not _whole(s.get("clock"),0,life_day) or typeof(s.get("pending"))!=TYPE_BOOL or s.sites.size()>MAX_SITES or s.receipts.size()>MAX_RECEIPTS:return false
+	var renewable:Array[String]=[];var totals:Dictionary={};var seen:Dictionary={}
+	for id in s.sites:
+		if not id is String:return false
+		var row=s.sites[id];var expected:=_definition(id,life_save.plant_locations)
+		if not row is Dictionary or expected.is_empty() or not row.get("definition") is Dictionary:return false
+		var defn:Dictionary=row.definition
+		for key in ["id","kind","resource_id","plant_id","evidence"]:
+			if defn.get(key)!=expected[key]:return false
+		for key in ["capacity","interval","rate"]:
+			if not _whole(defn.get(key),int(expected[key]),int(expected[key])):return false
+		for key in ["lat","lon"]:
+			if typeof(defn.get(key)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(float(defn[key])) or absf(float(defn[key])-float(expected[key]))>0.000000000001:return false
+		if not _whole(row.get("initial"),int(expected.capacity),int(expected.capacity)) or not _whole(row.get("remaining"),0,int(expected.capacity)) or not _whole(row.get("regenerated"),0,1000000000) or not _whole(row.get("consumed"),0,1000000000) or not _whole(row.get("registered_day"),0,int(s.clock)) or not _whole(row.get("last_day"),int(row.registered_day),int(s.clock)+(1 if s.pending else 0)):return false
+		if int(row.initial)+int(row.regenerated)-int(row.consumed)!=int(row.remaining):return false
+		if expected.interval>0:renewable.append(id)
+		elif row.regenerated!=0:return false
+		if expected.interval>0 and int(row.regenerated)>int(expected.rate)*floori(float(int(row.last_day)-int(row.registered_day))/int(expected.interval)):return false
+	for id in s.receipts:
+		var r=s.receipts[id]
+		if not id is String or not _request_ok(id) or not r is Dictionary or r.get("request_id")!=id or r.get("receipt_id")!=_receipt_id(id) or not r.get("source_id") is String or not s.sites.has(r.source_id):return false
+		var d:Dictionary=s.sites[r.source_id].definition
+		if r.get("resource_id")!=d.resource_id or not _whole(r.get("units"),1,int(d.capacity)) or not _whole(r.get("day"),int(s.sites[r.source_id].registered_day),int(s.clock)) or not _whole(r.get("production_hour"),0,int(stock_save.get("clock",-1))):return false
+		if not stock_save.external.has(r.receipt_id) or seen.has(r.receipt_id):return false
+		var ext:Dictionary=stock_save.external[r.receipt_id]
+		if ext.get("resource")!=r.resource_id or ext.get("quantity")!=r.units or ext.get("hour")!=r.production_hour:return false
+		seen[r.receipt_id]=true;totals[r.source_id]=int(totals.get(r.source_id,0))+int(r.units)
+	for id in s.sites:
+		if int(totals.get(id,0))!=int(s.sites[id].consumed):return false
+	for key in stock_save.external:
+		if str(key).begins_with("loose:") and not seen.has(key):return false
+	renewable.sort()
+	if not _whole(s.get("cursor"),0,renewable.size()):return false
+	if s.pending:
+		if int(s.cursor)>=renewable.size() or int(s.clock)>=life_day:return false
+		for i in range(renewable.size()):
+			if int(s.sites[renewable[i]].last_day)!=int(s.clock)+(1 if i<int(s.cursor) else 0):return false
+	elif s.cursor!=0:return false
+	else:
+		for id in renewable:
+			if int(s.sites[id].last_day)!=int(s.clock):return false
+	return true
+
+func restore(s:Dictionary)->bool:
+	if not validate_snapshot(s,production.snapshot(),ecology.snapshot()):return false
+	sites=s.sites.duplicate(true);receipts=s.receipts.duplicate(true);renewable_ids.clear()
+	for id in sites:
+		sites[id].definition=_definition(id,ecology.plant_locations)
+		for k in ["initial","remaining","regenerated","consumed","registered_day","last_day"]:sites[id][k]=int(sites[id][k])
+		if sites[id].definition.interval>0:renewable_ids.append(id)
+	for id in receipts:
+		for k in ["units","day","production_hour"]:receipts[id][k]=int(receipts[id][k])
+	renewable_ids.sort();clock=int(s.clock);pending=bool(s.pending);cursor=int(s.cursor)
+	return true

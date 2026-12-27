@@ -1,0 +1,537 @@
+[
+  {
+    "id": "JUV-PAN-000026",
+    "species_id": "JUV-PAN-000026",
+    "adult_id": "PAN-000026",
+    "taxon_model_id": "PAN-000026",
+    "name": "Domestic cattle calf",
+    "life_stage": "juvenile",
+    "repository_path": "assets/runtime/fauna/CattleCalf_mobile.glb",
+    "path": "res://assets/runtime/fauna/CattleCalf_mobile.glb",
+    "mesh": "JUV-PAN-000026_R0",
+    "lods": [
+      "JUV-PAN-000026_R0",
+      "JUV-PAN-000026_R1"
+    ],
+    "nodes": [
+      "JUV-PAN-000026_R0",
+      "JUV-PAN-000026_R1"
+    ],
+    "skeleton": "JUV-PAN-000026_RIG",
+    "bones": [
+      "root",
+      "pelvis",
+      "spine",
+      "chest",
+      "neckA",
+      "neckB",
+      "neckC",
+      "head",
+      "earL",
+      "earR",
+      "frontLUpper",
+      "frontLLower",
+      "frontLPaw",
+      "frontRUpper",
+      "frontRLower",
+      "frontRPaw",
+      "tailA",
+      "tailB",
+      "tailC",
+      "hindLUpper",
+      "hindLLower",
+      "hindLPaw",
+      "hindRUpper",
+      "hindRLower",
+      "hindRPaw"
+    ],
+    "bone_parents": {
+      "root": null,
+      "pelvis": "root",
+      "spine": "pelvis",
+      "chest": "spine",
+      "neckA": "chest",
+      "neckB": "neckA",
+      "neckC": "neckB",
+      "head": "neckC",
+      "earL": "head",
+      "earR": "head",
+      "frontLUpper": "chest",
+      "frontLLower": "frontLUpper",
+      "frontLPaw": "frontLLower",
+      "frontRUpper": "chest",
+      "frontRLower": "frontRUpper",
+      "frontRPaw": "frontRLower",
+      "tailA": "pelvis",
+      "tailB": "tailA",
+      "tailC": "tailB",
+      "hindLUpper": "pelvis",
+      "hindLLower": "hindLUpper",
+      "hindLPaw": "hindLLower",
+      "hindRUpper": "pelvis",
+      "hindRLower": "hindRUpper",
+      "hindRPaw": "hindRLower"
+    },
+    "native_clips": [
+      "alert",
+      "death",
+      "defense_display",
+      "drink",
+      "graze_walk",
+      "hurt",
+      "idle",
+      "listen",
+      "rest",
+      "rise",
+      "run",
+      "stretch",
+      "trot",
+      "wade",
+      "walk"
+    ],
+    "clip_mapping": {
+      "alert": "alert",
+      "death": "death",
+      "defense_display": "defense_display",
+      "drink": "drink",
+      "graze_walk": "graze_walk",
+      "hurt": "hurt",
+      "idle": "idle",
+      "listen": "listen",
+      "rest": "rest",
+      "rise": "rise",
+      "run": "run",
+      "stretch": "stretch",
+      "trot": "trot",
+      "wade": "wade",
+      "walk": "walk"
+    },
+    "profile": "large",
+    "yaw_offset_radians": 0,
+    "sha256": "aeec427b8a42afe1f0cd37de7c0d3687729455c5d3b79d00b210dfdea7d7c97a",
+    "runtime_bytes": 1801524,
+    "mesh_triangles": {
+      "JUV-PAN-000026_R0": 1249,
+      "JUV-PAN-000026_R1": 276
+    },
+    "source_parts_manifest": "assets/blender/fauna/CattleCalf_RIGGED.blend.parts.json",
+    "source_sha256": "2f3c47c36310af179d8041b546ad13fd4e07200e2c1042feb35a08e336a5d0f7",
+    "adult_runtime_sha256": "d7a065fd3d1c02a6b11a24dd572e8c36341ef649c0816376dd63dbf754f78a12",
+    "icon_path": "assets/runtime/map_icons/CattleCalf_map.png",
+    "icon_sha256": "cf7d87a6e470b4c326503af2448e632b006da0bdfea01232eb7bb704f1a200da",
+    "anatomical_parameters": {
+      "body_length": 0.51,
+      "leg_height": 0.64,
+      "barrel_depth": 0.4,
+      "barrel_breadth": 0.41,
+      "neck_length": 0.48,
+      "neck_elevation": 0.5,
+      "muzzle_length": 0.59,
+      "cranium_breadth": 0.72,
+      "cranium_height": 0.7,
+      "paw_breadth": 0.57,
+      "tail_length": 0.63
+    },
+    "tests": {
+      "blender_source_reopened": true,
+      "source_parts_reconstructed_sha256": true,
+      "glb_geometry_skin": true,
+      "godot_import_skeleton_lods": true,
+      "godot_tested_motion_clips": 15,
+      "visual_r0_r1_rest_and_walk_reviewed": true,
+      "geometry_report": "assets/qa/juvenile_livestock/JUV-PAN-000026_geometry.json",
+      "authoring_report": "assets/qa/juvenile_livestock/JUV-PAN-000026_authoring.json",
+      "reopen_report": "assets/qa/juvenile_livestock/JUV-PAN-000026_reopen.json"
+    },
+    "limits": "Dedicated juvenile age model, not another species. Retargeted native clip motions; new gameplay behavior belongs to lifecycle simulation. Physical Android FPS not measured.",
+    "local_glb": "/workspace/scratch/df75830e3e3b/life_juveniles/delivery/assets/runtime/fauna/CattleCalf_mobile.glb",
+    "source_directory": "/workspace/scratch/df75830e3e3b/life_juveniles",
+    "local_blend": "/workspace/scratch/df75830e3e3b/life_juveniles/sources/CattleCalf_RIGGED.blend",
+    "variant_id": "JUV-PAN-000026",
+    "hq_mesh": "JUV-PAN-000026_HQ",
+    "hq_repository_path": "assets/runtime/fauna/CattleCalf_HQ.glb",
+    "hq_path": "res://assets/runtime/fauna/CattleCalf_HQ.glb",
+    "rig": "JUV-PAN-000026_RIG",
+    "bone_count": 25,
+    "hq_sha256": "4a844e08befa6efd1da8686f09f703388d78382b39eac1f977d1b61db0d794a8",
+    "blend_path": "assets/blender/fauna/juveniles/refined/CattleCalf_REFINED.blend",
+    "blend_sha256": "b5080f388ac1f4c50fdbb1a085118767ce8eed6e3ca0688b0a35debb16ab2202",
+    "triangle_counts": {
+      "R0": 2798,
+      "R1": 276,
+      "HQ": 6790
+    },
+    "resident_rgba8_mobile_bytes": 5242880,
+    "resident_rgba8_hq_bytes": 8388608,
+    "age_scale_baked": true,
+    "qa_status": "verified",
+    "rest_shape_repair": {},
+    "skin_repair": {
+      "before_count": 366,
+      "after_count": 36,
+      "max_before": 9.1204,
+      "max_after": 2.6102
+    },
+    "physical_android": "unverified"
+  },
+  {
+    "id": "JUV-PAN-000051",
+    "species_id": "JUV-PAN-000051",
+    "adult_id": "PAN-000051",
+    "taxon_model_id": "PAN-000051",
+    "name": "Domestic sheep lamb",
+    "life_stage": "juvenile",
+    "repository_path": "assets/runtime/fauna/Lamb_mobile.glb",
+    "path": "res://assets/runtime/fauna/Lamb_mobile.glb",
+    "mesh": "JUV-PAN-000051_R0",
+    "lods": [
+      "JUV-PAN-000051_R0",
+      "JUV-PAN-000051_R1"
+    ],
+    "nodes": [
+      "JUV-PAN-000051_R0",
+      "JUV-PAN-000051_R1"
+    ],
+    "skeleton": "JUV-PAN-000051_RIG",
+    "bones": [
+      "root",
+      "pelvis",
+      "spine",
+      "chest",
+      "neckA",
+      "neckB",
+      "neckC",
+      "head",
+      "earL",
+      "earR",
+      "frontLUpper",
+      "frontLLower",
+      "frontLPaw",
+      "frontRUpper",
+      "frontRLower",
+      "frontRPaw",
+      "tailA",
+      "tailB",
+      "tailC",
+      "hindLUpper",
+      "hindLLower",
+      "hindLPaw",
+      "hindRUpper",
+      "hindRLower",
+      "hindRPaw"
+    ],
+    "bone_parents": {
+      "root": null,
+      "pelvis": "root",
+      "spine": "pelvis",
+      "chest": "spine",
+      "neckA": "chest",
+      "neckB": "neckA",
+      "neckC": "neckB",
+      "head": "neckC",
+      "earL": "head",
+      "earR": "head",
+      "frontLUpper": "chest",
+      "frontLLower": "frontLUpper",
+      "frontLPaw": "frontLLower",
+      "frontRUpper": "chest",
+      "frontRLower": "frontRUpper",
+      "frontRPaw": "frontRLower",
+      "tailA": "pelvis",
+      "tailB": "tailA",
+      "tailC": "tailB",
+      "hindLUpper": "pelvis",
+      "hindLLower": "hindLUpper",
+      "hindLPaw": "hindLLower",
+      "hindRUpper": "pelvis",
+      "hindRLower": "hindRUpper",
+      "hindRPaw": "hindRLower"
+    },
+    "native_clips": [
+      "alert",
+      "climb_step",
+      "death",
+      "drink",
+      "graze_walk",
+      "hop",
+      "hurt",
+      "idle",
+      "ledge_step",
+      "listen",
+      "rest",
+      "rise",
+      "run",
+      "trot",
+      "walk"
+    ],
+    "clip_mapping": {
+      "alert": "alert",
+      "climb_step": "climb_step",
+      "death": "death",
+      "drink": "drink",
+      "graze_walk": "graze_walk",
+      "hop": "hop",
+      "hurt": "hurt",
+      "idle": "idle",
+      "ledge_step": "ledge_step",
+      "listen": "listen",
+      "rest": "rest",
+      "rise": "rise",
+      "run": "run",
+      "trot": "trot",
+      "walk": "walk"
+    },
+    "profile": "large",
+    "yaw_offset_radians": 0,
+    "sha256": "6520fb30d59b85ff335928b5eef3ab0ec0dff611c548830660f0862ddae6a9b7",
+    "runtime_bytes": 1907248,
+    "mesh_triangles": {
+      "JUV-PAN-000051_R0": 1470,
+      "JUV-PAN-000051_R1": 416
+    },
+    "source_parts_manifest": "assets/blender/fauna/Lamb_RIGGED.blend.parts.json",
+    "source_sha256": "b70d8712c6b14985475d1bd88aece71cb5b7749e6851abda2105e41fefd1dbf9",
+    "adult_runtime_sha256": "210b106c0547d5b86db2810c474b43c9e58d20228580fc3c86de9827e5fb05d2",
+    "icon_path": "assets/runtime/map_icons/Lamb_map.png",
+    "icon_sha256": "cc64d3a86d80a7b1c07b6145ee73f70c58ac71bf5ea99e6cd03ce7772b8d2e9a",
+    "anatomical_parameters": {
+      "body_length": 0.5,
+      "leg_height": 0.59,
+      "barrel_depth": 0.41,
+      "barrel_breadth": 0.45,
+      "neck_length": 0.48,
+      "neck_elevation": 0.5,
+      "muzzle_length": 0.59,
+      "cranium_breadth": 0.72,
+      "cranium_height": 0.72,
+      "paw_breadth": 0.54,
+      "tail_length": 0.7
+    },
+    "tests": {
+      "blender_source_reopened": true,
+      "source_parts_reconstructed_sha256": true,
+      "glb_geometry_skin": true,
+      "godot_import_skeleton_lods": true,
+      "godot_tested_motion_clips": 15,
+      "visual_r0_r1_rest_and_walk_reviewed": true,
+      "geometry_report": "assets/qa/juvenile_livestock/JUV-PAN-000051_geometry.json",
+      "authoring_report": "assets/qa/juvenile_livestock/JUV-PAN-000051_authoring.json",
+      "reopen_report": "assets/qa/juvenile_livestock/JUV-PAN-000051_reopen.json"
+    },
+    "limits": "Dedicated juvenile age model, not another species. Retargeted native clip motions; new gameplay behavior belongs to lifecycle simulation. Physical Android FPS not measured.",
+    "local_glb": "/workspace/scratch/df75830e3e3b/life_juveniles/delivery/assets/runtime/fauna/Lamb_mobile.glb",
+    "source_directory": "/workspace/scratch/df75830e3e3b/life_juveniles",
+    "local_blend": "/workspace/scratch/df75830e3e3b/life_juveniles/sources/Lamb_RIGGED.blend",
+    "variant_id": "JUV-PAN-000051",
+    "hq_mesh": "JUV-PAN-000051_HQ",
+    "hq_repository_path": "assets/runtime/fauna/Lamb_HQ.glb",
+    "hq_path": "res://assets/runtime/fauna/Lamb_HQ.glb",
+    "rig": "JUV-PAN-000051_RIG",
+    "bone_count": 25,
+    "hq_sha256": "229093f948a29cdda1b1332ef8148fb444ff8f9fb32f486c684e71f3affc144b",
+    "blend_path": "assets/blender/fauna/juveniles/refined/Lamb_REFINED.blend",
+    "blend_sha256": "fa7924fd23c755e1e730cfa4b169c3b003e694a87b46b7106632a31fda49ef12",
+    "triangle_counts": {
+      "R0": 2794,
+      "R1": 416,
+      "HQ": 7860
+    },
+    "resident_rgba8_mobile_bytes": 5242880,
+    "resident_rgba8_hq_bytes": 8388608,
+    "age_scale_baked": true,
+    "qa_status": "verified",
+    "rest_shape_repair": {},
+    "skin_repair": {
+      "before_count": 65,
+      "after_count": 19,
+      "max_before": 4.9066,
+      "max_after": 2.4223
+    },
+    "physical_android": "unverified"
+  },
+  {
+    "id": "JUV-FAU-000002",
+    "variant_id": "JUV-FAU-000002",
+    "adult_id": "FAU-000002",
+    "species_id": "FAU-000002",
+    "name": "Asian elephant calf",
+    "repository_path": "assets/runtime/fauna/juveniles/Asian_Elephant_juvenile.glb",
+    "path": "res://assets/runtime/fauna/juveniles/Asian_Elephant_juvenile.glb",
+    "mesh": "JUV-FAU-000002_R0",
+    "lods": [
+      "JUV-FAU-000002_R0",
+      "JUV-FAU-000002_R1"
+    ],
+    "rig": "JUV-FAU-000002_RIG",
+    "native_clips": [
+      "alert",
+      "drink",
+      "fast_walk",
+      "feed",
+      "flee",
+      "idle",
+      "social_touch",
+      "standing_rest",
+      "walk"
+    ],
+    "clip_mapping": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": "fast_walk",
+      "flee": "flee",
+      "eat": "feed",
+      "drink": "drink",
+      "rest": "standing_rest",
+      "alert": "alert",
+      "social": "social_touch"
+    },
+    "bone_count": 21,
+    "bones": [
+      "root",
+      "pelvis",
+      "spine",
+      "head",
+      "trunk0",
+      "trunk1",
+      "trunk2",
+      "trunk3",
+      "trunk4",
+      "earL",
+      "earR",
+      "frontLUpper",
+      "frontLLower",
+      "frontRUpper",
+      "frontRLower",
+      "hindLUpper",
+      "hindLLower",
+      "hindRUpper",
+      "hindRLower",
+      "tail0",
+      "tail1"
+    ],
+    "sha256": "a109bc88b9e2ac0e1fa5aad959cd9d561f28f96dca77ba0c2b02dae46044cb81",
+    "blend_path": "assets/blender/fauna/juveniles/refined/Asian_Elephant_juvenile_REFINED.blend",
+    "blend_sha256": "82b0f84d3f04f1d52b8fc48ef14501d186d31749b7820a24b76faf2aadaa8b3f",
+    "adult_sha256": "2e5f7b53be941f6f8beca1f4934c54ff86bbccf29c606cd468eedd3aae0e6724",
+    "triangle_counts": {
+      "R0": 3000,
+      "R1": 386,
+      "HQ": 7274
+    },
+    "juvenile_height": 1.1856274604797363,
+    "age_scale_baked": true,
+    "qa_status": "verified",
+    "godot_motion": {
+      "alert": {
+        "moved_bones": 10,
+        "duration": 3.04166674613953
+      },
+      "drink": {
+        "moved_bones": 10,
+        "duration": 3.04166674613953
+      },
+      "fast_walk": {
+        "moved_bones": 18,
+        "duration": 1.375
+      },
+      "feed": {
+        "moved_bones": 10,
+        "duration": 3.04166674613953
+      },
+      "flee": {
+        "moved_bones": 18,
+        "duration": 1.375
+      },
+      "idle": {
+        "moved_bones": 9,
+        "duration": 3.04166674613953
+      },
+      "social_touch": {
+        "moved_bones": 10,
+        "duration": 3.04166674613953
+      },
+      "standing_rest": {
+        "moved_bones": 10,
+        "duration": 3.04166674613953
+      },
+      "walk": {
+        "moved_bones": 18,
+        "duration": 2.04166674613953
+      }
+    },
+    "pose_checks": {
+      "variant_id": "JUV-FAU-000002",
+      "edge_threshold_m": 0.005928137302398682,
+      "clips": {
+        "alert": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.2692,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0008
+        },
+        "drink": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.2177,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0008
+        },
+        "fast_walk": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.1199,
+          "edge_observations_gt2": 2,
+          "max_abs_floor_m": 0.0118
+        },
+        "feed": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.3899,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0008
+        },
+        "flee": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.1007,
+          "edge_observations_gt2": 2,
+          "max_abs_floor_m": 0.0148
+        },
+        "idle": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.1217,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0008
+        },
+        "social_touch": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.2164,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0008
+        },
+        "standing_rest": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.2959,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0008
+        },
+        "walk": {
+          "sample_frames": 4,
+          "max_edge_stretch": 2.3798,
+          "edge_observations_gt2": 4,
+          "max_abs_floor_m": 0.0011
+        }
+      }
+    },
+    "hq_mesh": "JUV-FAU-000002_HQ",
+    "hq_repository_path": "assets/runtime/fauna/juveniles/Asian_Elephant_juvenile_HQ.glb",
+    "hq_path": "res://assets/runtime/fauna/juveniles/Asian_Elephant_juvenile_HQ.glb",
+    "hq_sha256": "36a986db0229df19019487171fb99bf1399ec43b5044fadccdc0107cebc22dcd",
+    "resident_rgba8_mobile_bytes": 5242880,
+    "resident_rgba8_hq_bytes": 8388608,
+    "rest_shape_repair": {},
+    "skin_repair": {
+      "before_count": 215,
+      "after_count": 0,
+      "max_before": 3.4702,
+      "max_after": 1.9811
+    },
+    "physical_android": "unverified"
+  }
+]

@@ -1,8 +1,9 @@
-; World-only developer preview, not the full game
+; Independent developer preview, menu and game scene; not the full game
 config_version=5
 [application]
 config/name="OriginFall Planet"
-run/main_scene="res://planet_preview.tscn"
+config/quit_on_go_back=false
+run/main_scene="res://game/ui/world_menu_controller.tscn"
 [display]
 window/size/viewport_width=960
 window/size/viewport_height=600
