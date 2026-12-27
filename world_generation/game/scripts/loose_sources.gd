@@ -264,11 +264,36 @@ func advance_budget(target_day:int,budget:int)->Dictionary:
 func snapshot()->Dictionary:
 	return {"schema":SCHEMA,"api":API_VERSION,"world_seed":str(world.world_seed) if world!=null else "","clock":clock,"pending":pending,"cursor":cursor,"sites":sites.duplicate(true),"receipts":receipts.duplicate(true)}
 
+## Upper-bound chronological availability, without pretending to know every
+## prior weather/plant condition. Earliest possible refill on each scheduled
+## day maximizes remaining stock; clipped capacity cannot accumulate while
+## full. Every actual historical state is therefore <= this bound. Grouping
+## accepted receipts by day avoids relying on dictionary or request-ID order.
+func _possible_renewable_history(row:Dictionary,day_consumed:Dictionary)->bool:
+	var capacity:int=int(row.definition.capacity)
+	var interval:int=int(row.definition.interval)
+	var rate:int=int(row.definition.rate)
+	var registered:int=int(row.registered_day)
+	var remaining:=capacity
+	var prev_intervals:=0
+	# A source can gain at most capacity units between real receipt days;
+	# cap interval counts before multiplication even for extreme timestamps.
+	var days:Array=day_consumed.keys();days.sort()
+	for day in days:
+		var intervals:int=(int(day)-registered)/interval
+		remaining=mini(capacity,remaining+mini(capacity,intervals-prev_intervals)*rate)
+		if int(day_consumed[day])>remaining:return false
+		remaining-=int(day_consumed[day]);prev_intervals=intervals
+	var final_intervals:int=(int(row.last_day)-registered)/interval
+	if final_intervals<prev_intervals:return false
+	remaining=mini(capacity,remaining+mini(capacity,final_intervals-prev_intervals)*rate)
+	return int(row.remaining)<=remaining
+
 func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)->bool:
 	if not valid or (s.get("schema")!=SCHEMA and s.get("schema")!=REED_POOL_SCHEMA and s.get("schema")!=LEGACY_SCHEMA) or s.get("api")!=API_VERSION or s.get("world_seed")!=str(world.world_seed) or not s.get("sites") is Dictionary or not s.get("receipts") is Dictionary or not stock_save.get("external") is Dictionary or not life_save.get("plant_locations") is Dictionary:return false
 	var life_day:int=int(life_save.get("tick",-1))/int(ecology.DAY_TICKS)
 	if not _whole(s.get("clock"),0,life_day) or typeof(s.get("pending"))!=TYPE_BOOL or s.sites.size()>MAX_SITES or s.receipts.size()>MAX_RECEIPTS:return false
-	var renewable:Array[String]=[];var totals:Dictionary={};var seen:Dictionary={}
+	var renewable:Array[String]=[];var totals:Dictionary={};var seen:Dictionary={};var consumed_by_day:Dictionary={}
 	for id in s.sites:
 		if not id is String or _pool_id(id)!=id:return false
 		var row=s.sites[id];var expected:=_definition(id,life_save.plant_locations)
@@ -298,8 +323,14 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		var ext:Dictionary=stock_save.external[r.receipt_id]
 		if ext.get("resource")!=r.resource_id or ext.get("quantity")!=r.units or ext.get("hour")!=r.production_hour:return false
 		seen[r.receipt_id]=true;totals[pool_id]=int(totals.get(pool_id,0))+int(r.units)
+		if int(d.interval)>0:
+			if not consumed_by_day.has(pool_id):consumed_by_day[pool_id]={}
+			var by_day:Dictionary=consumed_by_day[pool_id]
+			var day:=int(r.day)
+			by_day[day]=int(by_day.get(day,0))+int(r.units)
 	for id in s.sites:
 		if int(totals.get(id,0))!=int(s.sites[id].consumed):return false
+		if int(s.sites[id].definition.interval)>0 and not _possible_renewable_history(s.sites[id],consumed_by_day.get(id,{})):return false
 	for key in stock_save.external:
 		if str(key).begins_with("loose:") and not seen.has(key):return false
 	renewable.sort()

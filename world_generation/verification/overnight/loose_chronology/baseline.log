@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LOOSE_CHRONOLOGY_FORGED actual_source=LITTER:PLANT:20261227:50718072:40507732:oak_branch capacity=6 initial_units=6 future_units=1 redeclared_day=0 accepted=true status={ "code": "loaded_current", "message": "Current world restored", "restore_generation": "current" }
+ERROR: Premature finite receipt rejected without owner replacement
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] ck (res://game/tests/verify_stone_age_bootstrap.gd:12)
+       [1] run (res://game/tests/verify_loose_chronology.gd:39)
+LOOSE_CHRONOLOGY checks=10 failures=1

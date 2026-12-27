@@ -33,6 +33,7 @@ CORE = {
     "tests/verify_occupied_vegetation.gd": ("OCCUPIED_VEGETATION ", 240),
     "tests/verify_natural_gathering.gd": ("GATHER_QA:", 240),
     "tests/verify_loose_sources.gd": ("LOOSE_QA:", 240),
+    "game/tests/verify_loose_chronology.gd": ("LOOSE_CHRONOLOGY checks=20 failures=0", 360),
     "tests/verify_reed_pool.gd": ("REED POOL QA ", 240),
     "tests/verify_plant_ecology.gd": ("PLANT_ECOLOGY_QA:", 240),
     "game/tests/verify_supplemental_flora.gd": ("SUPPLEMENTAL_FLORA_QA ", 360),

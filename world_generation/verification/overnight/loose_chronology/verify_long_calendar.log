@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LONG_CALENDAR atlas
+{"budget_left":1,"budget_right":64,"duration_ms":766.739,"ecology_hash":"6fc8d70596d23f078660097614c25d5d4f87fe5990c69e91f82b1190336b0adf","failures":0,"inventory":{"dry_firewood":7,"green_firewood":6,"oak_branch":9,"oak_log":220,"river_freshwater":132,"wild_apple":60},"loose_receipts":37,"midyear_save_reloads":3,"plant_receipts":13,"production_hash":"1403f74a583e578a96c9f33a8b0bf6e24649bf6c01113bdaac7f8af0d6661b70","scenario":"Actual reference-world sources, explicitly synthetic no-animal test owner","simulated_days":365}

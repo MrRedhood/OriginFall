@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+REGIONAL_SOURCE PLT-000157 PLANT:20261227:35316367:68323500 fir_log 240
+REGIONAL_SOURCE PLT-000159 PLANT:20261227:35316368:68323495 larch_log 240
+REGIONAL_SOURCE PLT-000021 PLANT:20261227:68827762:115575381 breadfruit_tree_log 240
+REGIONAL_FUEL_QA checks=60 failures=0 baseline={ "fir_log": 240, "larch_log": 240, "breadfruit_tree_log": 240 } inventory={ "alluvial_clay": 20, "breadfruit_tree_log": 230, "fir_log": 230, "green_firewood": 24, "larch_log": 230, "oak_branch": 2, "oak_log": 230, "river_gravel": 10, "river_pebble": 18 } loss=6
