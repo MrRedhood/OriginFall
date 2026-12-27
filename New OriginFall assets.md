@@ -731,11 +731,7 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Family | Asset / supporting component | Earliest sensible era | Gameplay function / why needed | Existing relationship |
 |---:|---|---|---|---|---|---|
-| 15 | ⬜ Review → create if missing | Logistics and transport | Two-person hand-pulled heavy freight cart | Agricultural onward | Moves loads too large for wheelbarrow without draft animals | VEH-000006 reuse review |
-| 16 | ⬜ Review → create if missing | Logistics and transport | Animal hitching post and watering stop | Agricultural onward | Safe parking, rest and hydration for draft animals | WTR / BLD existing match review |
-| 18 | ⬜ Review → create if missing | Logistics and transport | Pack-animal bridge / narrow ford module | Agricultural onward | Allows animals and carts to traverse suitable streams | INF-000021 partial reuse |
 | 19 | ⬜ Review → create if missing | Logistics and transport | Stable and fodder storage service module | Agricultural onward | Maintains draft animal health, rest, food and vehicle availability | BLD-000577 partial reuse |
-| 26 | ⬜ Review → create if missing | Logistics and transport | Early town refuse collection handcart | Classical onward | Collects waste before motorized sanitation trucks | VEH-000006 modular reuse |
 
 ### Required functional chain and design rules
 
@@ -759,10 +755,7 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 4 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Flood early-warning siren and gauge post | Industrial onward | Warns downstream settlements when water thresholds are exceeded |
 | 5 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Wildfire lookout and firebreak access gate | Agricultural onward | Detects fire and connects crews to forest firebreaks |
 | 8 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Cemetery and memorial ground module | Agricultural onward | Supports culturally appropriate burial, remembrance and land use |
-| 14 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Cold storage refrigerated truck | Modern onward | Moves perishable food and medicines while consuming fuel/power |
 | 26 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Water pipe repair trench and valve access module | Industrial onward | Allows isolation and repair of damaged distribution lines |
-| 27 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Electric utility line repair truck | Modern onward | Restores power networks after storms and faults |
-| 28 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Telecom maintenance van | Digital onward | Repairs communication infrastructure and outages |
 
 ### Counts and no-duplication rules
 
@@ -827,12 +820,7 @@ Removed from active curated creation queue after confirming completed functional
 | 78 | Food processing and factories | Oilseed crushing and edible oil mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 84 | Food processing and factories | Bread bakery and dough mixing line | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 119 | Food shops and food service | African and regional food restaurant | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 122 | Food shops and food service | Food truck mobile kitchen | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 132 | Farm and processing machinery | Animal-drawn crop cart coupling | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 134 | Farm and processing machinery | Ox-drawn crop wagon loading attachment | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 135 | Farm and processing machinery | Horse-drawn field freight hitch | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 139 | Farm and processing machinery | Tractor with agricultural hitch | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
-| 155 | Farm and processing machinery | Food delivery refrigerated van | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 156 | Livestock and barn support | Cattle barn with feed lane | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 160 | Livestock and barn support | Goat shed and climbing enrichment | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 166 | Livestock and barn support | Buffalo shade and bathing pond | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
@@ -2335,3 +2323,23 @@ No new primary counts are added here. Existing checked exterior visual models sa
 | ✅ | Waterfowl pond filtration module | PBL-000174 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
 
 Latest checked primary count: **3350**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority vehicles and transport modules 002
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Two-person hand-pulled heavy freight cart | PVT-000001 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | Early town refuse collection handcart | PVT-000002 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | Animal hitching post and watering stop | PVT-000003 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | Pack-animal bridge / narrow ford module | PVT-000004 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | Cold storage refrigerated truck | PVT-000005 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | Food delivery refrigerated van | PVT-000006 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | Food truck mobile kitchen | PVT-000007 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | Electric utility line repair truck | PVT-000008 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | Telecom maintenance van | PVT-000009 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | Animal-drawn crop cart coupling | PVT-000010 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | Ox-drawn crop wagon loading attachment | PVT-000011 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | Horse-drawn field freight hitch | PVT-000012 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+
+Latest checked primary count: **3362**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

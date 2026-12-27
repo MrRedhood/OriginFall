@@ -1,0 +1,206 @@
+[
+  {
+    "id": "PVT-000001",
+    "name": "Two-person hand-pulled heavy freight cart",
+    "runtime_triangles": {
+      "MASTER": 2180,
+      "R0": 900,
+      "R1": 420,
+      "R2": 348
+    },
+    "bounds_m": [
+      1.9500000476837158,
+      3.0894999504089355,
+      1.332308053970337
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PVT-000002",
+    "name": "Early town refuse collection handcart",
+    "runtime_triangles": {
+      "MASTER": 2252,
+      "R0": 892,
+      "R1": 404,
+      "R2": 308
+    },
+    "bounds_m": [
+      1.440000057220459,
+      1.9500696659088135,
+      1.3523080348968506
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PVT-000003",
+    "name": "Animal hitching post and watering stop",
+    "runtime_triangles": {
+      "MASTER": 1728,
+      "R0": 528,
+      "R1": 272,
+      "R2": 200
+    },
+    "bounds_m": [
+      3.0,
+      1.4500000476837158,
+      1.2999999523162842
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PVT-000004",
+    "name": "Pack-animal bridge / narrow ford module",
+    "runtime_triangles": {
+      "MASTER": 344,
+      "R0": 344,
+      "R1": 152,
+      "R2": 128
+    },
+    "bounds_m": [
+      4.900000095367432,
+      2.4000000953674316,
+      0.8899999856948853
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PVT-000005",
+    "name": "Cold storage refrigerated truck",
+    "runtime_triangles": {
+      "MASTER": 1508,
+      "R0": 868,
+      "R1": 472,
+      "R2": 360
+    },
+    "bounds_m": [
+      2.517199993133545,
+      6.304999828338623,
+      3.119999885559082
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PVT-000006",
+    "name": "Food delivery refrigerated van",
+    "runtime_triangles": {
+      "MASTER": 1544,
+      "R0": 904,
+      "R1": 544,
+      "R2": 432
+    },
+    "bounds_m": [
+      2.1568000316619873,
+      4.767999649047852,
+      2.0899999141693115
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PVT-000007",
+    "name": "Food truck mobile kitchen",
+    "runtime_triangles": {
+      "MASTER": 1460,
+      "R0": 820,
+      "R1": 460,
+      "R2": 348
+    },
+    "bounds_m": [
+      2.863600015640259,
+      5.819999694824219,
+      2.694999933242798
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PVT-000008",
+    "name": "Electric utility line repair truck",
+    "runtime_triangles": {
+      "MASTER": 1588,
+      "R0": 868,
+      "R1": 500,
+      "R2": 364
+    },
+    "bounds_m": [
+      2.517199993133545,
+      5.519999980926514,
+      2.505000114440918
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PVT-000009",
+    "name": "Telecom maintenance van",
+    "runtime_triangles": {
+      "MASTER": 1576,
+      "R0": 936,
+      "R1": 504,
+      "R2": 392
+    },
+    "bounds_m": [
+      2.1568000316619873,
+      4.767999649047852,
+      2.153286933898926
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PVT-000010",
+    "name": "Animal-drawn crop cart coupling",
+    "runtime_triangles": {
+      "MASTER": 1104,
+      "R0": 344,
+      "R1": 152,
+      "R2": 68
+    },
+    "bounds_m": [
+      1.2018640041351318,
+      1.8703398704528809,
+      0.32536399364471436
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PVT-000011",
+    "name": "Ox-drawn crop wagon loading attachment",
+    "runtime_triangles": {
+      "MASTER": 388,
+      "R0": 228,
+      "R1": 164,
+      "R2": 116
+    },
+    "bounds_m": [
+      1.5499999523162842,
+      1.8200000524520874,
+      0.5649999976158142
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PVT-000012",
+    "name": "Horse-drawn field freight hitch",
+    "runtime_triangles": {
+      "MASTER": 2644,
+      "R0": 714,
+      "R1": 278,
+      "R2": 158
+    },
+    "bounds_m": [
+      1.0523358583450317,
+      1.833824872970581,
+      0.49034351110458374
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  }
+]

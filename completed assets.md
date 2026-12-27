@@ -20,7 +20,7 @@
 | Vehicles | 90 | [vehicle_status.md](docs/assets/vehicle_status.md) |
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 5 | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
-| Transport equipment | 11 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| Transport equipment | 23 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
 | Priority buildings | 168 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
@@ -34,7 +34,7 @@
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3350** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3362** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3641,3 +3641,21 @@
 | ✅ | PBL-000172 | Fictional luminous beetle habitat enclosure | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
 | ✅ | PBL-000173 | Coconut coir collection yard | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
 | ✅ | PBL-000174 | Waterfowl pond filtration module | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+
+
+### Priority vehicles and transport modules 002 — 12 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PVT-000001 | Two-person hand-pulled heavy freight cart | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | PVT-000002 | Early town refuse collection handcart | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | PVT-000003 | Animal hitching post and watering stop | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | PVT-000004 | Pack-animal bridge / narrow ford module | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | PVT-000005 | Cold storage refrigerated truck | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | PVT-000006 | Food delivery refrigerated van | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | PVT-000007 | Food truck mobile kitchen | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | PVT-000008 | Electric utility line repair truck | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | PVT-000009 | Telecom maintenance van | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | PVT-000010 | Animal-drawn crop cart coupling | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | PVT-000011 | Ox-drawn crop wagon loading attachment | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| ✅ | PVT-000012 | Horse-drawn field freight hitch | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
