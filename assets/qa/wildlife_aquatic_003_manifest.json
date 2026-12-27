@@ -1,0 +1,110 @@
+{
+  "primary_count": 4,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "FAU-000109",
+      "name": "Seal \u2014 real adult wildlife visual",
+      "kind": "seal",
+      "size_scale_m": 1.65,
+      "triangles": {
+        "MASTER": 4718,
+        "R0": 1102,
+        "R1": 312,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000111",
+      "name": "Walrus \u2014 real adult wildlife visual",
+      "kind": "walrus",
+      "size_scale_m": 2.8,
+      "triangles": {
+        "MASTER": 5476,
+        "R0": 1464,
+        "R1": 420,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000124",
+      "name": "Manatee \u2014 real adult wildlife visual",
+      "kind": "manatee",
+      "size_scale_m": 2.9,
+      "triangles": {
+        "MASTER": 4630,
+        "R0": 1068,
+        "R1": 298,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000125",
+      "name": "Platypus \u2014 real adult wildlife visual",
+      "kind": "platypus",
+      "size_scale_m": 0.46,
+      "triangles": {
+        "MASTER": 4296,
+        "R0": 1236,
+        "R1": 470,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    }
+  ],
+  "source_reopen": {
+    "meshes": {
+      "FAU-000109_MASTER": 4718,
+      "FAU-000109_R0": 1102,
+      "FAU-000109_R1": 312,
+      "FAU-000109_R2": 192,
+      "FAU-000111_MASTER": 5476,
+      "FAU-000111_R0": 1464,
+      "FAU-000111_R1": 420,
+      "FAU-000111_R2": 192,
+      "FAU-000124_MASTER": 4630,
+      "FAU-000124_R0": 1068,
+      "FAU-000124_R1": 298,
+      "FAU-000124_R2": 192,
+      "FAU-000125_MASTER": 4296,
+      "FAU-000125_R0": 1236,
+      "FAU-000125_R1": 470,
+      "FAU-000125_R2": 192
+    },
+    "armatures": 4,
+    "actions": 4,
+    "packed_images": 1
+  },
+  "actual_godot_import": {
+    "clips": {
+      "FAU-000109_behavior": 12,
+      "FAU-000111_behavior": 12,
+      "FAU-000124_behavior": 12,
+      "FAU-000125_behavior": 12
+    },
+    "meshes": {
+      "FAU-000109_R0": 1102,
+      "FAU-000109_R1": 312,
+      "FAU-000109_R2": 192,
+      "FAU-000111_R0": 1464,
+      "FAU-000111_R1": 420,
+      "FAU-000111_R2": 192,
+      "FAU-000124_R0": 1068,
+      "FAU-000124_R1": 298,
+      "FAU-000124_R2": 192,
+      "FAU-000125_R0": 1236,
+      "FAU-000125_R1": 470,
+      "FAU-000125_R2": 192
+    },
+    "skeletons": 4,
+    "skins": 4
+  },
+  "scope": "Original editable Blender source, R0 rigged near / R1-R2 static distance levels. Each named entity separate. Animation is a tested bounded visual articulation only, not full locomotion or behavior. City-scale artistic realism; no physical Android FPS measured."
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "FAU-000109",
+    "name": "Seal \u2014 real adult wildlife visual",
+    "row": "| 52 | \u2b1c Review/create | Living wildlife | Seal \u2014 real adult wildlife visual | FAU-00109 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Seal | Cold coastal marine predator | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct sleek body, flippers. |",
+    "triangles": {
+      "MASTER": 4718,
+      "R0": 1102,
+      "R1": 312,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000111",
+    "name": "Walrus \u2014 real adult wildlife visual",
+    "row": "| 53 | \u2b1c Review/create | Living wildlife | Walrus \u2014 real adult wildlife visual | FAU-00111 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Walrus | Arctic shellfish feeder with distinct tusks | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct long tusks, whiskered muzzle. |",
+    "triangles": {
+      "MASTER": 5476,
+      "R0": 1464,
+      "R1": 420,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000124",
+    "name": "Manatee \u2014 real adult wildlife visual",
+    "row": "| 59 | \u2b1c Review/create | Living wildlife | Manatee \u2014 real adult wildlife visual | FAU-00124 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Manatee | Marine/river vegetative grazer | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct rounded body, paddle tail. |",
+    "triangles": {
+      "MASTER": 4630,
+      "R0": 1068,
+      "R1": 298,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000125",
+    "name": "Platypus \u2014 real adult wildlife visual",
+    "row": "| 60 | \u2b1c Review/create | Living wildlife | Platypus \u2014 real adult wildlife visual | FAU-00125 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Platypus | River invertebrate predator with distinct monotreme anatomy | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct ducklike bill, webbed feet. |",
+    "triangles": {
+      "MASTER": 4296,
+      "R0": 1236,
+      "R1": 470,
+      "R2": 192
+    }
+  }
+]

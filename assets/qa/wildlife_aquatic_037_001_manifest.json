@@ -1,0 +1,242 @@
+{
+  "primary_count": 10,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "FAU-000081",
+      "name": "Dolphin \u2014 real adult wildlife visual",
+      "kind": "dolphin",
+      "size_scale_m": 2.6,
+      "triangles": {
+        "MASTER": 4460,
+        "R0": 1104,
+        "R1": 284,
+        "R2": 190
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000082",
+      "name": "Orca \u2014 real adult wildlife visual",
+      "kind": "orca",
+      "size_scale_m": 6.7,
+      "triangles": {
+        "MASTER": 4460,
+        "R0": 1104,
+        "R1": 284,
+        "R2": 190
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000083",
+      "name": "Blue whale \u2014 real adult wildlife visual",
+      "kind": "blue",
+      "size_scale_m": 23,
+      "triangles": {
+        "MASTER": 4604,
+        "R0": 1248,
+        "R1": 284,
+        "R2": 190
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000084",
+      "name": "Humpback whale \u2014 real adult wildlife visual",
+      "kind": "hump",
+      "size_scale_m": 13,
+      "triangles": {
+        "MASTER": 6428,
+        "R0": 1416,
+        "R1": 284,
+        "R2": 190
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000085",
+      "name": "Sperm whale \u2014 real adult wildlife visual",
+      "kind": "sperm",
+      "size_scale_m": 14,
+      "triangles": {
+        "MASTER": 5164,
+        "R0": 1210,
+        "R1": 338,
+        "R2": 190
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000086",
+      "name": "Great white shark \u2014 real adult wildlife visual",
+      "kind": "white",
+      "size_scale_m": 4.6,
+      "triangles": {
+        "MASTER": 4240,
+        "R0": 1176,
+        "R1": 280,
+        "R2": 190
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000088",
+      "name": "Hammerhead shark \u2014 real adult wildlife visual",
+      "kind": "hammer",
+      "size_scale_m": 3.6,
+      "triangles": {
+        "MASTER": 4480,
+        "R0": 1272,
+        "R1": 376,
+        "R2": 190
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000089",
+      "name": "Whale shark \u2014 real adult wildlife visual",
+      "kind": "whaleshark",
+      "size_scale_m": 9,
+      "triangles": {
+        "MASTER": 4688,
+        "R0": 1272,
+        "R1": 296,
+        "R2": 190
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000090",
+      "name": "Manta ray \u2014 real adult wildlife visual",
+      "kind": "manta",
+      "size_scale_m": 3.5,
+      "triangles": {
+        "MASTER": 2960,
+        "R0": 860,
+        "R1": 360,
+        "R2": 190
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000091",
+      "name": "Stingray \u2014 real adult wildlife visual",
+      "kind": "stingray",
+      "size_scale_m": 1.35,
+      "triangles": {
+        "MASTER": 2896,
+        "R0": 796,
+        "R1": 296,
+        "R2": 156
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    }
+  ],
+  "source_reopen": {
+    "meshes": {
+      "FAU-000081_MASTER": 4460,
+      "FAU-000081_R0": 1104,
+      "FAU-000081_R1": 284,
+      "FAU-000081_R2": 190,
+      "FAU-000082_MASTER": 4460,
+      "FAU-000082_R0": 1104,
+      "FAU-000082_R1": 284,
+      "FAU-000082_R2": 190,
+      "FAU-000083_MASTER": 4604,
+      "FAU-000083_R0": 1248,
+      "FAU-000083_R1": 284,
+      "FAU-000083_R2": 190,
+      "FAU-000084_MASTER": 6428,
+      "FAU-000084_R0": 1416,
+      "FAU-000084_R1": 284,
+      "FAU-000084_R2": 190,
+      "FAU-000085_MASTER": 5164,
+      "FAU-000085_R0": 1210,
+      "FAU-000085_R1": 338,
+      "FAU-000085_R2": 190,
+      "FAU-000086_MASTER": 4240,
+      "FAU-000086_R0": 1176,
+      "FAU-000086_R1": 280,
+      "FAU-000086_R2": 190,
+      "FAU-000088_MASTER": 4480,
+      "FAU-000088_R0": 1272,
+      "FAU-000088_R1": 376,
+      "FAU-000088_R2": 190,
+      "FAU-000089_MASTER": 4688,
+      "FAU-000089_R0": 1272,
+      "FAU-000089_R1": 296,
+      "FAU-000089_R2": 190,
+      "FAU-000090_MASTER": 2960,
+      "FAU-000090_R0": 860,
+      "FAU-000090_R1": 360,
+      "FAU-000090_R2": 190,
+      "FAU-000091_MASTER": 2896,
+      "FAU-000091_R0": 796,
+      "FAU-000091_R1": 296,
+      "FAU-000091_R2": 156
+    },
+    "armatures": 10,
+    "actions": 10,
+    "packed_images": 1
+  },
+  "actual_godot_import": {
+    "clips": {
+      "FAU-000081_swim_gesture": 30,
+      "FAU-000082_swim_gesture": 30,
+      "FAU-000083_swim_gesture": 30,
+      "FAU-000084_swim_gesture": 30,
+      "FAU-000085_swim_gesture": 30,
+      "FAU-000086_swim_gesture": 30,
+      "FAU-000088_swim_gesture": 30,
+      "FAU-000089_swim_gesture": 30,
+      "FAU-000090_swim_gesture": 30,
+      "FAU-000091_swim_gesture": 30
+    },
+    "meshes": {
+      "FAU-000081_R0": 1104,
+      "FAU-000081_R1": 284,
+      "FAU-000081_R2": 190,
+      "FAU-000082_R0": 1104,
+      "FAU-000082_R1": 284,
+      "FAU-000082_R2": 190,
+      "FAU-000083_R0": 1248,
+      "FAU-000083_R1": 284,
+      "FAU-000083_R2": 190,
+      "FAU-000084_R0": 1416,
+      "FAU-000084_R1": 284,
+      "FAU-000084_R2": 190,
+      "FAU-000085_R0": 1210,
+      "FAU-000085_R1": 338,
+      "FAU-000085_R2": 190,
+      "FAU-000086_R0": 1176,
+      "FAU-000086_R1": 280,
+      "FAU-000086_R2": 190,
+      "FAU-000088_R0": 1272,
+      "FAU-000088_R1": 376,
+      "FAU-000088_R2": 190,
+      "FAU-000089_R0": 1272,
+      "FAU-000089_R1": 296,
+      "FAU-000089_R2": 190,
+      "FAU-000090_R0": 860,
+      "FAU-000090_R1": 360,
+      "FAU-000090_R2": 190,
+      "FAU-000091_R0": 796,
+      "FAU-000091_R1": 296,
+      "FAU-000091_R2": 156
+    },
+    "skeletons": 10,
+    "skins": 10
+  },
+  "scope": "Original editable Blender source, R0 rigged near / R1-R2 static distance levels. Each named entity separate. Animation is a tested bounded visual articulation only, not full locomotion or behavior. City-scale artistic realism; no physical Android FPS measured."
+}

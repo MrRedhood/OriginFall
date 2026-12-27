@@ -1,0 +1,156 @@
+[
+  {
+    "id": "FAU-000057",
+    "name": "Vulture \u2014 real adult wildlife visual",
+    "row": "| 17 | \u2b1c Review/create | Living wildlife | Vulture \u2014 real adult wildlife visual | FAU-00057 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Vulture | Carrion removal and disease/ecology signal | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct broad wings, bare head. Different bill, body and wing silhouettes. |",
+    "triangles": {
+      "MASTER": 7124,
+      "R0": 1300,
+      "R1": 422,
+      "R2": 158
+    }
+  },
+  {
+    "id": "FAU-000058",
+    "name": "Eagle \u2014 real adult wildlife visual",
+    "row": "| 18 | \u2b1c Review/create | Living wildlife | Eagle \u2014 real adult wildlife visual | FAU-00058 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Eagle | Large raptor predator for terrestrial/river ecosystems | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct hooked beak, broad wings. Different bill, body and wing silhouettes. |",
+    "triangles": {
+      "MASTER": 6728,
+      "R0": 1228,
+      "R1": 398,
+      "R2": 158
+    }
+  },
+  {
+    "id": "FAU-000059",
+    "name": "Falcon \u2014 real adult wildlife visual",
+    "row": "| 19 | \u2b1c Review/create | Living wildlife | Falcon \u2014 real adult wildlife visual | FAU-00059 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Falcon | Small rapid aerial predator | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct pointed wings. Different bill, body and wing silhouettes. |",
+    "triangles": {
+      "MASTER": 6728,
+      "R0": 1228,
+      "R1": 398,
+      "R2": 158
+    }
+  },
+  {
+    "id": "FAU-000060",
+    "name": "Owl \u2014 real adult wildlife visual",
+    "row": "| 20 | \u2b1c Review/create | Living wildlife | Owl \u2014 real adult wildlife visual | FAU-00060 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Owl | Nocturnal rodent control | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct facial disk, soft feathers. |",
+    "triangles": {
+      "MASTER": 6748,
+      "R0": 1284,
+      "R1": 514,
+      "R2": 198
+    }
+  },
+  {
+    "id": "FAU-000061",
+    "name": "Raven \u2014 real adult wildlife visual",
+    "row": "| 21 | \u2b1c Review/create | Living wildlife | Raven \u2014 real adult wildlife visual | FAU-00061 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Raven | Intelligent scavenger and forest/city ecology | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct glossy black plumage. |",
+    "triangles": {
+      "MASTER": 6758,
+      "R0": 1206,
+      "R1": 388,
+      "R2": 148
+    }
+  },
+  {
+    "id": "FAU-000063",
+    "name": "Parrot \u2014 real adult wildlife visual",
+    "row": "| 22 | \u2b1c Review/create | Living wildlife | Parrot \u2014 real adult wildlife visual | FAU-00063 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Parrot | Tropical forest seed dispersal | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct bright plumage, curved bill. |",
+    "triangles": {
+      "MASTER": 6728,
+      "R0": 1228,
+      "R1": 398,
+      "R2": 158
+    }
+  },
+  {
+    "id": "FAU-000064",
+    "name": "Toucan \u2014 real adult wildlife visual",
+    "row": "| 23 | \u2b1c Review/create | Living wildlife | Toucan \u2014 real adult wildlife visual | FAU-00064 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Toucan | Tropical fruit/seed dispersal with distinct large bill | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct large colorful bill. |",
+    "triangles": {
+      "MASTER": 6744,
+      "R0": 1244,
+      "R1": 406,
+      "R2": 166
+    }
+  },
+  {
+    "id": "FAU-000065",
+    "name": "Hummingbird \u2014 real adult wildlife visual",
+    "row": "| 24 | \u2b1c Review/create | Living wildlife | Hummingbird \u2014 real adult wildlife visual | FAU-00065 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Hummingbird | Nectar feeding and pollination | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct iridescent throat, tiny wings. |",
+    "triangles": {
+      "MASTER": 6700,
+      "R0": 1200,
+      "R1": 394,
+      "R2": 154
+    }
+  },
+  {
+    "id": "FAU-000066",
+    "name": "Woodpecker \u2014 real adult wildlife visual",
+    "row": "| 25 | \u2b1c Review/create | Living wildlife | Woodpecker \u2014 real adult wildlife visual | FAU-00066 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Woodpecker | Tree cavity creation and insect control | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct chisel bill, stiff tail. |",
+    "triangles": {
+      "MASTER": 6760,
+      "R0": 1206,
+      "R1": 388,
+      "R2": 148
+    }
+  },
+  {
+    "id": "FAU-000067",
+    "name": "Swan \u2014 real adult wildlife visual",
+    "row": "| 26 | \u2b1c Review/create | Living wildlife | Swan \u2014 real adult wildlife visual | FAU-00067 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Swan | Wetland aquatic grazer | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct long curved neck. |",
+    "triangles": {
+      "MASTER": 6532,
+      "R0": 1032,
+      "R1": 366,
+      "R2": 174
+    }
+  },
+  {
+    "id": "FAU-000070",
+    "name": "Flamingo \u2014 real adult wildlife visual",
+    "row": "| 27 | \u2b1c Review/create | Living wildlife | Flamingo \u2014 real adult wildlife visual | FAU-00070 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Flamingo | Shallow-water filter feeder | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct pink plumage, bent bill. |",
+    "triangles": {
+      "MASTER": 6816,
+      "R0": 1316,
+      "R1": 434,
+      "R2": 158
+    }
+  },
+  {
+    "id": "FAU-000071",
+    "name": "Pelican \u2014 real adult wildlife visual",
+    "row": "| 28 | \u2b1c Review/create | Living wildlife | Pelican \u2014 real adult wildlife visual | FAU-00071 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Pelican | Coastal/wetland fishery interaction | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct large throat pouch. |",
+    "triangles": {
+      "MASTER": 6596,
+      "R0": 1096,
+      "R1": 406,
+      "R2": 214
+    }
+  },
+  {
+    "id": "FAU-000072",
+    "name": "Seagull \u2014 real adult wildlife visual",
+    "row": "| 29 | \u2b1c Review/create | Living wildlife | Seagull \u2014 real adult wildlife visual | FAU-00072 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Seagull | Coastal fish and carrion scavenger | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct white-grey wings. |",
+    "triangles": {
+      "MASTER": 6532,
+      "R0": 1032,
+      "R1": 366,
+      "R2": 174
+    }
+  },
+  {
+    "id": "FAU-000074",
+    "name": "Penguin \u2014 real adult wildlife visual",
+    "row": "| 30 | \u2b1c Review/create | Living wildlife | Penguin \u2014 real adult wildlife visual | FAU-00074 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Penguin | Cold-ocean food-web seabird | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct black-white body, flipper wings. |",
+    "triangles": {
+      "MASTER": 5772,
+      "R0": 962,
+      "R1": 404,
+      "R2": 224
+    }
+  }
+]

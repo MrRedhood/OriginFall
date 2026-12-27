@@ -1,0 +1,178 @@
+[
+  {
+    "id": "FAU-000092",
+    "name": "Tuna \u2014 real adult wildlife visual",
+    "row": "| 41 | \u2b1c Review/create | Living wildlife | Tuna \u2014 real adult wildlife visual | FAU-00092 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Tuna | Open-ocean migratory fishery | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct torpedo body. Generic school proxy is not this identifiable fish. |",
+    "triangles": {
+      "MASTER": 5232,
+      "R0": 1304,
+      "R1": 368,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000093",
+    "name": "Salmon \u2014 real adult wildlife visual",
+    "row": "| 42 | \u2b1c Review/create | Living wildlife | Salmon \u2014 real adult wildlife visual | FAU-00093 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Salmon | Migrating river/ocean food chain and fishery | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct silver body, seasonal red hue. Generic school proxy is not this identifiable fish. |",
+    "triangles": {
+      "MASTER": 4932,
+      "R0": 1184,
+      "R1": 332,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000095",
+    "name": "Carp \u2014 real adult wildlife visual",
+    "row": "| 43 | \u2b1c Review/create | Living wildlife | Carp \u2014 real adult wildlife visual | FAU-00095 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Carp | Freshwater pond/river fishery distinct carp body | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct barbels, deep body. Generic school proxy is not this identifiable fish. |",
+    "triangles": {
+      "MASTER": 4878,
+      "R0": 1220,
+      "R1": 362,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000096",
+    "name": "Catfish \u2014 real adult wildlife visual",
+    "row": "| 44 | \u2b1c Review/create | Living wildlife | Catfish \u2014 real adult wildlife visual | FAU-00096 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Catfish | Freshwater fishery and bottom feeding | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct whisker barbels. Generic school proxy is not this identifiable fish. |",
+    "triangles": {
+      "MASTER": 4878,
+      "R0": 1220,
+      "R1": 362,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000098",
+    "name": "Electric eel \u2014 real adult wildlife visual",
+    "row": "| 45 | \u2b1c Review/create | Living wildlife | Electric eel \u2014 real adult wildlife visual | FAU-00098 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Electric eel | Tropical freshwater predator with eel body | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct elongated dark body. |",
+    "triangles": {
+      "MASTER": 4324,
+      "R0": 880,
+      "R1": 308,
+      "R2": 152
+    }
+  },
+  {
+    "id": "FAU-000099",
+    "name": "Seahorse \u2014 real adult wildlife visual",
+    "row": "| 46 | \u2b1c Review/create | Living wildlife | Seahorse \u2014 real adult wildlife visual | FAU-00099 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Seahorse | Shallow habitat indicator with unique grasping-tail anatomy | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct horse-shaped head. |",
+    "triangles": {
+      "MASTER": 2202,
+      "R0": 714,
+      "R1": 322,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000100",
+    "name": "Clownfish \u2014 real adult wildlife visual",
+    "row": "| 47 | \u2b1c Review/create | Living wildlife | Clownfish \u2014 real adult wildlife visual | FAU-00100 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Clownfish | Reef fish and anemone mutualism | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct orange-white bands. |",
+    "triangles": {
+      "MASTER": 4782,
+      "R0": 1124,
+      "R1": 314,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000104",
+    "name": "Octopus \u2014 real adult wildlife visual",
+    "row": "| 48 | \u2b1c Review/create | Living wildlife | Octopus \u2014 real adult wildlife visual | FAU-00104 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Octopus | Benthic mollusk predator | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct eight arms, shifting skin. |",
+    "triangles": {
+      "MASTER": 8112,
+      "R0": 720,
+      "R1": 470,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000105",
+    "name": "Squid \u2014 real adult wildlife visual",
+    "row": "| 49 | \u2b1c Review/create | Living wildlife | Squid \u2014 real adult wildlife visual | FAU-00105 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Squid | Pelagic mollusk and fishery | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct mantle, tentacles. |",
+    "triangles": {
+      "MASTER": 8608,
+      "R0": 976,
+      "R1": 470,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000107",
+    "name": "Jellyfish \u2014 real adult wildlife visual",
+    "row": "| 50 | \u2b1c Review/create | Living wildlife | Jellyfish \u2014 real adult wildlife visual | FAU-00107 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Jellyfish | Marine plankton predator | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct translucent bell, tentacles. |",
+    "triangles": {
+      "MASTER": 1880,
+      "R0": 664,
+      "R1": 408,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000108",
+    "name": "Sea turtle \u2014 real adult wildlife visual",
+    "row": "| 51 | \u2b1c Review/create | Living wildlife | Sea turtle \u2014 real adult wildlife visual | FAU-00108 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Sea turtle | Ocean migration and nesting ecology | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct streamlined shell, flippers. |",
+    "triangles": {
+      "MASTER": 3196,
+      "R0": 916,
+      "R1": 340,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000112",
+    "name": "Crab \u2014 real adult wildlife visual",
+    "row": "| 54 | \u2b1c Review/create | Living wildlife | Crab \u2014 real adult wildlife visual | FAU-00112 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Crab | Coastal and freshwater benthic scavenging | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct hard carapace, pincers. Fictional Tidehorn crustacean does not represent real crab. |",
+    "triangles": {
+      "MASTER": 2600,
+      "R0": 848,
+      "R1": 468,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000113",
+    "name": "Lobster \u2014 real adult wildlife visual",
+    "row": "| 55 | \u2b1c Review/create | Living wildlife | Lobster \u2014 real adult wildlife visual | FAU-00113 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Lobster | Benthic crustacean fishery | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct large claws, segmented tail. |",
+    "triangles": {
+      "MASTER": 4560,
+      "R0": 1272,
+      "R1": 470,
+      "R2": 190
+    }
+  },
+  {
+    "id": "FAU-000114",
+    "name": "Shrimp \u2014 real adult wildlife visual",
+    "row": "| 56 | \u2b1c Review/create | Living wildlife | Shrimp \u2014 real adult wildlife visual | FAU-00114 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Shrimp | Freshwater/marine crustacean fishery | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct small translucent body. |",
+    "triangles": {
+      "MASTER": 3548,
+      "R0": 980,
+      "R1": 470,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000116",
+    "name": "Starfish \u2014 real adult wildlife visual",
+    "row": "| 57 | \u2b1c Review/create | Living wildlife | Starfish \u2014 real adult wildlife visual | FAU-00116 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Starfish | Benthic predator/scavenger | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct five radial arms. |",
+    "triangles": {
+      "MASTER": 3888,
+      "R0": 600,
+      "R1": 368,
+      "R2": 192
+    }
+  },
+  {
+    "id": "FAU-000123",
+    "name": "Axolotl \u2014 real adult wildlife visual",
+    "row": "| 58 | \u2b1c Review/create | Living wildlife | Axolotl \u2014 real adult wildlife visual | FAU-00123 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Axolotl | Aquatic salamander and external gill anatomy | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct external feathery gills. |",
+    "triangles": {
+      "MASTER": 2356,
+      "R0": 1060,
+      "R1": 470,
+      "R2": 192
+    }
+  }
+]

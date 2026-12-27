@@ -1,0 +1,178 @@
+[
+  {
+    "id": "FAU-000037",
+    "name": "Komodo dragon \u2014 real adult wildlife visual",
+    "row": "| 1 | \u2b1c Review/create | Living wildlife | Komodo dragon \u2014 real adult wildlife visual | FAU-00037 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Komodo dragon | Island apex predator and carrion control | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct large monitor lizard, forked tongue. |",
+    "triangles": {
+      "MASTER": 1656,
+      "R0": 672,
+      "R1": 486,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000038",
+    "name": "Python \u2014 real adult wildlife visual",
+    "row": "| 2 | \u2b1c Review/create | Living wildlife | Python \u2014 real adult wildlife visual | FAU-00038 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Python | Rodent/rabbit predator | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct large patterned coils. |",
+    "triangles": {
+      "MASTER": 6032,
+      "R0": 960,
+      "R1": 360,
+      "R2": 156
+    }
+  },
+  {
+    "id": "FAU-000039",
+    "name": "Cobra \u2014 real adult wildlife visual",
+    "row": "| 3 | \u2b1c Review/create | Living wildlife | Cobra \u2014 real adult wildlife visual | FAU-00039 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Cobra | Rodent control and distinct defensive silhouette | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct expanded hood, scale sheen. |",
+    "triangles": {
+      "MASTER": 6432,
+      "R0": 1120,
+      "R1": 408,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000041",
+    "name": "Tortoise \u2014 real adult wildlife visual",
+    "row": "| 4 | \u2b1c Review/create | Living wildlife | Tortoise \u2014 real adult wildlife visual | FAU-00041 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Tortoise | Dryland herbivore and seed dispersal | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct domed shell, sturdy legs. Fictional Barkshield tortoise is not a real tortoise. |",
+    "triangles": {
+      "MASTER": 5344,
+      "R0": 1242,
+      "R1": 472,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000042",
+    "name": "Frog \u2014 real adult wildlife visual",
+    "row": "| 5 | \u2b1c Review/create | Living wildlife | Frog \u2014 real adult wildlife visual | FAU-00042 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Frog | Wetland insect control and food-web prey | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct moist skin, spring legs. |",
+    "triangles": {
+      "MASTER": 3828,
+      "R0": 924,
+      "R1": 486,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000043",
+    "name": "Salamander \u2014 real adult wildlife visual",
+    "row": "| 6 | \u2b1c Review/create | Living wildlife | Salamander \u2014 real adult wildlife visual | FAU-00043 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Salamander | Stream/forest invertebrate predator and moisture indicator | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct elongated body, moist skin. Fictional Sparkspine salamander is not real species visual. |",
+    "triangles": {
+      "MASTER": 1488,
+      "R0": 648,
+      "R1": 486,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000044",
+    "name": "Hedgehog \u2014 real adult wildlife visual",
+    "row": "| 7 | \u2b1c Review/create | Living wildlife | Hedgehog \u2014 real adult wildlife visual | FAU-00044 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Hedgehog | Insect pest control | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct spiny back. |",
+    "triangles": {
+      "MASTER": 8318,
+      "R0": 2090,
+      "R1": 486,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000045",
+    "name": "Porcupine \u2014 real adult wildlife visual",
+    "row": "| 8 | \u2b1c Review/create | Living wildlife | Porcupine \u2014 real adult wildlife visual | FAU-00045 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Porcupine | Woodland bark and vegetation browser | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct long quills. |",
+    "triangles": {
+      "MASTER": 6794,
+      "R0": 1598,
+      "R1": 486,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000046",
+    "name": "Mole \u2014 real adult wildlife visual",
+    "row": "| 9 | \u2b1c Review/create | Living wildlife | Mole \u2014 real adult wildlife visual | FAU-00046 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Mole | Soil engineering and insect/larva consumption | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct spade forefeet, tiny eyes. Fictional Ashburrow mole is not a real mole. |",
+    "triangles": {
+      "MASTER": 2334,
+      "R0": 738,
+      "R1": 384,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000047",
+    "name": "Squirrel \u2014 real adult wildlife visual",
+    "row": "| 10 | \u2b1c Review/create | Living wildlife | Squirrel \u2014 real adult wildlife visual | FAU-00047 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Squirrel | Forest seed dispersal and prey for raptors | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct bushy tail. |",
+    "triangles": {
+      "MASTER": 3742,
+      "R0": 898,
+      "R1": 468,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000048",
+    "name": "Rat \u2014 real adult wildlife visual",
+    "row": "| 11 | \u2b1c Review/create | Living wildlife | Rat \u2014 real adult wildlife visual | FAU-00048 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Rat | Settlement pest and food consumption | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct whiskers, long tail. |",
+    "triangles": {
+      "MASTER": 2678,
+      "R0": 674,
+      "R1": 396,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000050",
+    "name": "Bat \u2014 real adult wildlife visual",
+    "row": "| 12 | \u2b1c Review/create | Living wildlife | Bat \u2014 real adult wildlife visual | FAU-00050 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Bat | Nocturnal insect control and cave ecology | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct membranous wings. |",
+    "triangles": {
+      "MASTER": 2808,
+      "R0": 864,
+      "R1": 296,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000052",
+    "name": "Ant \u2014 real adult wildlife visual",
+    "row": "| 13 | \u2b1c Review/create | Living wildlife | Ant \u2014 real adult wildlife visual | FAU-00052 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Ant | Colony soil engineering and decomposition | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct segmented body, mandibles. |",
+    "triangles": {
+      "MASTER": 2364,
+      "R0": 732,
+      "R1": 444,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000053",
+    "name": "Termite \u2014 real adult wildlife visual",
+    "row": "| 14 | \u2b1c Review/create | Living wildlife | Termite \u2014 real adult wildlife visual | FAU-00053 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Termite | Wood decomposition and settlement pest ecology | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct pale workers, winged alates. |",
+    "triangles": {
+      "MASTER": 1836,
+      "R0": 612,
+      "R1": 396,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000055",
+    "name": "Dragonfly \u2014 real adult wildlife visual",
+    "row": "| 15 | \u2b1c Review/create | Living wildlife | Dragonfly \u2014 real adult wildlife visual | FAU-00055 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Dragonfly | Freshwater insect control and aquatic larval ecology | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct four translucent wings. |",
+    "triangles": {
+      "MASTER": 2624,
+      "R0": 824,
+      "R1": 272,
+      "R2": 184
+    }
+  },
+  {
+    "id": "FAU-000056",
+    "name": "Earthworm \u2014 real adult wildlife visual",
+    "row": "| 16 | \u2b1c Review/create | Living wildlife | Earthworm \u2014 real adult wildlife visual | FAU-00056 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Earthworm | Soil fertility and decomposition | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct segmented moist body. |",
+    "triangles": {
+      "MASTER": 4560,
+      "R0": 912,
+      "R1": 320,
+      "R2": 144
+    }
+  }
+]

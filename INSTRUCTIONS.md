@@ -1009,3 +1009,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Legacy priority garments and handmade visual accessories: [docs/assets/legacy_priority_wearables_status.md](docs/assets/legacy_priority_wearables_status.md) (new priority queue, 53 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Legacy priority real wildlife 60 primaries: [docs/assets/legacy_priority_real_wildlife_status.md](docs/assets/legacy_priority_real_wildlife_status.md) (new priority queue, 60 verified primaries). Use named IDs independently and load only the required LOD.

@@ -1,0 +1,374 @@
+{
+  "primary_count": 16,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "FAU-000037",
+      "name": "Komodo dragon \u2014 real adult wildlife visual",
+      "kind": "komodo",
+      "size_scale_m": 1.55,
+      "triangles": {
+        "MASTER": 1656,
+        "R0": 672,
+        "R1": 486,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000038",
+      "name": "Python \u2014 real adult wildlife visual",
+      "kind": "python",
+      "size_scale_m": 1.1,
+      "triangles": {
+        "MASTER": 6032,
+        "R0": 960,
+        "R1": 360,
+        "R2": 156
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000039",
+      "name": "Cobra \u2014 real adult wildlife visual",
+      "kind": "cobra",
+      "size_scale_m": 0.78,
+      "triangles": {
+        "MASTER": 6432,
+        "R0": 1120,
+        "R1": 408,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000041",
+      "name": "Tortoise \u2014 real adult wildlife visual",
+      "kind": "tortoise",
+      "size_scale_m": 0.48,
+      "triangles": {
+        "MASTER": 5344,
+        "R0": 1242,
+        "R1": 472,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000042",
+      "name": "Frog \u2014 real adult wildlife visual",
+      "kind": "frog",
+      "size_scale_m": 0.12,
+      "triangles": {
+        "MASTER": 3828,
+        "R0": 924,
+        "R1": 486,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000043",
+      "name": "Salamander \u2014 real adult wildlife visual",
+      "kind": "salamander",
+      "size_scale_m": 0.2,
+      "triangles": {
+        "MASTER": 1488,
+        "R0": 648,
+        "R1": 486,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000044",
+      "name": "Hedgehog \u2014 real adult wildlife visual",
+      "kind": "hedgehog",
+      "size_scale_m": 0.25,
+      "triangles": {
+        "MASTER": 8318,
+        "R0": 2090,
+        "R1": 486,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000045",
+      "name": "Porcupine \u2014 real adult wildlife visual",
+      "kind": "porcupine",
+      "size_scale_m": 0.66,
+      "triangles": {
+        "MASTER": 6794,
+        "R0": 1598,
+        "R1": 486,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000046",
+      "name": "Mole \u2014 real adult wildlife visual",
+      "kind": "mole",
+      "size_scale_m": 0.16,
+      "triangles": {
+        "MASTER": 2334,
+        "R0": 738,
+        "R1": 384,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000047",
+      "name": "Squirrel \u2014 real adult wildlife visual",
+      "kind": "squirrel",
+      "size_scale_m": 0.28,
+      "triangles": {
+        "MASTER": 3742,
+        "R0": 898,
+        "R1": 468,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000048",
+      "name": "Rat \u2014 real adult wildlife visual",
+      "kind": "rat",
+      "size_scale_m": 0.25,
+      "triangles": {
+        "MASTER": 2678,
+        "R0": 674,
+        "R1": 396,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000050",
+      "name": "Bat \u2014 real adult wildlife visual",
+      "kind": "bat",
+      "size_scale_m": 0.26,
+      "triangles": {
+        "MASTER": 2808,
+        "R0": 864,
+        "R1": 296,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000052",
+      "name": "Ant \u2014 real adult wildlife visual",
+      "kind": "ant",
+      "size_scale_m": 0.009,
+      "triangles": {
+        "MASTER": 2364,
+        "R0": 732,
+        "R1": 444,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000053",
+      "name": "Termite \u2014 real adult wildlife visual",
+      "kind": "termite",
+      "size_scale_m": 0.0065,
+      "triangles": {
+        "MASTER": 1836,
+        "R0": 612,
+        "R1": 396,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000055",
+      "name": "Dragonfly \u2014 real adult wildlife visual",
+      "kind": "dragonfly",
+      "size_scale_m": 0.075,
+      "triangles": {
+        "MASTER": 2624,
+        "R0": 824,
+        "R1": 272,
+        "R2": 184
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000056",
+      "name": "Earthworm \u2014 real adult wildlife visual",
+      "kind": "worm",
+      "size_scale_m": 0.14,
+      "triangles": {
+        "MASTER": 4560,
+        "R0": 912,
+        "R1": 320,
+        "R2": 144
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    }
+  ],
+  "source_reopen": {
+    "meshes": {
+      "FAU-000037_MASTER": 1656,
+      "FAU-000037_R0": 672,
+      "FAU-000037_R1": 486,
+      "FAU-000037_R2": 184,
+      "FAU-000038_MASTER": 6032,
+      "FAU-000038_R0": 960,
+      "FAU-000038_R1": 360,
+      "FAU-000038_R2": 156,
+      "FAU-000039_MASTER": 6432,
+      "FAU-000039_R0": 1120,
+      "FAU-000039_R1": 408,
+      "FAU-000039_R2": 184,
+      "FAU-000041_MASTER": 5344,
+      "FAU-000041_R0": 1242,
+      "FAU-000041_R1": 472,
+      "FAU-000041_R2": 184,
+      "FAU-000042_MASTER": 3828,
+      "FAU-000042_R0": 924,
+      "FAU-000042_R1": 486,
+      "FAU-000042_R2": 184,
+      "FAU-000043_MASTER": 1488,
+      "FAU-000043_R0": 648,
+      "FAU-000043_R1": 486,
+      "FAU-000043_R2": 184,
+      "FAU-000044_MASTER": 8318,
+      "FAU-000044_R0": 2090,
+      "FAU-000044_R1": 486,
+      "FAU-000044_R2": 184,
+      "FAU-000045_MASTER": 6794,
+      "FAU-000045_R0": 1598,
+      "FAU-000045_R1": 486,
+      "FAU-000045_R2": 184,
+      "FAU-000046_MASTER": 2334,
+      "FAU-000046_R0": 738,
+      "FAU-000046_R1": 384,
+      "FAU-000046_R2": 184,
+      "FAU-000047_MASTER": 3742,
+      "FAU-000047_R0": 898,
+      "FAU-000047_R1": 468,
+      "FAU-000047_R2": 184,
+      "FAU-000048_MASTER": 2678,
+      "FAU-000048_R0": 674,
+      "FAU-000048_R1": 396,
+      "FAU-000048_R2": 184,
+      "FAU-000050_MASTER": 2808,
+      "FAU-000050_R0": 864,
+      "FAU-000050_R1": 296,
+      "FAU-000050_R2": 184,
+      "FAU-000052_MASTER": 2364,
+      "FAU-000052_R0": 732,
+      "FAU-000052_R1": 444,
+      "FAU-000052_R2": 184,
+      "FAU-000053_MASTER": 1836,
+      "FAU-000053_R0": 612,
+      "FAU-000053_R1": 396,
+      "FAU-000053_R2": 184,
+      "FAU-000055_MASTER": 2624,
+      "FAU-000055_R0": 824,
+      "FAU-000055_R1": 272,
+      "FAU-000055_R2": 184,
+      "FAU-000056_MASTER": 4560,
+      "FAU-000056_R0": 912,
+      "FAU-000056_R1": 320,
+      "FAU-000056_R2": 144
+    },
+    "armatures": 16,
+    "actions": 16,
+    "packed_images": 1
+  },
+  "actual_godot_import": {
+    "clips": {
+      "FAU-000037_behavior": 55,
+      "FAU-000038_behavior": 55,
+      "FAU-000039_behavior": 55,
+      "FAU-000041_behavior": 55,
+      "FAU-000042_behavior": 55,
+      "FAU-000043_behavior": 55,
+      "FAU-000044_behavior": 55,
+      "FAU-000045_behavior": 55,
+      "FAU-000046_behavior": 55,
+      "FAU-000047_behavior": 55,
+      "FAU-000048_behavior": 55,
+      "FAU-000050_behavior": 55,
+      "FAU-000052_behavior": 55,
+      "FAU-000053_behavior": 55,
+      "FAU-000055_behavior": 55,
+      "FAU-000056_behavior": 55
+    },
+    "meshes": {
+      "FAU-000037_R0": 672,
+      "FAU-000037_R1": 486,
+      "FAU-000037_R2": 184,
+      "FAU-000038_R0": 960,
+      "FAU-000038_R1": 360,
+      "FAU-000038_R2": 156,
+      "FAU-000039_R0": 1120,
+      "FAU-000039_R1": 408,
+      "FAU-000039_R2": 184,
+      "FAU-000041_R0": 1242,
+      "FAU-000041_R1": 472,
+      "FAU-000041_R2": 184,
+      "FAU-000042_R0": 924,
+      "FAU-000042_R1": 486,
+      "FAU-000042_R2": 184,
+      "FAU-000043_R0": 648,
+      "FAU-000043_R1": 486,
+      "FAU-000043_R2": 184,
+      "FAU-000044_R0": 2090,
+      "FAU-000044_R1": 486,
+      "FAU-000044_R2": 176,
+      "FAU-000045_R0": 1598,
+      "FAU-000045_R1": 486,
+      "FAU-000045_R2": 178,
+      "FAU-000046_R0": 738,
+      "FAU-000046_R1": 384,
+      "FAU-000046_R2": 184,
+      "FAU-000047_R0": 898,
+      "FAU-000047_R1": 468,
+      "FAU-000047_R2": 184,
+      "FAU-000048_R0": 674,
+      "FAU-000048_R1": 396,
+      "FAU-000048_R2": 184,
+      "FAU-000050_R0": 864,
+      "FAU-000050_R1": 296,
+      "FAU-000050_R2": 184,
+      "FAU-000052_R0": 732,
+      "FAU-000052_R1": 444,
+      "FAU-000052_R2": 184,
+      "FAU-000053_R0": 612,
+      "FAU-000053_R1": 396,
+      "FAU-000053_R2": 184,
+      "FAU-000055_R0": 824,
+      "FAU-000055_R1": 272,
+      "FAU-000055_R2": 184,
+      "FAU-000056_R0": 912,
+      "FAU-000056_R1": 320,
+      "FAU-000056_R2": 144
+    },
+    "skeletons": 16,
+    "skins": 16
+  },
+  "scope": "Original editable Blender source, R0 rigged near / R1-R2 static distance levels. Each named entity separate. Animation is a tested bounded visual articulation only, not full locomotion or behavior. City-scale artistic realism; no physical Android FPS measured."
+}

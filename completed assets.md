@@ -11,7 +11,7 @@
 | Buildings | 1910 | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
 | Crops | 22 | [crop_status.md](docs/assets/crop_status.md) |
 | Energy | 26 | [energy_status.md](docs/assets/energy_status.md) |
-| Animals & wildlife | 36 | [Complete previously underway American alligator](docs/assets/fauna_status.md) |
+| Animals & wildlife | 96 | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
 | Flora | 271 | [flora_status.md](docs/assets/flora_status.md) |
 | Food preparation | 34 | [food_status.md](docs/assets/food_status.md) |
 | Household | 30 | [household_status.md](docs/assets/household_status.md) |
@@ -36,7 +36,7 @@
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
 | Edible resource stocks | 103 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
 | Raw minerals and construction stocks | 83 | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
-| **TOTAL** | **3863** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3923** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4286,3 +4286,69 @@
 | ✅ | WEA-000158 | Clothing display rack | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
 | ✅ | WEA-000159 | Wearable medical sensor shirt | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
 | ✅ | WEA-000160 | Modular spacesuit repair kit | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+
+
+### Legacy priority real wildlife 60 primaries — 60 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | FAU-000081 | Dolphin — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000082 | Orca — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000083 | Blue whale — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000084 | Humpback whale — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000085 | Sperm whale — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000086 | Great white shark — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000088 | Hammerhead shark — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000089 | Whale shark — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000090 | Manta ray — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000091 | Stingray — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000092 | Tuna — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000093 | Salmon — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000095 | Carp — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000096 | Catfish — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000098 | Electric eel — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000099 | Seahorse — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000100 | Clownfish — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000104 | Octopus — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000105 | Squid — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000107 | Jellyfish — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000108 | Sea turtle — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000112 | Crab — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000113 | Lobster — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000114 | Shrimp — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000116 | Starfish — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000123 | Axolotl — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000109 | Seal — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000111 | Walrus — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000124 | Manatee — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000125 | Platypus — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000037 | Komodo dragon — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000038 | Python — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000039 | Cobra — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000041 | Tortoise — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000042 | Frog — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000043 | Salamander — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000044 | Hedgehog — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000045 | Porcupine — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000046 | Mole — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000047 | Squirrel — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000048 | Rat — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000050 | Bat — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000052 | Ant — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000053 | Termite — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000055 | Dragonfly — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000056 | Earthworm — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000057 | Vulture — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000058 | Eagle — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000059 | Falcon — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000060 | Owl — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000061 | Raven — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000063 | Parrot — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000064 | Toucan — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000065 | Hummingbird — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000066 | Woodpecker — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000067 | Swan — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000070 | Flamingo — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000071 | Pelican — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000072 | Seagull — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
+| ✅ | FAU-000074 | Penguin — real adult wildlife visual | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |

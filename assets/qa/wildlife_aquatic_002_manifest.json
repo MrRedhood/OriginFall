@@ -1,0 +1,374 @@
+{
+  "primary_count": 16,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "FAU-000092",
+      "name": "Tuna \u2014 real adult wildlife visual",
+      "kind": "tuna",
+      "size_scale_m": 1.45,
+      "triangles": {
+        "MASTER": 5232,
+        "R0": 1304,
+        "R1": 368,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000093",
+      "name": "Salmon \u2014 real adult wildlife visual",
+      "kind": "salmon",
+      "size_scale_m": 0.72,
+      "triangles": {
+        "MASTER": 4932,
+        "R0": 1184,
+        "R1": 332,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000095",
+      "name": "Carp \u2014 real adult wildlife visual",
+      "kind": "carp",
+      "size_scale_m": 0.5,
+      "triangles": {
+        "MASTER": 4878,
+        "R0": 1220,
+        "R1": 362,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000096",
+      "name": "Catfish \u2014 real adult wildlife visual",
+      "kind": "catfish",
+      "size_scale_m": 0.63,
+      "triangles": {
+        "MASTER": 4878,
+        "R0": 1220,
+        "R1": 362,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000098",
+      "name": "Electric eel \u2014 real adult wildlife visual",
+      "kind": "eel",
+      "size_scale_m": 1.4,
+      "triangles": {
+        "MASTER": 4324,
+        "R0": 880,
+        "R1": 308,
+        "R2": 152
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000099",
+      "name": "Seahorse \u2014 real adult wildlife visual",
+      "kind": "seahorse",
+      "size_scale_m": 0.15,
+      "triangles": {
+        "MASTER": 2202,
+        "R0": 714,
+        "R1": 322,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000100",
+      "name": "Clownfish \u2014 real adult wildlife visual",
+      "kind": "clown",
+      "size_scale_m": 0.095,
+      "triangles": {
+        "MASTER": 4782,
+        "R0": 1124,
+        "R1": 314,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000104",
+      "name": "Octopus \u2014 real adult wildlife visual",
+      "kind": "octopus",
+      "size_scale_m": 0.78,
+      "triangles": {
+        "MASTER": 8112,
+        "R0": 720,
+        "R1": 470,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000105",
+      "name": "Squid \u2014 real adult wildlife visual",
+      "kind": "squid",
+      "size_scale_m": 0.61,
+      "triangles": {
+        "MASTER": 8608,
+        "R0": 976,
+        "R1": 470,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000107",
+      "name": "Jellyfish \u2014 real adult wildlife visual",
+      "kind": "jelly",
+      "size_scale_m": 0.39,
+      "triangles": {
+        "MASTER": 1880,
+        "R0": 664,
+        "R1": 408,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000108",
+      "name": "Sea turtle \u2014 real adult wildlife visual",
+      "kind": "seaturtle",
+      "size_scale_m": 0.9,
+      "triangles": {
+        "MASTER": 3196,
+        "R0": 916,
+        "R1": 340,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000112",
+      "name": "Crab \u2014 real adult wildlife visual",
+      "kind": "crab",
+      "size_scale_m": 0.22,
+      "triangles": {
+        "MASTER": 2600,
+        "R0": 848,
+        "R1": 468,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000113",
+      "name": "Lobster \u2014 real adult wildlife visual",
+      "kind": "lobster",
+      "size_scale_m": 0.35,
+      "triangles": {
+        "MASTER": 4560,
+        "R0": 1272,
+        "R1": 470,
+        "R2": 190
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000114",
+      "name": "Shrimp \u2014 real adult wildlife visual",
+      "kind": "shrimp",
+      "size_scale_m": 0.1,
+      "triangles": {
+        "MASTER": 3548,
+        "R0": 980,
+        "R1": 470,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000116",
+      "name": "Starfish \u2014 real adult wildlife visual",
+      "kind": "starfish",
+      "size_scale_m": 0.26,
+      "triangles": {
+        "MASTER": 3888,
+        "R0": 600,
+        "R1": 368,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "FAU-000123",
+      "name": "Axolotl \u2014 real adult wildlife visual",
+      "kind": "axolotl",
+      "size_scale_m": 0.24,
+      "triangles": {
+        "MASTER": 2356,
+        "R0": 1060,
+        "R1": 470,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    }
+  ],
+  "source_reopen": {
+    "meshes": {
+      "FAU-000092_MASTER": 5232,
+      "FAU-000092_R0": 1304,
+      "FAU-000092_R1": 368,
+      "FAU-000092_R2": 192,
+      "FAU-000093_MASTER": 4932,
+      "FAU-000093_R0": 1184,
+      "FAU-000093_R1": 332,
+      "FAU-000093_R2": 192,
+      "FAU-000095_MASTER": 4878,
+      "FAU-000095_R0": 1220,
+      "FAU-000095_R1": 362,
+      "FAU-000095_R2": 192,
+      "FAU-000096_MASTER": 4878,
+      "FAU-000096_R0": 1220,
+      "FAU-000096_R1": 362,
+      "FAU-000096_R2": 192,
+      "FAU-000098_MASTER": 4324,
+      "FAU-000098_R0": 880,
+      "FAU-000098_R1": 308,
+      "FAU-000098_R2": 152,
+      "FAU-000099_MASTER": 2202,
+      "FAU-000099_R0": 714,
+      "FAU-000099_R1": 322,
+      "FAU-000099_R2": 192,
+      "FAU-000100_MASTER": 4782,
+      "FAU-000100_R0": 1124,
+      "FAU-000100_R1": 314,
+      "FAU-000100_R2": 192,
+      "FAU-000104_MASTER": 8112,
+      "FAU-000104_R0": 720,
+      "FAU-000104_R1": 470,
+      "FAU-000104_R2": 192,
+      "FAU-000105_MASTER": 8608,
+      "FAU-000105_R0": 976,
+      "FAU-000105_R1": 470,
+      "FAU-000105_R2": 192,
+      "FAU-000107_MASTER": 1880,
+      "FAU-000107_R0": 664,
+      "FAU-000107_R1": 408,
+      "FAU-000107_R2": 192,
+      "FAU-000108_MASTER": 3196,
+      "FAU-000108_R0": 916,
+      "FAU-000108_R1": 340,
+      "FAU-000108_R2": 192,
+      "FAU-000112_MASTER": 2600,
+      "FAU-000112_R0": 848,
+      "FAU-000112_R1": 468,
+      "FAU-000112_R2": 192,
+      "FAU-000113_MASTER": 4560,
+      "FAU-000113_R0": 1272,
+      "FAU-000113_R1": 470,
+      "FAU-000113_R2": 190,
+      "FAU-000114_MASTER": 3548,
+      "FAU-000114_R0": 980,
+      "FAU-000114_R1": 470,
+      "FAU-000114_R2": 192,
+      "FAU-000116_MASTER": 3888,
+      "FAU-000116_R0": 600,
+      "FAU-000116_R1": 368,
+      "FAU-000116_R2": 192,
+      "FAU-000123_MASTER": 2356,
+      "FAU-000123_R0": 1060,
+      "FAU-000123_R1": 470,
+      "FAU-000123_R2": 192
+    },
+    "armatures": 16,
+    "actions": 16,
+    "packed_images": 1
+  },
+  "actual_godot_import": {
+    "clips": {
+      "FAU-000092_behavior": 42,
+      "FAU-000093_behavior": 42,
+      "FAU-000095_behavior": 42,
+      "FAU-000096_behavior": 42,
+      "FAU-000098_behavior": 42,
+      "FAU-000099_behavior": 42,
+      "FAU-000100_behavior": 42,
+      "FAU-000104_behavior": 42,
+      "FAU-000105_behavior": 42,
+      "FAU-000107_behavior": 42,
+      "FAU-000108_behavior": 42,
+      "FAU-000112_behavior": 42,
+      "FAU-000113_behavior": 42,
+      "FAU-000114_behavior": 42,
+      "FAU-000116_behavior": 42,
+      "FAU-000123_behavior": 42
+    },
+    "meshes": {
+      "FAU-000092_R0": 1304,
+      "FAU-000092_R1": 368,
+      "FAU-000092_R2": 192,
+      "FAU-000093_R0": 1184,
+      "FAU-000093_R1": 332,
+      "FAU-000093_R2": 192,
+      "FAU-000095_R0": 1220,
+      "FAU-000095_R1": 362,
+      "FAU-000095_R2": 192,
+      "FAU-000096_R0": 1220,
+      "FAU-000096_R1": 362,
+      "FAU-000096_R2": 192,
+      "FAU-000098_R0": 880,
+      "FAU-000098_R1": 308,
+      "FAU-000098_R2": 152,
+      "FAU-000099_R0": 714,
+      "FAU-000099_R1": 322,
+      "FAU-000099_R2": 192,
+      "FAU-000100_R0": 1124,
+      "FAU-000100_R1": 314,
+      "FAU-000100_R2": 192,
+      "FAU-000104_R0": 720,
+      "FAU-000104_R1": 470,
+      "FAU-000104_R2": 192,
+      "FAU-000105_R0": 976,
+      "FAU-000105_R1": 470,
+      "FAU-000105_R2": 192,
+      "FAU-000107_R0": 664,
+      "FAU-000107_R1": 408,
+      "FAU-000107_R2": 192,
+      "FAU-000108_R0": 916,
+      "FAU-000108_R1": 340,
+      "FAU-000108_R2": 192,
+      "FAU-000112_R0": 848,
+      "FAU-000112_R1": 468,
+      "FAU-000112_R2": 190,
+      "FAU-000113_R0": 1272,
+      "FAU-000113_R1": 470,
+      "FAU-000113_R2": 186,
+      "FAU-000114_R0": 980,
+      "FAU-000114_R1": 470,
+      "FAU-000114_R2": 190,
+      "FAU-000116_R0": 600,
+      "FAU-000116_R1": 368,
+      "FAU-000116_R2": 192,
+      "FAU-000123_R0": 1060,
+      "FAU-000123_R1": 470,
+      "FAU-000123_R2": 192
+    },
+    "skeletons": 16,
+    "skins": 16
+  },
+  "scope": "Original editable Blender source, R0 rigged near / R1-R2 static distance levels. Each named entity separate. Animation is a tested bounded visual articulation only, not full locomotion or behavior. City-scale artistic realism; no physical Android FPS measured."
+}

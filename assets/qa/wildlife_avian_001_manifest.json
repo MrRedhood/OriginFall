@@ -1,0 +1,330 @@
+{
+  "primary_count": 14,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "FAU-000057",
+      "name": "Vulture \u2014 real adult wildlife visual",
+      "height_scale_m": 0.82,
+      "anatomy": "vulture",
+      "triangles": {
+        "MASTER": 7124,
+        "R0": 1300,
+        "R1": 422,
+        "R2": 158
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000058",
+      "name": "Eagle \u2014 real adult wildlife visual",
+      "height_scale_m": 0.77,
+      "anatomy": "eagle",
+      "triangles": {
+        "MASTER": 6728,
+        "R0": 1228,
+        "R1": 398,
+        "R2": 158
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000059",
+      "name": "Falcon \u2014 real adult wildlife visual",
+      "height_scale_m": 0.46,
+      "anatomy": "falcon",
+      "triangles": {
+        "MASTER": 6728,
+        "R0": 1228,
+        "R1": 398,
+        "R2": 158
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000060",
+      "name": "Owl \u2014 real adult wildlife visual",
+      "height_scale_m": 0.47,
+      "anatomy": "owl",
+      "triangles": {
+        "MASTER": 6748,
+        "R0": 1284,
+        "R1": 514,
+        "R2": 198
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000061",
+      "name": "Raven \u2014 real adult wildlife visual",
+      "height_scale_m": 0.53,
+      "anatomy": "raven",
+      "triangles": {
+        "MASTER": 6758,
+        "R0": 1206,
+        "R1": 388,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000063",
+      "name": "Parrot \u2014 real adult wildlife visual",
+      "height_scale_m": 0.39,
+      "anatomy": "parrot",
+      "triangles": {
+        "MASTER": 6728,
+        "R0": 1228,
+        "R1": 398,
+        "R2": 158
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000064",
+      "name": "Toucan \u2014 real adult wildlife visual",
+      "height_scale_m": 0.5,
+      "anatomy": "toucan",
+      "triangles": {
+        "MASTER": 6744,
+        "R0": 1244,
+        "R1": 406,
+        "R2": 166
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000065",
+      "name": "Hummingbird \u2014 real adult wildlife visual",
+      "height_scale_m": 0.095,
+      "anatomy": "hummingbird",
+      "triangles": {
+        "MASTER": 6700,
+        "R0": 1200,
+        "R1": 394,
+        "R2": 154
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000066",
+      "name": "Woodpecker \u2014 real adult wildlife visual",
+      "height_scale_m": 0.24,
+      "anatomy": "woodpecker",
+      "triangles": {
+        "MASTER": 6760,
+        "R0": 1206,
+        "R1": 388,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000067",
+      "name": "Swan \u2014 real adult wildlife visual",
+      "height_scale_m": 1.05,
+      "anatomy": "swan",
+      "triangles": {
+        "MASTER": 6532,
+        "R0": 1032,
+        "R1": 366,
+        "R2": 174
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000070",
+      "name": "Flamingo \u2014 real adult wildlife visual",
+      "height_scale_m": 1.1,
+      "anatomy": "flamingo",
+      "triangles": {
+        "MASTER": 6816,
+        "R0": 1316,
+        "R1": 434,
+        "R2": 158
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000071",
+      "name": "Pelican \u2014 real adult wildlife visual",
+      "height_scale_m": 1.03,
+      "anatomy": "pelican",
+      "triangles": {
+        "MASTER": 6596,
+        "R0": 1096,
+        "R1": 406,
+        "R2": 214
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000072",
+      "name": "Seagull \u2014 real adult wildlife visual",
+      "height_scale_m": 0.46,
+      "anatomy": "seagull",
+      "triangles": {
+        "MASTER": 6532,
+        "R0": 1032,
+        "R1": 366,
+        "R2": 174
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "FAU-000074",
+      "name": "Penguin \u2014 real adult wildlife visual",
+      "height_scale_m": 0.71,
+      "anatomy": "penguin",
+      "triangles": {
+        "MASTER": 5772,
+        "R0": 962,
+        "R1": 404,
+        "R2": 224
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    }
+  ],
+  "source_reopen": {
+    "meshes": {
+      "FAU-000057_MASTER": 7124,
+      "FAU-000057_R0": 1300,
+      "FAU-000057_R1": 422,
+      "FAU-000057_R2": 158,
+      "FAU-000058_MASTER": 6728,
+      "FAU-000058_R0": 1228,
+      "FAU-000058_R1": 398,
+      "FAU-000058_R2": 158,
+      "FAU-000059_MASTER": 6728,
+      "FAU-000059_R0": 1228,
+      "FAU-000059_R1": 398,
+      "FAU-000059_R2": 158,
+      "FAU-000060_MASTER": 6748,
+      "FAU-000060_R0": 1284,
+      "FAU-000060_R1": 514,
+      "FAU-000060_R2": 198,
+      "FAU-000061_MASTER": 6758,
+      "FAU-000061_R0": 1206,
+      "FAU-000061_R1": 388,
+      "FAU-000061_R2": 148,
+      "FAU-000063_MASTER": 6728,
+      "FAU-000063_R0": 1228,
+      "FAU-000063_R1": 398,
+      "FAU-000063_R2": 158,
+      "FAU-000064_MASTER": 6744,
+      "FAU-000064_R0": 1244,
+      "FAU-000064_R1": 406,
+      "FAU-000064_R2": 166,
+      "FAU-000065_MASTER": 6700,
+      "FAU-000065_R0": 1200,
+      "FAU-000065_R1": 394,
+      "FAU-000065_R2": 154,
+      "FAU-000066_MASTER": 6760,
+      "FAU-000066_R0": 1206,
+      "FAU-000066_R1": 388,
+      "FAU-000066_R2": 148,
+      "FAU-000067_MASTER": 6532,
+      "FAU-000067_R0": 1032,
+      "FAU-000067_R1": 366,
+      "FAU-000067_R2": 174,
+      "FAU-000070_MASTER": 6816,
+      "FAU-000070_R0": 1316,
+      "FAU-000070_R1": 434,
+      "FAU-000070_R2": 158,
+      "FAU-000071_MASTER": 6596,
+      "FAU-000071_R0": 1096,
+      "FAU-000071_R1": 406,
+      "FAU-000071_R2": 214,
+      "FAU-000072_MASTER": 6532,
+      "FAU-000072_R0": 1032,
+      "FAU-000072_R1": 366,
+      "FAU-000072_R2": 174,
+      "FAU-000074_MASTER": 5772,
+      "FAU-000074_R0": 962,
+      "FAU-000074_R1": 404,
+      "FAU-000074_R2": 224
+    },
+    "armatures": 14,
+    "actions": 14,
+    "packed_images": 1
+  },
+  "actual_godot_import": {
+    "clips": {
+      "FAU-000057_idle_peck": 57,
+      "FAU-000058_idle_peck": 57,
+      "FAU-000059_idle_peck": 57,
+      "FAU-000060_idle_peck": 57,
+      "FAU-000061_idle_peck": 57,
+      "FAU-000063_idle_peck": 57,
+      "FAU-000064_idle_peck": 57,
+      "FAU-000065_idle_peck": 57,
+      "FAU-000066_idle_peck": 57,
+      "FAU-000067_idle_peck": 57,
+      "FAU-000070_idle_peck": 57,
+      "FAU-000071_idle_peck": 57,
+      "FAU-000072_idle_peck": 57,
+      "FAU-000074_idle_peck": 57
+    },
+    "meshes": {
+      "FAU-000057_R0": 1300,
+      "FAU-000057_R1": 422,
+      "FAU-000057_R2": 158,
+      "FAU-000058_R0": 1228,
+      "FAU-000058_R1": 398,
+      "FAU-000058_R2": 158,
+      "FAU-000059_R0": 1228,
+      "FAU-000059_R1": 398,
+      "FAU-000059_R2": 158,
+      "FAU-000060_R0": 1284,
+      "FAU-000060_R1": 514,
+      "FAU-000060_R2": 198,
+      "FAU-000061_R0": 1206,
+      "FAU-000061_R1": 388,
+      "FAU-000061_R2": 148,
+      "FAU-000063_R0": 1228,
+      "FAU-000063_R1": 398,
+      "FAU-000063_R2": 158,
+      "FAU-000064_R0": 1244,
+      "FAU-000064_R1": 406,
+      "FAU-000064_R2": 166,
+      "FAU-000065_R0": 1200,
+      "FAU-000065_R1": 394,
+      "FAU-000065_R2": 154,
+      "FAU-000066_R0": 1206,
+      "FAU-000066_R1": 388,
+      "FAU-000066_R2": 148,
+      "FAU-000067_R0": 1032,
+      "FAU-000067_R1": 366,
+      "FAU-000067_R2": 174,
+      "FAU-000070_R0": 1316,
+      "FAU-000070_R1": 434,
+      "FAU-000070_R2": 158,
+      "FAU-000071_R0": 1096,
+      "FAU-000071_R1": 406,
+      "FAU-000071_R2": 214,
+      "FAU-000072_R0": 1032,
+      "FAU-000072_R1": 366,
+      "FAU-000072_R2": 174,
+      "FAU-000074_R0": 962,
+      "FAU-000074_R1": 404,
+      "FAU-000074_R2": 224
+    },
+    "skeletons": 14,
+    "skins": 14
+  },
+  "scope": "Original editable Blender source, R0 rigged near / R1-R2 static distance levels. Each named entity separate. Animation is a tested bounded visual articulation only, not full locomotion or behavior. City-scale artistic realism; no physical Android FPS measured."
+}

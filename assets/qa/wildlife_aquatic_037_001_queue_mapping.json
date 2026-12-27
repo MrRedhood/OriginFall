@@ -1,0 +1,112 @@
+[
+  {
+    "id": "FAU-000081",
+    "name": "Dolphin \u2014 real adult wildlife visual",
+    "row": "| 31 | \u2b1c Review/create | Living wildlife | Dolphin \u2014 real adult wildlife visual | FAU-00081 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Dolphin | Social marine predator | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct streamlined body, dorsal fin. |",
+    "triangles": {
+      "MASTER": 4460,
+      "R0": 1104,
+      "R1": 284,
+      "R2": 190
+    }
+  },
+  {
+    "id": "FAU-000082",
+    "name": "Orca \u2014 real adult wildlife visual",
+    "row": "| 32 | \u2b1c Review/create | Living wildlife | Orca \u2014 real adult wildlife visual | FAU-00082 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Orca | Marine apex predator | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct black-white markings. |",
+    "triangles": {
+      "MASTER": 4460,
+      "R0": 1104,
+      "R1": 284,
+      "R2": 190
+    }
+  },
+  {
+    "id": "FAU-000083",
+    "name": "Blue whale \u2014 real adult wildlife visual",
+    "row": "| 33 | \u2b1c Review/create | Living wildlife | Blue whale \u2014 real adult wildlife visual | FAU-00083 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Blue whale | Open-ocean filter feeder | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct immense blue-grey body. |",
+    "triangles": {
+      "MASTER": 4604,
+      "R0": 1248,
+      "R1": 284,
+      "R2": 190
+    }
+  },
+  {
+    "id": "FAU-000084",
+    "name": "Humpback whale \u2014 real adult wildlife visual",
+    "row": "| 34 | \u2b1c Review/create | Living wildlife | Humpback whale \u2014 real adult wildlife visual | FAU-00084 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Humpback whale | Migrating marine filter feeder | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct long flippers, knobby head. |",
+    "triangles": {
+      "MASTER": 6428,
+      "R0": 1416,
+      "R1": 284,
+      "R2": 190
+    }
+  },
+  {
+    "id": "FAU-000085",
+    "name": "Sperm whale \u2014 real adult wildlife visual",
+    "row": "| 35 | \u2b1c Review/create | Living wildlife | Sperm whale \u2014 real adult wildlife visual | FAU-00085 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Sperm whale | Deep-ocean predator and squid food-web relationship | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct blocky head. |",
+    "triangles": {
+      "MASTER": 5164,
+      "R0": 1210,
+      "R1": 338,
+      "R2": 190
+    }
+  },
+  {
+    "id": "FAU-000086",
+    "name": "Great white shark \u2014 real adult wildlife visual",
+    "row": "| 36 | \u2b1c Review/create | Living wildlife | Great white shark \u2014 real adult wildlife visual | FAU-00086 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Great white shark | Ocean apex predator | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct countershaded body, serrated teeth. |",
+    "triangles": {
+      "MASTER": 4240,
+      "R0": 1176,
+      "R1": 280,
+      "R2": 190
+    }
+  },
+  {
+    "id": "FAU-000088",
+    "name": "Hammerhead shark \u2014 real adult wildlife visual",
+    "row": "| 37 | \u2b1c Review/create | Living wildlife | Hammerhead shark \u2014 real adult wildlife visual | FAU-00088 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Hammerhead shark | Schooling coastal predator with unique cephalofoil | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct hammer-shaped head. |",
+    "triangles": {
+      "MASTER": 4480,
+      "R0": 1272,
+      "R1": 376,
+      "R2": 190
+    }
+  },
+  {
+    "id": "FAU-000089",
+    "name": "Whale shark \u2014 real adult wildlife visual",
+    "row": "| 38 | \u2b1c Review/create | Living wildlife | Whale shark \u2014 real adult wildlife visual | FAU-00089 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Whale shark | Large pelagic filter feeder and marine biodiversity | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct spotted giant body. |",
+    "triangles": {
+      "MASTER": 4688,
+      "R0": 1272,
+      "R1": 296,
+      "R2": 190
+    }
+  },
+  {
+    "id": "FAU-000090",
+    "name": "Manta ray \u2014 real adult wildlife visual",
+    "row": "| 39 | \u2b1c Review/create | Living wildlife | Manta ray \u2014 real adult wildlife visual | FAU-00090 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Manta ray | Pelagic filter-feeding ray distinct from fictional reef ray | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct broad winglike fins. Fictional Reefglide ray is not this real species. |",
+    "triangles": {
+      "MASTER": 2960,
+      "R0": 860,
+      "R1": 360,
+      "R2": 190
+    }
+  },
+  {
+    "id": "FAU-000091",
+    "name": "Stingray \u2014 real adult wildlife visual",
+    "row": "| 40 | \u2b1c Review/create | Living wildlife | Stingray \u2014 real adult wildlife visual | FAU-00091 | docs/ecology/originfall_fauna_wildlife_master_plan_001.md.gz \u2014 Stingray | Benthic invertebrate predator | Absent from living-fauna checked FAU-000001\u201336 and PAN-000001\u201360. Distinct flat disk, tail spine. |",
+    "triangles": {
+      "MASTER": 2896,
+      "R0": 796,
+      "R1": 296,
+      "R2": 156
+    }
+  }
+]
