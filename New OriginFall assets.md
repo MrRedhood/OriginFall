@@ -1663,3 +1663,130 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 Removed **200 non-Indian food definitions** from the active food catalog at user request; retained **all 125 Indian foods** and **175 other-world foods**, for exactly **300 food definitions**. The first 200 non-Indian entries in the prior 500-item regional ordering were removed; the remaining food rows were renumbered 1–300. No Indian dishes, supporting crops, seeds, shops, machinery or farms were deleted. The removed recipes were planning entries, not completed 3D models.
 
 **Updated totals:** 233 earlier active concepts + 300 foods + 180 food-support concepts + 100 fictional concepts = **813 named planning entries**, plus 1,170 original approved category allocation slots = **1,983 combined slots and entries** (not a deduplicated missing-model count).
+
+
+## Silk, natural fibres and textile economy — additional creation-review concepts
+
+**Added 93 individually named material, crop, machine, product and shop concepts** to complete fibre-to-clothing and fibre-to-industry production chains. **Important completed-asset audit:** `completed assets.md` already checks silk/cotton/flax/hemp/jute/wool/ramie/nettle/bamboo/synthetic **preparation houses, spinning workshops, weaving halls, dyeing houses and finishing works** (e.g. `BLD-000405`, `BLD-000415`, `BLD-000425`, `BLD-000435`, `BLD-000445`). Reuse these existing buildings; do not recreate their exterior shells. Also reuse `BLD-000097` Wool Washing Station, `BLD-000098` Wool Carding Workshop, `BLD-000099` Spinning Hut, `BLD-000111` Fibre Retting Station, `BLD-000112` Flax Breaking Workshop, `BLD-000113` Hemp Fiber Workshop, `BLD-000114` Cotton Ginning Workshop and `BLD-000117` Dye Extraction Workshop. This queue focuses on **distinct missing inputs, livestock/crops, equipment, product definitions and retail interactions**. Not all entries require a unique Blender model.
+
+| # | Status | Group | Proposed item | Gameplay function |
+|---:|---|---|---|---|
+| 1 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Silkworm cocoon batch | Sericulture output for silk reeling |
+| 2 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Mulberry leaf fodder | Silkworm feed resource |
+| 3 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Raw reeled silk filament | Fine thread and textile input |
+| 4 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Tussar wild silk cocoon batch | Regional non-mulberry silk input |
+| 5 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Eri silk cocoon batch | Spun silk textile input |
+| 6 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Muga silk cocoon batch | Specialty silk textile input |
+| 7 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Cotton lint bale | Spinning and medical cotton input |
+| 8 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Cottonseed byproduct | Seed oil and animal feed processing |
+| 9 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Flax bast fibre bundle | Linen spinning |
+| 10 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Jute bast fibre bundle | Sacks, rope and geotextiles |
+| 11 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Hemp bast fibre bundle | Rope, fabric and composites |
+| 12 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Ramie fibre bundle | Fine plant fibre textiles |
+| 13 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Nettle bast fibre bundle | Wild fibre textiles |
+| 14 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Coir fibre bale | Mats, rope and erosion control |
+| 15 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Sisal leaf fibre bale | Twine and durable rope |
+| 16 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Abaca fibre bundle | Marine rope and specialty paper |
+| 17 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Kapok seed fibre | Stuffing and insulation |
+| 18 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Banana pseudostem fibre | Cordage and craft textiles |
+| 19 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Pineapple leaf fibre | Specialty woven fabric |
+| 20 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Wool fleece batch | Spun yarn and insulation |
+| 21 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Cashmere undercoat fibre | Fine warm clothing |
+| 22 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Mohair fleece | Specialty yarn |
+| 23 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Alpaca fleece | Warm textiles |
+| 24 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Yak down fibre | Mountain insulation garments |
+| 25 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Synthetic polyester staple | Modern textile feedstock |
+| 26 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Nylon filament spool | Modern rope and garments |
+| 27 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Aramid technical fibre | High-strength protective fabrics |
+| 28 | ⬜ Check completed mesh/ID; create only if missing | Fibres and raw material stocks | Recycled textile fibre bale | Circular yarn and insulation |
+| 29 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Mulberry plantation field | Feeds silk moth larvae |
+| 30 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Tussar host tree grove | Wild silk habitat and forestry |
+| 31 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Eri castor host plantation | Eri silkworm feed |
+| 32 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Muga host tree grove | Muga silk production habitat |
+| 33 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Cotton crop field module | Cotton harvest |
+| 34 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Flax fibre field module | Flax harvest |
+| 35 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Jute waterlogged field module | Jute harvest |
+| 36 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Industrial hemp fibre field module | Hemp harvest under applicable world rules |
+| 37 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Ramie cultivation plot | Ramie fibre harvest |
+| 38 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Nettle fibre cultivation plot | Nettle fibre harvest |
+| 39 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Coconut coir collection yard | Collects coconut husks |
+| 40 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Sisal plantation module | Sisal harvest |
+| 41 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Abaca plantation module | Abaca harvest |
+| 42 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Banana fibre plantation | Banana food and fibre outputs |
+| 43 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Pineapple fibre plantation | Pineapple food and leaf fibre |
+| 44 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Sheep shearing paddock | Wool collection with animal welfare |
+| 45 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Cashmere goat husbandry pen | Collects seasonal undercoat |
+| 46 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Angora goat husbandry pen | Mohair collection |
+| 47 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Alpaca husbandry paddock | Alpaca fibre collection |
+| 48 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Silkworm breeding and cocoon rearing house | Cocoon production with feed and disease management |
+| 49 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Silk cocoon sorting tray | Grades cocoons before processing |
+| 50 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Silk reeling basin and reel | Unwinds silk filament |
+| 51 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Silk degumming and washing line | Removes sericin from silk |
+| 52 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Wild silk hand-spinning spindle | Processes non-reeled silk |
+| 53 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Mulberry leaf chopping tool | Prepares silkworm feed |
+| 54 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Silkworm rearing rack and tray | Maintains silkworm life stages |
+| 55 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Handloom shuttle and reed set | Handwoven textile production |
+| 56 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Foot-powered treadle loom | Early mechanized weaving |
+| 57 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Spinning wheel and bobbin set | Yarn production |
+| 58 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Mechanical fibre carding machine | Aligns wool and staple fibre |
+| 59 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Textile combing machine | Fine fibre alignment |
+| 60 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Cotton gin roller machine | Separates cotton seed and lint |
+| 61 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Jute fibre stripping tool | Separates retted bast fibre |
+| 62 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Coir decorticator | Separates husk fibre |
+| 63 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Sisal leaf decorticator | Extracts leaf fibre |
+| 64 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Fibre retting tank module | Biological fibre separation |
+| 65 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Yarn winding and warping frame | Prepares loom yarn |
+| 66 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Industrial power loom machine | Large-scale fabric weaving |
+| 67 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Circular knitting machine | Produces knitted fabrics |
+| 68 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Textile dye dosing and mixing unit | Controlled fabric coloration |
+| 69 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Fabric printing roller machine | Prints repeat fabric patterns |
+| 70 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Fabric cutting table and cutter | Garment manufacturing |
+| 71 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Industrial sewing machine | Assembles garments |
+| 72 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Rope twisting and braiding machine | Makes cordage |
+| 73 | ⬜ Check completed mesh/ID; create only if missing | Processing machinery and tools | Textile tensile testing rig | Quality control for cloth and rope |
+| 74 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Silk saree product display | Luxury clothing and trade |
+| 75 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Silk scarf and shawl inventory | Apparel and gifting |
+| 76 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Cotton garment bundle | Everyday clothing stock |
+| 77 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Linen fabric roll | Lightweight textile input |
+| 78 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Wool blanket bundle | Cold climate shelter |
+| 79 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Jute sack bundle | Grain and commodity packaging |
+| 80 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Coir floor mat | Household use |
+| 81 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Sisal rope coil | Transport and construction |
+| 82 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Canvas tent fabric roll | Shelters and caravans |
+| 83 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Sailcloth fabric roll | Watercraft rigging |
+| 84 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Medical gauze roll | Healthcare consumable |
+| 85 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Protective aramid vest textile panel | Advanced safety gear |
+| 86 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Geotextile erosion-control roll | Road and embankment engineering |
+| 87 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Silk and fabric merchant stall | Sells textile materials |
+| 88 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Tailor and garment shop | Fits and sells clothing |
+| 89 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Rope and net supply shop | Fishing, ships and transport |
+| 90 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Carpet and rug workshop storefront | Home furnishing trade |
+| 91 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Textile wholesale warehouse | Bulk storage and shipping |
+| 92 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Clothing repair and mending kiosk | Repairs used garments |
+| 93 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Textile recycling collection point | Collects used fabric for reuse |
+
+### Required production chains
+
+- **Mulberry silk:** mulberry nursery/plantation → leaves → silkworm eggs/larvae and rearing → cocoons → grading/reeling/degumming → silk yarn → **reuse existing silk spinning/weaving/dyeing/finishing buildings** → garments/sarees/scarves → tailor/textile merchant → trade and recycling.
+- **Tussar/eri/muga silk:** suitable host plants and distinct silkworm lifecycle → cocoons → appropriate reeling or spinning → yarn → textiles. Respect different processing methods and host habitats.
+- **Cotton:** seed → field → picking → ginning → lint → carding/spinning → fabric → garments and medical cotton. Cottonseed can feed oil production; track byproducts.
+- **Flax/jute/hemp/ramie/nettle:** seed → field → harvest → retting/decortication → fibre → spinning → weaving/rope/sacks → shop/industry.
+- **Coir/sisal/abaca/banana/pineapple:** plantation → husk/leaf/stem byproducts → fibre extraction → rope/mats/specialty textiles and packaging.
+- **Wool/cashmere/mohair/alpaca/yak:** animal feeding, care and seasonal shearing/combing → cleaning/carding → spinning → weaving/knitting → clothing, blankets and trade.
+- **Synthetic and recycled fibres:** petrochemical or recycled polymer stock → extrusion/spinning → textile production → repair/recycling, with energy, pollution and waste treatment.
+
+### Acceptance and gameplay rules
+
+1. A fibre resource, crop, tool, loom, animal, factory, fabric roll and clothing item are distinct *game entities*, but not necessarily distinct primary Blender meshes. Assign canonical IDs only after deduplication.
+2. Reuse all checked textile processing buildings listed above. Do not count a silkworm rearing rack as a completed silk factory, or an existing silk preparation building as proof of silkworm/cocoon animal models.
+3. Track season, climate, water, land, labor, feed, animal welfare, crop pests, production yield, machine maintenance, dyes, wastewater, quality grades, prices and trade demand.
+4. Distinguish genuine silk, bast fibres, leaf fibres, animal hair, regenerated cellulosic fibres and petroleum-derived synthetics; do not treat every fibre as interchangeable.
+5. Android 7 / 3GB baseline: exterior-first, low-poly standalone tools where needed, reusable inventory icons and product props, shared texture atlases and instanced crops. No interior art without separate authorization.
+
+### Planning count update
+
+- Previous active named planning entries: **813** (233 earlier concepts + 300 foods + 180 food support + 100 fictional).
+- New fibre/textile concepts: **93**.
+- **New active named planning entries: 906.** These are not all unique missing 3D models.
+- Original approved category allocations: **1,170 slots**; combined slots and named planning entries: **2076** (not a verified unique mesh count).
+- Completed checked primary visuals: **2,483** at audit; none newly marked complete.
