@@ -1,0 +1,2 @@
+{"old_sha256": "3a2d64f84aebe1f9f7b79de938e1d6fa50f0399dbaf0a8466fefa342dae87913", "new_sha256": "d67361529296c704e426e5c81b19422698e55bac38cf1b6d4e57b59de17328b5", "rules": {"bamboo_feed": 0.8, "rest": 0.8}, "only_selected_animation_outputs_modified": true, "changed_bytes": 29410}
+{"old_sha256": "c4f6a6fd9b79c14f3c22c8f03eaa80ca489968689ec8159fca193562a6113217", "new_sha256": "61e22af989a397f333e6ea37b1275880fec393f0473146ffb52d868357af3a37", "rules": {"bamboo_feed": 0.8, "rest": 0.8}, "only_selected_animation_outputs_modified": true, "changed_bytes": 29410}

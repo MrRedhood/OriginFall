@@ -11,15 +11,17 @@ const Ecology=preload("res://game/scripts/animal_ecology.gd")
 const Plants=preload("res://plant_ecology.gd")
 const Gather=preload("res://game/scripts/natural_gathering.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
+const WaterService=preload("res://game/scripts/local_water_service.gd")
 const SiteClearance=preload("res://game/scripts/site_vegetation_assessment.gd")
-const SCHEMA:=3
+const SCHEMA:=4
+const LEGACY_SCHEMA:=3
 const MAX_PAYLOAD:=48000000
 const MAX_ENVELOPE:=MAX_PAYLOAD*2+4096
 const MAX_JSON_DEPTH:=64
 const MAX_GAME_DAY:=40000000
 const ERA:="Stone Age"
 ## Preview-only basic handcraft knowledge; not a canonical research/founder rule.
-const TECHS=["wood.basic","wood.drying","stone.cut","stone.aggregate","fiber.prepare","fiber.rope","food.hearth"]
+const TECHS=["stone_tools","wood.basic","wood.drying","stone.cut","stone.aggregate","fiber.prepare","fiber.rope","food.hearth"]
 var catalog
 var production
 var construction
@@ -34,6 +36,7 @@ var _site_read_guard:Callable
 var _site_async_enabled:=false
 var loose
 var loose_serial:=0
+var water_service
 var save_status:Dictionary={}
 var _development_fixture:=false
 var _recovery_path:=""
@@ -60,7 +63,11 @@ func configure(w,catalog_override=null)->bool:
 	ready=construction.configure(world,production,definitions,0,2)
 	close_site_clearance()
 	site_clearance=null
-	if ready:construction.require_site_clearance()
+	if ready:
+		construction.require_site_clearance()
+		water_service=WaterService.new(world,production,construction)
+		ready=water_service.valid
+		if ready:construction.set_utility_service(water_service)
 	return ready
 
 func ensure_gathering(ecology)->bool:
@@ -142,19 +149,56 @@ func context(lat:float,lon:float)->Dictionary:
 	return {"lat":lat,"lon":lon,"day":construction.current_day() if ready else 0,"techs":TECHS.duplicate(),"era":ERA}
 
 func synchronized(day:int)->bool:
-	return ready and construction.current_day()==day and not construction.pending_work() and not production.is_tick_pending() and (loose==null or (loose.clock==day and not loose.pending))
+	return ready and construction.current_day()==day and not construction.pending_work() and not production.is_tick_pending() and (loose==null or (loose.clock==day and not loose.pending)) and water_service!=null and water_service.clock==day and not water_service.pending
 
 func advance(day:int,budget:int=48)->Dictionary:
-	if not ready:return {"ok":false,"reason":"Workshop not initialized"}
+	if not ready or budget<=0:return {"ok":false,"reason":"Workshop not initialized or invalid budget"}
 	if synchronized(day):return {"ok":true,"day":day,"pending":false}
-	var r:Dictionary=construction.advance_calendar(day,budget)
+	# Never advance buildings beyond a local source/service day's obligation.
+	# This keeps climate, wear and haul reconciliation on the same real day.
+	var step_day:int=construction.current_day()
+	if water_service.clock==step_day and not water_service.pending and (loose==null or (loose.clock==step_day and not loose.pending)):
+		step_day=mini(day,step_day+1)
+	if construction.pending_work():step_day=construction.current_day()+1
+	if step_day>day or day<construction.current_day():return {"ok":false,"reason":"Invalid calendar target"}
+	var r:Dictionary=construction.advance_calendar(step_day,budget)
 	if not r.ok:last_error=str(r.get("reason","Calendar advancement failed"));return r
-	if loose!=null and loose.clock<day and not construction.pending_work() and construction.current_day()==day:
-		var remaining:int=budget-int(r.get("work",0))
-		if remaining<=0:r["pending"]=true;return r
-		var q:Dictionary=loose.advance_budget(day,remaining)
-		if not q.complete:r["pending"]=true
+	var used:int=int(r.get("work",0))
+	if loose!=null and loose.clock<step_day and not construction.pending_work() and construction.current_day()==step_day:
+		if budget-used<=0:r["pending"]=true;return r
+		var q:Dictionary=loose.advance_budget(step_day,budget-used)
+		used+=int(q.work);r["work"]=used
+		if not q.complete:r["pending"]=true;return r
+	if not construction.pending_work() and construction.current_day()==step_day and (loose==null or (loose.clock==step_day and not loose.pending)) and water_service.clock<step_day:
+		if budget-used<=0:r["pending"]=true;return r
+		var q:Dictionary=water_service.advance_budget(step_day,budget-used)
+		used+=int(q.work);r["work"]=used
+		if not q.complete:r["pending"]=true;return r
+	r["pending"]=not synchronized(day)
 	return r
+
+func collect_rainwater(instance_id:String,actor_lat:float,actor_lon:float,day:int,units:int=10)->Dictionary:
+	if water_service==null or not synchronized(day):return {"ok":false,"reason":"Wait for game calendar"}
+	var q:Dictionary=water_service.basin_quote(instance_id,actor_lat,actor_lon,day)
+	if not q.ok:return q
+	return water_service.collect(instance_id,mini(units,int(q.available)),actor_lat,actor_lon,day,water_service.collection_serial+1)
+
+func haul_rainwater(source:String,destination:String,actor_lat:float,actor_lon:float,day:int,units:int=10)->Dictionary:
+	if water_service==null or not synchronized(day):return {"ok":false,"reason":"Wait for game calendar"}
+	var q:Dictionary=water_service.haul_quote(source,destination,actor_lat,actor_lon,day)
+	if not q.ok:return q
+	return water_service.haul(source,destination,mini(units,int(q.available)),actor_lat,actor_lon,day,water_service.delivery_serial+1)
+
+func cancel_water_haul(id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if water_service==null or not synchronized(day):return {"ok":false,"reason":"Wait for game calendar"}
+	return water_service.cancel_haul(id,actor_lat,actor_lon,day)
+
+func command_local_water(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	# Trusted root dispatcher supplies actual viewpoint/day. The request cannot
+	# inject coordinates, stock, amount or knowledge permission.
+	if raw.get("api")!=1 or raw.get("action")!="collect_rainwater" or not raw.get("instance_id") is String:
+		return {"ok":false,"reason":"Invalid local water command"}
+	return collect_rainwater(raw.instance_id,actor_lat,actor_lon,day,WaterService.MAX_TRANSFER)
 
 func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if not synchronized(expected_day):return {"ok":false,"reason":"Wait for the game calendar to settle"}
@@ -168,7 +212,7 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 
 func snapshot(ecology)->Dictionary:
 	if not ensure_gathering(ecology):return {}
-	return {"schema":SCHEMA,"world_seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"preview_mode":"independent_manual_workshop","ecology":ecology.snapshot(),"production":production.snapshot(),"construction":construction.snapshot(),"gathering":gathering.snapshot(),"gather_serial":gather_serial,"loose":loose.snapshot(),"loose_serial":loose_serial}
+	return {"schema":SCHEMA,"world_seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"preview_mode":"independent_manual_workshop","ecology":ecology.snapshot(),"production":production.snapshot(),"construction":construction.snapshot(),"gathering":gathering.snapshot(),"gather_serial":gather_serial,"loose":loose.snapshot(),"loose_serial":loose_serial,"water_service":water_service.snapshot()}
 
 func _clear_recovery()->void:
 	_recovery_path="";_recovery_previous_hash="";_recovery_current_token=""
@@ -234,7 +278,7 @@ func _disk(path:String)->Dictionary:
 	envelope.clear();json=JSON.new()
 	if json.parse(payload)!=OK or not json.data is Dictionary:return {"code":"malformed_payload","token":token}
 	var data:Dictionary=json.data
-	if data.get("schema")!=SCHEMA:return {"code":"unsupported_schema","token":token}
+	if (data.get("schema")!=LEGACY_SCHEMA and data.get("schema")!=SCHEMA):return {"code":"unsupported_schema","token":token}
 	if data.get("world_seed")!=str(world.world_seed) or data.get("atlas")!=world.atlas_hash() or data.get("environment")!=world.environment_hash():
 		return {"code":"world_mismatch","token":token}
 	var validated:=_restore_validated(data)
@@ -404,7 +448,7 @@ func _ecology_shape_ok(e:Dictionary)->bool:
 		if e.managed_receipts[key]!=true or not e.managed_feed.has(key):return false
 	return true
 
-func _cross_owner_valid(data:Dictionary)->bool:
+func _cross_owner_valid(data:Dictionary,water:Dictionary)->bool:
 	var s:Dictionary=data.production;var c:Dictionary=data.construction;var e:Dictionary=data.ecology;var l:Dictionary=data.loose
 	var day:int=int(e.tick)/Ecology.DAY_TICKS
 	var construction_day:int=int(c.day)
@@ -415,6 +459,7 @@ func _cross_owner_valid(data:Dictionary)->bool:
 	if int(s.clock)>day*24 or (s.pending and int(s.clock)>=day*24):return false
 	if construction_day==day and (s.clock!=day*24 or s.pending or not c.pending.is_empty()):return false
 	if int(l.clock)>construction_day or construction_day-int(l.clock)>1 or day-int(l.clock)>1 or (l.pending and int(l.clock)>=construction_day):return false
+	if not _whole(water.get("clock"),maxi(0,day-1),int(l.clock)) or int(l.clock)-int(water.clock)>1 or (water.pending and (int(water.clock)>=construction_day or int(l.clock)!=construction_day or l.pending)):return false
 	if not _receipt_sequence(data.gathering.receipts,data.get("gather_serial")) or not _receipt_sequence(l.receipts,data.get("loose_serial")):return false
 	# Each actual accepted receipt was issued at a synchronized day boundary.
 	var credited:Dictionary={}
@@ -432,6 +477,9 @@ func _cross_owner_valid(data:Dictionary)->bool:
 		last_day=int(r.day)
 		if int(r.production_hour)!=int(r.day)*24 or credited.has(r.receipt_id):return false
 		credited[r.receipt_id]=true
+	for r in water.collections.values():
+		if credited.has(r.receipt_id):return false
+		credited[r.receipt_id]=true
 	for id in s.external:
 		if not credited.has(id) and not (_development_fixture and str(id).begins_with("fixture:")):return false
 	for id in s.jobs:
@@ -442,7 +490,7 @@ func _cross_owner_valid(data:Dictionary)->bool:
 
 func _restore_validated(data:Dictionary)->Dictionary:
 	# Validate all components in fresh owners before changing any live state.
-	if not ready or data.get("schema")!=SCHEMA or data.get("world_seed")!=str(world.world_seed) or data.get("atlas")!=world.atlas_hash() or data.get("environment")!=world.environment_hash() or data.get("preview_mode")!="independent_manual_workshop":return {}
+	if not ready or (data.get("schema")!=LEGACY_SCHEMA and data.get("schema")!=SCHEMA) or data.get("world_seed")!=str(world.world_seed) or data.get("atlas")!=world.atlas_hash() or data.get("environment")!=world.environment_hash() or data.get("preview_mode")!="independent_manual_workshop":return {}
 	if not data.get("ecology") is Dictionary or not data.get("production") is Dictionary or not data.get("construction") is Dictionary or not data.get("gathering") is Dictionary or not data.get("loose") is Dictionary:return {}
 	var view:Dictionary={}
 	if data.has("view"):
@@ -455,7 +503,15 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	var next_stock=Production.new(catalog)
 	if not next_stock.restore(data.production):return {}
 	var next_construction=Construction.new()
-	if not next_construction.configure(world,next_stock,definitions,0,2) or not next_construction.restore(data.construction):return {}
+	if not next_construction.configure(world,next_stock,definitions,0,2):return {}
+	var legacy:bool=data.get("schema")==LEGACY_SCHEMA
+	if legacy and data.has("water_service"):return {}
+	if not legacy and (not data.get("water_service") is Dictionary or data.water_service.is_empty()):return {}
+	var raw_water:Dictionary=data.get("water_service",{})
+	var next_water=WaterService.new(world,next_stock,next_construction)
+	if not next_water.prepare_restore(raw_water):return {}
+	next_construction.set_utility_service(next_water)
+	if not next_construction.restore(data.construction):return {}
 	var next_plants=Plants.new(world.world_seed)
 	var next_ecology=Ecology.new()
 	if not next_ecology.initialize(world,next_plants,null,false) or not next_ecology.restore(data.ecology):return {}
@@ -473,8 +529,11 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if not (lserial is int or lserial is float) or not is_finite(float(lserial)) or int(lserial)!=float(lserial) or lserial<0 or lserial>1000000000:return {}
 	for id in next_loose.receipts:
 		if str(id).begins_with("manual:") and (not str(id).get_slice(":",1).is_valid_int() or int(str(id).get_slice(":",1))>int(lserial)):return {}
-	if not _cross_owner_valid(data):return {}
-	return {"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"view":view.duplicate(true)}
+	if legacy:
+		if not next_water.migrate_empty(int(next_loose.clock)):return {}
+	elif not next_water.restore(raw_water):return {}
+	if not _cross_owner_valid(data,next_water.snapshot()):return {}
+	return {"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"view":view.duplicate(true)}
 
 func load_snapshot(data:Dictionary)->Dictionary:
 	var validated:=_restore_validated(data)
@@ -483,7 +542,7 @@ func load_snapshot(data:Dictionary)->Dictionary:
 	return _apply_restored(validated,"snapshot")
 
 func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
-	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial
+	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial;water_service=validated.water_service
 	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.
 	_bind_site_clearance(validated.ecology)
 	validated["restore_generation"]=generation

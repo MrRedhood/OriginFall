@@ -988,7 +988,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Suitable biome, moisture, temperature and water access according to habitat rules.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/priority_domestic_pig_007.md",
       "lifecycle": {
         "species_key": "wild_29",
@@ -998,7 +998,8 @@
         "development_days": 115,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "PAN-000049": {
       "name": "Domestic dog primary animal model",

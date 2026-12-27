@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_juvenile",
+  "runtime_path": "assets/runtime/fauna/JuvenileBoar_mobile.glb",
+  "old_mobile_sha256": "58ab0fd4fab7e5c417ee257b6aafcae9eecb59a37e0c058ce314c96c1c429219",
+  "new_mobile_sha256": "31762530f66fc8229af24c48b8f95d08cbd1cd5f06c0fc22f10e868dc5618e35",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/JuvenileBoar_HQ.glb",
+  "HQ_sha256": "bb06fa40c5e2511b6c958ca172d8c79b7793a4079cba5e0a6042b420cf9784f7",
+  "source": "assets/blender/fauna/JuvenileBoar_REALISTIC.blend.parts.json",
+  "source_sha256": "bdf66f3d8c2858f6c02ccbae9857ad3b90099ecfc3f1f108fce5685c432cc25b",
+  "affected_ids": [
+    "PAN-000054"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

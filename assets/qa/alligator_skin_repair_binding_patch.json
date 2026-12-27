@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Alligator_mobile.glb",
+  "old_mobile_sha256": "d641a51f7fa49552e15dc3cfef311db23dda96675c2f0cc268c73eeef79a26cb",
+  "new_mobile_sha256": "d641a51f7fa49552e15dc3cfef311db23dda96675c2f0cc268c73eeef79a26cb",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Alligator_HQ.glb",
+  "HQ_sha256": "b6eba3c2de33b7d5030091e55a6c37a27a151ba9e6227b72e250fe605637fa5e",
+  "source": "assets/blender/fauna/Alligator_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "168a9ce1566dc773bbdaf08c9c2202152a43e0716e9fb0487f117bff9fe9752e",
+  "affected_ids": [
+    "FAU-000036"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

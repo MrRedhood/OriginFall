@@ -8,13 +8,13 @@
 
 | Category | ✅ Created primary visuals | Source |
 |---|---:|---|
-| Buildings | 1926 | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| Buildings | 1942 | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
 | Crops | 22 | [crop_status.md](docs/assets/crop_status.md) |
 | Energy | 26 | [energy_status.md](docs/assets/energy_status.md) |
 | Animals & wildlife | 96 | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
 | Flora | 271 | [flora_status.md](docs/assets/flora_status.md) |
-| Food preparation | 34 | [food_status.md](docs/assets/food_status.md) |
-| Household | 30 | [household_status.md](docs/assets/household_status.md) |
+| Food preparation | 39 | [food_status.md](docs/assets/food_status.md) |
+| Household | 40 | [household_status.md](docs/assets/household_status.md) |
 | Infrastructure | 56 | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
 | Lighting | 62 | [lighting_status.md](docs/assets/lighting_status.md) |
 | Vehicles | 139 | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
@@ -37,7 +37,7 @@
 | Edible resource stocks | 103 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
 | Raw minerals and construction stocks | 83 | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
 | Advanced civilian stock | 49 | [APE verified stock](docs/assets/advanced_civilian_stock_001_009_status.md) |
-| **TOTAL** | **4011** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **4042** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4393,7 +4393,7 @@
 
 ## Verified independently modeled juvenile age variants (not extra primary IDs)
 
-32 additional dedicated juvenile visual models, 23 wild and 9 domestic; see [age variant register](docs/assets/animal_age_variant_status.md). Base primary asset total remains 4,011; existing juvenile PAN primaries remain counted once. These age meshes are not additional species or LOD duplicates.
+32 additional dedicated juvenile visual models, 23 wild and 9 domestic; see [age variant register](docs/assets/animal_age_variant_status.md). Base primary asset total remains 4,042; existing juvenile PAN primaries remain counted once. These age meshes are not additional species or LOD duplicates.
 
 | Status | Age variant ID | Adult ID | Model | Runtime |
 |---|---|---|---|---|
@@ -4506,3 +4506,34 @@
 | ✅ | BLD-007181 | Metamaterial fabrication center | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
 | ✅ | BLD-002681 | Regional airport passenger terminal | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
 | ✅ | BLD-003286 | Cold chain food terminal | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | HUT-000032 | Front-load water-efficient washer | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000034 | Heat-pump clothes dryer | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000035 | Personal hygiene dispenser | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000046 | Touchless handwashing tap | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000053 | Electric dishwasher | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000072 | Leak detection sensor | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000078 | Smart water meter | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000135 | Household refrigerator | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000137 | Electric freezer | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000140 | Smart home utility controller | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | FOD-000117 | Induction cooker | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | FOD-000119 | Microwave oven | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | FOD-000120 | Electric rice cooker | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | FOD-000121 | Food processor | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | FOD-000122 | Electric blender | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | BLD-002486 | Emergency dispatch center | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003176 | Maternity hospital | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-002591 | Bus terminal | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-006216 | River ferry terminal | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003026 | Boarding school | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003031 | Teacher training college | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003066 | Public library | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003096 | Interplanetary knowledge repository | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003796 | Climate adaptation planning institute | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003831 | Air quality monitoring station | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003946 | Interplanetary transit terminal | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-006756 | Advanced biomedical research hospital | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003896 | Planetary impact monitoring center | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-006116 | Arid climate research lodge | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003761 | Public housing maintenance yard | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003971 | Closed-loop biosphere laboratory | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |

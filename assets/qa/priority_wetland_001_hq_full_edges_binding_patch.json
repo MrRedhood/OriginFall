@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_hq_skin_refinement",
+  "runtime_path": "assets/runtime/fauna/Priority_Wetland_001.glb",
+  "old_mobile_sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0",
+  "new_mobile_sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Priority_Wetland_001_HQ.glb",
+  "previous_HQ_sha256": "7f7a6f3d1938d9a4251680a21def0e4060dd228210e83d0f510a6e4c89b879fc",
+  "HQ_sha256": "c16a22b275d2b2ea9f46d09affae32352c3393a8f6c64506f5e1504edf82a758",
+  "source": "assets/blender/fauna/Priority_Wetland_001_HQ_REFINED.blend.parts.json",
+  "source_sha256": "9af4b880118cb0229d8b507ccbc22e82544a4d0f751686dbf81c44cce946c18a",
+  "affected_ids": [
+    "PAN-000043",
+    "PAN-000044",
+    "PAN-000045",
+    "PAN-000046",
+    "PAN-000047",
+    "PAN-000048"
+  ],
+  "refined_hq_ids": [
+    "PAN-000044",
+    "PAN-000046",
+    "PAN-000047"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

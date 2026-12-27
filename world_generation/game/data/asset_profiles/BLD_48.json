@@ -1,1 +1,60 @@
-{"schema":1,"records":{"BLD-006196":{"name":"Coastal desalination house","category":"Building exterior","description":"Coastal Desalination House — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.","use":"75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.","find":"stable coast above mapped surge limits; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.","acquire":"Construct after meeting verified site, technology and material requirements. Original planning description; actual construction availability is shown separately.","status":"verified exterior visual; original design context, not automatic gameplay functionality","source":"docs/assets/legacy_priority_buildings_002_004.md","era":"Technology-dependent design","design_source":"originfall_buildings_mega_batch_141_180.md"},"BLD-006211":{"name":"Floating service pontoon","category":"Building exterior","description":"Floating Service Pontoon — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.","use":"75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.","find":"stable bank outside prohibited flood zones; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.","acquire":"Construct after meeting verified site, technology and material requirements. Original planning description; actual construction availability is shown separately.","status":"verified exterior visual; original design context, not automatic gameplay functionality","source":"docs/assets/legacy_priority_buildings_002_004.md","era":"Technology-dependent design","design_source":"originfall_buildings_mega_batch_141_180.md"},"BLD-006221":{"name":"Flood refuge elevated hall","category":"Building exterior","description":"Flood Refuge House — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.","use":"75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.","find":"stable bank outside prohibited flood zones; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.","acquire":"Construct after meeting verified site, technology and material requirements. Original planning description; actual construction availability is shown separately.","status":"verified exterior visual; original design context, not automatic gameplay functionality","source":"docs/assets/legacy_priority_buildings_002_004.md","era":"Technology-dependent design","design_source":"originfall_buildings_mega_batch_141_180.md"}}}
+{
+  "schema": 1,
+  "records": {
+    "BLD-006196": {
+      "name": "Coastal desalination house",
+      "category": "Building exterior",
+      "description": "Coastal Desalination House — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "stable coast above mapped surge limits; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "acquire": "Construct after meeting verified site, technology and material requirements. Original planning description; actual construction availability is shown separately.",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality",
+      "source": "docs/assets/legacy_priority_buildings_002_004.md",
+      "era": "Technology-dependent design",
+      "design_source": "originfall_buildings_mega_batch_141_180.md"
+    },
+    "BLD-006211": {
+      "name": "Floating service pontoon",
+      "category": "Building exterior",
+      "description": "Floating Service Pontoon — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "stable bank outside prohibited flood zones; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "acquire": "Construct after meeting verified site, technology and material requirements. Original planning description; actual construction availability is shown separately.",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality",
+      "source": "docs/assets/legacy_priority_buildings_002_004.md",
+      "era": "Technology-dependent design",
+      "design_source": "originfall_buildings_mega_batch_141_180.md"
+    },
+    "BLD-006221": {
+      "name": "Flood refuge elevated hall",
+      "category": "Building exterior",
+      "description": "Flood Refuge House — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "stable bank outside prohibited flood zones; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "acquire": "Construct after meeting verified site, technology and material requirements. Original planning description; actual construction availability is shown separately.",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality",
+      "source": "docs/assets/legacy_priority_buildings_002_004.md",
+      "era": "Technology-dependent design",
+      "design_source": "originfall_buildings_mega_batch_141_180.md"
+    },
+    "BLD-006216": {
+      "name": "River ferry terminal",
+      "category": "Late-era civilian building exterior",
+      "description": "Bank-side passenger ferry terminal exterior with a compact waiting hall, separate covered pier, boarding approach and wooden deck railing. No simulated ferry route is implied.",
+      "use": "Intended catalog facility role: River ferry terminal. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "stable bank outside prohibited flood zones; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Modern / advanced civilian concept",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_reference_id": "BLD-006216",
+      "source_lines": [
+        6240,
+        6249
+      ],
+      "source_name": "River Ferry Terminal — Low-Resource",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz"
+    }
+  }
+}

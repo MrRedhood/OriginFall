@@ -1,0 +1,714 @@
+{
+  "batch": "civilian_utility_001",
+  "asset_count": 15,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "HUT-000032",
+      "shape": "washer",
+      "name": "Front-load water-efficient washer",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_git_blob_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "source_heading": "### HUT-000032 \u2014 Front-load water-efficient washer",
+      "source_era_line": "**System / era:** Bathing and personal hygiene; historically variable; research-gated.",
+      "design_description": "Pearl-white front-load laundry cabinet, dark circular door lens, satin rim and small inert control strip.",
+      "use": "Civilian appliance inventory at appliance stores, laundry/service facilities or exterior delivery staging.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2452,
+            "verts": 1262,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1424,
+            "verts": 748,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 700,
+            "verts": 370,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 332,
+            "verts": 178,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "HUT-000034",
+      "shape": "dryer",
+      "name": "Heat-pump clothes dryer",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_git_blob_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "source_heading": "### HUT-000034 \u2014 Heat-pump clothes dryer",
+      "source_era_line": "**System / era:** Bathing and personal hygiene; advanced modern / future.",
+      "design_description": "Warm-gray laundry dryer cabinet with squared rounded opaque window, wide lower air-intake-like panel and upper controls.",
+      "use": "Civilian textile drying appliance stock; distinct from the washer and outdoor clothesline.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2484,
+            "verts": 1294,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1484,
+            "verts": 786,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 674,
+            "verts": 371,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 292,
+            "verts": 168,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "HUT-000035",
+      "shape": "dispenser",
+      "name": "Personal hygiene dispenser",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_git_blob_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "source_heading": "### HUT-000035 \u2014 Personal hygiene dispenser",
+      "source_era_line": "**System / era:** Bathing and personal hygiene; historically variable; research-gated.",
+      "design_description": "Wall-mount hygiene dispenser, ivory closed shell with muted teal level-view strip, dark nozzle fascia and rounded push surface.",
+      "use": "Exterior public hygiene fixture or sealed retail stock; no consumable release simulated.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1568,
+            "verts": 798,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 432,
+            "verts": 230,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 180,
+            "verts": 102,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 132,
+            "verts": 78,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "HUT-000046",
+      "shape": "tap",
+      "name": "Touchless handwashing tap",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_git_blob_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "source_heading": "### HUT-000046 \u2014 Touchless handwashing tap",
+      "source_era_line": "**System / era:** Kitchen and water fixtures; advanced modern / future.",
+      "design_description": "Slim curved metal sensor tap with broad mounting base, dark sensing patch and closed spout.",
+      "use": "Visible modern handwashing fixture stock, not an implemented water or sanitation system.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1148,
+            "verts": 584,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 612,
+            "verts": 316,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 220,
+            "verts": 120,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 156,
+            "verts": 88,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "HUT-000053",
+      "shape": "dishwasher",
+      "name": "Electric dishwasher",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_git_blob_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "source_heading": "### HUT-000053 \u2014 Electric dishwasher",
+      "source_era_line": "**System / era:** Kitchen and water fixtures; industrial / modern.",
+      "design_description": "Brushed-steel rectangular dishwasher with full opaque door, horizontal recessed-looking grip and top indicator fascia.",
+      "use": "Civilian household appliance delivery/display stock, distinct from an oven and wash basin.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1824,
+            "verts": 944,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 996,
+            "verts": 530,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 446,
+            "verts": 243,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 140,
+            "verts": 80,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "HUT-000072",
+      "shape": "leak",
+      "name": "Leak detection sensor",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_git_blob_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "source_heading": "### HUT-000072 \u2014 Leak detection sensor",
+      "source_era_line": "**System / era:** Water heating and plumbing; historically variable; research-gated.",
+      "design_description": "Low rounded-square white leak-sensor housing with narrow teal seam, dark indicator mark and sealed side surface.",
+      "use": "Closed civilian utility monitoring hardware stock; no sensing, alarm or power behavior implemented.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1248,
+            "verts": 636,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 372,
+            "verts": 198,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 156,
+            "verts": 86,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 76,
+            "verts": 44,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "HUT-000078",
+      "shape": "meter",
+      "name": "Smart water meter",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_git_blob_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "source_heading": "### HUT-000078 \u2014 Smart water meter",
+      "source_era_line": "**System / era:** Water heating and plumbing; advanced modern / future.",
+      "design_description": "Blue and grey sealed utility meter casing with round top readout, closed side fittings and muted display marks.",
+      "use": "Domestic water infrastructure hardware stock, distinct from pipes, valves and utility cabinets.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1660,
+            "verts": 862,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 920,
+            "verts": 492,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 396,
+            "verts": 216,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 268,
+            "verts": 152,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "HUT-000135",
+      "shape": "fridge",
+      "name": "Household refrigerator",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_git_blob_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "source_heading": "### HUT-000135 \u2014 Household refrigerator",
+      "source_era_line": "**System / era:** Indoor climate and appliances; industrial / modern.",
+      "design_description": "Tall pearl-grey domestic refrigerator with two asymmetric opaque doors, dark seam and discrete long handles.",
+      "use": "Household cold-storage appliance retail and transported stock; not a refrigerated freight container or installed utility.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1920,
+            "verts": 990,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1168,
+            "verts": 614,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 448,
+            "verts": 244,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 132,
+            "verts": 78,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "HUT-000137",
+      "shape": "freezer",
+      "name": "Electric freezer",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_git_blob_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "source_heading": "### HUT-000137 \u2014 Electric freezer",
+      "source_era_line": "**System / era:** Indoor climate and appliances; industrial / modern.",
+      "design_description": "Low wide chest freezer with broad opaque hinged-looking lid, cream-grey shell, handle and bottom dark fascia.",
+      "use": "Household freezer stock, distinct from tall upright domestic refrigerator and cold-chain transport boxes.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1800,
+            "verts": 928,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 856,
+            "verts": 456,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 398,
+            "verts": 217,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 120,
+            "verts": 70,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "HUT-000140",
+      "shape": "controller",
+      "name": "Smart home utility controller",
+      "source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
+      "source_git_blob_sha": "57ee5bd9d945d228ff1853274dc705df39e38fdd",
+      "source_heading": "### HUT-000140 \u2014 Smart home utility controller",
+      "source_era_line": "**System / era:** Indoor climate and appliances; advanced modern / future.",
+      "design_description": "Wall-mounted dark-framed smart utility display with shallow ivory rear enclosure and abstract nonfunctional screen marks.",
+      "use": "Home utility controller stock, distinct from handheld phones and district power cabinets.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 980,
+            "verts": 512,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 596,
+            "verts": 320,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 240,
+            "verts": 136,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 128,
+            "verts": 72,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "FOD-000117",
+      "shape": "induction",
+      "name": "Induction cooker",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_git_blob_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "source_heading": "### FOD-000117 \u2014 Induction cooker",
+      "source_era_line": "**Technology tier:** Classical\u2013Modern. **Principal construction materials:** iron, steel, ceramic, glass, insulation, wiring. **Operating energy:** manual, solid fuel, gas or electricity.",
+      "design_description": "Portable black glass-look induction countertop cooker with bevelled slate case, ring markings and small inert touch strip.",
+      "use": "Civilian cooking equipment stock, distinct from cast-iron pan and traditional hearth.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1308,
+            "verts": 670,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 828,
+            "verts": 430,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 272,
+            "verts": 142,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 176,
+            "verts": 94,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "FOD-000119",
+      "shape": "microwave",
+      "name": "Microwave oven",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_git_blob_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "source_heading": "### FOD-000119 \u2014 Microwave oven",
+      "source_era_line": "**Technology tier:** Classical\u2013Modern. **Principal construction materials:** iron, steel, ceramic, glass, insulation, wiring. **Operating energy:** manual, solid fuel, gas or electricity.",
+      "design_description": "Countertop silver microwave shell with dark opaque rectangular door window, side control column and long door grip.",
+      "use": "Modern kitchen appliance display/transport stock; no heating or electromagnetic behavior implemented.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 3396,
+            "verts": 1732,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 920,
+            "verts": 494,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 338,
+            "verts": 183,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 204,
+            "verts": 116,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "FOD-000120",
+      "shape": "rice",
+      "name": "Electric rice cooker",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_git_blob_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "source_heading": "### FOD-000120 \u2014 Electric rice cooker",
+      "source_era_line": "**Technology tier:** Classical\u2013Modern. **Principal construction materials:** iron, steel, ceramic, glass, insulation, wiring. **Operating energy:** manual, solid fuel, gas or electricity.",
+      "design_description": "Rounded cream rice-cooker body with dark sealed dome-lid, top handle, side lugs and simple decorative indicator panel.",
+      "use": "Household or food-shop cooking appliance stock; no recipe output or heat simulation.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1668,
+            "verts": 856,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 888,
+            "verts": 466,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 446,
+            "verts": 243,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 308,
+            "verts": 174,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "FOD-000121",
+      "shape": "processor",
+      "name": "Food processor",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_git_blob_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "source_heading": "### FOD-000121 \u2014 Food processor",
+      "source_era_line": "**Technology tier:** Classical\u2013Modern. **Principal construction materials:** iron, steel, ceramic, glass, insulation, wiring. **Operating energy:** manual, solid fuel, gas or electricity.",
+      "design_description": "Short appliance plinth with squat closed smoked-plastic bowl, side handle and capped upper column.",
+      "use": "Civilian food preparation equipment stock, distinct from tall blender; no exposed or moving blades.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1860,
+            "verts": 952,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1168,
+            "verts": 606,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 658,
+            "verts": 351,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 344,
+            "verts": 188,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    },
+    {
+      "id": "FOD-000122",
+      "shape": "blender",
+      "name": "Electric blender",
+      "source": "docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz",
+      "source_git_blob_sha": "ecf3746cf034f88f61e5402c9ee9f90e225d1b9b",
+      "source_heading": "### FOD-000122 \u2014 Electric blender",
+      "source_era_line": "**Technology tier:** Classical\u2013Modern. **Principal construction materials:** iron, steel, ceramic, glass, insulation, wiring. **Operating energy:** manual, solid fuel, gas or electricity.",
+      "design_description": "Tall tapered frosted-look pitcher with closed lid, prominent handle and dark compact control base.",
+      "use": "Civilian beverage-preparation appliance stock, distinct from food processor and physical fruit press; no exposed or moving blades.",
+      "checked_register_count": 4011,
+      "category": "Civilian utility appliance and equipment exterior",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1256,
+            "verts": 652,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 800,
+            "verts": 424,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 402,
+            "verts": 217,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 280,
+            "verts": 156,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent centered LOD object nodes; renderer chooses one tier"
+    }
+  ],
+  "blend_sha256": "76da70b5bb1e0eb16c786792e14a9541c29127df9437c46925bbaee3a111b721",
+  "glb_sha256": "b8103c769163e57fa2d28de1ff6fa8cf247bf4db5c1931cdd81de82873295c38"
+}

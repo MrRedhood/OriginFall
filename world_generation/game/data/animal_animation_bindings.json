@@ -1053,7 +1053,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "89399d1c7cb158e3ba424aa44ab2e286df9b5078afc871de3d7ca8c2d6f753fc",
+      "sha256": "d67361529296c704e426e5c81b19422698e55bac38cf1b6d4e57b59de17328b5",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -1165,7 +1165,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "562e9528b1a98865583471ae50ed4522d4917c1d0fe8cdb1a19d9de97a20c54a",
+      "sha256": "0972cce94f704845b109d3eecbd0e35be637ded0eacd43d2f1c45dcd594116c8",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -1393,7 +1393,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "71f4ca686f4fb7b9ac88fcd70388c0838a6caeb4799266e619a8a69b4f895a84",
+      "sha256": "29997570a41fc297d2fd9ebf96de6e7afa65447a22af72aa95297d08dc2d0404",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -2075,7 +2075,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "d7c10f57c69b76aa8eed7d9a448f936ead738963ee68e506021b6f6d87610fc1",
+      "sha256": "e1d6641a46d6f9e688c41c0b00a8ab4f8cbde4c8ba2a40ddcf933e2e856ea231",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -2131,7 +2131,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000020": {
       "species_id": "FAU-000020",
@@ -2190,7 +2190,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "0c141ceffbbf10524f9ca8f12753f21d061f4fd33c45ee4b415786bd0a33745e",
+      "sha256": "6f02a078399bb6c7df59af0b7eeb149176b114b07042f1913af0933494ee7687",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -2246,7 +2246,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000021": {
       "species_id": "FAU-000021",
@@ -2305,7 +2305,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "1c9e9150b1df57e337d06cb930f8236d6d169ceee789d41823c257dce64f5bb6",
+      "sha256": "c22f990a07111ebf03e63a35eb2486e6121cab256e83b33c383f87ece37fcbca",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -2361,7 +2361,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000022": {
       "species_id": "FAU-000022",
@@ -2531,7 +2531,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "f2c78a32198245d19e6b927ff1518e06fa8b12387f35c669a7f6aac586818bcb",
+      "sha256": "ddb3bf065ddfd54ef022e11c7ab6b9a7ab5c3d0f40229743d062d97ff414856d",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -2587,7 +2587,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000024": {
       "species_id": "FAU-000024",
@@ -2870,7 +2870,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "d0a10ac31142d6c87305f523c92a36b860088a792bd15ce8b4ea230c3f3d7422",
+      "sha256": "3bbd0fe48692af112cecb580775b34ac551baa9ff3d7b0c16450b2043bb89a97",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -2926,7 +2926,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000027": {
       "species_id": "FAU-000027",
@@ -2983,7 +2983,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "cdf78500983daed1e06a6a42d422d97b18274558f7752ac03bab5ab7c8303dbb",
+      "sha256": "4cc93edb3fa4d70b4300c50fd7cc57d9c5681daf32bc26680ff9384a655495ab",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -3039,7 +3039,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000028": {
       "species_id": "FAU-000028",
@@ -3096,7 +3096,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "cda57b16fa6a51aa1b647ee857e4595287f75e407d4c69be2096df6d96ee1284",
+      "sha256": "d3c8a558e04a389dc37580e3c897d54440d5f4d8d2a3526f64c6f080497a50b7",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -3152,7 +3152,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000029": {
       "species_id": "FAU-000029",
@@ -3378,7 +3378,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000031": {
       "species_id": "FAU-000031",
@@ -3491,7 +3491,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000032": {
       "species_id": "FAU-000032",
@@ -3604,7 +3604,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000033": {
       "species_id": "FAU-000033",
@@ -3954,7 +3954,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000036": {
       "species_id": "FAU-000036",
@@ -4070,7 +4070,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000037": {
       "species_id": "FAU-000037",
@@ -4108,7 +4108,7 @@
         "FAU-000037_independent_run"
       ],
       "profile": "small_land",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4200,7 +4200,7 @@
         "FAU-000038_articulated_escape"
       ],
       "profile": "serpentine",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4289,7 +4289,7 @@
         "FAU-000039_articulated_escape"
       ],
       "profile": "serpentine",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4379,7 +4379,7 @@
         "FAU-000041_tortoise_hurry"
       ],
       "profile": "turtle",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4466,7 +4466,7 @@
         "FAU-000042_amphibian_swim"
       ],
       "profile": "small_land",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4565,7 +4565,7 @@
         "FAU-000043_amphibian_swim"
       ],
       "profile": "small_land",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4663,7 +4663,7 @@
         "FAU-000044_independent_run"
       ],
       "profile": "small_land",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4753,7 +4753,7 @@
         "FAU-000045_independent_run"
       ],
       "profile": "small_land",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4847,7 +4847,7 @@
         "FAU-000046_independent_run"
       ],
       "profile": "small_land",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4937,7 +4937,7 @@
         "FAU-000047_independent_run"
       ],
       "profile": "small_land",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5027,7 +5027,7 @@
         "FAU-000048_independent_run"
       ],
       "profile": "small_land",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5108,7 +5108,7 @@
         "FAU-000050_articulated_wingbeat"
       ],
       "profile": "flyer",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5204,7 +5204,7 @@
         "FAU-000052_tripod_fast"
       ],
       "profile": "insect",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5304,7 +5304,7 @@
         "FAU-000053_tripod_fast"
       ],
       "profile": "insect",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5407,7 +5407,7 @@
         "FAU-000055_four_wing_phase_flight"
       ],
       "profile": "flyer",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5493,7 +5493,7 @@
         "FAU-000056_peristaltic_fast"
       ],
       "profile": "serpentine",
-      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -14442,7 +14442,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "58ab0fd4fab7e5c417ee257b6aafcae9eecb59a37e0c058ce314c96c1c429219",
+      "sha256": "31762530f66fc8229af24c48b8f95d08cbd1cd5f06c0fc22f10e868dc5618e35",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -14498,7 +14498,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "PAN-000055": {
       "species_id": "PAN-000055",

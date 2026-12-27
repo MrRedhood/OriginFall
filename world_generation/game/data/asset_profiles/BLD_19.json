@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "records": {
+    "BLD-002486": {
+      "name": "Emergency dispatch center",
+      "category": "Late-era civilian building exterior",
+      "description": "Civilian emergency dispatch exterior with a low chamfered reception hall, tall corner administration wing, shaded entry, steel cladding and amber wayfinding fascia.",
+      "use": "Intended catalog facility role: Emergency dispatch center. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "road access, hazard buffers; scenario emphasis: forest. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Modern / advanced civilian concept",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-002486",
+      "source_lines": [
+        1178,
+        1190
+      ],
+      "source_name": "Emergency Dispatch Center — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Moose_mobile.glb",
+  "old_mobile_sha256": "cdf78500983daed1e06a6a42d422d97b18274558f7752ac03bab5ab7c8303dbb",
+  "new_mobile_sha256": "4cc93edb3fa4d70b4300c50fd7cc57d9c5681daf32bc26680ff9384a655495ab",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Moose_HQ.glb",
+  "HQ_sha256": "a41043b7d72af1533b777e46c433abc8271dc7edc3cc2e73f0c34d0a14ab64f9",
+  "source": "assets/blender/fauna/Moose_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "3ed42cb6dab2e11e8b57674ba39b36d6d590012e50ee4ad720d281882617f780",
+  "affected_ids": [
+    "FAU-000027"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

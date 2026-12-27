@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Reindeer_mobile.glb",
+  "old_mobile_sha256": "cda57b16fa6a51aa1b647ee857e4595287f75e407d4c69be2096df6d96ee1284",
+  "new_mobile_sha256": "d3c8a558e04a389dc37580e3c897d54440d5f4d8d2a3526f64c6f080497a50b7",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Reindeer_HQ.glb",
+  "HQ_sha256": "b93b6c262885920b3dd4bdd3aa1d72b7e264380ceecaea8f9d33a2575f608894",
+  "source": "assets/blender/fauna/Reindeer_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "9a232bd05b52e552aba24b5f961de49dc1a86326e4b4c9dc2b4f6c86d1f35767",
+  "affected_ids": [
+    "FAU-000028"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

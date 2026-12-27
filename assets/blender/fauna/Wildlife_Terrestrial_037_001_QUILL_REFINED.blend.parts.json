@@ -1,0 +1,44 @@
+{
+  "reconstruct_to": "Wildlife_Terrestrial_037_001_QUILL_REFINED.blend",
+  "size": 22134183,
+  "sha256": "5b46c6ac876cbb8a93a1b0c40876c1560fbd7690c804f81b66f41c98a79e8769",
+  "parts": [
+    {
+      "path": "Wildlife_Terrestrial_037_001_QUILL_REFINED.blend.part01",
+      "size": 3400000,
+      "sha256": "bb1cdde0814a875ad158a4b6bc3c13f38e6a8aff3c4a63b43aac8ccb5fa091d0"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_QUILL_REFINED.blend.part02",
+      "size": 3400000,
+      "sha256": "14c5b32e337e62358b3bcbb0bdee94b02ab2b00f3433f931e2fa7000c9a6c4d8"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_QUILL_REFINED.blend.part03",
+      "size": 3400000,
+      "sha256": "74ca5d55f95bfcffaa127cf00f3e8e05a129aef40e31b51f6ef9c3b8ab026e8e"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_QUILL_REFINED.blend.part04",
+      "size": 3400000,
+      "sha256": "32b8db8ee94091cc2fa4846cf91126a3dc2c63bfc079c03820eb71c147df8f8d"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_QUILL_REFINED.blend.part05",
+      "size": 3400000,
+      "sha256": "3bb6c53249449a1a7d9ba8b5900ebb26c1a59945be8e484d5859acf50c99139f"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_QUILL_REFINED.blend.part06",
+      "size": 3400000,
+      "sha256": "46c231977a9423a322034492945e7da8420bc7caa3646a90757982abc6bb0f99"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_QUILL_REFINED.blend.part07",
+      "size": 1734183,
+      "sha256": "4c2f6c223fb18b54dd885bf0c73f6641aff2ab32dde3c0e926c09515e21aeab8"
+    }
+  ],
+  "verified_byte_identical_reconstruction": true,
+  "note": "Exact revised parts are authoritative; older direct/parts copies are archival."
+}

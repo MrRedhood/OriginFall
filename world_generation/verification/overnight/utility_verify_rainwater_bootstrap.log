@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+REAL_RAIN_BOOTSTRAP basin=BUILD-00000002 raw_collected=1 summary={ "raw_water_only": true, "basins": 1, "stations": 0, "captured": 1, "basin_stock": 0, "station_stock": 0, "in_transit": 0, "collected": 1, "spent": 0, "evaporated": 0, "conserved": true, "clock": 12 } stock={ "alluvial_clay": 9, "common_reed_culm": 4, "common_reed_fiber": 1, "common_reed_thatch": 6, "oak_branch": 2, "river_gravel": 6, "river_pebble": 6, "rainwater": 1 }
+STONE_AGE_BOOTSTRAP checks=50 failures=0 hearth=BUILD-00000001 actual_reed_sites=4 stock={ "alluvial_clay": 9, "common_reed_culm": 4, "common_reed_fiber": 1, "common_reed_thatch": 6, "oak_branch": 2, "river_gravel": 6, "river_pebble": 6, "rainwater": 1 } day=12

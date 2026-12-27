@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Dromedary_SKIN_REPAIRED.blend",
+  "size": 3578960,
+  "sha256": "4d8a6d0f67c628130434b2a69a26ba7e44f9ff668ba394017f3b6f73ff58e311",
+  "parts": [
+    {
+      "path": "Dromedary_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "1e8e0729b1826865d1ccd684724a4fcc6f9a36d483d487c9884724bbc317036d"
+    },
+    {
+      "path": "Dromedary_SKIN_REPAIRED.blend.part02",
+      "size": 178960,
+      "sha256": "6b151e1a662dc4424275712d80cd540fd482e50ef46a176c3d16d2004b26a6da"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

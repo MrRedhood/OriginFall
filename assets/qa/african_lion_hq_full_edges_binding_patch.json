@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_hq_skin_refinement",
+  "runtime_path": "assets/runtime/fauna/African_Lion_mobile.glb",
+  "old_mobile_sha256": "f3fe4d968960da4b262168c52d68e22d740cc3c2a6c0ead164a1c8cc6c6a6c37",
+  "new_mobile_sha256": "f3fe4d968960da4b262168c52d68e22d740cc3c2a6c0ead164a1c8cc6c6a6c37",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/African_Lion_HQ.glb",
+  "previous_HQ_sha256": "9911f948966cc00592c13effb70074962f3f1c217d95b11c4b2bf20351f21655",
+  "HQ_sha256": "ccaa27da4220fab1dd60482a0ae3ae4e15cc9c44f147eeaa3c384b84b62c1bff",
+  "source": "assets/blender/fauna/African_Lion_HQ_REFINED.blend.parts.json",
+  "source_sha256": "7e762d63f8b7279e3062464ec04e94f57e1194d71f2cb2b79ca8fc30ee15e5b6",
+  "affected_ids": [
+    "FAU-000003"
+  ],
+  "refined_hq_ids": [
+    "FAU-000003"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

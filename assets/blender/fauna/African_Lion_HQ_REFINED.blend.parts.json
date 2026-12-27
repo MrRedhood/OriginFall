@@ -1,0 +1,44 @@
+{
+  "reconstruct_to": "African_Lion_HQ_REFINED.blend",
+  "size": 20503623,
+  "sha256": "7e762d63f8b7279e3062464ec04e94f57e1194d71f2cb2b79ca8fc30ee15e5b6",
+  "parts": [
+    {
+      "path": "African_Lion_HQ_REFINED.blend.part01",
+      "size": 3400000,
+      "sha256": "ea7169cd85683ca71c657071a4b6fb6a815bd7e4e3a85cee6a30b819653606ee"
+    },
+    {
+      "path": "African_Lion_HQ_REFINED.blend.part02",
+      "size": 3400000,
+      "sha256": "adaca86d6065da4e60cec238e885b908593d02702396ac0749a15309ff5650ae"
+    },
+    {
+      "path": "African_Lion_HQ_REFINED.blend.part03",
+      "size": 3400000,
+      "sha256": "42d0ffb009a3e8fe1d05ee5c121a4d8f98c529d28cbcb7296fa9b11d04cc819d"
+    },
+    {
+      "path": "African_Lion_HQ_REFINED.blend.part04",
+      "size": 3400000,
+      "sha256": "e149c26c128eccdb6b2ad102b7bb9476df3d5fa67551110387c259b7e24304fb"
+    },
+    {
+      "path": "African_Lion_HQ_REFINED.blend.part05",
+      "size": 3400000,
+      "sha256": "c0fb09892b131f4db4e3b3293340c2e13c77cbf43286c29f68b9e51a0c6091f4"
+    },
+    {
+      "path": "African_Lion_HQ_REFINED.blend.part06",
+      "size": 3400000,
+      "sha256": "2307b32efa5397e5f84745a04e6ba6fcb982a9c8c891e1b27cb09064f1644646"
+    },
+    {
+      "path": "African_Lion_HQ_REFINED.blend.part07",
+      "size": 103623,
+      "sha256": "b09416eb55039a9cbbc82c3197cf0f8e73ceba9a8670df32db81013551de97f3"
+    }
+  ],
+  "verified_byte_identical_reconstruction": true,
+  "note": "Use exact revised parts; any older direct/parts copy is archival."
+}

@@ -1,0 +1,25 @@
+# Civilian utility appliance stock — 15 verified original exteriors
+
+All are previously uncreated exact HUT/FOD catalog identities (ten household and five food). Existing primary register was 4,011 before this isolated art batch. Standalone closed exterior stock/display/delivery props, no interiors of buildings, no working appliances, energy/water/sanitation/food behavior, stock recipes or physical-phone performance claims. Source docs are exact Git blobs; no new canon or IDs invented. HUT-000138 induction hob and FOD-000123 commercial dishwasher deliberately left uncounted as near-equivalent designs.
+
+**QA:** 60 source meshes reopened in Blender; 45 distinct runtime GLB LOD nodes, exact Godot import and vertex-color arrays; zero degenerate triangles; R0 372–1484, R1 156–700, R2 76–344 triangles. One shared vertex-color material, zero GLB textures; 1,034,284 bytes GLB, SHA-256 b8103c769163e57fa2d28de1ff6fa8cf247bf4db5c1931cdd81de82873295c38. 45 actual reopened Blender LOD renders; one compact 640×384 icon atlas. Actual Godot profile/UI inspection 109/109 checks, 15 exact IDs returned, 4,058 total reference rows at this isolated checkpoint, all 15 displayed rendered icon regions, no recipe or stock/function mappings inferred.
+
+[Source .blend](../../assets/blender/advanced/Civilian_Utility_Appliances_001.blend) · [Runtime .glb](../../assets/runtime/advanced/Civilian_Utility_Appliances_001.glb) · [Actual R0 contact](../../assets/qa/civilian_utility_appliances_001_contact.jpg) · [Actual R0/R1/R2 contact](../../assets/qa/civilian_utility_appliances_001_lod_contact.jpg) · [Mesh QA](../../assets/qa/civilian_utility_appliances_001_geometry.json) · [Icon atlas](../../assets/icons/advanced/civilian_utility_appliances_001_icons.png)
+
+| Status | Stable ID | Exterior | Original source | R0/R1/R2 triangles |
+|---|---|---|---|---|
+| ✅ | HUT-000032 | Front-load water-efficient washer | [HUT-000032 — Front-load water-efficient washer](../../docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz) | 1424/700/332 |
+| ✅ | HUT-000034 | Heat-pump clothes dryer | [HUT-000034 — Heat-pump clothes dryer](../../docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz) | 1484/674/292 |
+| ✅ | HUT-000035 | Personal hygiene dispenser | [HUT-000035 — Personal hygiene dispenser](../../docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz) | 432/180/132 |
+| ✅ | HUT-000046 | Touchless handwashing tap | [HUT-000046 — Touchless handwashing tap](../../docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz) | 612/220/156 |
+| ✅ | HUT-000053 | Electric dishwasher | [HUT-000053 — Electric dishwasher](../../docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz) | 996/446/140 |
+| ✅ | HUT-000072 | Leak detection sensor | [HUT-000072 — Leak detection sensor](../../docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz) | 372/156/76 |
+| ✅ | HUT-000078 | Smart water meter | [HUT-000078 — Smart water meter](../../docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz) | 920/396/268 |
+| ✅ | HUT-000135 | Household refrigerator | [HUT-000135 — Household refrigerator](../../docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz) | 1168/448/132 |
+| ✅ | HUT-000137 | Electric freezer | [HUT-000137 — Electric freezer](../../docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz) | 856/398/120 |
+| ✅ | HUT-000140 | Smart home utility controller | [HUT-000140 — Smart home utility controller](../../docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz) | 596/240/128 |
+| ✅ | FOD-000117 | Induction cooker | [FOD-000117 — Induction cooker](../../docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz) | 828/272/176 |
+| ✅ | FOD-000119 | Microwave oven | [FOD-000119 — Microwave oven](../../docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz) | 920/338/204 |
+| ✅ | FOD-000120 | Electric rice cooker | [FOD-000120 — Electric rice cooker](../../docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz) | 888/446/308 |
+| ✅ | FOD-000121 | Food processor | [FOD-000121 — Food processor](../../docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz) | 1168/658/344 |
+| ✅ | FOD-000122 | Electric blender | [FOD-000122 — Electric blender](../../docs/economy/food/originfall_food_production_cooking_consumption_master_plan_001_FOD_000001_000150.md.gz) | 800/402/280 |

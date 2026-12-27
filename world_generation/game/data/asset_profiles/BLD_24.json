@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "records": {
+    "BLD-003176": {
+      "name": "Maternity hospital",
+      "category": "Late-era civilian building exterior",
+      "description": "Dedicated maternity hospital exterior with connected pale stone ward wings, recessed family arrival porch, repeated glazed ward facades and landscaped forecourt.",
+      "use": "Intended catalog facility role: Maternity hospital. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "clean water, access, infection control; scenario emphasis: remote village. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Modern / advanced civilian concept",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-003176",
+      "source_lines": [
+        10480,
+        10492
+      ],
+      "source_name": "Maternity Hospital — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    },
+    "BLD-003096": {
+      "name": "Interplanetary knowledge repository",
+      "category": "Late-era civilian building exterior",
+      "description": "Fictional interplanetary knowledge repository exterior with concentric tiered volumes, inset metallic panels, sealed dome motif and identified entry. No working space systems.",
+      "use": "Intended catalog facility role: Interplanetary knowledge repository. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "fire and moisture protection; scenario emphasis: river kingdom. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Fictional late-era concept; off-world or controlled environment prerequisites unimplemented",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-003096",
+      "source_lines": [
+        9400,
+        9412
+      ],
+      "source_name": "Interplanetary Knowledge Repository — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    }
+  }
+}

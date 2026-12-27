@@ -87,6 +87,8 @@ func _recipe_details(r:Dictionary)->String:
 	if construction_catalog!=null:
 		var d:Dictionary=construction_catalog.definition(r.workstation)
 		if d.is_empty():lines.append("Station unavailable in the current terrestrial preview; future environmental/site support required.")
+		elif r.id=="felt" and r.workstation=="BLD-000100" and d.get("operation_blockers",[])==["Process water and cloth washing are not yet simulated"] and construction_catalog.has_method("local_water_view"):
+			lines.append("Manual local water service: 2 delivered raw rainwater stock units per accepted job, from a completed nearby catchment. Bronze Age workshop entitlement required; not unlocked by this reference.")
 		elif not d.get("operation_blockers",[]).is_empty():lines.append("Operation service blockers: "+", ".join(d.operation_blockers))
 	for id in r.inputs:lines.append("• %s × %d"%[catalog.resource(id).get("name",id),int(r.inputs[id])])
 	lines.append("Outputs:")

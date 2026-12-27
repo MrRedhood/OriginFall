@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Reindeer_SKIN_REPAIRED.blend",
+  "size": 3810860,
+  "sha256": "9a232bd05b52e552aba24b5f961de49dc1a86326e4b4c9dc2b4f6c86d1f35767",
+  "parts": [
+    {
+      "path": "Reindeer_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "8bb6823420cfc75bb052893e6f207fbc130f18d467829f023521870b2606e616"
+    },
+    {
+      "path": "Reindeer_SKIN_REPAIRED.blend.part02",
+      "size": 410860,
+      "sha256": "0c37c3b8dfae0d7e88e853ff85c2a17520803e1f88da30af701e75d20a3f9271"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

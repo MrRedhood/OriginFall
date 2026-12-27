@@ -35,6 +35,8 @@ var _selected_clearance:=""
 var _set_crew:Button
 var _cancel:Button
 var _repair:Button
+var _water_label:RichTextLabel
+var _collect_water:Button
 var _start:Button
 var _cancel_recipe:Button
 var _last_message:=""
@@ -95,6 +97,9 @@ func _build_ui()->void:
 	var actions:=HBoxContainer.new();col.add_child(actions)
 	_cancel=_button(actions,"Cancel project",_cancel_selected)
 	_repair=_button(actions,"Repair",_repair_selected)
+	_water_label=_info(col,52)
+	_collect_water=_button(col,"Collect raw rainwater",_collect_selected_water)
+	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
 	_heading(col,"Production")
 	_recipe_picker=_option(col,_select_recipe)
 	var rw:=HBoxContainer.new();col.add_child(rw)
@@ -212,6 +217,7 @@ func _refresh_site()->void:
 	_place.disabled=not bool(a.ok) or _authority.pending_work()
 
 func _refresh_instance()->void:
+	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
 	if _current_instance.is_empty():
 		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_repair.disabled=true;return
 	var b:Dictionary=_authority.get_instance(_current_instance)
@@ -222,6 +228,20 @@ func _refresh_instance()->void:
 	_set_crew.disabled=b.status not in ["planned","building","repairing"] or _authority.pending_work()
 	_cancel.disabled=b.status not in ["planned","building"] or _authority.pending_work()
 	_repair.disabled=b.status!="complete" or float(b.condition)>=10000 or _authority.pending_work() or (_production.has_method("station_busy") and _production.station_busy(_current_instance))
+	if _authority.has_method("local_water_view"):
+		var c:=_ctx()
+		if c.has("lat") and c.has("lon"):
+			var utility:Dictionary=_authority.local_water_view(_current_instance,float(c.lat),float(c.lon),int(c.get("day",_authority.current_day())))
+			if utility.get("kind")=="rain_basin":
+				_water_label.show();_collect_water.show()
+				_water_label.text="Rainwater catchment • %d / %d raw stock units\nCaptured %d • Accessible now %d\nRaw rainwater is not potable."%[utility.remaining,utility.capacity,utility.captured,utility.available]
+				if not utility.ready:_water_label.text+="\n"+str(utility.reason)
+				_collect_water.text="Collect %d raw rainwater units"%int(utility.collect_units) if utility.ready else "Collect raw rainwater"
+				_collect_water.disabled=not bool(utility.ready)
+			elif utility.get("kind")=="felt_station":
+				_water_label.show()
+				_water_label.text="Local raw-water buffer %d / %d • In transit %d\nSpent %d • %d units per accepted felt job"%[utility.remaining,utility.capacity,utility.in_transit,utility.spent,utility.required_per_felt]
+
 
 func _refresh_recipe_list()->void:
 	_recipes=[]
@@ -242,6 +262,7 @@ func _refresh_recipe()->void:
 	var reasons:PackedStringArray=[]
 	for reason in q.get("reasons",[]):reasons.append(str(reason))
 	_recipe_label.text="Inputs: "+_resources(r.inputs,true)+"\nOutputs: "+_resources(r.outputs)+"\nMinimum "+str(r.min_hours)+" h • "+str(r.labor_hours)+" crew-hours"
+	if q.get("water_service",{}).get("ok",false):_recipe_label.text+="\nLocal non-potable service: %d / %d units before operation"%[q.water_service.available_water,q.water_service.required_water]
 	if not bool(q.ready):_recipe_label.text+="\nBlocked: "+"; ".join(reasons)+"\nMissing: "+_resources(q.get("missing",{}))
 	_start.disabled=not bool(q.ready)
 
@@ -298,6 +319,7 @@ func _send(action:Dictionary)->void:
 	if not r is Dictionary:_last_ok=false;_last_message="Command returned no result";refresh();return
 	_last_ok=bool(r.get("ok",false))
 	_last_message="Accepted" if _last_ok else str(r.get("reason",r.get("error","Command rejected")))
+	if _last_ok and str(action.action)=="collect_rainwater":_last_message="Collected %d raw rainwater units (not potable)."%int(r.get("units",0))
 	if _last_ok and str(action.action)=="clear_site_obstruction":_last_message="Cleared exact tree source; recovered "+str(int(r.get("units",0)))+" mapped stock units."
 	if r.has("instance"):_current_instance=str(r.instance.id)
 	if _last_ok and str(action.action)=="place":_condition.button_pressed=false
@@ -311,6 +333,9 @@ func _place_selected()->void:
 func _apply_crew()->void:_send({"action":"set_crew","instance_id":_current_instance,"workers":int(_crew.value)})
 func _cancel_selected()->void:_send({"action":"cancel","instance_id":_current_instance})
 func _repair_selected()->void:_send({"action":"repair","instance_id":_current_instance})
+func _collect_selected_water()->void:
+	if _collect_water.disabled or _current_instance.is_empty():return
+	_send({"action":"collect_rainwater","instance_id":_current_instance})
 func _start_selected()->void:
 	var c:=_ctx()
 	_send({"action":"start_recipe","instance_id":_current_instance,"recipe_id":_current_recipe,"workers":int(_recipe_workers.value),"techs":c.get("techs",[]),"era":str(c.get("era","Stone Age"))})

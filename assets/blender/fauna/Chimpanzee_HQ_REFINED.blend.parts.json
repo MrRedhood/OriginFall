@@ -1,0 +1,29 @@
+{
+  "reconstruct_to": "Chimpanzee_HQ_REFINED.blend",
+  "size": 11855231,
+  "sha256": "d875553b161ff9223268f87a03a1d5c2ea8676caebbf3d8b7eb3f30874868900",
+  "parts": [
+    {
+      "path": "Chimpanzee_HQ_REFINED.blend.part01",
+      "size": 3400000,
+      "sha256": "1edb2214a6c0cc6fc3bd19aa83cf486288649a02012c0dbdb2293c9c3bdc60da"
+    },
+    {
+      "path": "Chimpanzee_HQ_REFINED.blend.part02",
+      "size": 3400000,
+      "sha256": "33e448f5d53e58458ac6a6f93f7a1a7b4c082243b32f76bb415e6f9b15000313"
+    },
+    {
+      "path": "Chimpanzee_HQ_REFINED.blend.part03",
+      "size": 3400000,
+      "sha256": "3946a9745fa675c3df3c3fcb3a2e7b57cbddc62ded70660270ac221a61484f9c"
+    },
+    {
+      "path": "Chimpanzee_HQ_REFINED.blend.part04",
+      "size": 1655231,
+      "sha256": "02013b851875ef69265421e6a73b02922e06d88026e01da40bfbbb3a643d1a06"
+    }
+  ],
+  "verified_byte_identical_reconstruction": true,
+  "note": "Use exact revised parts; any older direct/parts copy is archival."
+}

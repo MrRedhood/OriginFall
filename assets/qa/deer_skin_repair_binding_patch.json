@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Deer_mobile.glb",
+  "old_mobile_sha256": "bf5b568a8f2a2098973f2699c2b6542aa1db5cfb783978b6ccf8b3072b84a34d",
+  "new_mobile_sha256": "bf5b568a8f2a2098973f2699c2b6542aa1db5cfb783978b6ccf8b3072b84a34d",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Deer_HQ.glb",
+  "HQ_sha256": "c756c74e717e5f0ccd59c52d868aaf0014f0bf225113699c1addcb92107ddbb7",
+  "source": "assets/blender/fauna/Deer_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "70700ef13a9269299a2aef77d041981afee6c3b141eacc0b8364beedfed94091",
+  "affected_ids": [
+    "FAU-000030"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

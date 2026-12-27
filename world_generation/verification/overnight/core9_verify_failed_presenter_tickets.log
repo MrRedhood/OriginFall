@@ -1,0 +1,43 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ERROR: Cannot open file 'user://originfall_qa_intentionally_absent.tscn'.
+   at: load (scene/resources/resource_format_text.cpp:1386)
+ERROR: Failed loading resource: user://originfall_qa_intentionally_absent.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: user://originfall_qa_broken_preview_scene.tscn:3 - Parse Error: [ext_resource] referenced non-existent resource at: user://originfall_qa_intentionally_absent.tscn.
+   at: _parse_ext_resource (scene/resources/resource_format_text.cpp:155)
+ERROR: user://originfall_qa_broken_preview_scene.tscn:3 - Parse Error: [ext_resource] referenced non-existent resource at: user://originfall_qa_intentionally_absent.tscn.
+   at: load (scene/resources/resource_format_text.cpp:521)
+ERROR: Failed loading resource: user://originfall_qa_broken_preview_scene.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Cannot open file 'user://originfall_qa_intentionally_absent.tscn'.
+   at: load (scene/resources/resource_format_text.cpp:1386)
+ERROR: Failed loading resource: user://originfall_qa_intentionally_absent.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: user://originfall_qa_broken_preview_scene.tscn:3 - Parse Error: [ext_resource] referenced non-existent resource at: user://originfall_qa_intentionally_absent.tscn.
+   at: _parse_ext_resource (scene/resources/resource_format_text.cpp:155)
+ERROR: user://originfall_qa_broken_preview_scene.tscn:3 - Parse Error: [ext_resource] referenced non-existent resource at: user://originfall_qa_intentionally_absent.tscn.
+   at: load (scene/resources/resource_format_text.cpp:521)
+ERROR: Failed loading resource: user://originfall_qa_broken_preview_scene.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Cannot open file 'user://originfall_qa_intentionally_absent.tscn'.
+   at: load (scene/resources/resource_format_text.cpp:1386)
+ERROR: Failed loading resource: user://originfall_qa_intentionally_absent.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: user://originfall_qa_broken_preview_scene.tscn:3 - Parse Error: [ext_resource] referenced non-existent resource at: user://originfall_qa_intentionally_absent.tscn.
+   at: _parse_ext_resource (scene/resources/resource_format_text.cpp:155)
+ERROR: user://originfall_qa_broken_preview_scene.tscn:3 - Parse Error: [ext_resource] referenced non-existent resource at: user://originfall_qa_intentionally_absent.tscn.
+   at: load (scene/resources/resource_format_text.cpp:521)
+ERROR: Failed loading resource: user://originfall_qa_broken_preview_scene.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Cannot open file 'user://originfall_qa_intentionally_absent.tscn'.
+   at: load (scene/resources/resource_format_text.cpp:1386)
+ERROR: Failed loading resource: user://originfall_qa_intentionally_absent.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: user://originfall_qa_broken_preview_scene.tscn:3 - Parse Error: [ext_resource] referenced non-existent resource at: user://originfall_qa_intentionally_absent.tscn.
+   at: _parse_ext_resource (scene/resources/resource_format_text.cpp:155)
+ERROR: user://originfall_qa_broken_preview_scene.tscn:3 - Parse Error: [ext_resource] referenced non-existent resource at: user://originfall_qa_intentionally_absent.tscn.
+   at: load (scene/resources/resource_format_text.cpp:521)
+ERROR: Failed loading resource: user://originfall_qa_broken_preview_scene.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+FAILED_TICKET_TESTS 30/30 mode=patched genuine_loader_failures=4

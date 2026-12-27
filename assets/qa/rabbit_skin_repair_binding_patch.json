@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Rabbit_mobile.glb",
+  "old_mobile_sha256": "d6dd03244ec6d668f0a8c00b1865e1fb69a78cdc6bc8f6fa6f6e59be8a60f25d",
+  "new_mobile_sha256": "d6dd03244ec6d668f0a8c00b1865e1fb69a78cdc6bc8f6fa6f6e59be8a60f25d",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Rabbit_HQ.glb",
+  "HQ_sha256": "44b4b3a1de10335190d34153908d698274925db53026b8b94fde4db7a3e9e70e",
+  "source": "assets/blender/fauna/Rabbit_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "8246fafbdaf4427b3859cb58df5a957dd1a43ba9ceb0c66543bf208dd58e762a",
+  "affected_ids": [
+    "FAU-000031"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

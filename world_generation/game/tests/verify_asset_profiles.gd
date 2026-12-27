@@ -9,6 +9,8 @@ func check(v:bool,label:String)->void:
 	if not v:failed+=1;push_error(label)
 func _initialize()->void:call_deferred("_run")
 func _run()->void:
+	Input.use_accumulated_input=false
+	root.size=Vector2i(960,600);await process_frame
 	var p=Profiles.new(Catalog.new())
 	var counts:Dictionary=p.counts()
 	check(counts.primary_count>=3946 and counts.age_variant_count>=20,"Primary/age counts")
@@ -54,13 +56,14 @@ func _run()->void:
 		var center:Vector3=item.transform*item.bounds.get_center()
 		if scene.camera.is_position_behind(center):continue
 		var projected:Vector2=scene.camera.unproject_position(center)
-		if not root.get_visible_rect().has_point(projected):continue
+		# Pick an uncovered world location, not a menu/status/control hit.
+		if not root.get_visible_rect().has_point(projected) or projected.x<180 or projected.x>750 or projected.y<235 or projected.y>550:continue
 		var picked:Dictionary=scene.inspect_screen(projected)
 		if not picked.is_empty():found=picked;screen=projected;break
 	check(not found.is_empty(),"Actual scene projection selects real asset")
 	if not found.is_empty():
-		var e:=InputEventMouseButton.new();e.position=screen;e.button_index=MOUSE_BUTTON_LEFT;e.pressed=true;scene._unhandled_input(e)
-		e=InputEventMouseButton.new();e.position=screen;e.button_index=MOUSE_BUTTON_LEFT;e.pressed=false;scene._unhandled_input(e)
+		var e:=InputEventMouseButton.new();e.position=screen;e.global_position=screen;e.device=0;e.button_index=MOUSE_BUTTON_LEFT;e.pressed=true;Input.parse_input_event(e)
+		e=InputEventMouseButton.new();e.position=screen;e.global_position=screen;e.device=0;e.button_index=MOUSE_BUTTON_LEFT;e.pressed=false;Input.parse_input_event(e)
 		check(scene.profile_panel.visible and scene.profile_panel.current.asset_id==found.asset_id,"Actual click opens same profile")
 		check(scene.profile_panel.body.text.contains("Where to find") and scene.profile_panel.body.text.contains("How to obtain"),"Profile content shown")
 		print("PROFILE_UI ",found.asset_id," ",found.name," visible_candidates=",candidates.size())

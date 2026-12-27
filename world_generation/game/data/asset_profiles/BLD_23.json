@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "records": {
+    "BLD-003026": {
+      "name": "Boarding school",
+      "category": "Late-era civilian building exterior",
+      "description": "Boarding school exterior campus with two brick residential wings, pitched roofs, compact learning hall and a landscaped open courtyard; no explorable indoor rooms.",
+      "use": "Intended catalog facility role: Boarding school. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "safe residential access; scenario emphasis: nomadic. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Modern / advanced civilian concept",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-003026",
+      "source_lines": [
+        8458,
+        8470
+      ],
+      "source_name": "Boarding School — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    },
+    "BLD-003031": {
+      "name": "Teacher training college",
+      "category": "Late-era civilian building exterior",
+      "description": "Teacher training campus exterior with a tall central teaching block, two classroom volumes, curved covered entrance and blue roof accents.",
+      "use": "Intended catalog facility role: Teacher training college. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "safe residential access; scenario emphasis: nomadic. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Modern / advanced civilian concept",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-003031",
+      "source_lines": [
+        8525,
+        8537
+      ],
+      "source_name": "Teacher Training College — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    },
+    "BLD-003066": {
+      "name": "Public library",
+      "category": "Late-era civilian building exterior",
+      "description": "Library exterior with a masonry collection block, shaded public entrance, curved-roof glass reading wing and exterior vertical fins. The shell does not itself store books.",
+      "use": "Intended catalog facility role: Public library. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "fire and moisture protection; scenario emphasis: river kingdom. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Modern / advanced civilian concept",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-003066",
+      "source_lines": [
+        8998,
+        9010
+      ],
+      "source_name": "Public Library — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    }
+  }
+}

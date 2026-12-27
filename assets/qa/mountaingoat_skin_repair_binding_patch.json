@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/MountainGoat_mobile.glb",
+  "old_mobile_sha256": "f2c78a32198245d19e6b927ff1518e06fa8b12387f35c669a7f6aac586818bcb",
+  "new_mobile_sha256": "ddb3bf065ddfd54ef022e11c7ab6b9a7ab5c3d0f40229743d062d97ff414856d",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/MountainGoat_HQ.glb",
+  "HQ_sha256": "5cac3a815d7c418feaa4e744c5d7e4e3a350b01443fdc2b6c5347dc4e68591e4",
+  "source": "assets/blender/fauna/MountainGoat_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "c4178b600eaedf2838e1091343caae3e1561abecff2641191612f8d69c8b1d60",
+  "affected_ids": [
+    "FAU-000023"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

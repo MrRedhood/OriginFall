@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Gorilla_SKIN_REPAIRED.blend",
+  "size": 3604315,
+  "sha256": "d1664e9f0a0b4b30556a2849783007600ad734a9ce5f6062fbbe0df5b3c36251",
+  "parts": [
+    {
+      "path": "Gorilla_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "1994c68d03166f6a3c33d81083cf5e3925bd0f0c782f211c921b632b3ab4c037"
+    },
+    {
+      "path": "Gorilla_SKIN_REPAIRED.blend.part02",
+      "size": 204315,
+      "sha256": "d8ae8b1da4682e080a26b3ce5e35acdec9c36d652ab69111ae9e4ca2c667dd1b"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

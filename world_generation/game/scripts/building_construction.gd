@@ -28,6 +28,7 @@ var _day := 0
 var _pending: Dictionary = {}
 var _crew_total := 2
 var _world_seed := 0
+var _utility_service:WeakRef
 var _calendar_enabled:=false
 var _calendar_offset:=0
 var _site_clearance_required:=false
@@ -51,6 +52,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	for count in prefixes:
 		if not _whole(count) or int(count)<=previous or int(count)>=catalog.records.size():return false
 		previous=int(count)
+	_utility_service=null
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
 	_records={};_occupied_cells.clear();_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
@@ -261,10 +263,28 @@ func place(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],accep
 
 func get_instance(id:String)->Dictionary:return _records.get(id,{}).duplicate(true)
 
+## Scalar projection for frame-rate status displays. Unlike list_instances(),
+## this neither allocates a record array nor copies any mutable record data.
+func instance_count(include_cancelled:bool=false)->int:
+	if include_cancelled:return _records.size()
+	var count:=0
+	for id in _records:
+		if _records[id].status!="cancelled":count+=1
+	return count
+
 func list_instances(include_cancelled:bool=false)->Array:
 	var out:Array=[]
 	for k in _records:
 		if include_cancelled or _records[k].status!="cancelled":out.append(_records[k].duplicate(true))
+	return out
+
+## Read-only scalar projection of current noncancelled construction records.
+## No stock receipts, stage requirements, history, mutable dictionaries or owner handles.
+func building_view_rows()->Array:
+	var out:Array=[]
+	for r in _records.values():
+		if r.status=="cancelled":continue
+		out.append({"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"lat":float(r.lat),"lon":float(r.lon),"height_m":float(r.height_m)})
 	return out
 
 func set_crew(id:String,count:int)->Dictionary:
@@ -526,7 +546,10 @@ func restore(data:Dictionary)->bool:
 				if job_n.length()!=8 or not job_n.is_valid_int() or int(job_n)<1 or int(job_n)>int(data.recipe_serial):return false
 				var inst:=str(job.get("station_instance",""))
 				if not records.has(inst) or str(records[inst].definition_id)!=str(job.get("station_type","")) or records[inst].status not in ["complete","repairing"]:return false
-				if not _defs[records[inst].definition_id].get("operation_blockers",[]).is_empty():return false
+				var blockers:Array=_defs[records[inst].definition_id].get("operation_blockers",[])
+				if not blockers.is_empty():
+					var utility=_water_provider()
+					if utility==null or records[inst].definition_id!="BLD-000100" or blockers!=["Process water and cloth washing are not yet simulated"] or not utility.can_restore_felt(job):return false
 			if str(job.get("status","")) in ["running","blocked_output"]:used_crew+=int(job.get("workers",0))
 		if count!=int(data.recipe_serial):return false
 	if used_crew>int(data.crew_capacity):return false
@@ -584,22 +607,46 @@ func _predecessor_definition_ids(fingerprint:String)->Dictionary:
 		prior_counts.append(count)
 	return {}
 
+func set_utility_service(provider)->void:
+	## Trusted independent-session adapter only, never a player command.
+	_utility_service=weakref(provider) if provider!=null else null
+
+func _water_provider():
+	# Session owns the utility; the back-reference must not cycle RefCounts.
+	return _utility_service.get_ref() if _utility_service!=null else null
+
+func local_water_view(instance_id:String,lat:float,lon:float,day:int)->Dictionary:
+	var utility=_water_provider()
+	return utility.view(instance_id,lat,lon,day) if utility!=null else {}
+
 func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,workers:int=1)->Dictionary:
 	if not is_operational(instance_id):return {"ready":false,"reasons":["Building must be complete and operational"],"missing":{}}
 	if pending_work():return {"ready":false,"reasons":["Construction clock busy"],"missing":{}}
 	# Structural condition is not proof that powered/cold/clean process services exist.
 	var operational_blockers:Array=_defs[_records[instance_id].definition_id].get("operation_blockers",[])
-	if not operational_blockers.is_empty():return {"ready":false,"reasons":operational_blockers.duplicate(),"missing":{}}
+	var service:Dictionary={}
+	if not operational_blockers.is_empty():
+		var utility=_water_provider()
+		if utility==null or not utility.exact_felt_type(instance_id,recipe_id,operational_blockers):return {"ready":false,"reasons":operational_blockers.duplicate(),"missing":{}}
+		service=utility.quote_felt(instance_id)
+		if not service.ok:return {"ready":false,"reasons":[str(service.reason)],"missing":{},"water_service":service}
 	if workers<1 or workers+_sum_crew()>_crew_total:return {"ready":false,"reasons":["Insufficient assigned manual workforce"],"missing":{}}
 	if not _stock.has_method("quote"):return {"ready":false,"reasons":["Production engine unavailable"],"missing":{}}
-	return _stock.quote(recipe_id,str(_records[instance_id].definition_id),techs,era,workers,instance_id)
+	var result:Dictionary=_stock.quote(recipe_id,str(_records[instance_id].definition_id),techs,era,workers,instance_id)
+	if not service.is_empty():result["water_service"]=service
+	return result
 
 func start_recipe(instance_id:String,recipe_id:String,techs:Array,era:String,workers:int=1)->Dictionary:
 	var q:=recipe_quote(instance_id,recipe_id,techs,era,workers)
 	if not q.ready:return _result(false,"recipe_blocked",{"quote":q})
 	if _recipe_serial>=99999999:return _result(false,"recipe_id_capacity")
 	var job_id:="BUILDJOB-%08d"%(_recipe_serial+1)
-	if not _stock.start(recipe_id,job_id,str(_records[instance_id].definition_id),techs,workers,era,instance_id):return _result(false,str(_stock.last_error))
+	var has_service:bool=q.has("water_service")
+	var utility=_water_provider()
+	if has_service and (utility==null or not utility.begin_felt(job_id,instance_id)):return _result(false,"local_water_service_unavailable")
+	var accepted:bool=_stock.start(recipe_id,job_id,str(_records[instance_id].definition_id),techs,workers,era,instance_id)
+	if has_service:utility.finish_felt(job_id,accepted)
+	if not accepted:return _result(false,str(_stock.last_error))
 	_recipe_serial+=1
 	return _result(true,"",{"job_id":job_id,"job":_stock.job(job_id)})
 

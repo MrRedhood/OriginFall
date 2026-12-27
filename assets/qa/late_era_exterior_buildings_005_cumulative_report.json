@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "new_primary_count": 16,
+  "verified_existing_register_count": 4011,
+  "checked_original_ids": true,
+  "new_source_objects": 64,
+  "new_runtime_nodes": 48,
+  "cross_previous_16_pack_unique_geometries": 96,
+  "new_godot_import_passed_packs": 2,
+  "new_source_reopen_passed_packs": 2,
+  "texture_pixel_byte_identical_to_previous_3_packs": "5894cc7dbe9bf130e83034a83973bb79ea59d963b15cc6d4815680b0d614270a",
+  "raw_texture_if_shared_bytes": 1048576,
+  "raw_texture_if_per_new_pack_bytes": 2097152,
+  "new_runtime_glb_total_bytes": 3075896,
+  "max_triangles": {
+    "R0": 2040,
+    "R1": 956,
+    "R2": 324
+  },
+  "rows": [
+    {
+      "id": "BLD-002486",
+      "name": "Emergency dispatch center",
+      "canonical_name": "Emergency Dispatch Center — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        1178,
+        1190
+      ],
+      "site": "road access, hazard buffers; scenario emphasis: **forest**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing BLD emergency treatment and PBL fire response station do not provide centralized civilian communications/dispatch administration; new angular civic dispatch exterior.",
+      "triangle_counts": {
+        "MASTER": 1112,
+        "R0": 1088,
+        "R1": 612,
+        "R2": 256
+      },
+      "nominal_width_depth_m": [
+        15,
+        13
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_004.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_004.glb",
+      "runtime_glb_sha256": "3be2b510674497de4a8db01f2b96847a33fbd4fa514261232a09281ad8ec09cf",
+      "verified_runtime_nodes": [
+        "BLD-002486_R0",
+        "BLD-002486_R1",
+        "BLD-002486_R2"
+      ]
+    },
+    {
+      "id": "BLD-003176",
+      "name": "Maternity hospital",
+      "canonical_name": "Maternity Hospital — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        10480,
+        10492
+      ],
+      "site": "clean water, access, infection control; scenario emphasis: **remote village**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing maternal care treatment clinic and general hospital do not represent a dedicated larger maternity hospital; different family-service arrival/ward campus volume.",
+      "triangle_counts": {
+        "MASTER": 1480,
+        "R0": 1456,
+        "R1": 756,
+        "R2": 292
+      },
+      "nominal_width_depth_m": [
+        23,
+        17
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_004.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_004.glb",
+      "runtime_glb_sha256": "3be2b510674497de4a8db01f2b96847a33fbd4fa514261232a09281ad8ec09cf",
+      "verified_runtime_nodes": [
+        "BLD-003176_R0",
+        "BLD-003176_R1",
+        "BLD-003176_R2"
+      ]
+    },
+    {
+      "id": "BLD-002591",
+      "name": "Bus terminal",
+      "canonical_name": "Bus Terminal — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        2593,
+        2605
+      ],
+      "site": "transport network connectivity; scenario emphasis: **plains**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing transfer terminals and goods loading depots are freight logistics. This is a civilian passenger bus terminal with a broad ticket-hall exterior, covered bays and pedestrian apron.",
+      "triangle_counts": {
+        "MASTER": 1028,
+        "R0": 1004,
+        "R1": 464,
+        "R2": 212
+      },
+      "nominal_width_depth_m": [
+        25,
+        18
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_004.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_004.glb",
+      "runtime_glb_sha256": "3be2b510674497de4a8db01f2b96847a33fbd4fa514261232a09281ad8ec09cf",
+      "verified_runtime_nodes": [
+        "BLD-002591_R0",
+        "BLD-002591_R1",
+        "BLD-002591_R2"
+      ]
+    },
+    {
+      "id": "BLD-006216",
+      "name": "River ferry terminal",
+      "canonical_name": "River Ferry Terminal — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        6240,
+        6249
+      ],
+      "site": "stable bank outside prohibited flood zones; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Existing river barge transfer and sailing ship transfer terminals are cargo. Civilian ferry passenger landing requires an identifiable bank-side passenger terminal exterior.",
+      "triangle_counts": {
+        "MASTER": 648,
+        "R0": 624,
+        "R1": 368,
+        "R2": 176
+      },
+      "nominal_width_depth_m": [
+        19,
+        15
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_004.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_004.glb",
+      "runtime_glb_sha256": "3be2b510674497de4a8db01f2b96847a33fbd4fa514261232a09281ad8ec09cf",
+      "verified_runtime_nodes": [
+        "BLD-006216_R0",
+        "BLD-006216_R1",
+        "BLD-006216_R2"
+      ]
+    },
+    {
+      "id": "BLD-003026",
+      "name": "Boarding school",
+      "canonical_name": "Boarding School — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        8458,
+        8470
+      ],
+      "site": "safe residential access; scenario emphasis: **nomadic**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing schoolhouse and technical schools are day-use instructional buildings; boarding campus is distinct as school/dormitory exterior wings around a courtyard.",
+      "triangle_counts": {
+        "MASTER": 1524,
+        "R0": 1500,
+        "R1": 704,
+        "R2": 252
+      },
+      "nominal_width_depth_m": [
+        23,
+        19
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_004.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_004.glb",
+      "runtime_glb_sha256": "3be2b510674497de4a8db01f2b96847a33fbd4fa514261232a09281ad8ec09cf",
+      "verified_runtime_nodes": [
+        "BLD-003026_R0",
+        "BLD-003026_R1",
+        "BLD-003026_R2"
+      ]
+    },
+    {
+      "id": "BLD-003031",
+      "name": "Teacher training college",
+      "canonical_name": "Teacher Training College — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        8525,
+        8537
+      ],
+      "site": "safe residential access; scenario emphasis: **nomadic**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing technical college and university research campuses do not represent teacher preparation and educational administration. Distinct terraced campus design.",
+      "triangle_counts": {
+        "MASTER": 1324,
+        "R0": 1300,
+        "R1": 736,
+        "R2": 284
+      },
+      "nominal_width_depth_m": [
+        21,
+        17
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_004.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_004.glb",
+      "runtime_glb_sha256": "3be2b510674497de4a8db01f2b96847a33fbd4fa514261232a09281ad8ec09cf",
+      "verified_runtime_nodes": [
+        "BLD-003031_R0",
+        "BLD-003031_R1",
+        "BLD-003031_R2"
+      ]
+    },
+    {
+      "id": "BLD-003066",
+      "name": "Public library",
+      "canonical_name": "Public Library — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        8998,
+        9010
+      ],
+      "site": "fire and moisture protection; scenario emphasis: **river kingdom**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Current research archives preserve specialist knowledge, and museum differs from circulation/public reading services. Public library has distinctive glass reading wing and masonry stack exterior.",
+      "triangle_counts": {
+        "MASTER": 884,
+        "R0": 860,
+        "R1": 520,
+        "R2": 244
+      },
+      "nominal_width_depth_m": [
+        18,
+        14
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_004.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_004.glb",
+      "runtime_glb_sha256": "3be2b510674497de4a8db01f2b96847a33fbd4fa514261232a09281ad8ec09cf",
+      "verified_runtime_nodes": [
+        "BLD-003066_R0",
+        "BLD-003066_R1",
+        "BLD-003066_R2"
+      ]
+    },
+    {
+      "id": "BLD-003096",
+      "name": "Interplanetary knowledge repository",
+      "canonical_name": "Interplanetary Knowledge Repository — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        9400,
+        9412
+      ],
+      "site": "fire and moisture protection; scenario emphasis: **river kingdom**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing space-system archive is a knowledge archive for specialist research; fictional interplanetary knowledge repository is distinct as a large secure central knowledge/cultural facility, no functional systems.",
+      "triangle_counts": {
+        "MASTER": 1106,
+        "R0": 1082,
+        "R1": 626,
+        "R2": 262
+      },
+      "nominal_width_depth_m": [
+        22,
+        19
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_004.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_004.glb",
+      "runtime_glb_sha256": "3be2b510674497de4a8db01f2b96847a33fbd4fa514261232a09281ad8ec09cf",
+      "verified_runtime_nodes": [
+        "BLD-003096_R0",
+        "BLD-003096_R1",
+        "BLD-003096_R2"
+      ]
+    },
+    {
+      "id": "BLD-003796",
+      "name": "Climate adaptation planning institute",
+      "canonical_name": "Climate Adaptation Planning Institute — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        18836,
+        18848
+      ],
+      "site": "settlement network and terrain access; scenario emphasis: **rural expansion**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing ecosystem repair center restores habitats; civic climate adaptation planning institute is an urban planning and policy research campus, not restoration machinery.",
+      "triangle_counts": {
+        "MASTER": 928,
+        "R0": 904,
+        "R1": 508,
+        "R2": 208
+      },
+      "nominal_width_depth_m": [
+        24,
+        17
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_005.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb",
+      "runtime_glb_sha256": "92cb72762da920beb40d8dfe3bdc3729fbcca1eb6344b0373a2c51a03360f312",
+      "verified_runtime_nodes": [
+        "BLD-003796_R0",
+        "BLD-003796_R1",
+        "BLD-003796_R2"
+      ]
+    },
+    {
+      "id": "BLD-003831",
+      "name": "Air quality monitoring station",
+      "canonical_name": "Air Quality Monitoring Station — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        19309,
+        19321
+      ],
+      "site": "appropriate ecological region; scenario emphasis: **forest**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing volcanic hazard observatory and generic research station address different environments; dedicated civil air-quality observation kiosk exterior is distinct.",
+      "triangle_counts": {
+        "MASTER": 600,
+        "R0": 576,
+        "R1": 448,
+        "R2": 196
+      },
+      "nominal_width_depth_m": [
+        12,
+        10
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_005.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb",
+      "runtime_glb_sha256": "92cb72762da920beb40d8dfe3bdc3729fbcca1eb6344b0373a2c51a03360f312",
+      "verified_runtime_nodes": [
+        "BLD-003831_R0",
+        "BLD-003831_R1",
+        "BLD-003831_R2"
+      ]
+    },
+    {
+      "id": "BLD-003946",
+      "name": "Interplanetary transit terminal",
+      "canonical_name": "Interplanetary Transit Terminal — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        20858,
+        20870
+      ],
+      "site": "vacuum/atmosphere, radiation, orbital or terrain constraints; scenario emphasis: **low Earth orbit**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing orbital cargo transfer and automated maritime terminal concern freight; fictional passenger transit terminal is a different civilian service, no technical hardware or operational design.",
+      "triangle_counts": {
+        "MASTER": 848,
+        "R0": 824,
+        "R1": 532,
+        "R2": 256
+      },
+      "nominal_width_depth_m": [
+        25,
+        20
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_005.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb",
+      "runtime_glb_sha256": "92cb72762da920beb40d8dfe3bdc3729fbcca1eb6344b0373a2c51a03360f312",
+      "verified_runtime_nodes": [
+        "BLD-003946_R0",
+        "BLD-003946_R1",
+        "BLD-003946_R2"
+      ]
+    },
+    {
+      "id": "BLD-006756",
+      "name": "Advanced biomedical research hospital",
+      "canonical_name": "Advanced Biomedical Research Hospital — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        11692,
+        11701
+      ],
+      "site": "accessible sanitary settlement; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Existing general hospital is medical service; biomedical research hospital combines dedicated research and clinical wings at a different campus scale and silhouette. Exterior only, no medical or research processes.",
+      "triangle_counts": {
+        "MASTER": 2064,
+        "R0": 2040,
+        "R1": 956,
+        "R2": 324
+      },
+      "nominal_width_depth_m": [
+        27,
+        22
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_005.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb",
+      "runtime_glb_sha256": "92cb72762da920beb40d8dfe3bdc3729fbcca1eb6344b0373a2c51a03360f312",
+      "verified_runtime_nodes": [
+        "BLD-006756_R0",
+        "BLD-006756_R1",
+        "BLD-006756_R2"
+      ]
+    },
+    {
+      "id": "BLD-003896",
+      "name": "Planetary impact monitoring center",
+      "canonical_name": "Planetary Impact Monitoring Center — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        20184,
+        20196
+      ],
+      "site": "hazard-informed engineering and evacuation; scenario emphasis: **forest**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing astronomical platform and volcanic observatory address distinct research tasks; dedicated fictional planetary hazard observation and coordination center is a distinct civic science campus visual only.",
+      "triangle_counts": {
+        "MASTER": 1034,
+        "R0": 1010,
+        "R1": 570,
+        "R2": 206
+      },
+      "nominal_width_depth_m": [
+        23,
+        19
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_005.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb",
+      "runtime_glb_sha256": "92cb72762da920beb40d8dfe3bdc3729fbcca1eb6344b0373a2c51a03360f312",
+      "verified_runtime_nodes": [
+        "BLD-003896_R0",
+        "BLD-003896_R1",
+        "BLD-003896_R2"
+      ]
+    },
+    {
+      "id": "BLD-006116",
+      "name": "Arid climate research lodge",
+      "canonical_name": "Arid Climate Research Lodge — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        5228,
+        5237
+      ],
+      "site": "arid stable terrain, protected water supply; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Existing permafrost research and rainforest field stations are in different biomes. Low-impact arid climate field research lodge is a distinct climate-specific facility.",
+      "triangle_counts": {
+        "MASTER": 732,
+        "R0": 708,
+        "R1": 404,
+        "R2": 188
+      },
+      "nominal_width_depth_m": [
+        17,
+        15
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_005.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb",
+      "runtime_glb_sha256": "92cb72762da920beb40d8dfe3bdc3729fbcca1eb6344b0373a2c51a03360f312",
+      "verified_runtime_nodes": [
+        "BLD-006116_R0",
+        "BLD-006116_R1",
+        "BLD-006116_R2"
+      ]
+    },
+    {
+      "id": "BLD-003761",
+      "name": "Public housing maintenance yard",
+      "canonical_name": "Public Housing Maintenance Yard — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        18367,
+        18379
+      ],
+      "site": "settlement network and terrain access; scenario emphasis: **rural expansion**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing general industrial maintenance and transit repair yards do not represent municipal housing maintenance; different material-courtyard and offices exterior.",
+      "triangle_counts": {
+        "MASTER": 804,
+        "R0": 780,
+        "R1": 356,
+        "R2": 188
+      },
+      "nominal_width_depth_m": [
+        19,
+        16
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_005.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb",
+      "runtime_glb_sha256": "92cb72762da920beb40d8dfe3bdc3729fbcca1eb6344b0373a2c51a03360f312",
+      "verified_runtime_nodes": [
+        "BLD-003761_R0",
+        "BLD-003761_R1",
+        "BLD-003761_R2"
+      ]
+    },
+    {
+      "id": "BLD-003971",
+      "name": "Closed-loop biosphere laboratory",
+      "canonical_name": "Closed-Loop Biosphere Laboratory — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        21197,
+        21209
+      ],
+      "site": "strict prerequisites and engineering validation; scenario emphasis: **orbital**. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing BLD-001180 closed-loop research module is a generic modular space research asset. This fictional orbital biosphere laboratory is a separate large enclosed biosphere campus visual only, no habitat engineering or claimed operational capability.",
+      "triangle_counts": {
+        "MASTER": 1280,
+        "R0": 1256,
+        "R1": 560,
+        "R2": 288
+      },
+      "nominal_width_depth_m": [
+        24,
+        20
+      ],
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_005.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_005.glb",
+      "runtime_glb_sha256": "92cb72762da920beb40d8dfe3bdc3729fbcca1eb6344b0373a2c51a03360f312",
+      "verified_runtime_nodes": [
+        "BLD-003971_R0",
+        "BLD-003971_R1",
+        "BLD-003971_R2"
+      ]
+    }
+  ],
+  "limitations": "Inert authored exteriors only. No interior, structural engineering, operational mechanisms, gameplay, collision/navigation, construction/damage stages, or physical Android FPS claim."
+}

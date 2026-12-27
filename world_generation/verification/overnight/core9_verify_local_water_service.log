@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WATER_QA actual reference atlas
+WATER_QA site tries=2 predicted rainfall sample sum=27.3574842900913 basin=[-0.48476457217222, -2.10800875924686] felt=[-0.48476457217222, -2.10800870856794]
+WATER_QA checks=141 failures=0 commissioned=6 final_day=57 rainfall_days=12 state={ "raw_water_only": true, "basins": 1, "stations": 1, "captured": 84, "basin_stock": 64, "station_stock": 6, "in_transit": 0, "collected": 10, "spent": 4, "evaporated": 0, "conserved": true, "clock": 57 } other_blocked=96

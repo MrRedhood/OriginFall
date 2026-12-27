@@ -1,0 +1,78 @@
+[
+  {
+    "old_sha256": "89399d1c7cb158e3ba424aa44ab2e286df9b5078afc871de3d7ca8c2d6f753fc",
+    "new_sha256": "3a2d64f84aebe1f9f7b79de938e1d6fa50f0399dbaf0a8466fefa342dae87913",
+    "rules": {
+      "run": 0.8240483295657732,
+      "bamboo_feed": 0.5747612278540207,
+      "drink": 0.7363094882067693,
+      "rest": 0.5852906627900412
+    },
+    "only_selected_animation_outputs_modified": true,
+    "changed_bytes": 52546,
+    "id": "FAU-000010",
+    "file": "Giant_Panda_mobile.glb"
+  },
+  {
+    "old_sha256": "6ed547da40d1bf1e2d1b5705edd92cab72524de439dcdb772592c48b562ef3e5",
+    "new_sha256": "c4f6a6fd9b79c14f3c22c8f03eaa80ca489968689ec8159fca193562a6113217",
+    "rules": {
+      "run": 0.8240483295657732,
+      "bamboo_feed": 0.5747612278540207,
+      "drink": 0.7363094882067693,
+      "rest": 0.5852906627900412
+    },
+    "only_selected_animation_outputs_modified": true,
+    "changed_bytes": 52546,
+    "id": "FAU-000010",
+    "file": "Giant_Panda_HQ.glb"
+  },
+  {
+    "old_sha256": "562e9528b1a98865583471ae50ed4522d4917c1d0fe8cdb1a19d9de97a20c54a",
+    "new_sha256": "0972cce94f704845b109d3eecbd0e35be637ded0eacd43d2f1c45dcd594116c8",
+    "rules": {
+      "drink": 0.7822020366975981,
+      "chest_display": 0.8040264183757375
+    },
+    "only_selected_animation_outputs_modified": true,
+    "changed_bytes": 31393,
+    "id": "FAU-000011",
+    "file": "Gorilla_mobile.glb"
+  },
+  {
+    "old_sha256": "ae647db7c0ed33e3f619d6215515c72edf9d500a3b4a6983244c4be47bc5c18d",
+    "new_sha256": "6df2b4f49a02e7605b39585dcf92938dfb70986484b6964e3d8c0224b3541384",
+    "rules": {
+      "drink": 0.7822020366975981,
+      "chest_display": 0.8040264183757375
+    },
+    "only_selected_animation_outputs_modified": true,
+    "changed_bytes": 31393,
+    "id": "FAU-000011",
+    "file": "Gorilla_HQ.glb"
+  },
+  {
+    "old_sha256": "71f4ca686f4fb7b9ac88fcd70388c0838a6caeb4799266e619a8a69b4f895a84",
+    "new_sha256": "29997570a41fc297d2fd9ebf96de6e7afa65447a22af72aa95297d08dc2d0404",
+    "rules": {
+      "walk": 0.7429087476129806,
+      "run": 0.5953102960909704
+    },
+    "only_selected_animation_outputs_modified": true,
+    "changed_bytes": 18094,
+    "id": "FAU-000013",
+    "file": "Baboon_mobile.glb"
+  },
+  {
+    "old_sha256": "ebf89b833cd853e365ee0acd43e8d28a44748c9abbc6fcd7a3db2f1b623045a7",
+    "new_sha256": "a70b16f9a469a5ee41fd7979419fbb147f648ef30405b2ab07a53f7a87f5722e",
+    "rules": {
+      "walk": 0.7429087476129806,
+      "run": 0.5953102960909704
+    },
+    "only_selected_animation_outputs_modified": true,
+    "changed_bytes": 18094,
+    "id": "FAU-000013",
+    "file": "Baboon_HQ.glb"
+  }
+]

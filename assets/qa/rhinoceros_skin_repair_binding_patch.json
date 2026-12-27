@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Rhinoceros_mobile.glb",
+  "old_mobile_sha256": "d7c10f57c69b76aa8eed7d9a448f936ead738963ee68e506021b6f6d87610fc1",
+  "new_mobile_sha256": "e1d6641a46d6f9e688c41c0b00a8ab4f8cbde4c8ba2a40ddcf933e2e856ea231",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Rhinoceros_HQ.glb",
+  "HQ_sha256": "36f3591fc16ba3d09430fc735add12fb9d1e7fd8392e5a90db00e05de38075e1",
+  "source": "assets/blender/fauna/Rhinoceros_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "53908e6f51689985a6fc540d5fd02631716ba44cb5d320eac659cf55a7de9142",
+  "affected_ids": [
+    "FAU-000019"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

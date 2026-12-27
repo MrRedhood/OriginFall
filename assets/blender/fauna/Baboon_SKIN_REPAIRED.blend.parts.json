@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Baboon_SKIN_REPAIRED.blend",
+  "size": 3615126,
+  "sha256": "7bb590e7725ba0e00d12ecf53d9aff3db5219973a6105acf881751067b019cc1",
+  "parts": [
+    {
+      "path": "Baboon_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "7fe9771f880932eb65c7cdaf213908c03571cbda5faec15a556551deed876582"
+    },
+    {
+      "path": "Baboon_SKIN_REPAIRED.blend.part02",
+      "size": 215126,
+      "sha256": "ee48c3b73e47c21e0dfdc98787a4bdd317e8dde87282506ec277b4467eb0acdc"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

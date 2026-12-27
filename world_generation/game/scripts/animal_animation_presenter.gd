@@ -134,10 +134,13 @@ func _process(_delta:float)->void:
         var status:=ResourceLoader.load_threaded_get_status(path)
         if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS:continue
         _pending_packs.erase(path)
-        if status==ResourceLoader.THREAD_LOAD_LOADED:
-            var pack:=ResourceLoader.load_threaded_get(path) as PackedScene
-            if pack!=null:_cache_pack(path,pack)
-            else:_failed_packs[path]=true
+        # An accepted request owns a token even if the threaded load fails.
+        # Consume it exactly once; INVALID_RESOURCE means no token remains.
+        var pack:PackedScene=null
+        if status!=ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+            pack=ResourceLoader.load_threaded_get(path) as PackedScene
+        if status==ResourceLoader.THREAD_LOAD_LOADED and pack!=null:
+            _cache_pack(path,pack)
         else:_failed_packs[path]=true
         break # one resolved pack per frame
 
@@ -145,7 +148,7 @@ func _exit_tree()->void:
     # Drain outstanding ResourceLoader tickets only on teardown.
     for path in _pending_packs:
         var status:=ResourceLoader.load_threaded_get_status(path)
-        if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS or status==ResourceLoader.THREAD_LOAD_LOADED:
+        if status!=ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
             ResourceLoader.load_threaded_get(path)
     _pending_packs.clear()
 

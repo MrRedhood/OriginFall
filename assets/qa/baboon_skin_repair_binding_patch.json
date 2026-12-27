@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Baboon_mobile.glb",
+  "old_mobile_sha256": "71f4ca686f4fb7b9ac88fcd70388c0838a6caeb4799266e619a8a69b4f895a84",
+  "new_mobile_sha256": "29997570a41fc297d2fd9ebf96de6e7afa65447a22af72aa95297d08dc2d0404",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Baboon_HQ.glb",
+  "HQ_sha256": "a70b16f9a469a5ee41fd7979419fbb147f648ef30405b2ab07a53f7a87f5722e",
+  "source": "assets/blender/fauna/Baboon_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "7bb590e7725ba0e00d12ecf53d9aff3db5219973a6105acf881751067b019cc1",
+  "affected_ids": [
+    "FAU-000013"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Hare_mobile.glb",
+  "old_mobile_sha256": "4d7cc975554d450c413bc9e1bcf5a04ac2186dbb65237222b6f932b29e60a8e7",
+  "new_mobile_sha256": "4d7cc975554d450c413bc9e1bcf5a04ac2186dbb65237222b6f932b29e60a8e7",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Hare_HQ.glb",
+  "HQ_sha256": "18e87eed2d478c45580f7a2714ea022c21fea597b464af67a3242c5d75cf1388",
+  "source": "assets/blender/fauna/Hare_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "fbc0916ac923256021ff485b672b7e61aed4b3ae75a9103803127a10f1c74853",
+  "affected_ids": [
+    "FAU-000032"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

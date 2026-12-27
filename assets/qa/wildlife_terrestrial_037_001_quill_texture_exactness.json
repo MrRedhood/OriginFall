@@ -1,0 +1,68 @@
+[
+  {
+    "tier": "mobile",
+    "before_sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+    "after_sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
+    "before_bytes": 4255624,
+    "after_bytes": 3890764,
+    "exact_non_image_buffer_views": 2905,
+    "non_texture_metadata_exact": true,
+    "images": [
+      {
+        "name": "Terrestrial adult natural skin \u2014 mobile atlas_normal",
+        "size": [
+          1024,
+          1024
+        ],
+        "changed_pixels": 41003,
+        "other_pixels_exact": true,
+        "before_image_sha256": "612d752202c18b84cfb9dfcd0dd9f058eec12311c95a95c75ba7c0ed96ec5199",
+        "after_image_sha256": "4dd2c4828fe8406466fd922aefb13af05b5dcbb47b64e608ef9dc43aa3686fba"
+      },
+      {
+        "name": "Terrestrial adult natural skin \u2014 mobile atlas_albedo",
+        "size": [
+          1024,
+          1024
+        ],
+        "changed_pixels": 42405,
+        "other_pixels_exact": true,
+        "before_image_sha256": "d4418eb1b3fe7f5844c5d6c869550d73fd8cbf9f0980f26fe0d2c80e8b79c986",
+        "after_image_sha256": "de9628ba6c77277b94a9cbe925e686f5379f1a58fe88745c16a066c10022aefd"
+      }
+    ]
+  },
+  {
+    "tier": "HQ",
+    "before_sha256": "f8d29db8f7a53c91a8d113357d4d84ba2e06a4bb06bff6729ec2b12225a7ad96",
+    "after_sha256": "1bea4361a89022361ddb9e98b5a385542dcf7eb8ab5556dca739ceb9f81d0148",
+    "before_bytes": 12757784,
+    "after_bytes": 10533600,
+    "exact_non_image_buffer_views": 2769,
+    "non_texture_metadata_exact": true,
+    "images": [
+      {
+        "name": "Terrestrial adult natural skin \u2014 optional HQ atlas_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "changed_pixels": 157351,
+        "other_pixels_exact": true,
+        "before_image_sha256": "7deb0eedf367808260ada15bf1b5d74a53b08f147ed9119373f8875f72ff9d0a",
+        "after_image_sha256": "87abd86f215e6362a85fad395d0e97c846b147b13dfb09a60159d25a9dc566cc"
+      },
+      {
+        "name": "Terrestrial adult natural skin \u2014 optional HQ atlas_albedo",
+        "size": [
+          2048,
+          2048
+        ],
+        "changed_pixels": 169373,
+        "other_pixels_exact": true,
+        "before_image_sha256": "78eac9098b6200bb1b3c563de1806fa8cfc0bc54ef98e1eed36bbe38e3b60344",
+        "after_image_sha256": "5e03a717ca91eda68459e9fcdaffc808f5cc97e3bd41fdb3167a0d85ab498a1f"
+      }
+    ]
+  }
+]

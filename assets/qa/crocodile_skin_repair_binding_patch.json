@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Crocodile_mobile.glb",
+  "old_mobile_sha256": "2ccdc4e2c12f191696276c91a0da038b4c64dafac5c24a6a037434e957bea3ff",
+  "new_mobile_sha256": "2ccdc4e2c12f191696276c91a0da038b4c64dafac5c24a6a037434e957bea3ff",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Crocodile_HQ.glb",
+  "HQ_sha256": "f711e20178f056d7c7139c44d508971291dd077b459a1062e43f55a6168d44e8",
+  "source": "assets/blender/fauna/Crocodile_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "65b106fae0a1463e424ec41a2485983ab79f9097c5ccb91b4458c3ba13132784",
+  "affected_ids": [
+    "FAU-000035"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

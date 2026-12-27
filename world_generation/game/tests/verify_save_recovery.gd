@@ -3,6 +3,7 @@ const World=preload("res://planet_world.gd")
 const Ecology=preload("res://game/scripts/animal_ecology.gd")
 const Plants=preload("res://plant_ecology.gd")
 const Session=preload("res://game/scripts/independent_session.gd")
+const LegacyLoose=preload("res://tests/fixtures/loose_schema1_fixture.gd")
 const Catalog=preload("res://production_catalog.gd")
 const OLD="res://tests/fixtures/production_catalog_364.json"
 const BASE="user://qa_save_recovery_unique"
@@ -69,6 +70,11 @@ func run()->void:
 	var view={"lat":tree.lat,"lon":tree.lon,"zoom":150.0}
 	ck(old.save(e,path,view),"Initial actual old-generation save "+str(old.save_status))
 	if not FileAccess.file_exists(path):quit(1);return
+	# Exact preceding combined schema, with actual 364 catalog and real
+	# gathered source/stock; previous app had no local water authority.
+	var old_schema:Dictionary=old.snapshot(e);old_schema.schema=Session.LEGACY_SCHEMA;old_schema.erase("water_service");old_schema["view"]=view
+	old_schema.loose=LegacyLoose.new(e,old.production).snapshot()
+	write_payload(path,old_schema)
 	var hash1=FileAccess.get_sha256(path)
 	var first_stock=old.production.inventory_snapshot()
 	var current=Session.new()

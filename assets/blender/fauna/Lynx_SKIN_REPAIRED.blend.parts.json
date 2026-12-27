@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Lynx_SKIN_REPAIRED.blend",
+  "size": 3915123,
+  "sha256": "545445dfed616e694405da8d24fe9eee4c1fadec13520e1bf04aaaef396049a6",
+  "parts": [
+    {
+      "path": "Lynx_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "f14d8a159f79302f14888355df1b53858eeca8426df3c685085d09e47c6b2dc9"
+    },
+    {
+      "path": "Lynx_SKIN_REPAIRED.blend.part02",
+      "size": 515123,
+      "sha256": "e752171cc6c4335ecc7b1d0655629c3301fb8e80d6f4012d6a1b17def4b33a50"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

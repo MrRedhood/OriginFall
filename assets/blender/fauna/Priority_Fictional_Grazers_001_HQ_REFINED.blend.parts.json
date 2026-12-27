@@ -1,0 +1,29 @@
+{
+  "reconstruct_to": "Priority_Fictional_Grazers_001_HQ_REFINED.blend",
+  "size": 12870504,
+  "sha256": "9cd553c79b00e04c338d9f3b2e1e039dd63964b795bad765fa1bd7e6ac2ca52d",
+  "parts": [
+    {
+      "path": "Priority_Fictional_Grazers_001_HQ_REFINED.blend.part01",
+      "size": 3400000,
+      "sha256": "8514fab3088f607a59e06599e7e194a28d0bad34d37f0d39e2b3c3c9eb905cee"
+    },
+    {
+      "path": "Priority_Fictional_Grazers_001_HQ_REFINED.blend.part02",
+      "size": 3400000,
+      "sha256": "65e9565fcd8e4188ec53e0a28a50a5e61fa218b94e30a7e17843c39fcb585231"
+    },
+    {
+      "path": "Priority_Fictional_Grazers_001_HQ_REFINED.blend.part03",
+      "size": 3400000,
+      "sha256": "dce257e72dfdfcaf10ef175806f820de5209a9dd9aacf6eb1ad6bef0637cc57d"
+    },
+    {
+      "path": "Priority_Fictional_Grazers_001_HQ_REFINED.blend.part04",
+      "size": 2670504,
+      "sha256": "5291a1ca912879baba77165daa67e239257ec4c6de8d394c50e4cb046765ef18"
+    }
+  ],
+  "verified_byte_identical_reconstruction": true,
+  "note": "Use exact revised parts; any older direct/parts copy is archival."
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "records": {
+    "BLD-003796": {
+      "name": "Climate adaptation planning institute",
+      "category": "Late-era civilian building exterior",
+      "description": "Climate adaptation planning institute exterior with three low massing blocks, green-toned roof/trim, planted outdoor court, repeated window bands and shaded entry.",
+      "use": "Intended catalog facility role: Climate adaptation planning institute. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "settlement network and terrain access; scenario emphasis: rural expansion. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Modern / advanced civilian concept",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-003796",
+      "source_lines": [
+        18836,
+        18848
+      ],
+      "source_name": "Climate Adaptation Planning Institute — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    },
+    "BLD-003831": {
+      "name": "Air quality monitoring station",
+      "category": "Late-era civilian building exterior",
+      "description": "Compact civilian air-quality observation building exterior with glazed front, offset slender service tower and decorative roof marker. No monitoring machinery or readings yet.",
+      "use": "Intended catalog facility role: Air quality monitoring station. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "appropriate ecological region; scenario emphasis: forest. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Modern / advanced civilian concept",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-003831",
+      "source_lines": [
+        19309,
+        19321
+      ],
+      "source_name": "Air Quality Monitoring Station — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    },
+    "BLD-003761": {
+      "name": "Public housing maintenance yard",
+      "category": "Late-era civilian building exterior",
+      "description": "Municipal housing maintenance yard exterior with a long shed, administration office, shallow covered dispatch porch and inert material staging crates.",
+      "use": "Intended catalog facility role: Public housing maintenance yard. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "settlement network and terrain access; scenario emphasis: rural expansion. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Modern / advanced civilian concept",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-003761",
+      "source_lines": [
+        18367,
+        18379
+      ],
+      "source_name": "Public Housing Maintenance Yard — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    }
+  }
+}

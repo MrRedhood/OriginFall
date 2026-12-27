@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Crocodile_SKIN_REPAIRED.blend",
+  "size": 4023858,
+  "sha256": "65b106fae0a1463e424ec41a2485983ab79f9097c5ccb91b4458c3ba13132784",
+  "parts": [
+    {
+      "path": "Crocodile_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "d24f41e62b7312b5374a57424f29c7c62e696f602759ba4ec152bccbc55d6094"
+    },
+    {
+      "path": "Crocodile_SKIN_REPAIRED.blend.part02",
+      "size": 623858,
+      "sha256": "227a06da52b57fc35e224a86e8d6416955729e1f31cc24e24d5460db7315d0fd"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "packs": {
+    "civilian_utility_appliances_001_icons.png": {
+      "repository_path": "assets/icons/advanced/civilian_utility_appliances_001_icons.png",
+      "sha256": "c403507b4aaad45a2fb0f773db03ce74f1821d5230ee1f8e4da6ef1226592638"
+    }
+  },
+  "assets": {
+    "HUT-000032": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000032"
+    },
+    "HUT-000034": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000034"
+    },
+    "HUT-000035": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000035"
+    },
+    "HUT-000046": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000046"
+    },
+    "HUT-000053": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000053"
+    },
+    "HUT-000072": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000072"
+    },
+    "HUT-000078": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000078"
+    },
+    "HUT-000135": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000135"
+    },
+    "HUT-000137": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000137"
+    },
+    "HUT-000140": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000140"
+    },
+    "FOD-000117": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "FOD-000117"
+    },
+    "FOD-000119": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "FOD-000119"
+    },
+    "FOD-000120": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "FOD-000120"
+    },
+    "FOD-000121": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "FOD-000121"
+    },
+    "FOD-000122": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "FOD-000122"
+    }
+  },
+  "resources": {}
+}

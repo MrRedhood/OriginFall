@@ -413,10 +413,12 @@ func _process_decorations()->void:
 		var state:=ResourceLoader.load_threaded_get_status(path)
 		if state==ResourceLoader.THREAD_LOAD_IN_PROGRESS:continue
 		pack_requests.erase(file)
-		if state!=ResourceLoader.THREAD_LOAD_LOADED:
+		# Failed accepted requests still own a ResourceLoader token.
+		var ps:PackedScene=null
+		if state!=ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			ps=ResourceLoader.load_threaded_get(path) as PackedScene
+		if state!=ResourceLoader.THREAD_LOAD_LOADED or ps==null:
 			pack_failures[file]=true;continue
-		var ps:=ResourceLoader.load_threaded_get(path) as PackedScene
-		if ps==null:pack_failures[file]=true;continue
 		var start:=Time.get_ticks_msec()
 		var tree:=ps.instantiate()
 		var found:Dictionary={}
@@ -617,6 +619,11 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		if result.ok:
 			living.accept_gather_visual(result.source_id,result.asset,result.kind)
 			living.message="Cleared actual tree; recovered %d %s units"%[int(result.units),str(result.resource_id)]
+	elif str(cmd.get("action",""))=="collect_rainwater":
+		var ctx:=_workshop_context()
+		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select an actual world location"}
+		result=workshop.command_local_water(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
+		if result.ok:living.message="Collected %d raw rainwater units (not potable)"%int(result.units)
 	else:result=workshop.command(cmd,_current_game_day())
 	workshop_dirty=true
 	return result
@@ -662,7 +669,7 @@ func _process_workshop()->void:
 		workshop_dirty=false
 		if construction_panel.visible:construction_panel.refresh()
 	if workshop_status!=null and workshop.last_error.is_empty():
-		workshop_status.text="Manual workshop  •  Day %d  •  %d buildings"%[workshop.construction.current_day(),workshop.construction.list_instances().size()]
+		workshop_status.text="Manual workshop  •  Day %d  •  %d buildings"%[workshop.construction.current_day(),workshop.construction.instance_count()]
 	if not pending_gather.is_empty() and living._at_boundary() and workshop.synchronized(d):
 		var request:=pending_gather;pending_gather={}
 		var c:=_workshop_context()
@@ -748,14 +755,8 @@ func _queue_nearest_tree()->void:
 	pending_gather={"item":selected.duplicate(true),"kind":"wood"};living.message="Tree harvest queued"
 
 func construction_inspection_candidates()->Array:
-	var result:Array=[]
-	if workshop==null or not workshop.ready:return result
-	for node in building_presenter.get_children():
-		if not node is MeshInstance3D or not node.is_visible_in_tree() or node.is_queued_for_deletion() or node.mesh==null:continue
-		var row:Dictionary=workshop.construction.get_instance(str(node.name))
-		if row.is_empty():continue
-		result.append({"id":row.id,"asset":row.definition_id,"kind":"building","bounds":node.get_aabb(),"transform":node.global_transform})
-	return result
+	if building_presenter==null:return []
+	return building_presenter.inspection_candidates()
 
 func _start_new()->void:
 	if worker!=null or menu_managed:return
@@ -779,7 +780,7 @@ func _exit_tree()->void:
 	if chunk_worker!=null:chunk_worker.wait_to_finish()
 	for path in pack_requests.values():
 		var status:=ResourceLoader.load_threaded_get_status(path)
-		if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS or status==ResourceLoader.THREAD_LOAD_LOADED:ResourceLoader.load_threaded_get(path)
+		if status!=ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:ResourceLoader.load_threaded_get(path)
 	pack_requests.clear()
 
 func _notification(what:int)->void:

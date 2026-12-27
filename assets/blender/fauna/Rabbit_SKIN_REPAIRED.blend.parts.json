@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Rabbit_SKIN_REPAIRED.blend",
+  "size": 4141138,
+  "sha256": "8246fafbdaf4427b3859cb58df5a957dd1a43ba9ceb0c66543bf208dd58e762a",
+  "parts": [
+    {
+      "path": "Rabbit_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "f7f47bd368d1e9afec0e01593cdc86bfd11dec87f0aba5378c007bbbe0ac3efa"
+    },
+    {
+      "path": "Rabbit_SKIN_REPAIRED.blend.part02",
+      "size": 741138,
+      "sha256": "a3f4a81e7f24d9de2195258b8e9acc38d54af9bc4555be06fe4ef21dd343821d"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

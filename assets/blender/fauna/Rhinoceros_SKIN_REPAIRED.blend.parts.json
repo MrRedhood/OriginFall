@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Rhinoceros_SKIN_REPAIRED.blend",
+  "size": 3885097,
+  "sha256": "53908e6f51689985a6fc540d5fd02631716ba44cb5d320eac659cf55a7de9142",
+  "parts": [
+    {
+      "path": "Rhinoceros_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "55aa767df9b96dea8ed95e2e3a851672c3ebf2a7478b54f883b3da434865819b"
+    },
+    {
+      "path": "Rhinoceros_SKIN_REPAIRED.blend.part02",
+      "size": 485097,
+      "sha256": "911b639a133696d1a27a4f42981d61431d1857730e263e47e39971151781a37d"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

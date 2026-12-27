@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Dromedary_mobile.glb",
+  "old_mobile_sha256": "1c9e9150b1df57e337d06cb930f8236d6d169ceee789d41823c257dce64f5bb6",
+  "new_mobile_sha256": "c22f990a07111ebf03e63a35eb2486e6121cab256e83b33c383f87ece37fcbca",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Dromedary_HQ.glb",
+  "HQ_sha256": "820c81d2cd532b082e36fab899411557a197c1a1d5d8c6f55d70adfb3b3e27aa",
+  "source": "assets/blender/fauna/Dromedary_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "4d8a6d0f67c628130434b2a69a26ba7e44f9ff668ba394017f3b6f73ff58e311",
+  "affected_ids": [
+    "FAU-000021"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

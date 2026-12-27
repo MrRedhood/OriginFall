@@ -1,0 +1,34 @@
+{
+  "reconstruct_to": "Hippopotamus_HQ_REFINED.blend",
+  "size": 15529417,
+  "sha256": "27ed93b2678bb00b9aaaf4691f9ed910319377ccfcaba367e48613f2237453a3",
+  "parts": [
+    {
+      "path": "Hippopotamus_HQ_REFINED.blend.part01",
+      "size": 3400000,
+      "sha256": "b59315edcc9050935afcbbb58f2a9afb043c94a145957d658d492244b3277e54"
+    },
+    {
+      "path": "Hippopotamus_HQ_REFINED.blend.part02",
+      "size": 3400000,
+      "sha256": "b70b0545f0787c9270663971468508ff6e269eba8f4cdfced68b258d2fcf29c0"
+    },
+    {
+      "path": "Hippopotamus_HQ_REFINED.blend.part03",
+      "size": 3400000,
+      "sha256": "6714c9ae8ea48e0b9a07154ec1a7de44e1fa4a98f2e999a395fbb0df31e40021"
+    },
+    {
+      "path": "Hippopotamus_HQ_REFINED.blend.part04",
+      "size": 3400000,
+      "sha256": "1e419f0c790991cdcc1a2b3be4e581143925c14c91f403ebd677e7e1d15c5dc8"
+    },
+    {
+      "path": "Hippopotamus_HQ_REFINED.blend.part05",
+      "size": 1929417,
+      "sha256": "ae84b9c45021bdec2f3aa61762c043de1135b2db38cb59fd7c37e386f219ab12"
+    }
+  ],
+  "verified_byte_identical_reconstruction": true,
+  "note": "Use exact revised parts; any older direct/parts copy is archival."
+}

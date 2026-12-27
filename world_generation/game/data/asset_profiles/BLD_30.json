@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "records": {
+    "BLD-003946": {
+      "name": "Interplanetary transit terminal",
+      "category": "Late-era civilian building exterior",
+      "description": "Fictional interplanetary passenger terminal exterior with an ellipsoidal main concourse mass, curved roof, offset wings and a sheltered entry. No propulsion, spacecraft or pressure system represented.",
+      "use": "Intended catalog facility role: Interplanetary transit terminal. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "vacuum/atmosphere, radiation, orbital or terrain constraints; scenario emphasis: low Earth orbit. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Fictional late-era concept; off-world or controlled environment prerequisites unimplemented",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-003946",
+      "source_lines": [
+        20858,
+        20870
+      ],
+      "source_name": "Interplanetary Transit Terminal — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    },
+    "BLD-003896": {
+      "name": "Planetary impact monitoring center",
+      "category": "Late-era civilian building exterior",
+      "description": "Fictional planetary impact monitoring center exterior with a central civic science block, enclosed domed landmark and safety-orange external wayfinding accents. No working sensing or technical systems.",
+      "use": "Intended catalog facility role: Planetary impact monitoring center. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "hazard-informed engineering and evacuation; scenario emphasis: forest. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Modern / advanced civilian concept",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-003896",
+      "source_lines": [
+        20184,
+        20196
+      ],
+      "source_name": "Planetary Impact Monitoring Center — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    }
+  }
+}

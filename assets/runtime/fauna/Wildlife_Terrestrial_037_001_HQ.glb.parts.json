@@ -1,24 +1,24 @@
 {
   "reconstruct_to": "Wildlife_Terrestrial_037_001_HQ.glb",
-  "size": 12757784,
-  "sha256": "f8d29db8f7a53c91a8d113357d4d84ba2e06a4bb06bff6729ec2b12225a7ad96",
+  "size": 10533600,
+  "sha256": "1bea4361a89022361ddb9e98b5a385542dcf7eb8ab5556dca739ceb9f81d0148",
   "parts": [
     {
       "path": "Wildlife_Terrestrial_037_001_HQ.glb.part01",
-      "size": 6291456,
-      "sha256": "6b3f385290cd41a8fe8d504407a2e7c3186877a58a2c39bfa5e34aa6418d2fb7"
+      "size": 4194304,
+      "sha256": "ca0b21787a6bdcb76a42cafe306bcac397fd74555a28ea487e28f065cfd4d481"
     },
     {
       "path": "Wildlife_Terrestrial_037_001_HQ.glb.part02",
-      "size": 6291456,
-      "sha256": "7497d4bb168e93ca8bfe8e3e440a16bc50b323382fdbb0ff7ddebbf5ba70e646"
+      "size": 4194304,
+      "sha256": "d5fe6ca045dccc52b77882cc2539f02a2d6939d9a38c010a3017ff8a87bf9a3d"
     },
     {
       "path": "Wildlife_Terrestrial_037_001_HQ.glb.part03",
-      "size": 174872,
-      "sha256": "71c2cb9b095f2fb0e81cc734d35f6a2466b31b0fac9d8c6366a745e54625162e"
+      "size": 2144992,
+      "sha256": "437c7986ebf98f00f819e5f6cad30d83a43ac75713255f2db980a06853be5827"
     }
   ],
   "verified_byte_identical_reconstruction": true,
-  "note": "Use exact revised parts; any older direct/parts copy is archival."
+  "note": "Exact revised parts are authoritative; older direct/parts copies are archival."
 }

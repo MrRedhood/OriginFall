@@ -1,0 +1,194 @@
+[
+  {
+    "id": "BLD-002486",
+    "name": "Emergency dispatch center",
+    "canonical_name": "Emergency Dispatch Center — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      1178,
+      1190
+    ],
+    "canonical_excerpt": "#### `BLD-002486` — Emergency Dispatch Center — Low-Resource Adaptation\n- **Sector / function:** Justice & Public Safety; emergency dispatch center. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline masonry 5 t; timber 3 m³; metal fittings 0.2 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 555 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** road access, hazard buffers; scenario emphasis: **forest**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** guards, responders, magistrates; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** equipment, provisions, energy; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** public safety and response capacity; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `emergency_dispatch_center` with construction/damage variants and near/mid/far LOD.",
+    "site": "road access, hazard buffers; scenario emphasis: **forest**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing BLD emergency treatment and PBL fire response station do not provide centralized civilian communications/dispatch administration; new angular civic dispatch exterior.",
+    "profile": [
+      "Emergency dispatch center",
+      "dispatch",
+      15,
+      13,
+      6,
+      "warmgray",
+      "orange"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-003176",
+    "name": "Maternity hospital",
+    "canonical_name": "Maternity Hospital — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      10480,
+      10492
+    ],
+    "canonical_excerpt": "#### `BLD-003176` — Maternity Hospital — Low-Resource Adaptation\n- **Sector / function:** Hospitals & Healthcare; maternity hospital. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline masonry 9 t; timber 3 m³; fittings 1 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 465 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** clean water, access, infection control; scenario emphasis: **remote village**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** healers, nurses, physicians; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** medicines, clean water, energy; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** patient care and health services; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `maternity_hospital` with construction/damage variants and near/mid/far LOD.",
+    "site": "clean water, access, infection control; scenario emphasis: **remote village**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing maternal care treatment clinic and general hospital do not represent a dedicated larger maternity hospital; different family-service arrival/ward campus volume.",
+    "profile": [
+      "Maternity hospital",
+      "maternity",
+      23,
+      17,
+      8,
+      "whitewash",
+      "sage"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-002591",
+    "name": "Bus terminal",
+    "canonical_name": "Bus Terminal — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      2593,
+      2605
+    ],
+    "canonical_excerpt": "#### `BLD-002591` — Bus Terminal — Low-Resource Adaptation\n- **Sector / function:** Roads & Ground Transport; bus terminal. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline aggregate 8 t; timber 3 m³; metal 0.5 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 600 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** transport network connectivity; scenario emphasis: **plains**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** road crews, mechanics, dispatchers; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** aggregate, parts, fuel or power; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** mobility and transport capacity; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `bus_terminal` with construction/damage variants and near/mid/far LOD.",
+    "site": "transport network connectivity; scenario emphasis: **plains**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing transfer terminals and goods loading depots are freight logistics. This is a civilian passenger bus terminal with a broad ticket-hall exterior, covered bays and pedestrian apron.",
+    "profile": [
+      "Bus terminal",
+      "bus",
+      25,
+      18,
+      6,
+      "concrete",
+      "red"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-006216",
+    "name": "River ferry terminal",
+    "canonical_name": "River Ferry Terminal — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      6240,
+      6249
+    ],
+    "canonical_excerpt": "### `BLD-006216` — River Ferry Terminal — Low-Resource\n- **Construction quantities:** 46.80 t reinforced concrete; 11.52 t structural steel; 2.88 t glass and insulation; 2.16 t machinery and fittings; construction labor **496 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** basic construction; relevant craft apprenticeship; local materials and site knowledge; hydrology, flood adaptation; configuration dependency: local substitution and hand tools.\n- **Site suitability:** stable bank outside prohibited flood zones; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** timber + masonry + water + energy; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Service cycle (1 day):** consumes staff time + metered water/energy + supplies appropriate to river ferry terminal; provides measurable housing or services capacity; records wastewater, worn consumables and service backlog. No material goods are created unless a separate validated fabrication recipe is attached.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `river_ferry_terminal` mesh family, near/mid/far LOD, construction and damage states.",
+    "site": "stable bank outside prohibited flood zones; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing river barge transfer and sailing ship transfer terminals are cargo. Civilian ferry passenger landing requires an identifiable bank-side passenger terminal exterior.",
+    "profile": [
+      "River ferry terminal",
+      "ferry",
+      19,
+      15,
+      6,
+      "creamgray",
+      "teal"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-003026",
+    "name": "Boarding school",
+    "canonical_name": "Boarding School — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      8458,
+      8470
+    ],
+    "canonical_excerpt": "#### `BLD-003026` — Boarding School — Low-Resource Adaptation\n- **Sector / function:** Schools & Basic Education; boarding school. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline timber 5 m³; stone 5 t; furnishings 0.5 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 465 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** safe residential access; scenario emphasis: **nomadic**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** teachers, assistants; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** learning supplies, food, fuel; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** literacy, trained citizens; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `boarding_school` with construction/damage variants and near/mid/far LOD.",
+    "site": "safe residential access; scenario emphasis: **nomadic**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing schoolhouse and technical schools are day-use instructional buildings; boarding campus is distinct as school/dormitory exterior wings around a courtyard.",
+    "profile": [
+      "Boarding school",
+      "boarding",
+      23,
+      19,
+      7,
+      "brick",
+      "cream"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-003031",
+    "name": "Teacher training college",
+    "canonical_name": "Teacher Training College — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      8525,
+      8537
+    ],
+    "canonical_excerpt": "#### `BLD-003031` — Teacher Training College — Low-Resource Adaptation\n- **Sector / function:** Schools & Basic Education; teacher training college. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline timber 5 m³; stone 5 t; furnishings 0.5 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 510 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** safe residential access; scenario emphasis: **nomadic**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** teachers, assistants; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** learning supplies, food, fuel; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** literacy, trained citizens; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `teacher_training_college` with construction/damage variants and near/mid/far LOD.",
+    "site": "safe residential access; scenario emphasis: **nomadic**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing technical college and university research campuses do not represent teacher preparation and educational administration. Distinct terraced campus design.",
+    "profile": [
+      "Teacher training college",
+      "teachers",
+      21,
+      17,
+      8,
+      "cream",
+      "blue"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-003066",
+    "name": "Public library",
+    "canonical_name": "Public Library — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      8998,
+      9010
+    ],
+    "canonical_excerpt": "#### `BLD-003066` — Public Library — Low-Resource Adaptation\n- **Sector / function:** Libraries & Knowledge; public library. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline masonry 6 t; timber 4 m³; shelving 0.5 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 375 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** fire and moisture protection; scenario emphasis: **river kingdom**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** scribes, librarians, archivists; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** records, preservation materials, energy; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** preserved and shared knowledge; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `public_library` with construction/damage variants and near/mid/far LOD.",
+    "site": "fire and moisture protection; scenario emphasis: **river kingdom**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Current research archives preserve specialist knowledge, and museum differs from circulation/public reading services. Public library has distinctive glass reading wing and masonry stack exterior.",
+    "profile": [
+      "Public library",
+      "library",
+      18,
+      14,
+      7,
+      "creamgray",
+      "navy"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-003096",
+    "name": "Interplanetary knowledge repository",
+    "canonical_name": "Interplanetary Knowledge Repository — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      9400,
+      9412
+    ],
+    "canonical_excerpt": "#### `BLD-003096` — Interplanetary Knowledge Repository — Low-Resource Adaptation\n- **Sector / function:** Libraries & Knowledge; interplanetary knowledge repository. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline masonry 6 t; timber 4 m³; shelving 0.5 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 645 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** fire and moisture protection; scenario emphasis: **river kingdom**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** scribes, librarians, archivists; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** records, preservation materials, energy; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** preserved and shared knowledge; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `interplanetary_knowledge_repository` with construction/damage variants and near/mid/far LOD.",
+    "site": "fire and moisture protection; scenario emphasis: **river kingdom**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing space-system archive is a knowledge archive for specialist research; fictional interplanetary knowledge repository is distinct as a large secure central knowledge/cultural facility, no functional systems.",
+    "profile": [
+      "Interplanetary knowledge repository",
+      "repository",
+      22,
+      19,
+      10,
+      "coolgray",
+      "teal"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  }
+]

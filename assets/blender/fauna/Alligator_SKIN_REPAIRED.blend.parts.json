@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Alligator_SKIN_REPAIRED.blend",
+  "size": 4052161,
+  "sha256": "168a9ce1566dc773bbdaf08c9c2202152a43e0716e9fb0487f117bff9fe9752e",
+  "parts": [
+    {
+      "path": "Alligator_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "dc50303797b5cbb930e0ed305c75a6ee4d4a9362520fb81ab0cad112b30a53b3"
+    },
+    {
+      "path": "Alligator_SKIN_REPAIRED.blend.part02",
+      "size": 652161,
+      "sha256": "b90a828c97ae5eeba783bc9db5993e15bef9b1cc3a2497c575738e31c2ce15d3"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

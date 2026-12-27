@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "records": {
+    "BLD-003971": {
+      "name": "Closed-loop biosphere laboratory",
+      "category": "Late-era civilian building exterior",
+      "description": "Fictional orbital enclosed biosphere laboratory exterior with two differently sized opaque tinted dome volumes and a low connecting entry block. No life support, interiors or operating equipment.",
+      "use": "Intended catalog facility role: Closed-loop biosphere laboratory. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "strict prerequisites and engineering validation; scenario emphasis: orbital. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Fictional late-era concept; off-world or controlled environment prerequisites unimplemented",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-003971",
+      "source_lines": [
+        21197,
+        21209
+      ],
+      "source_name": "Closed-Loop Biosphere Laboratory — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "reconstruct_to": "Priority_Wetland_001_HQ_REFINED.blend",
+  "size": 10173256,
+  "sha256": "9af4b880118cb0229d8b507ccbc22e82544a4d0f751686dbf81c44cce946c18a",
+  "parts": [
+    {
+      "path": "Priority_Wetland_001_HQ_REFINED.blend.part01",
+      "size": 3400000,
+      "sha256": "c80a63231d3d95fc38dd98600cca207ca696ef749dc764bd78610f08691253e5"
+    },
+    {
+      "path": "Priority_Wetland_001_HQ_REFINED.blend.part02",
+      "size": 3400000,
+      "sha256": "45bad86edad4ebdb69ac0a3db86fb6428579704b91a5875b2c74861922535af4"
+    },
+    {
+      "path": "Priority_Wetland_001_HQ_REFINED.blend.part03",
+      "size": 3373256,
+      "sha256": "91ce897f251266bd142ed79e977602c2db3e304693b7456162c95fbc8a0302b9"
+    }
+  ],
+  "verified_byte_identical_reconstruction": true,
+  "note": "Use exact revised parts; any older direct/parts copy is archival."
+}

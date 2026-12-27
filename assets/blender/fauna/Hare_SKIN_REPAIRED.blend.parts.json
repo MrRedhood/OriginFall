@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Hare_SKIN_REPAIRED.blend",
+  "size": 4033236,
+  "sha256": "fbc0916ac923256021ff485b672b7e61aed4b3ae75a9103803127a10f1c74853",
+  "parts": [
+    {
+      "path": "Hare_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "343479f455a4073fdf4af9c0ab906a0c36e869731fa2bf622b954a8f2aeb32a1"
+    },
+    {
+      "path": "Hare_SKIN_REPAIRED.blend.part02",
+      "size": 633236,
+      "sha256": "54272679de228db80376cdf4d22f4330cdfe89ca3d1d55fce815315a1f3f037a"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

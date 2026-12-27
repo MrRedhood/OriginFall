@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Moose_SKIN_REPAIRED.blend",
+  "size": 3850388,
+  "sha256": "3ed42cb6dab2e11e8b57674ba39b36d6d590012e50ee4ad720d281882617f780",
+  "parts": [
+    {
+      "path": "Moose_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "250f5ded78ce3e5cb5a97cae538e5c0a447ae1b3c76032e824f3709f567cac64"
+    },
+    {
+      "path": "Moose_SKIN_REPAIRED.blend.part02",
+      "size": 450388,
+      "sha256": "084f18906465b015ab9489b700a825e9089cf141d6b545ff4934acdee7afbd9a"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

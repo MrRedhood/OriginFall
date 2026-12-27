@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_hq_skin_refinement",
+  "runtime_path": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
+  "old_mobile_sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df",
+  "new_mobile_sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Priority_Fictional_Grazers_001_HQ.glb",
+  "previous_HQ_sha256": "358b11fc17432fd064906f606b0ffc8f4aead086dacad4db5a444fc276f1e3bc",
+  "HQ_sha256": "962556a74e40860fa883010a1c404e2db65f9100226f3dd4c7262c496fa8619a",
+  "source": "assets/blender/fauna/Priority_Fictional_Grazers_001_HQ_REFINED.blend.parts.json",
+  "source_sha256": "9cd553c79b00e04c338d9f3b2e1e039dd63964b795bad765fa1bd7e6ac2ca52d",
+  "affected_ids": [
+    "PAN-000035",
+    "PAN-000036",
+    "PAN-000037",
+    "PAN-000038",
+    "PAN-000039",
+    "PAN-000040",
+    "PAN-000041",
+    "PAN-000042"
+  ],
+  "refined_hq_ids": [
+    "PAN-000035",
+    "PAN-000038",
+    "PAN-000042"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

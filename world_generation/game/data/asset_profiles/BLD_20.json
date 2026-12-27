@@ -1,1 +1,39 @@
-{"schema":1,"records":{"BLD-002681":{"name":"Regional airport passenger terminal","category":"Late-era civilian building exterior","description":"Regional Airport Terminal — Low-Resource Adaptation. Air & Aerospace Transport; regional airport terminal. This is an operational configuration, not a visual-only variant.","use":"Intended facility role: Regional airport passenger terminal. Actual operational technology, stock and infrastructure must be implemented separately.","find":"airspace, wind, approach clearance; scenario emphasis: plains. Requires actual local suitability, access and hazard assessment.","acquire":"Construct only with a validated compatible site and material/technology recipe; this model is not an operational facility yet.","status":"Verified exterior visual only; future operations/placement not automatically enabled","source":"docs/buildings/originfall_buildings_mega_batch_061_100.md.gz","design_source":"docs/buildings/originfall_buildings_mega_batch_061_100.md.gz","source_lines":[3807,3819]}}}
+{
+  "schema": 1,
+  "records": {
+    "BLD-002681": {
+      "name": "Regional airport passenger terminal",
+      "category": "Late-era civilian building exterior",
+      "description": "Regional Airport Terminal — Low-Resource Adaptation. Air & Aerospace Transport; regional airport terminal. This is an operational configuration, not a visual-only variant.",
+      "use": "Intended facility role: Regional airport passenger terminal. Actual operational technology, stock and infrastructure must be implemented separately.",
+      "find": "airspace, wind, approach clearance; scenario emphasis: plains. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Construct only with a validated compatible site and material/technology recipe; this model is not an operational facility yet.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        3807,
+        3819
+      ]
+    },
+    "BLD-002591": {
+      "name": "Bus terminal",
+      "category": "Late-era civilian building exterior",
+      "description": "Passenger bus terminal exterior with a broad ticket-hall mass, separated sheltered bays, asphalt approach and marked pedestrian frontage; the canopies are inert artwork.",
+      "use": "Intended catalog facility role: Bus terminal. Game operations and supporting supply/utility requirements are not yet implemented for this specific asset.",
+      "find": "transport network connectivity; scenario emphasis: plains. Requires actual local suitability, access and hazard assessment.",
+      "acquire": "Requires future validated site, construction, materials and technology integration; model does not imply a buildable or operational facility.",
+      "status": "Verified exterior visual only; future operations/placement not automatically enabled",
+      "era": "Modern / advanced civilian concept",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_reference_id": "BLD-002591",
+      "source_lines": [
+        2593,
+        2605
+      ],
+      "source_name": "Bus Terminal — Low-Resource Adaptation",
+      "visual_revision_source": "docs/assets/civic_late_exteriors_status.md",
+      "design_source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz"
+    }
+  }
+}

@@ -5,8 +5,12 @@ extends Node3D
 const MAX_VISIBLE:=48
 const MAX_CACHED_PACKS:=3
 const PACK_DIR:="res://game/building_assets/"
-var _world
-var _authority
+const LocalViewSource=preload("res://game/scripts/building_view_source.gd")
+const MANIFEST_PATH:="res://game/data/building_asset_manifest.json"
+const API_VERSION:=1
+var _source
+var _world_seed:=""
+var _visual_defs:Dictionary={}
 var _allowed:Dictionary={}
 var _cache:Dictionary={}
 var _lru:Array[String]=[]
@@ -24,16 +28,81 @@ var near_distance_m:float=100.0
 var medium_distance_m:float=350.0
 
 func bind(world,authority)->bool:
+	var source:=LocalViewSource.new()
+	if not source.configure(world,authority):
+		return bind_source(null)
+	return bind_source(source)
+
+## Accept any conforming read-only provider. A future native adapter can implement
+## these two methods without owning the renderer, or exposing mutable simulation.
+func bind_source(source)->bool:
 	clear_view()
-	_world=world;_authority=authority
-	_allowed={}
-	if world==null or authority==null or not world.has_method("local_xy"):return false
-	for d in authority.definitions():
-		var pack:=str(d.pack_file)
-		if pack.get_file()!=pack or not pack.ends_with(".glb"):return false
-		if not _allowed.has(pack):_allowed[pack]={}
-		for role in d.mesh_roles.values():_allowed[pack][str(d.id)+"_"+str(role)]=true
-	return not _allowed.is_empty()
+	_source=null;_world_seed="";_allowed={};_visual_defs={}
+	if source==null or not source is RefCounted or not source.has_method("visual_catalog") or not source.has_method("render_snapshot"):return false
+	var raw=source.visual_catalog()
+	if not raw is Dictionary or raw.get("ok")!=true or raw.get("version")!=API_VERSION or not raw.get("world_seed") is String or not raw.get("definitions") is Array:return false
+	var seed:String=raw.world_seed
+	if seed.length()>20 or not seed.is_valid_int() or str(int(seed))!=seed:return false
+	var manifest=JSON.parse_string(FileAccess.get_file_as_string(MANIFEST_PATH))
+	if not manifest is Dictionary or manifest.get("schema")!=1 or not manifest.get("packs") is Array:return false
+	var approvals:Dictionary={}
+	for pack in manifest.packs:
+		if not pack is Dictionary or not pack.get("file") is String or not pack.get("mesh_names") is Array:return false
+		var name:String=pack.file
+		if name.get_file()!=name or not name.ends_with(".glb") or approvals.has(name):return false
+		var names:Dictionary={}
+		for m in pack.mesh_names:
+			if not m is String:return false
+			names[m]=true
+		approvals[name]=names
+	var definitions:Dictionary={}
+	var allowed:Dictionary={}
+	if raw.definitions.is_empty() or raw.definitions.size()>1024:return false
+	for d in raw.definitions:
+		if not d is Dictionary or not d.get("id") is String or not d.get("pack_file") is String or not d.get("mesh_roles") is Dictionary or not d.get("state_mesh_proxy") is bool:return false
+		var id:String=d.id
+		if (not id.begins_with("BLD-") and not id.begins_with("PBL-")) or id.length()!=10 or not id.substr(4).is_valid_int() or definitions.has(id):return false
+		var pack:String=d.pack_file
+		if not approvals.has(pack) or d.mesh_roles.size()!=5:return false
+		if not allowed.has(pack):allowed[pack]={}
+		var roles:Dictionary={}
+		for k in ["complete","near","far","construction","damaged"]:
+			if not d.mesh_roles.get(k) is String:return false
+			var role:String=d.mesh_roles[k]
+			var mesh_name:=id+"_"+role
+			if not approvals[pack].has(mesh_name):return false
+			roles[k]=role;allowed[pack][mesh_name]=true
+		definitions[id]={"id":id,"pack_file":pack,"mesh_roles":roles,"state_mesh_proxy":d.state_mesh_proxy}
+	_source=source;_world_seed=seed;_visual_defs=definitions;_allowed=allowed
+	return true
+
+func _valid_number(v)->bool:
+	return (v is int or v is float) and is_finite(float(v))
+
+func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
+	if not raw is Dictionary or raw.get("ok")!=true or raw.get("version")!=API_VERSION or raw.get("world_seed")!=_world_seed or not raw.get("rows") is Array or raw.rows.size()>limit:return {"ok":false}
+	var seen:Dictionary={}
+	var rows:Array=[]
+	for r in raw.rows:
+		if not r is Dictionary or not r.get("id") is String or not r.get("definition_id") is String or not r.get("status") is String:return {"ok":false}
+		var id:String=r.id
+		# Current and future stable opaque construction identifiers are safe as
+		# Godot node names; no paths or control characters are accepted.
+		if id.is_empty() or id.length()>96 or seen.has(id):return {"ok":false}
+		for c in id:
+			if not c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-":return {"ok":false}
+		if not _visual_defs.has(r.definition_id) or r.status not in ["planned","building","complete","repairing"]:return {"ok":false}
+		if not _valid_number(r.get("condition")) or float(r.condition)!=floorf(float(r.condition)) or int(r.condition)<0 or int(r.condition)>10000:return {"ok":false}
+		if not _valid_number(r.get("distance_m")) or float(r.distance_m)<0 or float(r.distance_m)>max_distance_m:return {"ok":false}
+		if not r.get("position") is Array or r.position.size()!=3:return {"ok":false}
+		var pos:Array=[]
+		for scalar in r.position:
+			if not _valid_number(scalar) or absf(float(scalar))>10000000.0:return {"ok":false}
+			pos.append(float(scalar))
+		seen[id]=true
+		rows.append({"id":id,"definition_id":r.definition_id,"status":r.status,"condition":int(r.condition),"distance_m":float(r.distance_m),"position":pos})
+	rows.sort_custom(func(a,b):return a.distance_m<b.distance_m if a.distance_m!=b.distance_m else str(a.id)<str(b.id))
+	return {"ok":true,"rows":rows}
 
 func clear_view()->void:
 	# Godot does not expose request cancellation. Keep ownership of the one
@@ -141,25 +210,23 @@ func _apply_state(node:MeshInstance3D,state:String)->void:
 	else:node.material_override=null
 
 func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
-	if _world==null or _authority==null:return {"ok":false}
+	if _source==null or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI or not is_finite(max_distance_m):return {"ok":false}
 	max_distance_m=clampf(max_distance_m,1,2000)
-	var candidates:Array=[]
-	for row in _authority.list_instances():
-		var dist:=float(_world.distance_m(lat,lon,float(row.lat),float(row.lon)))
-		if dist<=max_distance_m:candidates.append({"row":row,"distance":dist})
-	candidates.sort_custom(func(a,b):return a.distance<b.distance if a.distance!=b.distance else str(a.row.id)<str(b.row.id))
+	var limit:=clampi(max_visible,0,MAX_VISIBLE)
+	var result:=_validated_rows(_source.render_snapshot(lat,lon,max_distance_m,limit),limit,max_distance_m)
+	if not result.ok:
+		clear_view()
+		return {"ok":false,"reason":"invalid_building_view_snapshot"}
 	var wanted:Dictionary={}
 	var unresolved:=0
-	for i in mini(candidates.size(),clampi(max_visible,0,MAX_VISIBLE)):
-		var row:Dictionary=candidates[i].row
-		var d:Dictionary=_authority.definition(str(row.definition_id))
-		var asset_id:=str(d.id)+"_"+_role(row,d,float(candidates[i].distance))
+	for row in result.rows:
+		var d:Dictionary=_visual_defs[row.definition_id]
+		var asset_id:=str(d.id)+"_"+_role(row,d,row.distance_m)
 		var pack:=str(d.pack_file)
 		var key:=str(row.id)
 		var state:=_view_state(row,d)
 		wanted[key]=true
-		var xy:Array=_world.local_xy(float(row.lat),float(row.lon))
-		var pos:=Vector3(float(xy[0]),float(row.height_m)-float(_world.anchor_height),float(xy[1]))
+		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
 		# Existing current-signature mesh survives pack eviction; don't reload it.
 		if _visible_nodes.has(key) and str(_last.get(key,""))==asset_id:
 			_visible_nodes[key].position=pos
@@ -190,3 +257,17 @@ func view_snapshot()->Dictionary:
 		var n:MeshInstance3D=_visible_nodes[key]
 		meshes[key]={"mesh":str(_last[key]),"visual_state":str(_last_state[key]),"position":[n.position.x,n.position.y,n.position.z],"surface_count":n.mesh.get_surface_count()}
 	return {"meshes":meshes,"cached_packs":_cache.size(),"pending_packs":_pending_count(),"failed_packs":_failed.duplicate(true)}
+
+## Scene picking reads only rendered geometry and stable projection identities.
+## Bounds/Transform3D are value types; no Mesh, Node, or authority reference escapes.
+func inspection_candidates()->Array:
+	var out:Array=[]
+	var ids:Array=_visible_nodes.keys();ids.sort()
+	for id in ids:
+		var n:MeshInstance3D=_visible_nodes[id]
+		if not is_instance_valid(n) or n.is_queued_for_deletion() or not n.is_visible_in_tree() or n.mesh==null:continue
+		var mesh_name:String=_last.get(id,"")
+		var asset_id:=mesh_name.substr(0,10)
+		if not _visual_defs.has(asset_id):continue
+		out.append({"id":id,"asset":asset_id,"kind":"building","bounds":n.get_aabb(),"transform":n.global_transform})
+	return out

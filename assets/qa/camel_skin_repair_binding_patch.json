@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Camel_mobile.glb",
+  "old_mobile_sha256": "0c141ceffbbf10524f9ca8f12753f21d061f4fd33c45ee4b415786bd0a33745e",
+  "new_mobile_sha256": "6f02a078399bb6c7df59af0b7eeb149176b114b07042f1913af0933494ee7687",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Camel_HQ.glb",
+  "HQ_sha256": "67680dcba4d20a87a06aaef98c9cad556ca6cffe947d08e48193b8694138191c",
+  "source": "assets/blender/fauna/Camel_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "1c3d0bd4325d9a6a26e47e45fa99a7c33cfe96d860d51bf284fc682f5a2b6b37",
+  "affected_ids": [
+    "FAU-000020"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

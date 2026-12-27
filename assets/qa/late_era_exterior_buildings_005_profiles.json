@@ -1,0 +1,194 @@
+[
+  {
+    "id": "BLD-003796",
+    "name": "Climate adaptation planning institute",
+    "canonical_name": "Climate Adaptation Planning Institute — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      18836,
+      18848
+    ],
+    "canonical_excerpt": "#### `BLD-003796` — Climate Adaptation Planning Institute — Low-Resource Adaptation\n- **Sector / function:** Urban Planning & Housing Services; climate adaptation planning institute. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline masonry 6 t; timber 2 m³; instruments 0.3 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 645 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** settlement network and terrain access; scenario emphasis: **rural expansion**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** planners, inspectors, engineers; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** maps, survey tools, energy; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** urban services and plans; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `climate_adaptation_planning_institute` with construction/damage variants and near/mid/far LOD.",
+    "site": "settlement network and terrain access; scenario emphasis: **rural expansion**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing ecosystem repair center restores habitats; civic climate adaptation planning institute is an urban planning and policy research campus, not restoration machinery.",
+    "profile": [
+      "Climate adaptation planning institute",
+      "adaptation",
+      24,
+      17,
+      7,
+      "concrete",
+      "sage"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-003831",
+    "name": "Air quality monitoring station",
+    "canonical_name": "Air Quality Monitoring Station — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      19309,
+      19321
+    ],
+    "canonical_excerpt": "#### `BLD-003831` — Air Quality Monitoring Station — Low-Resource Adaptation\n- **Sector / function:** Environmental Conservation; air quality monitoring station. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline timber 3 m³; masonry 4 t; tools 0.4 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 510 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** appropriate ecological region; scenario emphasis: **forest**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** ecologists, rangers; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** seedlings, samples, water, energy; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** restoration services, monitoring data; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `air_quality_monitoring_station` with construction/damage variants and near/mid/far LOD.",
+    "site": "appropriate ecological region; scenario emphasis: **forest**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing volcanic hazard observatory and generic research station address different environments; dedicated civil air-quality observation kiosk exterior is distinct.",
+    "profile": [
+      "Air quality monitoring station",
+      "airquality",
+      12,
+      10,
+      5,
+      "whitewash",
+      "teal"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-003946",
+    "name": "Interplanetary transit terminal",
+    "canonical_name": "Interplanetary Transit Terminal — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      20858,
+      20870
+    ],
+    "canonical_excerpt": "#### `BLD-003946` — Interplanetary Transit Terminal — Low-Resource Adaptation\n- **Sector / function:** Space Settlement Infrastructure; interplanetary transit terminal. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline structural alloy 5 t; shielding 12 t; pressure systems 2 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 645 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** vacuum/atmosphere, radiation, orbital or terrain constraints; scenario emphasis: **low Earth orbit**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** space technicians, habitat operators; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** life support consumables, power, spare parts; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** space logistics, shelter or processing; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `interplanetary_transit_terminal` with construction/damage variants and near/mid/far LOD.",
+    "site": "vacuum/atmosphere, radiation, orbital or terrain constraints; scenario emphasis: **low Earth orbit**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing orbital cargo transfer and automated maritime terminal concern freight; fictional passenger transit terminal is a different civilian service, no technical hardware or operational design.",
+    "profile": [
+      "Interplanetary transit terminal",
+      "spacepassenger",
+      25,
+      20,
+      9,
+      "navy",
+      "silver"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-006756",
+    "name": "Advanced biomedical research hospital",
+    "canonical_name": "Advanced Biomedical Research Hospital — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      11692,
+      11701
+    ],
+    "canonical_excerpt": "### `BLD-006756` — Advanced Biomedical Research Hospital — Low-Resource\n- **Construction quantities:** 46.80 t reinforced concrete; 11.52 t structural steel; 2.88 t glass and insulation; 2.16 t machinery and fittings; construction labor **899 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** basic construction; relevant craft apprenticeship; local materials and site knowledge; clinical practice, sterilization; configuration dependency: local substitution and hand tools.\n- **Site suitability:** accessible sanitary settlement; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** water + medicines + electricity; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Service cycle (1 day):** consumes staff time + metered water/energy + supplies appropriate to advanced biomedical research hospital; provides measurable healthcare services capacity; records wastewater, worn consumables and service backlog. No material goods are created unless a separate validated fabrication recipe is attached.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `advanced_biomedical_research_hospital` mesh family, near/mid/far LOD, construction and damage states.",
+    "site": "accessible sanitary settlement; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing general hospital is medical service; biomedical research hospital combines dedicated research and clinical wings at a different campus scale and silhouette. Exterior only, no medical or research processes.",
+    "profile": [
+      "Advanced biomedical research hospital",
+      "biomed",
+      27,
+      22,
+      12,
+      "whitewash",
+      "lightglass"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-003896",
+    "name": "Planetary impact monitoring center",
+    "canonical_name": "Planetary Impact Monitoring Center — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      20184,
+      20196
+    ],
+    "canonical_excerpt": "#### `BLD-003896` — Planetary Impact Monitoring Center — Low-Resource Adaptation\n- **Sector / function:** Disaster Resilience; planetary impact monitoring center. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline reinforced masonry 10 t; metal 1 t; supplies; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 645 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** hazard-informed engineering and evacuation; scenario emphasis: **forest**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** rescuers, observers; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** emergency stock, power, sensors; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** early warnings and relief capacity; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `planetary_impact_monitoring_center` with construction/damage variants and near/mid/far LOD.",
+    "site": "hazard-informed engineering and evacuation; scenario emphasis: **forest**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing astronomical platform and volcanic observatory address distinct research tasks; dedicated fictional planetary hazard observation and coordination center is a distinct civic science campus visual only.",
+    "profile": [
+      "Planetary impact monitoring center",
+      "impact",
+      23,
+      19,
+      9,
+      "coolgray",
+      "orange"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-006116",
+    "name": "Arid climate research lodge",
+    "canonical_name": "Arid Climate Research Lodge — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      5228,
+      5237
+    ],
+    "canonical_excerpt": "### `BLD-006116` — Arid Climate Research Lodge — Low-Resource\n- **Construction quantities:** 6.48 m³ timber; 10.80 t masonry; 1.44 t roofing; 0.36 t equipment and fittings; construction labor **666 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** basic construction; relevant craft apprenticeship; local materials and site knowledge; desert adaptation, water conservation; configuration dependency: local substitution and hand tools.\n- **Site suitability:** arid stable terrain, protected water supply; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** water + local materials + energy; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Service cycle (1 day):** consumes staff time + metered water/energy + supplies appropriate to arid climate research lodge; provides measurable housing or services capacity; records wastewater, worn consumables and service backlog. No material goods are created unless a separate validated fabrication recipe is attached.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `arid_climate_research_lodge` mesh family, near/mid/far LOD, construction and damage states.",
+    "site": "arid stable terrain, protected water supply; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing permafrost research and rainforest field stations are in different biomes. Low-impact arid climate field research lodge is a distinct climate-specific facility.",
+    "profile": [
+      "Arid climate research lodge",
+      "aridlodge",
+      17,
+      15,
+      5,
+      "sand",
+      "teal"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-003761",
+    "name": "Public housing maintenance yard",
+    "canonical_name": "Public Housing Maintenance Yard — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      18367,
+      18379
+    ],
+    "canonical_excerpt": "#### `BLD-003761` — Public Housing Maintenance Yard — Low-Resource Adaptation\n- **Sector / function:** Urban Planning & Housing Services; public housing maintenance yard. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline masonry 6 t; timber 2 m³; instruments 0.3 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 330 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** settlement network and terrain access; scenario emphasis: **rural expansion**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** planners, inspectors, engineers; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** maps, survey tools, energy; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** urban services and plans; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `public_housing_maintenance_yard` with construction/damage variants and near/mid/far LOD.",
+    "site": "settlement network and terrain access; scenario emphasis: **rural expansion**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing general industrial maintenance and transit repair yards do not represent municipal housing maintenance; different material-courtyard and offices exterior.",
+    "profile": [
+      "Public housing maintenance yard",
+      "housingyard",
+      19,
+      16,
+      5,
+      "warmgray",
+      "yellow"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  },
+  {
+    "id": "BLD-003971",
+    "name": "Closed-loop biosphere laboratory",
+    "canonical_name": "Closed-Loop Biosphere Laboratory — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      21197,
+      21209
+    ],
+    "canonical_excerpt": "#### `BLD-003971` — Closed-Loop Biosphere Laboratory — Low-Resource Adaptation\n- **Sector / function:** Far-Future Experimental Infrastructure; closed-loop biosphere laboratory. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline advanced alloy 8 t; shielding 15 t; instruments 3 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 420 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** strict prerequisites and engineering validation; scenario emphasis: **orbital**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** specialist researchers, safety technicians; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** rare materials, power, coolant; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** experimental data, prototypes, waste heat; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `closed_loop_biosphere_laboratory` with construction/damage variants and near/mid/far LOD.",
+    "site": "strict prerequisites and engineering validation; scenario emphasis: **orbital**. Requires actual local suitability, access and hazard assessment.",
+    "visual": "Individually authored modern/advanced exterior landmark, independently placeable R0/R1/R2; ground-level pivot; no interior.",
+    "why_missing": "Existing BLD-001180 closed-loop research module is a generic modular space research asset. This fictional orbital biosphere laboratory is a separate large enclosed biosphere campus visual only, no habitat engineering or claimed operational capability.",
+    "profile": [
+      "Closed-loop biosphere laboratory",
+      "biosphere",
+      24,
+      20,
+      10,
+      "creamgray",
+      "sage"
+    ],
+    "safe_scope": "Exterior-only visual representation, no interior, operating mechanism, real engineering, gameplay or physical Android FPS claim."
+  }
+]

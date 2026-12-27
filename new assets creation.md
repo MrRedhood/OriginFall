@@ -1,6 +1,6 @@
 # New OriginFall assets
 
-**Latest verified production checkpoint (27 December 2026): 4,011 distinct checked primary assets.** Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Zero pending named entries. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
+**Latest verified production checkpoint (27 December 2026): 4,042 distinct checked primary assets.** Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Zero pending named entries. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
 
 **Repository:** `MrRedhood/OriginFall` (private)  
 **Branch:** `main`  
@@ -3094,7 +3094,7 @@ Canonically checked BLD-000038 already represented a 100 m packed-earth dirt roa
 
 ## Verified independently modeled juvenile age variants (not extra primary IDs)
 
-32 additional dedicated juvenile visual models, 23 wild and 9 domestic; see [age variant register](docs/assets/animal_age_variant_status.md). Base primary asset total remains 4,011; existing juvenile PAN primaries remain counted once. These age meshes are not additional species or LOD duplicates.
+32 additional dedicated juvenile visual models, 23 wild and 9 domestic; see [age variant register](docs/assets/animal_age_variant_status.md). Base primary asset total remains 4,042; existing juvenile PAN primaries remain counted once. These age meshes are not additional species or LOD duplicates.
 
 | Status | Age variant ID | Adult ID | Model | Runtime |
 |---|---|---|---|---|
@@ -3207,3 +3207,34 @@ Canonically checked BLD-000038 already represented a 100 m packed-earth dirt roa
 | ✅ | BLD-007181 | Metamaterial fabrication center | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
 | ✅ | BLD-002681 | Regional airport passenger terminal | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
 | ✅ | BLD-003286 | Cold chain food terminal | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | HUT-000032 | Front-load water-efficient washer | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000034 | Heat-pump clothes dryer | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000035 | Personal hygiene dispenser | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000046 | Touchless handwashing tap | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000053 | Electric dishwasher | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000072 | Leak detection sensor | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000078 | Smart water meter | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000135 | Household refrigerator | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000137 | Electric freezer | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | HUT-000140 | Smart home utility controller | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | FOD-000117 | Induction cooker | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | FOD-000119 | Microwave oven | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | FOD-000120 | Electric rice cooker | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | FOD-000121 | Food processor | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | FOD-000122 | Electric blender | [Verified civilian appliance exterior](docs/assets/civilian_utility_appliances_001_status.md) |
+| ✅ | BLD-002486 | Emergency dispatch center | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003176 | Maternity hospital | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-002591 | Bus terminal | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-006216 | River ferry terminal | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003026 | Boarding school | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003031 | Teacher training college | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003066 | Public library | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003096 | Interplanetary knowledge repository | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003796 | Climate adaptation planning institute | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003831 | Air quality monitoring station | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003946 | Interplanetary transit terminal | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-006756 | Advanced biomedical research hospital | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003896 | Planetary impact monitoring center | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-006116 | Arid climate research lodge | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003761 | Public housing maintenance yard | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |
+| ✅ | BLD-003971 | Closed-loop biosphere laboratory | [Verified civilian facility exterior](docs/assets/civic_late_exteriors_status.md) |

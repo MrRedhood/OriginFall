@@ -1,0 +1,37 @@
+{
+  "reconstruct_to": "JuvenileBoar_REALISTIC.blend",
+  "size": 18773092,
+  "sha256": "bdf66f3d8c2858f6c02ccbae9857ad3b90099ecfc3f1f108fce5685c432cc25b",
+  "parts": [
+    {
+      "path": "JuvenileBoar_REALISTIC.blend.part01",
+      "size": 3400000,
+      "sha256": "0e7920dc91b31b712fb546613798be1e504178b52788223c69012f0e459097b2"
+    },
+    {
+      "path": "JuvenileBoar_REALISTIC.blend.part02",
+      "size": 3400000,
+      "sha256": "9544ce81813dc61870927b0b5ce84401c7273d15b66115dd9fc5e63a9dc7a419"
+    },
+    {
+      "path": "JuvenileBoar_REALISTIC.blend.part03",
+      "size": 3400000,
+      "sha256": "667755f9f5e4f46955fa8f2052775ce34c403351662cca91264b86e3df50a1f0"
+    },
+    {
+      "path": "JuvenileBoar_REALISTIC.blend.part04",
+      "size": 3400000,
+      "sha256": "378f5ff0b2cff3a3929a881b19a3ae758affe3fdf1c8f5e57d9f84a9d3dd84c3"
+    },
+    {
+      "path": "JuvenileBoar_REALISTIC.blend.part05",
+      "size": 3400000,
+      "sha256": "71cc9e83047c64cfdced9a8516615a184f71de201b5d3122a8f2f75b8ea707ca"
+    },
+    {
+      "path": "JuvenileBoar_REALISTIC.blend.part06",
+      "size": 1773092,
+      "sha256": "20f5f74ec3311c329923a16b59b3edb9859e150db9d85f824325b5bda49c77a7"
+    }
+  ]
+}

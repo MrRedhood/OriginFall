@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Camel_SKIN_REPAIRED.blend",
+  "size": 3473506,
+  "sha256": "1c3d0bd4325d9a6a26e47e45fa99a7c33cfe96d860d51bf284fc682f5a2b6b37",
+  "parts": [
+    {
+      "path": "Camel_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "e6c3df387c14b2e7c8835ed94bea7704c23b168234fe83c180fc6fa719fb2edf"
+    },
+    {
+      "path": "Camel_SKIN_REPAIRED.blend.part02",
+      "size": 73506,
+      "sha256": "7821ae35efdceffa5dbc743dcd1a1d0b14b639ac4ddf6533cf3d5015f8e56897"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

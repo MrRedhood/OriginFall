@@ -4,7 +4,7 @@ const P=preload("res://game/scripts/asset_profiles.gd")
 const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
 func _initialize()->void:
 	var catalog=C.new();assert(catalog.valid,catalog.errors)
-	var profiles=P.new(catalog);var rows=profiles.reference_rows();assert(rows.size()==4043)
+	var profiles=P.new(catalog);var rows=profiles.reference_rows();assert(rows.size()==int(profiles.counts().primary_count)+int(profiles.counts().age_variant_count))
 	var tested:=0;var references:=0;var host_count:=0;var max_cache:=0
 	for group in ["WEA","PMC","PTE","PVT","PST"]:
 		var shard=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/asset_profiles/"+group+".json"));assert(shard.records is Dictionary)

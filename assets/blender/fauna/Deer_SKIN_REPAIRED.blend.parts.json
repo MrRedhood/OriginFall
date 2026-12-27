@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Deer_SKIN_REPAIRED.blend",
+  "size": 3652993,
+  "sha256": "70700ef13a9269299a2aef77d041981afee6c3b141eacc0b8364beedfed94091",
+  "parts": [
+    {
+      "path": "Deer_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "6bbb071f43dbeaca8837b1b72b76b399051c7f7316e39f54f2236b8f7d33cf87"
+    },
+    {
+      "path": "Deer_SKIN_REPAIRED.blend.part02",
+      "size": 252993,
+      "sha256": "1f34af0ef49ee2dadeefe4df154d5f78039a9efd361a341440f2db2fadc0595e"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

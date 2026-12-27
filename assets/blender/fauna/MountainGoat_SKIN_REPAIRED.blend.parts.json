@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "MountainGoat_SKIN_REPAIRED.blend",
+  "size": 4045034,
+  "sha256": "c4178b600eaedf2838e1091343caae3e1561abecff2641191612f8d69c8b1d60",
+  "parts": [
+    {
+      "path": "MountainGoat_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "eec1e95ac01d13a7858543daebccbaa544ea0c42cadeaf18a8ea0f2e718cd010"
+    },
+    {
+      "path": "MountainGoat_SKIN_REPAIRED.blend.part02",
+      "size": 645034,
+      "sha256": "f69a4d662c4b6bedeb31d5c82b205f873606d9c144abb305fc0220adc8fce258"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

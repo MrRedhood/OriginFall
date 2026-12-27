@@ -1,0 +1,48 @@
+{
+  "meshes": 80,
+  "rigs": 16,
+  "same_mesh_counts_and_rig_clip_names": true,
+  "reopened": true,
+  "textures": [
+    {
+      "name": "Terrestrial adult natural skin \u2014 mobile atlas_albedo",
+      "packed_sha256": "de9628ba6c77277b94a9cbe925e686f5379f1a58fe88745c16a066c10022aefd",
+      "input_sha256": "de9628ba6c77277b94a9cbe925e686f5379f1a58fe88745c16a066c10022aefd",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "node_references": 2
+    },
+    {
+      "name": "Terrestrial adult natural skin \u2014 mobile atlas_normal",
+      "packed_sha256": "4dd2c4828fe8406466fd922aefb13af05b5dcbb47b64e608ef9dc43aa3686fba",
+      "input_sha256": "4dd2c4828fe8406466fd922aefb13af05b5dcbb47b64e608ef9dc43aa3686fba",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "node_references": 2
+    },
+    {
+      "name": "Terrestrial adult natural skin \u2014 optional HQ atlas_albedo",
+      "packed_sha256": "5e03a717ca91eda68459e9fcdaffc808f5cc97e3bd41fdb3167a0d85ab498a1f",
+      "input_sha256": "5e03a717ca91eda68459e9fcdaffc808f5cc97e3bd41fdb3167a0d85ab498a1f",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "node_references": 2
+    },
+    {
+      "name": "Terrestrial adult natural skin \u2014 optional HQ atlas_normal",
+      "packed_sha256": "87abd86f215e6362a85fad395d0e97c846b147b13dfb09a60159d25a9dc566cc",
+      "input_sha256": "87abd86f215e6362a85fad395d0e97c846b147b13dfb09a60159d25a9dc566cc",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "node_references": 2
+    }
+  ]
+}

@@ -32,6 +32,18 @@
     "Refined_Metal_Stock_Material_Variants.png": {
       "repository_path": "assets/icons/Refined_Metal_Stock_Material_Variants.png",
       "sha256": "ae92e05b09a14db62d51e5edbb6678477d20ca8a6989d6d50b501b4e00ba31a0"
+    },
+    "civilian_utility_appliances_001_icons.png": {
+      "repository_path": "assets/icons/advanced/civilian_utility_appliances_001_icons.png",
+      "sha256": "c403507b4aaad45a2fb0f773db03ce74f1821d5230ee1f8e4da6ef1226592638"
+    },
+    "late_era_exterior_buildings_004.png": {
+      "repository_path": "assets/icons/buildings/late_era_exterior_buildings_004.png",
+      "sha256": "5ad56cdd51b52baa3083635a6b63d6b7f53fc9fe4d95d4803ce9ae3eacd073da"
+    },
+    "late_era_exterior_buildings_005.png": {
+      "repository_path": "assets/icons/buildings/late_era_exterior_buildings_005.png",
+      "sha256": "a7f6d9ce2193da705a77657074e4d1dc814360c4ce01c383616033aac3cad8ac"
     }
   },
   "assets": {
@@ -524,6 +536,316 @@
         128
       ],
       "asset_id": "APE-000049"
+    },
+    "HUT-000032": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000032"
+    },
+    "HUT-000034": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000034"
+    },
+    "HUT-000035": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000035"
+    },
+    "HUT-000046": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000046"
+    },
+    "HUT-000053": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000053"
+    },
+    "HUT-000072": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000072"
+    },
+    "HUT-000078": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000078"
+    },
+    "HUT-000135": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000135"
+    },
+    "HUT-000137": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000137"
+    },
+    "HUT-000140": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "HUT-000140"
+    },
+    "FOD-000117": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "FOD-000117"
+    },
+    "FOD-000119": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "FOD-000119"
+    },
+    "FOD-000120": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "FOD-000120"
+    },
+    "FOD-000121": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "FOD-000121"
+    },
+    "FOD-000122": {
+      "pack": "civilian_utility_appliances_001_icons.png",
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "FOD-000122"
+    },
+    "BLD-002486": {
+      "pack": "late_era_exterior_buildings_004.png",
+      "rect": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-002486"
+    },
+    "BLD-003176": {
+      "pack": "late_era_exterior_buildings_004.png",
+      "rect": [
+        160,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-003176"
+    },
+    "BLD-002591": {
+      "pack": "late_era_exterior_buildings_004.png",
+      "rect": [
+        320,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-002591"
+    },
+    "BLD-006216": {
+      "pack": "late_era_exterior_buildings_004.png",
+      "rect": [
+        480,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-006216"
+    },
+    "BLD-003026": {
+      "pack": "late_era_exterior_buildings_004.png",
+      "rect": [
+        0,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-003026"
+    },
+    "BLD-003031": {
+      "pack": "late_era_exterior_buildings_004.png",
+      "rect": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-003031"
+    },
+    "BLD-003066": {
+      "pack": "late_era_exterior_buildings_004.png",
+      "rect": [
+        320,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-003066"
+    },
+    "BLD-003096": {
+      "pack": "late_era_exterior_buildings_004.png",
+      "rect": [
+        480,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-003096"
+    },
+    "BLD-003796": {
+      "pack": "late_era_exterior_buildings_005.png",
+      "rect": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-003796"
+    },
+    "BLD-003831": {
+      "pack": "late_era_exterior_buildings_005.png",
+      "rect": [
+        160,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-003831"
+    },
+    "BLD-003946": {
+      "pack": "late_era_exterior_buildings_005.png",
+      "rect": [
+        320,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-003946"
+    },
+    "BLD-006756": {
+      "pack": "late_era_exterior_buildings_005.png",
+      "rect": [
+        480,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-006756"
+    },
+    "BLD-003896": {
+      "pack": "late_era_exterior_buildings_005.png",
+      "rect": [
+        0,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-003896"
+    },
+    "BLD-006116": {
+      "pack": "late_era_exterior_buildings_005.png",
+      "rect": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-006116"
+    },
+    "BLD-003761": {
+      "pack": "late_era_exterior_buildings_005.png",
+      "rect": [
+        320,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-003761"
+    },
+    "BLD-003971": {
+      "pack": "late_era_exterior_buildings_005.png",
+      "rect": [
+        480,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-003971"
     }
   },
   "resources": {

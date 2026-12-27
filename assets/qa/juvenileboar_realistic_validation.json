@@ -1,0 +1,109 @@
+{
+  "id": "PAN-000054",
+  "name": "Original wild-boar juvenile representative",
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "triangles": {
+    "MASTER": 361240,
+    "HQ": 7966,
+    "R0": 1418,
+    "R1": 438
+  },
+  "native_clips": [
+    "alert",
+    "alert_display",
+    "charge",
+    "death",
+    "drink",
+    "forage_step",
+    "hurt",
+    "idle",
+    "rest",
+    "rise",
+    "root_dig",
+    "root_soil",
+    "run",
+    "trot",
+    "walk"
+  ],
+  "source_reopened": {
+    "blender": "4.3.2",
+    "id_count": 1,
+    "meshes": 4,
+    "packed_images": 8,
+    "detail": {
+      "PAN-000054": {
+        "triangles": {
+          "MASTER": 361240,
+          "HQ": 7966,
+          "R0": 1418,
+          "R1": 438
+        },
+        "bones": 25,
+        "native_nla_tracks": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "root_soil",
+          "alert",
+          "drink",
+          "forage_step",
+          "rest",
+          "rise",
+          "root_dig",
+          "alert_display",
+          "charge",
+          "hurt",
+          "death"
+        ]
+      }
+    }
+  },
+  "native_pose_checks": 135,
+  "native_max_edge_stretch": 1.893775859556285,
+  "original_Godot_full_edge_audit": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 18,
+    "fallbacks": 4,
+    "near_over_2x_observations": 78,
+    "worst_near_edge_stretch_ratio": 3.01426016913379,
+    "failures": [
+      {
+        "action": "run",
+        "reason": "Stretch >2x sampled edge ratio: 3.01426016913379",
+        "species": "PAN-000054"
+      },
+      {
+        "action": "flee",
+        "reason": "Stretch >2x sampled edge ratio: 3.01426016913379",
+        "species": "PAN-000054"
+      },
+      {
+        "action": "drink",
+        "reason": "Stretch >2x sampled edge ratio: 2.04365053232187",
+        "species": "PAN-000054"
+      },
+      {
+        "action": "rest",
+        "reason": "Stretch >2x sampled edge ratio: 2.60618577869308",
+        "species": "PAN-000054"
+      },
+      {
+        "action": "attack",
+        "reason": "Stretch >2x sampled edge ratio: 2.89681821514402",
+        "species": "PAN-000054"
+      }
+    ]
+  },
+  "actual_revised_Godot_full_edge_audit": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 18,
+    "fallbacks": 4,
+    "near_over_2x_observations": 0,
+    "worst_near_edge_stretch_ratio": 1.71860942514218,
+    "failures": []
+  },
+  "visual_evidence": "Actual GLB roundtrip original/revised renders at matching camera scale. Genuinely re-sculpted juvenile silhouette (shorter muzzle, proportionate young trunk, compact forequarter, no adult tusks or crest), patterned bristle coat and normal bake; geometry and shape verified, not just recolor. Matched native track excursions and both skin tiers calibrated. City-scale game art; physical phone performance and close photorealism not claimed.",
+  "primary_count_delta": 0
+}

@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Giant_Panda_SKIN_REPAIRED.blend",
+  "size": 3785218,
+  "sha256": "297383b833e3ee780705f8d923edfbd4ea359831dccd68bdd78c5de719728fac",
+  "parts": [
+    {
+      "path": "Giant_Panda_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "313680b818dff9fa1695e92169dfa696fafff44ed60d0e301bf46752ff25bd15"
+    },
+    {
+      "path": "Giant_Panda_SKIN_REPAIRED.blend.part02",
+      "size": 385218,
+      "sha256": "24a242aafc5471edc5fe3740ae425ca43034330e055b05518db5f18da813ae2d"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}
