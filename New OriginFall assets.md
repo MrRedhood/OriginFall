@@ -504,3 +504,136 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 **Count policy:** No new total has been authorized for these additional building/utility/vehicle/electronic families. Retain the six approved category targets totaling 1,170; map ore types into 200 deposits and related tools into 550 equipment slots. Existing building/energy/lighting/water/vehicle/fauna art must be audited before new unique-model targets. Never count planned records, materials, recipes, cosmetic variants, LODs or host compositions as newly built primaries.
 
 **Delivery boundary:** This document update does not build new assets, connect simulation systems or change gameplay code. Existing art and documents remain intact. Only private `MrRedhood/OriginFall` `main` is authorized.
+
+
+## Curated additions from legacy OriginFall plans — gameplay-first asset candidates
+
+**Status: planned candidate requirements, NOT created or completed.** The following individually named **101** high-value asset concepts were selected by reviewing the original environment, building, mobility, research, resource, ecology, health and production plans. They are not 101 new models, and do not change the 1,170 approved target. **Before any modeling, crosswalk each concept to the existing 2,483 checked primary visuals and 10,000 drafted building IDs**; reuse an existing asset or represent the function through game data where appropriate. An asset is eligible for a new primary ID only if its appearance and gameplay justify unique geometry.
+
+**Legend:** `⬜` planned/review; only `completed assets.md` may receive `✅` after actual Blender+GLB visual QA. `Stone Age onward` means the core function can exist early, not that all later technologies or a modern building appear in that age. All visuals must respect exterior-only production and Android performance limits.
+
+### Legacy documents reviewed
+
+- [World and terrain](docs/production/environment_and_world_creation.md)
+- [Buildings manifest](docs/buildings/extended_catalog_manifest.md) and [building register](docs/buildings/catalog_register.md)
+- [Research facilities](docs/research/originfall_technology_research_buildings.md)
+- [Mobility blueprint](docs/transport/mobility/originfall_mobility_final_integration_blueprint_5490_facility_variants.md)
+- [Resource catalog](docs/resource_catalog.md) and [resource ecosystem](docs/resource_ecosystem.md)
+- [Husbandry](docs/ecology/husbandry/originfall_domestic_animals_husbandry_master_plan_004.md)
+- [Health, veterinary and crop protection](docs/health/originfall_health_veterinary_crop_protection_integration_007.md)
+- [Asset creation rules](docs/production/asset_creation_and_diversity.md) and [production playbook](docs/production/START_HERE.md)
+
+### All curated assets and exact gameplay value
+
+| # | Status | Proposed asset | Earliest sensible era | Gameplay purpose / reason to include |
+|---:|---|---|---|---|
+| 1 | ⬜ | Watershed outlet and stream junction | Stone Age onward | Defines water flow, settlement siting and irrigation routing |
+| 2 | ⬜ | River ford crossing | Stone Age onward | Allows foot, animal and cart crossing at safe low-water routes |
+| 3 | ⬜ | Floodplain embankment segment | Agricultural onward | Protects farmland and settlements with overtopping risk |
+| 4 | ⬜ | Coastal tidal inlet | Stone Age onward | Controls fishing access, ports and flood exposure |
+| 5 | ⬜ | Wetland reedbed habitat | Stone Age onward | Supports reeds, wildlife, water filtration and flood buffering |
+| 6 | ⬜ | Terraced hillside field | Agricultural onward | Converts slopes into cultivable land with erosion constraints |
+| 7 | ⬜ | Rockfall and landslide scar | Stone Age onward | Creates traversability hazards and repair/clearance jobs |
+| 8 | ⬜ | Geological survey outcrop | Stone Age onward | Provides visible clues to discover deposits before mining |
+| 9 | ⬜ | Communal seed store | Neolithic onward | Preserves seed stock for planting seasons and crop recovery |
+| 10 | ⬜ | Granary with pest-proof exterior | Agricultural onward | Stores grain and reduces spoilage and pest losses |
+| 11 | ⬜ | Irrigation diversion gate | Agricultural onward | Allocates river flow among fields and settlements |
+| 12 | ⬜ | Threshing and winnowing yard | Agricultural onward | Separates harvested grain from straw and chaff |
+| 13 | ⬜ | Orchard nursery | Agricultural onward | Produces saplings and supports perennial crop expansion |
+| 14 | ⬜ | Greenhouse exterior | Early modern onward | Extends crop seasons using controlled temperature and water |
+| 15 | ⬜ | Cold-chain distribution warehouse | Electrical onward | Keeps perishables usable during food transport |
+| 16 | ⬜ | Community food preservation house | Agricultural onward | Dries, smokes or ferments surplus food to prevent waste |
+| 17 | ⬜ | Rotational grazing paddock | Agricultural onward | Controls herd access to pasture and soil recovery |
+| 18 | ⬜ | Livestock watering station | Agricultural onward | Supplies animals without consuming fictitious water |
+| 19 | ⬜ | Milking and collection shelter | Agricultural onward | Produces milk only from eligible, fed and healthy animals |
+| 20 | ⬜ | Shearing and wool sorting yard | Agricultural onward | Harvests and sorts wool for textiles |
+| 21 | ⬜ | Animal quarantine enclosure | Agricultural onward | Reduces contact between sick and healthy herds |
+| 22 | ⬜ | Veterinary field clinic exterior | Early modern onward | Provides species-appropriate treatment and recovery capacity |
+| 23 | ⬜ | Beehive and apiary module | Agricultural onward | Supports pollination and honey/wax production |
+| 24 | ⬜ | Fish hatchery or managed pond | Industrial onward | Raises fish stock with water-quality and feed constraints |
+| 25 | ⬜ | Herbal care shelter | Stone Age onward | Offers early supportive care and herb preparation |
+| 26 | ⬜ | Public bath and washing point | Classical onward | Improves hygiene where clean water and fuel exist |
+| 27 | ⬜ | Village clinic exterior | Classical onward | Provides basic triage and staffed treatment |
+| 28 | ⬜ | General hospital exterior | Industrial onward | Provides beds, skilled care and medical supply demand |
+| 29 | ⬜ | Ambulance dispatch depot | Modern onward | Coordinates emergency transport and coverage |
+| 30 | ⬜ | Fire watch and response station | Classical onward | Detects fires and dispatches available responders |
+| 31 | ⬜ | Firefighting water cistern | Agricultural onward | Provides local extinguishing water independent of grid |
+| 32 | ⬜ | Public health laboratory exterior | Modern onward | Supports diagnostics and outbreak surveillance |
+| 33 | ⬜ | Clay extraction pit | Agricultural onward | Supplies pottery, adobe, bricks and tiles |
+| 34 | ⬜ | Brick drying and kiln yard | Bronze onward | Turns clay into durable masonry products using fuel |
+| 35 | ⬜ | Limestone quarry and lime kiln | Classical onward | Supplies lime mortar, plaster and later cement feedstock |
+| 36 | ⬜ | Cement clinker works | Industrial onward | Produces clinker from limestone and clay for cement |
+| 37 | ⬜ | Concrete batching yard | Industrial onward | Combines cement, aggregate and water into construction concrete |
+| 38 | ⬜ | Silica sand quarry | Classical onward | Provides glass-grade sand for glass production |
+| 39 | ⬜ | Glass furnace and annealing house | Classical onward | Turns suitable sand/fluxes into usable glass products |
+| 40 | ⬜ | Iron bloomery and charcoal yard | Iron Age onward | Smelts iron ore with charcoal into workable iron |
+| 41 | ⬜ | Blast furnace and steelworks exterior | Industrial onward | Produces high-volume iron and steel from ore and fuel |
+| 42 | ⬜ | Metal scrap sorting yard | Industrial onward | Routes recovered metal back into foundries and steelworks |
+| 43 | ⬜ | Lumber seasoning yard | Agricultural onward | Dries sawmill output before construction and carpentry |
+| 44 | ⬜ | Industrial maintenance workshop | Industrial onward | Repairs production equipment and prevents capacity loss |
+| 45 | ⬜ | Village water pump and hand well | Agricultural onward | Lifts accessible groundwater for drinking and farming |
+| 46 | ⬜ | Water treatment and distribution works | Industrial onward | Makes water safe to distribute and tracks throughput |
+| 47 | ⬜ | Sewer lift station | Industrial onward | Moves wastewater where gravity drainage is insufficient |
+| 48 | ⬜ | Wastewater treatment and sludge yard | Industrial onward | Processes sewage before discharge or reuse |
+| 49 | ⬜ | Stormwater retention basin | Agricultural onward | Stores peak runoff and reduces local flooding |
+| 50 | ⬜ | Grid substation and transformer yard | Electrical onward | Steps voltage and routes electricity to consumers |
+| 51 | ⬜ | Power-line pole and underground junction | Electrical onward | Connects consumers and supports repair/outage gameplay |
+| 52 | ⬜ | District battery and microgrid cabinet | Modern onward | Balances intermittent generation and local demand |
+| 53 | ⬜ | Biogas digester with generator | Industrial onward | Converts organic waste into fuel and electricity |
+| 54 | ⬜ | Solar farm inverter and maintenance kiosk | Modern onward | Connects photovoltaic panels to usable electrical supply |
+| 55 | ⬜ | Hydropower intake and penstock | Electrical onward | Delivers water head to turbines and manages flow |
+| 56 | ⬜ | Nuclear cooling and spent-fuel service exterior | Modern onward | Adds essential cooling and waste-management dependencies to nuclear power |
+| 57 | ⬜ | Household waste collection point | Agricultural onward | Aggregates household refuse for collection |
+| 58 | ⬜ | Refuse cart and sorting bay | Classical onward | Enables pre-motorized waste removal and separation |
+| 59 | ⬜ | Garbage truck loading and transfer depot | Modern onward | Connects road collection routes to treatment capacity |
+| 60 | ⬜ | Recycling and material recovery yard | Industrial onward | Sorts metal, glass, paper and plastics for reuse |
+| 61 | ⬜ | Composting and organics processing site | Agricultural onward | Converts organic waste into soil amendments |
+| 62 | ⬜ | Engineered landfill and leachate treatment exterior | Modern onward | Safely contains residual waste with monitored impacts |
+| 63 | ⬜ | Industrial hazardous-waste holding area | Industrial onward | Separates hazardous streams from ordinary municipal waste |
+| 64 | ⬜ | Pack-animal loading yard | Agricultural onward | Transfers freight to animal-drawn routes |
+| 65 | ⬜ | River ferry landing and mooring | Agricultural onward | Connects settlements across navigable water |
+| 66 | ⬜ | Fishing dock and catch landing | Agricultural onward | Unloads fish into processing and trade |
+| 67 | ⬜ | Shipbuilding and repair slipway | Classical onward | Builds and maintains boats and ships |
+| 68 | ⬜ | Roadside caravan rest station | Classical onward | Provides shelter, water and cargo security for trade |
+| 69 | ⬜ | Rail freight siding and loading platform | Industrial onward | Transfers bulk materials between factories and rail |
+| 70 | ⬜ | Bus stop and accessible shelter | Modern onward | Creates public transit access and service coverage |
+| 71 | ⬜ | Emergency service vehicle depot | Modern onward | Dispatches ambulances, fire engines and utility repair vehicles |
+| 72 | ⬜ | Intermodal freight transfer terminal | Modern onward | Transfers cargo between road, rail and waterways |
+| 73 | ⬜ | Electric fleet charging depot | Modern onward | Charges buses, delivery vehicles and sanitation fleets |
+| 74 | ⬜ | Council gathering shelter | Stone Age onward | Supports communal decisions and social organization |
+| 75 | ⬜ | Public market and barter stalls | Agricultural onward | Enables exchange, prices and local commerce |
+| 76 | ⬜ | Merchant warehouse and trading house | Classical onward | Stores traded goods and supports long-distance trade |
+| 77 | ⬜ | Public records and archive building | Classical onward | Preserves governance, property and research records |
+| 78 | ⬜ | Apprenticeship workshop | Stone Age onward | Transfers practical skills without anachronistic formal schools |
+| 79 | ⬜ | Schoolhouse with exterior yard | Classical onward | Provides foundational education to eligible citizens |
+| 80 | ⬜ | Technical college campus exterior | Industrial onward | Trains specialist industrial and engineering workers |
+| 81 | ⬜ | University research campus exterior | Medieval onward | Hosts advanced learning and organized research |
+| 82 | ⬜ | Mineral assay and geology lab exterior | Early modern onward | Improves survey certainty and ore valuation |
+| 83 | ⬜ | Public library exterior | Classical onward | Makes accumulated knowledge available to citizens |
+| 84 | ⬜ | Bank and trade-finance office exterior | Early modern onward | Supports lending, deposits and investment in commerce |
+| 85 | ⬜ | Telecommunications exchange and tower | Electrical onward | Supports long-distance communication and modern services |
+| 86 | ⬜ | Seasonal nomadic shelter | Stone Age onward | Supports mobile populations and temporary habitation |
+| 87 | ⬜ | Multi-family courtyard dwelling | Classical onward | Provides higher-density housing with shared services |
+| 88 | ⬜ | Worker housing row | Industrial onward | Houses industrial workforce near jobs |
+| 89 | ⬜ | Apartment block with service connections | Modern onward | Provides dense housing that consumes utilities |
+| 90 | ⬜ | Mixed-use commercial and residential tower | Modern onward | Combines jobs, shops and households with shared infrastructure |
+| 91 | ⬜ | High-rise emergency access and utility core exterior | Modern onward | Represents high-density fire, water and power requirements |
+| 92 | ⬜ | Advanced mega-skyscraper exterior | Advanced only | Houses large populations subject to capacity, transit and utility constraints |
+| 93 | ⬜ | District heating/cooling utility plant | Modern onward | Supplies climate control to dense districts |
+| 94 | ⬜ | Astronomical observation platform | Bronze onward | Supports calendars, navigation and observation |
+| 95 | ⬜ | Experimental forge and materials testing yard | Bronze onward | Supports alloy trials and metallurgical research |
+| 96 | ⬜ | Electrical engineering test house | Industrial onward | Supports electrical technology development |
+| 97 | ⬜ | Electronics research building exterior | Modern onward | Unlocks electronics and computing research |
+| 98 | ⬜ | Data center exterior with cooling plant | Digital onward | Provides compute capacity with power and cooling demand |
+| 99 | ⬜ | Quantum research facility exterior | Advanced only | Supports late-game quantum research after specialized prerequisites |
+| 100 | ⬜ | Robotics maintenance and automation depot | Digital onward | Supports automated fleets and industrial robots |
+| 101 | ⬜ | Advanced materials research plant exterior | Advanced only | Enables new alloys/composites through research and rare inputs |
+
+### Review and production gate
+
+1. Every proposed item above is **a concept**, not proof of a missing mesh. Match it to existing primary IDs, family modules and canonical building/resource records first; do not fabricate IDs.
+2. When an item is a network segment, terrain feature or system abstraction, prefer procedural tiles, instancing, simulation data or shared geometry over individual complex models.
+3. Every accepted model needs an exterior silhouette, actual game interaction, correct technology unlock, supporting production chain, input/output/utility/transport dependencies, Blender source, mobile GLB and evidence.
+4. A proposed item that is already represented in the existing asset catalog should be marked as **reuse existing**, not produced twice. If a mechanic is unsupported, keep the candidate planned until the simulation dependency is defined.
+5. These additions span multiple categories, including buildings, water, energy, lighting, mobility, flora, fauna, infrastructure and tools. **Do not add their count to the 1,170 target** without explicit user approval; do not modify `completed assets.md` merely for planning.
+6. Source documents are planning references and may include superseded assumptions. Follow the latest canon, exterior-only and Android baseline requirements. No game implementation is authorized by this document edit.
