@@ -1,0 +1,1573 @@
+{
+  "pack": "Canopy Platform Dwellings 127",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001261",
+      "name": "Temperate Deciduous Canopy Platform Dwelling",
+      "geometry_signature": "Offset tiled gable and small canopy",
+      "material": "shared canopy platform dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001261 Temperate Deciduous Canopy Platform Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001261_MASTER",
+          "triangles": 904,
+          "vertices": 1792
+        },
+        "R0": {
+          "object": "BLD-001261_R0",
+          "triangles": 904,
+          "vertices": 1792
+        },
+        "R1": {
+          "object": "BLD-001261_R1",
+          "triangles": 636,
+          "vertices": 1272
+        },
+        "R2": {
+          "object": "BLD-001261_R2",
+          "triangles": 200,
+          "vertices": 400
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001261_frame",
+          "triangles": 696
+        },
+        "damaged": {
+          "object": "BLD-001261_damaged",
+          "triangles": 608
+        },
+        "ruined": {
+          "object": "BLD-001261_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 904,
+          "vertices": 1792,
+          "materials": 1,
+          "min_meters": [
+            -4.070000171661377,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            4.070000171661377,
+            7.230983734130859,
+            3.2799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "790ddf83f5e7e7b3e87ae81d88dc83b204e8cb0db492e254eb15e7553a2e9e3a"
+        },
+        "R1": {
+          "triangles": 636,
+          "vertices": 1272,
+          "materials": 1,
+          "min_meters": [
+            -4.070000171661377,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            4.070000171661377,
+            7.224052906036377,
+            3.2799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "75305d3275982225c735f405302100de4fe37fc839d9bbf4899396a134d0c424"
+        },
+        "R2": {
+          "triangles": 200,
+          "vertices": 400,
+          "materials": 1,
+          "min_meters": [
+            -4.059999942779541,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            4.059999942779541,
+            7.240744113922119,
+            3.2750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42cca016ddaf3aeeefd484e3664d3de911ae64b7d04bacfc0609c413b9e6089d"
+        },
+        "frame": {
+          "triangles": 696,
+          "vertices": 1380,
+          "materials": 1,
+          "min_meters": [
+            -4.070000171661377,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            4.070000171661377,
+            5.641218662261963,
+            3.2799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "155770722577bc2bd32b50d735ba60668bed80ac14e77e3c43e7dccfa91462bc"
+        },
+        "damaged": {
+          "triangles": 608,
+          "vertices": 1218,
+          "materials": 1,
+          "min_meters": [
+            -4.070000171661377,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            4.070000171661377,
+            7.1299943923950195,
+            3.2799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8ca3d2cab8a78ad3e4e24b237d697932b7251a39c1495e7653e03de4720e3ee8"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -3.3805999755859375,
+            0.0,
+            -2.6700000762939453
+          ],
+          "max_meters": [
+            3.3805999755859375,
+            0.9279999732971191,
+            2.6700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf86f75e956416f952057375070a080066c0b7e2d485ad290f657b6f90624fc0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001262",
+      "name": "Boreal Conifer Canopy Platform Dwelling",
+      "geometry_signature": "Narrow alpine ridge and left ladder",
+      "material": "shared canopy platform dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001262 Boreal Conifer Canopy Platform Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001262_MASTER",
+          "triangles": 862,
+          "vertices": 1708
+        },
+        "R0": {
+          "object": "BLD-001262_R0",
+          "triangles": 862,
+          "vertices": 1708
+        },
+        "R1": {
+          "object": "BLD-001262_R1",
+          "triangles": 648,
+          "vertices": 1296
+        },
+        "R2": {
+          "object": "BLD-001262_R2",
+          "triangles": 176,
+          "vertices": 352
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001262_frame",
+          "triangles": 696
+        },
+        "damaged": {
+          "object": "BLD-001262_damaged",
+          "triangles": 620
+        },
+        "ruined": {
+          "object": "BLD-001262_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 862,
+          "vertices": 1708,
+          "materials": 1,
+          "min_meters": [
+            -3.109999895095825,
+            0.0,
+            -3.424999952316284
+          ],
+          "max_meters": [
+            3.109999895095825,
+            9.369999885559082,
+            3.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6131306e77612dacef9dc27c177ebde8a3b469b75e4a980ed3cd26a3ecb996b4"
+        },
+        "R1": {
+          "triangles": 648,
+          "vertices": 1296,
+          "materials": 1,
+          "min_meters": [
+            -3.109999895095825,
+            0.0,
+            -3.424999952316284
+          ],
+          "max_meters": [
+            3.109999895095825,
+            9.369999885559082,
+            3.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64f682cb3c0ada4d172be916c36c7acdcfe338ae0459a4cf3d0c0a944ade0fe7"
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 352,
+          "materials": 1,
+          "min_meters": [
+            -3.0999999046325684,
+            0.0,
+            -3.424999952316284
+          ],
+          "max_meters": [
+            3.0999999046325684,
+            9.3149995803833,
+            3.575000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2134235e82fe969c2b6a6e51e9ecb7fa4c6c18434d66130b80ecc2f6d03512a9"
+        },
+        "frame": {
+          "triangles": 696,
+          "vertices": 1380,
+          "materials": 1,
+          "min_meters": [
+            -3.109999895095825,
+            0.0,
+            -3.424999952316284
+          ],
+          "max_meters": [
+            3.109999895095825,
+            6.391218662261963,
+            3.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "25fb6f90a86031889f3a4cd33088dc55a828df3a22f269780203435d4f41e6bf"
+        },
+        "damaged": {
+          "triangles": 620,
+          "vertices": 1242,
+          "materials": 1,
+          "min_meters": [
+            -3.109999895095825,
+            0.0,
+            -3.424999952316284
+          ],
+          "max_meters": [
+            3.109999895095825,
+            9.369999885559082,
+            3.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b59ae9f4bc517e02c0face917d169a0b63993e83d0a2f66bb3226c455a0901c8"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -2.6510000228881836,
+            0.0,
+            -2.8980000019073486
+          ],
+          "max_meters": [
+            2.6510000228881836,
+            1.1165000200271606,
+            2.8980000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4893c9b9f7df64aaf7bf58502cb317617868bdc2eb00a7dd025c75d04515499f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001263",
+      "name": "Tropical Rainforest Canopy Platform Dwelling",
+      "geometry_signature": "High thatch hip with broad west walk",
+      "material": "shared canopy platform dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001263 Tropical Rainforest Canopy Platform Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001263_MASTER",
+          "triangles": 944,
+          "vertices": 1874
+        },
+        "R0": {
+          "object": "BLD-001263_R0",
+          "triangles": 944,
+          "vertices": 1874
+        },
+        "R1": {
+          "object": "BLD-001263_R1",
+          "triangles": 604,
+          "vertices": 1210
+        },
+        "R2": {
+          "object": "BLD-001263_R2",
+          "triangles": 144,
+          "vertices": 290
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001263_frame",
+          "triangles": 708
+        },
+        "damaged": {
+          "object": "BLD-001263_damaged",
+          "triangles": 587
+        },
+        "ruined": {
+          "object": "BLD-001263_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 944,
+          "vertices": 1874,
+          "materials": 1,
+          "min_meters": [
+            -3.984999895095825,
+            0.0,
+            -3.174999952316284
+          ],
+          "max_meters": [
+            3.984999895095825,
+            8.413786888122559,
+            3.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1fc3a50648b462b06cd5b315c7406dbb5871b667034f83c92b1a01c7ccbde2ba"
+        },
+        "R1": {
+          "triangles": 604,
+          "vertices": 1210,
+          "materials": 1,
+          "min_meters": [
+            -3.984999895095825,
+            0.0,
+            -3.174999952316284
+          ],
+          "max_meters": [
+            3.984999895095825,
+            8.411930084228516,
+            3.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "097e0cdb488b3e4f31b51b203bf9ac9ef8ff625ddf053f56c0b65102539ead2f"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -3.9749999046325684,
+            0.0,
+            -3.174999952316284
+          ],
+          "max_meters": [
+            3.9749999046325684,
+            8.41141128540039,
+            3.325000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ae11323989817c4eb2fff16593b81d02e0fa9148110a1109dcb228da768fde7d"
+        },
+        "frame": {
+          "triangles": 708,
+          "vertices": 1404,
+          "materials": 1,
+          "min_meters": [
+            -3.984999895095825,
+            0.0,
+            -3.174999952316284
+          ],
+          "max_meters": [
+            3.984999895095825,
+            6.741218566894531,
+            3.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e212152cd1a2f3c406b97f2ef9c25850a77abdf6805acf06cd4173c82f692df3"
+        },
+        "damaged": {
+          "triangles": 587,
+          "vertices": 1175,
+          "materials": 1,
+          "min_meters": [
+            -3.984999895095825,
+            0.0,
+            -3.174999952316284
+          ],
+          "max_meters": [
+            3.984999895095825,
+            8.41141128540039,
+            3.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4aa39c3822dc658d95854dffafc1b0023cdea1e9f1346e377462ac9ac60f78a8"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -3.315999984741211,
+            0.0,
+            -2.7079999446868896
+          ],
+          "max_meters": [
+            3.315999984741211,
+            1.2615000009536743,
+            2.7079999446868896
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "747d18b8e768bbdf91775b01a2861f1d27d21fcfcb29e730726f149743270e82"
+        }
+      }
+    },
+    {
+      "id": "BLD-001264",
+      "name": "Monsoon Forest Canopy Platform Dwelling",
+      "geometry_signature": "Tiled full veranda and center access",
+      "material": "shared canopy platform dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001264 Monsoon Forest Canopy Platform Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001264_MASTER",
+          "triangles": 836,
+          "vertices": 1658
+        },
+        "R0": {
+          "object": "BLD-001264_R0",
+          "triangles": 836,
+          "vertices": 1658
+        },
+        "R1": {
+          "object": "BLD-001264_R1",
+          "triangles": 616,
+          "vertices": 1234
+        },
+        "R2": {
+          "object": "BLD-001264_R2",
+          "triangles": 180,
+          "vertices": 362
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001264_frame",
+          "triangles": 708
+        },
+        "damaged": {
+          "object": "BLD-001264_damaged",
+          "triangles": 599
+        },
+        "ruined": {
+          "object": "BLD-001264_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 836,
+          "vertices": 1658,
+          "materials": 1,
+          "min_meters": [
+            -4.159999847412109,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            4.159999847412109,
+            7.91489839553833,
+            3.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c91960551ef964590ce96c24c018542b85cc21cbe760c0fafae13a0ac3b1a9ad"
+        },
+        "R1": {
+          "triangles": 616,
+          "vertices": 1234,
+          "materials": 1,
+          "min_meters": [
+            -4.159999847412109,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            4.159999847412109,
+            7.91489839553833,
+            3.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa62a1b2c47dc61e0fd0863b7ad6d3d968d92e38b776ca2b6f7399f0c0027a93"
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 362,
+          "materials": 1,
+          "min_meters": [
+            -4.150000095367432,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            4.150000095367432,
+            7.911861896514893,
+            3.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e915dcde8ad0e581993777cd3c3c9582f7c2c0713a73b76e81789706701388c"
+        },
+        "frame": {
+          "triangles": 708,
+          "vertices": 1404,
+          "materials": 1,
+          "min_meters": [
+            -4.159999847412109,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            4.159999847412109,
+            6.0912184715271,
+            3.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4aad5adfef08f808fbc31bcb2bdd2b31c0e38fdfa72bd190b76ccfb548d47b4b"
+        },
+        "damaged": {
+          "triangles": 599,
+          "vertices": 1199,
+          "materials": 1,
+          "min_meters": [
+            -4.159999847412109,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            4.159999847412109,
+            7.911861896514893,
+            3.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "90f2d98ab0fbe438f508cb0e3613edc3f46073102074d1cb1789ed7f6e08c51b"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -3.4489998817443848,
+            0.0,
+            -2.746000051498413
+          ],
+          "max_meters": [
+            3.4489998817443848,
+            1.0295000076293945,
+            2.746000051498413
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4182f1d64b4773a45a939cc8efd6bd211117afa1d6ac4256dbebdf748ab43a05"
+        }
+      }
+    },
+    {
+      "id": "BLD-001265",
+      "name": "Bamboo Grove Canopy Platform Dwelling",
+      "geometry_signature": "Short reed gable and east walk",
+      "material": "shared canopy platform dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001265 Bamboo Grove Canopy Platform Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001265_MASTER",
+          "triangles": 976,
+          "vertices": 1936
+        },
+        "R0": {
+          "object": "BLD-001265_R0",
+          "triangles": 976,
+          "vertices": 1936
+        },
+        "R1": {
+          "object": "BLD-001265_R1",
+          "triangles": 588,
+          "vertices": 1176
+        },
+        "R2": {
+          "object": "BLD-001265_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001265_frame",
+          "triangles": 660
+        },
+        "damaged": {
+          "object": "BLD-001265_damaged",
+          "triangles": 560
+        },
+        "ruined": {
+          "object": "BLD-001265_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 976,
+          "vertices": 1936,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.924999952316284
+          ],
+          "max_meters": [
+            3.609999895095825,
+            6.730983734130859,
+            3.0799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "13478eba5590fe443c115a38b0970d17daec26dc2bd1b97dc3cc4d2fe7668a95"
+        },
+        "R1": {
+          "triangles": 588,
+          "vertices": 1176,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.924999952316284
+          ],
+          "max_meters": [
+            3.609999895095825,
+            6.724052906036377,
+            3.0799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b9a303f1bc0d95a9f62ef382aeabc0b96154f52359812b909aa30501db366281"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -3.5999999046325684,
+            0.0,
+            -2.924999952316284
+          ],
+          "max_meters": [
+            3.5999999046325684,
+            6.740744113922119,
+            3.075000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "834698f889dda4ada0b611465c0e150d59703cbae4274c0bb7425fa91b658922"
+        },
+        "frame": {
+          "triangles": 660,
+          "vertices": 1308,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.924999952316284
+          ],
+          "max_meters": [
+            3.609999895095825,
+            5.391218662261963,
+            3.0799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0fa00251c98c135f7898ea6748c727864a2d94bced950fdc1ca646ee5e6e02c2"
+        },
+        "damaged": {
+          "triangles": 560,
+          "vertices": 1122,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.924999952316284
+          ],
+          "max_meters": [
+            3.609999895095825,
+            6.6299943923950195,
+            3.0799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b20851cda64e8ef6775b26fda52cb7b328782e53d311214de98d60b0c4677da9"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -3.0309998989105225,
+            0.0,
+            -2.5179998874664307
+          ],
+          "max_meters": [
+            3.0309998989105225,
+            0.8845000267028809,
+            2.5179998874664307
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "90f11c8e8227196cc4eab5d4d80dc526495b0f9ae0524c25ff1be5808d050d98"
+        }
+      }
+    },
+    {
+      "id": "BLD-001266",
+      "name": "Cloud Forest Canopy Platform Dwelling",
+      "geometry_signature": "High compact hip and west landing",
+      "material": "shared canopy platform dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001266 Cloud Forest Canopy Platform Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001266_MASTER",
+          "triangles": 956,
+          "vertices": 1898
+        },
+        "R0": {
+          "object": "BLD-001266_R0",
+          "triangles": 956,
+          "vertices": 1898
+        },
+        "R1": {
+          "object": "BLD-001266_R1",
+          "triangles": 616,
+          "vertices": 1234
+        },
+        "R2": {
+          "object": "BLD-001266_R2",
+          "triangles": 144,
+          "vertices": 290
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001266_frame",
+          "triangles": 720
+        },
+        "damaged": {
+          "object": "BLD-001266_damaged",
+          "triangles": 599
+        },
+        "ruined": {
+          "object": "BLD-001266_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 956,
+          "vertices": 1898,
+          "materials": 1,
+          "min_meters": [
+            -3.384999990463257,
+            0.0,
+            -3.2750000953674316
+          ],
+          "max_meters": [
+            3.384999990463257,
+            8.964325904846191,
+            3.430000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b5fd95aa87d8db020107a894f617b6bb8bf0fda9bca34d2f023a302fefd490c"
+        },
+        "R1": {
+          "triangles": 616,
+          "vertices": 1234,
+          "materials": 1,
+          "min_meters": [
+            -3.384999990463257,
+            0.0,
+            -3.2750000953674316
+          ],
+          "max_meters": [
+            3.384999990463257,
+            8.962112426757812,
+            3.430000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f724bbc1f23fe6edd9944d6c503599278a27edf8da6a92891d264556c5d65904"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -3.375,
+            0.0,
+            -3.2750000953674316
+          ],
+          "max_meters": [
+            3.375,
+            8.949999809265137,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1bf3a19a7ba238ca3eaf72a37ce6d69bf9e19b47b4a00fc60966b326d3981c26"
+        },
+        "frame": {
+          "triangles": 720,
+          "vertices": 1428,
+          "materials": 1,
+          "min_meters": [
+            -3.384999990463257,
+            0.0,
+            -3.2750000953674316
+          ],
+          "max_meters": [
+            3.384999990463257,
+            7.241218566894531,
+            3.430000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f8c1667dd58549c883ff656abf644c3aa0b9c19780fc3407cb39b41e767e2902"
+        },
+        "damaged": {
+          "triangles": 599,
+          "vertices": 1199,
+          "materials": 1,
+          "min_meters": [
+            -3.384999990463257,
+            0.0,
+            -3.2750000953674316
+          ],
+          "max_meters": [
+            3.384999990463257,
+            8.949999809265137,
+            3.430000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ebe938a5c1af600b0922d8db0aa9bbcbf77cdbeb17870244f8382694b2075f23"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -2.859999895095825,
+            0.0,
+            -2.7839999198913574
+          ],
+          "max_meters": [
+            2.859999895095825,
+            1.3194999694824219,
+            2.7839999198913574
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "72e6af14ad7288d5316d291087fb27d6bc99f321b47ef17dea871998dcd2d5dc"
+        }
+      }
+    },
+    {
+      "id": "BLD-001267",
+      "name": "Dry Woodland Canopy Platform Dwelling",
+      "geometry_signature": "Low earth walls and long shade roof",
+      "material": "shared canopy platform dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001267 Dry Woodland Canopy Platform Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001267_MASTER",
+          "triangles": 746,
+          "vertices": 1478
+        },
+        "R0": {
+          "object": "BLD-001267_R0",
+          "triangles": 746,
+          "vertices": 1478
+        },
+        "R1": {
+          "object": "BLD-001267_R1",
+          "triangles": 580,
+          "vertices": 1162
+        },
+        "R2": {
+          "object": "BLD-001267_R2",
+          "triangles": 180,
+          "vertices": 362
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001267_frame",
+          "triangles": 672
+        },
+        "damaged": {
+          "object": "BLD-001267_damaged",
+          "triangles": 563
+        },
+        "ruined": {
+          "object": "BLD-001267_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1478,
+          "materials": 1,
+          "min_meters": [
+            -4.309999942779541,
+            0.0,
+            -2.950000047683716
+          ],
+          "max_meters": [
+            4.309999942779541,
+            6.109409332275391,
+            3.1050000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8d0005856d0cbd66a64d4279eca8a46279f30e8f07267be54b4b4984b9e132a"
+        },
+        "R1": {
+          "triangles": 580,
+          "vertices": 1162,
+          "materials": 1,
+          "min_meters": [
+            -4.309999942779541,
+            0.0,
+            -2.950000047683716
+          ],
+          "max_meters": [
+            4.309999942779541,
+            6.109409332275391,
+            3.1050000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8054d6ce9500204a03facbecebb91d1703bab54f56579cd8512d0a3670819dcc"
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 362,
+          "materials": 1,
+          "min_meters": [
+            -4.300000190734863,
+            0.0,
+            -2.950000047683716
+          ],
+          "max_meters": [
+            4.300000190734863,
+            6.104318141937256,
+            3.0999999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "560d68e0dcdae2ef8ca3a86efa9288bbd1e048e9442c6fa5b16249294279f330"
+        },
+        "frame": {
+          "triangles": 672,
+          "vertices": 1332,
+          "materials": 1,
+          "min_meters": [
+            -4.309999942779541,
+            0.0,
+            -2.950000047683716
+          ],
+          "max_meters": [
+            4.309999942779541,
+            5.141218662261963,
+            3.1050000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "177065412ab593c85ca17bbc0aee742716580e9aba236d0ac8277845069b40ec"
+        },
+        "damaged": {
+          "triangles": 563,
+          "vertices": 1127,
+          "materials": 1,
+          "min_meters": [
+            -4.309999942779541,
+            0.0,
+            -2.950000047683716
+          ],
+          "max_meters": [
+            4.309999942779541,
+            6.104318141937256,
+            3.1050000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cbc554da725595db86ffad1689ba519307e2e767f89743a9b6d52c01c25bea6a"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -3.562999963760376,
+            0.0,
+            -2.5369999408721924
+          ],
+          "max_meters": [
+            3.562999963760376,
+            0.8119999766349792,
+            2.5369999408721924
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a57a81e70389221bf73dd1fbd839d60b2d7648e094de8cabbd0fa8ddabc1494"
+        }
+      }
+    },
+    {
+      "id": "BLD-001268",
+      "name": "Flooded Forest Canopy Platform Dwelling",
+      "geometry_signature": "Tall deep pile hall with axial ladder",
+      "material": "shared canopy platform dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001268 Flooded Forest Canopy Platform Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001268_MASTER",
+          "triangles": 1048,
+          "vertices": 2080
+        },
+        "R0": {
+          "object": "BLD-001268_R0",
+          "triangles": 1048,
+          "vertices": 2080
+        },
+        "R1": {
+          "object": "BLD-001268_R1",
+          "triangles": 660,
+          "vertices": 1320
+        },
+        "R2": {
+          "object": "BLD-001268_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001268_frame",
+          "triangles": 732
+        },
+        "damaged": {
+          "object": "BLD-001268_damaged",
+          "triangles": 632
+        },
+        "ruined": {
+          "object": "BLD-001268_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1048,
+          "vertices": 2080,
+          "materials": 1,
+          "min_meters": [
+            -3.5850000381469727,
+            0.0,
+            -3.625
+          ],
+          "max_meters": [
+            3.5850000381469727,
+            9.73098373413086,
+            3.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "035cd88c87a251dbd75bbdc1d33a7cd27e8cb14c74b5d33b648561b9ad77a697"
+        },
+        "R1": {
+          "triangles": 660,
+          "vertices": 1320,
+          "materials": 1,
+          "min_meters": [
+            -3.5850000381469727,
+            0.0,
+            -3.625
+          ],
+          "max_meters": [
+            3.5850000381469727,
+            9.724052429199219,
+            3.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7482af15d9b62e2b78cf35f2df0f5d2c15af0f3a5555e63374e63ea5415136a8"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -3.575000047683716,
+            0.0,
+            -3.625
+          ],
+          "max_meters": [
+            3.575000047683716,
+            9.740743637084961,
+            3.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9175614f3ddc1d9faf9c6ff660b214bfc6a69ad84c0518c0b7ec617d97647c3f"
+        },
+        "frame": {
+          "triangles": 732,
+          "vertices": 1452,
+          "materials": 1,
+          "min_meters": [
+            -3.5850000381469727,
+            0.0,
+            -3.625
+          ],
+          "max_meters": [
+            3.5850000381469727,
+            7.5912184715271,
+            3.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc7181ceae721c9419e90ce5b93ce4cb0d373368a7308962c07dcbea39853b1f"
+        },
+        "damaged": {
+          "triangles": 632,
+          "vertices": 1266,
+          "materials": 1,
+          "min_meters": [
+            -3.5850000381469727,
+            0.0,
+            -3.625
+          ],
+          "max_meters": [
+            3.5850000381469727,
+            9.629995346069336,
+            3.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b801d0ae48c3f45321b4117df5c2410e50959639013fc5ea4573a49832da78c"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -3.01200008392334,
+            0.0,
+            -3.049999952316284
+          ],
+          "max_meters": [
+            3.01200008392334,
+            1.4789999723434448,
+            3.049999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4d7c15c02051fa98b333130a5b308791caff4307fec7e75039fbe996e484c1d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001269",
+      "name": "Mountain Forest Canopy Platform Dwelling",
+      "geometry_signature": "Stone piers under steep tile roof",
+      "material": "shared canopy platform dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001269 Mountain Forest Canopy Platform Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001269_MASTER",
+          "triangles": 892,
+          "vertices": 1768
+        },
+        "R0": {
+          "object": "BLD-001269_R0",
+          "triangles": 892,
+          "vertices": 1768
+        },
+        "R1": {
+          "object": "BLD-001269_R1",
+          "triangles": 624,
+          "vertices": 1248
+        },
+        "R2": {
+          "object": "BLD-001269_R2",
+          "triangles": 176,
+          "vertices": 352
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001269_frame",
+          "triangles": 672
+        },
+        "damaged": {
+          "object": "BLD-001269_damaged",
+          "triangles": 596
+        },
+        "ruined": {
+          "object": "BLD-001269_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 892,
+          "vertices": 1768,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -3.375
+          ],
+          "max_meters": [
+            3.609999895095825,
+            8.819999694824219,
+            3.5299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df38e2e3d490c3c04139b37f5a2797db7f7b89014e63344b4299035caec3f679"
+        },
+        "R1": {
+          "triangles": 624,
+          "vertices": 1248,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -3.375
+          ],
+          "max_meters": [
+            3.609999895095825,
+            8.819999694824219,
+            3.5299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06f7035e7b2fb6fa836e39335edd24aa263410f18782275f0c701b4f9288a04d"
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 352,
+          "materials": 1,
+          "min_meters": [
+            -3.5999999046325684,
+            0.0,
+            -3.375
+          ],
+          "max_meters": [
+            3.5999999046325684,
+            8.765000343322754,
+            3.5250000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f902a2a8535e1b50f5fe57a0accd77cac037cf5e99a4ea40d1d0b258997367dc"
+        },
+        "frame": {
+          "triangles": 672,
+          "vertices": 1332,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -3.375
+          ],
+          "max_meters": [
+            3.609999895095825,
+            5.991218566894531,
+            3.5299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5808c1c900b4899e924c130af214b143671bdf28431f6467e5a2fb5d5f0ffbbb"
+        },
+        "damaged": {
+          "triangles": 596,
+          "vertices": 1194,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -3.375
+          ],
+          "max_meters": [
+            3.609999895095825,
+            8.819999694824219,
+            3.5299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6343baa889e05a0c2c7f082334a5c70cc78bf0c61bcf9edc70347fab596ee1b4"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -3.0309998989105225,
+            0.0,
+            -2.859999895095825
+          ],
+          "max_meters": [
+            3.0309998989105225,
+            0.9860000014305115,
+            2.859999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fd9fd39032c5b7b44ac3ad6cf2ac69eb45e1c8d0fd55a8b42b7c10f86c5d38f6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001270",
+      "name": "Fire-Adapted Woodland Canopy Platform Dwelling",
+      "geometry_signature": "Masonry hip and right-hand entry",
+      "material": "shared canopy platform dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001270 Fire-Adapted Woodland Canopy Platform Dwelling",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001270_MASTER",
+          "triangles": 746,
+          "vertices": 1478
+        },
+        "R0": {
+          "object": "BLD-001270_R0",
+          "triangles": 746,
+          "vertices": 1478
+        },
+        "R1": {
+          "object": "BLD-001270_R1",
+          "triangles": 580,
+          "vertices": 1162
+        },
+        "R2": {
+          "object": "BLD-001270_R2",
+          "triangles": 156,
+          "vertices": 314
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001270_frame",
+          "triangles": 660
+        },
+        "damaged": {
+          "object": "BLD-001270_damaged",
+          "triangles": 563
+        },
+        "ruined": {
+          "object": "BLD-001270_ruined",
+          "triangles": 168
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1478,
+          "materials": 1,
+          "min_meters": [
+            -4.050000190734863,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            4.050000190734863,
+            7.570000171661377,
+            3.2799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d866daf5924368ac508ce131a87cac05c647aa33e69641f6172f3dfcc91f1ee"
+        },
+        "R1": {
+          "triangles": 580,
+          "vertices": 1162,
+          "materials": 1,
+          "min_meters": [
+            -4.050000190734863,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            4.050000190734863,
+            7.570000171661377,
+            3.2799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9ebc3500bd2223c87405bf2cd1dcb080c0dfd96f7ddb0e2901be40b56cb60381"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 314,
+          "materials": 1,
+          "min_meters": [
+            -4.039999961853027,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            4.039999961853027,
+            7.514999866485596,
+            3.2750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "74a87d266bf9ed352791d8fca02a8ae310deeff23d87989f65c9a4b889e22b6c"
+        },
+        "frame": {
+          "triangles": 660,
+          "vertices": 1308,
+          "materials": 1,
+          "min_meters": [
+            -4.050000190734863,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            4.050000190734863,
+            5.791218280792236,
+            3.2799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f79cd08c814fae22e3880353c6c4e1afd8e3f347bdf6ffbb7e38e2c9de567a36"
+        },
+        "damaged": {
+          "triangles": 563,
+          "vertices": 1127,
+          "materials": 1,
+          "min_meters": [
+            -4.050000190734863,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            4.050000190734863,
+            7.570000171661377,
+            3.2799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa464e158073a11c77b2c624590d2503700ccc66c2cec35559c30ec015f2a5b6"
+        },
+        "ruined": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -3.3654000759124756,
+            0.0,
+            -2.6700000762939453
+          ],
+          "max_meters": [
+            3.3654000759124756,
+            0.8989999890327454,
+            2.6700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb67e09c3e23359164d59a32289fe1439056443d7ba0278b65955c6e51009821"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "GALLERY_NON_OVERLAP 10 70 meshes reopened with packed atlas",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 20 x 18 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "c89ad7de7c1d405517ed343682e69c6579dc266c",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": "BLD-001261\u2013001270",
+    "design_scope": "Exterior art only; biome-specific canopy platform dwellings, ground-contact pivot, no attached terrain or vegetation, varied material and silhouette. No real structural or hazard resistance certification, interiors, occupancy, or game implementation."
+  },
+  "map_atlas": {
+    "file": "Canopy_Platform_Dwellings_127_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001261": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001262": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001263": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001264": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001265": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001266": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001267": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001268": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001269": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001270": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
