@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/SnowLeopard_mobile.glb",
+  "old_mobile_sha256": "7fd40dbea5fb7aa0e279bdbbb12ac751b8efd7fcc6057377d8a6dee0a5d8b4a7",
+  "new_mobile_sha256": "da2fec13da37b66f2895c353dae2df4bbcf20514959ee0030bc44d2903577e9d",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/SnowLeopard_HQ.glb",
+  "HQ_sha256": "8e0c1c07e02ac16ecd53f8076bb1f2e19f00af3d827406de26a27263595ad784",
+  "source": "assets/blender/fauna/SnowLeopard_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "3ad7c6a9431e59e193f25d6ea27851b8b26136f691d4b62d4a2b92153340e7db",
+  "affected_ids": [
+    "FAU-000025"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "WildBoar_SKIN_REPAIRED.blend",
+  "size": 3701258,
+  "sha256": "b9a64d55c988a6b2e0be2a33a1df35117e21f327cc77c6997272d4faa0b11970",
+  "parts": [
+    {
+      "path": "WildBoar_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "057b4d838c76bf7ae04642f1a8b88d805e403e90001ae7a6eaa2f6f7d65fb40b"
+    },
+    {
+      "path": "WildBoar_SKIN_REPAIRED.blend.part02",
+      "size": 301258,
+      "sha256": "b4723cec774720d2d870b5f42e2049531ce26e0d36217c75511dfce32571f330"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

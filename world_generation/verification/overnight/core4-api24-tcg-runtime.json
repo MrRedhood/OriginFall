@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "api": 24,
+  "device_model": "Android SDK built for x86_64",
+  "device_primary_abi": "x86_64",
+  "device_abis": [
+    "x86_64",
+    "x86"
+  ],
+  "apk_abi": "x86_64",
+  "native_bridge": "0",
+  "translated_execution": false,
+  "emulator": true,
+  "emulator_cpu_acceleration": "software_tcg",
+  "physical_android": false,
+  "system_anr_events": [],
+  "ok": false,
+  "status": "failed",
+  "error": "Unexpected Android preview probe result: {'actual_menu': True, 'animal_entities': 0, 'chunks': 0, 'elapsed_ms': 296458, 'engine': '4.8-stable (official)', 'expected_chunks': 25, 'failed_animal_packs': 0, 'life_ready': False, 'max_chunk_apply_ms': 0, 'max_decoration_apply_ms': 0, 'missing_packs': 0, 'ok': False, 'os': 'Android', 'p95_process_frame_ms': -1.0, 'pending_animal_packs': 0, 'pending_decorations': 0, 'pending_pack_requests': 0, 'plant_entities': 0, 'process_frame_samples': 0, 'rendered_animals': 0, 'renderer': 'gl_compatibility', 'schema': 1, 'settled_ms': -1, 'static_memory_bytes': 140111059, 'static_memory_peak_bytes': 140260763, 'ui_ready': True, 'workshop_ready': True, 'world_elapsed_ms': 230563, 'world_seed': '20261227'}"
+}

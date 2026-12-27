@@ -1,0 +1,22 @@
+{
+  "reconstruct_to": "Priority_Fictional_Birds_Final_REALISTIC.blend",
+  "size": 10094298,
+  "sha256": "a05cb5e21bd0db2e36268ea50e63922778dcae424fe488f70d0cf01eb10c759c",
+  "parts": [
+    {
+      "path": "Priority_Fictional_Birds_Final_REALISTIC.blend.part01",
+      "size": 3400000,
+      "sha256": "18e0773ad9318f5627fcf8b7f75369ad8fc855d125e8af5cfcff66e37fbd4748"
+    },
+    {
+      "path": "Priority_Fictional_Birds_Final_REALISTIC.blend.part02",
+      "size": 3400000,
+      "sha256": "85fc8597fda5e8aedb179344bd771fe41473b2322f0a7361c7f9ac72a5d37d7c"
+    },
+    {
+      "path": "Priority_Fictional_Birds_Final_REALISTIC.blend.part03",
+      "size": 3294298,
+      "sha256": "a651abd930105d4c3bd009ac15f31365f264d48b655a560ef1245e39463a57e3"
+    }
+  ]
+}

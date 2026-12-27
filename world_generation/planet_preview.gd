@@ -581,8 +581,11 @@ func _unhandled_input(e:InputEvent)->void:
 	_update_camera();_schedule()
 
 func _setup_workshop()->void:
+	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()
 	workshop=IndependentSession.new(_development_fixture_mode)
 	if not workshop.configure(world,profile_catalog.production_catalog):return
+	workshop.set_site_read_guard(func():return living!=null and living.focus_job==null and living.ready_for_life and living.world==world and living._at_boundary() and workshop.synchronized(_current_game_day()))
+	workshop.set_site_async_generation(true)
 	building_presenter.bind(world,workshop.construction)
 	profile_catalog.construction_catalog=workshop.construction
 	construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
@@ -603,7 +606,17 @@ func _current_game_day()->int:
 
 func _workshop_command(cmd:Dictionary)->Dictionary:
 	if living==null or living.focus_job!=null or not living.ready_for_life or workshop==null:return {"ok":false,"reason":"World is preparing"}
-	var result:Dictionary=workshop.command(cmd,_current_game_day())
+	var result:Dictionary={}
+	if str(cmd.get("action",""))=="clear_site_obstruction":
+		if cmd.get("api")!=1 or not cmd.get("definition_id") is String or not cmd.get("source_id") is String:return {"ok":false,"reason":"Invalid clear site command"}
+		var ctx:=_workshop_context()
+		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select an actual world location"}
+		# Ignore submitted actor/footprint coordinates; use trusted current context.
+		result=workshop.clear_site_obstruction(living.ecology,str(cmd.definition_id),float(ctx.lat),float(ctx.lon),str(cmd.source_id),float(ctx.lat),float(ctx.lon),_current_game_day())
+		if result.ok:
+			living.accept_gather_visual(result.source_id,result.asset,result.kind)
+			living.message="Cleared actual tree; recovered %d %s units"%[int(result.units),str(result.resource_id)]
+	else:result=workshop.command(cmd,_current_game_day())
 	workshop_dirty=true
 	return result
 
@@ -633,7 +646,9 @@ func _queue_world_save()->void:
 func _process_workshop()->void:
 	if workshop==null or not workshop.ready or living==null or living.ecology==null or living.focus_job!=null or living.world!=world:return
 	var d:=_current_game_day()
+	var had_clearance:bool=workshop.site_clearance!=null
 	workshop.ensure_gathering(living.ecology)
+	if (not had_clearance and workshop.site_clearance!=null) or workshop.poll_site_clearance():workshop_dirty=true
 	var old:int=workshop.construction.current_day()
 	if not workshop.synchronized(d):
 		var result:Dictionary=workshop.advance(d,48)
@@ -751,6 +766,7 @@ func _generate(seed:int):
 	if generated.new_world(seed):return generated
 	return null
 func _exit_tree()->void:
+	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()
 	if worker!=null:worker.wait_to_finish()
 	if chunk_worker!=null:chunk_worker.wait_to_finish()
 	for path in pack_requests.values():

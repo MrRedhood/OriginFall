@@ -1,0 +1,18 @@
+{
+  "name": "WhiteRhinoCalf_JUVENILE_EDITABLE.blend",
+  "bytes": 2754369,
+  "sha256": "88103cfa972d70e93c672d447e7d4d5982bac38a65bd065f80c7e6a7cea59cfb",
+  "parts": [
+    {
+      "path": "assets/blender/fauna/juveniles/WhiteRhinoCalf_JUVENILE_EDITABLE.blend.part01",
+      "bytes": 1700000,
+      "sha256": "aacee93ef69f679e3ece83df9ef7f06a0b70a47a4e8042ca0835c35234fb238b"
+    },
+    {
+      "path": "assets/blender/fauna/juveniles/WhiteRhinoCalf_JUVENILE_EDITABLE.blend.part02",
+      "bytes": 1054369,
+      "sha256": "4fba49038258084ebef905eb6dff33e8532b08b76db91d49594ab8f1c0782d70"
+    }
+  ],
+  "reconstruction": "Concatenate exact bytes in listed order. Reopened Blender-compressed editable R0/R1 source."
+}

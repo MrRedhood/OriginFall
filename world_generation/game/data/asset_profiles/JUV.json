@@ -1,1 +1,657 @@
-{"schema":1,"records":{"JUV-FAU-000001":{"name":"African elephant calf","category":"Wild animal","description":"African elephant calf. Distinct immature exterior visual, linked to the same biological species as Adult male African elephant.","use":"Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.","find":"Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.","acquire":"Discover and observe in suitable seed-generated habitats.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/juveniles/African_Elephant_juvenile.glb","lifecycle":{"species_key":"wild_1","diet":"grazer","maturity_days":4380,"lifespan_days":23725,"development_days":669,"mode":"live_birth","timing_status":"source_anchored_representative"},"adult_id":"FAU-000001"},"JUV-FAU-000002":{"name":"Asian elephant calf","category":"Wild animal","description":"Asian elephant calf. Distinct immature exterior visual, linked to the same biological species as Adult male Asian elephant.","use":"Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.","find":"Rainforest, Temperate forest, Savanna; land; game habitat envelope 12 to 39 °C, elevation ≤ 2200 m. Actual water depth, moisture and terrain rules apply.","acquire":"Discover and observe in suitable seed-generated habitats.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/juveniles/Asian_Elephant_juvenile.glb","lifecycle":{"species_key":"wild_2","diet":"grazer","maturity_days":4015,"lifespan_days":23725,"development_days":659,"mode":"live_birth","timing_status":"source_anchored_representative"},"adult_id":"FAU-000002"},"JUV-FAU-000003":{"name":"African lion cub","category":"Wild animal","description":"African lion cub. Distinct immature exterior visual, linked to the same biological species as Adult male African lion.","use":"Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.","find":"Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.","acquire":"Discover and observe in suitable seed-generated habitats.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/juveniles/African_Lion_juvenile.glb","lifecycle":{"species_key":"wild_3","diet":"predator","maturity_days":1095,"lifespan_days":6570,"development_days":106,"mode":"live_birth","timing_status":"source_anchored_representative"},"adult_id":"FAU-000003"},"JUV-FAU-000004":{"name":"Bengal tiger cub","category":"Wild animal","description":"Bengal tiger cub. Distinct immature exterior visual, linked to the same biological species as Adult Bengal tiger.","use":"Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.","find":"Rainforest, Temperate forest, Savanna; land; game habitat envelope 12 to 39 °C, elevation ≤ 2200 m. Actual water depth, moisture and terrain rules apply.","acquire":"Discover and observe in suitable seed-generated habitats.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/juveniles/Bengal_Tiger_juvenile.glb","lifecycle":{"species_key":"wild_4","diet":"predator","maturity_days":1278,"lifespan_days":5840,"development_days":100,"mode":"live_birth","timing_status":"source_anchored_representative"},"adult_id":"FAU-000004"},"JUV-FAU-000006":{"name":"Grey wolf pup","category":"Wild animal","description":"Grey wolf pup. Distinct immature exterior visual, linked to the same biological species as Adult Grey wolf.","use":"Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.","find":"Temperate forest, Boreal forest, Grassland, Tundra, Mountains; land; game habitat envelope -26 to 32 °C, elevation ≤ 4200 m. Actual water depth, moisture and terrain rules apply.","acquire":"Discover and observe in suitable seed-generated habitats.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/juveniles/Grey_Wolf_juvenile.glb","lifecycle":{"species_key":"wild_6","diet":"predator","maturity_days":730,"lifespan_days":4380,"development_days":63,"mode":"live_birth","timing_status":"provisional_real_scale_estimate"},"adult_id":"FAU-000006"},"JUV-FAU-000007":{"name":"Red fox kit","category":"Wild animal","description":"Red fox kit. Distinct immature exterior visual, linked to the same biological species as Adult Red fox.","use":"Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.","find":"Temperate forest, Boreal forest, Grassland, Tundra, Mountains; land; game habitat envelope -26 to 32 °C, elevation ≤ 4200 m. Actual water depth, moisture and terrain rules apply.","acquire":"Discover and observe in suitable seed-generated habitats.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/juveniles/Red_Fox_juvenile.glb","lifecycle":{"species_key":"wild_7","diet":"predator","maturity_days":304,"lifespan_days":2190,"development_days":52,"mode":"live_birth","timing_status":"provisional_real_scale_estimate"},"adult_id":"FAU-000007"},"JUV-FAU-000008":{"name":"Brown bear cub","category":"Wild animal","description":"Brown bear cub. Distinct immature exterior visual, linked to the same biological species as Adult Brown bear.","use":"Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.","find":"Temperate forest, Boreal forest, Grassland, Tundra, Mountains; land; game habitat envelope -26 to 32 °C, elevation ≤ 4200 m. Actual water depth, moisture and terrain rules apply.","acquire":"Discover and observe in suitable seed-generated habitats.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/juveniles/Brown_Bear_juvenile.glb","lifecycle":{"species_key":"wild_8","diet":"omnivore","maturity_days":1825,"lifespan_days":9125,"development_days":225,"mode":"live_birth","timing_status":"provisional_real_scale_estimate"},"adult_id":"FAU-000008"},"JUV-FAU-000014":{"name":"Giraffe calf","category":"Wild animal","description":"Giraffe calf. Distinct immature exterior visual, linked to the same biological species as Adult giraffe.","use":"Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.","find":"Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.","acquire":"Discover and observe in suitable seed-generated habitats.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/juveniles/Giraffe_juvenile.glb","lifecycle":{"species_key":"wild_14","diet":"grazer","maturity_days":1460,"lifespan_days":9125,"development_days":460,"mode":"live_birth","timing_status":"provisional_real_scale_estimate"},"adult_id":"FAU-000014"},"JUV-FAU-000015":{"name":"Zebra foal","category":"Wild animal","description":"Zebra foal. Distinct immature exterior visual, linked to the same biological species as Adult zebra.","use":"Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.","find":"Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.","acquire":"Discover and observe in suitable seed-generated habitats.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/juveniles/Zebra_juvenile.glb","lifecycle":{"species_key":"wild_15","diet":"grazer","maturity_days":1095,"lifespan_days":9125,"development_days":375,"mode":"live_birth","timing_status":"provisional_real_scale_estimate"},"adult_id":"FAU-000015"},"JUV-FAU-000028":{"name":"Reindeer calf","category":"Wild animal","description":"Reindeer calf. Distinct immature exterior visual, linked to the same biological species as Adult Reindeer.","use":"Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.","find":"Boreal forest, Tundra, Temperate forest; land; game habitat envelope -42 to 24 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.","acquire":"Discover and observe in suitable seed-generated habitats.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/juveniles/Reindeer_juvenile.glb","lifecycle":{"species_key":"wild_28","diet":"grazer","maturity_days":548,"lifespan_days":5475,"development_days":230,"mode":"live_birth","timing_status":"provisional_real_scale_estimate"},"adult_id":"FAU-000028"},"JUV-FAU-000030":{"name":"Red deer fawn","category":"Wild animal","description":"Red deer fawn. Distinct immature exterior visual, linked to the same biological species as Adult Deer.","use":"Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.","find":"Temperate forest, Boreal forest, Grassland, Tundra, Mountains; land; game habitat envelope -26 to 32 °C, elevation ≤ 4200 m. Actual water depth, moisture and terrain rules apply.","acquire":"Discover and observe in suitable seed-generated habitats.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/juveniles/Deer_juvenile.glb","lifecycle":{"species_key":"wild_30","diet":"grazer","maturity_days":548,"lifespan_days":5840,"development_days":210,"mode":"live_birth","timing_status":"provisional_real_scale_estimate"},"adult_id":"FAU-000030"},"JUV-PAN-000023":{"name":"Domestic horse foal","category":"Managed animal","description":"Domestic horse foal. Distinct immature exterior visual, linked to the same biological species as Domestic horse — rigged adult.","use":"Husbandry and continued survival; products and labor require separately verified mechanics.","find":"Managed admission only; not freely spawned in the world.","acquire":"Requires a valid management receipt.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/Foal_mobile.glb","lifecycle":{"species_key":"horse","diet":"grazer","maturity_days":730,"lifespan_days":10950,"development_days":340,"mode":"live_birth","timing_status":"source_anchored_representative"},"adult_id":"PAN-000023"},"JUV-PAN-000024":{"name":"Domestic donkey foal","category":"Managed animal","description":"Domestic donkey foal. Distinct immature exterior visual, linked to the same biological species as Domestic donkey — rigged adult.","use":"Husbandry and continued survival; products and labor require separately verified mechanics.","find":"Managed admission only; not freely spawned in the world.","acquire":"Requires a valid management receipt.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/DonkeyFoal_mobile.glb","lifecycle":{"species_key":"donkey","diet":"grazer","maturity_days":912,"lifespan_days":12775,"development_days":365,"mode":"live_birth","timing_status":"provisional_real_scale_estimate"},"adult_id":"PAN-000024"},"JUV-PAN-000026":{"name":"Domestic cattle calf","category":"Managed animal","description":"Domestic cattle calf. Distinct immature exterior visual, linked to the same biological species as Domestic cattle / draft ox — rigged adult.","use":"Husbandry and continued survival; products and labor require separately verified mechanics.","find":"Managed admission only; not freely spawned in the world.","acquire":"Requires a valid management receipt.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/CattleCalf_mobile.glb","lifecycle":{"species_key":"cattle","diet":"grazer","maturity_days":487,"lifespan_days":7300,"development_days":283,"mode":"live_birth","timing_status":"source_anchored_representative"},"adult_id":"PAN-000026"},"JUV-PAN-000027":{"name":"Domestic water buffalo calf","category":"Managed animal","description":"Domestic water buffalo calf. Distinct immature exterior visual, linked to the same biological species as Draft buffalo — rigged adult where appropriate.","use":"Husbandry and continued survival; products and labor require separately verified mechanics.","find":"Managed admission only; not freely spawned in the world.","acquire":"Requires a valid management receipt.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/BuffaloCalf_mobile.glb","lifecycle":{"species_key":"water_buffalo","diet":"grazer","maturity_days":1095,"lifespan_days":9125,"development_days":310,"mode":"live_birth","timing_status":"source_anchored_representative"},"adult_id":"PAN-000027"},"JUV-PAN-000049":{"name":"Domestic dog puppy","category":"Managed animal","description":"Domestic dog puppy. Distinct immature exterior visual, linked to the same biological species as Domestic dog primary animal model.","use":"Husbandry and continued survival; products and labor require separately verified mechanics.","find":"Managed admission only; not freely spawned in the world.","acquire":"Requires a valid management receipt.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/Puppy_mobile.glb","lifecycle":{"species_key":"dog","diet":"predator","maturity_days":456,"lifespan_days":5110,"development_days":63,"mode":"live_birth","timing_status":"provisional_real_scale_estimate"},"adult_id":"PAN-000049"},"JUV-PAN-000050":{"name":"Domestic cat kitten","category":"Managed animal","description":"Domestic cat kitten. Distinct immature exterior visual, linked to the same biological species as Domestic cat primary animal model.","use":"Husbandry and continued survival; products and labor require separately verified mechanics.","find":"Managed admission only; not freely spawned in the world.","acquire":"Requires a valid management receipt.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/Kitten_mobile.glb","lifecycle":{"species_key":"cat","diet":"predator","maturity_days":274,"lifespan_days":5475,"development_days":65,"mode":"live_birth","timing_status":"provisional_real_scale_estimate"},"adult_id":"PAN-000050"},"JUV-PAN-000051":{"name":"Domestic sheep lamb","category":"Managed animal","description":"Domestic sheep lamb. Distinct immature exterior visual, linked to the same biological species as Domestic sheep primary animal model.","use":"Husbandry and continued survival; products and labor require separately verified mechanics.","find":"Managed admission only; not freely spawned in the world.","acquire":"Requires a valid management receipt.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/Lamb_mobile.glb","lifecycle":{"species_key":"sheep","diet":"grazer","maturity_days":365,"lifespan_days":4380,"development_days":147,"mode":"live_birth","timing_status":"source_anchored_representative"},"adult_id":"PAN-000051"},"JUV-PAN-000052":{"name":"Domestic goat kid","category":"Managed animal","description":"Domestic goat kid. Distinct immature exterior visual, linked to the same biological species as Domestic goat primary animal model.","use":"Husbandry and continued survival; products and labor require separately verified mechanics.","find":"Managed admission only; not freely spawned in the world.","acquire":"Requires a valid management receipt.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/GoatKid_mobile.glb","lifecycle":{"species_key":"goat","diet":"grazer","maturity_days":365,"lifespan_days":5475,"development_days":150,"mode":"live_birth","timing_status":"source_anchored_representative"},"adult_id":"PAN-000052"},"JUV-PAN-000053":{"name":"Domestic piglet","category":"Managed animal","description":"Domestic piglet. Distinct immature exterior visual, linked to the same biological species as Domestic pig primary animal model.","use":"Husbandry and continued survival; products and labor require separately verified mechanics.","find":"Managed admission only; not freely spawned in the world.","acquire":"Requires a valid management receipt.","status":"verified juvenile visual variant; not a separate primary or species","source":"assets/runtime/fauna/Piglet_mobile.glb","lifecycle":{"species_key":"pig","diet":"omnivore","maturity_days":243,"lifespan_days":5475,"development_days":114,"mode":"live_birth","timing_status":"source_anchored_representative"},"adult_id":"PAN-000053"}}}
+{
+  "schema": 1,
+  "records": {
+    "JUV-FAU-000001": {
+      "name": "African elephant calf",
+      "category": "Wild animal",
+      "description": "African elephant calf. Distinct immature exterior visual, linked to the same biological species as Adult male African elephant.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/African_Elephant_juvenile.glb",
+      "lifecycle": {
+        "species_key": "wild_1",
+        "diet": "grazer",
+        "maturity_days": 4380,
+        "lifespan_days": 23725,
+        "development_days": 669,
+        "mode": "live_birth",
+        "timing_status": "source_anchored_representative"
+      },
+      "adult_id": "FAU-000001"
+    },
+    "JUV-FAU-000002": {
+      "name": "Asian elephant calf",
+      "category": "Wild animal",
+      "description": "Asian elephant calf. Distinct immature exterior visual, linked to the same biological species as Adult male Asian elephant.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Rainforest, Temperate forest, Savanna; land; game habitat envelope 12 to 39 °C, elevation ≤ 2200 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/Asian_Elephant_juvenile.glb",
+      "lifecycle": {
+        "species_key": "wild_2",
+        "diet": "grazer",
+        "maturity_days": 4015,
+        "lifespan_days": 23725,
+        "development_days": 659,
+        "mode": "live_birth",
+        "timing_status": "source_anchored_representative"
+      },
+      "adult_id": "FAU-000002"
+    },
+    "JUV-FAU-000003": {
+      "name": "African lion cub",
+      "category": "Wild animal",
+      "description": "African lion cub. Distinct immature exterior visual, linked to the same biological species as Adult male African lion.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/African_Lion_juvenile.glb",
+      "lifecycle": {
+        "species_key": "wild_3",
+        "diet": "predator",
+        "maturity_days": 1095,
+        "lifespan_days": 6570,
+        "development_days": 106,
+        "mode": "live_birth",
+        "timing_status": "source_anchored_representative"
+      },
+      "adult_id": "FAU-000003"
+    },
+    "JUV-FAU-000004": {
+      "name": "Bengal tiger cub",
+      "category": "Wild animal",
+      "description": "Bengal tiger cub. Distinct immature exterior visual, linked to the same biological species as Adult Bengal tiger.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Rainforest, Temperate forest, Savanna; land; game habitat envelope 12 to 39 °C, elevation ≤ 2200 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/Bengal_Tiger_juvenile.glb",
+      "lifecycle": {
+        "species_key": "wild_4",
+        "diet": "predator",
+        "maturity_days": 1278,
+        "lifespan_days": 5840,
+        "development_days": 100,
+        "mode": "live_birth",
+        "timing_status": "source_anchored_representative"
+      },
+      "adult_id": "FAU-000004"
+    },
+    "JUV-FAU-000006": {
+      "name": "Grey wolf pup",
+      "category": "Wild animal",
+      "description": "Grey wolf pup. Distinct immature exterior visual, linked to the same biological species as Adult Grey wolf.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Temperate forest, Boreal forest, Grassland, Tundra, Mountains; land; game habitat envelope -26 to 32 °C, elevation ≤ 4200 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/Grey_Wolf_juvenile.glb",
+      "lifecycle": {
+        "species_key": "wild_6",
+        "diet": "predator",
+        "maturity_days": 730,
+        "lifespan_days": 4380,
+        "development_days": 63,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "FAU-000006"
+    },
+    "JUV-FAU-000007": {
+      "name": "Red fox kit",
+      "category": "Wild animal",
+      "description": "Red fox kit. Distinct immature exterior visual, linked to the same biological species as Adult Red fox.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Temperate forest, Boreal forest, Grassland, Tundra, Mountains; land; game habitat envelope -26 to 32 °C, elevation ≤ 4200 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/Red_Fox_juvenile.glb",
+      "lifecycle": {
+        "species_key": "wild_7",
+        "diet": "predator",
+        "maturity_days": 304,
+        "lifespan_days": 2190,
+        "development_days": 52,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "FAU-000007"
+    },
+    "JUV-FAU-000008": {
+      "name": "Brown bear cub",
+      "category": "Wild animal",
+      "description": "Brown bear cub. Distinct immature exterior visual, linked to the same biological species as Adult Brown bear.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Temperate forest, Boreal forest, Grassland, Tundra, Mountains; land; game habitat envelope -26 to 32 °C, elevation ≤ 4200 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/Brown_Bear_juvenile.glb",
+      "lifecycle": {
+        "species_key": "wild_8",
+        "diet": "omnivore",
+        "maturity_days": 1825,
+        "lifespan_days": 9125,
+        "development_days": 225,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "FAU-000008"
+    },
+    "JUV-FAU-000014": {
+      "name": "Giraffe calf",
+      "category": "Wild animal",
+      "description": "Giraffe calf. Distinct immature exterior visual, linked to the same biological species as Adult giraffe.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/Giraffe_juvenile.glb",
+      "lifecycle": {
+        "species_key": "wild_14",
+        "diet": "grazer",
+        "maturity_days": 1460,
+        "lifespan_days": 9125,
+        "development_days": 460,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "FAU-000014"
+    },
+    "JUV-FAU-000015": {
+      "name": "Zebra foal",
+      "category": "Wild animal",
+      "description": "Zebra foal. Distinct immature exterior visual, linked to the same biological species as Adult zebra.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/Zebra_juvenile.glb",
+      "lifecycle": {
+        "species_key": "wild_15",
+        "diet": "grazer",
+        "maturity_days": 1095,
+        "lifespan_days": 9125,
+        "development_days": 375,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "FAU-000015"
+    },
+    "JUV-FAU-000028": {
+      "name": "Reindeer calf",
+      "category": "Wild animal",
+      "description": "Reindeer calf. Distinct immature exterior visual, linked to the same biological species as Adult Reindeer.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Boreal forest, Tundra, Temperate forest; land; game habitat envelope -42 to 24 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/Reindeer_juvenile.glb",
+      "lifecycle": {
+        "species_key": "wild_28",
+        "diet": "grazer",
+        "maturity_days": 548,
+        "lifespan_days": 5475,
+        "development_days": 230,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "FAU-000028"
+    },
+    "JUV-FAU-000030": {
+      "name": "Red deer fawn",
+      "category": "Wild animal",
+      "description": "Red deer fawn. Distinct immature exterior visual, linked to the same biological species as Adult Deer.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Temperate forest, Boreal forest, Grassland, Tundra, Mountains; land; game habitat envelope -26 to 32 °C, elevation ≤ 4200 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/Deer_juvenile.glb",
+      "lifecycle": {
+        "species_key": "wild_30",
+        "diet": "grazer",
+        "maturity_days": 548,
+        "lifespan_days": 5840,
+        "development_days": 210,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "FAU-000030"
+    },
+    "JUV-PAN-000023": {
+      "name": "Domestic horse foal",
+      "category": "Managed animal",
+      "description": "Domestic horse foal. Distinct immature exterior visual, linked to the same biological species as Domestic horse — rigged adult.",
+      "use": "Husbandry and continued survival; products and labor require separately verified mechanics.",
+      "find": "Managed admission only; not freely spawned in the world.",
+      "acquire": "Requires a valid management receipt.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/Foal_mobile.glb",
+      "lifecycle": {
+        "species_key": "horse",
+        "diet": "grazer",
+        "maturity_days": 730,
+        "lifespan_days": 10950,
+        "development_days": 340,
+        "mode": "live_birth",
+        "timing_status": "source_anchored_representative"
+      },
+      "adult_id": "PAN-000023"
+    },
+    "JUV-PAN-000024": {
+      "name": "Domestic donkey foal",
+      "category": "Managed animal",
+      "description": "Domestic donkey foal. Distinct immature exterior visual, linked to the same biological species as Domestic donkey — rigged adult.",
+      "use": "Husbandry and continued survival; products and labor require separately verified mechanics.",
+      "find": "Managed admission only; not freely spawned in the world.",
+      "acquire": "Requires a valid management receipt.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/DonkeyFoal_mobile.glb",
+      "lifecycle": {
+        "species_key": "donkey",
+        "diet": "grazer",
+        "maturity_days": 912,
+        "lifespan_days": 12775,
+        "development_days": 365,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "PAN-000024"
+    },
+    "JUV-PAN-000026": {
+      "name": "Domestic cattle calf",
+      "category": "Managed animal",
+      "description": "Domestic cattle calf. Distinct immature exterior visual, linked to the same biological species as Domestic cattle / draft ox — rigged adult.",
+      "use": "Husbandry and continued survival; products and labor require separately verified mechanics.",
+      "find": "Managed admission only; not freely spawned in the world.",
+      "acquire": "Requires a valid management receipt.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/CattleCalf_mobile.glb",
+      "lifecycle": {
+        "species_key": "cattle",
+        "diet": "grazer",
+        "maturity_days": 487,
+        "lifespan_days": 7300,
+        "development_days": 283,
+        "mode": "live_birth",
+        "timing_status": "source_anchored_representative"
+      },
+      "adult_id": "PAN-000026"
+    },
+    "JUV-PAN-000027": {
+      "name": "Domestic water buffalo calf",
+      "category": "Managed animal",
+      "description": "Domestic water buffalo calf. Distinct immature exterior visual, linked to the same biological species as Draft buffalo — rigged adult where appropriate.",
+      "use": "Husbandry and continued survival; products and labor require separately verified mechanics.",
+      "find": "Managed admission only; not freely spawned in the world.",
+      "acquire": "Requires a valid management receipt.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/BuffaloCalf_mobile.glb",
+      "lifecycle": {
+        "species_key": "water_buffalo",
+        "diet": "grazer",
+        "maturity_days": 1095,
+        "lifespan_days": 9125,
+        "development_days": 310,
+        "mode": "live_birth",
+        "timing_status": "source_anchored_representative"
+      },
+      "adult_id": "PAN-000027"
+    },
+    "JUV-PAN-000049": {
+      "name": "Domestic dog puppy",
+      "category": "Managed animal",
+      "description": "Domestic dog puppy. Distinct immature exterior visual, linked to the same biological species as Domestic dog primary animal model.",
+      "use": "Husbandry and continued survival; products and labor require separately verified mechanics.",
+      "find": "Managed admission only; not freely spawned in the world.",
+      "acquire": "Requires a valid management receipt.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/Puppy_mobile.glb",
+      "lifecycle": {
+        "species_key": "dog",
+        "diet": "predator",
+        "maturity_days": 456,
+        "lifespan_days": 5110,
+        "development_days": 63,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "PAN-000049"
+    },
+    "JUV-PAN-000050": {
+      "name": "Domestic cat kitten",
+      "category": "Managed animal",
+      "description": "Domestic cat kitten. Distinct immature exterior visual, linked to the same biological species as Domestic cat primary animal model.",
+      "use": "Husbandry and continued survival; products and labor require separately verified mechanics.",
+      "find": "Managed admission only; not freely spawned in the world.",
+      "acquire": "Requires a valid management receipt.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/Kitten_mobile.glb",
+      "lifecycle": {
+        "species_key": "cat",
+        "diet": "predator",
+        "maturity_days": 274,
+        "lifespan_days": 5475,
+        "development_days": 65,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "PAN-000050"
+    },
+    "JUV-PAN-000051": {
+      "name": "Domestic sheep lamb",
+      "category": "Managed animal",
+      "description": "Domestic sheep lamb. Distinct immature exterior visual, linked to the same biological species as Domestic sheep primary animal model.",
+      "use": "Husbandry and continued survival; products and labor require separately verified mechanics.",
+      "find": "Managed admission only; not freely spawned in the world.",
+      "acquire": "Requires a valid management receipt.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/Lamb_mobile.glb",
+      "lifecycle": {
+        "species_key": "sheep",
+        "diet": "grazer",
+        "maturity_days": 365,
+        "lifespan_days": 4380,
+        "development_days": 147,
+        "mode": "live_birth",
+        "timing_status": "source_anchored_representative"
+      },
+      "adult_id": "PAN-000051"
+    },
+    "JUV-PAN-000052": {
+      "name": "Domestic goat kid",
+      "category": "Managed animal",
+      "description": "Domestic goat kid. Distinct immature exterior visual, linked to the same biological species as Domestic goat primary animal model.",
+      "use": "Husbandry and continued survival; products and labor require separately verified mechanics.",
+      "find": "Managed admission only; not freely spawned in the world.",
+      "acquire": "Requires a valid management receipt.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/GoatKid_mobile.glb",
+      "lifecycle": {
+        "species_key": "goat",
+        "diet": "grazer",
+        "maturity_days": 365,
+        "lifespan_days": 5475,
+        "development_days": 150,
+        "mode": "live_birth",
+        "timing_status": "source_anchored_representative"
+      },
+      "adult_id": "PAN-000052"
+    },
+    "JUV-PAN-000053": {
+      "name": "Domestic piglet",
+      "category": "Managed animal",
+      "description": "Domestic piglet. Distinct immature exterior visual, linked to the same biological species as Domestic pig primary animal model.",
+      "use": "Husbandry and continued survival; products and labor require separately verified mechanics.",
+      "find": "Managed admission only; not freely spawned in the world.",
+      "acquire": "Requires a valid management receipt.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/Piglet_mobile.glb",
+      "lifecycle": {
+        "species_key": "pig",
+        "diet": "omnivore",
+        "maturity_days": 243,
+        "lifespan_days": 5475,
+        "development_days": 114,
+        "mode": "live_birth",
+        "timing_status": "source_anchored_representative"
+      },
+      "adult_id": "PAN-000053"
+    },
+    "JUV-FAU-000009": {
+      "name": "Polar bear cub",
+      "category": "Wild animal",
+      "description": "Polar bear cub. Distinct immature anatomy, dedicated age visual of the same biological species as Adult Polar bear.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Tundra, Polar ice, Beach; coastal ice; game habitat envelope -45 to 7 °C, elevation ≤ 400 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/PolarBearCub_juvenile_mobile.glb",
+      "lifecycle": {
+        "species_key": "wild_9",
+        "diet": "predator",
+        "maturity_days": 1825,
+        "lifespan_days": 9125,
+        "development_days": 240,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "visual_revision_source": "docs/assets/animal_age_variant_status.md",
+      "adult_id": "FAU-000009"
+    },
+    "JUV-FAU-000010": {
+      "name": "Giant panda cub",
+      "category": "Wild animal",
+      "description": "Giant panda cub. Distinct immature anatomy, dedicated age visual of the same biological species as Adult Giant panda.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Temperate forest, Mountains; land; game habitat envelope -5 to 26 °C, elevation ≤ 3800 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/GiantPandaCub_juvenile_mobile.glb",
+      "lifecycle": {
+        "species_key": "wild_10",
+        "diet": "grazer",
+        "maturity_days": 2008,
+        "lifespan_days": 8030,
+        "development_days": 135,
+        "mode": "live_birth",
+        "timing_status": "source_anchored_representative"
+      },
+      "visual_revision_source": "docs/assets/animal_age_variant_status.md",
+      "adult_id": "FAU-000010"
+    },
+    "JUV-FAU-000016": {
+      "name": "Wildebeest calf",
+      "category": "Wild animal",
+      "description": "Wildebeest calf. Distinct immature anatomy, dedicated age visual of the same biological species as Adult Wildebeest.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/WildebeestCalf_juvenile_mobile.glb",
+      "lifecycle": {
+        "species_key": "wild_16",
+        "diet": "grazer",
+        "maturity_days": 730,
+        "lifespan_days": 7300,
+        "development_days": 250,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "visual_revision_source": "docs/assets/animal_age_variant_status.md",
+      "adult_id": "FAU-000016"
+    },
+    "JUV-FAU-000017": {
+      "name": "Cape buffalo calf",
+      "category": "Wild animal",
+      "description": "Cape buffalo calf. Distinct immature anatomy, dedicated age visual of the same biological species as Adult Cape buffalo.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/CapeBuffaloCalf_juvenile_mobile.glb",
+      "lifecycle": {
+        "species_key": "wild_17",
+        "diet": "grazer",
+        "maturity_days": 1460,
+        "lifespan_days": 8395,
+        "development_days": 340,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "visual_revision_source": "docs/assets/animal_age_variant_status.md",
+      "adult_id": "FAU-000017"
+    },
+    "JUV-FAU-000018": {
+      "name": "Hippopotamus calf",
+      "category": "Wild animal",
+      "description": "Hippopotamus calf. Distinct immature anatomy, dedicated age visual of the same biological species as Adult Hippopotamus.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Wetland, Freshwater lake region, Rainforest, Savanna; fresh or near; game habitat envelope 12 to 43 °C, elevation ≤ 1800 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/HippopotamusCalf_juvenile_mobile.glb",
+      "lifecycle": {
+        "species_key": "wild_18",
+        "diet": "grazer",
+        "maturity_days": 2190,
+        "lifespan_days": 16425,
+        "development_days": 240,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "visual_revision_source": "docs/assets/animal_age_variant_status.md",
+      "adult_id": "FAU-000018"
+    },
+    "JUV-FAU-000019": {
+      "name": "White rhinoceros calf",
+      "category": "Wild animal",
+      "description": "White rhinoceros calf. Distinct immature anatomy, dedicated age visual of the same biological species as Adult Rhinoceros (white representative).",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/WhiteRhinoCalf_juvenile_mobile.glb",
+      "lifecycle": {
+        "species_key": "wild_19",
+        "diet": "grazer",
+        "maturity_days": 2555,
+        "lifespan_days": 16425,
+        "development_days": 485,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "FAU-000019",
+      "visual_revision_source": "docs/assets/animal_age_variant_status.md"
+    },
+    "JUV-FAU-000020": {
+      "name": "Bactrian camel calf",
+      "category": "Wild animal",
+      "description": "Bactrian camel calf. Distinct immature anatomy, dedicated age visual of the same biological species as Adult Camel (Bactrian representative).",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Grassland, Desert, Rocky plateau; land; game habitat envelope -26 to 42 °C, elevation ≤ 3500 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/BactrianCamelCalf_juvenile_mobile.glb",
+      "lifecycle": {
+        "species_key": "wild_20",
+        "diet": "grazer",
+        "maturity_days": 1460,
+        "lifespan_days": 14600,
+        "development_days": 400,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "FAU-000020",
+      "visual_revision_source": "docs/assets/animal_age_variant_status.md"
+    },
+    "JUV-FAU-000021": {
+      "name": "Dromedary camel calf",
+      "category": "Wild animal",
+      "description": "Dromedary camel calf. Distinct immature anatomy, dedicated age visual of the same biological species as Adult Dromedary.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Savanna, Desert, Rocky plateau; land; game habitat envelope 5 to 48 °C, elevation ≤ 2000 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/DromedaryCalf_juvenile_mobile.glb",
+      "lifecycle": {
+        "species_key": "wild_21",
+        "diet": "grazer",
+        "maturity_days": 1460,
+        "lifespan_days": 14600,
+        "development_days": 390,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "FAU-000021",
+      "visual_revision_source": "docs/assets/animal_age_variant_status.md"
+    },
+    "JUV-FAU-000022": {
+      "name": "Yak calf",
+      "category": "Wild animal",
+      "description": "Yak calf. Distinct immature anatomy, dedicated age visual of the same biological species as Adult Yak.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Tundra, Mountains, Rocky plateau; land; game habitat envelope -35 to 24 °C, elevation ≤ 6500 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/YakCalf_juvenile_mobile.glb",
+      "lifecycle": {
+        "species_key": "wild_22",
+        "diet": "grazer",
+        "maturity_days": 1095,
+        "lifespan_days": 8030,
+        "development_days": 255,
+        "mode": "live_birth",
+        "timing_status": "source_anchored_representative"
+      },
+      "visual_revision_source": "docs/assets/animal_age_variant_status.md",
+      "adult_id": "FAU-000022"
+    },
+    "JUV-FAU-000023": {
+      "name": "Mountain goat kid",
+      "category": "Wild animal",
+      "description": "Mountain goat kid. Distinct immature anatomy, dedicated age visual of the same biological species as Adult Mountain Goat.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Tundra, Mountains, Rocky plateau; land; game habitat envelope -35 to 24 °C, elevation ≤ 6500 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/MountainGoatKid_juvenile_mobile.glb",
+      "lifecycle": {
+        "species_key": "wild_23",
+        "diet": "grazer",
+        "maturity_days": 912,
+        "lifespan_days": 5475,
+        "development_days": 180,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "FAU-000023",
+      "visual_revision_source": "docs/assets/animal_age_variant_status.md"
+    },
+    "JUV-FAU-000024": {
+      "name": "Alpine ibex kid",
+      "category": "Wild animal",
+      "description": "Alpine ibex kid. Distinct immature anatomy, dedicated age visual of the same biological species as Adult Ibex.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Tundra, Mountains, Rocky plateau; land; game habitat envelope -35 to 24 °C, elevation ≤ 6500 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/AlpineIbexKid_juvenile_mobile.glb",
+      "lifecycle": {
+        "species_key": "wild_24",
+        "diet": "grazer",
+        "maturity_days": 730,
+        "lifespan_days": 5475,
+        "development_days": 165,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "visual_revision_source": "docs/assets/animal_age_variant_status.md",
+      "adult_id": "FAU-000024"
+    },
+    "JUV-FAU-000027": {
+      "name": "Moose calf",
+      "category": "Wild animal",
+      "description": "Moose calf. Distinct immature anatomy, dedicated age visual of the same biological species as Adult Moose.",
+      "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
+      "find": "Boreal forest, Tundra, Temperate forest; land; game habitat envelope -42 to 24 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
+      "acquire": "Discover and observe in suitable seed-generated habitats.",
+      "status": "verified juvenile visual variant; not a separate primary or species",
+      "source": "assets/runtime/fauna/juveniles/MooseCalf_juvenile_mobile.glb",
+      "lifecycle": {
+        "species_key": "wild_27",
+        "diet": "grazer",
+        "maturity_days": 730,
+        "lifespan_days": 7300,
+        "development_days": 230,
+        "mode": "live_birth",
+        "timing_status": "provisional_real_scale_estimate"
+      },
+      "adult_id": "FAU-000027",
+      "visual_revision_source": "docs/assets/animal_age_variant_status.md"
+    }
+  }
+}

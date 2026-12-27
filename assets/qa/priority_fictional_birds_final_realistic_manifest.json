@@ -1,0 +1,100 @@
+{
+  "blender": "4.3.2",
+  "primary_count": 2,
+  "canonical_ids_unchanged": true,
+  "canonical_rig_rest_and_native_tracks_unchanged": true,
+  "assets": [
+    {
+      "id": "PAN-000055",
+      "name": "Embercrest fowl",
+      "profile": "embercrest",
+      "adult_scale_m": 0.57,
+      "triangles": {
+        "MASTER": 144920,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "PAN-000055_rig",
+      "bones": 10,
+      "native_clips": [
+        "PAN-000055_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "PAN-000056",
+      "name": "Nectarcrest drake",
+      "profile": "nectarcrest",
+      "adult_scale_m": 0.48,
+      "triangles": {
+        "MASTER": 150480,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "PAN-000056_rig",
+      "bones": 10,
+      "native_clips": [
+        "PAN-000056_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    }
+  ],
+  "geometry_validation": {
+    "mobile_sha256": "7eb3cc32647d10e9f91488a1b9d37d66c8a1fb12f00771fd2bcca7c2aefa7146",
+    "hq_sha256": "75a0b5a5bc73f06daa61aef54f0332fdeda6e281d53323b0427f2671a1a961ed",
+    "canonical_bind_rest_unchanged": true,
+    "zero_degenerate": true,
+    "reopened_source": {
+      "blender": "4.3.2",
+      "id_count": 2,
+      "meshes": 10,
+      "packed_images": 4,
+      "detail": {
+        "PAN-000055": {
+          "triangles": {
+            "MASTER": 144920,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "PAN-000055_idle_peck"
+          ]
+        },
+        "PAN-000056": {
+          "triangles": {
+            "MASTER": 150480,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "PAN-000056_idle_peck"
+          ]
+        }
+      }
+    }
+  },
+  "actual_pose_qa": {
+    "samples": 18,
+    "max_stretch": 1.0749941020419125,
+    "over_2x": 0
+  },
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 40,
+    "fallbacks": 4,
+    "worst_near_edge_stretch_ratio": 1.46004956029019,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "limits": "Realistic original anatomical exterior improved; individual species art only. Actual pose and Godot surface-motion checks, no physics/physical Android FPS guarantee. HQ optional; base model count unchanged."
+}

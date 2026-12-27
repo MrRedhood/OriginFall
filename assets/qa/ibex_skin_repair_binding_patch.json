@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Ibex_mobile.glb",
+  "old_mobile_sha256": "e3923342fcdbb58943c51c149ac000ec16c98b347a8348ce761e55f53916cc2c",
+  "new_mobile_sha256": "029932890e0a64956a375bc8efe5a556f264bb54c4cc2eb61045ba3535ee7637",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Ibex_HQ.glb",
+  "HQ_sha256": "9846fc21e1852f651b624e694e4baf368766eacb574afc88a29cd19fdf3e97c9",
+  "source": "assets/blender/fauna/Ibex_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "d6d5e115ba5ea233ee9c8a7a853e6b254ca9e1bec4a4fd1a1d1eb59bc17597bd",
+  "affected_ids": [
+    "FAU-000024"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

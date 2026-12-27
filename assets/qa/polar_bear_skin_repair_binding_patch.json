@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Polar_Bear_mobile.glb",
+  "old_mobile_sha256": "dd5b6b317e0abc5f66df2a68760ddd6a7402217b32eca86f94b89fa210965f38",
+  "new_mobile_sha256": "566c25020dcda9b44d468e1d1ec7b5144062b6dffc45c1c3e9e8d10286e509f7",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Polar_Bear_HQ.glb",
+  "HQ_sha256": "2109743108da85ab40bea29fec98e0272c9af92bf33a804fab960f3024275895",
+  "source": "assets/blender/fauna/Polar_Bear_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "53c94c7780a3a6c32d044de056bec8870cc81e603ffb2451a8b1a9d06ed20f19",
+  "affected_ids": [
+    "FAU-000009"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

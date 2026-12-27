@@ -11,6 +11,7 @@ const Ecology=preload("res://game/scripts/animal_ecology.gd")
 const Plants=preload("res://plant_ecology.gd")
 const Gather=preload("res://game/scripts/natural_gathering.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
+const SiteClearance=preload("res://game/scripts/site_vegetation_assessment.gd")
 const SCHEMA:=3
 const MAX_PAYLOAD:=48000000
 const MAX_ENVELOPE:=MAX_PAYLOAD*2+4096
@@ -28,6 +29,9 @@ var last_error:=""
 var ready:=false
 var gathering
 var gather_serial:=0
+var site_clearance
+var _site_read_guard:Callable
+var _site_async_enabled:=false
 var loose
 var loose_serial:=0
 var save_status:Dictionary={}
@@ -54,6 +58,9 @@ func configure(w,catalog_override=null)->bool:
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
+	close_site_clearance()
+	site_clearance=null
+	if ready:construction.require_site_clearance()
 	return ready
 
 func ensure_gathering(ecology)->bool:
@@ -61,7 +68,54 @@ func ensure_gathering(ecology)->bool:
 	if gathering==null or gathering.ecology!=ecology:
 		gathering=Gather.new(ecology,production)
 		loose=Loose.new(ecology,production)
+	if site_clearance==null or site_clearance.ecology!=ecology:
+		_bind_site_clearance(ecology)
 	return gathering.valid and loose!=null and loose.valid
+
+func set_site_read_guard(guard:Callable)->void:
+	# The preview owner supplies its actual focus-worker and calendar guard.
+	_site_read_guard=guard
+	if gathering!=null and gathering.ecology!=null:_bind_site_clearance(gathering.ecology)
+
+func set_site_async_generation(enabled:bool)->void:
+	_site_async_enabled=enabled
+	if site_clearance!=null:site_clearance.set_async_generation(enabled)
+
+func poll_site_clearance()->bool:
+	return site_clearance!=null and site_clearance.poll()
+
+func close_site_clearance()->void:
+	if site_clearance!=null:
+		if site_clearance.ecology!=null and site_clearance.ecology.plants!=null:site_clearance.ecology.plants.set_occupation_guard()
+		site_clearance.close()
+
+func _bind_site_clearance(ecology)->void:
+	close_site_clearance()
+	site_clearance=SiteClearance.new()
+	site_clearance.bind(world,ecology,gathering,_site_read_guard)
+	site_clearance.bind_occupation(construction)
+	site_clearance.set_async_generation(_site_async_enabled)
+	# An invalid bounds manifest blocks placements but never disables unrelated resource gathering.
+	construction.require_site_clearance(Callable(site_clearance,"assess"))
+
+func clear_site_obstruction(ecology,definition_id:String,site_lat:float,site_lon:float,source_id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	# The preview dispatcher supplies its trusted current player/viewpoint coordinates
+	# and game day. Never accept a caller-supplied fake candidate or inventory amount.
+	if not ensure_gathering(ecology) or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):
+		return {"ok":false,"reason":"Wait for the authoritative plant and workshop boundary"}
+	if source_id.is_empty() or source_id.length()>160:
+		return {"ok":false,"reason":"Invalid obstruction identity"}
+	var site:Dictionary=construction.assess(definition_id,site_lat,site_lon,day,TECHS,ERA)
+	if str(site.get("reason",""))!="vegetation_clearance_required":
+		return {"ok":false,"reason":"Current proposed site does not have an eligible clearance assessment; resolve other blockers first"}
+	for obstruction in site.get("vegetation",{}).get("obstructions",[]):
+		if str(obstruction.id)!=source_id:continue
+		if not bool(obstruction.can_attempt_fell):return {"ok":false,"reason":str(obstruction.reason)}
+		# Existing finite mapped whole-tree transfer; no new stock source or clearance shortcut.
+		var receipt:=gather_plant(ecology,obstruction.candidate,"wood",actor_lat,actor_lon)
+		if not receipt.ok:receipt["reason"]=str(receipt.get("error","Clearing transfer refused"))
+		return receipt
+	return {"ok":false,"reason":"Selected source no longer overlaps the proposed site; refresh assessment"}
 
 func gather_plant(ecology,item:Dictionary,kind:String,actor_lat:float,actor_lon:float)->Dictionary:
 	if not ensure_gathering(ecology) or not synchronized(int(ecology.tick)/Ecology.DAY_TICKS):return {"ok":false,"error":"Wait for game calendar"}
@@ -430,6 +484,8 @@ func load_snapshot(data:Dictionary)->Dictionary:
 
 func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
 	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial
+	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.
+	_bind_site_clearance(validated.ecology)
 	validated["restore_generation"]=generation
 	return validated
 

@@ -4393,7 +4393,7 @@
 
 ## Verified independently modeled juvenile age variants (not extra primary IDs)
 
-20 additional dedicated juvenile visual models, 11 wild and 9 domestic; see [age variant register](docs/assets/animal_age_variant_status.md). Base primary asset total remains 3,946; existing juvenile PAN primaries remain counted once. These age meshes are not additional species or LOD duplicates.
+32 additional dedicated juvenile visual models, 23 wild and 9 domestic; see [age variant register](docs/assets/animal_age_variant_status.md). Base primary asset total remains 4,011; existing juvenile PAN primaries remain counted once. These age meshes are not additional species or LOD duplicates.
 
 | Status | Age variant ID | Adult ID | Model | Runtime |
 |---|---|---|---|---|
@@ -4417,6 +4417,18 @@
 | ✅ age variant | JUV-PAN-000051 | PAN-000051 | Domestic sheep lamb | [assets/runtime/fauna/Lamb_mobile.glb](assets/runtime/fauna/Lamb_mobile.glb) |
 | ✅ age variant | JUV-PAN-000052 | PAN-000052 | Domestic goat kid | [assets/runtime/fauna/GoatKid_mobile.glb](assets/runtime/fauna/GoatKid_mobile.glb) |
 | ✅ age variant | JUV-PAN-000053 | PAN-000053 | Domestic piglet | [assets/runtime/fauna/Piglet_mobile.glb](assets/runtime/fauna/Piglet_mobile.glb) |
+| ✅ age variant | JUV-FAU-000009 | FAU-000009 | Polar bear cub | [assets/runtime/fauna/juveniles/PolarBearCub_juvenile_mobile.glb](assets/runtime/fauna/juveniles/PolarBearCub_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000010 | FAU-000010 | Giant panda cub | [assets/runtime/fauna/juveniles/GiantPandaCub_juvenile_mobile.glb](assets/runtime/fauna/juveniles/GiantPandaCub_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000016 | FAU-000016 | Wildebeest calf | [assets/runtime/fauna/juveniles/WildebeestCalf_juvenile_mobile.glb](assets/runtime/fauna/juveniles/WildebeestCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000017 | FAU-000017 | Cape buffalo calf | [assets/runtime/fauna/juveniles/CapeBuffaloCalf_juvenile_mobile.glb](assets/runtime/fauna/juveniles/CapeBuffaloCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000018 | FAU-000018 | Hippopotamus calf | [assets/runtime/fauna/juveniles/HippopotamusCalf_juvenile_mobile.glb](assets/runtime/fauna/juveniles/HippopotamusCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000019 | FAU-000019 | White rhinoceros calf | [assets/runtime/fauna/juveniles/WhiteRhinoCalf_juvenile_mobile.glb](assets/runtime/fauna/juveniles/WhiteRhinoCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000020 | FAU-000020 | Bactrian camel calf | [assets/runtime/fauna/juveniles/BactrianCamelCalf_juvenile_mobile.glb](assets/runtime/fauna/juveniles/BactrianCamelCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000021 | FAU-000021 | Dromedary camel calf | [assets/runtime/fauna/juveniles/DromedaryCalf_juvenile_mobile.glb](assets/runtime/fauna/juveniles/DromedaryCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000022 | FAU-000022 | Yak calf | [assets/runtime/fauna/juveniles/YakCalf_juvenile_mobile.glb](assets/runtime/fauna/juveniles/YakCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000023 | FAU-000023 | Mountain goat kid | [assets/runtime/fauna/juveniles/MountainGoatKid_juvenile_mobile.glb](assets/runtime/fauna/juveniles/MountainGoatKid_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000024 | FAU-000024 | Alpine ibex kid | [assets/runtime/fauna/juveniles/AlpineIbexKid_juvenile_mobile.glb](assets/runtime/fauna/juveniles/AlpineIbexKid_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000027 | FAU-000027 | Moose calf | [assets/runtime/fauna/juveniles/MooseCalf_juvenile_mobile.glb](assets/runtime/fauna/juveniles/MooseCalf_juvenile_mobile.glb) |
 
 
 ## Overnight verified modern/advanced civilian stock — 33 new primaries

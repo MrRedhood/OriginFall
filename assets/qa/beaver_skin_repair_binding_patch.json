@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Beaver_mobile.glb",
+  "old_mobile_sha256": "9caa510de6bd25c722d74882701c5fe71bb5086abb63a5ffecef175a34eea32d",
+  "new_mobile_sha256": "77f86ffdb748ba38db872ce15bcd4d9827c296f530aea6b2fb160b4540c762da",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Beaver_HQ.glb",
+  "HQ_sha256": "86a9ca48673c4ca210672c0b81965fe8c7e8bdd42a1eef17b73ff8bb15a81c0e",
+  "source": "assets/blender/fauna/Beaver_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "e38c22cc369931516b02d445a29272e98906534a8a523c2ca6f13b4e34c532c5",
+  "affected_ids": [
+    "FAU-000033"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

@@ -7,7 +7,7 @@
     "FOD": 34,
     "HUT": 30,
     "INF": 56,
-    "JUV": 20,
+    "JUV": 32,
     "LGT": 62,
     "PAN": 60,
     "PBL": 204,
@@ -59,9 +59,9 @@
     "BLD_25": 1
   },
   "primary_count": 4011,
-  "age_variant_count": 20,
+  "age_variant_count": 32,
   "design_enriched": 1926,
-  "exact_resource_matches": 169,
+  "exact_resource_matches": 340,
   "source": "completed assets.md and canonical resource/species/plant registry, baseline 6d4e3966179523030f5bfd2c68b10fae6f7a8923",
   "sharded_namespaces": [
     "BLD"

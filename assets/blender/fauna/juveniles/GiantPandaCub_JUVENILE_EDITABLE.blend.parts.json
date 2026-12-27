@@ -1,0 +1,18 @@
+{
+  "name": "GiantPandaCub_JUVENILE_EDITABLE.blend",
+  "bytes": 2694429,
+  "sha256": "538cf143ae6bddc555024b1070bef661950783776efa0d6d3f99b9cf9f0d180f",
+  "parts": [
+    {
+      "path": "assets/blender/fauna/juveniles/GiantPandaCub_JUVENILE_EDITABLE.blend.part01",
+      "bytes": 1700000,
+      "sha256": "b1ea8fbf6bec3f1a8e3e9ef0a980b44362f68869da25c425e6ebb27c1758a9b2"
+    },
+    {
+      "path": "assets/blender/fauna/juveniles/GiantPandaCub_JUVENILE_EDITABLE.blend.part02",
+      "bytes": 994429,
+      "sha256": "f755021c5c398d04a0010b38d0de8084d5f715e28eb90ede8e1cdf20fcc1f4bd"
+    }
+  ],
+  "reconstruction": "Concatenate exact bytes in listed order. Reopened Blender-compressed editable R0/R1 source."
+}

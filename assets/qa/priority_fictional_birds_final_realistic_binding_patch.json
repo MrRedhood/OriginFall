@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult",
+  "runtime_path": "assets/runtime/fauna/Priority_Fictional_Birds_Final.glb",
+  "old_mobile_sha256": "e59f415ca1d5051361848acc9020cb40bd1175aa93a12a6017488fa179bf15e2",
+  "new_mobile_sha256": "7eb3cc32647d10e9f91488a1b9d37d66c8a1fb12f00771fd2bcca7c2aefa7146",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Priority_Fictional_Birds_Final_HQ.glb",
+  "HQ_sha256": "75a0b5a5bc73f06daa61aef54f0332fdeda6e281d53323b0427f2671a1a961ed",
+  "source": "assets/blender/fauna/Priority_Fictional_Birds_Final_REALISTIC.blend.parts.json",
+  "source_sha256": "a05cb5e21bd0db2e36268ea50e63922778dcae424fe488f70d0cf01eb10c759c",
+  "affected_ids": [
+    "PAN-000055",
+    "PAN-000056"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

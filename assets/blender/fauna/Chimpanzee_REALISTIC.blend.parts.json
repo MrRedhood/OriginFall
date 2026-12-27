@@ -1,0 +1,27 @@
+{
+  "reconstruct_to": "Chimpanzee_REALISTIC.blend",
+  "size": 11856337,
+  "sha256": "af2ba3f8b86600b1875d9eb62c932aa9d798e1f3424f214c394819bb3ce765de",
+  "parts": [
+    {
+      "path": "Chimpanzee_REALISTIC.blend.part01",
+      "size": 3400000,
+      "sha256": "124a610bde99961ff8ea5a5915acbba1ea2ed197836cdea4ec999facde770f20"
+    },
+    {
+      "path": "Chimpanzee_REALISTIC.blend.part02",
+      "size": 3400000,
+      "sha256": "d4b7314b41accea4e04e1455cdc029b5334ec03a7abd6528caf8a81169354bc5"
+    },
+    {
+      "path": "Chimpanzee_REALISTIC.blend.part03",
+      "size": 3400000,
+      "sha256": "5a2f8c597d3e961b7c67a46093fa789f3422f95c4d49e984c5109f5df9a733ff"
+    },
+    {
+      "path": "Chimpanzee_REALISTIC.blend.part04",
+      "size": 1656337,
+      "sha256": "6fad186a043db3dc7b8f22d0ec710d34b8c16e50986a72d61c6dde59468f4d33"
+    }
+  ]
+}

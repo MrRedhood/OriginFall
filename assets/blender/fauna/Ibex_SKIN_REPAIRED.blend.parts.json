@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Ibex_SKIN_REPAIRED.blend",
+  "size": 3892252,
+  "sha256": "d6d5e115ba5ea233ee9c8a7a853e6b254ca9e1bec4a4fd1a1d1eb59bc17597bd",
+  "parts": [
+    {
+      "path": "Ibex_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "f9a41d47f53b1fa6c14986e414f1c6688a1341228cbcc320a172e4f4b685eb24"
+    },
+    {
+      "path": "Ibex_SKIN_REPAIRED.blend.part02",
+      "size": 492252,
+      "sha256": "5dbbd9ee9a65b0e9b3073a60596f6f851626ce82302d7b692d145b801069b7d0"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

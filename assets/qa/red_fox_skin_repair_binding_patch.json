@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Red_Fox_mobile.glb",
+  "old_mobile_sha256": "272b332dec16d3dfdb1448360f02ed56539fd9f9a5179acce0cd63f8e0f13714",
+  "new_mobile_sha256": "a5cbe410833be59c3e62ef301770d0646fc2535903104a8c0a78aaf407af97ef",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Red_Fox_HQ.glb",
+  "HQ_sha256": "751d21e4fdfe84c4e9aff8fe96738490ab736419a3a339dab5fc4fd87abee61e",
+  "source": "assets/blender/fauna/Red_Fox_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "ee10d1060510bb5b037219ac264a0232cafd0ce209abd43c790dba9836bba534",
+  "affected_ids": [
+    "FAU-000007"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

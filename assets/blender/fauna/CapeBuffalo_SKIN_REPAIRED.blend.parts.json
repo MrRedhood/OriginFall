@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "CapeBuffalo_SKIN_REPAIRED.blend",
+  "size": 3601067,
+  "sha256": "8a0fe78b9dc2411bbc4c11e09094f8a8bdb9488cd6d2ca4508c139fbc77f456a",
+  "parts": [
+    {
+      "path": "CapeBuffalo_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "57a04d4cd414a3fc746c61d9dd6ae3a7bc10ce5c135bf93f55325f71df102221"
+    },
+    {
+      "path": "CapeBuffalo_SKIN_REPAIRED.blend.part02",
+      "size": 201067,
+      "sha256": "0389e0076b32be9b0ea40982e812c4ffecf373f910bed0573d3cd38ecd6343d5"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

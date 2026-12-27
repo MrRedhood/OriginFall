@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Red_Fox_SKIN_REPAIRED.blend",
+  "size": 3741002,
+  "sha256": "ee10d1060510bb5b037219ac264a0232cafd0ce209abd43c790dba9836bba534",
+  "parts": [
+    {
+      "path": "Red_Fox_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "156cff6fcf7b52b10a5a9f4c048d6b3ac65b516b3c4ddc51ec40f494d51d3547"
+    },
+    {
+      "path": "Red_Fox_SKIN_REPAIRED.blend.part02",
+      "size": 341002,
+      "sha256": "ba8108fca6a719ba69fbb3cf4148981484947fef99acfdfa528740ddc4c8d048"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Grey_Wolf_SKIN_REPAIRED.blend",
+  "size": 3663494,
+  "sha256": "f8edac6cb3a19c7ffca313880c5c383d66dc716fdc1622970f47c378dc352f8b",
+  "parts": [
+    {
+      "path": "Grey_Wolf_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "f60ed7d04a2beb3260dc84e78cf4c313a48ac346ae01932151e916774e60dfd9"
+    },
+    {
+      "path": "Grey_Wolf_SKIN_REPAIRED.blend.part02",
+      "size": 263494,
+      "sha256": "a8da1d5f72c93df94ba22cc659acf315ac1bd014be05f22cbf5f10d2b8e61277"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

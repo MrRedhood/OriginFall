@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Brown_Bear_mobile.glb",
+  "old_mobile_sha256": "808ae2f1287886d30c577ba23a28b4cf5a2f3a08680deacb07ed3070e0d4993f",
+  "new_mobile_sha256": "2f83c865c2f5c3a33d5fa3a3476486f64a5750482446c830d02ca82af57058dd",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Brown_Bear_HQ.glb",
+  "HQ_sha256": "603a3ad52c9e80c33e67ebd7e015e0365d55546e4ea7dea7510f82229e34b5c0",
+  "source": "assets/blender/fauna/Brown_Bear_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "22f39549fa0d7639c47151475a03d2d1fba9367d04e63058d496ba929ed40269",
+  "affected_ids": [
+    "FAU-000008"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

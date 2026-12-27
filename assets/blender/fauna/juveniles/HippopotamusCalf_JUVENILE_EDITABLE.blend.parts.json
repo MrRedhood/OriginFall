@@ -1,0 +1,18 @@
+{
+  "name": "HippopotamusCalf_JUVENILE_EDITABLE.blend",
+  "bytes": 2816651,
+  "sha256": "3cc9d74678a372757f064e976819690a02a9a8f527f696e143fd60140aae0884",
+  "parts": [
+    {
+      "path": "assets/blender/fauna/juveniles/HippopotamusCalf_JUVENILE_EDITABLE.blend.part01",
+      "bytes": 1700000,
+      "sha256": "41edfe3929a80bf0549413c8719506b7bf101b88c8071d0a19d8fcb1fc956599"
+    },
+    {
+      "path": "assets/blender/fauna/juveniles/HippopotamusCalf_JUVENILE_EDITABLE.blend.part02",
+      "bytes": 1116651,
+      "sha256": "924e82f713181265261160c91ec46a46b4dd288f142e493aeda16401cdfe9f99"
+    }
+  ],
+  "reconstruction": "Concatenate exact bytes in listed order. Reopened Blender-compressed editable R0/R1 source."
+}

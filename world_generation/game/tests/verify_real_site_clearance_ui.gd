@@ -1,0 +1,93 @@
+extends SceneTree
+const Controller=preload("res://game/ui/world_menu_controller.tscn")
+const Session=preload("res://game/scripts/independent_session.gd")
+const MAPLE_ID="PLANT:20261227:50718072:40507738"
+var checks:=0
+var failures:=0
+func ck(ok:bool,label:String)->void:
+	checks+=1
+	if not ok:failures+=1;push_error(label)
+func _initialize()->void:call_deferred("_run")
+func _wait_world(menu)->bool:
+	var end:=Time.get_ticks_msec()+150000
+	while Time.get_ticks_msec()<end:
+		var sc=menu.world
+		if sc!=null and sc.workshop!=null and sc.workshop.ready and sc.living!=null and sc.living.ready_for_life and sc.living.focus_job==null and sc.workshop.synchronized(sc._current_game_day()) and sc.workshop.site_clearance!=null:
+			return true
+		await create_timer(.05).timeout
+	return false
+func _find_maple(world)->Dictionary:
+	var view=world.render_snapshot()
+	view.set_anchor(-0.66111840295553,-2.22110600508106)
+	for z in range(-1,1):
+		for x in range(-1,1):
+			for item in view.natural_instances(Vector2i(x,z),180):
+				if item.id==MAPLE_ID:return item
+	return {}
+func _run()->void:
+	var menu=Controller.instantiate()
+	root.add_child(menu)
+	await process_frame
+	# Run with fresh isolated XDG user-data. Never delete a player's save.
+	ck(menu.menu.visible and menu.world==null,"actual owner menu")
+	menu.menu.find_child("PlayButton",true,false).pressed.emit()
+	var seed:LineEdit=menu.menu.find_child("WorldSeed",true,false)
+	seed.text="20261227";seed.text_changed.emit(seed.text)
+	menu.menu.find_child("StartNewButton",true,false).pressed.emit()
+	ck(await _wait_world(menu),"real menu launches reference world and bound authority")
+	if menu.world==null or menu.world.workshop.site_clearance==null:quit(1);return
+	var scene=menu.world
+	scene.living.game_speed=0.0
+	var item:=_find_maple(scene.world)
+	ck(not item.is_empty() and item.asset=="PLT-000149","actual reference Maple located from geometry")
+	if item.is_empty():quit(1);return
+	scene._jump(item.lat,item.lon)
+	await process_frame
+	ck(await _wait_world(menu),"live focus region and authoritative boundary ready")
+	scene.living.game_speed=0.0
+	scene._toggle_workshop()
+	var panel=scene.construction_panel
+	ck(panel.visible and panel.select_building_definition("BLD-000001"),"real construction UI selected shelter at exact location")
+	var deadline:=Time.get_ticks_msec()+15000
+	var assessed:Dictionary={}
+	while Time.get_ticks_msec()<deadline:
+		var c:Dictionary=scene._workshop_context()
+		assessed=scene.workshop.construction.assess("BLD-000001",c.lat,c.lon,scene._current_game_day(),Session.TECHS,Session.ERA)
+		if assessed.get("reason")=="vegetation_clearance_required":break
+		await create_timer(.05).timeout
+	ck(assessed.get("reason")=="vegetation_clearance_required" and not assessed.ok,"real async clearance result blocks proposed placement")
+	if assessed.get("reason")!="vegetation_clearance_required":print(assessed);quit(1);return
+	panel.refresh()
+	ck(panel._clearance_picker.visible and panel._place.disabled,"actual panel blocks placement and lists obstruction")
+	var index:=-1
+	for i in range(panel._clearance_rows.size()):
+		if panel._clearance_rows[i].id==MAPLE_ID:index=i;break
+	ck(index>=0,"exact Maple appears in actual UI")
+	if index<0:quit(1);return
+	panel._clearance_picker.select(index);panel._select_clearance(index)
+	ck(not panel._clearance_button.disabled and panel._clearance_detail.text.contains(MAPLE_ID),"explicit mapped tree select")
+	var before:int=scene.workshop.production.available("maple_log")
+	var receipts:int=scene.workshop.gathering.receipts.size()
+	panel._clearance_button.pressed.emit()
+	ck(scene.workshop.production.available("maple_log")==before+240 and scene.workshop.gathering.receipts.size()==receipts+1 and scene.living.ecology.plants.view(MAPLE_ID).stage=="felled","trusted root dispatcher accepts exact finite 240 logs once")
+	ck(not panel._place.disabled,"real UI re-assesses cleared site")
+	panel._condition.button_pressed=true
+	panel._place.pressed.emit()
+	ck(scene.workshop.construction.list_instances().size()==1 and scene.workshop.construction.list_instances()[0].status=="planned","actual root UI places planned structure only after clear")
+	# A new remote assessment triggers immutable async work; ordinary menu return must join it.
+	var adapter=scene.workshop.site_clearance
+	var launched:=false
+	for x in [-600.0,600.0,-900.0,900.0,1200.0]:
+		var geo:Array=scene.world.geodesic(item.lat,item.lon,x,200.0)
+		var a:Dictionary=scene.workshop.construction.assess("BLD-000001",geo[0],geo[1],scene._current_game_day(),Session.TECHS,Session.ERA)
+		if adapter._worker!=null and adapter._worker.is_alive():
+			launched=true;break
+	ck(launched,"actual preview starts a new async geography worker before return")
+	scene.world_return.emit()
+	await process_frame
+	await process_frame
+	ck(menu.world==null and menu.menu.visible and adapter._worker==null,"normal menu teardown joins active clearance worker")
+	menu.queue_free()
+	await process_frame
+	print("REAL_SITE_CLEARANCE_UI checks=",checks," failures=",failures)
+	quit(1 if failures else 0)

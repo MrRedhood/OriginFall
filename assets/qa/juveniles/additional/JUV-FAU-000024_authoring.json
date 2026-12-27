@@ -1,0 +1,375 @@
+{
+  "id": "JUV-FAU-000024",
+  "adult_id": "FAU-000024",
+  "species_id": "JUV-FAU-000024",
+  "taxon_model_id": "FAU-000024",
+  "name": "Alpine ibex kid",
+  "kind": "ibex",
+  "original_runtime_path": "assets/runtime/fauna/Ibex_mobile.glb",
+  "original_runtime_sha256": "e3923342fcdbb58943c51c149ac000ec16c98b347a8348ce761e55f53916cc2c",
+  "source": "assets/blender/fauna/juveniles/AlpineIbexKid_JUVENILE_EDITABLE.blend.parts.json",
+  "source_sha256": "3350eabb5eab082b8d708cba8e2a1983bfc6bcd93557ca5379e91e237fa06c9d",
+  "runtime": "assets/runtime/fauna/juveniles/AlpineIbexKid_juvenile_mobile.glb",
+  "runtime_sha256": "8393b542d8dcab6cf5ee1bb0dded9e1dfefd217e3da4b7c3afbacf4928451e7d",
+  "source_scope": "Android-editable independently modified R0/R1, exact original adult parent skeleton topology, adapted juvenile rest geometry and age-appropriate native motion; packed age coat and original normal atlases. Original adult higher tiers untouched; no fabricated HQ master.",
+  "anatomy_parameters": {
+    "body_length": 0.46,
+    "leg_height": 0.67,
+    "barrel_depth": 0.39,
+    "barrel_breadth": 0.42,
+    "neck_length": 0.46,
+    "neck_elevation": 0.54,
+    "muzzle_length": 0.51,
+    "cranium_breadth": 0.7,
+    "cranium_height": 0.69,
+    "foot_breadth": 0.58,
+    "tail_length": 0.65
+  },
+  "original_bounds": {
+    "R0": [
+      [
+        -0.28141123056411743,
+        0.28198346495628357
+      ],
+      [
+        -1.1707019805908203,
+        0.8077895641326904
+      ],
+      [
+        0.007892243564128876,
+        1.6476821899414062
+      ]
+    ],
+    "R1": [
+      [
+        -0.28397461771965027,
+        0.2840365171432495
+      ],
+      [
+        -1.1531860828399658,
+        0.7724549174308777
+      ],
+      [
+        0.010559716261923313,
+        1.6479618549346924
+      ]
+    ]
+  },
+  "juvenile_bounds": {
+    "R0": [
+      [
+        -0.11819271743297577,
+        0.11843305826187134
+      ],
+      [
+        -0.5535380244255066,
+        0.35324275493621826
+      ],
+      [
+        0.003999999724328518,
+        0.7454804182052612
+      ]
+    ],
+    "R1": [
+      [
+        -0.11926934123039246,
+        0.11929533630609512
+      ],
+      [
+        -0.5446048974990845,
+        0.34621623158454895
+      ],
+      [
+        0.005787206813693047,
+        0.745887815952301
+      ]
+    ]
+  },
+  "adult_height_m": 1.6397899463772774,
+  "juvenile_height_m": 0.7414804184809327,
+  "height_ratio": 0.45218012228886745,
+  "mature_part_operations": {
+    "R0": [
+      {
+        "operation": "shrink isolated adult ibex horn to juvenile bud",
+        "vertices": 160,
+        "bounds": [
+          [
+            0.010270530357956886,
+            0.2447396218776703
+          ],
+          [
+            -0.9147441387176514,
+            -0.09888604283332825
+          ],
+          [
+            1.2073472738265991,
+            1.6435540914535522
+          ]
+        ]
+      },
+      {
+        "operation": "shrink isolated adult ibex horn to juvenile bud",
+        "vertices": 151,
+        "bounds": [
+          [
+            -0.24533171951770782,
+            -0.008635595440864563
+          ],
+          [
+            -0.9128304123878479,
+            -0.1083991676568985
+          ],
+          [
+            1.2051204442977905,
+            1.6476821899414062
+          ]
+        ]
+      }
+    ],
+    "R1": [
+      {
+        "operation": "shrink isolated adult ibex horn to juvenile bud",
+        "vertices": 52,
+        "bounds": [
+          [
+            -0.2439301311969757,
+            -0.01897948794066906
+          ],
+          [
+            -0.8996968269348145,
+            -0.18424281477928162
+          ],
+          [
+            1.2332271337509155,
+            1.6479618549346924
+          ]
+        ]
+      },
+      {
+        "operation": "shrink isolated adult ibex horn to juvenile bud",
+        "vertices": 48,
+        "bounds": [
+          [
+            0.0026380738709121943,
+            0.24395893514156342
+          ],
+          [
+            -0.8991357684135437,
+            -0.22422072291374207
+          ],
+          [
+            1.2266422510147095,
+            1.6361839771270752
+          ]
+        ]
+      }
+    ]
+  },
+  "coat": {
+    "R0": {
+      "mapped_texels": 135619,
+      "size": [
+        768,
+        768
+      ],
+      "mean_color_change": 0.05686701834201813
+    },
+    "R1": {
+      "mapped_texels": 19979,
+      "size": [
+        256,
+        256
+      ],
+      "mean_color_change": 0.05807577073574066
+    }
+  },
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "bone_parents": {
+    "root": null,
+    "pelvis": "root",
+    "spine": "pelvis",
+    "chest": "spine",
+    "neckA": "chest",
+    "neckB": "neckA",
+    "neckC": "neckB",
+    "head": "neckC",
+    "earL": "head",
+    "earR": "head",
+    "frontLUpper": "chest",
+    "frontLLower": "frontLUpper",
+    "frontLPaw": "frontLLower",
+    "frontRUpper": "chest",
+    "frontRLower": "frontRUpper",
+    "frontRPaw": "frontRLower",
+    "tailA": "pelvis",
+    "tailB": "tailA",
+    "tailC": "tailB",
+    "hindLUpper": "pelvis",
+    "hindLLower": "hindLUpper",
+    "hindLPaw": "hindLLower",
+    "hindRUpper": "pelvis",
+    "hindRLower": "hindRUpper",
+    "hindRPaw": "hindRLower"
+  },
+  "clips": [
+    "death",
+    "hurt",
+    "hop",
+    "climb_step",
+    "rise",
+    "rest",
+    "ledge_step",
+    "drink",
+    "alert",
+    "graze_walk",
+    "run",
+    "trot",
+    "walk",
+    "idle",
+    "nurse",
+    "juvenile_play"
+  ],
+  "omitted_mature_clips": [
+    "horn_display"
+  ],
+  "retarget_evidence": {
+    "death": {
+      "key_frames": 73,
+      "max_ground_adjustment_m": 0.05106374928355217,
+      "minimum_sample_z": 0.003999948501586914,
+      "maximum_sample_z": 0.004000082146376371,
+      "rotation_amplitude": 0.96
+    },
+    "hurt": {
+      "key_frames": 73,
+      "max_ground_adjustment_m": 0.0036933341026306153,
+      "minimum_sample_z": 0.003999948035925627,
+      "maximum_sample_z": 0.004000051412731409,
+      "rotation_amplitude": 0.96
+    },
+    "hop": {
+      "key_frames": 73,
+      "max_ground_adjustment_m": 0.010853352300822735,
+      "minimum_sample_z": 0.00399988004937768,
+      "maximum_sample_z": 0.0040000490844249725,
+      "rotation_amplitude": 0.96
+    },
+    "climb_step": {
+      "key_frames": 73,
+      "max_ground_adjustment_m": 0.005709739677608013,
+      "minimum_sample_z": 0.00399994570761919,
+      "maximum_sample_z": 0.004000088665634394,
+      "rotation_amplitude": 0.96
+    },
+    "rise": {
+      "key_frames": 73,
+      "max_ground_adjustment_m": 0.00661269835755229,
+      "minimum_sample_z": 0.003999949432909489,
+      "maximum_sample_z": 0.004000082146376371,
+      "rotation_amplitude": 0.96
+    },
+    "rest": {
+      "key_frames": 73,
+      "max_ground_adjustment_m": 0.00661269835755229,
+      "minimum_sample_z": 0.003999947104603052,
+      "maximum_sample_z": 0.004000066313892603,
+      "rotation_amplitude": 0.96
+    },
+    "ledge_step": {
+      "key_frames": 73,
+      "max_ground_adjustment_m": 0.0030804879926145078,
+      "minimum_sample_z": 0.003999949432909489,
+      "maximum_sample_z": 0.004000052809715271,
+      "rotation_amplitude": 0.96
+    },
+    "drink": {
+      "key_frames": 73,
+      "max_ground_adjustment_m": 0.010366858258843422,
+      "minimum_sample_z": 0.003999939188361168,
+      "maximum_sample_z": 0.004000055603682995,
+      "rotation_amplitude": 0.88
+    },
+    "alert": {
+      "key_frames": 73,
+      "max_ground_adjustment_m": 0.0012678348422050477,
+      "minimum_sample_z": 0.004000015556812286,
+      "maximum_sample_z": 0.004000015556812286,
+      "rotation_amplitude": 0.96
+    },
+    "graze_walk": {
+      "key_frames": 65,
+      "max_ground_adjustment_m": 0.007596237860620022,
+      "minimum_sample_z": 0.003999953158199787,
+      "maximum_sample_z": 0.0040000928565859795,
+      "rotation_amplitude": 0.88
+    },
+    "run": {
+      "key_frames": 25,
+      "max_ground_adjustment_m": 0.012217408321797848,
+      "minimum_sample_z": 0.003999912180006504,
+      "maximum_sample_z": 0.004000034183263779,
+      "rotation_amplitude": 0.96
+    },
+    "trot": {
+      "key_frames": 33,
+      "max_ground_adjustment_m": 0.004753499567508698,
+      "minimum_sample_z": 0.003999941982328892,
+      "maximum_sample_z": 0.004000076092779636,
+      "rotation_amplitude": 0.96
+    },
+    "walk": {
+      "key_frames": 49,
+      "max_ground_adjustment_m": 0.0067263788506388665,
+      "minimum_sample_z": 0.0039999461732804775,
+      "maximum_sample_z": 0.004000094253569841,
+      "rotation_amplitude": 0.96
+    },
+    "idle": {
+      "key_frames": 73,
+      "max_ground_adjustment_m": 0.0012678348422050477,
+      "minimum_sample_z": 0.004000015556812286,
+      "maximum_sample_z": 0.004000015556812286,
+      "rotation_amplitude": 0.96
+    }
+  },
+  "scope": "Representative walking-age juvenile appearance, no invented biological age thresholds or development stages. In-place retargeted native clips, no physical mobile FPS or collision simulation.",
+  "authored_juvenile_clips": {
+    "nurse": {
+      "key_frames": 15,
+      "max_ground_adjustment_m": 1.1213123797537694e-09,
+      "description": "Natural age-appropriate nuzzling/feeding posture; no parent contact simulation"
+    },
+    "juvenile_play": {
+      "key_frames": 15,
+      "max_ground_adjustment_m": 1.1213123797537694e-09,
+      "description": "Gentle alternating forepaw/head playful gesture; actual skin motion, not a chase or attack"
+    }
+  }
+}

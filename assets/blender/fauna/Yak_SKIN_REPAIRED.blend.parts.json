@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Yak_SKIN_REPAIRED.blend",
+  "size": 3843522,
+  "sha256": "d4bf5d783c4b398e38b07d163e3d60cfe3e34ef775a4f7147581a18df1330785",
+  "parts": [
+    {
+      "path": "Yak_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "91c4d59f7c073a93bef92f56c1a6cd5b6160e8aee2b9c09429dda099ea545f0b"
+    },
+    {
+      "path": "Yak_SKIN_REPAIRED.blend.part02",
+      "size": 443522,
+      "sha256": "33336085edcccc802b8dc30785018a5ee278575158882232604e9a9dc75b22a9"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

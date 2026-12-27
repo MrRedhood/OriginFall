@@ -1,0 +1,18 @@
+{
+  "name": "MooseCalf_JUVENILE_EDITABLE.blend",
+  "bytes": 2693352,
+  "sha256": "a2302d759962ec441af29da27b677b1660d5a046833b304b3c7728e077ee799a",
+  "parts": [
+    {
+      "path": "assets/blender/fauna/juveniles/MooseCalf_JUVENILE_EDITABLE.blend.part01",
+      "bytes": 1700000,
+      "sha256": "8580d02af1eaa07268ad2a29c366593b87b20ba58a829de788e52e2272dad61d"
+    },
+    {
+      "path": "assets/blender/fauna/juveniles/MooseCalf_JUVENILE_EDITABLE.blend.part02",
+      "bytes": 993352,
+      "sha256": "2b49ef59f81f707c068ed372078e80d8ce347d239aaaeafd48273e8c91b199b6"
+    }
+  ],
+  "reconstruction": "Concatenate exact bytes in listed order. Reopened Blender-compressed editable R0/R1 source."
+}

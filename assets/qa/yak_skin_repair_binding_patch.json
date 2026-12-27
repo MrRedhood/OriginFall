@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Yak_mobile.glb",
+  "old_mobile_sha256": "edfa89527381dee418ae9910d4fb0c603cfd78a82abc91b2d54eb7676bb2e587",
+  "new_mobile_sha256": "af5a798c2c6acaae37bae16db53ab6f7041b9ec8f84426d19f18c9616a18ea14",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Yak_HQ.glb",
+  "HQ_sha256": "3c5fc29a61ced79b4a78e8dc4e4801af7b9697743b6aca72e398a9657f96f533",
+  "source": "assets/blender/fauna/Yak_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "d4bf5d783c4b398e38b07d163e3d60cfe3e34ef775a4f7147581a18df1330785",
+  "affected_ids": [
+    "FAU-000022"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

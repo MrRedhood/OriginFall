@@ -1,0 +1,18 @@
+{
+  "name": "DromedaryCalf_JUVENILE_EDITABLE.blend",
+  "bytes": 2824327,
+  "sha256": "8a707609515fc86708f2a41ff03d2a4e03d1d6fc96bc992ed8293b18ff43af32",
+  "parts": [
+    {
+      "path": "assets/blender/fauna/juveniles/DromedaryCalf_JUVENILE_EDITABLE.blend.part01",
+      "bytes": 1700000,
+      "sha256": "62471c563bdc0e303d33b24b1928d14569db4044e6bedbe88374570c04bdf61f"
+    },
+    {
+      "path": "assets/blender/fauna/juveniles/DromedaryCalf_JUVENILE_EDITABLE.blend.part02",
+      "bytes": 1124327,
+      "sha256": "662ed9bae5c07a81acca9a2b159689ad16eb9f5ed2f749250f661ae2b25d15d9"
+    }
+  ],
+  "reconstruction": "Concatenate exact bytes in listed order. Reopened Blender-compressed editable R0/R1 source."
+}

@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Beaver_SKIN_REPAIRED.blend",
+  "size": 4218581,
+  "sha256": "e38c22cc369931516b02d445a29272e98906534a8a523c2ca6f13b4e34c532c5",
+  "parts": [
+    {
+      "path": "Beaver_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "dcaad1085a733adf05eef72d419e8e77367b5e8f0aff555b9a2bf80a9b370643"
+    },
+    {
+      "path": "Beaver_SKIN_REPAIRED.blend.part02",
+      "size": 818581,
+      "sha256": "769204fa430fcb809e07f9a9cc9218c370d184b26ca71f26f85e28be714174d3"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

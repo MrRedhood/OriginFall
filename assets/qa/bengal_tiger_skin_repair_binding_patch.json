@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Bengal_Tiger_mobile.glb",
+  "old_mobile_sha256": "baf00f71ab85f6edb3633ad85a6435e73f6223b91d7201cef3eeb9103649f8b2",
+  "new_mobile_sha256": "b08b14daf914c90b3ca203c70757e12c179aad67d486615e5476cd79f88a118d",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Bengal_Tiger_HQ.glb",
+  "HQ_sha256": "c29b51118f81ec0fd1aa2a8306815d9989bfb13b0cbda3d37dc41bde63e61ab4",
+  "source": "assets/blender/fauna/Bengal_Tiger_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "bbfbe25ffd3f3b213b9c930cebf157b525132fb8e59c6123b02ee16069f37134",
+  "affected_ids": [
+    "FAU-000004"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

@@ -15,6 +15,15 @@ var ordered_ids:Array[String]=[]
 var cursor:int=0
 var pending:bool=false
 var changed:Dictionary={}
+# Optional independent-world occupied-footprint policy. Derived callback never saved.
+var _occupation_guard:Callable
+
+func set_occupation_guard(guard:Callable=Callable())->void:
+	_occupation_guard=guard
+
+func growth_occupation(id:String,asset:String)->String:
+	return str(_occupation_guard.call(id,asset)) if _occupation_guard.is_valid() else ""
+
 func _init(seed:int=0)->void:
 	world_seed=seed
 	var data=JSON.parse_string(FileAccess.get_file_as_string(PATH))
@@ -56,6 +65,7 @@ func plant_from_seed(source:String,id:String,habitat:Dictionary)->bool:
 	if pending or not plants.has(source) or plants.has(id) or not _id_ok(id) or plants.size()>=MAX_PLANTS:return false
 	var parent:Dictionary=plants[source]
 	if parent.stage!="mature" or parent.seeds<1:return false
+	if not growth_occupation(id,parent.asset).is_empty():return false
 	var h:=_habitat(habitat)
 	if h.is_empty():return false
 	var row:Dictionary={"asset":parent.asset,"stage":"seed","growth":0,"stress":0,"edible":0,"nectar":0,"wood":0,"seeds":0,"age":0,"last_size":0,"generation":0,"last_seed_tick":clock,"ready_tick":clock,"habitat":h,"home":parent.home.duplicate(true),"natural_regeneration":bool(habitat.get("natural_regeneration",true)),"registered_tick":clock}
@@ -190,6 +200,7 @@ func seed_or_replant(id:String,seed_units:int=1)->bool:
 func _plant_seed(id:String,at:int)->bool:
 	var r:Dictionary=plants[id]
 	if r.stage not in ["felled","dead"] or int(r.seeds)<1 or at<int(r.ready_tick) or not _suitable(r):return false
+	if not growth_occupation(id,r.asset).is_empty():return false
 	r.seeds=int(r.seeds)-1;r.stage="seed";r.growth=0;r.stress=0;r.age=0;r.last_size=0;r.generation=int(r.generation)+1;r.edible=0;r.nectar=0;r.wood=0;r.last_seed_tick=at
 	changed[id]=true
 	return true
@@ -201,6 +212,9 @@ func _step_plant(id:String,at:int)->void:
 	if r.stage in ["dead","felled"]:
 		if r.natural_regeneration and r.habitat.growth_active:_plant_seed(id,at)
 		return
+	# Existing seed/seedling remains retained and dormant while its mature canopy
+	# would intersect an occupied site. No new seeds/wood/edible stock or age loss.
+	if r.stage in ["seed","seedling"] and not growth_occupation(id,r.asset).is_empty():return
 	r.age=int(r.age)+1
 	if r.age>=int(p.lifespan_days):
 		r.stage="dead";r.last_size=r.growth;r.edible=0;r.nectar=0;r.wood=0;r.growth=0;r.ready_tick=at+int(p.seed_delay_ticks)

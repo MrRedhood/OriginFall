@@ -26,6 +26,12 @@ var _condition:CheckBox
 var _crew:SpinBox
 var _recipe_workers:SpinBox
 var _place:Button
+var _clearance_picker:OptionButton
+var _clearance_detail:RichTextLabel
+var _clearance_button:Button
+var _clearance_rows:Array=[]
+var _selected_clearance:=""
+
 var _set_crew:Button
 var _cancel:Button
 var _repair:Button
@@ -71,6 +77,12 @@ func _build_ui()->void:
 	_heading(col,"Construction")
 	_def_picker=_option(col,_select_def)
 	_site_label=_info(col,70)
+	_clearance_picker=_option(col,_select_clearance)
+	_clearance_detail=_info(col,42)
+	_clearance_button=_button(col,"Clear selected mapped tree",_clear_selected)
+	_clearance_picker.hide()
+	_clearance_detail.hide()
+	_clearance_button.hide()
 	_condition=CheckBox.new();_condition.text="Accept conditional site risks";col.add_child(_condition)
 	_place=_button(col,"Place selected building",_place_selected)
 	_heading(col,"Construction & maintenance")
@@ -163,6 +175,11 @@ func _refresh_stock()->void:
 	_stock_label.text=_resources(shown)+extra
 
 func _refresh_site()->void:
+	_clearance_rows=[]
+	_clearance_picker.hide()
+	_clearance_detail.hide()
+	_clearance_button.hide()
+	_clearance_button.disabled=true
 	if _current_def.is_empty():_site_label.text="No building selected.";_place.disabled=true;return
 	var d:Dictionary=_authority.definition(_current_def);var ctx:=_ctx()
 	var total:Dictionary={};var hours:=0
@@ -179,6 +196,19 @@ func _refresh_site()->void:
 	_site_label.text="%s • %s° slope • %s\n%s × %s m • %s crew-hours\nMaterials: %s\nFirst stage missing: %s"%[str(a.get("result","unknown")).capitalize(),"%.1f"%float(a.get("slope_degrees",0)),a.get("landform",""),d.site_width_m,d.site_depth_m,hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
 	if not blockers.is_empty():_site_label.text+="\nBlocked: "+"; ".join(blockers)
 	if not cautions.is_empty():_site_label.text+="\nCaution: "+"; ".join(cautions)
+	var vegetation:Dictionary=a.get("vegetation",{})
+	if vegetation.get("status")=="clearance_required":
+		_clearance_rows=vegetation.get("obstructions",[])
+		if not _clearance_rows.is_empty():
+			_site_label.text+="\nUncleared vegetation: %d actual standing sources. Selecting/removing one does not place construction."%int(vegetation.obstruction_count)
+			if bool(vegetation.get("truncated",false)):_site_label.text+="\nMore sources remain; reassess after clearing."
+			var i:=_fill(_clearance_picker,_clearance_rows,_selected_clearance,func(r):return str(r.name)+" • "+str(r.asset_id),"No obstruction")
+			_clearance_picker.show()
+			_clearance_detail.show()
+			_clearance_button.show()
+			if i>=0:_select_clearance(i)
+	elif vegetation.get("status")=="clear":
+		_site_label.text+="\nVegetation clearance: verified clear."
 	_place.disabled=not bool(a.ok) or _authority.pending_work()
 
 func _refresh_instance()->void:
@@ -238,6 +268,20 @@ func _refresh_job_detail()->void:
 	_job_detail.text="%s • %s\nElapsed %s/%s h • Labor %s/%s h • Crew %s\nOutput: %s"%[str(recipe_row.get("name",job.recipe_id)),job.status,job.elapsed_hours,recipe_row.get("min_hours",0),job.labor_done,recipe_row.get("labor_hours",0),job.workers,_resources(recipe_row.get("outputs",{}))]
 	_cancel_recipe.disabled=job.status not in ["running","blocked_output"] or _authority.pending_work()
 
+func _select_clearance(i:int)->void:
+	_clearance_button.disabled=true
+	if i<0 or i>=_clearance_rows.size():return
+	var row:Dictionary=_clearance_rows[i]
+	_selected_clearance=str(row.id)
+	_clearance_detail.text="%s • %s\nID: %s\n%.7f° lat / %.7f° lon • %.1f m from site\n%s • %.1f m tall\n%s"%[str(row.name),str(row.asset_id),str(row.id),rad_to_deg(float(row.latitude)),rad_to_deg(float(row.longitude)),float(row.distance_m),str(row.stage),float(row.height_m),str(row.reason)]
+	_clearance_button.disabled=not bool(row.can_attempt_fell) or _authority.pending_work()
+
+func _clear_selected()->void:
+	if _clearance_button.disabled or _selected_clearance.is_empty():return
+	var c:=_ctx()
+	if not c.has("lat") or not c.has("lon"):return
+	_send({"action":"clear_site_obstruction","definition_id":_current_def,"source_id":_selected_clearance,"lat":float(c.lat),"lon":float(c.lon),"day":int(c.get("day",_authority.current_day()))})
+
 func _select_def(i:int)->void:
 	if i>=0 and i<_defs.size():_current_def=str(_defs[i].id);_condition.button_pressed=false;_refresh_site()
 func _select_instance(i:int)->void:
@@ -253,7 +297,8 @@ func _send(action:Dictionary)->void:
 	var r=_dispatch.call(action)
 	if not r is Dictionary:_last_ok=false;_last_message="Command returned no result";refresh();return
 	_last_ok=bool(r.get("ok",false))
-	_last_message="Accepted" if _last_ok else str(r.get("reason","Command rejected"))
+	_last_message="Accepted" if _last_ok else str(r.get("reason",r.get("error","Command rejected")))
+	if _last_ok and str(action.action)=="clear_site_obstruction":_last_message="Cleared exact tree source; recovered "+str(int(r.get("units",0)))+" mapped stock units."
 	if r.has("instance"):_current_instance=str(r.instance.id)
 	if _last_ok and str(action.action)=="place":_condition.button_pressed=false
 	if r.has("job_id"):_current_job=str(r.job_id)

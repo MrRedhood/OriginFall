@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Brown_Bear_SKIN_REPAIRED.blend",
+  "size": 3834648,
+  "sha256": "22f39549fa0d7639c47151475a03d2d1fba9367d04e63058d496ba929ed40269",
+  "parts": [
+    {
+      "path": "Brown_Bear_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "4eb99d4b84a5ffa9f7822e159137af1c70541c396efa03373a6bee2f88733a57"
+    },
+    {
+      "path": "Brown_Bear_SKIN_REPAIRED.blend.part02",
+      "size": 434648,
+      "sha256": "1a03a1755179eaf57873ec749dda344e5bab83a2b4e24a7395c3bf2079913981"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

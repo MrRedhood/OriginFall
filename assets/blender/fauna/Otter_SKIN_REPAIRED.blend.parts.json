@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Otter_SKIN_REPAIRED.blend",
+  "size": 4026647,
+  "sha256": "0892d93543f29ffb84c52b7070c64b176a6542214f0ad7fef9ea734c52c5cdd2",
+  "parts": [
+    {
+      "path": "Otter_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "d593e334bbe0be82555b744b693422b3f8f5c819a4b8b22a6f0376d26e650cb4"
+    },
+    {
+      "path": "Otter_SKIN_REPAIRED.blend.part02",
+      "size": 626647,
+      "sha256": "0cceb9a2541174eb1744639aa7ceeb8a73fed81fbf39c969a25a80f2984644c3"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

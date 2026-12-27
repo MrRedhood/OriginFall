@@ -1,0 +1,18 @@
+{
+  "name": "MountainGoatKid_JUVENILE_EDITABLE.blend",
+  "bytes": 2981561,
+  "sha256": "3710311e90e25ce2d8203d3b50a88c31f69e02d7541fb68a4f8269c9408cede6",
+  "parts": [
+    {
+      "path": "assets/blender/fauna/juveniles/MountainGoatKid_JUVENILE_EDITABLE.blend.part01",
+      "bytes": 1700000,
+      "sha256": "273fee6aec7ddcfeccc357b81544d83d5f4e0f023818ac23a8017937896f7629"
+    },
+    {
+      "path": "assets/blender/fauna/juveniles/MountainGoatKid_JUVENILE_EDITABLE.blend.part02",
+      "bytes": 1281561,
+      "sha256": "c417bdf8c2d18dc8894fd55cb9f16d530d349faa544d352dd96f1aee4d8c020f"
+    }
+  ],
+  "reconstruction": "Concatenate exact bytes in listed order. Reopened Blender-compressed editable R0/R1 source."
+}

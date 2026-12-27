@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Bengal_Tiger_SKIN_REPAIRED.blend",
+  "size": 4099524,
+  "sha256": "bbfbe25ffd3f3b213b9c930cebf157b525132fb8e59c6123b02ee16069f37134",
+  "parts": [
+    {
+      "path": "Bengal_Tiger_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "a86a38ffd4c68a73712a7b5d644836836ff85625d3810eb4955685cb803c6159"
+    },
+    {
+      "path": "Bengal_Tiger_SKIN_REPAIRED.blend.part02",
+      "size": 699524,
+      "sha256": "f0c0cacbb5736008311a4246832d9bc1005a5eb2283e2d23592c06ce4f525ad0"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "African_Leopard_SKIN_REPAIRED.blend",
+  "size": 3963246,
+  "sha256": "f47aa5f8c34f4220bb7c13c941784c51bbfe1c8f0e66f36eacd8f5b975404d2e",
+  "parts": [
+    {
+      "path": "African_Leopard_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "c8686969c34aab5433ab4f784730069f5e5a0de5127cbfd19dd757ed3f60099d"
+    },
+    {
+      "path": "African_Leopard_SKIN_REPAIRED.blend.part02",
+      "size": 563246,
+      "sha256": "07eb8465973eae194c2b317d101a0184d56e01d84e28a22b755ddf52c6b9427c"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

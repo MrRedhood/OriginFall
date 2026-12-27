@@ -1,0 +1,320 @@
+{
+  "id": "FAU-000022",
+  "revision": "existing original high adult skin repair",
+  "old_primary_count_delta": 0,
+  "before_original_R0": {
+    "max_edge_ratio": 2.43356424957857,
+    "over_2x_observations": 16,
+    "actions": [
+      {
+        "action": "idle",
+        "over_2x_observations": 0,
+        "peak_edge_ratio": 1.11241923744135,
+        "relative_peak_skin_motion": 0.0323765198020323,
+        "source": "native"
+      },
+      {
+        "action": "walk",
+        "over_2x_observations": 0,
+        "peak_edge_ratio": 1.5231583899003,
+        "relative_peak_skin_motion": 0.0814419968149122,
+        "source": "native"
+      },
+      {
+        "action": "run",
+        "over_2x_observations": 8,
+        "peak_edge_ratio": 2.43356424957857,
+        "relative_peak_skin_motion": 0.150950622560688,
+        "source": "native"
+      },
+      {
+        "action": "flee",
+        "over_2x_observations": 8,
+        "peak_edge_ratio": 2.43356424957857,
+        "relative_peak_skin_motion": 0.150950622560688,
+        "source": "native"
+      },
+      {
+        "action": "eat",
+        "over_2x_observations": 0,
+        "peak_edge_ratio": 1.36784611151662,
+        "relative_peak_skin_motion": 0.0455807328206785,
+        "source": "native"
+      },
+      {
+        "action": "drink",
+        "over_2x_observations": 0,
+        "peak_edge_ratio": 1.45467278212663,
+        "relative_peak_skin_motion": 0.250756870104506,
+        "source": "native"
+      },
+      {
+        "action": "rest",
+        "over_2x_observations": 0,
+        "peak_edge_ratio": 1.33799195807514,
+        "relative_peak_skin_motion": 0.0528939902054661,
+        "source": "native"
+      },
+      {
+        "action": "attack",
+        "over_2x_observations": 0,
+        "peak_edge_ratio": 1.57995333936882,
+        "relative_peak_skin_motion": 0.110953139932959,
+        "source": "native"
+      },
+      {
+        "action": "dead",
+        "over_2x_observations": 0,
+        "peak_edge_ratio": 1.19989627925162,
+        "relative_peak_skin_motion": 0.47737041308695,
+        "source": "native"
+      }
+    ]
+  },
+  "after_actual_R0_HQ": {
+    "max_edge_ratio": 1.93911775370745,
+    "over_2x_observations": 0,
+    "actions": 18,
+    "checks": [
+      {
+        "checks": [
+          {
+            "action": "idle",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.03383810415809,
+            "relative_peak_skin_motion": 0.0199428892611255,
+            "source": "native"
+          },
+          {
+            "action": "walk",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.35790005016465,
+            "relative_peak_skin_motion": 0.0784658274434523,
+            "source": "native"
+          },
+          {
+            "action": "run",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.69614353884743,
+            "relative_peak_skin_motion": 0.147227948230657,
+            "source": "native"
+          },
+          {
+            "action": "flee",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.69614353884743,
+            "relative_peak_skin_motion": 0.147227948230657,
+            "source": "native"
+          },
+          {
+            "action": "eat",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.21545521511342,
+            "relative_peak_skin_motion": 0.0442588014242769,
+            "source": "native"
+          },
+          {
+            "action": "drink",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.38897659875095,
+            "relative_peak_skin_motion": 0.250345266585263,
+            "source": "native"
+          },
+          {
+            "action": "rest",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.12750148745652,
+            "relative_peak_skin_motion": 0.0526095634526498,
+            "source": "native"
+          },
+          {
+            "action": "attack",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.24409628454726,
+            "relative_peak_skin_motion": 0.110254007265496,
+            "source": "native"
+          },
+          {
+            "action": "dead",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.1379416318767,
+            "relative_peak_skin_motion": 0.477342505825069,
+            "source": "native"
+          }
+        ],
+        "id": "FAU-000022",
+        "tier": "R0"
+      },
+      {
+        "checks": [
+          {
+            "action": "idle",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.08019665818762,
+            "relative_peak_skin_motion": 0.0259586930873492,
+            "source": "native"
+          },
+          {
+            "action": "walk",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.52565797323223,
+            "relative_peak_skin_motion": 0.0801795565061146,
+            "source": "native"
+          },
+          {
+            "action": "run",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.78492957789579,
+            "relative_peak_skin_motion": 0.149628458438949,
+            "source": "native"
+          },
+          {
+            "action": "flee",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.78492957789579,
+            "relative_peak_skin_motion": 0.149628458438949,
+            "source": "native"
+          },
+          {
+            "action": "eat",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.37366243596631,
+            "relative_peak_skin_motion": 0.0451191312657154,
+            "source": "native"
+          },
+          {
+            "action": "drink",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.93911775370745,
+            "relative_peak_skin_motion": 0.248215011213475,
+            "source": "native"
+          },
+          {
+            "action": "rest",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.40351469770773,
+            "relative_peak_skin_motion": 0.0522359151575129,
+            "source": "native"
+          },
+          {
+            "action": "attack",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.79768203532218,
+            "relative_peak_skin_motion": 0.109368655447449,
+            "source": "native"
+          },
+          {
+            "action": "dead",
+            "over_2x_observations": 0,
+            "peak_edge_ratio": 1.2012231125984,
+            "relative_peak_skin_motion": 0.474208436581315,
+            "source": "native"
+          }
+        ],
+        "id": "FAU-000022",
+        "tier": "HQ"
+      }
+    ]
+  },
+  "native_clip_calibration_factors": {},
+  "geometry_mobile": {
+    "exact_json_geometry_texture_bind_and_timing_bytes_unchanged": true,
+    "changed_only_allowed_joint_weight_and_measured_clip_outputs": true,
+    "old_sha256": "edfa89527381dee418ae9910d4fb0c603cfd78a82abc91b2d54eb7676bb2e587",
+    "new_sha256": "af5a798c2c6acaae37bae16db53ab6f7041b9ec8f84426d19f18c9616a18ea14",
+    "changed_bytes": 28210,
+    "original_native_clips": [
+      "idle",
+      "walk",
+      "trot",
+      "run",
+      "graze_walk",
+      "alert",
+      "drink",
+      "storm_brace",
+      "rest",
+      "rise",
+      "defense_display",
+      "listen",
+      "stretch",
+      "hurt",
+      "death"
+    ]
+  },
+  "geometry_HQ": {
+    "exact_json_geometry_texture_bind_and_timing_bytes_unchanged": true,
+    "changed_only_allowed_joint_weight_and_measured_clip_outputs": true,
+    "old_sha256": "0e132983fed0b664b3ff5002037dbf1a3317d64225a03d4acc21514592388002",
+    "new_sha256": "3c5fc29a61ced79b4a78e8dc4e4801af7b9697743b6aca72e398a9657f96f533",
+    "changed_bytes": 84247,
+    "original_native_clips": [
+      "idle",
+      "walk",
+      "trot",
+      "run",
+      "graze_walk",
+      "alert",
+      "drink",
+      "storm_brace",
+      "rest",
+      "rise",
+      "defense_display",
+      "listen",
+      "stretch",
+      "hurt",
+      "death"
+    ]
+  },
+  "source_reopen": {
+    "id": "FAU-000022",
+    "source": "Yak_SKIN_REPAIRED.blend",
+    "source_sha256": "d4bf5d783c4b398e38b07d163e3d60cfe3e34ef775a4f7147581a18df1330785",
+    "triangles": {
+      "FAU-000022_HQ": 7312,
+      "FAU-000022_R0": 1361,
+      "FAU-000022_R1": 340
+    },
+    "bones": 25,
+    "actual_blender_reopen": true,
+    "mobile_sha256": "af5a798c2c6acaae37bae16db53ab6f7041b9ec8f84426d19f18c9616a18ea14",
+    "hq_sha256": "3c5fc29a61ced79b4a78e8dc4e4801af7b9697743b6aca72e398a9657f96f533",
+    "native_tracks": [
+      "death",
+      "hurt",
+      "stretch",
+      "listen",
+      "defense_display",
+      "rise",
+      "rest",
+      "storm_brace",
+      "drink",
+      "alert",
+      "graze_walk",
+      "run",
+      "trot",
+      "walk",
+      "idle"
+    ]
+  },
+  "actual_pose_renders": [
+    {
+      "id": "FAU-000022",
+      "stage": "before",
+      "semantic": "run",
+      "clip": "run",
+      "frame": 13,
+      "fraction": 0.5,
+      "actual_source_file": "Yak_mobile.glb"
+    },
+    {
+      "id": "FAU-000022",
+      "stage": "after",
+      "semantic": "run",
+      "clip": "run",
+      "frame": 13,
+      "fraction": 0.5,
+      "actual_source_file": "Yak_mobile.glb"
+    }
+  ],
+  "limits": "Repairs skin motion and preserves original geometry/materials, not an additional primary or new master sculpt. Original high-quality Blender master source remains in repository. Revised runtime-source editable Blender contains one canonical rig and actual HQ/mobile/district geometry. Physical Android performance not measured."
+}

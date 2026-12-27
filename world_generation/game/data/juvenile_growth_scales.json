@@ -168,6 +168,78 @@
       "adult_height_m": 0.9403917216695845,
       "juvenile_height_m": 0.47155092749744654,
       "scale_to_adult_height": 1.9942527240065215
+    },
+    "JUV-FAU-000009": {
+      "adult_id": "FAU-000009",
+      "adult_height_m": 1.4861860796809196,
+      "juvenile_height_m": 0.6290098521858454,
+      "scale_to_adult_height": 2.3627389531600143
+    },
+    "JUV-FAU-000010": {
+      "adult_id": "FAU-000010",
+      "adult_height_m": 1.1895450800657272,
+      "juvenile_height_m": 0.6199136450886726,
+      "scale_to_adult_height": 1.9188883637100362
+    },
+    "JUV-FAU-000016": {
+      "adult_id": "FAU-000016",
+      "adult_height_m": 1.8197492444887757,
+      "juvenile_height_m": 0.9858040292747319,
+      "scale_to_adult_height": 1.8459543585225429
+    },
+    "JUV-FAU-000017": {
+      "adult_id": "FAU-000017",
+      "adult_height_m": 1.8892454355955124,
+      "juvenile_height_m": 0.9521197760477662,
+      "scale_to_adult_height": 1.9842518589811668
+    },
+    "JUV-FAU-000018": {
+      "adult_id": "FAU-000018",
+      "adult_height_m": 1.7087325318716466,
+      "juvenile_height_m": 0.752932854462415,
+      "scale_to_adult_height": 2.2694354772068768
+    },
+    "JUV-FAU-000019": {
+      "adult_id": "FAU-000019",
+      "adult_height_m": 2.1017258735373616,
+      "juvenile_height_m": 1.0229217298328876,
+      "scale_to_adult_height": 2.0546301952943318
+    },
+    "JUV-FAU-000020": {
+      "adult_id": "FAU-000020",
+      "adult_height_m": 2.675730185583234,
+      "juvenile_height_m": 1.5979727432131767,
+      "scale_to_adult_height": 1.6744529573157303
+    },
+    "JUV-FAU-000021": {
+      "adult_id": "FAU-000021",
+      "adult_height_m": 2.894520038738847,
+      "juvenile_height_m": 1.7475634920410812,
+      "scale_to_adult_height": 1.6563175254698004
+    },
+    "JUV-FAU-000022": {
+      "adult_id": "FAU-000022",
+      "adult_height_m": 1.9855108745396137,
+      "juvenile_height_m": 0.9819334824569523,
+      "scale_to_adult_height": 2.02204213423047
+    },
+    "JUV-FAU-000023": {
+      "adult_id": "FAU-000023",
+      "adult_height_m": 1.39708056114614,
+      "juvenile_height_m": 0.6732786893844604,
+      "scale_to_adult_height": 2.075040519139867
+    },
+    "JUV-FAU-000024": {
+      "adult_id": "FAU-000024",
+      "adult_height_m": 1.6397898700088263,
+      "juvenile_height_m": 0.7414804184809327,
+      "scale_to_adult_height": 2.2115079901479473
+    },
+    "JUV-FAU-000027": {
+      "adult_id": "FAU-000027",
+      "adult_height_m": 3.029139378108084,
+      "juvenile_height_m": 1.2532079899683595,
+      "scale_to_adult_height": 2.4171082552582215
     }
   }
 }

@@ -1,0 +1,11 @@
+{
+  "id": "JUV-FAU-000017",
+  "runtime_sha256": "ea0e5e5fc7a4e2717f4284b9844a2004e71b168a70416329a4700896f395e8ca",
+  "source_render_sha256": "ea0a826ed06eda6c13a6fd41df0f7b9456d751a2821b61dd72e71bdbe837133e",
+  "actual_GLTF_reimport_render_sha256": "c8ba19522b0938266bf9c09f88e92efcb2e07623e49a392d3699407db9b24064",
+  "opaque_pixel_count": 57410,
+  "silhouette_iou": 0.9999831172339276,
+  "mean_absolute_rgb_delta": 5.2824938835779346e-06,
+  "status": "ACTUAL_GLTF_REIMPORT_VISUAL_PASS",
+  "scope": "Identical Blender camera and lighting, source preview vs separately imported final GLB; not a physical Android rendering guarantee."
+}

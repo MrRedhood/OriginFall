@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Giraffe_SKIN_REPAIRED.blend",
+  "size": 3700103,
+  "sha256": "4652ba345a954da4e4fe0449d25df9ef7841f935f61834b36285e33dfb3d483b",
+  "parts": [
+    {
+      "path": "Giraffe_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "ee74e55b129119f382909526c1dcc03c473e23746ec23d4e1a3abba585f399b5"
+    },
+    {
+      "path": "Giraffe_SKIN_REPAIRED.blend.part02",
+      "size": 300103,
+      "sha256": "8e28d6fd15cfce35939bed71464dd9292019938afa53cb5d6f8f7cb10d0683d2"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

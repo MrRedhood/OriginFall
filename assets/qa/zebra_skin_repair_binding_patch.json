@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Zebra_mobile.glb",
+  "old_mobile_sha256": "523064bb23c9ca5710cca8d9a4d9e8bac48d9e514794d76bf4147d80e6963e37",
+  "new_mobile_sha256": "3f7eede9386d6c2e219b38235e93b6ae84b90a12b56d89e2d26596fed8e61bde",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Zebra_HQ.glb",
+  "HQ_sha256": "4cb81504fb04330a00ea9285e58dface97a1ae077c3f73a5612952404d2a76f7",
+  "source": "assets/blender/fauna/Zebra_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "8deee9c9292ebbe1e2de40b502699dbb1b0646aae7170efc52d4557cdc57c3c7",
+  "affected_ids": [
+    "FAU-000015"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

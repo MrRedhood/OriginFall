@@ -1,0 +1,1177 @@
+{
+  "schema": 1,
+  "summary": {
+    "new_age_variants": 12,
+    "new_primary_assets": 0,
+    "runtime_bytes": 20797172,
+    "editable_source_bytes": 33257006,
+    "native_clips": 199,
+    "skinned_mobile_tiers": 24,
+    "source_pose_samples": 2786,
+    "clean_pre_remesh_juvenile_sculpts": 4,
+    "min_roundtrip_iou": 0.9999477488461204,
+    "max_roundtrip_rgb_mae": 0.00011287306390518755
+  },
+  "assets": [
+    {
+      "id": "JUV-FAU-000009",
+      "adult_id": "FAU-000009",
+      "name": "Polar bear cub",
+      "runtime": "assets/runtime/fauna/juveniles/PolarBearCub_juvenile_mobile.glb",
+      "runtime_sha256": "b119cad5873dcd1ee6ba417576305ba7903ba37d81e04fe259bf037674c92929",
+      "runtime_bytes": 1748136,
+      "source": "assets/blender/fauna/juveniles/PolarBearCub_JUVENILE_EDITABLE.blend.parts.json",
+      "source_sha256": "e145928e4280f07152f2a0a979fc977c53f2a148605c31c965c60a89fbfcba98",
+      "source_bytes": 2715665,
+      "icon": "assets/qa/juveniles/additional/JUV-FAU-000009_icon.png",
+      "qa_receipts": [
+        "assets/qa/juveniles/additional/JUV-FAU-000009_authoring.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000009_runtime.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000009_source.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000009_godot.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000009_roundtrip.json"
+      ],
+      "lods": [
+        {
+          "node": "JUV-FAU-000009_R0",
+          "triangles": 1124,
+          "vertices": 1258,
+          "min_double_triangle_area": 6.166309049149277e-06,
+          "bounds_m": [
+            [
+              -0.2171696126461029,
+              0.003999998793005943,
+              -0.4970514178276062
+            ],
+            [
+              0.21829412877559662,
+              0.6330098509788513,
+              0.798604428768158
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.493070513010025,
+            0.4232376217842102,
+            0.41268476843833923
+          ],
+          "normalized_shape_mean_distance": 0.023892689496278763,
+          "normalized_shape_max_distance": 0.061966199427843094,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        },
+        {
+          "node": "JUV-FAU-000009_R1",
+          "triangles": 292,
+          "vertices": 419,
+          "min_double_triangle_area": 3.647592893685214e-05,
+          "bounds_m": [
+            [
+              -0.21424317359924316,
+              0.004975367337465286,
+              -0.5030390620231628
+            ],
+            [
+              0.21434810757637024,
+              0.6367060542106628,
+              0.7990378737449646
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.481185644865036,
+            0.41973331570625305,
+            0.41157686710357666
+          ],
+          "normalized_shape_mean_distance": 0.026742158457636833,
+          "normalized_shape_max_distance": 0.06596021354198456,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        }
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "stretch",
+        "listen",
+        "swim",
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "sniff_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play",
+        "juvenile_feed"
+      ],
+      "height_ratio": 0.4232377192201009,
+      "source_pose_samples": 252,
+      "clean_presculpt": false,
+      "roundtrip_iou": 0.9999829920402749,
+      "roundtrip_rgb_mae": 2.4341855375874823e-05
+    },
+    {
+      "id": "JUV-FAU-000010",
+      "adult_id": "FAU-000010",
+      "name": "Giant panda cub",
+      "runtime": "assets/runtime/fauna/juveniles/GiantPandaCub_juvenile_mobile.glb",
+      "runtime_sha256": "cc301a26f6d689513c4c16e633071160977e2d84ace7f0143736b210afd1ea7f",
+      "runtime_bytes": 1706924,
+      "source": "assets/blender/fauna/juveniles/GiantPandaCub_JUVENILE_EDITABLE.blend.parts.json",
+      "source_sha256": "538cf143ae6bddc555024b1070bef661950783776efa0d6d3f99b9cf9f0d180f",
+      "source_bytes": 2694429,
+      "icon": "assets/qa/juveniles/additional/JUV-FAU-000010_icon.png",
+      "qa_receipts": [
+        "assets/qa/juveniles/additional/JUV-FAU-000010_authoring.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000010_runtime.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000010_source.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000010_godot.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000010_roundtrip.json"
+      ],
+      "lods": [
+        {
+          "node": "JUV-FAU-000010_R0",
+          "triangles": 1328,
+          "vertices": 1440,
+          "min_double_triangle_area": 5.329893156158505e-06,
+          "bounds_m": [
+            [
+              -0.2156752496957779,
+              0.0040000006556510925,
+              -0.36199289560317993
+            ],
+            [
+              0.21506242454051971,
+              0.6239136457443237,
+              0.4167678654193878
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.5005515813827515,
+            0.5176419019699097,
+            0.4414682984352112
+          ],
+          "normalized_shape_mean_distance": 0.04285707324743271,
+          "normalized_shape_max_distance": 0.12443050742149353,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        },
+        {
+          "node": "JUV-FAU-000010_R1",
+          "triangles": 360,
+          "vertices": 531,
+          "min_double_triangle_area": 2.7326095732860267e-05,
+          "bounds_m": [
+            [
+              -0.21795541048049927,
+              0.00543724000453949,
+              -0.3643188774585724
+            ],
+            [
+              0.21862885355949402,
+              0.6255999207496643,
+              0.41868358850479126
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.5001275539398193,
+            0.5182498097419739,
+            0.44074195623397827
+          ],
+          "normalized_shape_mean_distance": 0.05567946657538414,
+          "normalized_shape_max_distance": 0.12444282323122025,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        }
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "stretch",
+        "listen",
+        "bamboo_feed",
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "sniff_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "height_ratio": 0.5176418153526299,
+      "source_pose_samples": 238,
+      "clean_presculpt": false,
+      "roundtrip_iou": 0.9999825269521763,
+      "roundtrip_rgb_mae": 9.046054248794023e-06
+    },
+    {
+      "id": "JUV-FAU-000016",
+      "adult_id": "FAU-000016",
+      "name": "Wildebeest calf",
+      "runtime": "assets/runtime/fauna/juveniles/WildebeestCalf_juvenile_mobile.glb",
+      "runtime_sha256": "730e767728052efa21054254a5b216d8f193ee2dfbc3e7e9e5f92c1c1d41392a",
+      "runtime_bytes": 1721812,
+      "source": "assets/blender/fauna/juveniles/WildebeestCalf_JUVENILE_EDITABLE.blend.parts.json",
+      "source_sha256": "e1114a407b10449255e925cccad5aa5a10d3f9bb9c7fb362994f2cf046764eab",
+      "source_bytes": 2752669,
+      "icon": "assets/qa/juveniles/additional/JUV-FAU-000016_icon.png",
+      "qa_receipts": [
+        "assets/qa/juveniles/additional/JUV-FAU-000016_authoring.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000016_runtime.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000016_source.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000016_godot.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000016_roundtrip.json"
+      ],
+      "lods": [
+        {
+          "node": "JUV-FAU-000016_R0",
+          "triangles": 1306,
+          "vertices": 1526,
+          "min_double_triangle_area": 8.097679710772354e-06,
+          "bounds_m": [
+            [
+              -0.2089817374944687,
+              0.004000000189989805,
+              -0.49687355756759644
+            ],
+            [
+              0.2066500186920166,
+              0.9898040294647217,
+              0.8271924257278442
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.34585875272750854,
+            0.541725218296051,
+            0.46185654401779175
+          ],
+          "normalized_shape_mean_distance": 0.03874984383583069,
+          "normalized_shape_max_distance": 0.12960249185562134,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        },
+        {
+          "node": "JUV-FAU-000016_R1",
+          "triangles": 370,
+          "vertices": 584,
+          "min_double_triangle_area": 6.502619362436235e-05,
+          "bounds_m": [
+            [
+              -0.20630989968776703,
+              0.005015152972191572,
+              -0.4925757646560669
+            ],
+            [
+              0.21326297521591187,
+              0.9681155681610107,
+              0.8331270217895508
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.35326582193374634,
+            0.530248761177063,
+            0.46572914719581604
+          ],
+          "normalized_shape_mean_distance": 0.049760352820158005,
+          "normalized_shape_max_distance": 0.14078712463378906,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        }
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "stretch",
+        "listen",
+        "herd_scan",
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "height_ratio": 0.5417251763240319,
+      "source_pose_samples": 238,
+      "clean_presculpt": true,
+      "roundtrip_iou": 0.9999821785001426,
+      "roundtrip_rgb_mae": 7.657420573647424e-06
+    },
+    {
+      "id": "JUV-FAU-000017",
+      "adult_id": "FAU-000017",
+      "name": "Cape buffalo calf",
+      "runtime": "assets/runtime/fauna/juveniles/CapeBuffaloCalf_juvenile_mobile.glb",
+      "runtime_sha256": "ea0e5e5fc7a4e2717f4284b9844a2004e71b168a70416329a4700896f395e8ca",
+      "runtime_bytes": 1681304,
+      "source": "assets/blender/fauna/juveniles/CapeBuffaloCalf_JUVENILE_EDITABLE.blend.parts.json",
+      "source_sha256": "cacfbead24e98ff8b0d9e488984ec568c750a3fbdc7e380c9bc45bc276aa32d3",
+      "source_bytes": 2682352,
+      "icon": "assets/qa/juveniles/additional/JUV-FAU-000017_icon.png",
+      "qa_receipts": [
+        "assets/qa/juveniles/additional/JUV-FAU-000017_authoring.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000017_runtime.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000017_source.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000017_godot.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000017_roundtrip.json"
+      ],
+      "lods": [
+        {
+          "node": "JUV-FAU-000017_R0",
+          "triangles": 1214,
+          "vertices": 1431,
+          "min_double_triangle_area": 8.906824405130465e-06,
+          "bounds_m": [
+            [
+              -0.2650764286518097,
+              0.003999999724328518,
+              -0.6470372676849365
+            ],
+            [
+              0.2644432485103607,
+              0.9561197757720947,
+              0.8900310397148132
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.31412357091903687,
+            0.5039682984352112,
+            0.4763449728488922
+          ],
+          "normalized_shape_mean_distance": 0.03184913843870163,
+          "normalized_shape_max_distance": 0.13039231300354004,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        },
+        {
+          "node": "JUV-FAU-000017_R1",
+          "triangles": 268,
+          "vertices": 382,
+          "min_double_triangle_area": 0.0004328492213971913,
+          "bounds_m": [
+            [
+              -0.2758685350418091,
+              0.005258060991764069,
+              -0.65175861120224
+            ],
+            [
+              0.2782507538795471,
+              0.9575859904289246,
+              0.8751596212387085
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.3367938995361328,
+            0.5013459324836731,
+            0.4707024097442627
+          ],
+          "normalized_shape_mean_distance": 0.04051627963781357,
+          "normalized_shape_max_distance": 0.14188477396965027,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        }
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "stretch",
+        "listen",
+        "rise",
+        "rest",
+        "wade",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "height_ratio": 0.5039682606682071,
+      "source_pose_samples": 224,
+      "clean_presculpt": true,
+      "roundtrip_iou": 0.9999831172339276,
+      "roundtrip_rgb_mae": 5.2824938835779346e-06
+    },
+    {
+      "id": "JUV-FAU-000018",
+      "adult_id": "FAU-000018",
+      "name": "Hippopotamus calf",
+      "runtime": "assets/runtime/fauna/juveniles/HippopotamusCalf_juvenile_mobile.glb",
+      "runtime_sha256": "f0cec1b5d3a74edad77024248306c9e221391a8278799324864d7c83e391ea23",
+      "runtime_bytes": 1770508,
+      "source": "assets/blender/fauna/juveniles/HippopotamusCalf_JUVENILE_EDITABLE.blend.parts.json",
+      "source_sha256": "3cc9d74678a372757f064e976819690a02a9a8f527f696e143fd60140aae0884",
+      "source_bytes": 2816651,
+      "icon": "assets/qa/juveniles/additional/JUV-FAU-000018_icon.png",
+      "qa_receipts": [
+        "assets/qa/juveniles/additional/JUV-FAU-000018_authoring.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000018_runtime.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000018_source.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000018_godot.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000018_roundtrip.json"
+      ],
+      "lods": [
+        {
+          "node": "JUV-FAU-000018_R0",
+          "triangles": 1406,
+          "vertices": 1753,
+          "min_double_triangle_area": 1.206299930345267e-05,
+          "bounds_m": [
+            [
+              -0.31723225116729736,
+              0.004000000189989805,
+              -0.6194375157356262
+            ],
+            [
+              0.31870588660240173,
+              0.7569328546524048,
+              0.9260937571525574
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.484980046749115,
+            0.46630364656448364,
+            0.4079506993293762
+          ],
+          "normalized_shape_mean_distance": 0.031039781868457794,
+          "normalized_shape_max_distance": 0.09034423530101776,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        },
+        {
+          "node": "JUV-FAU-000018_R1",
+          "triangles": 342,
+          "vertices": 427,
+          "min_double_triangle_area": 0.000812874233815819,
+          "bounds_m": [
+            [
+              -0.3156045973300934,
+              0.007368311285972595,
+              -0.6150268912315369
+            ],
+            [
+              0.31555649638175964,
+              0.7593726515769958,
+              0.9273074269294739
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.47256234288215637,
+            0.4658861756324768,
+            0.408639132976532
+          ],
+          "normalized_shape_mean_distance": 0.0364859364926815,
+          "normalized_shape_max_distance": 0.08826855570077896,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        }
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "surface_bob",
+        "listen",
+        "yawn_display",
+        "rise",
+        "rest",
+        "bottom_walk",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "height_ratio": 0.46630360176884406,
+      "source_pose_samples": 238,
+      "clean_presculpt": false,
+      "roundtrip_iou": 1.0,
+      "roundtrip_rgb_mae": 5.63146377127381e-06
+    },
+    {
+      "id": "JUV-FAU-000019",
+      "adult_id": "FAU-000019",
+      "name": "White rhinoceros calf",
+      "runtime": "assets/runtime/fauna/juveniles/WhiteRhinoCalf_juvenile_mobile.glb",
+      "runtime_sha256": "9cfd9dde0e6c97390c08311f4a6eeaec9b1ff0a1cd2649b5fa6be6d419908e12",
+      "runtime_bytes": 1785252,
+      "source": "assets/blender/fauna/juveniles/WhiteRhinoCalf_JUVENILE_EDITABLE.blend.parts.json",
+      "source_sha256": "88103cfa972d70e93c672d447e7d4d5982bac38a65bd065f80c7e6a7cea59cfb",
+      "source_bytes": 2754369,
+      "icon": "assets/qa/juveniles/additional/JUV-FAU-000019_icon.png",
+      "qa_receipts": [
+        "assets/qa/juveniles/additional/JUV-FAU-000019_authoring.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000019_runtime.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000019_source.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000019_godot.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000019_roundtrip.json"
+      ],
+      "lods": [
+        {
+          "node": "JUV-FAU-000019_R0",
+          "triangles": 1335,
+          "vertices": 1385,
+          "min_double_triangle_area": 4.0531961786882675e-08,
+          "bounds_m": [
+            [
+              -0.28186938166618347,
+              0.006431054323911667,
+              -0.6932496428489685
+            ],
+            [
+              0.2813212275505066,
+              1.0293527841567993,
+              1.0891426801681519
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.4619848132133484,
+            0.48670557141304016,
+            0.45028984546661377
+          ],
+          "normalized_shape_mean_distance": 0.025660226121544838,
+          "normalized_shape_max_distance": 0.10390883684158325,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        },
+        {
+          "node": "JUV-FAU-000019_R1",
+          "triangles": 315,
+          "vertices": 478,
+          "min_double_triangle_area": 4.0531965339596354e-08,
+          "bounds_m": [
+            [
+              -0.28530222177505493,
+              0.003999999724328518,
+              -0.6838793158531189
+            ],
+            [
+              0.27913379669189453,
+              1.0336796045303345,
+              1.0881321430206299
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.4570517838001251,
+            0.48999646306037903,
+            0.4556501507759094
+          ],
+          "normalized_shape_mean_distance": 0.03444308042526245,
+          "normalized_shape_max_distance": 0.11637715995311737,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        }
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "rub_ground",
+        "listen",
+        "rise",
+        "rest",
+        "dust_scrape",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "height_ratio": 0.48670549979960487,
+      "source_pose_samples": 224,
+      "clean_presculpt": true,
+      "roundtrip_iou": 1.0,
+      "roundtrip_rgb_mae": 6.099821486632198e-06
+    },
+    {
+      "id": "JUV-FAU-000020",
+      "adult_id": "FAU-000020",
+      "name": "Bactrian camel calf",
+      "runtime": "assets/runtime/fauna/juveniles/BactrianCamelCalf_juvenile_mobile.glb",
+      "runtime_sha256": "94bb97225f2de4b270a92f87ba2903e513ab513ea478d915431cb9c6da49ffbc",
+      "runtime_bytes": 1648204,
+      "source": "assets/blender/fauna/juveniles/BactrianCamelCalf_JUVENILE_EDITABLE.blend.parts.json",
+      "source_sha256": "9ce90943c9e36e1f4fad28c370c8cd21e28b25f17274be277315c6de25d1fc9b",
+      "source_bytes": 2751183,
+      "icon": "assets/qa/juveniles/additional/JUV-FAU-000020_icon.png",
+      "qa_receipts": [
+        "assets/qa/juveniles/additional/JUV-FAU-000020_authoring.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000020_runtime.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000020_source.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000020_godot.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000020_roundtrip.json"
+      ],
+      "lods": [
+        {
+          "node": "JUV-FAU-000020_R0",
+          "triangles": 1421,
+          "vertices": 1524,
+          "min_double_triangle_area": 8.551374776288867e-06,
+          "bounds_m": [
+            [
+              -0.19526562094688416,
+              0.007767565548419952,
+              -0.6426903009414673
+            ],
+            [
+              0.1891166865825653,
+              1.6057403087615967,
+              1.1474703550338745
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.4184456467628479,
+            0.5972099900245667,
+            0.4837225675582886
+          ],
+          "normalized_shape_mean_distance": 0.037866316735744476,
+          "normalized_shape_max_distance": 0.1399558186531067,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        },
+        {
+          "node": "JUV-FAU-000020_R1",
+          "triangles": 332,
+          "vertices": 467,
+          "min_double_triangle_area": 0.0016989888390526175,
+          "bounds_m": [
+            [
+              -0.1888883262872696,
+              0.003999999724328518,
+              -0.6484335064888
+            ],
+            [
+              0.19395042955875397,
+              1.5952438116073608,
+              1.1483590602874756
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.4170927107334137,
+            0.5974791049957275,
+            0.4824621379375458
+          ],
+          "normalized_shape_mean_distance": 0.04780009388923645,
+          "normalized_shape_max_distance": 0.13925129175186157,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        }
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "tail_swish",
+        "listen",
+        "browse_high",
+        "rise",
+        "rest",
+        "chew",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "fast_pace",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "height_ratio": 0.5972098990835069,
+      "source_pose_samples": 238,
+      "clean_presculpt": false,
+      "roundtrip_iou": 1.0,
+      "roundtrip_rgb_mae": 1.3139390398674e-05
+    },
+    {
+      "id": "JUV-FAU-000021",
+      "adult_id": "FAU-000021",
+      "name": "Dromedary camel calf",
+      "runtime": "assets/runtime/fauna/juveniles/DromedaryCalf_juvenile_mobile.glb",
+      "runtime_sha256": "adf8f0e7f2571c49a60622a7faf17bf0555d5c3996d12c735bebfd02dc9445fa",
+      "runtime_bytes": 1677120,
+      "source": "assets/blender/fauna/juveniles/DromedaryCalf_JUVENILE_EDITABLE.blend.parts.json",
+      "source_sha256": "8a707609515fc86708f2a41ff03d2a4e03d1d6fc96bc992ed8293b18ff43af32",
+      "source_bytes": 2824327,
+      "icon": "assets/qa/juveniles/additional/JUV-FAU-000021_icon.png",
+      "qa_receipts": [
+        "assets/qa/juveniles/additional/JUV-FAU-000021_authoring.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000021_runtime.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000021_source.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000021_godot.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000021_roundtrip.json"
+      ],
+      "lods": [
+        {
+          "node": "JUV-FAU-000021_R0",
+          "triangles": 1325,
+          "vertices": 1475,
+          "min_double_triangle_area": 8.52475204737857e-06,
+          "bounds_m": [
+            [
+              -0.1872587651014328,
+              0.004569877404719591,
+              -0.6534950137138367
+            ],
+            [
+              0.1852211356163025,
+              1.7521333694458008,
+              1.131672739982605
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.4496302902698517,
+            0.6037489771842957,
+            0.4885486662387848
+          ],
+          "normalized_shape_mean_distance": 0.03942544758319855,
+          "normalized_shape_max_distance": 0.13970407843589783,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        },
+        {
+          "node": "JUV-FAU-000021_R1",
+          "triangles": 286,
+          "vertices": 403,
+          "min_double_triangle_area": 0.0023368559777736664,
+          "bounds_m": [
+            [
+              -0.17964844405651093,
+              0.004000000189989805,
+              -0.647306501865387
+            ],
+            [
+              0.18428656458854675,
+              1.7412762641906738,
+              1.1288996934890747
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.4498434364795685,
+            0.6033096313476562,
+            0.4918335974216461
+          ],
+          "normalized_shape_mean_distance": 0.04489108547568321,
+          "normalized_shape_max_distance": 0.14638426899909973,
+          "skin_max_weight_error": 5.960464477539063e-08
+        }
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "tail_swish",
+        "listen",
+        "browse_high",
+        "rise",
+        "rest",
+        "chew",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "fast_pace",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "height_ratio": 0.603748896184602,
+      "source_pose_samples": 238,
+      "clean_presculpt": false,
+      "roundtrip_iou": 1.0,
+      "roundtrip_rgb_mae": 4.095927662806643e-05
+    },
+    {
+      "id": "JUV-FAU-000022",
+      "adult_id": "FAU-000022",
+      "name": "Yak calf",
+      "runtime": "assets/runtime/fauna/juveniles/YakCalf_juvenile_mobile.glb",
+      "runtime_sha256": "fb5ca4ccec1ff6e5305e164d21da209894af613af0a87bd786bb493f1f86bbbe",
+      "runtime_bytes": 1783868,
+      "source": "assets/blender/fauna/juveniles/YakCalf_JUVENILE_EDITABLE.blend.parts.json",
+      "source_sha256": "37898a63bcd71033f9460497f62448f6719024325590269883e9730674d106ba",
+      "source_bytes": 2776337,
+      "icon": "assets/qa/juveniles/additional/JUV-FAU-000022_icon.png",
+      "qa_receipts": [
+        "assets/qa/juveniles/additional/JUV-FAU-000022_authoring.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000022_runtime.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000022_source.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000022_godot.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000022_roundtrip.json"
+      ],
+      "lods": [
+        {
+          "node": "JUV-FAU-000022_R0",
+          "triangles": 1218,
+          "vertices": 1436,
+          "min_double_triangle_area": 1.2342831723799463e-05,
+          "bounds_m": [
+            [
+              -0.22196970880031586,
+              0.004000000189989805,
+              -0.653852641582489
+            ],
+            [
+              0.21306365728378296,
+              0.9859334826469421,
+              0.8818618655204773
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.25933170318603516,
+            0.49454954266548157,
+            0.471133291721344
+          ],
+          "normalized_shape_mean_distance": 0.0410412959754467,
+          "normalized_shape_max_distance": 0.18765337765216827,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        },
+        {
+          "node": "JUV-FAU-000022_R1",
+          "triangles": 290,
+          "vertices": 387,
+          "min_double_triangle_area": 0.00344917387701571,
+          "bounds_m": [
+            [
+              -0.23212873935699463,
+              0.01181134395301342,
+              -0.6450032591819763
+            ],
+            [
+              0.21382048726081848,
+              0.9859181642532349,
+              0.8540828824043274
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.27639147639274597,
+            0.5063774585723877,
+            0.4709179401397705
+          ],
+          "normalized_shape_mean_distance": 0.052980151027441025,
+          "normalized_shape_max_distance": 0.18104976415634155,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        }
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "stretch",
+        "listen",
+        "rise",
+        "rest",
+        "storm_brace",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "height_ratio": 0.4945495410073436,
+      "source_pose_samples": 224,
+      "clean_presculpt": true,
+      "roundtrip_iou": 1.0,
+      "roundtrip_rgb_mae": 6.427441442898404e-06
+    },
+    {
+      "id": "JUV-FAU-000023",
+      "adult_id": "FAU-000023",
+      "name": "Mountain goat kid",
+      "runtime": "assets/runtime/fauna/juveniles/MountainGoatKid_juvenile_mobile.glb",
+      "runtime_sha256": "46d9857c9174e9ecccce3d8edc2f66185d6a68f32e4d4416d610b20c1a86ffe2",
+      "runtime_bytes": 1870892,
+      "source": "assets/blender/fauna/juveniles/MountainGoatKid_JUVENILE_EDITABLE.blend.parts.json",
+      "source_sha256": "3710311e90e25ce2d8203d3b50a88c31f69e02d7541fb68a4f8269c9408cede6",
+      "source_bytes": 2981561,
+      "icon": "assets/qa/juveniles/additional/JUV-FAU-000023_icon.png",
+      "qa_receipts": [
+        "assets/qa/juveniles/additional/JUV-FAU-000023_authoring.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000023_runtime.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000023_source.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000023_godot.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000023_roundtrip.json"
+      ],
+      "lods": [
+        {
+          "node": "JUV-FAU-000023_R0",
+          "triangles": 1360,
+          "vertices": 1515,
+          "min_double_triangle_area": 9.766199582372792e-06,
+          "bounds_m": [
+            [
+              -0.1310419738292694,
+              0.008921027183532715,
+              -0.3396948277950287
+            ],
+            [
+              0.13194704055786133,
+              0.6821997165679932,
+              0.5220706462860107
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.4399999976158142,
+            0.4819183051586151,
+            0.4571878910064697
+          ],
+          "normalized_shape_mean_distance": 0.03695545345544815,
+          "normalized_shape_max_distance": 0.11819830536842346,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        },
+        {
+          "node": "JUV-FAU-000023_R1",
+          "triangles": 338,
+          "vertices": 458,
+          "min_double_triangle_area": 0.00034824205795302987,
+          "bounds_m": [
+            [
+              -0.12996266782283783,
+              0.003999999724328518,
+              -0.34059077501296997
+            ],
+            [
+              0.13254304230213165,
+              0.6820448637008667,
+              0.5126171112060547
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.4399999976158142,
+            0.48468121886253357,
+            0.4561210572719574
+          ],
+          "normalized_shape_mean_distance": 0.048454027622938156,
+          "normalized_shape_max_distance": 0.10704941302537918,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        }
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "hop",
+        "listen",
+        "climb_step",
+        "rise",
+        "rest",
+        "ledge_step",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "height_ratio": 0.48191828180966567,
+      "source_pose_samples": 238,
+      "clean_presculpt": false,
+      "roundtrip_iou": 0.9999845995102644,
+      "roundtrip_rgb_mae": 2.7367960775780743e-05
+    },
+    {
+      "id": "JUV-FAU-000024",
+      "adult_id": "FAU-000024",
+      "name": "Alpine ibex kid",
+      "runtime": "assets/runtime/fauna/juveniles/AlpineIbexKid_juvenile_mobile.glb",
+      "runtime_sha256": "8393b542d8dcab6cf5ee1bb0dded9e1dfefd217e3da4b7c3afbacf4928451e7d",
+      "runtime_bytes": 1737420,
+      "source": "assets/blender/fauna/juveniles/AlpineIbexKid_JUVENILE_EDITABLE.blend.parts.json",
+      "source_sha256": "3350eabb5eab082b8d708cba8e2a1983bfc6bcd93557ca5379e91e237fa06c9d",
+      "source_bytes": 2814111,
+      "icon": "assets/qa/juveniles/additional/JUV-FAU-000024_icon.png",
+      "qa_receipts": [
+        "assets/qa/juveniles/additional/JUV-FAU-000024_authoring.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000024_runtime.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000024_source.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000024_godot.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000024_roundtrip.json"
+      ],
+      "lods": [
+        {
+          "node": "JUV-FAU-000024_R0",
+          "triangles": 1360,
+          "vertices": 1608,
+          "min_double_triangle_area": 3.185150717399665e-06,
+          "bounds_m": [
+            [
+              -0.11819271743297577,
+              0.003999999724328518,
+              -0.35324275493621826
+            ],
+            [
+              0.11843305826187134,
+              0.7454804182052612,
+              0.5535380244255066
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.42000001668930054,
+            0.4521801471710205,
+            0.4583193063735962
+          ],
+          "normalized_shape_mean_distance": 0.040534667670726776,
+          "normalized_shape_max_distance": 0.14493004977703094,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        },
+        {
+          "node": "JUV-FAU-000024_R1",
+          "triangles": 338,
+          "vertices": 519,
+          "min_double_triangle_area": 2.6072264518006705e-05,
+          "bounds_m": [
+            [
+              -0.11926934123039246,
+              0.005787206813693047,
+              -0.34621623158454895
+            ],
+            [
+              0.11929533630609512,
+              0.745887815952301,
+              0.5446048974990845
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.41999995708465576,
+            0.45199689269065857,
+            0.4626102149486542
+          ],
+          "normalized_shape_mean_distance": 0.05548248440027237,
+          "normalized_shape_max_distance": 0.14601582288742065,
+          "skin_max_weight_error": 5.960464477539063e-08
+        }
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "hop",
+        "climb_step",
+        "rise",
+        "rest",
+        "ledge_step",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "height_ratio": 0.45218012228886745,
+      "source_pose_samples": 224,
+      "clean_presculpt": false,
+      "roundtrip_iou": 0.9999477488461204,
+      "roundtrip_rgb_mae": 0.00011287306390518755
+    },
+    {
+      "id": "JUV-FAU-000027",
+      "adult_id": "FAU-000027",
+      "name": "Moose calf",
+      "runtime": "assets/runtime/fauna/juveniles/MooseCalf_juvenile_mobile.glb",
+      "runtime_sha256": "0260df68c19195098d1f87b385fa8bcb9d771ce72cb363a9a7ef46b6782f71a4",
+      "runtime_bytes": 1665732,
+      "source": "assets/blender/fauna/juveniles/MooseCalf_JUVENILE_EDITABLE.blend.parts.json",
+      "source_sha256": "a2302d759962ec441af29da27b677b1660d5a046833b304b3c7728e077ee799a",
+      "source_bytes": 2693352,
+      "icon": "assets/qa/juveniles/additional/JUV-FAU-000027_icon.png",
+      "qa_receipts": [
+        "assets/qa/juveniles/additional/JUV-FAU-000027_authoring.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000027_runtime.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000027_source.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000027_godot.json",
+        "assets/qa/juveniles/additional/JUV-FAU-000027_roundtrip.json"
+      ],
+      "lods": [
+        {
+          "node": "JUV-FAU-000027_R0",
+          "triangles": 814,
+          "vertices": 1004,
+          "min_double_triangle_area": 6.18748672422953e-05,
+          "bounds_m": [
+            [
+              -0.20708902180194855,
+              0.003999999724328518,
+              -0.5690953135490417
+            ],
+            [
+              0.20060314238071442,
+              1.257207989692688,
+              1.0858896970748901
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.18135973811149597,
+            0.4137175381183624,
+            0.46835771203041077
+          ],
+          "normalized_shape_mean_distance": 0.062087878584861755,
+          "normalized_shape_max_distance": 0.19667616486549377,
+          "skin_max_weight_error": 1.1920928955078125e-07
+        },
+        {
+          "node": "JUV-FAU-000027_R1",
+          "triangles": 194,
+          "vertices": 292,
+          "min_double_triangle_area": 0.004539185203611851,
+          "bounds_m": [
+            [
+              -0.19128760695457458,
+              0.01998727023601532,
+              -0.5432464480400085
+            ],
+            [
+              0.1944820135831833,
+              1.25616455078125,
+              1.095228910446167
+            ]
+          ],
+          "juvenile_adult_extent_ratio_xyz": [
+            0.18099701404571533,
+            0.42784374952316284,
+            0.4723324775695801
+          ],
+          "normalized_shape_mean_distance": 0.07895342260599136,
+          "normalized_shape_max_distance": 0.23766450583934784,
+          "skin_max_weight_error": 5.960464477539063e-08
+        }
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "browse_high",
+        "rise",
+        "rest",
+        "wade_step",
+        "drink",
+        "alert",
+        "browse_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "height_ratio": 0.4137175395724275,
+      "source_pose_samples": 210,
+      "clean_presculpt": false,
+      "roundtrip_iou": 0.9999635847201486,
+      "roundtrip_rgb_mae": 2.1826590467062994e-05
+    }
+  ],
+  "scope": "Representative age-specific visual variants, not new primary species or physical biological thresholds. Offline native Godot import and skin motion checked; physical Android FPS unmeasured. Nursing/play optional and not yet scheduled; no contact simulation."
+}

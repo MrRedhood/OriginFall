@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Wildebeest_mobile.glb",
+  "old_mobile_sha256": "732663cb345cfefb21aedbb6692f662a3d8d3e35fb8bcfce5f6dde7fd3b571a0",
+  "new_mobile_sha256": "c73b5c4f2268239c5d1be09c5b787fcc4cd5ace15461684583abf65b621c61fe",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Wildebeest_HQ.glb",
+  "HQ_sha256": "9832984480714e41d2a36e0a270a07f012dc9c7dd04e8449b815497faa3d67b9",
+  "source": "assets/blender/fauna/Wildebeest_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "064a25b2ec29799b5dd1aabd84b6dcd9fdbea4e3db175b1b230f12581cb4d73a",
+  "affected_ids": [
+    "FAU-000016"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

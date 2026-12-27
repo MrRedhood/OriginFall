@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Giraffe_mobile.glb",
+  "old_mobile_sha256": "019e0a2bfc2855ecb85185c5935dffbe6e0155210638e0d4e37b35a346c4f746",
+  "new_mobile_sha256": "fa64e0413aadd14403c41c6e0e8e47553ec28aa742af0f76d9d33ad2dff8b482",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Giraffe_HQ.glb",
+  "HQ_sha256": "de2672ac8da9e02ab427df2d389f701a9c137ec6bc9225dcb0a57c56061350c1",
+  "source": "assets/blender/fauna/Giraffe_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "4652ba345a954da4e4fe0449d25df9ef7841f935f61834b36285e33dfb3d483b",
+  "affected_ids": [
+    "FAU-000014"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

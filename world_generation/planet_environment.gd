@@ -322,12 +322,20 @@ func sample(world,lat:float,lon:float,day:int,base:Dictionary)->Dictionary:
 	return base
 
 func image()->Image:
+	# Province IDs are bytes. Parse each unique possible palette entry once,
+	# preserving the exact legacy RGB conversion and default profile fallback.
+	var palette:=PackedByteArray();palette.resize(256*3)
+	for id in range(256):
+		var color:=Color(profiles.get(id,profiles[1]).color)
+		var at:=id*3
+		palette[at]=roundi(color.r*255);palette[at+1]=roundi(color.g*255);palette[at+2]=roundi(color.b*255)
 	var pixels:=PackedByteArray();pixels.resize(WIDTH*HEIGHT*3)
 	for y in range(HEIGHT):
+		var src_row:=y*WIDTH
+		var dst_row:=(HEIGHT-1-y)*WIDTH*3
 		for x in range(WIDTH):
-			var id:=provinces[y*WIDTH+x]
-			var color:=Color(profiles.get(id,profiles[1]).color)
-			var i:=((HEIGHT-1-y)*WIDTH+x)*3
-			pixels[i]=roundi(color.r*255);pixels[i+1]=roundi(color.g*255);pixels[i+2]=roundi(color.b*255)
+			var at:=int(provinces[src_row+x])*3
+			var i:=dst_row+x*3
+			pixels[i]=palette[at];pixels[i+1]=palette[at+1];pixels[i+2]=palette[at+2]
 	return Image.create_from_data(WIDTH,HEIGHT,false,Image.FORMAT_RGB8,pixels)
 

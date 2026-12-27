@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Asian_Elephant_mobile.glb",
+  "old_mobile_sha256": "2e5f7b53be941f6f8beca1f4934c54ff86bbccf29c606cd468eedd3aae0e6724",
+  "new_mobile_sha256": "640c26973c5fae94493a934af86a6c5903b298da9388eb684ad1a65076c7ba77",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Asian_Elephant_HQ.glb",
+  "HQ_sha256": "e852e268e753bc212732cbf500afecbc68c0f17c279bc7cd764b3240a4bea842",
+  "source": "assets/blender/fauna/Asian_Elephant_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "6adb3f046c118d7f5fdbcfccf2f2baff06819ccadcb5058c70aa71997768e6e3",
+  "affected_ids": [
+    "FAU-000002"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

@@ -17,6 +17,8 @@ var _proxy_ghost:StandardMaterial3D
 var _proxy_damage:StandardMaterial3D
 var _failed:Dictionary={}
 var _load_queue:Array[String]=[]
+var _active_pack:=""
+var _discard_active:=false
 var max_visible:int=MAX_VISIBLE
 var near_distance_m:float=100.0
 var medium_distance_m:float=350.0
@@ -34,6 +36,9 @@ func bind(world,authority)->bool:
 	return not _allowed.is_empty()
 
 func clear_view()->void:
+	# Godot does not expose request cancellation. Keep ownership of the one
+	# active user ticket until it can be consumed, even when the view vanishes.
+	if not _active_pack.is_empty():_discard_active=true
 	for n in _visible_nodes.values():
 		if is_instance_valid(n):n.queue_free()
 	_visible_nodes.clear();_last.clear();_last_state.clear();_cache.clear();_lru.clear();_load_queue.clear();_failed.clear()
@@ -54,23 +59,37 @@ func _queue(pack:String)->void:
 func _touch(pack:String)->void:
 	_lru.erase(pack);_lru.append(pack)
 
+func _pending_count()->int:
+	return _load_queue.size()+(1 if not _active_pack.is_empty() and _discard_active else 0)
+
 func _process(_dt:float)->void:
-	# Exactly one pack may be requested or resolved in a frame. Godot worker loads
-	# the resource; instantiate off-tree briefly to extract meshes, then free it.
-	if _load_queue.is_empty():return
-	var f:=_load_queue[0]
-	var path:=PACK_DIR+f
-	if not ResourceLoader.exists(path):
-		_failed[f]="asset_missing";_load_queue.pop_front();return
-	var status:=ResourceLoader.load_threaded_get_status(path)
-	if status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-		if ResourceLoader.load_threaded_request(path,"PackedScene",false)!=OK:
-			_failed[f]="load_request_failed";_load_queue.pop_front()
+	# One owned request at a time. Clears/rebinds discard results without
+	# blocking the main thread or letting an abandoned load retain resources.
+	if _active_pack.is_empty():
+		if _load_queue.is_empty():return
+		var f:=_load_queue[0]
+		var path:=PACK_DIR+f
+		if not ResourceLoader.exists(path):
+			_failed[f]="asset_missing";_load_queue.pop_front();return
+		if ResourceLoader.load_threaded_request(path,"PackedScene",false,ResourceLoader.CACHE_MODE_IGNORE)!=OK:
+			_failed[f]="load_request_failed";_load_queue.pop_front();return
+		_active_pack=f;_discard_active=false
 		return
+	var f:=_active_pack
+	var path:=PACK_DIR+f
+	var status:=ResourceLoader.load_threaded_get_status(path)
 	if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS:return
-	_load_queue.pop_front()
+	var discarded:=_discard_active
+	_active_pack="";_discard_active=false
+	if not discarded and not _load_queue.is_empty() and _load_queue[0]==f:
+		_load_queue.pop_front()
+	# Every accepted request has exactly one get, including a failed request,
+	# which releases its user token. INVALID_RESOURCE means no token remains.
+	var pack:PackedScene=null
+	if status!=ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		pack=ResourceLoader.load_threaded_get(path) as PackedScene
+	if discarded:return
 	if status!=ResourceLoader.THREAD_LOAD_LOADED:_failed[f]="load_failed";return
-	var pack:=ResourceLoader.load_threaded_get(path) as PackedScene
 	if pack==null:_failed[f]="invalid_scene";return
 	var node:=pack.instantiate();var found:Dictionary={}
 	_collect(node,found,_allowed[f]);node.free()
@@ -80,6 +99,15 @@ func _process(_dt:float)->void:
 	while _lru.size()>=MAX_CACHED_PACKS:
 		_cache.erase(_lru.pop_front())
 	_cache[f]=found;_touch(f)
+
+func _exit_tree()->void:
+	# The node can no longer poll. Drain exactly the currently owned ticket
+	# once; this is the only teardown path that may wait for disk IO.
+	if not _active_pack.is_empty():
+		var path:=PACK_DIR+_active_pack
+		if ResourceLoader.load_threaded_get_status(path)!=ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			ResourceLoader.load_threaded_get(path)
+	_active_pack="";_discard_active=false;_load_queue.clear()
 
 func _role(row:Dictionary,d:Dictionary,distance:float)->String:
 	var stage:=str(row.status)
@@ -154,11 +182,11 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 	for key in _visible_nodes.keys():
 		if not wanted.has(key):
 			_visible_nodes[key].queue_free();_visible_nodes.erase(key);_last.erase(key);_last_state.erase(key)
-	return {"ok":true,"visible":_visible_nodes.size(),"unresolved":unresolved,"cached_packs":_cache.size(),"pending_packs":_load_queue.size(),"failed_packs":_failed.duplicate(true)}
+	return {"ok":true,"visible":_visible_nodes.size(),"unresolved":unresolved,"cached_packs":_cache.size(),"pending_packs":_pending_count(),"failed_packs":_failed.duplicate(true)}
 
 func view_snapshot()->Dictionary:
 	var meshes:Dictionary={}
 	for key in _visible_nodes:
 		var n:MeshInstance3D=_visible_nodes[key]
 		meshes[key]={"mesh":str(_last[key]),"visual_state":str(_last_state[key]),"position":[n.position.x,n.position.y,n.position.z],"surface_count":n.mesh.get_surface_count()}
-	return {"meshes":meshes,"cached_packs":_cache.size(),"pending_packs":_load_queue.size(),"failed_packs":_failed.duplicate(true)}
+	return {"meshes":meshes,"cached_packs":_cache.size(),"pending_packs":_pending_count(),"failed_packs":_failed.duplicate(true)}

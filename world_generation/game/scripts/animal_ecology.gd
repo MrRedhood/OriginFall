@@ -16,6 +16,8 @@ var world
 var plants # OriginFallPlantEcology: optional during isolated animal tests
 var lifecycle # OriginFallAnimalLifecycle module; configured before execution
 const LifecycleModule=preload("res://game/scripts/animal_lifecycle.gd")
+const ArchiveModule=preload("res://game/scripts/ecology_archive.gd")
+var archive=ArchiveModule.new()
 var profiles:Dictionary={}
 var entities:Dictionary={}
 var patches:Dictionary={}
@@ -133,45 +135,140 @@ func _domain_ok(p:Dictionary,s:Dictionary,for_spawn:bool=false)->bool:
 	if d=="flyer":return not for_spawn or w=="none"
 	return w=="none"
 
+func owns_entity(id:String)->bool:
+	return entities.has(id) or archive.actors.has(id)
+
+func entity_record(id:String)->Dictionary:
+	# Historical identity remains addressable after terminal compaction.
+	return entities[id].duplicate(true) if entities.has(id) else archive.unpack_actor(id)
+
+func population_summary()->Dictionary:
+	var live:=0;var live_individuals:=0;var carcass_units:=0;var terminal_resident:=0
+	for a in entities.values():
+		if a.alive:live+=1;live_individuals+=int(a.represented_count)
+		else:
+			carcass_units+=int(a.carcass_remaining)
+			if a.carcass_remaining==0:terminal_resident+=1
+	return {"resident_records":entities.size(),"living_records":live,"living_individuals":live_individuals,"terminal_resident":terminal_resident,"carcass_units":carcass_units,"archived_terminal":archive.actors.size(),"archived_individuals":archive.dead_individuals,"historical_entities":entities.size()+archive.actors.size(),"resident_patches":patches.size(),"retired_empty_patches":archive.patches.size(),"historical_patches":patches.size()+archive.patches.size(),"archive_bytes":archive.packed_bytes,"plant_records":plant_locations.size()}
+
+func _terminal_actor(a:Dictionary)->bool:
+	if not (a.get("alive")==false and a.get("health")==0 and a.get("action")=="dead" and a.get("carcass_remaining")==0 and typeof(a.get("carcass_created")) in [TYPE_INT,TYPE_FLOAT] and a.carcass_created>0 and a.get("carcass_consumed")==a.carcass_created and a.get("death_reason") is String and not a.death_reason.is_empty()):return false
+	if not profiles.has(a.get("species_id")) or typeof(a.get("represented_count")) not in [TYPE_INT,TYPE_FLOAT] or int(a.represented_count)!=a.represented_count or a.represented_count<1 or a.represented_count>12:return false
+	var pr:Dictionary=profiles[a.species_id]
+	var expected:=maxi(1,int(pr.mass*(.5 if a.get("life_stage")=="juvenile" else 1.0)*8*int(a.represented_count)))
+	return int(a.carcass_created)==expected and a.carcass_created==expected
+
+func _empty_patch(row:Dictionary)->bool:
+	return row.plant_ids.is_empty() and row.plankton==0 and row.plankton_initial==0 and row.plankton_capacity==0 and row.plankton_regenerated==0 and row.plankton_consumed==0 and (not occupants.has(row.key) or occupants[row.key].is_empty())
+
+func _patch_history_matches(t:Vector2i,generated:bool,known:Callable)->bool:
+	var k:=key(t)
+	if not generated:
+		for slot in range(8):
+			if known.call("W:%s:%s:%d"%[world.world_seed,k,slot]):return false
+		return true
+	# A legacy half-admitted patch must not be advertised as an exact cold
+	# cohort. Every deterministic admitted baseline ID still has a record.
+	if not test_mode:
+		for animal in _planned_native_cohort(t,k):
+			if not known.call(animal.id):return false
+	# Do not archive as "empty" a legacy cap-truncated patch whose actual
+	# vegetation candidates were never admitted.
+	if plants!=null and not _patch_plant_candidates(t,k).is_empty():return false
+	return true
+
+func compact_inactive(budget:int,protected:Dictionary={})->Dictionary:
+	# No archive mutation while an ordered simulation/plant queue is pending.
+	# Bounded scan resumes from deterministic cursors; no living actor, carcass,
+	# water reservoir or plant is frozen or archived.
+	if budget<=0 or not pending.is_empty() or fast_day!=0 or not plant_weather_ids.is_empty() or (plants!=null and plants.pending):
+		return {"work":0,"archived":0,"retired":0,"blocked":true}
+	var cap:=mini(budget,ArchiveModule.MAX_WORK)
+	# Select only cold candidates from the fixed bounded resident registries.
+	# Living actors never consume archive scan slots.
+	var actor_ids:Array=[];var patch_ids:Array=[]
+	for id in entities:
+		var a:Dictionary=entities[id]
+		if not active.has(a.tile) and not protected.has(a.tile) and _terminal_actor(a):actor_ids.append(id)
+	for id in patches:
+		if not active.has(id) and not protected.has(id) and _empty_patch(patches[id]):patch_ids.append(id)
+	actor_ids.sort();patch_ids.sort()
+	var ai:=actor_ids.bsearch(archive.actor_cursor,false) if not archive.actor_cursor.is_empty() else 0
+	var pi:=patch_ids.bsearch(archive.patch_cursor,false) if not archive.patch_cursor.is_empty() else 0
+	var work:=0;var archived:=0;var retired:=0;var patch_checks:=0
+	var death_total:int=archive.dead_individuals
+	for a in entities.values():
+		if not a.alive:death_total+=int(a.represented_count)
+	var reconciled:bool=death_total==int(event_counts.deaths)
+	while work<cap and (ai<actor_ids.size() or pi<patch_ids.size()):
+		var take_actor:bool=ai<actor_ids.size() and (archive.phase==0 or pi>=patch_ids.size())
+		if take_actor:
+			var id:String=actor_ids[ai];ai+=1;archive.actor_cursor=id;archive.phase=1;work+=1
+			var a:Dictionary=entities[id]
+			if not active.has(a.tile) and not protected.has(a.tile) and reconciled and _terminal_actor(a) and archive.pack_actor(id,_canonical(a)):
+				entities.erase(id)
+				if occupants.has(a.tile):
+					occupants[a.tile].erase(id)
+					if occupants[a.tile].is_empty():occupants.erase(a.tile)
+				archived+=1
+		else:
+			var id:String=patch_ids[pi];pi+=1;archive.patch_cursor=id;archive.phase=0;work+=1
+			var row:Dictionary=patches[id]
+			if not active.has(id) and not protected.has(id) and _empty_patch(row) and archive.can_pack_patch(row.generated):
+				# Exact procedural cohort/vegetation checks are relatively costly;
+				# at most eight per maintenance call, regardless of scan budget.
+				if patch_checks>=8:
+					pi-=1;archive.patch_cursor=patch_ids[pi-1] if pi>0 else "";break
+				patch_checks+=1
+				if _patch_history_matches(Vector2i(row.row,row.col),row.generated,owns_entity) and archive.pack_patch(id,row):
+					patches.erase(id);occupants.erase(id);retired+=1
+	if ai>=actor_ids.size():archive.actor_cursor=""
+	if pi>=patch_ids.size():archive.patch_cursor=""
+	return {"work":work,"archived":archived,"retired":retired,"blocked":false,"death_ledger_valid":reconciled,"patch_checks":patch_checks}
+
 func activate_region(lat:float,lon:float)->int:
 	# Explicit simulation interest request. Materialization reveals seeded
 	# baseline cohorts once; a revisit never resets killed animals or stock.
-	var new_active:Dictionary={}
+	var desired:Dictionary={}
 	for z in range(-1,2):
 		for x in range(-1,2):
 			var p:Array=world.geodesic(lat,lon,x*TILE_M,z*TILE_M)
-			var t:=tile(p[0],p[1])
-			if _ensure_patch(t):new_active[key(t)]=true
+			var t:=tile(p[0],p[1]);desired[key(t)]=t
+	# Under resident pressure, retire only safe cold records in old/inactive
+	# region. The desired region stays protected throughout bounded compaction.
+	if entities.size()>MAX_ENTITIES-128 or patches.size()>MAX_PATCHES-32:
+		active={}
+		compact_inactive(ArchiveModule.MAX_WORK,desired)
+	var new_active:Dictionary={}
+	for id in desired:
+		if _ensure_patch(desired[id]):new_active[id]=true
 	active=new_active
 	return active.size()
 
 func _ensure_patch(t:Vector2i,materialize:bool=true)->bool:
 	var k:=key(t)
-	if patches.has(k):
-		if not materialize or patches[k].generated:return true
-		patches[k].generated=true
-		return _populate_patch(t,k)
-	if patches.size()>=MAX_PATCHES:
-		capacity_rejections+=1;return false
-	var geo:=tile_geo(t)
-	var site:Dictionary=world.sample(geo[0],geo[1],180)
-	var water:bool=site.water!="none"
-	# Aquatic microorganisms/plankton are a separate finite local reservoir;
-	# terrestrial herbivores never eat a generic patch stock.
-	var capacity:=int(500+1500*site.moisture) if water else 0
-	patches[k]={"key":k,"row":t.x,"col":t.y,"plankton":capacity,"plankton_initial":capacity,"plankton_capacity":capacity,"plankton_regenerated":0,"plankton_consumed":0,"last_regen_tick":tick,"generated":materialize,"plant_ids":[]}
-	if not materialize:return true
+	if not patches.has(k):
+		if patches.size()>=MAX_PATCHES:
+			capacity_rejections+=1;return false
+		if archive.patches.has(k):
+			# Exact previous state, including generated marker. No fresh stock or
+			# seeded cohort on rehydration of an already materialized patch.
+			patches[k]=archive.take_patch(k)
+		else:
+			var geo:=tile_geo(t)
+			var site:Dictionary=world.sample(geo[0],geo[1],180)
+			var water:bool=site.water!="none"
+			var capacity:=int(500+1500*site.moisture) if water else 0
+			patches[k]={"key":k,"row":t.x,"col":t.y,"plankton":capacity,"plankton_initial":capacity,"plankton_capacity":capacity,"plankton_regenerated":0,"plankton_consumed":0,"last_regen_tick":tick,"generated":false,"plant_ids":[]}
+	if not materialize or patches[k].generated:return true
 	return _populate_patch(t,k)
 
-func _populate_patch(t:Vector2i,k:String)->bool:
-	var geo:=tile_geo(t)
-	var site:Dictionary=world.sample(geo[0],geo[1],180)
-	if site.water=="none" and plants!=null:_materialize_patch_plants(t,k)
-	if test_mode:return true
-	# Separate named native profiles are selected from real sample eligibility.
-	# Same seed, tile and slot produce the same cohort before any camera visits.
+func _planned_native_cohort(t:Vector2i,k:String)->Array[Dictionary]:
+	var planned:Array[Dictionary]=[]
+	if test_mode:return planned
+	# Compute exact cohort before mutating state. A capacity rejection cannot
+	# permanently mark a partially spawned baseline as fully generated.
 	for slot in range(8):
-		if entities.size()>=MAX_ENTITIES:capacity_rejections+=1;break
 		var rid:="W:%s:%s:%d"%[world.world_seed,k,slot]
 		var rng:=RandomNumberGenerator.new();rng.seed=_hash(rid)
 		var p:=tile_geo(t,rng.randf_range(.08,.92),rng.randf_range(.08,.92))
@@ -184,26 +281,49 @@ func _populate_patch(t:Vector2i,k:String)->bool:
 		if pr.mass>500:chance*=.7
 		if rng.randf()>chance:continue
 		if chosen=="FAU-000029" and rng.randf()<.18:chosen="PAN-000054";pr=profiles[chosen]
-		var actor:=_new_actor(rid,pr,p[0],p[1],"",rng)
-		_add_actor(actor)
-	return true
+		planned.append(_new_actor(rid,pr,p[0],p[1],"",rng))
+	return planned
 
-func _materialize_patch_plants(t:Vector2i,k:String)->void:
-	# Actual stable PLANT rows already produced by the geography sampler.
-	# Only a bounded subset is materialized per ecology patch, never based on FPS.
-	var g:=tile_geo(t)
-	var view=world.render_snapshot();view.set_anchor(g[0],g[1])
+func _populate_patch(t:Vector2i,k:String)->bool:
+	if plants!=null and plants.pending:return false
+	var planned:=_planned_native_cohort(t,k)
+	if entities.size()+planned.size()>MAX_ENTITIES:
+		capacity_rejections+=1;return false
+	for actor in planned:
+		if owns_entity(actor.id):
+			capacity_rejections+=1;return false
 	var candidates:Array=[]
-	for z in range(-1,1):
-		for x in range(-1,1):
-			for item in view.natural_instances(Vector2i(x,z),180):
-				if not str(item.id).begins_with("PLANT:"):continue
-				if not item.has("lat"):continue
-				candidates.append(item)
-	candidates.sort_custom(func(a,b):return str(a.id)<str(b.id))
+	var geo:=tile_geo(t)
+	var site:Dictionary=world.sample(geo[0],geo[1],180)
+	if site.water=="none" and plants!=null:
+		candidates=_patch_plant_candidates(t,k)
+		var missing:=0
+		for item in candidates:
+			if not plant_locations.has(item.id):missing+=1
+		var required:=mini(maxi(0,MAX_PLANT_SOURCES-patches[k].plant_ids.size()),missing)
+		if plants.plants.size()+required>plants.MAX_PLANTS:
+			capacity_rejections+=1;return false
+	# All capacity checks complete first. Candidate ownership stays inside
+	# this patch; explicit cross-tile gathering uses its own admission path.
 	for item in candidates:
 		if patches[k].plant_ids.size()>=MAX_PLANT_SOURCES:break
 		register_plant(item)
+	for actor in planned:_add_actor(actor)
+	patches[k].generated=true
+	return true
+
+func _patch_plant_candidates(t:Vector2i,k:String)->Array:
+	var g:=tile_geo(t)
+	var view=world.render_snapshot();view.set_anchor(g[0],g[1])
+	var candidates:Array=[];var seen:Dictionary={}
+	for z in range(-1,1):
+		for x in range(-1,1):
+			for item in view.natural_instances(Vector2i(x,z),180):
+				if not str(item.id).begins_with("PLANT:") or not item.has("lat") or seen.has(item.id):continue
+				if _tile_key(item.lat,item.lon)!=k or not plants.profiles.has(item.asset):continue
+				seen[item.id]=true;candidates.append(item)
+	candidates.sort_custom(func(a,b):return str(a.id)<str(b.id))
+	return candidates
 
 ## Representative daily growth gates, not a species physiological model.
 ## Calendar season/light from actual deterministic climate; no geography change.
@@ -562,7 +682,7 @@ func _commit_birth(parent:Dictionary,pr:Dictionary,proposal:Dictionary,day:int)-
 		var canonical:String=spec.get("species_id",pr.id)
 		if not profiles.has(canonical) or profiles[canonical].species_key!=parent.species_key:return false
 		var id:="B:%s:%s:%d"%[world.world_seed,event_id,i]
-		if entities.has(id):return false
+		if owns_entity(id):return false
 		var rng:=RandomNumberGenerator.new();rng.seed=_hash(id)
 		var child:=_new_actor(id,profiles[canonical],parent.lat,parent.lon,parent.owner,rng,true,spec.sex)
 		child.erase("lifecycle")
@@ -592,6 +712,8 @@ func admit_managed(receipt:String,model_id:String,lat:float,lon:float,count:int,
 	var p:Dictionary=profiles[model_id]
 	if p.management!="managed" or entities.size()+count>MAX_ENTITIES:return result
 	if not _domain_ok(p,world.sample(lat,lon,180),true) or not _ensure_patch(tile(lat,lon),false):return result
+	for i in range(count):
+		if owns_entity("M:%s:%d"%[world.world_seed,managed_counter+i+1]) or owns_entity("T:%s:%d"%[world.world_seed,managed_counter+i+1]):return result
 	managed_receipts[receipt]=true;managed_feed[receipt]=feed_units
 	for i in range(count):
 		managed_counter+=1
@@ -605,6 +727,7 @@ func create_test_actor(model_id:String,lat:float,lon:float,sex:String="female")-
 	if not test_mode or not profiles.has(model_id) or entities.size()>=MAX_ENTITIES:return ""
 	var p:Dictionary=profiles[model_id]
 	if not _domain_ok(p,world.sample(lat,lon,180)) or not _ensure_patch(tile(lat,lon),false):return ""
+	if owns_entity("T:%s:%d"%[world.world_seed,managed_counter+1]) or owns_entity("M:%s:%d"%[world.world_seed,managed_counter+1]):return ""
 	managed_counter+=1
 	var id:="T:%s:%d"%[world.world_seed,managed_counter]
 	var rng:=RandomNumberGenerator.new();rng.seed=_hash(id)
@@ -666,8 +789,88 @@ func visible_snapshots(lat:float,lon:float,radius_m:float=450.0,limit:int=24)->A
 		if result.size()>=clampi(limit,1,64):break
 	return result
 
-func snapshot()->Dictionary:
-	return {"version":SCHEMA,"timing_version":2,"lifecycle_profile_sha256":profile_digest,"fast_day":fast_day,"fast_order":fast_order.duplicate(),"fast_cursor":fast_cursor,"fast_fraction":fast_fraction,"seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"tick":tick,"cursor":cursor,"pending":pending.duplicate(),"entities":entities.duplicate(true),"patches":patches.duplicate(true),"active":active.duplicate(true),"plant_locations":plant_locations.duplicate(true),"managed_receipts":managed_receipts.duplicate(true),"managed_feed":managed_feed.duplicate(true),"managed_counter":managed_counter,"birth_counter":birth_counter,"events":event_counts.duplicate(true),"test_mode":test_mode,"capacity_rejections":capacity_rejections,"birth_events":birth_events.duplicate(true),"wood_harvested":wood_harvested,"plant_weather_day":plant_weather_day,"plant_weather_cursor":plant_weather_cursor,"plant_weather_ids":plant_weather_ids.duplicate(),"plants":plants.snapshot() if plants!=null else {}}
+## Save-only IEEE-754 sidecar. Godot JSON.parse can move a full_precision
+## decimal by one ULP (observed in actual native/managed coordinates). Keep
+## legacy numeric fields readable, but validate and restore exact original bits
+## for every noninteger actor float and partial-day fraction. Not live state.
+const PRECISION_SCHEMA:=1
+const MAX_FLOATS_PER_ACTOR:=64
+
+func _float_hex(value:float)->String:
+	var bytes:=PackedByteArray();bytes.resize(8);bytes.encode_double(0,value)
+	return bytes.hex_encode()
+
+func _float_from_hex(tag:Variant)->Variant:
+	if not tag is String or tag.length()!=16:return null
+	for c in tag:
+		if not c in "0123456789abcdef":return null
+	var bytes:PackedByteArray=tag.hex_decode()
+	if bytes.size()!=8:return null
+	var value:=bytes.decode_double(0)
+	return value if is_finite(value) else null
+
+func _float_path(path:String,key:Variant)->String:
+	return path+"/"+str(key).replace("~","~0").replace("/","~1")
+
+func _collect_precision(value:Variant,path:String,bits:Dictionary)->void:
+	if value is Dictionary:
+		for k in value:_collect_precision(value[k],_float_path(path,k),bits)
+	elif value is Array:
+		for i in range(value.size()):_collect_precision(value[i],_float_path(path,i),bits)
+	elif value is float and is_finite(value) and floorf(value)!=value:
+		bits[path]=_float_hex(value)
+
+func _precision_snapshot()->Dictionary:
+	var rows:Dictionary={}
+	for id in entities:
+		var bits:Dictionary={};_collect_precision(entities[id],"",bits);rows[id]=bits
+	return {"schema":PRECISION_SCHEMA,"actors":rows,"fast_fraction":_float_hex(fast_fraction)}
+
+func _compatible_float(value:Variant,exact:Variant)->bool:
+	if exact==null or typeof(value) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(value)):return false
+	# In-memory snapshot has the exact value; a historical JSON parser may
+	# return precisely its decimal parse. No arbitrary tolerance is allowed.
+	return float(value)==float(exact) or float(value)==float(JSON.parse_string(JSON.stringify(exact,"",true,true)))
+
+func _apply_actor_precision(container:Variant,path:String,bits:Dictionary,used:Dictionary,depth:int=0)->bool:
+	if depth>32:return false
+	var keys:Array=container.keys() if container is Dictionary else range(container.size())
+	for k in keys:
+		var child:Variant=container[k]
+		var p:=_float_path(path,k)
+		if child is Dictionary or child is Array:
+			if not _apply_actor_precision(child,p,bits,used,depth+1):return false
+		elif bits.has(p):
+			var exact:Variant=_float_from_hex(bits[p])
+			if p.length()>512 or not _compatible_float(child,exact) or floorf(float(exact))==float(exact):return false
+			container[k]=exact;used[p]=true
+		elif child is float and is_finite(child) and floorf(child)!=child:
+			return false
+	return true
+
+func _decode_precision(data:Dictionary,records:Dictionary)->Variant:
+	var original:Variant=data.get("fast_fraction",1.0)
+	# Additive: previous saves had no companion. Preserve their existing
+	# accepted numeric semantics without inventing unrecoverable original bits.
+	if not data.has("precision"):return original
+	var raw=data.precision
+	if not raw is Dictionary or raw.get("schema")!=PRECISION_SCHEMA or not raw.get("actors") is Dictionary or raw.actors.size()!=records.size():return null
+	var exact_fraction:Variant=_float_from_hex(raw.get("fast_fraction"))
+	if not _compatible_float(original,exact_fraction) or exact_fraction<=0.0 or exact_fraction>1.0:return null
+	for id in records:
+		if not raw.actors.get(id) is Dictionary:return null
+		var bits:Dictionary=raw.actors[id]
+		if bits.size()>MAX_FLOATS_PER_ACTOR:return null
+		var used:Dictionary={}
+		if not _apply_actor_precision(records[id],"",bits,used) or used.size()!=bits.size():return null
+	return exact_fraction
+
+func snapshot(include_precision:bool=true)->Dictionary:
+	var result={"version":SCHEMA,"timing_version":2,"lifecycle_profile_sha256":profile_digest,"fast_day":fast_day,"fast_order":fast_order.duplicate(),"fast_cursor":fast_cursor,"fast_fraction":fast_fraction,"seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"tick":tick,"cursor":cursor,"pending":pending.duplicate(),"entities":entities.duplicate(true),"patches":patches.duplicate(true),"active":active.duplicate(true),"plant_locations":plant_locations.duplicate(true),"managed_receipts":managed_receipts.duplicate(true),"managed_feed":managed_feed.duplicate(true),"managed_counter":managed_counter,"birth_counter":birth_counter,"events":event_counts.duplicate(true),"test_mode":test_mode,"capacity_rejections":capacity_rejections,"birth_events":birth_events.duplicate(true),"wood_harvested":wood_harvested,"plant_weather_day":plant_weather_day,"plant_weather_cursor":plant_weather_cursor,"plant_weather_ids":plant_weather_ids.duplicate(),"plants":plants.snapshot() if plants!=null else {}}
+	var cold:Dictionary=archive.snapshot()
+	if not cold.is_empty():result["archive"]=cold
+	if include_precision:result["precision"]=_precision_snapshot()
+	return result
 
 func _canonical(value):
 	if value is Dictionary:
@@ -682,7 +885,9 @@ func _canonical(value):
 	return value
 
 func state_hash()->String:
-	return JSON.stringify(_canonical(snapshot()),"",true,true).sha256_text()
+	var data:=snapshot(false)
+	# The bit companion is a derived encoding, not an additional world ledger.
+	return JSON.stringify(_canonical(data),"",true,true).sha256_text()
 
 func save(path:String)->Error:
 	var payload:=JSON.stringify(_canonical(snapshot()),"",true,true)
@@ -758,6 +963,59 @@ func _validate_plant_ownership(data:Dictionary)->bool:
 			owned[id]=true
 	return owned.size()==locations.size()
 
+func _cold_patch_valid(id:String,row:Array,data:Dictionary,history:Dictionary)->bool:
+	if data.patches.has(id) or data.get("active",{}).has(id) or int(row[3])>int(data.tick):return false
+	var t:=Vector2i(int(row[0]),int(row[1]))
+	if key(t)!=id:return false
+	var geo:=tile_geo(t)
+	if tile(geo[0],geo[1])!=t or world.sample(geo[0],geo[1],180).water!="none":return false
+	return _patch_history_matches(t,bool(row[2]),func(actor_id:String)->bool:return data.entities.has(actor_id) or history.get("actors",{}).has(actor_id))
+
+func _cold_actor_id_valid(id:String,a:Dictionary,data:Dictionary,history:Dictionary,native_cache:Dictionary)->bool:
+	var prefix:=str(world.world_seed)+":"
+	if id.begins_with("W:"+prefix):
+		var parts:=id.split(":")
+		if parts.size()!=5 or not parts[2].is_valid_int() or not parts[3].is_valid_int() or not parts[4].is_valid_int():return false
+		var slot:=int(parts[4]);var origin:=parts[2]+":"+parts[3]
+		if slot<0 or slot>=8 or id!="W:%s:%s:%d"%[world.world_seed,origin,slot]:return false
+		if not ((data.patches.has(origin) and data.patches[origin].generated) or (history.get("patches",{}).has(origin) and history.patches[origin][2])):return false
+		# Validate actual seeded membership/species, not merely a plausible
+		# W:<seed>:<tile>:<slot> spelling. Cache per origin during validation.
+		if not native_cache.has(origin):
+			var t:=Vector2i(int(parts[2]),int(parts[3]))
+			if key(t)!=origin:return false
+			var geo:=tile_geo(t)
+			if tile(geo[0],geo[1])!=t:return false
+			var expected:Dictionary={}
+			for planned in _planned_native_cohort(t,origin):expected[planned.id]=planned.species_key
+			native_cache[origin]=expected
+		return native_cache[origin].get(id)==a.get("species_key")
+	if id.begins_with("B:"+prefix):
+		var last:=id.rfind(":")
+		var event:=id.substr(2+prefix.length(),last-(2+prefix.length()))
+		var suffix:=id.substr(last+1)
+		if not suffix.is_valid_int() or not data.birth_events.has(event) or int(suffix)<0 or int(suffix)>=int(data.birth_events[event]) or id!="B:%s:%s:%d"%[world.world_seed,event,int(suffix)] or not event.begins_with("animal_birth:"):return false
+		var end:=event.rfind(":");var before:=event.rfind(":",end-1)
+		if before<"animal_birth:".length():return false
+		var parent:=event.substr("animal_birth:".length(),before-"animal_birth:".length())
+		var serial:=event.substr(before+1,end-before-1)
+		var due:=event.substr(end+1)
+		return serial.is_valid_int() and int(serial)>0 and due.is_valid_int() and int(due)>=0 and int(due)<=int(a.get("birth_day",-1)) and (data.entities.has(parent) or history.get("actors",{}).has(parent))
+	if id.begins_with("M:"+prefix) or (test_mode and id.begins_with("T:"+prefix)):
+		var suffix:=id.substr(2+prefix.length())
+		if not suffix.is_valid_int() or int(suffix)<=0 or int(suffix)>int(data.get("managed_counter",-1)) or suffix!=str(int(suffix)):return false
+		return not id.begins_with("M:") or (a.get("owner") is String and data.get("managed_receipts",{}).has(a.owner))
+	return false
+
+func _cold_actor_valid(id:String,a:Dictionary,data:Dictionary,history:Dictionary,native_cache:Dictionary)->bool:
+	if data.entities.has(id) or a.get("id")!=id or not _terminal_actor(a) or not profiles.has(a.get("species_id")) or not a.get("tile") is String or not _cold_actor_id_valid(id,a,data,history,native_cache):return false
+	if not data.patches.has(a.tile) and not history.get("patches",{}).has(a.tile):return false
+	for field in ["lat","lon"]:
+		if typeof(a.get(field)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(a[field])):return false
+	if absf(a.lat)>PI/2 or absf(a.lon)>PI:return false
+	if typeof(a.get("represented_count")) not in [TYPE_INT,TYPE_FLOAT] or int(a.represented_count)!=a.represented_count or a.represented_count<1 or a.represented_count>12:return false
+	return lifecycle==null or lifecycle.validate_actor(a)
+
 func restore(data:Dictionary)->bool:
 	if int(data.get("version",0))!=SCHEMA or int(data.get("timing_version",0))!=2 or data.get("lifecycle_profile_sha256","")!=profile_digest or data.get("seed","")!=str(world.world_seed) or data.get("atlas","")!=world.atlas_hash() or data.get("environment","")!=world.environment_hash():return false
 	if not data.get("entities") is Dictionary or not data.get("patches") is Dictionary or data.entities.size()>MAX_ENTITIES or data.patches.size()>MAX_PATCHES:return false
@@ -792,8 +1050,21 @@ func restore(data:Dictionary)->bool:
 			if a[field]<0 or a[field]>1000:return false
 		if a.alive!=(a.health>0) or a.carcass_created-a.carcass_consumed!=a.carcass_remaining or a.carcass_remaining<0:return false
 		if lifecycle!=null and not lifecycle.validate_actor(a):return false
+	var history=data.get("archive",{})
+	if not history is Dictionary:return false
+	var next_archive=ArchiveModule.new();var native_cache:Dictionary={}
+	if not next_archive.restore(history,func(id:String,a:Dictionary)->bool:return _cold_actor_valid(id,a,data,history,native_cache),func(id:String,row:Array)->bool:return _cold_patch_valid(id,row,data,history)):return false
+	if not history.is_empty():
+		var death_total:int=next_archive.dead_individuals
+		for a in data.entities.values():
+			if not a.alive:death_total+=int(a.represented_count)
+		if not data.get("events") is Dictionary or death_total!=int(data.events.get("deaths",-1)):return false
+	var exact_entities:Dictionary=data.entities.duplicate(true)
+	var exact_fraction:Variant=_decode_precision(data,exact_entities)
+	if exact_fraction==null:return false
 	if plants!=null and not plants.restore(data.get("plants",{})):return false
-	entities=data.entities.duplicate(true);patches=data.patches.duplicate(true);pending=data.pending.duplicate(true);active=data.active.duplicate(true);plant_locations=data.plant_locations.duplicate(true)
+	archive=next_archive
+	entities=exact_entities;patches=data.patches.duplicate(true);pending=data.pending.duplicate(true);active=data.active.duplicate(true);plant_locations=data.plant_locations.duplicate(true)
 	# Validated immutable canonical plant anchors are exactly reconstructible.
 	# Keep explicitly synthetic/noncanonical positions unchanged. Moving animal
 	# coordinates are intentionally never rounded or reconstructed here.
@@ -802,7 +1073,7 @@ func restore(data:Dictionary)->bool:
 		var loc:Dictionary=plant_locations[id]
 		if not point.is_empty() and world.distance_m(float(loc.lat),float(loc.lon),point[0],point[1])<.05:
 			loc.lat=point[0];loc.lon=point[1]
-	managed_receipts=data.managed_receipts.duplicate(true);managed_feed=data.managed_feed.duplicate(true);event_counts=data.events.duplicate(true);tick=int(data.tick);cursor=int(data.cursor);managed_counter=int(data.managed_counter);birth_counter=int(data.birth_counter);test_mode=data.test_mode;fast_day=int(data.get("fast_day",0));fast_order=data.get("fast_order",[]).duplicate();fast_cursor=int(data.get("fast_cursor",0));fast_fraction=float(data.get("fast_fraction",1.0));capacity_rejections=int(data.capacity_rejections);birth_events=data.get("birth_events",{}).duplicate(true);wood_harvested=int(data.get("wood_harvested",0));plant_weather_day=int(data.get("plant_weather_day",0));plant_weather_cursor=int(data.get("plant_weather_cursor",0));plant_weather_ids=data.get("plant_weather_ids",[]).duplicate()
+	managed_receipts=data.managed_receipts.duplicate(true);managed_feed=data.managed_feed.duplicate(true);event_counts=data.events.duplicate(true);tick=int(data.tick);cursor=int(data.cursor);managed_counter=int(data.managed_counter);birth_counter=int(data.birth_counter);test_mode=data.test_mode;fast_day=int(data.get("fast_day",0));fast_order=data.get("fast_order",[]).duplicate();fast_cursor=int(data.get("fast_cursor",0));fast_fraction=float(exact_fraction);capacity_rejections=int(data.capacity_rejections);birth_events=data.get("birth_events",{}).duplicate(true);wood_harvested=int(data.get("wood_harvested",0));plant_weather_day=int(data.get("plant_weather_day",0));plant_weather_cursor=int(data.get("plant_weather_cursor",0));plant_weather_ids=data.get("plant_weather_ids",[]).duplicate()
 	_reindex()
 	return true
 

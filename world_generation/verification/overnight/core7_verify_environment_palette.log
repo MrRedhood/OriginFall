@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ENVIRONMENT_PALETTE_TESTS 13/13 old_median_us=306286 new_median_us=68382 bytes_sha256=2c861921c00698def3e37779d8f42e8a69b261e94ff82ec76bb35bded8350258 samples=[298899, 306211, 306286, 333526, 485612] optimized=[63072, 67475, 68382, 87498, 97724]

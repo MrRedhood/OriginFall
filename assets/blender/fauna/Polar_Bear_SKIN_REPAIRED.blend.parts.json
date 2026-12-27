@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Polar_Bear_SKIN_REPAIRED.blend",
+  "size": 3694002,
+  "sha256": "53c94c7780a3a6c32d044de056bec8870cc81e603ffb2451a8b1a9d06ed20f19",
+  "parts": [
+    {
+      "path": "Polar_Bear_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "59dfbad3eaa606dad3a8b506a013388efc11a9ffd015ff7927fa00dc58904b4a"
+    },
+    {
+      "path": "Polar_Bear_SKIN_REPAIRED.blend.part02",
+      "size": 294002,
+      "sha256": "9562c00f9556307771d2eadd6221bd2bab600cae2170b011c82a82076025343d"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

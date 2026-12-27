@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/CapeBuffalo_mobile.glb",
+  "old_mobile_sha256": "0b0703af9f1c2be95004e6aa10bcef273f878608e7e262967f6697e1ddc0405f",
+  "new_mobile_sha256": "57307170ffe035eb1febb6541c76c5efeb56476e60c0627b4b2c44d44813ee22",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/CapeBuffalo_HQ.glb",
+  "HQ_sha256": "86c0ed2da3b4f65477ce0bbace4efe58e9683e0b8a35b7ce27c60a3ac527f84e",
+  "source": "assets/blender/fauna/CapeBuffalo_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "8a0fe78b9dc2411bbc4c11e09094f8a8bdb9488cd6d2ca4508c139fbc77f456a",
+  "affected_ids": [
+    "FAU-000017"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

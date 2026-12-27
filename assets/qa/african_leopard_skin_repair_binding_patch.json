@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/African_Leopard_mobile.glb",
+  "old_mobile_sha256": "3a2571b4f95ef09ffdd8dd50d2c204324b17c28e9948ea09f238a51614de48d9",
+  "new_mobile_sha256": "e90441c8fbe68401717de253be17f8ed8748f5683a878652904ff46b39e57a16",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/African_Leopard_HQ.glb",
+  "HQ_sha256": "1c69fe9e4d1a11a3eb97bbeb825f6fb16b2a36ce6f15330891564ccacbca479b",
+  "source": "assets/blender/fauna/African_Leopard_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "f47aa5f8c34f4220bb7c13c941784c51bbfe1c8f0e66f36eacd8f5b975404d2e",
+  "affected_ids": [
+    "FAU-000005"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

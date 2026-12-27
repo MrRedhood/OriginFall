@@ -27,3 +27,21 @@
 
 [Wild juvenile source/QA mapping](../../assets/qa/wild_juveniles_mapping.json) · [Livestock source/QA mapping](../../assets/qa/juvenile_livestock_manifest.json) · [Mobile editable source receipt](../../assets/qa/juvenile_mobile_source_manifest.json).
 Eight prior verified PAN juvenile variants (chick, poult, duckling, gosling, quail chick, keet, squab, wild boar) remain unchanged. Dedicated age art now covers 28 such visuals; remaining modeled species may use explicitly flagged scaled adult art until dedicated baby anatomy exists.
+
+## Twelve further independently sculpted wildlife age variants
+32 dedicated age variants total (23 wild, nine domestic). Primary count remains 4,011; no new biological species. 12 new editable compressed Blender sources with exact part manifests, 24 skinned mobile LOD tiers, 199 native animations, 2,786 sampled Blender tier poses, all exact Godot import/skin and independent GLB roundtrip passed. Minimum roundtrip IoU 0.99994775; max RGB MAE 0.00011287. Four body forms re-sculpted before voxel union to remove mature horn geometry, with actual tiny young horn buds. Native nursing/play motions available as optional visual gestures only, not claimed as scheduled parental feeding. Actual root 32 variant presenter checks: 258 supported +94 explicit fallbacks, zero failures. Actual 76 lifecycle integration checks preserve old fallback saves and stable identity, select new genuine model on initialization and switch to original adult only at elapsed maturity. 40 measured growth ratio records including existing young PAN primaries. No specific physical-device performance measurement.
+
+| Status | Age visual ID | Parent visual | Name | Verified runtime |
+|---|---|---|---|---|
+| ✅ age variant | JUV-FAU-000009 | FAU-000009 | Polar bear cub | [assets/runtime/fauna/juveniles/PolarBearCub_juvenile_mobile.glb](../../assets/runtime/fauna/juveniles/PolarBearCub_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000010 | FAU-000010 | Giant panda cub | [assets/runtime/fauna/juveniles/GiantPandaCub_juvenile_mobile.glb](../../assets/runtime/fauna/juveniles/GiantPandaCub_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000016 | FAU-000016 | Wildebeest calf | [assets/runtime/fauna/juveniles/WildebeestCalf_juvenile_mobile.glb](../../assets/runtime/fauna/juveniles/WildebeestCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000017 | FAU-000017 | Cape buffalo calf | [assets/runtime/fauna/juveniles/CapeBuffaloCalf_juvenile_mobile.glb](../../assets/runtime/fauna/juveniles/CapeBuffaloCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000018 | FAU-000018 | Hippopotamus calf | [assets/runtime/fauna/juveniles/HippopotamusCalf_juvenile_mobile.glb](../../assets/runtime/fauna/juveniles/HippopotamusCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000019 | FAU-000019 | White rhinoceros calf | [assets/runtime/fauna/juveniles/WhiteRhinoCalf_juvenile_mobile.glb](../../assets/runtime/fauna/juveniles/WhiteRhinoCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000020 | FAU-000020 | Bactrian camel calf | [assets/runtime/fauna/juveniles/BactrianCamelCalf_juvenile_mobile.glb](../../assets/runtime/fauna/juveniles/BactrianCamelCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000021 | FAU-000021 | Dromedary camel calf | [assets/runtime/fauna/juveniles/DromedaryCalf_juvenile_mobile.glb](../../assets/runtime/fauna/juveniles/DromedaryCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000022 | FAU-000022 | Yak calf | [assets/runtime/fauna/juveniles/YakCalf_juvenile_mobile.glb](../../assets/runtime/fauna/juveniles/YakCalf_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000023 | FAU-000023 | Mountain goat kid | [assets/runtime/fauna/juveniles/MountainGoatKid_juvenile_mobile.glb](../../assets/runtime/fauna/juveniles/MountainGoatKid_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000024 | FAU-000024 | Alpine ibex kid | [assets/runtime/fauna/juveniles/AlpineIbexKid_juvenile_mobile.glb](../../assets/runtime/fauna/juveniles/AlpineIbexKid_juvenile_mobile.glb) |
+| ✅ age variant | JUV-FAU-000027 | FAU-000027 | Moose calf | [assets/runtime/fauna/juveniles/MooseCalf_juvenile_mobile.glb](../../assets/runtime/fauna/juveniles/MooseCalf_juvenile_mobile.glb) |

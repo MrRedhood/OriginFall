@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult",
+  "runtime_path": "assets/runtime/fauna/Chimpanzee_mobile.glb",
+  "old_mobile_sha256": "8b76689a6fbfbe725b670bc3e6a027e571dc516d5badaceff8514a2a790c387d",
+  "new_mobile_sha256": "730f9db2746065b389a24dd4efcf06fd99647040f7258a566b417642d67f7359",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Chimpanzee_HQ.glb",
+  "HQ_sha256": "d81a740f9d799ac91b148a5ea3110adbdb488e31d4926245d762b6b76355dfa1",
+  "source": "assets/blender/fauna/Chimpanzee_REALISTIC.blend.parts.json",
+  "source_sha256": "af2ba3f8b86600b1875d9eb62c932aa9d798e1f3424f214c394819bb3ce765de",
+  "affected_ids": [
+    "FAU-000012"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

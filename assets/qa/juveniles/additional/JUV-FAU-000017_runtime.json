@@ -1,0 +1,210 @@
+{
+  "id": "JUV-FAU-000017",
+  "adult_id": "FAU-000017",
+  "sha256": "ea0e5e5fc7a4e2717f4284b9844a2004e71b168a70416329a4700896f395e8ca",
+  "source_sha256": "cacfbead24e98ff8b0d9e488984ec568c750a3fbdc7e380c9bc45bc276aa32d3",
+  "runtime_bytes": 1681304,
+  "lods": [
+    {
+      "node": "JUV-FAU-000017_R0",
+      "triangles": 1214,
+      "vertices": 1431,
+      "min_double_triangle_area": 8.906824405130465e-06,
+      "bounds_m": [
+        [
+          -0.2650764286518097,
+          0.003999999724328518,
+          -0.6470372676849365
+        ],
+        [
+          0.2644432485103607,
+          0.9561197757720947,
+          0.8900310397148132
+        ]
+      ],
+      "juvenile_adult_extent_ratio_xyz": [
+        0.31412357091903687,
+        0.5039682984352112,
+        0.4763449728488922
+      ],
+      "normalized_shape_mean_distance": 0.03184913843870163,
+      "normalized_shape_max_distance": 0.13039231300354004,
+      "skin_max_weight_error": 1.1920928955078125e-07
+    },
+    {
+      "node": "JUV-FAU-000017_R1",
+      "triangles": 268,
+      "vertices": 382,
+      "min_double_triangle_area": 0.0004328492213971913,
+      "bounds_m": [
+        [
+          -0.2758685350418091,
+          0.005258060991764069,
+          -0.65175861120224
+        ],
+        [
+          0.2782507538795471,
+          0.9575859904289246,
+          0.8751596212387085
+        ]
+      ],
+      "juvenile_adult_extent_ratio_xyz": [
+        0.3367938995361328,
+        0.5013459324836731,
+        0.4707024097442627
+      ],
+      "normalized_shape_mean_distance": 0.04051627963781357,
+      "normalized_shape_max_distance": 0.14188477396965027,
+      "skin_max_weight_error": 1.1920928955078125e-07
+    }
+  ],
+  "bone_names": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "bone_count": 25,
+  "bone_parents": {
+    "root": null,
+    "pelvis": "root",
+    "spine": "pelvis",
+    "chest": "spine",
+    "neckA": "chest",
+    "neckB": "neckA",
+    "neckC": "neckB",
+    "head": "neckC",
+    "earL": "head",
+    "earR": "head",
+    "frontLUpper": "chest",
+    "frontLLower": "frontLUpper",
+    "frontLPaw": "frontLLower",
+    "frontRUpper": "chest",
+    "frontRLower": "frontRUpper",
+    "frontRPaw": "frontRLower",
+    "tailA": "pelvis",
+    "tailB": "tailA",
+    "tailC": "tailB",
+    "hindLUpper": "pelvis",
+    "hindLLower": "hindLUpper",
+    "hindLPaw": "hindLLower",
+    "hindRUpper": "pelvis",
+    "hindRLower": "hindRUpper",
+    "hindRPaw": "hindRLower"
+  },
+  "segment_growth_ratios": {
+    "pelvis": 0.48919007182121277,
+    "spine": 0.4878852069377899,
+    "chest": 0.48929813504219055,
+    "neckA": 0.48884981870651245,
+    "neckB": 0.4654403328895569,
+    "neckC": 0.4702034294605255,
+    "head": 0.4727344214916229,
+    "earL": 0.5443446636199951,
+    "earR": 0.5443446636199951,
+    "frontLUpper": 0.4747341573238373,
+    "frontLLower": 0.4714009463787079,
+    "frontLPaw": 0.6199526190757751,
+    "frontRUpper": 0.4747341573238373,
+    "frontRLower": 0.47140082716941833,
+    "frontRPaw": 0.6199526786804199,
+    "tailA": 0.48810672760009766,
+    "tailB": 0.305873841047287,
+    "tailC": 0.3589211702346802,
+    "hindLUpper": 0.41999080777168274,
+    "hindLLower": 0.5050114393234253,
+    "hindLPaw": 0.6199193596839905,
+    "hindRUpper": 0.41999080777168274,
+    "hindRLower": 0.5050113201141357,
+    "hindRPaw": 0.6199194192886353
+  },
+  "clips": {
+    "death": {
+      "moving_tracks": 19,
+      "duration_seconds": 3.0416667461395264
+    },
+    "hurt": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "stretch": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "listen": {
+      "moving_tracks": 9,
+      "duration_seconds": 3.0416667461395264
+    },
+    "rise": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "rest": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "wade": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "drink": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "alert": {
+      "moving_tracks": 9,
+      "duration_seconds": 3.0416667461395264
+    },
+    "graze_walk": {
+      "moving_tracks": 22,
+      "duration_seconds": 2.7083332538604736
+    },
+    "run": {
+      "moving_tracks": 22,
+      "duration_seconds": 1.0416666269302368
+    },
+    "trot": {
+      "moving_tracks": 22,
+      "duration_seconds": 1.375
+    },
+    "walk": {
+      "moving_tracks": 22,
+      "duration_seconds": 2.0416667461395264
+    },
+    "idle": {
+      "moving_tracks": 9,
+      "duration_seconds": 3.0416667461395264
+    },
+    "nurse": {
+      "moving_tracks": 7,
+      "duration_seconds": 1.7916666269302368
+    },
+    "juvenile_play": {
+      "moving_tracks": 14,
+      "duration_seconds": 1.7916666269302368
+    }
+  },
+  "embedded_images": 4,
+  "status": "EXACT_JUVENILE_RUNTIME_QA_PASS"
+}

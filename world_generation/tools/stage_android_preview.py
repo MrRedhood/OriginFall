@@ -21,7 +21,7 @@ MAX_ICON_BYTES = 8 * 1024**2
 MAX_ICON_PACKS = 32
 DATA_ROOT_FILES = {
     "planet_atlas.bin.gz", "environment_profiles.json", "natural_asset_bindings.json",
-    "vegetation_motion_bindings.json", "plant_ecology_profiles.json", "production_catalog.json",
+    "vegetation_motion_bindings.json", "plant_ecology_profiles.json", "production_catalog.json", "site_vegetation_bounds.json",
 }
 GAME_DATA_FILES = {
     "animal_animation_bindings.json", "animal_lifecycle_profiles.json", "animal_motion_library.json",

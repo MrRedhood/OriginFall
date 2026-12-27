@@ -1,0 +1,53 @@
+# Construction site vegetation clearance
+
+## Implemented and verified scope
+
+The independent-workshop preview has a vegetation-aware placement gate. A proposed unrotated construction site uses its real site_width_m × site_depth_m, so a structure cannot be placed through a standing tree canopy or a sufficiently large visible plant merely because its terrain is buildable.
+
+This is a **gameplay clearance approximation**, not a physical engineering collision model. It uses the largest actual horizontal radial extent from the existing rendered R1 flora mesh and lifecycle meshes, scaled by the exact procedural plant scale and matching authoritative growth/variant-height compensation. A small 0.25 m conservative padding protects clearance. All standing trees/palms block. Other forms block only if their scaled visual height is ≥1.4 m or unpadded radius ≥0.85 m. Small groundcover does not obstruct. These are documented provisional game thresholds.
+
+- **data/site_vegetation_bounds.json**: generated directly from actual authorized existing GLB POSITION accessors: 271 real seeded PLT IDs in 27 packs. Measured R1 and existing seedling/harvested/dead/stressed variants, actual vertex count, pack SHA, exact current binding/profile hashes. Maximum conservative scaled extent 25.394 m. No new plant assets, stocks, species, or arbitrary radius estimates.
+- **tools/build_site_vegetation_bounds.py**: deterministic regeneration script; provide the prepared world_generation project directory with authorized natural_assets/*.glb and actual data files. Python+NumPy are development only; Android reads the small 118 KB JSON, not GLB files.
+- **game/scripts/site_vegetation_assessment.gd**: read-only adapter. An immutable geography snapshot is reanchored at the requested site; actual world.natural_instances is invoked on overlapping chunks; exact procedural IDs are deduplicated; actual authoritative plant location and stage are checked when materialized. It never calls registration, harvesting, seed, transfer, or source mutation. Unmaterialized plant rows are real baseline visual candidates, not invented inventory.
+- At most 16 chunks / 2,048 procedural candidates are cached. Up to 32 visible obstruction rows are returned with actual total count and truncation flag. Large unsupported footprints fail closed instead of pretending partial coverage. Current 95 building definitions' largest site side is 33 m.
+- Actual stage is read from PlantEcology.visual_stage and visual_scale; felled, buried seed, and removed remnants do not block. A visible dead tree, visible juvenile tree, or unmapped large plant continues to block unless a supported explicit clearance is available. Nothing is erased to make construction pass.
+- **building_construction.gd**: requires the injected site assessor for actual independent sessions. If terrain, technology, or occupied building already prohibits, no vegetation clearance is invited. Otherwise unresolved vegetation reports conditional, ok=false, reason=vegetation_clearance_required. The accept-conditional checkbox cannot bypass it. Unavailable/busy assessment fails closed; no project record, escrow or work begins.
+- **construction_panel.gd**: actual obstruction selector, exact plant name/ID/coordinates/stage/dimensions and reason, plus explicit "Clear selected mapped tree" button when an existing verified wood lane can be attempted. Placement remains disabled until re-assessment confirms clear.
+- **independent_session.gd**: site clear command re-assesses current definition, trusted location and day, verifies that selected exact source still overlaps the proposed site and that no other site blocker forbids clearance. It calls only existing gather_plant with wood kind and real candidate from geography; existing canonical mapping, finite whole-tree debit, receipt/credit, identity, capacity, reach and calendar checks are preserved. No new stock owner or free clearing mechanism.
+- Existing construction's material reservation, staged labor, elapsed game days, planned/complete state and occupied-building overlap checks are unchanged. Historical valid saves are not retroactively invalidated by a new assessment policy; restored owners are rebound for new placements.
+
+## Async mobile presentation
+
+Direct synchronous proof of 4 genuine chunks can be tens to hundreds of milliseconds on a shared host. For actual preview use set_site_async_generation(true): one worker receives read-only geography snapshot and integer chunk bounds, generates only real candidates, while placement stays fail-closed with "Preparing exact seeded vegetation clearance…". Poll on main thread. The worker never receives mutable ecology, stock, construction, scene tree or visual state. Actual plant stage and mapped action are checked on the main authoritative boundary each time. Cache is deterministic geography, never stock or state. Close/join before replacing or exiting a world.
+
+## Preview integration
+
+See preview_integration.patch in the staging payload; apply only small owner/dispatcher/poll hunks against latest preview rather than overwriting concurrent UI edits. Obligations:
+
+1. Before replacing old workshop or exiting preview, call workshop.close_site_clearance() so there is no orphan geography worker.
+2. After configure, supply actual owner guard: living exists, focus worker null, living ready, living.world identical, living boundary complete and workshop calendar synchronized. Enable async generation.
+3. Main _process_workshop calls ensure_gathering(living.ecology), marks refresh when site clearance first binds or poll_site_clearance() completes.
+4. Only explicit clear_site_obstruction UI action enters new dispatcher. Validate API/definition/source types; disregard raw submitted actor/site coords, use trusted current _workshop_context() and actual game day. Call workshop.clear_site_obstruction(living.ecology,definition_id,ctx.lat,ctx.lon,source_id,ctx.lat,ctx.lon,_current_game_day()). On success call living.accept_gather_visual(result.source_id,result.asset,result.kind), update message/dirty. Failed transfer never triggers fall animation.
+5. Regression fixtures that search actual buildable land must poll async clearance completion instead of attempting hundreds of placements while a worker is preparing.
+
+## Explicit boundaries / remaining work
+
+- Unmapped woody species (e.g. actual Wild apple PLT-000001 with edible but no canonical wood lane), giant non-wood plants and large dead remnants remain visible, named blockers. No clear-as-waste action is introduced because that requires explicit persistent finite biomass/waste accounting and source lifecycle acceptance; no fake wood or silent destruction.
+- Existing explicit manual gathering commits a finite transaction at current simulation boundary. It does not yet model separate felling-duration/labor/tool wear. This patch does not invent an automatic clearance shortcut or claim a new labor/time simulation; construction labor/time remain enforced.
+- Existing lifecycle seeds/regrowth are untouched. A future occupation-aware plant regeneration/growth gate should prevent new large plants growing into a previously accepted occupied site while retaining seeds and ecological state; implement with bounded spatial occupation indexing, not camera visibility or blanket plant deletion. Current assessment is authoritative **at proposal/placement time**. Non-natural future player-planted identities require an authoritative spatial source adapter.
+- This does not implement real navigation/collision, root/stump extraction, terrain modification, land ownership, or physical Android performance validation. No OriginAI integration.
+
+## Actual QA evidence
+
+Godot 4.8 headless, real seed 20261227: **41 assertions, zero failures** (5.336s including world load and actual plant transfer). Exact plant PLANT:20261227:50718072:40507738 / Maple PLT-000149, latitude −0.661118402955533, longitude −2.22110600508106 radians. Real BLD-000001 site 3.1 × 2.2 m at that source has suitable terrain but 1 standing obstruction, 9.15 m measured scaled height / 6.91 m clearance radius. Assessment did not materialize it, alter stocks/escrow, fire gather, or rebase camera. Even accepting conditional risks could not place. Forged and far source clear commands failed without registration. Actual explicit construction-panel button selected exact source and transferred exactly 240 maple_log through canonical receipt gather:20261227:manual:1. Authoritative source felled, wood zero; repeat refused; same cached location then clear, planned construction with zero completed labor (not instant), occupied footprint overlap refused. Actual unmapped Wild apple PLANT:20261227:50718072:40507731 blocked without generating stock or registering. Combined valid session snapshot restored building/receipt and clearance bound to new owner; resource audit conserved.
+
+Final shared host run: asynchronous launch 0.753 ms, 13 × 5ms timer waits; 4 actual chunks / 223 candidate rows; same-site synchronous proof 56.763 ms, cached proof 2.199 ms. An earlier shared host run measured 136.708 ms cold and 1.652 ms cached; this is why preview should use async. Not physical Android latency/FPS.
+
+Run from actual world_generation project:
+    godot --headless --path . -s tests/verify_site_vegetation_clearance.gd
+
+Actual assembled-world preview integration needs root's UI test and existing preview/save regressions; isolated test exercises real data/terrain, source owners, construction and actual panel button dispatch.
+
+Independent regressions on the same current 95-building/457-recipe reference data plus its pinned historical `production_compatibility.json`: station expansion 184 assertions/0 failures and save recovery 55 checks/0 errors, including a real tree and 240-unit finite transfer. Initial isolated fixture omitted that compatibility manifest; after copying the unchanged actual manifest, both passed with no source/assertion weakening. Actual final assembled preview UI verification remains a separate root integration gate.
+
+**Integrated continuation:** actual root current scene combines the clearance owner, safe ecology archive, and occupation-aware policy in `OCCUPIED_VEGETATION.md`. The previous stated limitation on natural regrowth inside occupied construction is addressed for new/registered seed and seedling growth; preexisting mature overlap remains historical and is never erased. Root actual checks 41/41 clearance, 25/25 occupancy, 14/14 real menu/UI placement and worker teardown. Unmapped or dead/immature plants continue to require an explicitly supported non-stock removal path rather than fake timber.

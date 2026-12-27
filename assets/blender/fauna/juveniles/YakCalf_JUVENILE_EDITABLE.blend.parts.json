@@ -1,0 +1,18 @@
+{
+  "name": "YakCalf_JUVENILE_EDITABLE.blend",
+  "bytes": 2776337,
+  "sha256": "37898a63bcd71033f9460497f62448f6719024325590269883e9730674d106ba",
+  "parts": [
+    {
+      "path": "assets/blender/fauna/juveniles/YakCalf_JUVENILE_EDITABLE.blend.part01",
+      "bytes": 1700000,
+      "sha256": "4030006d79f95af5123f2d325c36a319c501428c83daccca5607365d1da8dc0c"
+    },
+    {
+      "path": "assets/blender/fauna/juveniles/YakCalf_JUVENILE_EDITABLE.blend.part02",
+      "bytes": 1076337,
+      "sha256": "1a163d3f11c01f9805fc86131a5a8673bce88b82892226629ae5208c1b132ed7"
+    }
+  ],
+  "reconstruction": "Concatenate exact bytes in listed order. Reopened Blender-compressed editable R0/R1 source."
+}

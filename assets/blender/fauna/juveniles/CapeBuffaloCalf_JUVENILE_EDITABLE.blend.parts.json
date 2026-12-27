@@ -1,0 +1,18 @@
+{
+  "name": "CapeBuffaloCalf_JUVENILE_EDITABLE.blend",
+  "bytes": 2682352,
+  "sha256": "cacfbead24e98ff8b0d9e488984ec568c750a3fbdc7e380c9bc45bc276aa32d3",
+  "parts": [
+    {
+      "path": "assets/blender/fauna/juveniles/CapeBuffaloCalf_JUVENILE_EDITABLE.blend.part01",
+      "bytes": 1700000,
+      "sha256": "4a7e5f02830a59d30c852010e8883a2bbb999f422b8a1f894ac3fcba2e3ef22a"
+    },
+    {
+      "path": "assets/blender/fauna/juveniles/CapeBuffaloCalf_JUVENILE_EDITABLE.blend.part02",
+      "bytes": 982352,
+      "sha256": "28c25e678c2b16e53b335f7b481c4eda4cc6bb75a5962e411d2de2ec4b669b8a"
+    }
+  ],
+  "reconstruction": "Concatenate exact bytes in listed order. Reopened Blender-compressed editable R0/R1 source."
+}

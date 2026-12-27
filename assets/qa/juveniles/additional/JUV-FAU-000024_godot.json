@@ -1,0 +1,27 @@
+{
+  "lods": {
+    "JUV-FAU-000024_R0": 1360,
+    "JUV-FAU-000024_R1": 338
+  },
+  "bones": 25,
+  "clips": [
+    "death",
+    "hurt",
+    "hop",
+    "climb_step",
+    "rise",
+    "rest",
+    "ledge_step",
+    "drink",
+    "alert",
+    "graze_walk",
+    "run",
+    "trot",
+    "walk",
+    "idle",
+    "nurse",
+    "juvenile_play"
+  ],
+  "status": "ACTUAL_GODOT_IMPORT_SKIN_NATIVE_MOTION_PASS",
+  "runtime_sha256": "8393b542d8dcab6cf5ee1bb0dded9e1dfefd217e3da4b7c3afbacf4928451e7d"
+}

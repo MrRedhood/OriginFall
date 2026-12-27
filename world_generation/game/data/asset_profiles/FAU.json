@@ -8,7 +8,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_1",
@@ -18,7 +18,8 @@
         "development_days": 669,
         "mode": "live_birth",
         "timing_status": "source_anchored_representative"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000002": {
       "name": "Adult male Asian elephant",
@@ -27,7 +28,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Rainforest, Temperate forest, Savanna; land; game habitat envelope 12 to 39 °C, elevation ≤ 2200 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_2",
@@ -37,7 +38,8 @@
         "development_days": 659,
         "mode": "live_birth",
         "timing_status": "source_anchored_representative"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000003": {
       "name": "Adult male African lion",
@@ -66,7 +68,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Rainforest, Temperate forest, Savanna; land; game habitat envelope 12 to 39 °C, elevation ≤ 2200 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_4",
@@ -76,7 +78,8 @@
         "development_days": 100,
         "mode": "live_birth",
         "timing_status": "source_anchored_representative"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000005": {
       "name": "Adult African leopard",
@@ -85,7 +88,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_5",
@@ -95,7 +98,8 @@
         "development_days": 97,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000006": {
       "name": "Adult Grey wolf",
@@ -104,7 +108,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Temperate forest, Boreal forest, Grassland, Tundra, Mountains; land; game habitat envelope -26 to 32 °C, elevation ≤ 4200 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_6",
@@ -114,7 +118,8 @@
         "development_days": 63,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000007": {
       "name": "Adult Red fox",
@@ -123,7 +128,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Temperate forest, Boreal forest, Grassland, Tundra, Mountains; land; game habitat envelope -26 to 32 °C, elevation ≤ 4200 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_7",
@@ -133,7 +138,8 @@
         "development_days": 52,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000008": {
       "name": "Adult Brown bear",
@@ -142,7 +148,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Temperate forest, Boreal forest, Grassland, Tundra, Mountains; land; game habitat envelope -26 to 32 °C, elevation ≤ 4200 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_8",
@@ -152,7 +158,8 @@
         "development_days": 225,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000009": {
       "name": "Adult Polar bear",
@@ -161,7 +168,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Tundra, Polar ice, Beach; coastal ice; game habitat envelope -45 to 7 °C, elevation ≤ 400 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_9",
@@ -171,7 +178,8 @@
         "development_days": 240,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000010": {
       "name": "Adult Giant panda",
@@ -220,7 +228,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Rainforest, Temperate forest, Savanna; land; game habitat envelope 12 to 39 °C, elevation ≤ 2200 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_12",
@@ -230,7 +238,8 @@
         "development_days": 230,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000013": {
       "name": "Adult Baboon",
@@ -258,7 +267,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_14",
@@ -268,7 +277,8 @@
         "development_days": 460,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000015": {
       "name": "Adult zebra",
@@ -277,7 +287,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_15",
@@ -287,7 +297,8 @@
         "development_days": 375,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000016": {
       "name": "Adult Wildebeest",
@@ -296,7 +307,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_16",
@@ -306,7 +317,8 @@
         "development_days": 250,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000017": {
       "name": "Adult Cape buffalo",
@@ -315,7 +327,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Grassland, Savanna; land; game habitat envelope 11 to 43 °C, elevation ≤ 2600 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_17",
@@ -325,7 +337,8 @@
         "development_days": 340,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000018": {
       "name": "Adult Hippopotamus",
@@ -411,7 +424,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Tundra, Mountains, Rocky plateau; land; game habitat envelope -35 to 24 °C, elevation ≤ 6500 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_22",
@@ -421,7 +434,8 @@
         "development_days": 255,
         "mode": "live_birth",
         "timing_status": "source_anchored_representative"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000023": {
       "name": "Adult Mountain Goat",
@@ -449,7 +463,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Tundra, Mountains, Rocky plateau; land; game habitat envelope -35 to 24 °C, elevation ≤ 6500 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_24",
@@ -459,7 +473,8 @@
         "development_days": 165,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000025": {
       "name": "Adult Snow Leopard",
@@ -468,7 +483,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Tundra, Mountains, Rocky plateau; land; game habitat envelope -35 to 24 °C, elevation ≤ 6500 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_25",
@@ -478,7 +493,8 @@
         "development_days": 100,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000026": {
       "name": "Adult Lynx",
@@ -544,7 +560,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Temperate forest, Boreal forest, Grassland, Tundra, Mountains; land; game habitat envelope -26 to 32 °C, elevation ≤ 4200 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_29",
@@ -554,7 +570,8 @@
         "development_days": 115,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000030": {
       "name": "Adult Deer",
@@ -620,7 +637,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Temperate forest, Boreal forest, Grassland, Wetland, Freshwater lake region; fresh or near; game habitat envelope -6 to 32 °C, elevation ≤ 2800 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_33",
@@ -630,7 +647,8 @@
         "development_days": 107,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000034": {
       "name": "Adult Otter",
@@ -639,7 +657,7 @@
       "use": "Ecological population, food web and survival behavior; resource use requires valid gameplay transactions.",
       "find": "Temperate forest, Boreal forest, Grassland, Wetland, Freshwater lake region; fresh or near; game habitat envelope -6 to 32 °C, elevation ≤ 2800 m. Actual water depth, moisture and terrain rules apply.",
       "acquire": "Discover and observe in suitable seed-generated habitats.",
-      "status": "connected living-world species visual; biology game-balanced",
+      "status": "connected living-world species; revised realistic exterior and verified animation binding; biology game-balanced",
       "source": "docs/assets/fauna_status.md",
       "lifecycle": {
         "species_key": "wild_34",
@@ -649,7 +667,8 @@
         "development_days": 63,
         "mode": "live_birth",
         "timing_status": "provisional_real_scale_estimate"
-      }
+      },
+      "visual_revision_source": "docs/assets/animal_realism_revisions.md"
     },
     "FAU-000035": {
       "name": "Adult Crocodile",

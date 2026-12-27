@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "SnowLeopard_SKIN_REPAIRED.blend",
+  "size": 4311061,
+  "sha256": "3ad7c6a9431e59e193f25d6ea27851b8b26136f691d4b62d4a2b92153340e7db",
+  "parts": [
+    {
+      "path": "SnowLeopard_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "82a331f336a77dfc67156376ef1843f101fba441446e16a319bcc27f6d6b79f1"
+    },
+    {
+      "path": "SnowLeopard_SKIN_REPAIRED.blend.part02",
+      "size": 911061,
+      "sha256": "4743d97e1b365b3a45f30d45ea19276c0f8310c04103e0d86d08826203017e38"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

@@ -5,6 +5,11 @@ extends RefCounted
 const SCHEMA := 1 # catalog and command schema
 const SAVE_SCHEMA := 2 # exact signed integer seed encoded as decimal string
 const MAX_INSTANCES := 1024
+# Cartesian sphere buckets: maximum site half-diagonal 1415m + canopy 128m
+# < 4096m cell, so a 27-cell query is conservative across poles/date line.
+const OCCUPATION_CELL_M := 4096.0
+const MAX_OCCUPATION_RADIUS_M := 128.0
+var _occupied_cells:Dictionary={}
 const MAX_CREW := 16
 const HOURS_PER_DAY := 8
 const MAX_ADVANCE_DAYS := 3660
@@ -25,6 +30,9 @@ var _crew_total := 2
 var _world_seed := 0
 var _calendar_enabled:=false
 var _calendar_offset:=0
+var _site_clearance_required:=false
+var _site_clearance:Callable
+
 
 func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_total:int=2)->bool:
 	if world == null or production == null or not world.has_method("assess_site") or not world.has_method("distance_m") or not world.has_method("sample") or not production.has_method("reserve_inputs") or not production.has_method("available") or not production.has_method("reservation") or not production.has_method("consume_reservation") or not production.has_method("release_reservation"):
@@ -44,10 +52,58 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 		if not _whole(count) or int(count)<=previous or int(count)>=catalog.records.size():return false
 		previous=int(count)
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
-	_records={};_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
+	_records={};_occupied_cells.clear();_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
+	_site_clearance_required=false
+	_site_clearance=Callable()
 	_calendar_offset=int(production.get("clock"))-initial_day*24 if production.get("clock")!=null else 0
 	return true
+
+## Enable mandatory site clearance for the actual independent-world owner.
+## Legacy isolated construction fixtures can remain terrain-only; no world-session placement may bypass.
+func _occupation_cell(lat:float,lon:float)->Vector3i:
+	# Scalar float64 trig; no float32 Vector3 at billion-metre radii.
+	var r:=892062058.0763855/OCCUPATION_CELL_M
+	return Vector3i(floori(r*cos(lat)*cos(lon)),floori(r*sin(lat)),floori(r*cos(lat)*sin(lon)))
+
+func _index_occupation(id:String)->void:
+	var row:Dictionary=_records[id]
+	if row.status=="cancelled":return
+	var key:=_occupation_cell(row.lat,row.lon)
+	if not _occupied_cells.has(key):_occupied_cells[key]={}
+	_occupied_cells[key][id]=true
+
+func _unindex_occupation(id:String)->void:
+	var row:Dictionary=_records[id]
+	var key:=_occupation_cell(row.lat,row.lon)
+	if not _occupied_cells.has(key):return
+	_occupied_cells[key].erase(id)
+	if _occupied_cells[key].is_empty():_occupied_cells.erase(key)
+
+func vegetation_occupation(lat:float,lon:float,radius:float)->String:
+	if _occupied_cells.is_empty():return ""
+	if not _coord_valid(lat,lon) or not is_finite(radius) or radius<0 or radius>MAX_OCCUPATION_RADIUS_M:return "invalid_vegetation_location"
+	var c:=_occupation_cell(lat,lon)
+	var blocker:=""
+	for z in range(-1,2):
+		for y in range(-1,2):
+			for x in range(-1,2):
+				var key:=c+Vector3i(x,y,z)
+				for id in _occupied_cells.get(key,{}):
+					var row:Dictionary=_records[id]
+					var def:Dictionary=_defs[row.definition_id]
+					var dist:float=_world.distance_m(row.lat,row.lon,lat,lon)
+					if dist>_radius(def)+radius:continue
+					var dl:=fposmod(lon-float(row.lon)+PI,TAU)-PI
+					var bearing:=atan2(sin(dl)*cos(lat),cos(float(row.lat))*sin(lat)-sin(float(row.lat))*cos(lat)*cos(dl))
+					var dx:=maxf(0.0,absf(dist*sin(bearing))-float(def.site_width_m)/2.0)
+					var dz:=maxf(0.0,absf(dist*cos(bearing))-float(def.site_depth_m)/2.0)
+					if dx*dx+dz*dz<=radius*radius and (blocker.is_empty() or str(id)<blocker):blocker=str(id)
+	return blocker
+
+func require_site_clearance(assessor:Callable=Callable())->void:
+	_site_clearance_required=true
+	_site_clearance=assessor
 
 func _whole(v)->bool:
 	return (v is int or v is float) and is_finite(float(v)) and float(int(v))==float(v) and absf(float(v))<=SAFE_NUMBER
@@ -158,6 +214,25 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 			blockers.append("overlaps "+str(a.id));break
 	var decision:="prohibited" if not blockers.is_empty() else "conditional" if not cautions.is_empty() else "suitable"
 	var result:Dictionary={"result":decision,"blockers":blockers,"cautions":cautions,"slope_degrees":float(site.get("slope_degrees",0)),"submerged":bool(site.get("submerged",false)),"material_shortage":_missing(d.stages[0].materials),"height_m":float(sample.get("height",0.0)),"soil":str(site.get("soil","unknown")),"landform":str(site.get("landform","terrain")),"site_rule":d.site_rule}
+	if _site_clearance_required:
+		# Do not invite vegetation clearing where terrain, technology or occupied buildings already prohibit placement.
+		if decision=="prohibited":
+			result["vegetation"]={"ok":false,"status":"not_assessed","reason":"Resolve the other site blockers first","obstruction_count":0,"obstructions":[]}
+		else:
+			var assessment:Dictionary={"ok":false,"status":"unavailable","reason":"Authoritative vegetation source is not ready","obstruction_count":0,"obstructions":[]}
+			if _site_clearance.is_valid():
+				var raw=_site_clearance.call(lat,lon,float(d.site_width_m),float(d.site_depth_m),day)
+				if raw is Dictionary:assessment=raw
+			result["vegetation"]=assessment
+			if not bool(assessment.get("ok",false)):
+				blockers.append(str(assessment.get("reason","Site clearance assessment unavailable")))
+				result.result="prohibited"
+				return _result(false,"site_clearance_unavailable",result)
+			if not bool(assessment.get("clear",false)):
+				cautions.append(str(assessment.get("reason","Standing vegetation must be cleared")))
+				result.result="conditional"
+				# This is NOT an accept-conditional checkbox override.
+				return _result(false,"vegetation_clearance_required",result)
 	return _result(decision!="prohibited","site_prohibited" if decision=="prohibited" else "",result)
 
 func _sum_crew(except_id:String="")->int:
@@ -181,6 +256,7 @@ func place(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],accep
 	var id:="BUILD-%08d"%_serial
 	var d:Dictionary=_defs[definition_id]
 	_records[id]={"id":id,"definition_id":definition_id,"lat":lat,"lon":lon,"height_m":s.height_m,"created_day":_day,"last_day":_day,"status":"planned","stage_index":0,"stage_labor":0,"crew":mini(1,maxi(0,_crew_total-_sum_crew())),"condition":MAX_CONDITION,"repair_serial":0,"repair_active":false,"repair_labor":0,"repair_log":[],"receipt":"","blocker":"","cancelled_stage":-1,"cancelled_receipt_status":"","site_conditional":s.result=="conditional","accepted_techs":techs.duplicate(),"construction_era":era}
+	_index_occupation(id)
 	return _result(true,"",{"instance":get_instance(id),"assessment":s})
 
 func get_instance(id:String)->Dictionary:return _records.get(id,{}).duplicate(true)
@@ -239,6 +315,7 @@ func cancel(id:String)->Dictionary:
 		if not _reserved(str(r.receipt),req,"reserved") or not _stock.release_reservation(str(r.receipt)) or not _reserved(str(r.receipt),req,"released"):return _result(false,"ledger_release_failed")
 		r.receipt="";receipt_status="released"
 	r.cancelled_stage=int(r.stage_index);r.cancelled_receipt_status=receipt_status
+	_unindex_occupation(id)
 	r.status="cancelled";r.crew=0;r.blocker="cancelled; completed stages consumed"
 	return _result(true)
 
@@ -482,7 +559,9 @@ func restore(data:Dictionary)->bool:
 		var all_reservations:Dictionary=_stock.reservations_snapshot()
 		for receipt in all_reservations:
 			if str(receipt).begins_with("build:") and not expected.has(receipt):return false
-	_records=records;_day=day;_serial=int(data.serial);_recipe_serial=int(data.recipe_serial);_calendar_enabled=bool(data.calendar_enabled);_calendar_offset=int(data.calendar_offset);_crew_total=int(data.crew_capacity);_pending=pending.duplicate(true)
+	_records=records;_occupied_cells.clear()
+	for id in _records:_index_occupation(id)
+	_day=day;_serial=int(data.serial);_recipe_serial=int(data.recipe_serial);_calendar_enabled=bool(data.calendar_enabled);_calendar_offset=int(data.calendar_offset);_crew_total=int(data.crew_capacity);_pending=pending.duplicate(true)
 	if not _pending.is_empty():_pending.day=int(_pending.day);_pending.cursor=int(_pending.cursor)
 	return true
 

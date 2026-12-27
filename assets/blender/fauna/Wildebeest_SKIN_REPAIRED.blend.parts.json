@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Wildebeest_SKIN_REPAIRED.blend",
+  "size": 3668453,
+  "sha256": "064a25b2ec29799b5dd1aabd84b6dcd9fdbea4e3db175b1b230f12581cb4d73a",
+  "parts": [
+    {
+      "path": "Wildebeest_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "e01d5a7f327232dd5604b84ffe006b0cc689319f55726bc1ed20e018f7ea259c"
+    },
+    {
+      "path": "Wildebeest_SKIN_REPAIRED.blend.part02",
+      "size": 268453,
+      "sha256": "3115d45ff554bfd51f3f5c19992a14a83e75ceef8fb79f2683c1e5e325e070bf"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

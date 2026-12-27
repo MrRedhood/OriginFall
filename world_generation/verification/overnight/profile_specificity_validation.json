@@ -1,0 +1,43 @@
+{
+  "scope": "Reference-only text and exact canonical stock link enrichment. No new recipes, gameplay actions, resource availability, art assets, count changes or engine changes.",
+  "counts": {
+    "PFD": 296,
+    "PFS_exact": 88,
+    "PFS": 103,
+    "PFS_legacy_only": 15,
+    "PRS_exact": 83,
+    "PRS": 83,
+    "APE_exact": 30,
+    "APE": 49,
+    "APE_unassigned": 19
+  },
+  "catalog_sha256": "389a5a40d7d250843e6fe6a47c209342ffcc2e9e1e731e5b4bb63aa296cddafb",
+  "shards": {
+    "PFD": {
+      "original_sha256": "827b56e3986ae135cc9ec07e390d4896b8ee226cfbc1c5ef2515fb89859ffa34",
+      "new_sha256": "2af12ead92c29236151a46dca670cf0738fc5789c5b86193dd383afd29ad1dc9",
+      "records": 296,
+      "changed": 296
+    },
+    "PFS": {
+      "original_sha256": "013ae22fbca8f825a98a4cae1d666bb11312d8be08ecd838be767b33af17d9d2",
+      "new_sha256": "74dd5e3d1f06b3fa52015a578ebdc86d996a77ebcc631f73818e7ee1b3905222",
+      "records": 103,
+      "changed": 103
+    },
+    "PRS": {
+      "original_sha256": "eb40aee04cb209338c743be680d3356705db923135959dc4a9e4b6383728b7dd",
+      "new_sha256": "4083b82b2b7bbb5d1112f733f53f29d930f55e6ae9bbda8986ca1d68a8736d3d",
+      "records": 200,
+      "changed": 83
+    },
+    "APE": {
+      "original_sha256": "69bd0989d9a9da6e92f21e8e867d4ecbbfdbe3fc6602243f3b144720aa2f85f3",
+      "new_sha256": "77892f3e96cb71e044e8c4ed2fa210a2a257706e5be2697299bf51d1451f55c2",
+      "records": 49,
+      "changed": 49
+    }
+  },
+  "changed_profiles": 531,
+  "exact_dish_recipe_links": 0
+}

@@ -1,0 +1,18 @@
+{
+  "name": "AlpineIbexKid_JUVENILE_EDITABLE.blend",
+  "bytes": 2814111,
+  "sha256": "3350eabb5eab082b8d708cba8e2a1983bfc6bcd93557ca5379e91e237fa06c9d",
+  "parts": [
+    {
+      "path": "assets/blender/fauna/juveniles/AlpineIbexKid_JUVENILE_EDITABLE.blend.part01",
+      "bytes": 1700000,
+      "sha256": "baf5544cf197ce8eee9df160e643874da9151ee3e1a7bb615dcc8628434ddc80"
+    },
+    {
+      "path": "assets/blender/fauna/juveniles/AlpineIbexKid_JUVENILE_EDITABLE.blend.part02",
+      "bytes": 1114111,
+      "sha256": "40753d418af32c492d5b7b3157f97fe21b5bf72e2c2124e524776ffa3f4e0d98"
+    }
+  ],
+  "reconstruction": "Concatenate exact bytes in listed order. Reopened Blender-compressed editable R0/R1 source."
+}

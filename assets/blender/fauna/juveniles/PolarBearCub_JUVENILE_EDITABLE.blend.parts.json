@@ -1,0 +1,18 @@
+{
+  "name": "PolarBearCub_JUVENILE_EDITABLE.blend",
+  "bytes": 2715665,
+  "sha256": "e145928e4280f07152f2a0a979fc977c53f2a148605c31c965c60a89fbfcba98",
+  "parts": [
+    {
+      "path": "assets/blender/fauna/juveniles/PolarBearCub_JUVENILE_EDITABLE.blend.part01",
+      "bytes": 1700000,
+      "sha256": "e03ce8e1cc60d4379066c60bfadbbbf2b2c6c52531e8b444b608cde7b0c00f45"
+    },
+    {
+      "path": "assets/blender/fauna/juveniles/PolarBearCub_JUVENILE_EDITABLE.blend.part02",
+      "bytes": 1015665,
+      "sha256": "215edb2e0b6fa4242329acad973fcd076f3bd5f3b326374036d9cec761430e46"
+    }
+  ],
+  "reconstruction": "Concatenate exact bytes in listed order. Reopened Blender-compressed editable R0/R1 source."
+}

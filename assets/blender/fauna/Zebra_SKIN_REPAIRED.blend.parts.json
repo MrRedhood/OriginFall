@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Zebra_SKIN_REPAIRED.blend",
+  "size": 3789547,
+  "sha256": "8deee9c9292ebbe1e2de40b502699dbb1b0646aae7170efc52d4557cdc57c3c7",
+  "parts": [
+    {
+      "path": "Zebra_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "850445c83f18fceb3d748ed412c95c00decef561fb9d848f330656791977de56"
+    },
+    {
+      "path": "Zebra_SKIN_REPAIRED.blend.part02",
+      "size": 389547,
+      "sha256": "ee6b8dcef8524da24e6766efd3663023c53d5f62dfbde5104090afb3911ee9b3"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

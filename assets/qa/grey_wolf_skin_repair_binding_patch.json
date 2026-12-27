@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult_skin_repair",
+  "runtime_path": "assets/runtime/fauna/Grey_Wolf_mobile.glb",
+  "old_mobile_sha256": "af831f02567f9f4e2adc27976f12046c93f1733ef2699dbe28c013db5c8fa6de",
+  "new_mobile_sha256": "fc58378e0bdd95f9fbce71d949de1c59dcb3b1e01df5a19e43492dbcdc6d1643",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Grey_Wolf_HQ.glb",
+  "HQ_sha256": "0b99267da6240b3f50d45925f44fabd4e17aa878a8f16bf6c2bbade327c382bd",
+  "source": "assets/blender/fauna/Grey_Wolf_SKIN_REPAIRED.blend.parts.json",
+  "source_sha256": "f8edac6cb3a19c7ffca313880c5c383d66dc716fdc1622970f47c378dc352f8b",
+  "affected_ids": [
+    "FAU-000006"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

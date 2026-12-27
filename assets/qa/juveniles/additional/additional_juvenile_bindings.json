@@ -1,0 +1,1665 @@
+{
+  "schema": 1,
+  "variants": {
+    "JUV-FAU-000009": {
+      "species_id": "JUV-FAU-000009",
+      "adult_species_id": "FAU-000009",
+      "taxon_model_id": "FAU-000009",
+      "name": "Polar bear cub",
+      "life_stage": "juvenile",
+      "path": "res://animal_assets/PolarBearCub_juvenile_mobile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/PolarBearCub_juvenile_mobile.glb",
+      "mesh": "JUV-FAU-000009_R0",
+      "lods": [
+        "JUV-FAU-000009_R0",
+        "JUV-FAU-000009_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw",
+        "tail0",
+        "tail1",
+        "tail2"
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "stretch",
+        "listen",
+        "swim",
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "sniff_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play",
+        "juvenile_feed"
+      ],
+      "profile": "large",
+      "sha256": "b119cad5873dcd1ee6ba417576305ba7903ba37d81e04fe259bf037674c92929",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "dead": "death",
+        "eat": "juvenile_feed",
+        "swim": "swim"
+      },
+      "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "juvenile_feed"
+        },
+        "swim": {
+          "kind": "native",
+          "clip": "swim"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "swim",
+        "walk"
+      ],
+      "optional_age_actions": {
+        "nurse": {
+          "kind": "native",
+          "clip": "nurse",
+          "scheduling": "not yet scheduled by ecology"
+        },
+        "play": {
+          "kind": "native",
+          "clip": "juvenile_play",
+          "scheduling": "not yet scheduled by ecology"
+        }
+      },
+      "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
+      "motion_fidelity": "original articulated clips anatomically retargeted plus genuine nursing/play body motion, not parent contact or food simulation",
+      "representative_growth_height_ratio": 0.4232377192201009,
+      "growth_ratio_scope": "measured mesh extent, not biological age threshold"
+    },
+    "JUV-FAU-000010": {
+      "species_id": "JUV-FAU-000010",
+      "adult_species_id": "FAU-000010",
+      "taxon_model_id": "FAU-000010",
+      "name": "Giant panda cub",
+      "life_stage": "juvenile",
+      "path": "res://animal_assets/GiantPandaCub_juvenile_mobile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/GiantPandaCub_juvenile_mobile.glb",
+      "mesh": "JUV-FAU-000010_R0",
+      "lods": [
+        "JUV-FAU-000010_R0",
+        "JUV-FAU-000010_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw",
+        "tail0",
+        "tail1",
+        "tail2"
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "stretch",
+        "listen",
+        "bamboo_feed",
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "sniff_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "profile": "large",
+      "sha256": "cc301a26f6d689513c4c16e633071160977e2d84ace7f0143736b210afd1ea7f",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "dead": "death",
+        "eat": "bamboo_feed"
+      },
+      "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "bamboo_feed"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "fly": "idle",
+        "swim": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "optional_age_actions": {
+        "nurse": {
+          "kind": "native",
+          "clip": "nurse",
+          "scheduling": "not yet scheduled by ecology"
+        },
+        "play": {
+          "kind": "native",
+          "clip": "juvenile_play",
+          "scheduling": "not yet scheduled by ecology"
+        }
+      },
+      "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
+      "motion_fidelity": "original articulated clips anatomically retargeted plus genuine nursing/play body motion, not parent contact or food simulation",
+      "representative_growth_height_ratio": 0.5176418153526299,
+      "growth_ratio_scope": "measured mesh extent, not biological age threshold"
+    },
+    "JUV-FAU-000016": {
+      "species_id": "JUV-FAU-000016",
+      "adult_species_id": "FAU-000016",
+      "taxon_model_id": "FAU-000016",
+      "name": "Wildebeest calf",
+      "life_stage": "juvenile",
+      "path": "res://animal_assets/WildebeestCalf_juvenile_mobile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/WildebeestCalf_juvenile_mobile.glb",
+      "mesh": "JUV-FAU-000016_R0",
+      "lods": [
+        "JUV-FAU-000016_R0",
+        "JUV-FAU-000016_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "stretch",
+        "listen",
+        "herd_scan",
+        "rise",
+        "rest",
+        "groom",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "profile": "large",
+      "sha256": "730e767728052efa21054254a5b216d8f193ee2dfbc3e7e9e5f92c1c1d41392a",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "dead": "death",
+        "eat": "graze_walk"
+      },
+      "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "fly": "idle",
+        "swim": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "optional_age_actions": {
+        "nurse": {
+          "kind": "native",
+          "clip": "nurse",
+          "scheduling": "not yet scheduled by ecology"
+        },
+        "play": {
+          "kind": "native",
+          "clip": "juvenile_play",
+          "scheduling": "not yet scheduled by ecology"
+        }
+      },
+      "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
+      "motion_fidelity": "original articulated clips anatomically retargeted plus genuine nursing/play body motion, not parent contact or food simulation",
+      "representative_growth_height_ratio": 0.5417251763240319,
+      "growth_ratio_scope": "measured mesh extent, not biological age threshold"
+    },
+    "JUV-FAU-000017": {
+      "species_id": "JUV-FAU-000017",
+      "adult_species_id": "FAU-000017",
+      "taxon_model_id": "FAU-000017",
+      "name": "Cape buffalo calf",
+      "life_stage": "juvenile",
+      "path": "res://animal_assets/CapeBuffaloCalf_juvenile_mobile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/CapeBuffaloCalf_juvenile_mobile.glb",
+      "mesh": "JUV-FAU-000017_R0",
+      "lods": [
+        "JUV-FAU-000017_R0",
+        "JUV-FAU-000017_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "stretch",
+        "listen",
+        "rise",
+        "rest",
+        "wade",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "profile": "large",
+      "sha256": "ea0e5e5fc7a4e2717f4284b9844a2004e71b168a70416329a4700896f395e8ca",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "dead": "death",
+        "eat": "graze_walk"
+      },
+      "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "fly": "idle",
+        "swim": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "optional_age_actions": {
+        "nurse": {
+          "kind": "native",
+          "clip": "nurse",
+          "scheduling": "not yet scheduled by ecology"
+        },
+        "play": {
+          "kind": "native",
+          "clip": "juvenile_play",
+          "scheduling": "not yet scheduled by ecology"
+        }
+      },
+      "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
+      "motion_fidelity": "original articulated clips anatomically retargeted plus genuine nursing/play body motion, not parent contact or food simulation",
+      "representative_growth_height_ratio": 0.5039682606682071,
+      "growth_ratio_scope": "measured mesh extent, not biological age threshold"
+    },
+    "JUV-FAU-000018": {
+      "species_id": "JUV-FAU-000018",
+      "adult_species_id": "FAU-000018",
+      "taxon_model_id": "FAU-000018",
+      "name": "Hippopotamus calf",
+      "life_stage": "juvenile",
+      "path": "res://animal_assets/HippopotamusCalf_juvenile_mobile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/HippopotamusCalf_juvenile_mobile.glb",
+      "mesh": "JUV-FAU-000018_R0",
+      "lods": [
+        "JUV-FAU-000018_R0",
+        "JUV-FAU-000018_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "head",
+        "jaw",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "surface_bob",
+        "listen",
+        "yawn_display",
+        "rise",
+        "rest",
+        "bottom_walk",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "profile": "large",
+      "sha256": "f0cec1b5d3a74edad77024248306c9e221391a8278799324864d7c83e391ea23",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "dead": "death",
+        "eat": "graze_walk",
+        "swim": "bottom_walk"
+      },
+      "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        },
+        "swim": {
+          "kind": "native",
+          "clip": "bottom_walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "fly": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "swim",
+        "walk"
+      ],
+      "optional_age_actions": {
+        "nurse": {
+          "kind": "native",
+          "clip": "nurse",
+          "scheduling": "not yet scheduled by ecology"
+        },
+        "play": {
+          "kind": "native",
+          "clip": "juvenile_play",
+          "scheduling": "not yet scheduled by ecology"
+        }
+      },
+      "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
+      "motion_fidelity": "original articulated clips anatomically retargeted plus genuine nursing/play body motion, not parent contact or food simulation",
+      "representative_growth_height_ratio": 0.46630360176884406,
+      "growth_ratio_scope": "measured mesh extent, not biological age threshold"
+    },
+    "JUV-FAU-000019": {
+      "species_id": "JUV-FAU-000019",
+      "adult_species_id": "FAU-000019",
+      "taxon_model_id": "FAU-000019",
+      "name": "White rhinoceros calf",
+      "life_stage": "juvenile",
+      "path": "res://animal_assets/WhiteRhinoCalf_juvenile_mobile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/WhiteRhinoCalf_juvenile_mobile.glb",
+      "mesh": "JUV-FAU-000019_R0",
+      "lods": [
+        "JUV-FAU-000019_R0",
+        "JUV-FAU-000019_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "rub_ground",
+        "listen",
+        "rise",
+        "rest",
+        "dust_scrape",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "profile": "large",
+      "sha256": "9cfd9dde0e6c97390c08311f4a6eeaec9b1ff0a1cd2649b5fa6be6d419908e12",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "dead": "death",
+        "eat": "graze_walk"
+      },
+      "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "fly": "idle",
+        "swim": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "optional_age_actions": {
+        "nurse": {
+          "kind": "native",
+          "clip": "nurse",
+          "scheduling": "not yet scheduled by ecology"
+        },
+        "play": {
+          "kind": "native",
+          "clip": "juvenile_play",
+          "scheduling": "not yet scheduled by ecology"
+        }
+      },
+      "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
+      "motion_fidelity": "original articulated clips anatomically retargeted plus genuine nursing/play body motion, not parent contact or food simulation",
+      "representative_growth_height_ratio": 0.48670549979960487,
+      "growth_ratio_scope": "measured mesh extent, not biological age threshold"
+    },
+    "JUV-FAU-000020": {
+      "species_id": "JUV-FAU-000020",
+      "adult_species_id": "FAU-000020",
+      "taxon_model_id": "FAU-000020",
+      "name": "Bactrian camel calf",
+      "life_stage": "juvenile",
+      "path": "res://animal_assets/BactrianCamelCalf_juvenile_mobile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/BactrianCamelCalf_juvenile_mobile.glb",
+      "mesh": "JUV-FAU-000020_R0",
+      "lods": [
+        "JUV-FAU-000020_R0",
+        "JUV-FAU-000020_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "neckD",
+        "head",
+        "jaw",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "tail_swish",
+        "listen",
+        "browse_high",
+        "rise",
+        "rest",
+        "chew",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "fast_pace",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "profile": "large",
+      "sha256": "94bb97225f2de4b270a92f87ba2903e513ab513ea478d915431cb9c6da49ffbc",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "dead": "death",
+        "eat": "graze_walk"
+      },
+      "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "fly": "idle",
+        "swim": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "optional_age_actions": {
+        "nurse": {
+          "kind": "native",
+          "clip": "nurse",
+          "scheduling": "not yet scheduled by ecology"
+        },
+        "play": {
+          "kind": "native",
+          "clip": "juvenile_play",
+          "scheduling": "not yet scheduled by ecology"
+        }
+      },
+      "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
+      "motion_fidelity": "original articulated clips anatomically retargeted plus genuine nursing/play body motion, not parent contact or food simulation",
+      "representative_growth_height_ratio": 0.5972098990835069,
+      "growth_ratio_scope": "measured mesh extent, not biological age threshold"
+    },
+    "JUV-FAU-000021": {
+      "species_id": "JUV-FAU-000021",
+      "adult_species_id": "FAU-000021",
+      "taxon_model_id": "FAU-000021",
+      "name": "Dromedary camel calf",
+      "life_stage": "juvenile",
+      "path": "res://animal_assets/DromedaryCalf_juvenile_mobile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/DromedaryCalf_juvenile_mobile.glb",
+      "mesh": "JUV-FAU-000021_R0",
+      "lods": [
+        "JUV-FAU-000021_R0",
+        "JUV-FAU-000021_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "neckD",
+        "head",
+        "jaw",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "tail_swish",
+        "listen",
+        "browse_high",
+        "rise",
+        "rest",
+        "chew",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "fast_pace",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "profile": "large",
+      "sha256": "adf8f0e7f2571c49a60622a7faf17bf0555d5c3996d12c735bebfd02dc9445fa",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "dead": "death",
+        "eat": "graze_walk"
+      },
+      "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "fly": "idle",
+        "swim": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "optional_age_actions": {
+        "nurse": {
+          "kind": "native",
+          "clip": "nurse",
+          "scheduling": "not yet scheduled by ecology"
+        },
+        "play": {
+          "kind": "native",
+          "clip": "juvenile_play",
+          "scheduling": "not yet scheduled by ecology"
+        }
+      },
+      "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
+      "motion_fidelity": "original articulated clips anatomically retargeted plus genuine nursing/play body motion, not parent contact or food simulation",
+      "representative_growth_height_ratio": 0.603748896184602,
+      "growth_ratio_scope": "measured mesh extent, not biological age threshold"
+    },
+    "JUV-FAU-000022": {
+      "species_id": "JUV-FAU-000022",
+      "adult_species_id": "FAU-000022",
+      "taxon_model_id": "FAU-000022",
+      "name": "Yak calf",
+      "life_stage": "juvenile",
+      "path": "res://animal_assets/YakCalf_juvenile_mobile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/YakCalf_juvenile_mobile.glb",
+      "mesh": "JUV-FAU-000022_R0",
+      "lods": [
+        "JUV-FAU-000022_R0",
+        "JUV-FAU-000022_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "stretch",
+        "listen",
+        "rise",
+        "rest",
+        "storm_brace",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "profile": "large",
+      "sha256": "fb5ca4ccec1ff6e5305e164d21da209894af613af0a87bd786bb493f1f86bbbe",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "dead": "death",
+        "eat": "graze_walk"
+      },
+      "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "fly": "idle",
+        "swim": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "optional_age_actions": {
+        "nurse": {
+          "kind": "native",
+          "clip": "nurse",
+          "scheduling": "not yet scheduled by ecology"
+        },
+        "play": {
+          "kind": "native",
+          "clip": "juvenile_play",
+          "scheduling": "not yet scheduled by ecology"
+        }
+      },
+      "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
+      "motion_fidelity": "original articulated clips anatomically retargeted plus genuine nursing/play body motion, not parent contact or food simulation",
+      "representative_growth_height_ratio": 0.4945495410073436,
+      "growth_ratio_scope": "measured mesh extent, not biological age threshold"
+    },
+    "JUV-FAU-000023": {
+      "species_id": "JUV-FAU-000023",
+      "adult_species_id": "FAU-000023",
+      "taxon_model_id": "FAU-000023",
+      "name": "Mountain goat kid",
+      "life_stage": "juvenile",
+      "path": "res://animal_assets/MountainGoatKid_juvenile_mobile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/MountainGoatKid_juvenile_mobile.glb",
+      "mesh": "JUV-FAU-000023_R0",
+      "lods": [
+        "JUV-FAU-000023_R0",
+        "JUV-FAU-000023_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "hop",
+        "listen",
+        "climb_step",
+        "rise",
+        "rest",
+        "ledge_step",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "profile": "large",
+      "sha256": "46d9857c9174e9ecccce3d8edc2f66185d6a68f32e4d4416d610b20c1a86ffe2",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "dead": "death",
+        "eat": "graze_walk"
+      },
+      "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "fly": "idle",
+        "swim": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "optional_age_actions": {
+        "nurse": {
+          "kind": "native",
+          "clip": "nurse",
+          "scheduling": "not yet scheduled by ecology"
+        },
+        "play": {
+          "kind": "native",
+          "clip": "juvenile_play",
+          "scheduling": "not yet scheduled by ecology"
+        }
+      },
+      "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
+      "motion_fidelity": "original articulated clips anatomically retargeted plus genuine nursing/play body motion, not parent contact or food simulation",
+      "representative_growth_height_ratio": 0.48191828180966567,
+      "growth_ratio_scope": "measured mesh extent, not biological age threshold"
+    },
+    "JUV-FAU-000024": {
+      "species_id": "JUV-FAU-000024",
+      "adult_species_id": "FAU-000024",
+      "taxon_model_id": "FAU-000024",
+      "name": "Alpine ibex kid",
+      "life_stage": "juvenile",
+      "path": "res://animal_assets/AlpineIbexKid_juvenile_mobile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/AlpineIbexKid_juvenile_mobile.glb",
+      "mesh": "JUV-FAU-000024_R0",
+      "lods": [
+        "JUV-FAU-000024_R0",
+        "JUV-FAU-000024_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "hop",
+        "climb_step",
+        "rise",
+        "rest",
+        "ledge_step",
+        "drink",
+        "alert",
+        "graze_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "profile": "large",
+      "sha256": "8393b542d8dcab6cf5ee1bb0dded9e1dfefd217e3da4b7c3afbacf4928451e7d",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "dead": "death",
+        "eat": "graze_walk"
+      },
+      "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "graze_walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "fly": "idle",
+        "swim": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "optional_age_actions": {
+        "nurse": {
+          "kind": "native",
+          "clip": "nurse",
+          "scheduling": "not yet scheduled by ecology"
+        },
+        "play": {
+          "kind": "native",
+          "clip": "juvenile_play",
+          "scheduling": "not yet scheduled by ecology"
+        }
+      },
+      "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
+      "motion_fidelity": "original articulated clips anatomically retargeted plus genuine nursing/play body motion, not parent contact or food simulation",
+      "representative_growth_height_ratio": 0.45218012228886745,
+      "growth_ratio_scope": "measured mesh extent, not biological age threshold"
+    },
+    "JUV-FAU-000027": {
+      "species_id": "JUV-FAU-000027",
+      "adult_species_id": "FAU-000027",
+      "taxon_model_id": "FAU-000027",
+      "name": "Moose calf",
+      "life_stage": "juvenile",
+      "path": "res://animal_assets/MooseCalf_juvenile_mobile.glb",
+      "repository_path": "assets/runtime/fauna/juveniles/MooseCalf_juvenile_mobile.glb",
+      "mesh": "JUV-FAU-000027_R0",
+      "lods": [
+        "JUV-FAU-000027_R0",
+        "JUV-FAU-000027_R1"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "death",
+        "hurt",
+        "browse_high",
+        "rise",
+        "rest",
+        "wade_step",
+        "drink",
+        "alert",
+        "browse_walk",
+        "run",
+        "trot",
+        "walk",
+        "idle",
+        "nurse",
+        "juvenile_play"
+      ],
+      "profile": "large",
+      "sha256": "0260df68c19195098d1f87b385fa8bcb9d771ce72cb363a9a7ef46b6782f71a4",
+      "yaw_offset_radians": 0,
+      "clip_mapping": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "flee": "run",
+        "drink": "drink",
+        "rest": "rest",
+        "dead": "death",
+        "eat": "browse_walk"
+      },
+      "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
+        "dead": {
+          "kind": "native",
+          "clip": "death"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "browse_walk"
+        }
+      },
+      "unsupported_fallback": {
+        "attack": "idle",
+        "fly": "idle",
+        "swim": "idle"
+      },
+      "capabilities": [
+        "dead",
+        "drink",
+        "eat",
+        "flee",
+        "idle",
+        "rest",
+        "run",
+        "walk"
+      ],
+      "optional_age_actions": {
+        "nurse": {
+          "kind": "native",
+          "clip": "nurse",
+          "scheduling": "not yet scheduled by ecology"
+        },
+        "play": {
+          "kind": "native",
+          "clip": "juvenile_play",
+          "scheduling": "not yet scheduled by ecology"
+        }
+      },
+      "source_source": "actual independently authored juvenile geometry, adapted distinct rest rig, exact verified motions; no adult mesh scaling",
+      "motion_fidelity": "original articulated clips anatomically retargeted plus genuine nursing/play body motion, not parent contact or food simulation",
+      "representative_growth_height_ratio": 0.4137175395724275,
+      "growth_ratio_scope": "measured mesh extent, not biological age threshold"
+    }
+  }
+}

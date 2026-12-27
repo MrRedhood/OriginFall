@@ -1,0 +1,18 @@
+{
+  "reconstruct_to": "Asian_Elephant_SKIN_REPAIRED.blend",
+  "size": 3601416,
+  "sha256": "6adb3f046c118d7f5fdbcfccf2f2baff06819ccadcb5058c70aa71997768e6e3",
+  "parts": [
+    {
+      "path": "Asian_Elephant_SKIN_REPAIRED.blend.part01",
+      "size": 3400000,
+      "sha256": "4a952792388f4dc634c17f34e4d268d8ea20da0621152467f5a92afd1d7e7ff8"
+    },
+    {
+      "path": "Asian_Elephant_SKIN_REPAIRED.blend.part02",
+      "size": 201416,
+      "sha256": "407bd7698462fa20855d0f97830bb129d1adee98ac739e8706bcb09475aa6346"
+    }
+  ],
+  "notes": "Editable runtime-source; authored original master remains unchanged."
+}

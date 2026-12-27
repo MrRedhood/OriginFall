@@ -1,0 +1,18 @@
+{
+  "name": "BactrianCamelCalf_JUVENILE_EDITABLE.blend",
+  "bytes": 2751183,
+  "sha256": "9ce90943c9e36e1f4fad28c370c8cd21e28b25f17274be277315c6de25d1fc9b",
+  "parts": [
+    {
+      "path": "assets/blender/fauna/juveniles/BactrianCamelCalf_JUVENILE_EDITABLE.blend.part01",
+      "bytes": 1700000,
+      "sha256": "95e78006e4a89b0665330497a8ad2afdd0be883b86743b8b0b18409696a76037"
+    },
+    {
+      "path": "assets/blender/fauna/juveniles/BactrianCamelCalf_JUVENILE_EDITABLE.blend.part02",
+      "bytes": 1051183,
+      "sha256": "086594288a7b726a7466273131b3cbf3f55ec52db572396a80f1ea2d92aa0f79"
+    }
+  ],
+  "reconstruction": "Concatenate exact bytes in listed order. Reopened Blender-compressed editable R0/R1 source."
+}
