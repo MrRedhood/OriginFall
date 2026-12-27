@@ -1,5 +1,7 @@
 # New OriginFall assets
 
+**Latest verified production checkpoint (27 December 2026): 3,431 unique checked primary assets; 948 newly created in this run.** All named pending art requests except the Gravemica cavern extraction chamber are now addressed by a checked primary, genuine material variant or documented visual reuse. See [run report](docs/assets/priority_production_run_20261227.md). The original category allocations below remain planning targets; they are not independently completed design lists.
+
 **Repository:** `MrRedhood/OriginFall` (private)  
 **Branch:** `main`  
 **Status:** Approved category targets; asset-by-asset acceptance pending.  
