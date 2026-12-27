@@ -970,3 +970,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority final exterior and fibre field modules 009–010: [docs/assets/priority_commercial_status_009_010.md](docs/assets/priority_commercial_status_009_010.md) (new priority queue, 36 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority wearable material variants: [docs/assets/priority_wearable_material_variants_status.md](docs/assets/priority_wearable_material_variants_status.md) (new priority queue, 0 verified primaries). Use named IDs independently and load only the required LOD.

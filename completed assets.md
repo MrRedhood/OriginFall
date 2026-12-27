@@ -3770,3 +3770,11 @@
 | ✅ | PBL-000211 | Industrial hemp fibre field module | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
 | ✅ | PBL-000212 | Sisal plantation module | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
 | ✅ | PBL-000213 | Pineapple fibre plantation | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+
+
+### Verified non-counted material variants — Priority wearable material variants
+
+| Status | Canonical ID | Visual variant | Evidence |
+|---|---|---|---|
+| ✅ Variant | WEA-000055 | Silk saree wearable | [Priority wearable material variants](docs/assets/priority_wearable_material_variants_status.md) |
+| ✅ Variant | WEA-000071 | Suede leather sheet | [Priority wearable material variants](docs/assets/priority_wearable_material_variants_status.md) |

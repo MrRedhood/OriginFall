@@ -1,0 +1,136 @@
+{
+  "additional_primary_count": 0,
+  "noncounted_material_variants": 2,
+  "runtime_nodes": [
+    {
+      "canonical_primary_id": "WEA-000055",
+      "variant_node": "WEA-000055_SILK_R0_MAIN",
+      "original_node": "WEA-000055_R0_MAIN",
+      "triangle_count": 528,
+      "zero_degenerate": true,
+      "matching_oriented_triangle_coordinate_hash": "053f163d0dbb12602f9df051d551dfff0388c1eb46c34d37a0097a2cbe43de45",
+      "roughness": 0.2800000011920929,
+      "uv_count": 326,
+      "base_color_texture_index": 0
+    },
+    {
+      "canonical_primary_id": "WEA-000055",
+      "variant_node": "WEA-000055_SILK_R1_MAIN",
+      "original_node": "WEA-000055_R1_MAIN",
+      "triangle_count": 228,
+      "zero_degenerate": true,
+      "matching_oriented_triangle_coordinate_hash": "53cc62be5c7e9b4a1e2eeab48fae598e9ecde55b8d56d5c4a376e757b6f1d8c5",
+      "roughness": 0.2800000011920929,
+      "uv_count": 158,
+      "base_color_texture_index": 0
+    },
+    {
+      "canonical_primary_id": "WEA-000055",
+      "variant_node": "WEA-000055_SILK_R2_MAIN",
+      "original_node": "WEA-000055_R2_MAIN",
+      "triangle_count": 164,
+      "zero_degenerate": true,
+      "matching_oriented_triangle_coordinate_hash": "c9ccea4ddcf8974b50fc43a720d704756aed78c5426fd73d6e4c6b032d8f37cc",
+      "roughness": 0.2800000011920929,
+      "uv_count": 116,
+      "base_color_texture_index": 0
+    },
+    {
+      "canonical_primary_id": "WEA-000071",
+      "variant_node": "WEA-000071_SUEDE_R0_MAIN",
+      "original_node": "WEA-000071_R0_MAIN",
+      "triangle_count": 186,
+      "zero_degenerate": true,
+      "matching_oriented_triangle_coordinate_hash": "c3aaa6772bfea623e905456728073d35060fea59c56031ecd1a5cd434eb35d0f",
+      "roughness": 0.949999988079071,
+      "uv_count": 101,
+      "base_color_texture_index": 1
+    },
+    {
+      "canonical_primary_id": "WEA-000071",
+      "variant_node": "WEA-000071_SUEDE_R1_MAIN",
+      "original_node": "WEA-000071_R1_MAIN",
+      "triangle_count": 56,
+      "zero_degenerate": true,
+      "matching_oriented_triangle_coordinate_hash": "d2abbe7007e6dc7719af11d741980072d24d17c706e9c93430c4d621c1ea6b31",
+      "roughness": 0.949999988079071,
+      "uv_count": 30,
+      "base_color_texture_index": 1
+    },
+    {
+      "canonical_primary_id": "WEA-000071",
+      "variant_node": "WEA-000071_SUEDE_R2_MAIN",
+      "original_node": "WEA-000071_R2_MAIN",
+      "triangle_count": 40,
+      "zero_degenerate": true,
+      "matching_oriented_triangle_coordinate_hash": "5982a09f062085f65e23107cf6462a8c1a68fcacb20dfc32b76581780f7f8c83",
+      "roughness": 0.949999988079071,
+      "uv_count": 22,
+      "base_color_texture_index": 1
+    }
+  ],
+  "all_geometry_matches_original_primary": true,
+  "texture_atlas_px": [
+    256,
+    256
+  ],
+  "texture_original_rgb_colors": 3616,
+  "texture_embedded_pixels_match": true,
+  "materials": 2,
+  "blender_reopened_meshes": 8,
+  "atlas_packed": true,
+  "real_godot_import": {
+    "WEA-000055_SILK_R0_MAIN": {
+      "roughness": 0.280000001192093,
+      "texture": [
+        256,
+        256
+      ],
+      "triangles": 528
+    },
+    "WEA-000055_SILK_R1_MAIN": {
+      "roughness": 0.280000001192093,
+      "texture": [
+        256,
+        256
+      ],
+      "triangles": 228
+    },
+    "WEA-000055_SILK_R2_MAIN": {
+      "roughness": 0.280000001192093,
+      "texture": [
+        256,
+        256
+      ],
+      "triangles": 164
+    },
+    "WEA-000071_SUEDE_R0_MAIN": {
+      "roughness": 0.949999988079071,
+      "texture": [
+        256,
+        256
+      ],
+      "triangles": 186
+    },
+    "WEA-000071_SUEDE_R1_MAIN": {
+      "roughness": 0.949999988079071,
+      "texture": [
+        256,
+        256
+      ],
+      "triangles": 56
+    },
+    "WEA-000071_SUEDE_R2_MAIN": {
+      "roughness": 0.949999988079071,
+      "texture": [
+        256,
+        256
+      ],
+      "triangles": 40
+    }
+  },
+  "godot_version": "4.8.stable.official.6b1d9928d",
+  "glb_sha256": "a2aaa3f140f6cf0e630ffb48c76da1c86bcfc1a33508d27aba4bd8557612c537",
+  "glb_bytes": 145776,
+  "limitations": "No separate primary count; no material performance, fabric physics, rig fit or physical Android FPS verified."
+}

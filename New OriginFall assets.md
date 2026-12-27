@@ -933,8 +933,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 
 | # | Status | Category | Proposed asset or resource | Usage |
 |---:|---|---|---|---|
-| 56 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Silk saree wearable | Indian luxury dress |
-| 73 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Suede leather sheet | Soft footwear uppers |
 
 ### Full production and repair chains
 
@@ -2397,5 +2395,16 @@ Latest checked primary count: **3395**. These checked rows are no longer in the 
 | ✅ | Industrial hemp fibre field module | PBL-000211 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
 | ✅ | Sisal plantation module | PBL-000212 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
 | ✅ | Pineapple fibre plantation | PBL-000213 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+
+Latest checked primary count: **3431**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority wearable material variants
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+
+| ✅ Reuse | Silk saree wearable | WEA-000055 | Verified distinct material rendering on exact same checked geometry; zero additional primary count. [Material proof](docs/assets/priority_wearable_material_variants_status.md) |
+| ✅ Reuse | Suede leather sheet | WEA-000071 | Verified distinct material rendering on exact same checked geometry; zero additional primary count. [Material proof](docs/assets/priority_wearable_material_variants_status.md) |
 
 Latest checked primary count: **3431**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

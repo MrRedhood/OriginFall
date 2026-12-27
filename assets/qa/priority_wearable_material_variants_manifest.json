@@ -1,0 +1,69 @@
+{
+  "asset_count": 0,
+  "noncounted_material_variant_count": 2,
+  "variants": [
+    {
+      "id": "WEA-000055",
+      "name": "Silk saree wearable",
+      "key": "SILK",
+      "row": 56,
+      "category": "Other wearable clothing and accessories",
+      "source": "assets/blender/wearables/Priority_Apparel_051_060.blend",
+      "roughness": 0.28,
+      "metallic": 0.08,
+      "sheen": 0.35,
+      "model": "same drape; dark peacock-teal satin weave and woven gold border",
+      "triangle_counts": {
+        "MASTER": 900,
+        "R0": 528,
+        "R1": 228,
+        "R2": 164
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "37a034d5fa0decac84d8bbcd5fe9ff4332d200d8a85f537882610424cf64ce43",
+        "R0": "0c1664e01244c9603997feebf8c9e496acdc7cbab3d7dd55e11a0b446f9a2c28",
+        "R1": "a0afa708edbedd73a14f4f373de9302df6315a30d53f7a7c8b82aafead398b36",
+        "R2": "6b213836cf2a8b0300f4b0bf96fdd9eb6b209763f7e49b56492398526d597f5d"
+      },
+      "source_git_blob_sha": "d567f7f88c2048a848ac420ff81ffd92fb4925c8",
+      "original_runtime_glb": "assets/runtime/wearables/Priority_Apparel_051_060.glb"
+    },
+    {
+      "id": "WEA-000071",
+      "name": "Suede leather sheet",
+      "key": "SUEDE",
+      "row": 73,
+      "category": "Materials and components",
+      "source": "assets/blender/wearables/Priority_Components_071_080.blend",
+      "roughness": 0.95,
+      "metallic": 0,
+      "sheen": 0.05,
+      "model": "same irregular cut-hide form; low-contrast brushed warm-brown nap and darker edge fibers",
+      "triangle_counts": {
+        "MASTER": 258,
+        "R0": 186,
+        "R1": 56,
+        "R2": 40
+      },
+      "unchanged_blender_geometry_sha256": {
+        "MASTER": "f92bd3a30c887fe14089b3b12fdaeafa0ddbced5d7e1ad1256ca83de637454b1",
+        "R0": "3a72651641f0da10cf9627b46259654a64a77fff4f63e2e95cbcc39c7441ebcc",
+        "R1": "45f8f1ca8d1f7eba3382aa69e03004fad1f288951de47ab00485336d1e196890",
+        "R2": "d430c6eb7affbd538ff09dcb428f24d4275ebd21e7836c04d17fa3892c43a9a8"
+      },
+      "source_git_blob_sha": "f1d3f9d77a00c87bf4b0ce19487fed410fb8ebe0",
+      "original_runtime_glb": "assets/runtime/wearables/Priority_Components_071_080.glb"
+    }
+  ],
+  "shared_texture_px": [
+    256,
+    256
+  ],
+  "shared_texture_channels": "RGB",
+  "material_count": 2,
+  "blender": "4.3.2",
+  "blend_sha256": "bd3ce264767b11eb45f48af760f44bb098ad95a158bb915b46b8d9f25c2419a0",
+  "glb_sha256": "a2aaa3f140f6cf0e630ffb48c76da1c86bcfc1a33508d27aba4bd8557612c537",
+  "texture_sha256": "2bd9b18770a8445799941277627ab3db026291657bb7d9d12c0ba008dca56e13",
+  "limitations": "Art-only material variants, identical shared primary geometry. Simulated weave/nap, no measured fabric properties or rig fitting. Physical device FPS unverified."
+}

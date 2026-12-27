@@ -3519,3 +3519,6 @@ Each completed pack has its own recorded mesh counts, exact per-LOD triangle ran
 
 
 **Priority final exterior and fibre field modules 009–010: 36 checked unique primary visuals.** [Priority final exterior and fibre field modules 009–010 QA](priority_commercial_status_009_010.md). No game integration or physical Android claims.
+
+
+**Priority wearable material variants: 0 checked unique primary visuals.** [Priority wearable material variants QA](priority_wearable_material_variants_status.md). No game integration or physical Android claims.
