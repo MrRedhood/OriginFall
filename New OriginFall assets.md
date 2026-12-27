@@ -681,7 +681,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 64 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Honeybee colony and hive visual | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 65 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Wild river fish school visual | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 67 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Wild boar juvenile variant | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 69 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Animal harness and pack saddle kit | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 76 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Industrial chemical storage tank farm | Industrial onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
 | 79 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Brick kiln and clay mixer | Bronze / classical onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
 
@@ -729,7 +728,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Family | Asset / supporting component | Earliest sensible era | Gameplay function / why needed | Existing relationship |
 |---:|---|---|---|---|---|---|
-| 19 | ⬜ Review → create if missing | Logistics and transport | Stable and fodder storage service module | Agricultural onward | Maintains draft animal health, rest, food and vehicle availability | BLD-000577 partial reuse |
 
 ### Required functional chain and design rules
 
@@ -750,10 +748,8 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 |---:|---|---|---|---|---|
 | 1 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Civic election and public assembly plaza | Classical onward | Supports public gatherings, political participation and civic events |
 | 2 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Disaster evacuation assembly point | Agricultural onward | Provides destination and capacity for flood, fire and earthquake evacuations |
-| 4 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Flood early-warning siren and gauge post | Industrial onward | Warns downstream settlements when water thresholds are exceeded |
 | 5 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Wildfire lookout and firebreak access gate | Agricultural onward | Detects fire and connects crews to forest firebreaks |
 | 8 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Cemetery and memorial ground module | Agricultural onward | Supports culturally appropriate burial, remembrance and land use |
-| 26 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Water pipe repair trench and valve access module | Industrial onward | Allows isolation and repair of damaged distribution lines |
 
 ### Counts and no-duplication rules
 
@@ -811,7 +807,6 @@ Removed from active curated creation queue after confirming completed functional
 |---:|---|---|---|---|
 | 71 | Food processing and factories | Sugarcane bagasse fuel and power plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 119 | Food shops and food service | African and regional food restaurant | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 139 | Farm and processing machinery | Tractor with agricultural hitch | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 156 | Livestock and barn support | Cattle barn with feed lane | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 160 | Livestock and barn support | Goat shed and climbing enrichment | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 166 | Livestock and barn support | Buffalo shade and bathing pond | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
@@ -2359,3 +2354,16 @@ Latest checked primary count: **3368**. These checked rows are no longer in the 
 | ✅ Reuse | Molasses storage tank | WTR-000027 | Checked generic low segmented closed tank; visual-only reuse candidate, no food-grade storage or gameplay claims. |
 
 Latest checked primary count: **3380**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority civilian support components 003
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Tractor with agricultural hitch | PST-000001 | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
+| ✅ | Flood early-warning siren and gauge post | PST-000002 | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
+| ✅ | Water pipe repair trench and valve access module | PST-000003 | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
+| ✅ Reuse | Animal harness and pack saddle kit | PTE-000003 + VEH-000019 | Checked pack animal harness and independent donkey pack saddle art; compose visuals, no actual animal fit verified. |
+| ✅ Reuse | Stable and fodder storage service module | BLD-000577 + PBL-000170 | Existing horse housing exterior and separate fodder silo/mixing station visual; compose service site without duplicate primary. |
+
+Latest checked primary count: **3383**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

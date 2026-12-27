@@ -1,0 +1,72 @@
+{
+  "meshes": [
+    {
+      "node": "PST-000001_R0",
+      "triangles": 852,
+      "vertices": 1536,
+      "degenerate": 0,
+      "geometry_sha256": "14e209f4de724219fea985a1861b725aebc4ccb26ec45647e63ff80f3a8d1658"
+    },
+    {
+      "node": "PST-000001_R1",
+      "triangles": 348,
+      "vertices": 624,
+      "degenerate": 0,
+      "geometry_sha256": "f5b495fa981aabad8a19b5bca79d805998c63997cb3b7a4562a5743d338a808f"
+    },
+    {
+      "node": "PST-000001_R2",
+      "triangles": 168,
+      "vertices": 336,
+      "degenerate": 0,
+      "geometry_sha256": "124b5fa6f471ac244fecca6a585bfcc09620eeb76db66c257fe701f532ebb05f"
+    },
+    {
+      "node": "PST-000002_R0",
+      "triangles": 370,
+      "vertices": 660,
+      "degenerate": 0,
+      "geometry_sha256": "17cb133568055e2a05d07bb1befee091c2c0a2d4d7d33f15c9e9b965d662b3d5"
+    },
+    {
+      "node": "PST-000002_R1",
+      "triangles": 194,
+      "vertices": 348,
+      "degenerate": 0,
+      "geometry_sha256": "7e82938c46b0c7131e0316edef97f9dbea57610ad9ff9871ff72d1d6864a3800"
+    },
+    {
+      "node": "PST-000002_R2",
+      "triangles": 132,
+      "vertices": 246,
+      "degenerate": 0,
+      "geometry_sha256": "b54cc2848b651e813e57b7ccfc7cdff3052fee3a51685a3b163d18df96542fd1"
+    },
+    {
+      "node": "PST-000003_R0",
+      "triangles": 548,
+      "vertices": 1048,
+      "degenerate": 0,
+      "geometry_sha256": "46f6e7c0fdc88f3d3b9d2cd5a3f1d3e487fa7e4bc4e2024d246a007047eed082"
+    },
+    {
+      "node": "PST-000003_R1",
+      "triangles": 212,
+      "vertices": 408,
+      "degenerate": 0,
+      "geometry_sha256": "7fb55cce4c93d276597329d5ab7079a196b0fa4c9442591faf35e4fee7d019c7"
+    },
+    {
+      "node": "PST-000003_R2",
+      "triangles": 152,
+      "vertices": 300,
+      "degenerate": 0,
+      "geometry_sha256": "bdd0fdf9165bac26042d76cc518d17d418296ec34a277004bd0cea291b025260"
+    }
+  ],
+  "unique_geometry": 9,
+  "materials": 1,
+  "texture_bytes": 0,
+  "bytes": 224028,
+  "sha256": "06dbab4fec20d66d73fde5ddfb3c462e7a067ae5abc90e13e65f30dbdbfb9274"
+}

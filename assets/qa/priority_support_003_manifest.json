@@ -1,0 +1,53 @@
+[
+  {
+    "id": "PST-000001",
+    "name": "Tractor with agricultural hitch",
+    "runtime_triangles": {
+      "MASTER": 2892,
+      "R0": 852,
+      "R1": 348,
+      "R2": 168
+    },
+    "bounds_m": [
+      1.0468262434005737,
+      0.9497179388999939,
+      0.5616486668586731
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PST-000002",
+    "name": "Flood early-warning siren and gauge post",
+    "runtime_triangles": {
+      "MASTER": 630,
+      "R0": 370,
+      "R1": 194,
+      "R2": 132
+    },
+    "bounds_m": [
+      0.8999999761581421,
+      0.6600000262260437,
+      2.8399999141693115
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PST-000003",
+    "name": "Water pipe repair trench and valve access module",
+    "runtime_triangles": {
+      "MASTER": 1308,
+      "R0": 548,
+      "R1": 212,
+      "R2": 152
+    },
+    "bounds_m": [
+      3.799999952316284,
+      2.5999999046325684,
+      0.7137764096260071
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  }
+]

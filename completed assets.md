@@ -20,7 +20,7 @@
 | Vehicles | 90 | [vehicle_status.md](docs/assets/vehicle_status.md) |
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 5 | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
-| Transport equipment | 23 | [Priority vehicles and transport modules 002](docs/assets/priority_transport_status_002.md) |
+| Transport equipment | 26 | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
 | Priority buildings | 168 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
@@ -34,7 +34,7 @@
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3380** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3383** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3689,3 +3689,12 @@
 | ✅ | PMC-000159 | Pulse cleaning and dal mill | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
 | ✅ | PMC-000160 | Oilseed crushing and edible oil mill | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
 | ✅ | PMC-000161 | Bread bakery and dough mixing line | [Priority livestock and food equipment 009](docs/assets/priority_machinery_status_009.md) |
+
+
+### Priority civilian support components 003 — 3 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PST-000001 | Tractor with agricultural hitch | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
+| ✅ | PST-000002 | Flood early-warning siren and gauge post | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
+| ✅ | PST-000003 | Water pipe repair trench and valve access module | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |

@@ -955,3 +955,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority livestock and food equipment 009: [docs/assets/priority_machinery_status_009.md](docs/assets/priority_machinery_status_009.md) (new priority queue, 12 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority civilian support components 003: [docs/assets/priority_transport_status_003.md](docs/assets/priority_transport_status_003.md) (new priority queue, 3 verified primaries). Use named IDs independently and load only the required LOD.
